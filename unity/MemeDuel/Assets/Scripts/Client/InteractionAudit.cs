@@ -41,6 +41,29 @@ namespace MemeDuel
             if(recording)yield return ShowControl(key,column,15,8);
             else yield return Press(key,column);
         }
+        // Reproduce a legal cost through the same card controls used by a player.
+        // A hint or a drag fixes the intended move, never the confirmation itself.
+        IEnumerator PayByCard(int action)
+        {
+            Verify(overlay==Overlay.Materials,"expected an explicit payment");
+            int revision=Board.rev;
+            var want=Board.actions[action];
+            if(want.via>=0&&controls.Exists(c=>c.label==ViaSite(want)))yield return Demonstrate(ViaSite(want));
+            if(want.verb=="special"&&want.a>=0)yield return Demonstrate("Mộ "+(want.a+1));
+            for(int bit=0;bit<64;bit++){
+                ulong mark=1UL<<bit;
+                if((want.material&mark)==0||(requiredCards&mark)!=0)continue;
+                int row=ingredients.IndexOf(bit);
+                Verify(row>=0,"offered material "+CostSite(bit));
+                int delta=row/IngredientsPerPage-ingredientPage;
+                for(int i=0;i<Math.Abs(delta);i++)yield return Demonstrate(delta>0?"Sau":"Trước");
+                yield return Demonstrate(CostSite(bit));
+            }
+            Verify(Board.rev==revision&&PaymentComplete&&requiredCards==want.material&&
+                PaymentTarget(selectedPayment)==action,"exact pending payment for "+want.verb+" at "+revision);
+            if(recording)yield return Frames(20);
+            yield return Demonstrate(PaymentLabel());
+        }
         IEnumerator Observe(string key,int duration=36)
         {
             if(recording)yield return Frames(duration);
@@ -112,7 +135,7 @@ namespace MemeDuel
             yield return Demonstrate("drop/"+pendingDrop.anchor);
             Verify(overlay==Overlay.Materials&&Board.rev==1,"materials pending");
             yield return Observe("extra-price",41);
-            yield return Demonstrate("DÙNG NHÓM NÀY");
+            yield return PayByCard(picked);
             yield return SettleTable();
             Verify(Board.rev==2&&Board.sides[0].units[2].id==id,"summoned from reserve");
             yield return Demonstrate("Nhật ký");
@@ -174,10 +197,10 @@ namespace MemeDuel
             yield return Demonstrate("drop/"+next);
             Verify(overlay==Overlay.Materials&&Board.rev==5,"no charge before materials");
             yield return Observe("fusion-materials",36);
-            yield return Demonstrate("DÙNG NHÓM NÀY");
+            yield return PayByCard(next);
             yield return SettleTable();
             var used=match.tape.moves[5];
-            Verify(Board.rev==6&&used.verb==wish.verb&&used.from==wish.from&&used.to==6&&used.guard,
+            Verify(Board.rev==6&&used.Equals(wish),
                 "confirmed exactly the second fusion monster and its pose in the right shared slot");
             yield return Observe("fusion-result",42);
         }

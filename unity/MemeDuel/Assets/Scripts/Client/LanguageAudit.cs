@@ -35,6 +35,7 @@ namespace MemeDuel
             }
             const string custom="Đồng bộ {0} • Test";
             foreach(string source in new[]{
+                "Đáp lại #8","Mở chuỗi","Chọn 3 lá làm nguyên liệu.","Cần chọn thêm 2 lá.","Chọn thêm 1 lá.","Enter để chọn nguyên liệu",
                 "Trả 800 LP","Đã dùng 2 nguyên liệu.","Loại Mèo Cau Có khỏi mộ để gọi đặc biệt.",
                 "Lượt 23 • Rút bài","Chọn lá bỏ xuống mộ để còn 6 lá trên tay","Úp 1 quái ở thế thủ",
                 "Mắt xích 2   /   Bị chặn","Bạn đánh trực tiếp từ ô quái 2 với 2200 công.",
@@ -179,7 +180,33 @@ namespace MemeDuel
                     Verify(pendingDrop!=null&&pendingDrop.pairByMonster,"paired fusion in "+code);
                     yield return Frames(2);
                     Snap("fusion-"+code,true);
-                    yield return DragEvent(CardPointer.Cancel,shared);
+                    context="materials";
+                    yield return Press("drop/"+pendingDrop.anchor);
+                    VerifyUnpaid(5);
+                    yield return Press(CostSite(ingredients[0]));
+                    Snap("materials-"+code,true);
+                    yield return Press("Quay lại");
+                    Verify(!WaitingForPayment&&overlay==Overlay.None&&Board.rev==5,"cancel fusion in "+code);
+                    context="tribute";
+                    yield return OpenTwoTributes();
+                    yield return Press(CostSite(1));
+                    VerifyUnpaid(2);
+                    yield return Press(CostSite(3));
+                    Verify(PaymentComplete&&requiredCards==10&&Board.rev==2,"two selected tributes in "+code);
+                    Snap("tribute-"+code,true);
+                    yield return Press("Quay lại");
+                    Home();yield return Drawn;
+                    context="reply";
+                    yield return Scenario("toang","cs",35,0,14);
+                    Verify(canPlay&&ChainOpen&&Board.active==1,"response prompt in "+code);
+                    Snap("reply-"+code,true);
+                    yield return Press("ready/0");
+                    Verify(HasCommands&&Board.rev==14,"select a legal reply in "+code);
+                    yield return Press("Xem chuỗi");
+                    Verify(overlay==Overlay.Chain,"pending response list in "+code);
+                    Snap("pending-"+code,true);
+                    yield return Press("Về bàn đấu");
+                    Verify(HasCommands&&Board.rev==14,"inspect without spending in "+code);
                     Home();yield return Drawn;
                     context="status";
                     yield return DragSetup("chapter1",3);

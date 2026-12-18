@@ -27,6 +27,24 @@ Ghi rõ bản Windows, vai trò, Wi-Fi hay mạng dây, bước cuối, lượt,
 
 ## Chọn phép thử theo thay đổi
 
+### Bản Windows chơi với máy và qua LAN
+
+Để thử trên máy sạch, mở Developer PowerShell có `VCToolsRedistDir` và đóng kèm thư viện x64 từ bộ phân phối lại Visual C++. Gói này giữ nguyên chế độ chơi với máy và LAN. Giải nén vào thư mục mới để tránh dùng nhầm DLL hoặc dữ liệu của lần thử trước.
+
+```powershell
+$crt = Get-ChildItem "$env:VCToolsRedistDir\x64\Microsoft.VC*.CRT\vcruntime140.dll" -ErrorAction Stop | Select-Object -First 1
+.\scripts\arena\build.ps1 -ReleaseZip -VCRuntime $crt.FullName
+$dir = Join-Path $env:TEMP ('duel-table-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive .\arena\out\Meme-Duel-Windows.zip $dir
+$label = 'tactics-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+.\scripts\arena\check-player.ps1 -Player "$dir\MemeDuel.exe" -Scenario tactics -Width 1280 -Height 720 -Label $label
+.\scripts\arena\check-decision-contrast.ps1 -Folder "arena\out\qa\$label" | Format-Table
+```
+
+Kiểm tra `tribute-start`, `tribute-partial`, `tribute-ready`, `cost120`, `ritual-source`, `threat`, `reply-price`, `chain9` và `chain-hover` trong thư mục ảnh. Lặp lại ở 1920 × 1080 với nhãn khác. Bản thử tiếng Việt lấy mẫu 30 vùng chữ trên ảnh 16∶9. Mỗi vùng dùng màu nền phổ biến nhất và mức tương phản tại phân vị 99 để ước tính nét chữ, với mốc kiểm tra 4,5∶1. Đo lại tọa độ vùng mẫu nếu đổi bố cục. Phép đo này không bao quát mọi dòng chữ và trạng thái.
+
+Khi chơi thử, hỏi người chơi lá nào sẽ rời sân, bấm nút gì để đổi ý và mắt xích nào sẽ được xử lý trước nếu họ bỏ qua. Ghi riêng lần cần gợi ý và lần bấm nhầm.
+
 ### Gói thử Internet
 
 Dựng [thành phần iroh](../../experiments/iroh-tunnel/README.md) và dùng thư viện x64 từ bộ phân phối lại Visual C++ của máy dựng. Đặt `VCToolsRedistDir` trong Developer PowerShell. Lệnh dưới dùng một gói và một tên ZIP riêng, giữ nguyên gói LAN.

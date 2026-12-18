@@ -139,7 +139,7 @@ namespace MemeDuel
                     Verify(picked>=0&&picked<Board.actions.Length,"valid tactical suggestion");
                     if(count==1)Snap("hint");
                     yield return Press(VerbLabel(picked));
-                    if(overlay==Overlay.Materials)yield return Press("DÙNG NHÓM NÀY");
+                    if(overlay==Overlay.Materials)yield return PayByCard(picked);
                 }
                 Verify(Board.rev>revision,"click advanced engine");
                 if(count==1 && stage.Spotlight){
@@ -201,7 +201,7 @@ namespace MemeDuel
                 Verify(Lesson()!=null&&Board.actions[picked].Equals(Lesson().tape.moves[Board.rev]),"chapter hint "+Board.rev);
                 if(i<2)Snap("coach"+i);
                 yield return Press(VerbLabel(picked));
-                if(overlay==Overlay.Materials)yield return Press("DÙNG NHÓM NÀY");
+                if(overlay==Overlay.Materials)yield return PayByCard(picked);
             }
             Verify(Board.winner==0&&showResult&&profile.unlocked==1,"new player reaches chapter 2");
             Snap("chapter1");yield return Press("XEM ĐOẠN KẾT");

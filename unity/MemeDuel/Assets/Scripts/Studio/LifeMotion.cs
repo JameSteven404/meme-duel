@@ -89,7 +89,8 @@ namespace MemeDuel
             float trail=Ease(.31f,.418f,p)*(1-Ease(ArrivalAt,.637f,p));
             hitInk.SetVector("_Start",new Vector4(a.x,a.y,drive,trail));
             hitInk.SetVector("_End",new Vector4(b.x,b.y,StrikeAge,striking?Power:0));
-            hitInk.SetVector("_Damage",new Vector4(near,far,striking?1:0,deadly?1:0));
+            // Keep the LP meter primary. A hit should not flood the field edges with red.
+            hitInk.SetVector("_Damage",new Vector4(near*.36f,far*.36f,striking?1:0,deadly?1:0));
             hitInk.SetVector("_Ink",hue);
             Composite(hitInk,1);
             DirectNumber();

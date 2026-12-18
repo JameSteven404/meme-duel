@@ -75,7 +75,6 @@ namespace MemeDuel
         {
             pendingDrop=null;stage?.ClearPreview();
             EndDragPayment();
-            layoutBoard=null;
             choosingTarget=paymentCommand=false;targetPage=0;
             selectedZone=Zone.None;selectedId=-2;selectedSide=0;selectedIndex=-1;
             methods.Clear();moveGroup=paymentIndex=0;picked=-1;isHint=false;reasonHint=null;
@@ -172,7 +171,7 @@ namespace MemeDuel
         }
         void SetMethod(int index,int preference=-1)
         {
-            layoutBoard=null;moveGroup=index;choosingTarget=false;targetPage=0;
+            moveGroup=index;choosingTarget=false;targetPage=0;
             if(preference<0){isHint=false;reasonHint=null;}
             var m=methods[moveGroup];
             if(m.payment.Count==0){

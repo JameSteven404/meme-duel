@@ -347,11 +347,12 @@ namespace MemeDuel
                 return;
             }
             if(!hasLoaded||Event.current.type==EventType.Layout)return;
-            Begin();
+            Begin(profile.reduced);
             if(Event.current.type==EventType.Repaint&&stage.IsDuel)stage.HighlightProp();
             var previous=page;
             try{
                 if(isAudit&&printIndex!=null){RarityProof();return;}
+                GuardRepeatedPress();
                 TrackFieldTap();
                 TrackCarry();
                 bool popup=overlay!=Overlay.None;

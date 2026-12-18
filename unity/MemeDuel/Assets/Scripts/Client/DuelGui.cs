@@ -28,8 +28,10 @@ namespace MemeDuel
         public static readonly Vector2 Size=new Vector2(1600,900);
         public static Rect R(float x,float y,float w,float h)=>new Rect(x,y,w,h);
         public static Rect Inset(Rect r,float delta)=>R(r.x+delta,r.y+delta,r.width-2*delta,r.height-2*delta);
-        public static void Begin()
+        static bool reducedMotion;
+        public static void Begin(bool reduced)
         {
+            reducedMotion=reduced;
             if(fonts==null)fonts=new[]{Font("BeVietnamPro-Medium"),Font("BeVietnamPro-ExtraBold"),
                 Font("BeVietnamPro-BlackItalic"),Font("BarlowCondensed-BlackItalic"),Font("BarlowCondensed-ExtraBold")};
             save=GUI.matrix;
@@ -110,12 +112,13 @@ namespace MemeDuel
         }
         // Narrow summaries have an adjacent detail action. Keep complete lines
         // visible and signal an excerpt instead of cutting the first or last row.
-        public static void SummaryText(Rect r,string text,int px,Color color)
+        public static void SummaryText(Rect r,string text,int px,Color color,Face face=Face.Plain,
+                                       int minimum=0,TextAnchor align=TextAnchor.MiddleLeft)
         {
             if(Event.current.type!=EventType.Repaint||string.IsNullOrEmpty(text))return;
             text=DuelLanguage.Display(text);
-            var style=TextStyle(px,Face.Plain,TextAnchor.MiddleLeft,true,DuelLanguage.Script(text));
             copy.text=text;
+            var style=FitText(r,copy,px,face,align,true,minimum);
             if(style.CalcHeight(copy,r.width)>r.height-2){
                 int lo=0,hi=text.Length;
                 while(hi-lo>1){
@@ -126,9 +129,9 @@ namespace MemeDuel
                 int edge=text.LastIndexOf(' ',lo);
                 if(edge>lo*2/3)lo=edge;
                 if(lo>0&&char.IsHighSurrogate(text[lo-1]))lo--;
-                text=text.Substring(0,lo).TrimEnd()+"…";
+                text=text.Substring(0,lo).TrimEnd().TrimEnd('.','…')+"…";
             }
-            Text(r,text,px,color,Face.Plain,TextAnchor.MiddleLeft,true,0,true);
+            Text(r,text,style.fontSize,color,face,align,true,0,true);
         }
         public static void Mid(Rect r,string text,int px,Color c,Face f=Face.Bold,int min=0)=>Text(r,text,px,c,f,TextAnchor.MiddleCenter,false,min);
         public static void Right(Rect r,string text,int px,Color c,Face f=Face.Bold,int min=0)=>Text(r,text,px,c,f,TextAnchor.MiddleRight,false,min);
@@ -204,7 +207,7 @@ namespace MemeDuel
         {
             var target=r;
             bool hot=enabled&&Hot(r);
-            if(hot)r.y-=2;
+            if(hot&&!reducedMotion)r.y-=2;
             Color b=key??Card;
             if(!enabled)b=C(0x18264b);
             else if(hot)b=Color.Lerp(b,Color.white,key.HasValue?.24f:.09f);

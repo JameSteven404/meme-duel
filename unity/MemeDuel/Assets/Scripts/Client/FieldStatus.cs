@@ -77,10 +77,10 @@ namespace MemeDuel
             if(Tab(R(861,75,241,47),"BẠN",statusSeat==0))RebuildStatus(0);
             if(Tab(R(1114,75,237,47),"ĐỐI THỦ",statusSeat==1))RebuildStatus(1);
             var side=Board.sides[statusSeat];
-            var tone=OwnerInk(statusSeat);
+            var tone=OwnerText(statusSeat);
             Box(R(170,158,1260,56),C(0x101e3d),9);
             string context=DuelLanguage.Exact(OwnerLabel(Board.active))+"    /    "+Board.turn+"    ·    "+DuelLanguage.Display(Phase(Board.phase));
-            Text(R(189,160,448,50),context,18,OwnerInk(Board.active),Face.Bold,TextAnchor.MiddleLeft,true,13,true);
+            Text(R(189,160,448,50),context,18,OwnerText(Board.active),Face.Bold,TextAnchor.MiddleLeft,true,13,true);
             if(Board.active==statusSeat){
                 string cap=side.normal>0?"Còn "+side.normal+" lần gọi thường":"Không còn lượt gọi thường";
                 Text(R(655,160,419,50),cap,16,side.normal>0?Mint:Pale,Face.Bold,TextAnchor.MiddleRight,true,12);
@@ -110,7 +110,7 @@ namespace MemeDuel
         void StatusCard(Fighter u)
         {
             var card=db.cards[u.id];bool link=card.style=="link";
-            var tone=OwnerInk(statusSeat);
+            var tone=OwnerText(statusSeat);
             Border(R(594,232,836,518),C(0x0d1c38),Thin,11);
             var icon=R(615,250,114,182);
             prints.DrawFace(icon,u.id,6);

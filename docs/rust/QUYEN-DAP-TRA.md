@@ -1,6 +1,6 @@
 # Có thể chọn dùng hiệu ứng trong lượt đối thủ không?
 
-**Có, trong ván thường.** Khi bảng bên phải ghi **Bạn có thể đáp trả**, bạn có hai lựa chọn. Nếu chưa muốn dùng lá, bấm **Không đáp trả**. Nếu muốn dùng, chọn lá trong **ĐÁP TRẢ NGAY** rồi bấm **Đáp trả từ sân** hoặc **Đáp trả từ tay** tùy nguồn lá.
+**Có, trong ván thường.** Khi biển giữa sân ghi **Đến lượt bạn đáp trả**, bấm **Thứ tự xử lý** để xem lá nào được xét trước. Nếu muốn chốt chuỗi ngay, bấm **Không đáp trả**. Nếu muốn nối chuỗi, chọn một lá ở cột phải rồi bấm **Đáp trả từ sân** hoặc **Đáp trả từ tay** tùy nguồn lá.
 
 ## Thử nhìn đúng một đòn đánh
 
@@ -9,7 +9,7 @@
 - **Chọn Nghỉ việc → Đáp trả từ sân.** Ở tình huống này bạn đưa **Cứu** về tay, rút **Toang rồi** và đưa **Nghỉ việc** xuống mộ. Đòn đánh mất mục tiêu. Bạn vẫn còn **8.000 LP**.
 - **Chọn Không đáp trả.** Bạn giữ **Nghỉ việc** úp trên sân. **Cứu** bị phá và bạn mất 1.900 LP, còn **6.100 LP**. Bạn chỉ từ chối cơ hội này. Ở cả hai nhánh, đối thủ đã dùng đòn và tiếp tục lượt.
 
-`InteractionAudit.cs` dòng 267–282 kiểm tra đúng lúc `Board.active == 1`, `Board.actor == 0`, chuỗi mở và có lệnh `pass`. Ca này kiểm tra mở trạng thái sân rồi trở lại và thực hiện nhánh dùng lá. Trong `MovieAudit.cs`, `ResponseMovie` kiểm cả hai lệnh từ cùng 14 nước đầu của Toang gặp CS, hạt giống 35, máy cấp 1. Dùng `scripts/arena/movie.ps1 -Take response` trên bản dựng có bài thử này. `ActionRail.cs` dòng 120–154, 185–228 vẽ bảng chọn. `Decisions.cs` dòng 284–287 đặt tên lệnh. Nghỉ việc là phép nhanh TG-20, hiệu ứng `Wind` ở `skills.rs` dòng 142.
+`InteractionAudit.cs` kiểm tra đúng lúc `Board.active == 1`, `Board.actor == 0`, chuỗi mở và có lệnh `pass`. Ca này kiểm tra mở trạng thái sân rồi trở lại và thực hiện nhánh dùng lá. Trong `MovieAudit.cs`, `ResponseMovie` kiểm cả hai lệnh từ cùng 14 nước đầu của Toang gặp CS, hạt giống 35, máy cấp 1. Dùng `scripts/arena/movie.ps1 -Take response` trên bản dựng có bài thử này. `ActionRail.cs` vẽ bảng chọn. `Decisions.cs` đặt tên lệnh. Nghỉ việc là phép nhanh TG-20, hiệu ứng `Wind` ở `skills.rs` dòng 142.
 
 ## Ba điều dễ nhầm
 

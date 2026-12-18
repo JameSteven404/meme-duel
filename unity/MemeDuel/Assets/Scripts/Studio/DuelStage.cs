@@ -188,12 +188,12 @@ namespace MemeDuel
         public void Light(Station s,bool glowing,bool pointed)
         {
             int faceSkin=s.zone==Zone.Unit&&s.index>=5?0:fieldSkin[s.side];
-            int mark=(glowing?2:0)+(pointed?1:0)+s.side*4+faceSkin*10;
+            int mark=(glowing?2:0)+(pointed?1:0)+s.side*4+(s.occupied?8:0)+faceSkin*16;
             if(s.look==mark)return;
             s.look=mark;s.glowing=glowing;s.pointed=pointed;
             Color tone=s.zone==Zone.Unit && s.index>=5?Swatch.Sky:Swatch.Team(s.side);
             Color idle=Swatch.C(faceSkin switch{1=>0xe1bf7a,2=>0x8ee7d5,3=>0xd4b3fa,_=>0x8ca1cc});
-            Color led=pointed?Swatch.Sun:glowing?Swatch.Mint:Color.Lerp(idle,tone,.27f);
+            Color led=pointed?Swatch.Sun:glowing?Swatch.Mint:Color.Lerp(Swatch.Night,Color.Lerp(idle,tone,.27f),s.occupied?.85f:.63f);
             Beam(s.rim,led);
             var quiet=faceSkin switch{
                 1=>Swatch.C(0x1d1723,.50f),2=>Swatch.C(0x052539,.42f),3=>Swatch.C(0x1b1244,.44f),

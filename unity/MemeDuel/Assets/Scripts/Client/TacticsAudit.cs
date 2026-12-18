@@ -55,12 +55,159 @@ namespace MemeDuel
             SetPayment((paymentIndex+1)%methods[moveGroup].payment.Count);
             yield return Drawn;
         }
+        void VerifyUnpaid(int revision)
+        {
+            Verify(overlay==Overlay.Materials&&Board.rev==revision&&!PaymentComplete&&
+                !controls.Exists(c=>c.label==PaymentLabel()),"incomplete cost cannot be confirmed at "+revision);
+        }
+        IEnumerator OpenTwoTributes()
+        {
+            yield return DragSetup("silverback",2);
+            var pair=Array.Find(reel.clips,c=>c.key=="silverback").tape.moves[2];
+            yield return ClickHand(pair.from+1);
+            int action=Array.IndexOf(Board.actions,pair);
+            Verify(action>=0&&pair.material==10,"two-tribute summon offered");
+            yield return Press(CommandKey(action));
+            VerifyUnpaid(2);
+        }
+        IEnumerator TributeTest()
+        {
+            // The Hoyo opener first banishes from the grave, then sacrifices
+            // exactly one of three named monsters while keeping the other two.
+            var opening=practice.clips[db.Preset("hoyo")].tape;
+            var tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(opening));
+            Array.Resize(ref tape.moves,4);
+            yield return InPosition(tape,1);
+            var special=opening.moves[4];
+            yield return ClickHand(special.from+1);
+            int take=Array.IndexOf(Board.actions,special);
+            Verify(take>=0&&special.verb=="special"&&special.a>=0,"grave cost offered");
+            for(int i=0;i<methods.Count&&!controls.Exists(c=>c.label==CommandKey(take));i++)yield return NextMethod();
+            yield return Press(CommandKey(take));
+            VerifyUnpaid(4);
+            int banished=Board.sides[0].grave[special.a];
+            yield return Press("Mộ "+(special.a+1));
+            Verify(PaymentComplete&&Board.rev==4,"grave selection is reversible until confirmed");
+            Snap("grave-cost");
+            yield return Press("Mộ "+(special.a+1));
+            VerifyUnpaid(4);
+            yield return PayByCard(take);
+            Verify(Board.rev==5&&match.tape.moves[4].Equals(special)&&Array.IndexOf(Board.sides[0].@out,banished)>=0,
+                "banish the selected card once");
+            yield return WaitForHuman(false);
+            var summon=opening.moves[5];
+            int call=Array.IndexOf(Board.actions,summon);
+            Verify(call>=0&&summon.verb=="summon"&&summon.material==2,"single tribute offered");
+            // Dropping on an occupied slot constrains the cost. Cancelling
+            // must remove that constraint as well as the selected sacrifice.
+            var occupied=stage.Find(Zone.Unit,0,1);
+            yield return ShowDrag(CardPoint(summon.from),stage.Bounds(occupied).center);
+            Verify(Offered("summon")==call&&!stage.HasPreview(occupied),"keep the occupant visible until payment");
+            yield return Press("drop/"+call);
+            VerifyUnpaid(5);
+            Verify(WaitingForPayment&&ingredients.Count==1&&ingredients[0]==1,"only the reserved slot can be freed");
+            yield return Press(CostSite(1));
+            Verify(PaymentComplete&&Board.rev==5,"clicking a tribute is not a confirmation");
+            yield return Press("Quay lại");
+            Verify(!WaitingForPayment&&overlay==Overlay.None&&Board.rev==5,"cancel the reserved position");
+            yield return Press(CommandKey(call));
+            VerifyUnpaid(5);
+            Verify(requiredCards==0&&ingredients.Count==3,"show three alternatives without a default");
+            Snap("tribute-start");
+            int keep=ingredients.Find(bit=>bit!=1);
+            int retained=IngredientId(keep),paid=IngredientId(1);
+            yield return Press(CostSite(keep));
+            Verify(PaymentComplete&&requiredCards==(1UL<<keep),"one click selects the actual tribute");
+            yield return Press("Đọc "+CostSite(keep));
+            Verify(overlay==Overlay.Inspect&&inspectId==retained,"inspect selected tribute");
+            var back=Control("Quay lại");
+            yield return Press("Quay lại");
+            Verify(overlay==Overlay.Materials&&requiredCards==(1UL<<keep)&&Board.rev==5,"inspect without losing selection");
+            Verify(controls.Exists(c=>c.label==PaymentLabel()&&c.rect.Contains(back)),"reader back overlaps tribute confirmation");
+            yield return RepeatedClick(back);
+            Verify(overlay==Overlay.Materials&&PaymentComplete&&requiredCards==(1UL<<keep)&&Board.rev==5,
+                "closing the reader twice cannot pay the selected tribute");
+            var selectedTile=Control(CostSite(keep));
+            yield return Press(CostSite(keep));
+            VerifyUnpaid(5);
+            yield return RepeatedClick(selectedTile);
+            Verify(PaymentComplete&&requiredCards==(1UL<<keep)&&Board.rev==5,"rapid same-tile toggles still work");
+            yield return Press(CostSite(1));
+            Verify(PaymentComplete&&requiredCards==summon.material&&Board.rev==5,"one click replaces a single tribute without paying");
+            Snap("tribute-ready");
+            var expected=Board.actions[PaymentTarget(selectedPayment)];
+            yield return Press(PaymentLabel());
+            Verify(Board.rev==6&&match.tape.moves[5].Equals(expected)&&expected.material==summon.material&&
+                Board.sides[0].units[keep].id==retained&&Array.IndexOf(Board.sides[0].grave,paid)>=0,
+                "only the selected monster was sacrificed");
+
+            // Even a single legal pair needs both explicit selections.
+            yield return OpenTwoTributes();
+            int pairAction=picked;
+            var pair=Board.actions[pairAction];
+            yield return Press(CostSite(3));
+            VerifyUnpaid(2);
+            Verify(requiredCards==8,"second tribute was not filled in");
+            Snap("tribute-partial");
+            yield return Press("Quay lại");
+            Verify(overlay==Overlay.None&&Board.rev==2,"cancel partial tribute");
+            yield return Press(CommandKey(pairAction));
+            VerifyUnpaid(2);
+            Verify(requiredCards==0,"cancel clears pending sacrifices");
+            yield return PayByCard(pairAction);
+            Verify(Board.rev==3&&match.tape.moves[2].Equals(pair),"confirmed both chosen sacrifices exactly once");
+        }
+        IEnumerator RepeatedClick(Vector2 at)
+        {
+            probeRepeat=true;
+            try{yield return HitPoint(at,"double click");}
+            finally{probeRepeat=false;}
+        }
+        IEnumerator PaidReplyTest()
+        {
+            var guide=JsonUtility.FromJson<ChainStudy>(Resources.Load<TextAsset>("GameArt/chain-study").text);
+            var tape=guide.prefix;
+            yield return InPosition(tape,1);
+            var pass=controls.Find(c=>c.label=="Không đáp trả").rect;
+            yield return Press("chain/details");
+            var back=controls.Find(c=>c.label=="Về bàn đấu").rect;
+            var shared=new Vector2(pass.center.x,(pass.yMin+back.yMax)*.5f);
+            Verify(Board.chain.Length==3&&back.Contains(shared)&&pass.Contains(shared),
+                "three-link chain back overlaps the pass button");
+            yield return HitPoint(shared,"Về bàn đấu");
+            yield return RepeatedClick(shared);
+            Verify(overlay==Overlay.None&&Board.rev==tape.moves.Length&&Board.chain.Length==3&&
+                Array.Exists(Board.actions,a=>a.Equals(guide.counter)),"closing the chain twice cannot decline a reply");
+            int start=guide.start+1;
+            var deny=tape.moves[start];
+            Array.Resize(ref tape.moves,start);
+            yield return InPosition(tape,1);
+            int choice=activations.FindIndex(c=>Board.actions[c.action].Equals(deny));
+            Verify(ChainOpen&&choice>=0&&Board.sides[0].lp==8000,"Y U NO is available before replying");
+            string key="ready/"+choice;
+            var position=Control(key);
+            yield return Press(key);
+            int action=picked;
+            Verify(HasCommands&&CommandNote(action)=="Trả 600 LP"&&Board.sides[0].lp==8000,
+                "the price is visible before confirming Y U NO");
+            probeRepeat=true;
+            yield return DragEvent(CardPointer.Press,position);
+            probeRepeat=false;
+            Verify(carry==null&&picked==action&&Board.rev==start&&Board.sides[0].lp==8000,
+                "the repeated click cannot spend LP");
+            G.Probe=noPointer;
+            yield return Drawn;
+            Snap("reply-price");
+            yield return Press(CommandKey(action),1);
+            Verify(Board.rev==start+1&&match.tape.moves[start].Equals(deny)&&Board.sides[0].lp==7400,
+                "an explicit reply spends exactly 600 LP once");
+        }
         IEnumerator PeekLink(int number)
         {
             yield return Press("Mắt xích "+number);
             Verify(overlay==Overlay.Inspect&&inspectId==Board.chain[number-1].id,"correct response");
             yield return Press("Quay lại");
-            Verify(overlay==Overlay.Chain&&chainPage==(number-1)/5,"return to chain");
+            Verify(overlay==Overlay.Chain&&chainPage==(Board.chain.Length-number)/LinksPerPage,"return to chain");
         }
         IEnumerator DirectTargetTest()
         {
@@ -133,6 +280,7 @@ namespace MemeDuel
             Snap("revive");yield return Press(revived);
             Verify(Board.rev==5&&match.tape.moves[4].to==1,"grave click commits the selected index");
 
+            yield return TributeTest();
             yield return Scenario("pokemon","vtuber",14094,0,0);
             yield return ClickHand(3);
             for(int i=0;i<6&&Board.actions[picked].verb!="set";i++)yield return NextMethod();
@@ -147,8 +295,22 @@ namespace MemeDuel
             int reserveCost=methods[moveGroup].payment.FindIndex(g=>Board.actions[g[0]].reserve);
             Verify(reserveCost>=0,"reserve copy is available");
             yield return Press(CommandKey(picked));
-            yield return Press((reserveCost+1)+"  /  ",-1,true);
-            Verify(Board.actions[PaymentTarget(selectedPayment)].reserve,"choose the set copy by location");
+            VerifyUnpaid(1);
+            var fromTable=Board.actions[PaymentTarget(reserveCost)];
+            for(int i=0;i<64;i++)if((fromTable.material&(1UL<<i))!=0)yield return Press(CostSite(i));
+            VerifyUnpaid(1);
+            Verify(requiredCards==fromTable.material&&paymentCount.Contains("Phép 0 / 1"),"ingredients alone do not select a spell copy");
+            Snap("ritual-source");
+            yield return Press(ViaSite(fromTable));
+            Verify(PaymentComplete&&Board.actions[PaymentTarget(selectedPayment)].reserve,"choose the set copy by location");
+            yield return Press(ViaSite(fromTable));
+            VerifyUnpaid(1);
+            Verify(selectedSpell<0&&requiredCards==fromTable.material,"remove just the chosen spell");
+            yield return Press(ViaSite(fromTable));
+            Verify(PaymentComplete&&paymentCount.Contains("Phép 1 / 1"),"the original spell can be reselected");
+            yield return Press("Phép tay 4");
+            Verify(PaymentComplete&&!Board.actions[PaymentTarget(selectedPayment)].reserve&&requiredCards==fromTable.material&&
+                Board.rev==1,"switch to the copy in hand without losing materials or paying");
             yield return Press("Quay lại");
             SetPayment(reserveCost);yield return Drawn;
             Verify(Cost(picked).Contains("Phép úp 3"),"reserve spell origin");
@@ -184,17 +346,18 @@ namespace MemeDuel
             int previous=picked;
             yield return Press(CommandKey(picked));Snap("material");
             Verify(materialOptions.Count>1&&ingredients.Count>1,"several legal costs");
-            int bit=ingredients.Find(x=>(Board.actions[previous].material&(1UL<<x))==0);
-            Verify(ingredients.Contains(bit),"alternative available");
+            int other=ingredients.FindIndex(x=>(Board.actions[previous].material&(1UL<<x))==0);
+            Verify(other>=0,"alternative available");
+            int bit=ingredients[other];
             yield return Press(CostSite(bit));
-            Verify(requiredCards==(1UL<<bit)&&picked==previous,"filter is a proposal");
+            Verify(requiredCards==(1UL<<bit)&&picked==previous,"select one material without spending");
             foreach(int i in materialOptions)Verify((Board.actions[PaymentTarget(i)].material&requiredCards)!=0,"only compatible costs");
             Snap("narrowed");
             yield return Press("Lá được gọi");
             Verify(inspectId==db.Id("BR-E4"),"spell shows the summoned monster");
             yield return Press("Quay lại");
             int proposal=PaymentTarget(selectedPayment);
-            yield return Press("DÙNG NHÓM NÀY");
+            yield return PayByCard(proposal);
             Verify(picked==proposal&&picked!=previous&&Board.rev==5&&overlay==Overlay.None,"preview before play");
             Verify(Board.actions[picked].to==5,"chosen slot kept");
             Snap("proposed");
@@ -206,7 +369,7 @@ namespace MemeDuel
             var chosen=Board.actions[picked];
             yield return Press(CommandKey(picked));
             Verify(overlay==Overlay.Materials,"fusion payment is never implicit");
-            yield return Press("DÙNG NHÓM NÀY");
+            yield return PayByCard(proposal);
             if(choosingTarget)yield return Press(TargetText(picked));
             Verify(Board.rev==6&&match.tape.moves[5].Equals(chosen),"committed exact fusion");
 
@@ -215,11 +378,37 @@ namespace MemeDuel
                 "coached pass remains visible between legal replies and the hint");
             Verify(OpeningAction().Contains("Ô chung trái")&&OpeningAction().Contains("Ô quái 3")&&
                 OpeningAction().Contains(db.Name(db.Id("TG-08"))),"attack threat uses public target");
-            Snap("threat");yield return Press("Xem chuỗi");Snap("attack");
+            yield return Press("Tạm dừng");
+            yield return Press("Giảm chuyển động");
+            Verify(profile.reduced&&stage.reduced&&stage.Shake==0,"pause can silence movement before replying");
+            Snap("quiet");
+            yield return Press("TIẾP TỤC");
+            yield return Drawn;
+            Verify(canPlay&&Board.rev==14&&ChainOpen,"quiet mode retains response");
+            Snap("reply-quiet");
+            yield return Press("Tạm dừng");
+            yield return Press("Giảm chuyển động");
+            yield return Press("TIẾP TỤC");
+            Verify(!stage.reduced&&canPlay&&ChainOpen&&Board.rev==14,"pause toggle preserves reply window");
+            Snap("threat");yield return Press("chain/details");Snap("attack");
             yield return PeekLink(1);yield return Press("Về bàn đấu");
             Verify(Board.rev==14&&overlay==Overlay.None,"view only");
+            var readyPosition=Control("ready/0");
             yield return Press("ready/0");
-            Verify(picked>=0&&Board.actions[picked].verb!="pass","hold legal response");
+            Verify(picked>=0&&Board.actions[picked].verb!="pass"&&Board.rev==14&&
+                CommandArea.Contains(Control(CommandKey(picked))),"selecting a response opens its command without paying");
+            int reply=picked;
+            Verify(CommandNote(reply).Contains(db.Name(db.Id("TG-08")))&&CommandNote(reply).Contains("Ô quái 3"),
+                "quick spell names its fixed target before activation");
+            Verify(controls.Exists(c=>c.label==CommandKey(reply)&&c.rect.Contains(readyPosition)),
+                "command now occupies the ready card's old position");
+            probeRepeat=true;
+            yield return DragEvent(CardPointer.Press,readyPosition);
+            probeRepeat=false;
+            Verify(carry==null&&picked==reply&&Board.rev==14&&!choosingTarget&&overlay==Overlay.None,
+                "a double click on the ready card cannot fire the new command");
+            G.Probe=noPointer;
+            yield return Drawn;
             Snap("answer");
             yield return Press("Xem chuỗi");
             yield return Press("Về bàn đấu");
@@ -227,6 +416,7 @@ namespace MemeDuel
             yield return Press(CommandKey(picked));
             Verify(Board.rev==15,"commit reply");
 
+            yield return PaidReplyTest();
             yield return DirectTargetTest();
             yield return Fixture("direct");
             Verify(OpeningAction().Contains("trực tiếp"),"direct attack");
@@ -248,12 +438,18 @@ namespace MemeDuel
             for(int i=0;i<180&&stage.Elapsed<.55f;i++)yield return Drawn;
             Snap("enemy-ritual");
             yield return Fixture("chain");
-            Verify(Board.chain.Length==9,"long chain active");
+            Verify(Board.chain.Length==9&&ResolutionOrder(9)=="#9 → #8 → #7 → … → #1","long chain active");
             Verify(controls.Exists(c=>c.label=="Không đáp trả"&&c.rect.height==56),"pass stays available for a long chain");
+            Snap("nine-prompt");
             yield return Press("Xem chuỗi");
-            Verify(chainPage==1,"last response first");
-            Snap("chain9");yield return PeekLink(9);
-            yield return Press("Trước",0);yield return PeekLink(1);Snap("chain1");
+            Verify(chainPage==0&&controls.Find(c=>c.label=="Mắt xích 9").rect.y<
+                controls.Find(c=>c.label=="Mắt xích 8").rect.y&&!controls.Exists(c=>c.label=="Mắt xích 1"),
+                "show pending links from newest to oldest");
+            Snap("chain9");
+            G.Probe=controls.Find(c=>c.label=="Mắt xích 9").rect.center;
+            yield return Drawn;Snap("chain-hover");G.Probe=noPointer;
+            yield return PeekLink(9);
+            yield return Press("Sau",0);yield return PeekLink(1);Snap("chain1");
             yield return Press("Về bàn đấu");
             Verify(Board.rev==20&&overlay==Overlay.None,"chain dismissed");
 
@@ -265,28 +461,31 @@ namespace MemeDuel
             }
             Verify(methods[moveGroup].payment.Count==120&&Board.actions.Length==1296,"all 120 costs");
             yield return Press(CommandKey(picked));
-            Verify(ingredients.Count==10&&optionPage==0,"ten filters");
+            VerifyUnpaid(5);
+            Verify(ingredients.Count==10&&ingredientPage==0&&materialOptions.Count==120,"ten physical cards for 120 costs");
             Snap("cost120");
-            yield return HitPoint(new Vector2(1445,500),"filter page 2");
-            Verify(ingredientPage==1,"second filter page");
+            yield return Press("Sau");
+            Verify(ingredientPage==1,"second page of material cards");
             int required=ingredients[9];
             yield return Press(CostSite(required));
-            int next=ingredients.Find(x=>x!=required&&ingredients.IndexOf(x)>=7);
-            Verify(ingredientPage==1&&ingredients.IndexOf(next)>=7,"filter remains on current page");
+            int next=ingredients[8];
+            Verify(ingredientPage==1&&controls.Exists(c=>c.label==CostSite(next)),"other cards stay in place");
             yield return Press(CostSite(next));
             Verify(requiredCards==((1UL<<required)|(1UL<<next))&&materialOptions.Count==8,"intersection of two costs");
+            VerifyUnpaid(5);
             Snap("cost8");
+            yield return Press("Trước");
+            yield return Press(CostSite(ingredients[0]));
+            Verify(PaymentComplete&&materialOptions.Count==1&&Board.rev==5,"cross-page selection determines one legal cost");
+            int row=selectedPayment;
+            int proposed=PaymentTarget(row);
+            Verify(Board.actions[proposed].material==requiredCards,"pay only the three named cards");
+            Snap("cost-ready");
             yield return Press("Bỏ chọn");
-            Verify(requiredCards==0&&materialOptions.Count==120,"clear all filters");
-            int basePage=selectedPayment/GroupsPerPage;
-            Verify(optionPage==basePage,"clear filter keeps current proposal in view");
-            yield return HitPoint(new Vector2(1445,602),"next option page");
-            Verify(optionPage==basePage+1,"next option page");
-            int row=optionPage*GroupsPerPage;
-            yield return Press((row+1)+"  /  ",-1,true);
-            Verify(selectedPayment==row,"pick group on the next page");
-            yield return Press("DÙNG NHÓM NÀY");
-            Verify(paymentIndex==row&&Board.rev==5,"valid selected payment");
+            VerifyUnpaid(5);
+            Verify(requiredCards==0&&materialOptions.Count==120,"clear all material selections across both pages");
+            yield return PayByCard(proposed);
+            Verify(paymentIndex==row&&picked==proposed&&Board.rev==5,"same cost in either selection order, awaiting a slot");
             // With the current Tuner the eleventh card is drawn on move 63.
             yield return Scenario("phong-an","khoi",12,0,63);
             Verify(Board.sides[0].hand.Length==11,"wide hand");

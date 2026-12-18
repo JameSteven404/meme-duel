@@ -121,9 +121,10 @@ namespace MemeDuel
         bool RailCoversScenery()
         {
             if(Mouse.x<RailX||Mouse.x>RailX+RailW)return false;
-            if(Mouse.y>=367&&Mouse.y<446||Mouse.y>=768&&Mouse.y<879)return true;
-            if(Mouse.y>=452&&Mouse.y<455+(!canPlay?60:activations.Count>1?188:activations.Count==1?122:
-                Board.phase=="discard"?183:62))return true;
+            if(Mouse.y>=PhaseTop&&Mouse.y<416||Mouse.y>=768&&Mouse.y<879)return true;
+            if(canPlay&&ChainOpen&&Mouse.y>=648&&Mouse.y<761)return true;
+            if(canPlay&&activations.Count>0){if(CommandArea.Contains(Mouse))return true;}
+            else if(Mouse.y>=452&&Mouse.y<455+(!canPlay?60:Board.phase=="discard"?183:62))return true;
             if(human&&Mouse.y>=650&&Mouse.y<758){
                 int end=Verb("end");
                 bool go=Verb("battle")>=0||Verb("encore")>=0||Verb("pass")>=0||Verb("stoppendulum")>=0;

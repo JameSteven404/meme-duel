@@ -774,6 +774,13 @@ namespace MemeDuel
                 Snap("room-starting-list");
                 yield return Press("Quay lại");
                 Verify(overlay==Overlay.Pause,"return from starting list to room");
+                var priorRoomCheck=roomCheck;
+                bool priorReduced=profile.reduced;
+                yield return Press("Giảm chuyển động");
+                Verify(overlay==Overlay.Pause&&stage.reduced!=priorReduced&&roomCheck==priorRoomCheck,"room toggle is local");
+                yield return Press("Giảm chuyển động");
+                Verify(stage.reduced==priorReduced&&roomCheck==priorRoomCheck,"restore motion without sending a command");
+                Snap("room-motion");
                 yield return Press("TRỞ LẠI BÀN");
                 OpenStatus();yield return Drawn;
                 Verify(overlay==Overlay.Status&&statusUnits.Count==0&&activeRules.Count==0,"empty opening on own side");

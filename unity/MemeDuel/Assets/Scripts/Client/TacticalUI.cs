@@ -21,12 +21,16 @@ namespace MemeDuel
             NetworkMatch?RoomWait:"Đối thủ đang chọn…";
         void AskEnd(int n)
         {
-            bool left=false;
+            bool left=activations.Count>0;
             foreach(var a in Board.actions)if(a.verb=="summon"||a.verb=="attack"||a.verb=="fuse"||a.verb=="ritual"||a.verb=="merge"||
                 a.verb=="special"||a.verb=="pendulum"){
                 left=true;break;
             }
             if(left)Pop(Overlay.EndTurn);else Do(n);
+        }
+        void OpenChain()
+        {
+            chainPage=0;Pop(Overlay.Chain);
         }
         void ChainCounter()
         {
@@ -34,10 +38,10 @@ namespace MemeDuel
             var link=Board.chain[n-1];
             var area=R(304,75,289,48);
             Border(area,Panel,OwnerInk(link.side),9);
-            Text(R(area.x+11,area.y+1,239,21),DuelLanguage.Display("Đang lập chuỗi")+"  #"+n,15,OwnerInk(link.side),Face.Bold,TextAnchor.MiddleLeft,false,11,true);
-            Text(R(area.x+11,area.y+21,243,25),db.Name(link.id),16,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,11);
+            Text(R(area.x+11,area.y+1,239,21),DuelLanguage.Exact("Xem chuỗi")+"  #"+n,16,OwnerText(link.side),Face.Bold,TextAnchor.MiddleLeft,false,11,true);
+            SummaryText(R(area.x+11,area.y+21,243,25),db.Name(link.id),16,Ivory,Face.Bold,14);
             Chevron(new Vector2(area.xMax-19,area.center.y),1,OwnerInk(link.side),6);
-            if(Hit(area,"Xem chuỗi")){chainPage=(n-1)/5;Pop(Overlay.Chain);}
+            if(Hit(area,"Xem chuỗi"))OpenChain();
             DrawThreat();
         }
         void ReplayControls()

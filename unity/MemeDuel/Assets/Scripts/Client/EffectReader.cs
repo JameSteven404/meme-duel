@@ -209,12 +209,16 @@ namespace MemeDuel
             var thumb=R(32,96,58,93);
             prints.DrawFace(thumb,id,5);
             if(Hit(thumb,"Phóng to")){Inspect(id);return;}
-            Text(R(103,92,183,50),c.Name,20,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,13);
+            SummaryText(R(103,92,183,48),c.Name,20,Ivory,Face.Bold,14);
             string rank=c.style=="link"?"LINK":c.style=="xyz"?DuelLanguage.Exact("Hạng"):DuelLanguage.Exact("Cấp");
             string type=c.style=="quickplay"?"Phép nhanh":c.style=="counter"?"Bẫy phản công":c.Kind;
             string desc=DuelLanguage.Exact(type)+"  ·  "+(c.kind=="monster"?rank+" "+c.level:
                 DuelLanguage.Exact("Tốc độ")+" "+c.speed);
-            Text(R(103,141,183,23),desc,15,tone,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
+            bool longType=c.kind!="monster"&&Width(desc,14,Face.Bold)>180;
+            if(longType){
+                Text(R(103,139,183,20),DuelLanguage.Exact(type),14,tone,Face.Bold,TextAnchor.MiddleLeft,false,11,true);
+                Text(R(103,158,183,20),DuelLanguage.Exact("Tốc độ")+" "+c.speed,14,tone,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
+            }else Text(R(103,140,183,24),desc,15,tone,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
             string status=null;
             if(c.kind=="monster"){
                 int atk=c.atk,def=c.def;
@@ -225,11 +229,11 @@ namespace MemeDuel
                     status=unit.hidden?"Lá úp":unit.muted?"KHÓA":null;
                 }
                 Text(R(103,164,181,28),"ATK "+atk+(c.style=="link"?"":"   DEF "+def),16,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
-            }else Text(R(103,165,181,25),c.role,16,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
+            }else Text(R(103,longType?177:165,181,longType?22:25),c.role,16,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
             Box(R(32,201,256,1),Thin);
             bool condition=pages.at>=pages.recipeStart;
             string tag=condition?"Triệu hồi và quy tắc":status??RuleTag(c);
-            Text(R(32,205,256,26),tag,15,condition?Sun:status!=null?Rose:Mint,Face.Bold,TextAnchor.MiddleLeft,false,12);
+            Text(R(32,205,256,26),tag,15,condition?Sun:status!=null?RoseText:Mint,Face.Bold,TextAnchor.MiddleLeft,false,12);
             Text(R(32,233,ReaderWidth,ReaderHeight),pages.parts[pages.at],pages.size,Ivory,
                 Face.Plain,TextAnchor.UpperLeft,true,0,true);
             if(many)pages.at=G.Page(R(29,441,126,40),pages.at,pages.parts.Count);

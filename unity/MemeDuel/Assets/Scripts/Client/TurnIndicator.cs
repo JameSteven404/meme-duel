@@ -10,6 +10,10 @@ namespace MemeDuel
         // On LAN, both fields are already rotated into the local player's view.
         static string OwnerLabel(int owner)=>owner==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ";
         static Color OwnerInk(int owner)=>owner==0?Mint:C(0xff7297);
+        // IMGUI glyphs render darker than matching solid panels in linear color
+        // space. Keep the rose team accent, but use a lighter tint for small text.
+        static readonly Color RoseText=C(0xffc0d0);
+        static Color OwnerText(int owner)=>owner==0?Mint:RoseText;
         static readonly Rect OwnerArea=R(605,76,390,46);
         static void VerticalPointer(float x,float y,bool down,Color color,float size,float weight)
         {
@@ -21,6 +25,11 @@ namespace MemeDuel
         {
             if(Board==null||Board.Over||Event.current.type!=EventType.Repaint)return;
             var r=OwnerArea;
+            if(ChainOpen&&human&&!stage.Busy){
+                Border(r,C(0x201e25),Sun,10,2);
+                Mid(Inset(r,5),"Đến lượt bạn đáp trả",23,Sun,Face.Bold,16);
+                return;
+            }
             bool mine=Board.active==0;
             var ink=OwnerInk(Board.active);
             Box(R(r.x-4,r.y-3,r.width+8,r.height+7),Ink,12);
@@ -33,7 +42,7 @@ namespace MemeDuel
         }
         void TurnPointer()
         {
-            if(Board==null||Board.Over||Event.current.type!=EventType.Repaint||stage.Busy)return;
+            if(Board==null||Board.Over||Event.current.type!=EventType.Repaint||stage.Busy||ChainOpen)return;
             // The open seam between the two shared zones belongs to neither player.
             bool mine=Board.active==0;
             float d=mine?1:-1;

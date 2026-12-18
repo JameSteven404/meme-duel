@@ -17,6 +17,7 @@ namespace MemeDuel
             if(stage.FullOverlay){stage.DrawPrints();CutsceneKeys(stage.Responding?Sky:Sun);return;}
             if(stage.Spotlight){stage.DrawPrints();SummonCaption();return;}
             if(showResult){ResultView();return;}
+            if(!WithoutPanels&&!isReview)QuietPerimeter();
             PointAtCard(-2);
             RefreshChoices();
             bool was=Block;
@@ -68,6 +69,26 @@ namespace MemeDuel
             if(!was && !covered && Inside && Event.current.type==EventType.MouseDown && Event.current.button==1 && overlay==Overlay.None){
                 if(cardUnderPointer>=0)Inspect(cardUnderPointer);else if(choosingTarget)StopTargeting();else GUIReset();
                 Event.current.Use();
+            }
+        }
+        // Lower contrast on animated scenery outside the playing surface.
+        // Keep the card art, attack target, HUD and full-field view intact.
+        void QuietPerimeter()
+        {
+            if(Event.current.type!=EventType.Repaint)return;
+            float strength=profile.reduced?.62f:.34f;
+            var shade=C(0x030a20,strength);
+            Box(R(0,0,1600,114),shade);
+            Box(R(0,770,1600,130),shade);
+            Box(R(0,114,296,656),shade);
+            Box(R(1304,114,296,656),shade);
+            // Feather the inside edge where the decorative frame meets the mat.
+            for(int i=0;i<5;i++){
+                var edge=C(0x030a20,strength*(5-i)/6);
+                Box(R(296+4*i,114,4,656),edge);
+                Box(R(1300-4*i,114,4,656),edge);
+                Box(R(316,114+3*i,968,3),edge);
+                Box(R(316,767-3*i,968,3),edge);
             }
         }
         // The change belongs inside its LP meter. The previous floating callout
@@ -123,7 +144,7 @@ namespace MemeDuel
             Box(R(cx-16,frame.yMax-8,32,7),ink);
             if(seat==0&&profile.badge>0&&Won(profile.badge-1))Picture(R(x+9,y+4,31,31),Award(profile.badge-1));
             else Picture(R(x+13,y+9,23,23),Tile("mark"));
-            Text(R(x+42,y+6,112-trim,28),seat==0?(isReview?"BÊN BẠN":"BẠN"):"ĐỐI THỦ",14,team,Face.Bold);
+            Text(R(x+42,y+6,112-trim,28),seat==0?(isReview?"BÊN BẠN":"BẠN"):"ĐỐI THỦ",15,OwnerText(seat),Face.Bold);
             if(lit){
                 string text=(change>0?"+":"−")+Math.Abs(change);
                 Box(R(x+12,y+34,117-trim,34),Alpha(light,.15f*beat),7);
@@ -196,7 +217,7 @@ namespace MemeDuel
                 int i=k==n?hover:k;
                 if(i<0||k<n&&i==hover||stage.HideDraw(0,i)||HiddenByDrag(i))continue;
                 bool selected=selectedZone==Zone.Hand&&selectedIndex==i;
-                bool cost=picked>=0&&Paying(Board.actions[picked],Zone.Hand,i);
+                bool cost=ShowDestinations&&picked>=0&&Paying(Board.actions[picked],Zone.Hand,i);
                 bool aim=ShowDestinations&&AimAt(Zone.Hand,0,i)>=0||cost;
                 bool legal=!choosingTarget&&Usable(Zone.Hand,i);
                 bool raised=i==hover||selected;
@@ -265,7 +286,7 @@ namespace MemeDuel
                 bool home=s.side==0;
                 int guide=ShowDestinations?AimAt(s.zone,s.side,s.zone==Zone.Grave?-1:s.index):-1;
                 if(isHint&&!choosingTarget&&guide!=picked)guide=-1;
-                bool paying=picked>=0&&home&&Paying(Board.actions[picked],s.zone,s.index);
+                bool paying=ShowDestinations&&picked>=0&&home&&Paying(Board.actions[picked],s.zone,s.index);
                 bool can=guide>=0||!choosingTarget&&home&&Usable(s.zone,s.index);
                 bool over=!stage.PileMoving(s)&&Hot(hit)&&(!hasChoice||Mouse.x>289);
                 bool chosen=selectedZone==s.zone&&selectedIndex==s.index&&selectedSide==s.side;
@@ -287,18 +308,18 @@ namespace MemeDuel
                 }
                 if(s.zone==Zone.Unit && s.occupied){
                     var u=p.units[s.index];
-                    var bar=R(r.center.x-50,r.yMax-15,100,24);
+                    var bar=R(r.center.x-52,r.yMax-16,104,26);
                     Box(bar,Ink,5);
                     if(u.id>=0&&!u.hidden){
                         string def=db.cards[u.id].style=="link"?"L"+db.cards[u.id].level:u.def.ToString();
-                        Mid(R(bar.x,bar.y,46,24),u.atk.ToString(),18,u.guard?Pale:Sun,Face.Count,12);
-                        Box(R(bar.x+49,bar.y+5,1,14),Thin);
-                        Mid(R(bar.x+51,bar.y,48,24),def,18,u.guard?Sky:Pale,Face.Count,12);
-                    }else Mid(bar,"THỦ  •  ÚP",12,Pale);
+                        Mid(R(bar.x,bar.y,50,26),u.atk.ToString(),20,u.guard?Mute:Sun,Face.Count,12);
+                        Box(R(bar.x+51,bar.y+5,1,16),Thin);
+                        Mid(R(bar.x+53,bar.y,50,26),def,20,u.guard?Sky:Mute,Face.Count,12);
+                    }else Mid(bar,"THỦ  •  ÚP",14,Ivory);
                     var tag=u.muted?"KHÓA":u.frozen?"GIỮ":u.shield?"KHIÊN":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
                     if(tag!=""){
-                        Box(R(r.center.x-31,r.y-8,62,20),Ink,4);
-                        Mid(R(r.center.x-31,r.y-8,62,20),tag,11,u.muted?Rose:Ivory);
+                        Box(R(r.center.x-36,r.y-8,72,22),Ink,4);
+                        Mid(R(r.center.x-36,r.y-8,72,22),tag,13,u.muted?RoseText:Ivory);
                     }
                 }else if(s.zone==Zone.Back&&s.occupied&&!s.concealed&&s.id>=0&&db.cards[s.id].scale>0){
                     int scale=db.cards[s.id].scale;

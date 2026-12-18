@@ -148,11 +148,13 @@ namespace MemeDuel
             if(!d.pairByMonster&&a.via>=0&&IsHandSpell(d.owner,a))
                 return db.Name(packet.source[index])+"  #"+(a.from+1);
             if(Aim(index)==Target.Empty){
+                if(a.verb=="summon"&&a.material!=0)return DuelLanguage.Display(CommandNote(index));
                 var source=db.cards[packet.source[index]];
                 string side=a.guard?(a.verb=="summon"?"Úp • Thủ":"Ngửa • Thủ"):"Ngửa • Công";
                 return DuelLanguage.Display(side)+(a.guard?"   DEF "+source.def:"   ATK "+source.atk);
             }
-            if(a.verb=="set"||a.verb=="scale")return DuelLanguage.Display(TargetText(index));
+            if(a.verb=="set"||a.verb=="scale"||Aim(index)==Target.Hand)return DuelLanguage.Display(TargetText(index));
+            if(DestroysAlly(index))return DuelLanguage.Exact("Phá quái của bạn")+" · "+db.Name(Board.sides[0].units[a.to].id);
             return DuelLanguage.Display(CommandNote(index));
         }
         void DropMenu()

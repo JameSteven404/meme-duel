@@ -79,14 +79,14 @@ namespace MemeDuel
         bool HistoryCard(Rect area,ChainLink link,int number,string control)
         {
             bool visible=(uint)link.id<(uint)db.cards.Length;
-            Color accent=OwnerInk(link.side);
+            Color accent=OwnerText(link.side);
             if(visible&&Hot(area))Box(Inset(area,2),C(0x203760),8);
             var badge=R(area.x+12,area.y+27,48,42);
             Border(badge,Ink,accent,8);
             Mid(badge,"#"+number,18,accent,Face.Bold,13);
             prints.DrawFace(R(area.x+74,area.y+8,50,80),visible?link.id:-1,4);
             Text(R(area.x+139,area.y+7,area.width-173,25),link.side==0?"Bạn":"Đối thủ",
-                15,accent,Face.Bold,TextAnchor.MiddleLeft,false,12);
+                17,accent,Face.Bold,TextAnchor.MiddleLeft,false,12);
             Text(R(area.x+139,area.y+31,area.width-173,58),visible?db.Name(link.id):"Lá úp",
                 18,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,visible);
             if(!visible)return false;
@@ -103,7 +103,7 @@ namespace MemeDuel
             switch(outcome)
             {
                 case "applied":label="Đã áp dụng";tint=Mint;break;
-                case "negated":label="Bị chặn";tint=Rose;break;
+                case "negated":label="Bị chặn";tint=RoseText;break;
                 case "lost":label="Mất mục tiêu";tint=Sun;break;
                 case "ended":label="Ván đấu đã kết thúc";tint=Pale;break;
                 default:label="—";tint=Pale;break;

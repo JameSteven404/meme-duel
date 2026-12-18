@@ -104,7 +104,7 @@ namespace MemeDuel
             }
             if(!playableCard)return "Không còn nước ra bài. Chuyển pha để đi tiếp.";
             if(Board.turn==1&&Board.sides[0].normal>0)return "Lượt đầu chưa được tấn công. Hãy gọi quái hoặc úp bẫy.";
-            return "Bấm lá rồi chọn lệnh ngay phía trên. Bạn cũng có thể kéo thả.";
+            return "Bấm lá rồi chọn lệnh bên phải. Bạn cũng có thể kéo thả.";
         }
         bool showFieldTip;
         bool TipsExpanded=>showFieldTip||Board.pendulum||Board.phase=="discard";
@@ -130,20 +130,34 @@ namespace MemeDuel
             Para(R(35,182,250,119),StepAdvice(),18,Pale,Face.Plain,15);
             if(Button(R(18,339,284,46),"Cách chơi",null,true,17))Pop(Overlay.Help);
         }
+        const float PhaseTop=342;
         void PhaseButtons()
         {
             const float x=RailX,w=RailW;
-            var tint=ChainOpen&&human?Sun:OwnerInk(Board.active);
-            Border(R(x,367,w,77),C(0x080f2b,.98f),Thin,12);
-            Text(R(x+15,373,w-29,24),"LƯỢT "+Board.turn+"    /    "+(Board.active==0?"BẠN":"ĐỐI THỦ"),15,tint,Face.Bold);
-            Text(R(x+14,396,w-28,35),ChainOpen?(human&&activations.Count>0?"Bạn có thể đáp trả":"Đang nối chuỗi"):Phase(Board.phase),24,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,16);
-            int at=Board.phase=="main"?0:Board.phase=="battle"?1:Board.phase=="encore"?2:3;
-            for(int j=0;j<4;j++)Box(R(x+14+65*j,433,60,4),j<=at?tint:Thin,2);
+            // Dim scenery behind the rail while there is a decision to read.
+            if(canPlay&&(hasChoice||ChainOpen||activations.Count>0))
+                Box(R(x-8,PhaseTop-8,w+16,554),C(0x02091e,.73f),14);
+            var tint=OwnerText(Board.active);
+            var header=R(x,PhaseTop,w,74);
+            Border(header,Panel,Thin,12);
+            if(ChainOpen){
+                var last=Board.chain[Board.chain.Length-1];
+                string label=DuelLanguage.Display("LƯỢT "+Board.turn+"    /    "+(Board.active==0?"BẠN":"ĐỐI THỦ"));
+                Text(R(x+12,PhaseTop+3,w-24,24),label,16,tint,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
+                string info=Board.chain.Length==1?OpeningAction():
+                    DuelLanguage.Exact("Xử lý trước")+"  #"+Board.chain.Length+"  ·  "+db.Name(last.id);
+                SummaryText(R(x+12,PhaseTop+26,w-24,44),info,17,Ivory,Face.Bold,14);
+            }else{
+                Text(R(x+14,PhaseTop+5,w-28,25),"LƯỢT "+Board.turn+"    /    "+(Board.active==0?"BẠN":"ĐỐI THỦ"),16,tint,Face.Bold);
+                Text(R(x+13,PhaseTop+26,w-26,36),Phase(Board.phase),24,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,16);
+                int at=Board.phase=="main"?0:Board.phase=="battle"?1:Board.phase=="encore"?2:3;
+                for(int j=0;j<4;j++)Box(R(x+14+65*j,PhaseTop+64,60,4),j<=at?tint:Thin,2);
+            }
             if(canPlay&&isHint&&picked>=0)DrawSuggestion();
             else if(canPlay&&choosingTarget)DrawTargetChoices();
-            else if(CommandsInRail){ /* Keep the dock free of overlapping controls. */ }
+            else if(HasCommands){ /* Draw after the card reader. */ }
             else if(canPlay&&ChainOpen)ActivationList(true);
-            else if(canPlay&&hasChoice)ExplainSelection();
+            else if(canPlay&&hasChoice)RailInfo("Chưa thể ra bài",Unavailable(),Sun);
             else if(canPlay&&activations.Count>0)ActivationList(false);
             else if(Board.phase=="discard"&&human)
                 RailInfo("Dọn tay","Bỏ "+Math.Max(1,Board.sides[0].hand.Length-6)+" lá",Sun);
@@ -157,6 +171,7 @@ namespace MemeDuel
                 Mid(R(x+8,461,w-16,49),msg,17,remaining>0?Mint:Pale,Face.Bold,13);
             }
             if(page!=Place.Arena||Board!=choicesOf)return;
+            if(canPlay&&ChainOpen&&!choosingTarget&&!isHint&&ChainDetailButton())return;
             if(human&&!choosingTarget&&!isHint){
                 int go=Verb("battle"),end=Verb("end");
                 if(go<0)go=Verb("encore");
@@ -173,19 +188,30 @@ namespace MemeDuel
             if(Button(R(x,831,138,46),"Bộ phụ",Usable(Zone.Extra,-1)&&!choosingTarget?Mint:(Color?)null,true,16))OpenPile(0,Zone.Extra);
             if(Button(R(x+147,831,138,46),"Khu loại",null,true,16))OpenPile(0,Zone.Out);
         }
+        static string ResolutionOrder(int count,bool compact=false)
+        {
+            if(count<=1)return "#1";
+            if(count==2)return "#2 → #1";
+            if(count==3)return "#3 → #2 → #1";
+            if(compact)return "#"+count+" → … → #1";
+            if(count==4)return "#4 → #3 → #2 → #1";
+            return "#"+count+" → #"+(count-1)+" → #"+(count-2)+" → "+(count==5?"#2":"…")+" → #1";
+        }
         bool PhaseButton(int index,bool hasEnd)
         {
             string label=VerbLabel(index);
-            if(!profile.coach||!canPlay||hasEnd||!ChainOpen||Board.actions[index].verb!="pass")
+            if(!canPlay||hasEnd||!ChainOpen||Board.actions[index].verb!="pass")
                 return Button(R(RailX,hasEnd?652:709,RailW,46),label,ChainOpen||hasChoice?(Color?)null:Mint,canPlay,17,true);
             // Passing closes this window and resolves the chain. Keep the same
             // legal action and click target whether one or several links exist.
             var r=R(RailX,705,RailW,56);
             bool over=Hot(r);
             Border(r,over?Card:Panel,over?Ivory:Sky,9,2);
-            Text(R(r.x+13,r.y+2,r.width-46,28),label,18,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
+            Text(R(r.x+13,r.y+2,r.width-46,28),label,20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
             Chevron(new Vector2(r.xMax-20,r.y+16),1,Sky,6);
-            string consequence=Board.chain.Length==1?"GIẢI CHUỖI":"Mắt xích cuối được xử lý trước";
+            int n=Board.chain.Length;
+            string order=n==1?"":"   "+ResolutionOrder(n,true);
+            string consequence=DuelLanguage.Exact("Giải chuỗi ngay")+order;
             Text(R(r.x+13,r.y+29,r.width-22,23),consequence,15,Sky,Face.Plain,TextAnchor.MiddleLeft,false,11);
             return Hit(r,label);
         }
@@ -196,58 +222,54 @@ namespace MemeDuel
             Text(R(x+15,465,w-30,35),title,19,accent,Face.Bold,TextAnchor.MiddleLeft,false,14);
             Para(R(x+15,510,w-30,111),desc,17,Ivory,Face.Plain,14);
         }
-        void ExplainSelection()
+        bool ChainDetailButton()
         {
-            if(picked<0){
-                RailInfo("Chưa thể ra bài",Unavailable(),Sun);
-                return;
-            }
-            if(methods.Count==1&&Board.actions[picked].verb=="set"){
-                RailInfo("Chỉ có thể úp",db.cards[selectedId].kind=="trap"?"Bạn có thể lật bẫy khi đủ điều kiện.":"Bấm để tự xếp. Kéo lá hoặc kéo nút lệnh nếu muốn chọn ô.",Mint);
-            }else if(NeedsPayment(Board.actions[picked])){
-                RailInfo("Cần nguyên liệu",Cost(picked),Sun);
-                if(selectedId!=packet.source[picked])Text(R(RailX+16,578,RailW-32,43),db.Name(packet.source[picked]),17,Mint,Face.Bold,TextAnchor.MiddleLeft,true,14);
-            }else if(profile.coach)RailInfo("Chọn lệnh cạnh lá",
-                RoutinePosition(picked)?"Bấm để tự xếp. Kéo lá hoặc kéo nút lệnh nếu muốn chọn ô.":
-                "Bấm lệnh cạnh lá. Chuột phải để đọc kỹ.",Mint);
+            var detail=R(RailX,648,RailW,50);
+            Border(detail,Hot(detail)?Card:Panel,Thin,9);
+            Text(R(detail.x+13,detail.y,detail.width-97,detail.height),"Thứ tự xử lý",18,Sky,Face.Bold,TextAnchor.MiddleLeft,false,13);
+            Right(R(detail.xMax-110,detail.y,91,detail.height),"#"+Board.chain.Length+"  ›",18,Ivory);
+            if(!Hit(detail,"chain/details"))return false;
+            OpenChain();return true;
+        }
+        void EffectExcerpt(Rect box,int id,int action)
+        {
+            // One decision, one immediately visible effect. The full rules
+            // remain in the left reader, including optional follow-up clauses.
+            if(id<0)return;
+            string effect=Board.actions[action].verb=="detach"?CommandNote(action):db.cards[id].text;
+            SummaryText(R(box.x+13,box.y+129,box.width-26,80),effect,17,Ivory);
         }
         void ActivationList(bool response)
         {
-            const float x=RailX,w=RailW;
             const int rows=2;
             int pages=Math.Max(1,(activations.Count+rows-1)/rows);
             var key=response?Sun:Mint;
-            var panel=R(x,455,w,response?242:activations.Count>1?184:118);
-            Border(panel,C(0x07122e,.985f),key,11,1);
+            var panel=CommandArea;
+            Border(panel,C(0x07122e),key,11);
             readyPage=Scroll(panel,readyPage,pages);
-            Text(R(x+13,461,w-(pages>1?142:56),32),response?"ĐÁP TRẢ NGAY":"CÓ THỂ KÍCH HOẠT",15,key,Face.Bold,TextAnchor.MiddleLeft,false,12);
-            if(pages>1)readyPage=G.Page(R(x+w-123,460,116,34),readyPage,pages);
-            else Right(R(x+w-48,461,34,31),activations.Count.ToString(),20,key,Face.Count);
-            if(response){
-                float split=activations.Count>1?630:568;
-                Box(R(x+12,split,w-24,1),Thin);
-                Text(R(x+14,split+5,w-28,panel.yMax-split-11),OpeningAction(),16,
-                    Ivory,Face.Plain,TextAnchor.MiddleLeft,true,12);
-            }
+            var heading=response?"Chọn lá để đáp trả":"Chọn lá để kích hoạt";
+            if(pages>1){
+                readyPage=G.Page(R(panel.xMax-139,panel.y+7,129,36),readyPage,pages);
+            }else Right(R(panel.xMax-48,panel.y+5,34,39),activations.Count.ToString(),20,key,Face.Count);
+            Text(R(panel.x+13,panel.y+4,panel.width-(pages>1?157:56),42),heading,19,key,Face.Bold,TextAnchor.MiddleLeft,true,12);
             for(int j=0;j<rows;j++){
                 int n=readyPage*rows+j;
                 if(n>=activations.Count)break;
                 var card=activations[n];
                 int id=At(card.zone,0,card.index);
                 if(id<0)continue;
-                var row=R(x+9,500+j*65,w-18,59);
-                bool selected=selectedSide==0&&selectedZone==card.zone&&selectedIndex==card.index;
-                Border(row,selected?C(0x214059):Hot(row)?Card:C(0x132044),selected||Hot(row)?key:Thin,7,selected?2:1);
-                prints.DrawFace(R(row.x+8,row.y+6,29,47),id,3);
-                Text(R(row.x+46,row.y+1,row.width-66,33),db.Name(id),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,11);
+                var row=R(panel.x+9,panel.y+49+j*80,panel.width-18,74);
+                Border(row,Hot(row)?C(0x264469):C(0x152c50),Hot(row)?key:C(0x496693),8,Hot(row)?2:1);
+                prints.DrawFace(R(row.x+8,row.y+6,39,62),id,4);
+                SummaryText(R(row.x+56,row.y+1,row.width-78,45),db.Name(id),19,Ivory,Face.Bold,14);
                 string origin=card.zone==Zone.Hand?"Từ tay":"Từ sân";
                 string sub=Board.actions[card.action].verb=="detach"?
                     DuelLanguage.Exact("Tháo 1 nguyên liệu")+" · "+DuelLanguage.Display(UnitLabel(card.index)):
                     DuelLanguage.Exact(origin)+" "+(card.index+1);
                 string fee=LifeCost(card.action);
                 if(fee.Length>0)sub+="  ·  "+DuelLanguage.Display(fee);
-                Text(R(row.x+46,row.y+30,row.width-66,23),sub,14,fee.Length>0?Sun:key,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
-                Chevron(new Vector2(row.xMax-14,row.center.y),1,key,5);
+                Text(R(row.x+56,row.y+44,row.width-76,26),sub,16,fee.Length>0?Sun:key,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
+                Chevron(new Vector2(row.xMax-14,row.center.y),1,key,6);
                 if(Hit(row,"ready/"+n)){
                     SelectCommand(card.zone,card.index,card.action);
                     return;
@@ -255,6 +277,7 @@ namespace MemeDuel
                 if(Hit(row,null,true,1)){Inspect(id);return;}
                 if(Hot(row))PointAtCard(id,card.zone==Zone.Unit?card.index:-1,0);
             }
+            if(activations.Count==1)EffectExcerpt(panel,At(activations[0].zone,0,activations[0].index),activations[0].action);
         }
         void DrawSuggestion()
         {
@@ -269,7 +292,7 @@ namespace MemeDuel
             string fee=LifeCost(picked);
             if(fee.Length>0)note=DuelLanguage.Display(fee)+(note.Length>0?" · "+DuelLanguage.Display(note):"");
             if(!string.IsNullOrEmpty(note))Text(R(x+16,618,w-32,47),note,16,Mint,Face.Bold,TextAnchor.MiddleLeft,true,12);
-            Mid(R(x+12,664,w-24,24),"Enter để xác nhận",14,Pale);
+            Mid(R(x+12,664,w-24,24),NeedsPayment(m)?"Enter để chọn nguyên liệu":"Enter để xác nhận",15,Pale,Face.Bold,12);
             if(Button(R(x+11,693,w-22,48),VerbLabel(picked),Sun,canPlay,17,true))ChooseAction(moveGroup);
         }
         void DrawTargetChoices()
@@ -277,23 +300,23 @@ namespace MemeDuel
             const float x=RailX,w=RailW;
             var list=Targets();
             int pages=(list.Count+2)/3;
-            Border(R(x,456,w,294),Panel,Sun,11);
-            Text(R(x+14,463,w-(pages>1?142:28),35),"Chọn mục tiêu",18,Sun,Face.Bold,TextAnchor.MiddleLeft,false,13);
+            Border(R(x,424,w,327),Panel,Sun,11);
+            Text(R(x+14,432,w-(pages>1?142:28),38),"Chọn mục tiêu",18,Sun,Face.Bold,TextAnchor.MiddleLeft,false,13);
             if(pages>1){
-                targetPage=Scroll(R(x,456,w,294),targetPage,pages);
-                targetPage=G.Page(R(x+w-127,461,119,38),targetPage,pages);
+                targetPage=Scroll(R(x,424,w,327),targetPage,pages);
+                targetPage=G.Page(R(x+w-127,430,119,38),targetPage,pages);
             }
             string fee=LifeCost(picked);
-            if(fee.Length>0)Text(R(x+14,500,w-28,24),fee,16,Sun,Face.Bold);
+            if(fee.Length>0)Text(R(x+14,472,w-28,24),fee,16,Sun,Face.Bold);
             float offset=fee.Length>0?23:0;
-            Text(R(x+14,502+offset,w-28,57-offset),TargetInstruction(),16,Ivory,Face.Plain,TextAnchor.MiddleLeft,true,12);
+            Text(R(x+14,474+offset,w-28,61-offset),TargetInstruction(),17,Ivory,Face.Plain,TextAnchor.MiddleLeft,true,12);
             for(int j=0;j<3;j++){
                 int n=targetPage*3+j;
                 if(n>=list.Count)break;
                 int action=list[n];
-                var row=R(x+10,565+45*j,w-20,39);
+                var row=R(x+10,539+54*j,w-20,48);
                 if(Hot(row))PointAtTarget(action);
-                if(Button(row,TargetText(action),action==picked?(Color?)Sun:null,canPlay,15)){
+                if(Button(row,TargetText(action),action==picked?(Color?)Sun:null,canPlay,17)){
                     Do(action);return;
                 }
             }

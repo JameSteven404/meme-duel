@@ -128,7 +128,7 @@ namespace MemeDuel
             Verify(Board.actions[picked].verb=="fuse"&&!Board.actions[picked].guard,"synchro selection");
             yield return ShowControl(VerbLabel(picked));
             yield return Frames(38);
-            yield return ShowControl("DÙNG NHÓM NÀY");
+            yield return PayByCard(picked);
             yield return Frames(8);
             yield return Follow(stage.Bounds(stage.Find(Zone.Unit,0,2)).center,"MM-E1",12,7);
             yield return WaitForHuman(false);
@@ -218,7 +218,7 @@ namespace MemeDuel
                 yield return ShowControl(VerbLabel(picked),-1,10,4);
                 if(overlay==Overlay.Materials){
                     yield return Frames(68);
-                    yield return ShowControl("DÙNG NHÓM NÀY");yield return Frames(10);
+                    yield return PayByCard(picked);yield return Frames(10);
                 }
                 Verify(Board.rev==rev+1,"story submission "+rev);
                 moves++;

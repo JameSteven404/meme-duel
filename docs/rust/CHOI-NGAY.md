@@ -19,12 +19,23 @@ Mở **Choi-ngay.html** để xem hướng dẫn có hình khi ngoại tuyến.
 1. Ở sảnh, chọn **Hướng dẫn chơi**. Lần đầu, bấm **Swole Doge → Triệu hồi thường** theo mũi tên vàng. Đọc **Kết quả**, bấm **Bước tiếp theo** rồi kéo **Cheems** vào ô sáng. **Thả tay rồi chọn Gọi đặc biệt • Công**. Bạn vừa gọi hai quái trong một lượt.
 2. Chọn **Xem tổng kết → Tập đấu với máy** để giữ bộ vừa học. Bấm **Bắt đầu bài tập** hoặc **Tiếp tục ván tập** nếu đã lưu. Trong ván với máy, nhấn **H** để xem gợi ý, **Enter** để làm theo hoặc tự đi nước khác. **F1** mở luật chơi.
 3. Trong pha Chính, **kéo lá vào ô sáng rồi thả**. Bảng **Chọn cách ra bài** hiện các lệnh hợp lệ. Với quái gọi thường, bạn có thể ngửa công hoặc úp thủ. Nhấn **Esc** hoặc bấm chuột phải để hủy trước khi xác nhận.
-4. Muốn đặt nhanh, **bấm lá rồi bấm lệnh** để game tự xếp ô thông thường. Chỉ cần chọn thêm khi vị trí có tác dụng, có mục tiêu hoặc cần nguyên liệu. Muốn cố định cả lệnh và ô, kéo chính nút lệnh vào ô sáng.
-5. Nhìn **Lượt của bạn** hoặc **Lượt đối thủ** để biết ai đang đi. Khi thấy **Bạn có thể đáp trả**, chọn hiệu ứng hoặc **Không đáp trả** ngay cả trong lượt đối thủ. Trỏ vào lá rồi bấm **Đọc toàn bộ** nếu lời hiệu ứng dài.
+4. Muốn đặt nhanh, **bấm lá rồi chọn lệnh bên phải** để game tự xếp ô thông thường. Chỉ cần chọn thêm khi vị trí có tác dụng, có mục tiêu hoặc cần nguyên liệu. Muốn cố định cả lệnh và ô, kéo chính nút lệnh vào ô sáng.
+5. Nhìn **Lượt của bạn** hoặc **Lượt đối thủ** để biết ai đang đi. Khi thấy **Đến lượt bạn đáp trả**, game đang chờ bạn chọn dùng lá hoặc bỏ qua. Người giữ lượt vẫn hiện ở cột phải. Trỏ vào lá rồi bấm **Đọc toàn bộ** nếu lời hiệu ứng dài.
 6. Nếu đi đầu, sau khi ra bài hãy bấm **Kết thúc lượt**. Từ lượt 2, khi đến lượt bạn, chọn **Vào giao tranh**. Kéo quái thế công đến quái địch. Khi sân bên kia trống quái, kéo đến linh thú dưới thanh LP để đánh trực tiếp. Hạ LP đối thủ từ 8.000 về 0 để thắng.
 7. Sau ván, vào **Ván đã chơi** ở sảnh. Dùng **←** và **→** để xem lại từng nước. Ván LAN không được ghi lại.
 
+## Hiến tế một quái
+
+Nếu trên sân có ba quái và bạn muốn gọi thường một quái cấp 5, hãy bấm lá trên tay rồi chọn **Triệu hồi thường** ở cột phải. Bảng **Chọn quái hiến tế** mở ở **0 / 1**. Bấm quái bạn muốn dùng, kiểm tra tên và vị trí rồi chọn **Hiến tế và gọi**. Hai quái còn lại ở lại sân.
+
+- Bấm **Đọc** để xem lá. Bấm lại quái đã chọn để bỏ chọn. **Quay lại** hủy trước khi trả phí.
+- Nếu cần hai quái, bạn phải tự chọn cả hai. **1 / 2** nghĩa là vẫn thiếu một quái. Nếu đã kéo đến ô có quái, game chỉ cho chọn cách trả phí hợp lệ với ô đó.
+- Với một số kiểu triệu hồi, **Chọn ô trên sân** đưa bạn về bàn. Bấm một ô sáng để chốt nước.
+- Khi có nhiều bản phép Nghi lễ hoặc Dung hợp, hãy chọn đúng bản ở tay hay trên sân. Nếu thấy **Nguyên liệu 1 / 1 · Phép 0 / 1**, bạn đã đủ quái và còn thiếu một bản phép. Phép được dùng trước. Quái nguyên liệu chỉ rời chỗ khi phép giải thành công.
+
 ## Đọc chuỗi ba mắt xích
+
+Bấm **Thứ tự xử lý** để xem các lá sẽ được xét theo thứ tự nào. Bấm tên lá ở cột phải để xem lệnh và phí. Chọn **Không đáp trả** sẽ chốt chuỗi ngay.
 
 1. **LẬP CHUỖI 1 → 2 → 3.** Mỗi lần đáp trả thêm một mắt xích. Chọn **Không đáp trả** một lần là đủ để **CHỐT CHUỖI**. Hết cách đáp, game tự chốt.
 2. **GIẢI QUYẾT 3 → 2 → 1.** Game xét lá cuối trước. Nếu lá 3 vô hiệu bẫy 2, quái bạn gọi ở bước 1 vẫn vào sân.
@@ -42,6 +53,8 @@ Từ sảnh, vào **Xem triệu hồi → Giao tranh và đáp trả** hoặc **
 - Khi đấu với máy, **Tạm dừng → Xem bộ của bạn** hiện bộ chính và bộ phụ lúc vào trận, không theo thứ tự rút.
 
 ## Điều chỉnh cho dễ chơi
+
+Để tắt rung và rút ngắn hoạt ảnh ngay khi đấu với máy, chọn **Tạm dừng → Giảm chuyển động**. Trong ván với bạn, mở **Phòng LAN** hoặc **Internet** rồi bật **Giảm chuyển động**. Lựa chọn chỉ thay đổi màn hình của bạn và được lưu cho các ván sau.
 
 Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy, bạn cũng có thể vào **Tạm dừng → Cài đặt**.
 

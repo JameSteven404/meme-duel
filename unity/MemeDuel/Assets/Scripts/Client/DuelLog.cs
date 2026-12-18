@@ -43,7 +43,7 @@ namespace MemeDuel
                 bool hasChain=chain&&entry.resolution?.Length>0;
                 bool hasMaterials=!chain&&entry.paid?.Length>0;
                 bool inspectable=!chain&&entry.id>=0;
-                var tone=chain?Sky:entry.side<0?Sun:Team(entry.side);
+                var tone=chain?Sky:entry.side<0?Sun:OwnerText(entry.side);
                 Box(r,(inspectable||hasChain)&&Hot(r)?C(0x203760):n%2==0?Card:Night,8);
                 Box(R(r.x,y+6,4,52),tone,2);
                 Text(R(280,y+3,155,29),chain?"Chuỗi":entry.side==LinkEvent?RoomText("LAN"):entry.side==TieEvent?"Hòa":entry.side==0?"Bạn":"Đối thủ",17,tone,Face.Bold,TextAnchor.MiddleLeft,false,12);
@@ -77,7 +77,7 @@ namespace MemeDuel
             var costs=entry.paid;
             Sheet(R(227,92,1146,716),"Nguyên liệu đã dùng");
             if(overlay!=Overlay.Log||logFocus<0)return;
-            var tone=OwnerInk(entry.side);
+            var tone=OwnerText(entry.side);
             var r=R(277,209,226,362);
             prints.DrawFace(r,entry.id,11);
             if(Hit(r,"log-summon")){Inspect(entry.id);return;}

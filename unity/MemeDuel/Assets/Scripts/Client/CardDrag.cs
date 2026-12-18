@@ -29,6 +29,9 @@ namespace MemeDuel
         int payDestination=-1;
         // QA sends the same pointer transitions through IMGUI as a mouse.
         CardPointer cardProbe;
+        bool probeRepeat;
+        Overlay firstPressOverlay;
+        bool firstPressOnDrop;
         bool Carrying=>carry!=null&&carry.moving;
         bool WaitingForPayment=>payBoard!=null&&Board==payBoard&&payDestination>=0;
         static readonly Rect ActivateHere=R(705,366,190,79);
@@ -51,6 +54,25 @@ namespace MemeDuel
             if(isAudit&&cardProbe!=CardPointer.None){cardProbe=CardPointer.None;return;}
             var e=Event.current;
             if(e.type!=EventType.Ignore&&e.type!=EventType.Repaint)e.Use();
+        }
+        // A second mouse-down must not confirm a payment underneath the reader,
+        // pass after closing the chain, or execute a command replacing a card.
+        // Keep rapid toggles and paging within the same sheet working.
+        void GuardRepeatedPress()
+        {
+            if(page!=Place.Arena&&page!=Place.Guided)return;
+            bool test=isAudit&&Probe.HasValue;
+            if(CardEvent!=CardPointer.Press&&!(test&&ProbeClick&&Event.current.type==EventType.Repaint))return;
+            bool repeat=test?probeRepeat:Event.current.clickCount>1;
+            if(!repeat){
+                firstPressOverlay=overlay;
+                firstPressOnDrop=pendingDrop!=null;
+                return;
+            }
+            bool changed=overlay!=firstPressOverlay||firstPressOnDrop!=(pendingDrop!=null);
+            bool command=page==Place.Arena&&overlay==Overlay.None&&pendingDrop==null&&
+                (HasCommands||choosingTarget)&&CommandArea.Contains(Mouse);
+            if(changed||command)ConsumeCardEvent();
         }
         bool HoldCard(Rect rect,Zone zone,int side,int index,int id,bool pile=false,bool command=false,int method=-1)
         {
@@ -187,7 +209,9 @@ namespace MemeDuel
                 return;
             }
             carry=null;raisedIndex=-1;
-            if(!c.command&&(Placement(action)||LifeCost(action).Length>0)){
+            bool spendsLife=LifeCost(action).Length>0;
+            bool paysCost=page==Place.Arena&&(spendsLife||Aim(action)==Target.Hand||DestroysAlly(action));
+            if(paysCost||!c.command&&(Placement(action)||spendsLife)){
                 AskDrop(c,action);return;
             }
             ResolveDrop(c,action);

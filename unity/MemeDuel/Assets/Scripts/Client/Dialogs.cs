@@ -48,6 +48,19 @@ namespace MemeDuel
             Box(R(r.x+31,r.y+87,r.width-62,1),Thin);
             if(close&&Button(R(r.xMax-74,r.y+22,45,42),"×",null,true,23))ClosePopup();
         }
+        bool MotionSwitch(Rect area)
+        {
+            Border(area,Hot(area)?Card:Night,profile.reduced?Mint:Thin,9,2);
+            var state=R(area.xMax-79,area.center.y-18,67,36);
+            Text(R(area.x+12,area.y,area.width-97,area.height),"Giảm chuyển động",17,Ivory,
+                Face.Bold,TextAnchor.MiddleLeft,true,13);
+            Box(state,profile.reduced?Mint:Card,7);
+            Mid(state,profile.reduced?"Bật":"Tắt",16,profile.reduced?Ink:Ivory,Face.Bold,12);
+            if(!Hit(area,"Giảm chuyển động"))return false;
+            profile.reduced=!profile.reduced;
+            Apply();SaveProfile();
+            return true;
+        }
         void Popup()
         {
             Box(R(0,0,1600,900),C(0x000417,.73f));
@@ -80,7 +93,8 @@ namespace MemeDuel
                     Sheet(R(501,101,598,710),"TẠM DỪNG");
                     if(Button(R(548,219,503,62),"TIẾP TỤC",Mint,true,22,true))ClosePopup();
                     if(Button(R(548,299,503,58),"Cách chơi"))Pop(Overlay.Help);
-                    if(Button(R(548,374,503,58),"Cài đặt"))Pop(Overlay.Options);
+                    if(Button(R(548,374,156,58),"Cài đặt"))Pop(Overlay.Options);
+                    if(MotionSwitch(R(717,374,334,58)))return;
                     if(Button(R(548,449,247,58),"Nhật ký trận đấu",null,true,16))OpenLog();
                     if(Button(R(805,449,246,58),"Xem bộ của bạn",null,StartingList!=null,16))ViewStartingList();
                     if(Button(R(548,524,503,58),"Xem khu loại đối thủ"))OpenPile(1,Zone.Out);
@@ -174,7 +188,7 @@ namespace MemeDuel
             "Kéo lá tới ô muốn đặt rồi thả. Chọn công, thủ, úp hoặc kích hoạt trong các lệnh hiện ra. Nhấn Esc để hủy. Bạn cũng có thể bấm lá rồi bấm lệnh để tự xếp, hoặc kéo thẳng nút lệnh tới ô muốn đặt.\n\nQuái ở hàng trước, phép và bẫy ở hàng sau. Thường bạn cần hiến tế 1 quái để gọi quái cấp 5–6 và 2 quái để gọi quái từ cấp 7 trở lên. Bẫy chưa dùng được trong lượt vừa úp.",
             "Từ lượt 2, chọn “Vào giao tranh”. Bấm quái ở thế công, chọn “Tấn công” rồi bấm quái địch. Bạn cũng có thể kéo quái đến mục tiêu. Nếu đối thủ không có quái, kéo đến linh thú của họ để đánh trực tiếp.\n\nCông ở bên trái, thủ ở bên phải. So công với công nếu cả hai ở thế công. Nếu quái địch nằm ngang, so công của bạn với thủ của nó. Sau đó có thể chọn “Sang Chính 2”.",
             "Tia chớp xanh đánh dấu lá có thể kích hoạt. Chọn lá trong danh sách bên phải hoặc bấm trực tiếp vào lá, rồi chọn lệnh. Khi được hỏi, bạn có thể chọn “Không đáp trả” để bỏ qua.\n\nKhi bạn đáp trả trong lượt đối thủ, họ vẫn giữ lượt. Bạn trả phí trước và không được hoàn phí nếu hiệu ứng bị chặn. Chuỗi được xử lý từ mắt xích cuối về đầu.",
-            "Mở Bộ phụ, chọn lá sáng rồi duyệt từng nhóm nguyên liệu. Đồng bộ cần đúng một Tuner và tổng cấp khớp. Xyz thường chồng quái cùng cấp. Link vào ô chung hoặc ô có mũi tên trỏ tới.\n\nDung hợp có thể dùng quái ngửa hoặc dùng cả tay qua phép Dung hợp. Xem Điều kiện trong phần chi tiết của từng lá.",
+            "Mở Bộ phụ, chọn lá sáng, bấm lệnh bên phải rồi bấm từng nguyên liệu. Bấm lại để bỏ chọn. Xem kỹ chi phí trước khi xác nhận. Đồng bộ cần đúng một Tuner và tổng cấp khớp. Xyz thường chồng quái cùng cấp. Link vào ô chung hoặc ô có mũi tên trỏ tới.\n\nDung hợp có thể dùng quái ngửa hoặc dùng cả tay qua phép Dung hợp. Xem Điều kiện trong phần chi tiết của từng lá.",
             "Nghi lễ dùng phép, quái đích và nguyên liệu trên tay hoặc trên sân. Đặt hai thang con lắc ở hai mép hàng hỗ trợ để gọi quái có cấp nằm giữa hai thang.\n\nĐủ sáu mã Phong Ấn khác nhau trên tay và trên sân ngửa của bạn thì thắng ngay. Nếu cuối lượt có quá 6 lá, bạn chọn lá bỏ xuống mộ cho tới khi còn 6.",
             "Hai lá tính là cùng chủ đề nếu trùng chủ đề, cùng hệ hoặc có chung một nhãn nhóm. Hệ Trung lập không tự nối các lá. Khi cần khác hệ, hãy so hai hệ chính.\n\nTrong Kho bài, bấm Phóng to rồi chọn Lá phối hợp. Hãy kiểm tra thêm cấp, vị trí và điều kiện trên từng lá. Bấm vào ảnh lớn để xem mặt sau.",
             "Bấm phải vào một lá để đọc lớn. Dùng phím 1–9 chọn lá trên tay, H gợi ý, Enter xác nhận và Esc quay lại. Phím cách bỏ qua màn triệu hồi, F11 đổi toàn màn hình.\n\nTự do và cốt truyện có hai bản lưu riêng. Ở phòng LAN, máy chủ xử lý nước đi. Mất mạng thì cả hai cứ giữ phòng mở để nối lại trong 45 giây. Ván LAN không lưu khi rời phòng."

@@ -61,6 +61,7 @@ namespace MemeDuel
         {
             if(picked<0)return "";
             var a=Board.actions[picked];
+            if(DestroysAlly(picked))return "Chọn quái của bạn để phá";
             if(a.verb=="scale")return "Chọn mép trái hoặc phải để đặt thang.";
             return Aim(picked) switch{
                 Target.Empty=>"Chọn một trong các ô sáng. Vị trí có thể ảnh hưởng đến đồng đội.",
@@ -80,13 +81,38 @@ namespace MemeDuel
                 "Deny" or "Revenge"=>"Trả 600 LP","Silence" or "Exile"=>"Trả 800 LP",_=>""
             };
         }
+        bool DestroysAlly(int index)=>Aim(index)==Target.Unit&&packet.source[index]>=0&&
+            db.cards[packet.source[index]].aim=="AllyCost";
+        string ReplyNote(int index)
+        {
+            // A quick spell responding to an attack automatically targets the
+            // attacker or the defender. There will be no second target picker.
+            var first=Board.chain[0];
+            int source=packet.source[index];
+            if(first.verb=="attack"&&source>=0&&db.cards[source].kind=="spell"){
+                bool defend=db.cards[source].aim=="Friend";
+                int side=defend?1-first.side:first.side;
+                int slot=defend?first.to:first.from;
+                if((uint)slot<Board.sides[side].units.Length){
+                    var unit=Board.sides[side].units[slot];
+                    if(unit.id>=0&&!unit.hidden)return "→  "+DuelLanguage.Display(UnitLabel(slot))+"  ·  "+db.Name(unit.id);
+                }
+            }
+            return "Đáp lại #"+Board.chain.Length;
+        }
         string CommandNote(int index)
         {
             var a=Board.actions[index];
             string lp=LifeCost(index);
             if(lp.Length>0)return lp;
+            if(ChainOpen&&(a.verb=="trigger"||a.verb=="hand"))return ReplyNote(index);
+            if(DestroysAlly(index))return "Phá quái của bạn";
+            if(a.verb=="summon"&&a.material!=0)
+                return (a.material&(a.material-1))==0?"Chọn 1 quái hiến tế":"Chọn 2 quái hiến tế";
+            if(a.verb=="special"&&a.a>=0)return "Chọn lá để loại";
+            if(a.verb=="discard")return "Bỏ "+Math.Max(1,Board.sides[0].hand.Length-6)+" lá";
             if(a.via>=0){
-                if(ViaSelected(a))return db.Name(packet.source[index])+"  #"+(a.from+1);
+                if(ViaSelected(a))return "#"+(a.from+1)+"  "+db.Name(packet.source[index]);
                 return "Chọn nguyên liệu";
             }
             if(NeedsPayment(a))return "Chọn nguyên liệu";
@@ -114,111 +140,65 @@ namespace MemeDuel
             return ViaSelected(a)?VerbLabel(index)+" / "+db.Name(packet.source[index])+" #"+(a.from+1):VerbLabel(index);
         }
         int CommandsPerPage=>methods.Count>2&&selectedId>=0&&db.cards[selectedId].kind=="spell"?2:3;
-        Board layoutBoard;
-        Rect menuRect;
-        float pointerX,commandSlot;
-        int firstCommand,visibleCommands;
-        bool dockCommands;
-        // Cache the resting geometry for this selection. Re-evaluating while
-        // a face lifts on hover can otherwise move a button under the cursor.
-        void LocateCommands()
-        {
-            if(!HasCommands||layoutBoard==Board)return;
-            layoutBoard=Board;
-            menuRect=CommandBounds(out pointerX,out firstCommand,out visibleCommands,out commandSlot);
-            dockCommands=false;
-            if(!CoversCard(menuRect))return;
-            // Slide along the same row first. If all nearby gaps are occupied,
-            // use the reserved instruction column and leave every card clickable.
-            for(int j=1;j<=12;j++){
-                var trial=menuRect;
-                trial.x+=((j&1)==0?-1:1)*((j+1)/2)*24f;
-                if(trial.x<312||trial.xMax>1288||CoversCard(trial))continue;
-                menuRect=trial;
-                pointerX=Mathf.Clamp(pointerX,trial.x+16,trial.xMax-16);
-                return;
-            }
-            dockCommands=true;
-            menuRect=R(RailX,454,RailW,189);
-        }
-        bool CoversCard(Rect area)
-        {
-            var test=Inset(area,-7);
-            if(test.Overlaps(R(772,381,56,58)))return true;
-            foreach(var s in stage.slots){
-                if(s.occupied&&test.Overlaps(stage.Bounds(s)))return true;
-            }
-            return false;
-        }
+        // Commands occupy the same rail as activations. The board and hand
+        // remain visible even when all slots are occupied.
         bool HasCommands=>canPlay&&picked>=0&&methods.Count>0&&!choosingTarget&&!isHint;
-        Rect CommandBounds(out float stem,out int first,out int count,out float slot)
-        {
-            first=moveGroup/CommandsPerPage*CommandsPerPage;
-            count=Math.Min(CommandsPerPage,methods.Count-first);
-            slot=count==1?249:count==2?212:202;
-            var anchor=R(742,719,116,128);
-            if(selectedZone==Zone.Hand){
-                anchor=HandLayout.Bounds(0,Board.sides[0].hand.Length,selectedIndex,false,true,profile.reduced);
-            }else if(selectedZone!=Zone.None){
-                var z=selectedZone==Zone.High?Zone.Extra:selectedZone;
-                var s=z==Zone.Extra?stage.Find(Zone.Extra,0):stage.Find(z,0,selectedIndex);
-                if(s!=null)anchor=stage.Bounds(s);
-            }
-            float w=count*slot+65+(methods.Count>CommandsPerPage?77:0);
-            float x=Mathf.Clamp(anchor.center.x-count*slot*.5f-9,313,1286-w);
-            stem=Mathf.Clamp(anchor.center.x,x+18,x+w-18);
-            return R(x,Mathf.Clamp(anchor.y-98,156,652),w,76);
-        }
-        // The popover occludes board hit boxes, not just their pixels.
-        bool InsideCommands{
-            get{if(!HasCommands)return false;LocateCommands();return Inset(menuRect,-4).Contains(Mouse);}
-        }
-        bool CommandsInRail{
-            get{if(!HasCommands)return false;LocateCommands();return dockCommands;}
-        }
+        static Rect CommandArea=>R(RailX,424,RailW,219);
+        bool InsideCommands=>HasCommands&&CommandArea.Contains(Mouse);
 
         void ActionMenu()
         {
             if(!HasCommands)return;
-            LocateCommands();
-            var box=menuRect;
-            int first=firstCommand,count=visibleCommands;
-            float slot=commandSlot;
-            bool dock=dockCommands;
-            Box(R(box.x-3,box.y+2,box.width+6,box.height+6),C(0x02051c,.72f),15);
-            if(!dock)Diamond(pointerX,box.yMax+6,16,Sun);
-            Border(box,C(0x070e28),C(0x696f91),12,1);
-            if(dock){
-                Text(R(box.x+13,box.y+4,box.width-124,41),"Hành động",16,Mint,Face.Bold,TextAnchor.MiddleLeft,false,13);
+            var box=CommandArea;
+            int first=moveGroup/CommandsPerPage*CommandsPerPage;
+            int count=Math.Min(CommandsPerPage,methods.Count-first);
+            bool paged=methods.Count>CommandsPerPage;
+            Border(box,C(0x08122b),Thin,12);
+            if(paged){
+                Text(R(box.x+13,box.y+5,121,39),"Hành động",17,Mint,Face.Bold,TextAnchor.MiddleLeft,false,13);
+                int pages=(methods.Count+CommandsPerPage-1)/CommandsPerPage;
+                int current=first/CommandsPerPage;
+                int next=G.Page(R(box.xMax-169,box.y+6,117,36),current,pages);
+                next=Scroll(box,next,pages);
+                if(next!=current){SetMethod(next*CommandsPerPage);return;}
+            }else{
+                SummaryText(R(box.x+13,box.y+2,box.width-68,45),db.Name(selectedId),19,Ivory,Face.Bold,14);
             }
+            if(Button(R(box.xMax-46,box.y+6,37,36),"×",null,true,21)){GUIReset();return;}
+            if(count==1){
+                if(ChainOpen||HasEffect(selectedZone,selectedIndex))EffectExcerpt(box,selectedId,picked);
+                else if(profile.coach){
+                    string guide=Board.phase=="discard"?StepAdvice():
+                        Board.actions[picked].verb=="set"&&db.cards[selectedId].kind=="trap"?
+                        "Bạn có thể lật bẫy khi đủ điều kiện.":RoutinePosition(picked)?
+                        "Bấm để tự xếp. Kéo lá hoặc kéo nút lệnh nếu muốn chọn ô.":"";
+                    SummaryText(R(box.x+13,box.y+129,box.width-26,80),guide,17,Pale);
+                }
+            }
+            float step=count==3?55:80;
             for(int k=0;k<count;k++){
                 int j=first+k;
                 int action=j==moveGroup?picked:methods[j].choices[0];
-                var r=dock?R(box.x+10,box.y+51+k*(count==3?45:65),box.width-20,count==3?39:57):
-                    R(box.x+9+slot*k,box.y+8,slot-8,59);
-                string name=VerbLabel(action);
+                var r=R(box.x+9,box.y+49+k*step,box.width-18,step-5);
                 string info=CommandNote(action);
                 bool main=j==moveGroup;
                 bool hot=Hot(r);
-                Color fill=main?Sun:hot?C(0x263d68):C(0x15274d);
+                Color fill=main?Sun:hot?C(0x263d68):C(0x182d50);
                 Color fg=main?Ink:Ivory;
-                if(hot&&main)fill=Color.Lerp(Sun,Ivory,.33f);
+                if(hot&&main)fill=Color.Lerp(Sun,Ivory,.26f);
                 Border(r,fill,hot?Ivory:main?Sun:C(0x5673a9),8,hot?2:1);
-                bool second=info.Length>0&&r.height>=50;
-                var label=R(r.x+8,r.y+(second?2:0),r.width-16,second?31:r.height);
-                Mid(label,name,18,fg,Face.Bold,13);
-                if(second)Mid(R(r.x+8,r.y+30,r.width-16,25),info,15,main?C(0x403209):Mint,Face.Bold,11);
+                bool second=info.Length>0;
+                var label=R(r.x+7,r.y+(second?(r.height-51)*.5f:0),r.width-14,second?28:r.height);
+                Mid(label,VerbLabel(action),20,fg,Face.Bold,14);
+                if(second){
+                    var line=R(label.x,label.yMax-1,label.width,23);
+                    var ink=main?C(0x392903):Mint;
+                    if(ChainOpen||ViaSelected(Board.actions[action]))SummaryText(line,info,16,ink,Face.Bold,14,TextAnchor.MiddleCenter);
+                    else Mid(line,info,16,ink,Face.Bold,12);
+                }
                 if(HoldCard(r,selectedZone,selectedSide,selectedIndex,selectedId,false,true,j))return;
                 if(Hit(r,CommandKey(action))){ChooseAction(j);return;}
             }
-            float headerY=box.y+(dock?5:13),headerH=dock?40:49;
-            if(methods.Count>CommandsPerPage){
-                int current=first/CommandsPerPage+1,pages=(methods.Count+CommandsPerPage-1)/CommandsPerPage;
-                if(Button(R(box.xMax-126,headerY,66,headerH),current+"/"+pages+"  ›",null,true,16)){
-                    SetMethod(first+count>=methods.Count?0:first+count);return;
-                }
-            }
-            if(Button(R(box.xMax-53,headerY,44,headerH),"×",null,true,21))GUIReset();
         }
     }
 }

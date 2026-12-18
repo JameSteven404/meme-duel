@@ -22,17 +22,17 @@ Trong một ván tự do, bạn có thể đổi cách ra bài ngay trong cùng 
 | Bạn muốn làm gì? | Cách thực hiện |
 |---|---|
 | Tự chọn ô | Giữ chuột trái trên lá, kéo vào ô sáng rồi **thả trước, chọn lệnh sau**. Trong bảng **Chọn cách ra bài**, bấm **Triệu hồi thường** để ngửa công hoặc **Úp quái ở thế thủ** để úp ngang nếu lá cho phép. |
-| Để game xếp ô | Bấm lá rồi bấm lệnh cạnh lá. Game tự chọn ô thông thường. Bạn vẫn có thể cần chọn vị trí cho Link, thang Con lắc hoặc một ô chung. |
+| Để game xếp ô | Bấm lá rồi chọn lệnh ở cột phải. Game tự chọn ô thông thường. Bạn vẫn có thể cần chọn vị trí cho Link, thang Con lắc hoặc một ô chung. |
 | Chọn lệnh trước và tự đặt | Bấm lá rồi kéo thẳng **nút lệnh** tới ô sáng. Vì bạn đã chọn cách ra bài, game giữ lệnh đó khi thả. |
 | Hủy | Khi đang kéo, thả ngoài vùng sáng. Khi đang chọn cách đặt, nhấn **Esc** hoặc bấm chuột phải. Trước khi xác nhận, bạn vẫn giữ lá, nguyên liệu và lượt gọi. |
 
-Các lệnh tùy thuộc vào lá và tình huống. Dùng phím mũi tên để xem từng lựa chọn, nhấn **Enter** để chọn. Quái gọi đặc biệt có thể được đặt **ngửa ở thế thủ**. Phép có thể kích hoạt ngay hoặc úp để dành. Nếu cần hiến tế hay ghép quái, hãy kiểm tra từng lá trước khi bấm **Dùng nhóm này**.
+Các lệnh tùy thuộc vào lá và tình huống. Dùng phím mũi tên để xem từng lựa chọn, nhấn **Enter** để chọn. Quái gọi đặc biệt có thể được đặt **ngửa ở thế thủ**. Phép có thể kích hoạt ngay hoặc úp để dành. Khi hiến tế hay ghép quái, bấm từng lá muốn dùng. Kiểm tra số lượng và vị trí trước khi chốt. Bấm lại để bỏ chọn. [Ví dụ hiến tế](CHOI-NGAY.md#hiến-tế-một-quái).
 
 ## Đọc bàn và đi hết một lượt
 
-1. **Xem ai đang đi.** Biển xanh **LƯỢT CỦA BẠN** có mũi tên hướng xuống. Biển hồng **LƯỢT ĐỐI THỦ** có mũi tên hướng lên. Nếu thấy **Bạn có thể đáp trả** trong lượt của đối thủ, game đang chờ bạn quyết định. Chủ lượt vẫn là đối thủ.
-2. **Đọc lá.** Trỏ vào một lá để xem hiệu ứng ở bảng trái. Cuộn trong bảng hoặc dùng mũi tên nếu có nhiều trang. Bấm **Đọc toàn bộ** để mở chữ lớn. Tia chớp xanh và danh sách **Có thể kích hoạt** chỉ những lá dùng được ngay. Hiệu ứng ghi **Tự áp dụng** sẽ tự chạy khi đủ điều kiện.
-3. **Khi được đáp trả**, chọn một lá trong danh sách bên phải, đọc mục tiêu và phí rồi chọn lệnh. Bấm **Không đáp trả** để bỏ qua. Chuỗi xử lý từ mắt xích cuối về đầu. Phí đã trả vẫn mất nếu hiệu ứng bị chặn.
+1. **Xem ai đang đi.** Biển xanh **LƯỢT CỦA BẠN** có mũi tên hướng xuống. Biển hồng **LƯỢT ĐỐI THỦ** có mũi tên hướng lên. Nếu thấy **Đến lượt bạn đáp trả** trong lượt của đối thủ, game đang chờ bạn quyết định. Chủ lượt vẫn là đối thủ.
+2. **Đọc lá.** Trỏ vào một lá để xem hiệu ứng ở bảng trái. Cuộn trong bảng hoặc dùng mũi tên nếu có nhiều trang. Bấm **Đọc toàn bộ** để mở chữ lớn. Tia chớp xanh và danh sách kích hoạt bên phải chỉ những lá dùng được ngay. Hiệu ứng ghi **Tự áp dụng** sẽ tự chạy khi đủ điều kiện.
+3. **Khi được đáp trả**, chọn một lá trong danh sách bên phải, đọc mục tiêu và phí rồi chọn lệnh. Bấm **Thứ tự xử lý** để xem trước hoặc **Không đáp trả** để chốt chuỗi ngay. Chuỗi xử lý từ mắt xích cuối về đầu. Phí đã trả vẫn mất nếu hiệu ứng bị chặn.
 4. **Giao tranh.** Lượt đầu tiên của ván chưa được đánh. Từ lượt 2, bấm **Vào giao tranh**, chọn quái thế công, bấm **Tấn công** rồi chọn quái địch. Bạn cũng có thể kéo quái của mình thẳng tới mục tiêu. Khi đối thủ trống quái, chọn **Đánh trực tiếp** hoặc kéo đến linh thú bên dưới thanh LP của họ.
 5. **Kết thúc lượt.** Sau giao tranh có thể **Sang Chính 2** để ra bài tiếp. Khi đã xong, bấm **Kết thúc lượt**. Nếu còn quá sáu lá trên tay, chọn lá bỏ xuống mộ cho tới khi còn sáu.
 

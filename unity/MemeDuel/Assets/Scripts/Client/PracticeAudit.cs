@@ -17,7 +17,7 @@ namespace MemeDuel
             }
             var table=File.ReadAllText(Journal.PathOf("table"));
             var chapter=File.ReadAllText(Journal.PathOf("chapter"));
-            int count=0,reloads=0;
+            int count=0,reloads=0,payments=0;
             for(int n=0;n<db.decks.Length;n++){
                 profile.home=n;profile.first=1;profile.difficulty=n%3+1;
                 GoSetup();
@@ -77,7 +77,17 @@ namespace MemeDuel
                         Verify(before==JsonUtility.ToJson(Board)&&Lesson()==line&&picked>=0&&
                             Board.actions[picked].Equals(line.tape.moves[step]),"restore "+line.key);
                     }
-                    Do(picked);
+                    if(NeedsPayment(Board.actions[picked])){
+                        // A reloaded lesson needs one frame to expose its hint button.
+                        yield return Drawn;
+                        int action=picked;
+                        yield return Press(VerbLabel(action));
+                        VerifyUnpaid(step);
+                        yield return PayByCard(action);
+                        Verify(Board.rev==step+1&&match.tape.moves[step].Equals(line.tape.moves[step]),
+                            "confirmed exact lesson cost and destination "+line.key+"/"+step);
+                        payments++;
+                    }else Do(picked);
                     ++count;
                     Verify(Board.rev==step+1,"practice made progress");
                 }
@@ -143,7 +153,7 @@ namespace MemeDuel
             Home();
             Verify(table==File.ReadAllText(Journal.PathOf("table"))&&chapter==File.ReadAllText(Journal.PathOf("chapter")),
                 "kept free and story saves intact");
-            Debug.Log("Practice • "+db.decks.Length+" decks, "+count+" steps, "+reloads+" reloads, independent saves");
+            Debug.Log("Practice • "+db.decks.Length+" decks, "+count+" steps, "+payments+" payments, "+reloads+" reloads, independent saves");
         }
     }
 }

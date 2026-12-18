@@ -87,6 +87,7 @@ namespace MemeDuel
                 if(c.zone==Zone.Hand)StudyCards(true);
                 StudyField(true);
             }else{
+                QuietPerimeter();
                 raisedIndex=-1;TurnPointer();Zones();Hands(-1);TurnFlag();
             }
             Life(0);Life(1);
