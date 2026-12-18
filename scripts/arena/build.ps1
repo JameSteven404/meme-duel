@@ -195,14 +195,20 @@ try {
     if ($ReleaseZip) {
         Assert-DuelPublicAssets (Join-Path $win 'MemeDuel_Data')
         $modeArgs=@()
-        if ($OnlineBeta) {
-            $modeArgs+=@('--online-beta')
-            foreach ($pair in @(
-                @{source=$VCRuntime;name='vcruntime140.dll'},
-                @{source=$Tunnel;name='iroh-tunnel.exe'},
-                @{source='docs\rust\PLAYTEST.html';name='PLAYTEST.html'},
-                @{source='docs\rust\INTERNET-BETA.md';name='INTERNET-BETA.md'}
-            )) {
+        if ($OnlineBeta) { $modeArgs+=@('--online-beta') }
+        elseif ($VCRuntime) { $modeArgs+=@('--vc-runtime') }
+        # The Rust plugins need the x64 runtime on clean Windows installations.
+        # A local/LAN package can include it without adding the internet helper.
+        if ($VCRuntime) {
+            $extras=@(@{source=$VCRuntime;name='vcruntime140.dll'})
+            if ($OnlineBeta) {
+                $extras+=@(
+                    @{source=$Tunnel;name='iroh-tunnel.exe'},
+                    @{source='docs\rust\PLAYTEST.html';name='PLAYTEST.html'},
+                    @{source='docs\rust\INTERNET-BETA.md';name='INTERNET-BETA.md'}
+                )
+            }
+            foreach ($pair in $extras) {
                 $file=Get-Item -LiteralPath $pair.source
                 if ($file.Name -ne $pair.name -or !$file.Length) {throw "Missing $($pair.name)"}
                 $dest=Join-Path $win $pair.name
@@ -212,7 +218,7 @@ try {
         }
         node scripts/arena/check-release.mjs player $package @modeArgs
         Assert-DuelSuccess 'Release output'
-        & (Join-Path $PSScriptRoot 'pack-player.ps1') -Package $package -OnlineBeta:$OnlineBeta
+        & (Join-Path $PSScriptRoot 'pack-player.ps1') -Package $package -OnlineBeta:$OnlineBeta -IncludeVCRuntime:([bool]$VCRuntime)
     }
     Write-Output (Join-Path $win 'MemeDuel.exe')
 } finally {

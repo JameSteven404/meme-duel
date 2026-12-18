@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 # Zip the verified manifest, never a recursive directory (which may contain local work).
 [CmdletBinding()]
-param([Parameter(Mandatory)][ValidatePattern('^Release-[a-f0-9]{32}$')][string]$Package,[switch]$OnlineBeta)
+param([Parameter(Mandatory)][ValidatePattern('^Release-[a-f0-9]{32}$')][string]$Package,[switch]$OnlineBeta,[switch]$IncludeVCRuntime)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -27,7 +27,8 @@ $required=@(
     'MemeDuel_Data/Plugins/x86_64/meme_duel_clip.dll','MemeDuel_Data/Plugins/x86_64/meme_duel_lan.dll'
 )
 $middle=[Collections.Generic.List[string]]::new()
-if ($OnlineBeta) {$required+=@('iroh-tunnel.exe','vcruntime140.dll','INTERNET-BETA.md','PLAYTEST.html')}
+if ($OnlineBeta -or $IncludeVCRuntime) {$required+='vcruntime140.dll'}
+if ($OnlineBeta) {$required+=@('iroh-tunnel.exe','INTERNET-BETA.md','PLAYTEST.html')}
 foreach ($item in $records) {
     $key=[string]$item.name
     if ($expected.ContainsKey($key) -or $key -notmatch '^[A-Za-z0-9_ -][A-Za-z0-9_ ./-]*$' -or $key.Contains('..') -or $key.Contains('//')) {
