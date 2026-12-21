@@ -1206,7 +1206,9 @@ export const playDuelStartFx = top(async (opts: { me?: string; opp?: string } = 
   if (!cfg.enabled) return;
   const wrap = document.createElement('div');
   wrap.className = 'fx-cutin';
-  const half = (top: boolean, col: string, name: string) => `<div style="position:absolute;left:0;right:0;${top ? 'top:0' : 'bottom:0'};height:50%;background:linear-gradient(${top ? 180 : 0}deg,${col},transparent);display:grid;place-items:${top ? 'start end' : 'end start'};padding:6vh 6vw"><div class="fx-text" style="--fs:var(--md-font-size-title)">${name}</div></div>`;
+  // Tên đối thủ đến từ mạng (hello.name, chỉ giới hạn độ dài): phải escape trước khi đưa vào innerHTML.
+  const escHtml = (s: string) => s.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
+  const half = (top: boolean, col: string, name: string) => `<div style="position:absolute;left:0;right:0;${top ? 'top:0' : 'bottom:0'};height:50%;background:linear-gradient(${top ? 180 : 0}deg,${col},transparent);display:grid;place-items:${top ? 'start end' : 'end start'};padding:6vh 6vw"><div class="fx-text" style="--fs:var(--md-font-size-title)">${escHtml(name)}</div></div>`;
   wrap.innerHTML = `<div class="fx-dim"></div>${half(true, themeColor('danger'), opts.opp ?? 'Đối thủ')}${half(false, themeColor('accent'), opts.me ?? 'Bạn')}
     <div class="fx-a" style="left:50%;top:50%"><div class="fx-text fx-duel-word" style="--c:var(--md-color-raised)">DUEL!</div></div>`;
   layer().append(wrap);
