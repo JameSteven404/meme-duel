@@ -59,6 +59,40 @@ namespace MemeDuel
             }
         }
 
+        // A second window writes its own copy of the profile between two saves here.
+        void TwoWindows()
+        {
+            Verify(SaveProfile(),"first window saves");
+            string path=Journal.PathOf("player"),start=File.ReadAllText(path);
+            var other=ReadProfile();
+            other.completed|=5;other.answered|=4;other.choiceFlags|=4;other.unlocked=3;
+            other.learned=new[]{"meo"};other.lessonsDone=new[]{"one"};
+            other.music=.2f;other.skin=2;other.away=5;other.preferVerified=true;
+            Journal.Store("player",other);
+            Verify(SaveProfile()&&ReadProfile().completed==5&&ReadProfile().unlocked==3&&ReadProfile().music==.2f,
+                "saving with no change keeps the other window's progress");
+            profile.completed|=2;profile.answered|=2;profile.unlocked=2;
+            profile.learned=new[]{"toang"};profile.lessonsDone=new[]{"two"};
+            profile.effects=.25f;profile.skin=1;profile.home=3;profile.preferVerified=false;
+            Verify(SaveProfile(),"both windows made progress");
+            var both=ReadProfile();
+            Verify(both.completed==7&&both.answered==6&&both.choiceFlags==4&&both.unlocked==3,"story progress of both windows");
+            Verify(both.learned.Length==2&&both.lessonsDone.Length==2,"lessons of both windows");
+            Verify(both.music==.2f&&both.effects==.25f&&both.skin==1,"only settings changed here replace the other window's");
+            Verify(both.home==3&&both.away==profile.away&&!both.preferVerified,"deck choice stays one consistent set");
+            Verify(profile.music!=.2f&&profile.completed==2,"the other window never changes the open session");
+            // While the other window is committing, wait. Never write over it.
+            string committed=File.ReadAllText(path);
+            profile.badge=2;
+            using(new FileStream(Path.Combine(Journal.Root,"player.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None))
+                Verify(!SaveProfile()&&profileDirty&&File.ReadAllText(path)==committed,"a busy profile is not overwritten");
+            Verify(SaveProfile()&&!profileDirty&&ReadProfile().badge==2&&ReadProfile().completed==7,"retry after the other window finishes");
+            File.WriteAllText(path,start);
+            profile=ReadProfile();
+            Verify(SaveProfile()&&ReadProfile().completed==0,"restore the test profile");
+            toastEnd=0;
+        }
+
         IEnumerator RecoveryTest()
         {
             // Only create scratch files in a brand-new profile below an explicit test run.
@@ -72,6 +106,7 @@ namespace MemeDuel
             profile.custom.id="player";profile.custom.name="Bộ để dành";
             Verify(SaveProfile()&&ReadProfile().custom?.name=="Bộ để dành","custom deck restored");
             profile.custom=null;
+            TwoWindows();
             StartGame(-1,true);EndDeal();
             var table=Journal.PathOf("table");
             var first=File.ReadAllText(table);

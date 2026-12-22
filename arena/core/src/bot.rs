@@ -65,6 +65,104 @@ fn keep(id: i32) -> i32 {
         1350
     }
 }
+/// True when public information shows that the move itself can lose the duel at once.
+/// Face-down cards stay unknown, and a move that finishes the opponent first is allowed.
+fn fatal(v: &View, a: Action) -> bool {
+    use Skill::*;
+    let p = &v.sides[v.actor];
+    let q = &v.sides[1 - v.actor];
+    // A foe with last words costs 700 LP when this move destroys it.
+    let parting = |u: &Fighter| {
+        if ability(u) == Last && !u.shield {
+            700
+        } else {
+            0
+        }
+    };
+    if a.verb == Verb::Attack {
+        let Some(t) = q.units.get(a.to as usize).filter(|t| t.id >= 0) else {
+            return false;
+        };
+        let u = &p.units[a.from as usize];
+        let thorns = if ability(t) == Thorns { 400 } else { 0 };
+        let gap = u.atk - t.strength();
+        let contact = thorns + (-gap).max(0);
+        if gap < 0 || gap == 0 && t.guard || contact >= p.lp {
+            // Only a lucky Triple can still turn a weaker attack around.
+            return contact >= p.lp && (thorns >= p.lp || ability(u) != Triple);
+        }
+        let wins = gap >= q.lp && (!t.guard || u.pierce);
+        let heal = if gap > 0 && ability(u) == Leech && (!t.guard || u.pierce) {
+            600
+        } else {
+            0
+        };
+        return !wins && contact + parting(t) >= p.lp + heal;
+    }
+    let id = v.source(a);
+    if id < 0 {
+        return false;
+    }
+    let c = card(id as usize);
+    let entry = matches!(
+        a.verb,
+        Verb::Flip | Verb::Special | Verb::Fuse | Verb::Merge | Verb::Ritual | Verb::Pendulum
+    ) || a.verb == Verb::Summon && !a.guard;
+    let casting = matches!(a.verb, Verb::Cast | Verb::Open);
+    let reply = matches!(a.verb, Verb::Trigger | Verb::Hand);
+    let memo = slots(a.material).any(|i| i < SLOTS && route(&p.units[i]) == Route::Memo);
+    let mut draws = usize::from(memo);
+    let mut loss = 0;
+    if entry {
+        match c.skill {
+            Boast => loss = 400,
+            Draw | Reveal | Highroll => draws += 1,
+            _ => {}
+        }
+    } else if casting || reply {
+        let burn = match c.skill {
+            Ping => 700,
+            Surprise => 600,
+            DrainLife => 450,
+            Payback if p.lp < q.lp => 1000,
+            Payback => 400,
+            _ => 0,
+        };
+        if burn >= q.lp {
+            return false;
+        }
+        match c.skill {
+            Clean if a.to < 0 => {}
+            Gather | Collect | Hype | Clean | Quiet | Wind | Reload | RevealAll | Nope | Parry
+            | Clap | Surprise => draws += 1,
+            Filter => draws += 2,
+            Gamble => {
+                draws += 2;
+                loss = 300
+            }
+            // The hand returns to the deck first, then refills to at most five.
+            Fresh if p.deck == 0 && p.hand.len() - usize::from(a.verb == Verb::Cast) < 5 => {
+                draws += 1
+            }
+            Erase => loss = parting(&q.units[a.to as usize]),
+            Crash => {
+                let strongest = q.units.iter().filter(|u| u.id >= 0).max_by_key(|u| u.atk);
+                loss = strongest.map_or(0, parting)
+            }
+            _ => {}
+        }
+        let guest = |u: &Fighter| {
+            u.id >= 0 && !u.hidden && {
+                let mate = card(u.id as usize);
+                c.related(mate) && c.family != mate.family
+            }
+        };
+        if c.route == Route::CrossDraw && p.units.iter().any(guest) {
+            draws += 1
+        }
+    }
+    loss > 0 && loss >= p.lp || draws > p.deck
+}
 pub fn decide(v: &View) -> Option<usize> {
     decide_level(v, 1)
 }
@@ -102,6 +200,10 @@ pub fn decide_level(v: &View, difficulty: u8) -> Option<usize> {
     let mut top = i32::MIN;
     let mut chosen = 0;
     for (idx, &a) in v.actions.iter().enumerate() {
+        // Ending the turn, the battle or the chain is always offered beside these moves.
+        if fatal(v, a) {
+            continue;
+        }
         let id = v.source(a);
         let k = a.from as usize;
         let j = a.to as usize;
@@ -870,7 +972,6 @@ fn react(v: &View) -> Option<usize> {
     } else {
         gap.max(0)
     };
-    let draws = |sk| matches!(sk, Clap | Surprise | Parry | Nope | Wind);
     let mut best = 0;
     let mut chosen = None;
     for (i, &a) in v.actions.iter().enumerate() {
@@ -879,7 +980,7 @@ fn react(v: &View) -> Option<usize> {
         }
         let c = card(v.source(a) as usize);
         let sk = c.skill;
-        if draws(sk) && p.deck == 0 {
+        if fatal(v, a) {
             continue;
         }
         let sting = if c.route == Route::Sting && matching(p, c) {
@@ -1115,30 +1216,6 @@ impl<'a> Tactics<'a> {
                         Payback => 400,
                         _ => 0,
                     };
-                if c.skill == Boast && p.lp <= 400 {
-                    return -1600;
-                }
-                if p.deck == 0
-                    && !(c.skill == Clean && a.to < 0)
-                    && matches!(
-                        c.skill,
-                        Draw | Reveal
-                            | Highroll
-                            | Gamble
-                            | Gather
-                            | Collect
-                            | Filter
-                            | Hype
-                            | Clean
-                            | Quiet
-                            | Wind
-                            | Fresh
-                            | Reload
-                            | RevealAll
-                    )
-                {
-                    return -1600;
-                }
                 if damage >= q.lp {
                     return 2400 + if casting { 150 } else { 0 };
                 }
@@ -1820,9 +1897,6 @@ fn novice(v: &View, a: Action, base: i32, seal_race: bool) -> i32 {
         }
         Verb::Summon | Verb::Special | Verb::Fuse | Verb::Merge | Verb::Ritual | Verb::Pendulum => {
             let c = card(id as usize);
-            if c.skill == Skill::Boast && p.lp <= 400 && (!a.guard || a.verb != Verb::Summon) {
-                return -5;
-            }
             if slots(a.material).any(|i| {
                 seal_piece(if i < SLOTS {
                     p.units[i].id
@@ -2357,5 +2431,139 @@ mod levels {
             g.bot(level).unwrap();
             assert_eq!(g.winner(), 0);
         }
+    }
+
+    #[test]
+    fn no_level_picks_a_visible_self_loss() {
+        // Each position offers the marked card and at least one move that keeps the duel going.
+        let hand = |lp: i32, deck: usize, codes: &[&str]| {
+            let mut g = duel();
+            g.p[0].lp = lp;
+            g.p[0].deck.truncate(deck);
+            for (n, code) in codes.iter().enumerate() {
+                g.p[0].hand.push(piece(code, 20 + n as u8));
+            }
+            g
+        };
+        let guest = |code: &str| {
+            let c = piece(code, 0).card();
+            let mate = |x: &&Card| x.is_main_unit() && c.related(x) && x.family != c.family;
+            catalog().cards.iter().find(mate).unwrap().code.clone()
+        };
+        let boast = hand(400, 20, &["DO6"]);
+        let mut chase = hand(400, 20, &["DD8"]);
+        unit(&mut chase, 1, 0, "PK4", 2600);
+        let coin = hand(300, 20, &["TL-09"]);
+        let empty = hand(7000, 0, &["TG-16"]);
+        let mut two = hand(7000, 1, &["PT30", "PK4"]);
+        two.p[0].normal = 0;
+        let refill = hand(7000, 0, &["CP37"]);
+        let entry = hand(7000, 0, &["GS7"]);
+        let mut shared = hand(7000, 0, &["DD13"]);
+        unit(&mut shared, 0, 0, &guest("DD13"), 1500);
+        let mut memo = hand(7000, 0, &["DD8"]);
+        unit(&mut memo, 0, 0, "OP6", 400);
+        unit(&mut memo, 1, 0, "PK4", 1900);
+        let mut last = hand(700, 20, &["CN3"]);
+        unit(&mut last, 1, 0, "GI8", 1800);
+        let mut thorns = hand(400, 20, &[]);
+        thorns.phase = Phase::Battle;
+        unit(&mut thorns, 0, 0, "PK4", 2400);
+        unit(&mut thorns, 1, 0, "CK-01", 300);
+        let mut parting = hand(700, 20, &[]);
+        parting.phase = Phase::Battle;
+        unit(&mut parting, 0, 0, "PK4", 2400);
+        unit(&mut parting, 1, 0, "GI8", 1800);
+        // Passing costs 1900 LP. Replying draws from an empty deck.
+        let mut reply = hand(7000, 0, &[]);
+        reply.active = 1;
+        reply.phase = Phase::Battle;
+        unit(&mut reply, 1, 0, "PK4", 1900);
+        reply.p[0].traps[0] = Some(Trap {
+            piece: piece("PN26", 30),
+            set_on: 1,
+            revealed: false,
+            face: false,
+            bound: -1,
+        });
+        let attack = reply.actions();
+        reply
+            .play(*attack.iter().find(|a| a.verb == Verb::Attack).unwrap())
+            .unwrap();
+        assert_eq!(reply.actor(), 0);
+        let mut lost = Vec::new();
+        for (name, start) in [
+            ("boast", boast),
+            ("chase", chase),
+            ("coin", coin),
+            ("empty deck", empty),
+            ("two draws", two),
+            ("refill", refill),
+            ("entry draw", entry),
+            ("shared draw", shared),
+            ("material draw", memo),
+            ("last words", last),
+            ("thorns", thorns),
+            ("attack last words", parting),
+            ("reply draw", reply),
+        ] {
+            assert!(!start.over(), "{name}");
+            for level in 0..=3 {
+                // Both faces of a coin: a coin toss that can lose is not a safe move.
+                let loses = (0..8).any(|seed| {
+                    let mut g = start.clone();
+                    g.rng = Rng(seed);
+                    g.bot(level).unwrap();
+                    g.winner() == 1
+                });
+                if loses {
+                    lost.push(format!("{name} at level {level}"));
+                }
+            }
+        }
+        assert!(lost.is_empty(), "{lost:#?}");
+    }
+
+    #[test]
+    fn hint_still_plays_the_same_cards_when_they_are_safe() {
+        for (code, lp, deck) in [("DO6", 401, 20), ("TL-09", 301, 2), ("TG-16", 7000, 1)] {
+            let mut g = duel();
+            g.p[0].lp = lp;
+            g.p[0].deck.truncate(deck);
+            g.p[0].hand.push(piece(code, 20));
+            let v = g.view(0);
+            let a = v.actions[decide(&v).unwrap()];
+            assert_eq!(v.source(a), g.p[0].hand[0].id as i32, "{code}");
+            g.play(a).unwrap();
+            assert!(!g.over(), "{code}");
+        }
+        // A draw is never reached when the reply itself wins.
+        let mut g = duel();
+        g.active = 1;
+        g.p[0].deck.clear();
+        g.p[1].lp = 600;
+        g.p[1].hand.push(piece("PK4", 9));
+        let code = &catalog()
+            .cards
+            .iter()
+            .find(|c| c.skill == Skill::Surprise && c.route != Route::Hand)
+            .unwrap()
+            .code;
+        g.p[0].traps[0] = Some(Trap {
+            piece: piece(code, 30),
+            set_on: 1,
+            revealed: false,
+            face: false,
+            bound: -1,
+        });
+        let entry = *g
+            .actions()
+            .iter()
+            .find(|a| a.verb == Verb::Summon && !a.guard)
+            .unwrap();
+        g.play(entry).unwrap();
+        assert_eq!(g.actor(), 0);
+        g.bot(1).unwrap();
+        assert_eq!(g.winner(), 0);
     }
 }

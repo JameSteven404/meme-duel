@@ -89,6 +89,7 @@ namespace MemeDuel
                 InitAudit();
                 db=Engine.Load();
                 profile=ReadProfile();
+                committed=Copy(profile);
                 InitializePlayerSettings();
                 DuelLanguage.Register(db);
                 if(!DuelLanguage.Select(profile.language))DuelLanguage.Select("vi");

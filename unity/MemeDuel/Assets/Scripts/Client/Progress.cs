@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -110,11 +111,61 @@ namespace MemeDuel
             }catch(Exception){Tell("Chưa đọc được ván cốt truyện cũ. Tệp này sẽ được giữ riêng.");}
         }
 
+        // The profile as this window last loaded or saved it. Another window may
+        // have written since, so commit only what changed here.
+        Profile committed;
+        static readonly string[] deckChoice={"home","away","custom","preferVerified","verifiedHome","verifiedAway"};
+        static readonly string[] lessonPlace={"lastLesson","nextExercise"};
+        // Unity stores null strings, arrays and decks as empty ones. Compare like with like.
+        static Profile Copy(Profile p)=>JsonUtility.FromJson<Profile>(JsonUtility.ToJson(p));
+
+        Profile ProfileForDisk()
+        {
+            if(committed==null||Journal.NeedsRecovery("player"))return profile;
+            Profile disk;
+            try{disk=Journal.Read<Profile>("player");}catch(Exception){return profile;}
+            return disk==null?profile:MergeProfile(committed,Copy(profile),Copy(disk));
+        }
+
+        static Profile MergeProfile(Profile before,Profile mine,Profile disk)
+        {
+            var fields=typeof(Profile).GetFields();
+            bool Changed(string name)
+            {
+                var field=typeof(Profile).GetField(name);
+                object a=field.GetValue(before),b=field.GetValue(mine);
+                return a is Deck?JsonUtility.ToJson(a)!=JsonUtility.ToJson(b):!Equals(a,b);
+            }
+            bool decks=deckChoice.Any(Changed),lesson=lessonPlace.Any(Changed);
+            foreach(var field in fields){
+                object a=field.GetValue(before),b=field.GetValue(mine),c=field.GetValue(disk);
+                switch(field.Name){
+                    case "completed":case "answered":case "choiceFlags":
+                        // One bit per chapter.
+                        field.SetValue(disk,(int)c&~((int)a&~(int)b)|(int)b&~(int)a);
+                        break;
+                    case "unlocked":
+                        if((int)b!=(int)a)field.SetValue(disk,(int)b<(int)a?b:Math.Max((int)b,(int)c));
+                        break;
+                    case "learned":case "lessonsDone":
+                        string[] was=(string[])a,now=(string[])b;
+                        field.SetValue(disk,((string[])c).Except(was.Except(now)).Union(now.Except(was)).ToArray());
+                        break;
+                    default:
+                        if(Array.IndexOf(deckChoice,field.Name)>=0?decks:
+                            Array.IndexOf(lessonPlace,field.Name)>=0?lesson:Changed(field.Name))field.SetValue(disk,b);
+                        break;
+                }
+            }
+            return disk;
+        }
+
         bool SaveProfile()
         {
             profileDirty=true;
             try{
-                Journal.Store("player",profile);
+                using(Journal.Lock("player"))Journal.Store("player",ProfileForDisk());
+                committed=Copy(profile);
                 profileDirty=false;return true;
             }catch(Exception e){Tell("Không lưu được hồ sơ. "+e.Message);return false;}
         }
