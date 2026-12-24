@@ -294,6 +294,11 @@ fn every_rule_refuses_its_bad_row() {
             .join("\n"),
             "B: trùng hiệu ứng với A",
         ),
+            // Lời in
+        (
+            monster(&(0..5).map(|i| format!(r#"{{"kind":"ignition","from":["grave"],"cost":[{{"banish":{{"pick":{{"n":{},"of":{{"side":"mine","at":["grave"],"class":"monster","other":true}}}}}}}}],"target":[{{"of":{{"side":"theirs","face":"up"}}}}],"do":[{{"destroy":"target"}}]}}"#, i + 1)).collect::<Vec<_>>().join(",")),
+            "A: lời in dài",
+        ),
     ];
     let mut wrong = vec![];
     for (text, want) in &cases {

@@ -1,5 +1,5 @@
 //! Bộ kiểm dữ liệu lá, mục 4.2 của bản thiết kế. Trả về mọi lỗi cùng lúc, kèm mã lá.
-use super::data::*;
+use super::{card_text, data::*};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const ARROWS: [&str; 8] = [
@@ -95,6 +95,10 @@ pub fn check(rows: &[Row]) -> Vec<String> {
                     say(format!("{card} không phải token"))
                 }
             }
+        }
+        let long = card_text(r, rows).chars().count();
+        if long > 420 {
+            say(format!("lời in dài {long} ký tự, tối đa 420"))
         }
         if !r.fx.is_empty() || r.own_way.is_some() {
             // Hành vi của một lá: mọi thứ trừ tên, hệ và chỉ số.

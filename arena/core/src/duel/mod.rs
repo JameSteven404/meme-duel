@@ -4,5 +4,7 @@ mod check;
 mod data;
 #[cfg(test)]
 mod tests;
+mod text;
 pub use check::*;
 pub use data::*;
+pub use text::card_text;

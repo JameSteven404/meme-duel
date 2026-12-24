@@ -717,16 +717,16 @@ Lời in mong đợi. Máy sinh từ dữ liệu, không ai gõ tay. Phần trư
 | --- | --- |
 | EX01 | Nếu lá này được gọi thường: bạn có thể thêm 1 quái Hóng cấp 4 trở xuống từ bộ bài lên tay, trừ "Shipper Hóng Drama". Chỉ dùng hiệu ứng này của "Shipper Hóng Drama" 1 lần mỗi lượt. |
 | EX02 | (Nhanh, từ tay) Khi đối thủ kích hoạt hiệu ứng có rút bài hoặc thêm lá từ bộ bài lên tay: bỏ lá này; vô hiệu hiệu ứng đó. Chỉ dùng hiệu ứng này của "Seen Không Rep" 1 lần mỗi lượt. |
-| EX03 | (Nhanh) Mỗi lượt 1 lần, khi đối thủ kích hoạt lá hoặc hiệu ứng: vô hiệu kích hoạt đó, nếu làm được thì diệt lá đó. |
-| EX04 | Bỏ 1 lá khác trên tay; diệt mọi quái của đối thủ, và bạn không được vào Battle Phase tới cuối lượt này. Mỗi lượt chỉ kích hoạt 1 lá "Xoá Kênh Làm Lại". |
+| EX03 | (Nhanh) Mỗi lượt 1 lần, khi đối thủ kích hoạt lá hoặc hiệu ứng: vô hiệu kích hoạt đó, nếu làm được thì phá lá đó. |
+| EX04 | Bỏ 1 lá khác trên tay; phá mọi quái của đối thủ, đồng thời bạn không được vào giao tranh tới cuối lượt này. Mỗi lượt chỉ kích hoạt 1 lá "Xoá Kênh Làm Lại". |
 | EX05 | LẬT: chọn 1 lá của đối thủ trên sân; trả mục tiêu đó lên tay, rồi rút 1 lá. |
-| EX06 | Trục xuất lá này từ Mộ; chọn 1 quái khác cấp 4 trở xuống trong Mộ của bạn; gọi đặc biệt mục tiêu đó ở thế thủ. Chỉ dùng hiệu ứng này của "Bình Luận Từ Cõi Âm" 1 lần mỗi lượt. |
-| EX07 | Không ai được gọi đặc biệt quái từ Mộ hoặc từ vùng trục xuất. Quái ngửa của đối thủ mất 100 ATK với mỗi lá phép, bẫy của bạn trên sân. |
-| EX08 | Chỉ trang bị cho quái ngửa của bạn. Quái đó được +700 ATK và đánh xuyên thủ. Nếu lá này bị đối thủ diệt: bạn có thể gây 700 sát thương. Chỉ dùng hiệu ứng này của "Dép Lào Truyền Thuyết" 1 lần mỗi lượt. |
-| EX09 | Khi đối thủ sắp gọi quái: trả nửa LP; vô hiệu lượt gọi, nếu làm được thì diệt quái đó. Hoặc khi đối thủ kích hoạt phép hay bẫy: trả 1000 LP; vô hiệu kích hoạt, nếu làm được thì trục xuất lá đó. |
-| EX10 | Gọi Dung hợp 1 quái Hóng, dùng nguyên liệu trên tay hoặc trên sân. Mỗi lượt chỉ kích hoạt 1 lá "Ghép Ảnh Cấp Tốc". Từ Mộ: trục xuất lá này và bỏ 1 lá trên tay; thêm 1 quái Hóng từ bộ bài lên tay. Chỉ dùng hiệu ứng này của "Ghép Ảnh Cấp Tốc" 1 lần mỗi lượt. |
-| EX11 | Gọi Nghi lễ 1 quái Thi trên tay bằng cách hiến tế quái trên tay hoặc trên sân có tổng cấp bằng hoặc hơn cấp của nó. Sau đó, nếu bạn còn 3000 LP trở xuống, rút 1 lá. |
-| EX12 | Không gọi thường được. Lần đầu phải gọi đặc biệt từ tay bằng cách trục xuất 2 quái trong Mộ của bạn. Không bị hiệu ứng diệt, không bị chọn làm mục tiêu. (Nhanh) Mỗi lượt 1 lần: trả 1000 LP; chọn 1 lá khác trên sân; diệt mục tiêu đó. |
+| EX06 | (Từ mộ) Loại bỏ lá này; chọn 1 quái cấp 4 trở xuống khác trong mộ của bạn; gọi đặc biệt mục tiêu đó ở thế thủ. Chỉ dùng hiệu ứng này của "Bình Luận Từ Cõi Âm" 1 lần mỗi lượt. |
+| EX07 | Không ai được gọi đặc biệt quái từ mộ hoặc từ khu loại. Mọi quái ngửa của đối thủ mất 100 công với mỗi lá phép, bẫy của bạn trên sân. |
+| EX08 | Chỉ trang bị cho quái ngửa của bạn. Quái được trang bị được +700 công và xuyên thủ. Nếu lá này bị đối thủ phá: bạn có thể gây 700 sát thương. Chỉ dùng hiệu ứng này của "Dép Lào Truyền Thuyết" 1 lần mỗi lượt. |
+| EX09 | Khi đối thủ sắp gọi quái: trả nửa LP; vô hiệu lượt gọi đó, nếu làm được thì phá quái đó. Hoặc khi đối thủ kích hoạt phép hoặc bẫy: trả 1000 LP; vô hiệu kích hoạt đó, nếu làm được thì loại bỏ lá đó. |
+| EX10 | Gọi Dung hợp 1 quái Hóng, dùng nguyên liệu trên tay hoặc trên sân. Mỗi lượt chỉ kích hoạt 1 lá "Ghép Ảnh Cấp Tốc". (Từ mộ) Loại bỏ lá này và bỏ 1 lá trên tay; thêm 1 quái Hóng từ bộ bài lên tay. Chỉ dùng hiệu ứng này của "Ghép Ảnh Cấp Tốc" 1 lần mỗi lượt. |
+| EX11 | Gọi Nghi lễ 1 quái Thi trên tay, hiến tế quái trên tay hoặc trên sân có tổng cấp bằng hoặc hơn cấp của nó, rồi nếu bạn còn 3000 LP trở xuống thì rút 1 lá. |
+| EX12 | Không gọi thường hay úp được. Lần đầu phải gọi đặc biệt từ tay bằng cách loại bỏ 2 quái trong mộ của bạn. Không bị hiệu ứng phá và không bị đối thủ chọn làm mục tiêu. (Nhanh) Mỗi lượt 1 lần: trả 1000 LP; chọn 1 lá khác trên sân; phá mục tiêu đó. |
 
 Điều kiện thắng kiểu "giữ đủ bộ" cho bộ Ricardo. Hiệu ứng `static` đặt ở tay chỉ được chứa `win`.
 
