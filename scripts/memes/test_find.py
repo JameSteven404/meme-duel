@@ -81,6 +81,19 @@ class Find(unittest.TestCase):
             self.assertEqual(find.get('https://commons.wikimedia.org/x'), b'ok')
         self.assertIn(mock.call(7), slept.call_args_list)
 
+    def test_a_dropped_connection_is_tried_again_but_not_forever(self):
+        drop, page = find.urllib.error.URLError('EOF occurred'), mock.MagicMock()
+        page.read.return_value = b'ok'
+        with mock.patch.object(find.time, 'sleep'):
+            with mock.patch.object(find.web, 'open', side_effect=[drop, drop, page]):
+                self.assertEqual(find.get('https://tenor.com/x'), b'ok')
+            with mock.patch.object(find.web, 'open', side_effect=drop) as asked, self.assertRaises(OSError):
+                find.get('https://tenor.com/x')
+        self.assertEqual(asked.call_count, 3)
+        with mock.patch.object(find.web, 'open', side_effect=find.urllib.error.HTTPError('u', 403, 'No', {}, None)) as asked, self.assertRaises(OSError):
+            find.get('https://tenor.com/x')
+        self.assertEqual(asked.call_count, 1)
+
     def test_search_to_sheet_to_store(self):
         a, b = picture(self.dir / 'a.png', 1), picture(self.dir / 'b.gif', 9, (300, 300), 5)
         box = '<div class="mt-box"><a title="T" href="/meme/T"></a><img src="//i.imgflip.com/4/{}">'

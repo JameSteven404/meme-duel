@@ -59,6 +59,21 @@
   "author": "3itconsultoria",
   "person": false
  },
+ "bac-bling": {
+  "name": "Bắc Bling",
+  "file": "memes/bac-bling/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "93b29766f6d6a6a6",
+  "sha256": "08a626c418985d0978df3aaaa666a52c2eb094c804a63d717efc712afe24a2c0",
+  "source": "https://i.ytimg.com/vi/cilujS2KuRA/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=cilujS2KuRA",
+  "author": "Hòa Minzy",
+  "person": true
+ },
  "banana-cat": {
   "name": "Mèo Chuối Khóc",
   "file": "memes/banana-cat/art.gif",
@@ -118,6 +133,21 @@
   "page": "https://giphy.com/gifs/P4M0XaiBdmgDxwvBfa",
   "author": "frommemetoyou",
   "person": false
+ },
+ "bien-co-dam-gio": {
+  "name": "Đám Giỗ Bên Cồn",
+  "file": "memes/bien-co-dam-gio/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "c9da194b6fcbce97",
+  "sha256": "5fbe674df89282d02e50a8b2cf632d37d30c0b5e5868c6067a49e9539a57435a",
+  "source": "https://i.ytimg.com/vi/yzB5LaPPK_M/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=yzB5LaPPK_M",
+  "author": "Lê Tuấn Khang",
+  "person": true
  },
  "big-chungus": {
   "name": "Big Chungus",
@@ -239,6 +269,21 @@
   "author": "chưa rõ",
   "person": false
  },
+ "check-var": {
+  "name": "Check VAR",
+  "file": "memes/check-var/art.gif",
+  "moving": true,
+  "width": 498,
+  "height": 374,
+  "frames": 43,
+  "ms": 2700,
+  "look": "a9a9c869495a5212",
+  "sha256": "7141cc1dd1beb67604a01383dd25a22020dd26ad31063b88866396bf7311d40d",
+  "source": "https://media.tenor.com/epi_QQ1yKUkAAAAC/check-var-go-to-var.gif",
+  "page": "https://tenor.com/view/check-var-go-to-var-var-check-var-instant-replay-gif-15919352390583894340",
+  "author": "chưa rõ",
+  "person": true
+ },
  "cheems": {
   "name": "Cheems",
   "file": "memes/cheems/art.gif",
@@ -267,6 +312,36 @@
   "source": "https://i.imgflip.com/9au02y.jpg",
   "page": "https://imgflip.com/meme/562391530/Chill-guy",
   "author": "chưa rõ",
+  "person": false
+ },
+ "chipi-chipi-cat": {
+  "name": "Mèo Chipi Chapa",
+  "file": "memes/chipi-chipi-cat/art.gif",
+  "moving": true,
+  "width": 404,
+  "height": 260,
+  "frames": 304,
+  "ms": 10130,
+  "look": "35a6aafcfcfcfefc",
+  "sha256": "4355a584c77b36ceb10a5c4f7d5b46510e1497b44ebea42bd4d65ded2c73814d",
+  "source": "https://media.tenor.com/71v__xk0sV0AAAAC/daba-daba-dubi-dubi.gif",
+  "page": "https://tenor.com/view/daba-daba-dubi-dubi-chapa-chapa-chipi-chipi-gatto-gif-17247660669050073437",
+  "author": "chưa rõ",
+  "person": false
+ },
+ "cho-dui": {
+  "name": "Chó Nguyễn Văn Dúi",
+  "file": "memes/cho-dui/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "1b594d4d6d6d6767",
+  "sha256": "40d593a6c5c066223772d5330d3ab1c201ae24bf2bcad6b7757107ba32dd55a8",
+  "source": "https://i.ytimg.com/vi/rUs11egJVqA/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=rUs11egJVqA",
+  "author": "Hàng nhập âm thanh",
   "person": false
  },
  "coffin-dance": {
@@ -374,6 +449,21 @@
   "author": "hbomax",
   "person": true
  },
+ "dieu-thuyen": {
+  "name": "Dính Chiêu 2 Điêu Thuyền",
+  "file": "memes/dieu-thuyen/art.gif",
+  "moving": true,
+  "width": 382,
+  "height": 498,
+  "frames": 127,
+  "ms": 6350,
+  "look": "70ad8c4ece9c8c8f",
+  "sha256": "93918d9128ff31806dd7abd0f88a9e2e1d48aab3d560f9fc21f860c428c337fc",
+  "source": "https://media.tenor.com/NoARniEkTXcAAAAC/%E0%B9%80%E0%B8%95%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%89%E0%B8%A2%E0%B8%99-diao-chan.gif",
+  "page": "https://tenor.com/view/เตียวเสี้ยน-diao-chan-aov-rov-moba-game-gif-17794943",
+  "author": "chưa rõ",
+  "person": false
+ },
  "distracted-boyfriend": {
   "name": "Bạn Trai Mất Tập Trung",
   "file": "memes/distracted-boyfriend/art.jpg",
@@ -417,6 +507,21 @@
   "source": "https://i.giphy.com/media/oeNZSeJSN70QslXgXt/giphy.gif",
   "page": "https://giphy.com/gifs/oeNZSeJSN70QslXgXt",
   "author": "OwnTheDoge",
+  "person": false
+ },
+ "dr-livesey": {
+  "name": "Bác Sĩ Livesey",
+  "file": "memes/dr-livesey/art.gif",
+  "moving": true,
+  "width": 498,
+  "height": 280,
+  "frames": 73,
+  "ms": 3650,
+  "look": "d59149e2a6942893",
+  "sha256": "de526116166a1f13446330096e878d797c45c01ab2f284754443edb2afacd242",
+  "source": "https://media.tenor.com/brlIhh4QroIAAAAC/venom-treasure-island.gif",
+  "page": "https://tenor.com/view/venom-treasure-island-dr-livesey-livesey-megaboss-gif-26407339",
+  "author": "chưa rõ",
   "person": false
  },
  "drake-hotline": {
@@ -569,6 +674,21 @@
   "author": "chưa rõ",
   "person": true
  },
+ "gopi": {
+  "name": "Im Lặng Đi Gopi",
+  "file": "memes/gopi/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "30296d67a5371e06",
+  "sha256": "ce223e4fe5c7e79391379c396c4eb65bd8737c08c1c3d7baf4ecfa3a578dbf1e",
+  "source": "https://i.ytimg.com/vi/ATnyivx7m_U/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=ATnyivx7m_U",
+  "author": "Âm mưu và tình yêu",
+  "person": true
+ },
  "grumpy-cat": {
   "name": "Mèo Cau Có",
   "file": "memes/grumpy-cat/art.gif",
@@ -642,6 +762,21 @@
   "source": "https://i.imgflip.com/2d3t33.jpg",
   "page": "https://imgflip.com/meme/142945023/screaming-seagull",
   "author": "chưa rõ",
+  "person": false
+ },
+ "instagram-egg": {
+  "name": "Quả Trứng Kỷ Lục",
+  "file": "memes/instagram-egg/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "81aaabababaa0300",
+  "sha256": "a2759e78d2ef5c01b494ed74ea6f36ae2d46a7dc8fe8eb9aa8a24712108d7045",
+  "source": "https://i.ytimg.com/vi/OJbrmIUxS3Q/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=OJbrmIUxS3Q",
+  "author": "b/60",
   "person": false
  },
  "is-this-a-pigeon": {
@@ -779,6 +914,36 @@
   "author": "romuloroyo",
   "person": false
  },
+ "meo-hoang-hau": {
+  "name": "Mèo Hoàng Hậu Quảng Trị",
+  "file": "memes/meo-hoang-hau/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "293164c2ca4c2b8a",
+  "sha256": "8e15839cbccfbbefa1f692d1c923ba2ff5c0e32164681df57c37c5bde9d17ae3",
+  "source": "https://i.ytimg.com/vi/tgXtunDp_R4/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=tgXtunDp_R4",
+  "author": "TRUYỀN HÌNH TRÀ VINH",
+  "person": false
+ },
+ "meo-ten-cho": {
+  "name": "Mèo Tên Chó",
+  "file": "memes/meo-ten-cho/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "e7e5f96c396b696b",
+  "sha256": "4d7990bc5d6884a563631fa3845c1f01f37a6f026635314bbdbac16e2d200633",
+  "source": "https://i.ytimg.com/vi/6M2r7bgO0yc/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=6M2r7bgO0yc",
+  "author": "iHay TV",
+  "person": false
+ },
  "mocking-spongebob": {
   "name": "Bọt Biển Nhại Lời",
   "file": "memes/mocking-spongebob/art.jpg",
@@ -867,6 +1032,21 @@
   "source": "https://www.youtube.com/watch?v=AwJOcV5_USM",
   "page": "https://www.youtube.com/watch?v=AwJOcV5_USM",
   "author": "Điện máy XANH",
+  "person": false
+ },
+ "nihilist-penguin": {
+  "name": "Chim Cánh Cụt Bỏ Đi",
+  "file": "memes/nihilist-penguin/art.gif",
+  "moving": true,
+  "width": 498,
+  "height": 281,
+  "frames": 162,
+  "ms": 10790,
+  "look": "00022d6d19185000",
+  "sha256": "d4590faca375d39a717bf015f94274d7a5f79f3f77237700634e5c74f4424588",
+  "source": "https://media.tenor.com/HxsRmQngOK0AAAAC/motivational-penguin-motivation.gif",
+  "page": "https://tenor.com/view/motivational-penguin-motivation-depressed-penguin-nihilist-gif-2241404588540311725",
+  "author": "chưa rõ",
   "person": false
  },
  "nokia-3310": {
@@ -989,6 +1169,21 @@
   "author": "Kwiveo",
   "person": false
  },
+ "popcat": {
+  "name": "Popcat",
+  "file": "memes/popcat/art.gif",
+  "moving": true,
+  "width": 498,
+  "height": 498,
+  "frames": 4,
+  "ms": 240,
+  "look": "1c8dd8d4d0d8fcfc",
+  "sha256": "ea6395080d3ff8e40c87a86ba765e269f19bfddc24d26abf812a20f52aae06ef",
+  "source": "https://media.tenor.com/P1gzXH98ZqEAAAAC/pop-cat.gif",
+  "page": "https://tenor.com/view/pop-cat-gif-4564454694708864673",
+  "author": "chưa rõ",
+  "person": false
+ },
  "ppap": {
   "name": "PPAP Bút Dứa Táo",
   "file": "memes/ppap/art.gif",
@@ -1094,6 +1289,21 @@
   "author": "chưa rõ",
   "person": true
  },
+ "see-tinh": {
+  "name": "See Tình",
+  "file": "memes/see-tinh/art.gif",
+  "moving": true,
+  "width": 498,
+  "height": 281,
+  "frames": 26,
+  "ms": 1740,
+  "look": "331717c7d4e6e4cc",
+  "sha256": "ab62e6a7e0fc03ff6568c899cf89904e67f06a83b162a6cbec22b1c39686651d",
+  "source": "https://media.tenor.com/yhnO4P6snpYAAAAC/hoang-thuy-linh-sleep.gif",
+  "page": "https://tenor.com/view/hoang-thuy-linh-sleep-gif-14562898335819931286",
+  "author": "chưa rõ",
+  "person": true
+ },
  "shrek": {
   "name": "Shrek",
   "file": "memes/shrek/art.gif",
@@ -1109,6 +1319,21 @@
   "author": "Lunchtre",
   "person": false
  },
+ "sieu-to": {
+  "name": "Siêu To Khổng Lồ",
+  "file": "memes/sieu-to/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "4d4c06578bcb2339",
+  "sha256": "47ce1fd49b9fe4d0699aba117caf2a5144d2800834ae7340e521e25321a9adb5",
+  "source": "https://i.ytimg.com/vi/WoL3i2cMb2U/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=WoL3i2cMb2U",
+  "author": "Bà Tân Vlog",
+  "person": true
+ },
  "skibidi-toilet": {
   "name": "Skibidi Toilet",
   "file": "memes/skibidi-toilet/art.jpg",
@@ -1121,6 +1346,21 @@
   "sha256": "a950773884f4cac97555c52ea10d5d471bca4a1130cabffa82e3b4a4b106a87c",
   "source": "https://i.imgflip.com/7mzkd0.jpg",
   "page": "https://imgflip.com/meme/461874132/Skibidi-toilet",
+  "author": "chưa rõ",
+  "person": false
+ },
+ "smudge-cat": {
+  "name": "Mèo Bàn Ăn Smudge",
+  "file": "memes/smudge-cat/art.gif",
+  "moving": true,
+  "width": 498,
+  "height": 473,
+  "frames": 31,
+  "ms": 3100,
+  "look": "643b1e26062f8d62",
+  "sha256": "92644879b67eb1a795a7941f5899aed6009ff34f8ad53c6052ce0db3f84c6ab3",
+  "source": "https://media.tenor.com/aoopVFLOlQsAAAAC/cat-real-housewives-of-beverly-hills.gif",
+  "page": "https://tenor.com/view/cat-real-housewives-of-beverly-hills-vegetables-gif-15621481",
   "author": "chưa rõ",
   "person": false
  },
@@ -1152,6 +1392,21 @@
   "source": "https://i.giphy.com/media/eIG0HfouRQJQr1wBzz/giphy.gif",
   "page": "https://giphy.com/gifs/eIG0HfouRQJQr1wBzz",
   "author": "netflix",
+  "person": false
+ },
+ "stand-banh-mi": {
+  "name": "Stand Bánh Mì",
+  "file": "memes/stand-banh-mi/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "16369f87172f3a3b",
+  "sha256": "11f863abcd90be7a34f885729e2e19c0fdb26438864ff53469359e291f3aa209",
+  "source": "https://i.ytimg.com/vi/BbavllQT8Kg/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=BbavllQT8Kg",
+  "author": "Măm Măm - Topic",
   "person": false
  },
  "stonks": {
@@ -1199,6 +1454,21 @@
   "author": "chưa rõ",
   "person": false
  },
+ "tao-quan": {
+  "name": "Táo Quân",
+  "file": "memes/tao-quan/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "9ed6b6d6c68753d3",
+  "sha256": "8f41ef21390f96de139d46cdc2c18a875ee01b1a162147b011242c3ce8e27187",
+  "source": "https://i.ytimg.com/vi/Cfm8Ve511_k/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=Cfm8Ve511_k",
+  "author": "Only HT",
+  "person": true
+ },
  "thanos-snap": {
   "name": "Búng Tay Một Nửa",
   "file": "memes/thanos-snap/art.jpg",
@@ -1241,6 +1511,21 @@
   "sha256": "97ab94a9b24977508fd3681c9e44070343685ee8153b551302da3488e0786a54",
   "source": "https://i.giphy.com/media/Z1BTGhofioRxK/giphy.gif",
   "page": "https://giphy.com/gifs/Z1BTGhofioRxK",
+  "author": "chưa rõ",
+  "person": false
+ },
+ "tho-bay-mau": {
+  "name": "Thỏ Bảy Màu",
+  "file": "memes/tho-bay-mau/art.gif",
+  "moving": true,
+  "width": 498,
+  "height": 440,
+  "frames": 40,
+  "ms": 2000,
+  "look": "0e204e87978f8b8f",
+  "sha256": "403f6bb9374885a1886385aae95c6ad75039f9701d92a307dc6ef2f84b756d0c",
+  "source": "https://media.tenor.com/RXo3vDZdNa8AAAAC/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u.gif",
+  "page": "https://tenor.com/view/thỏ-bảy-màu-gif-5006375217281185199",
   "author": "chưa rõ",
   "person": false
  },
@@ -1316,6 +1601,51 @@
   "sha256": "9c9359f5af236a0d42e7895886649fcde2cbfc0bda437dd730d94585d574b480",
   "source": "https://i.giphy.com/media/Wt6kNaMjofj1jHkF7t/giphy.gif",
   "page": "https://giphy.com/gifs/Wt6kNaMjofj1jHkF7t",
+  "author": "chưa rõ",
+  "person": false
+ },
+ "vibing-cat": {
+  "name": "Mèo Lắc Đầu",
+  "file": "memes/vibing-cat/art.gif",
+  "moving": true,
+  "width": 498,
+  "height": 498,
+  "frames": 116,
+  "ms": 5800,
+  "look": "47c300163c03062d",
+  "sha256": "701606693fe9af36088a2a792fd12998c14f1514d4b7bb8b88edcd94fd940333",
+  "source": "https://media.tenor.com/itjaaJTQUEYAAAAC/cat-vibing.gif",
+  "page": "https://tenor.com/view/cat-vibing-jam-gif-18774874",
+  "author": "chưa rõ",
+  "person": false
+ },
+ "vlog-1977": {
+  "name": "1977 Vlog",
+  "file": "memes/vlog-1977/art.jpg",
+  "moving": false,
+  "width": 1280,
+  "height": 720,
+  "frames": 1,
+  "ms": 0,
+  "look": "9d173293196b4fb7",
+  "sha256": "9c10f8d757b044db2e0f346e23a53f885aa3884883830816f5f0190d057528a7",
+  "source": "https://i.ytimg.com/vi/tCzvYMW-jO8/hq720.jpg",
+  "page": "https://www.youtube.com/watch?v=tCzvYMW-jO8",
+  "author": "1977 Vlog",
+  "person": true
+ },
+ "wojak": {
+  "name": "Wojak",
+  "file": "memes/wojak/art.gif",
+  "moving": true,
+  "width": 454,
+  "height": 410,
+  "frames": 33,
+  "ms": 3300,
+  "look": "8f1f3b37179f1f2f",
+  "sha256": "ebb864ae4e953491644c191aa8af72c72df87bd2cc284c3e906ece9fa2299691",
+  "source": "https://media.tenor.com/6ScDVv-gTMgAAAAC/wojak-sad-wojak.gif",
+  "page": "https://tenor.com/view/wojak-sad-wojak-depressed-wojak-sad-sad-dhillon-wojak-gif-16800400607119690952",
   "author": "chưa rõ",
   "person": false
  }

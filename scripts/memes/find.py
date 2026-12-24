@@ -52,14 +52,16 @@ def get(url, limit=4 << 20):
     with gate[urllib.parse.urlsplit(url).hostname]:
         if 'wikimedia' in url:
             time.sleep(1)
-        try:
-            r = web.open(ask, timeout=30)
-        except urllib.error.HTTPError as e:
-            wait = (e.headers or {}).get('Retry-After') or '5'
-            if e.code != 429 or not wait.isdigit() or int(wait) > 60:
-                raise
-            time.sleep(int(wait))
-            r = web.open(ask, timeout=30)
+        for left in (2, 1, 0):  # rớt kết nối hoặc trang báo bận thì chờ rồi hỏi lại; trang từ chối thì thôi
+            try:
+                r = web.open(ask, timeout=30)
+                break
+            except OSError as e:
+                code = getattr(e, 'code', None)
+                wait = (getattr(e, 'headers', None) or {}).get('Retry-After') or '3'
+                if not left or code not in (None, 429) or not wait.isdigit() or int(wait) > 60:
+                    raise
+                time.sleep(int(wait))
         with r:
             data = r.read(limit + 1)
     if len(data) > limit:

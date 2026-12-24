@@ -9,7 +9,7 @@ Từ chuyên môn của đợt này, kèm cách dùng để ra lệnh cho agent:
 | Việc | Bên giữ | Tệp |
 | --- | --- | --- |
 | Thiết kế lõi luật | Claude | `docs/rust/LUAT-LOI-MOI.md` khi xong |
-| Đợt meme đầu | Claude | `arena/data/meme-lists/`, `arena/data/memes.json` |
+| Hiệu ứng, bậc và hệ cho đợt meme đầu | chưa ai | `arena/data/memes.json` (ảnh đã có), `arena/data/meme-lists/` |
 
 ## Lộ trình
 
