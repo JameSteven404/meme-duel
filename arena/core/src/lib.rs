@@ -12,6 +12,7 @@ mod bot;
 #[cfg(not(target_arch = "wasm32"))]
 mod bridge;
 mod choices;
+pub mod duel;
 mod resolve;
 mod skills;
 mod view;
