@@ -19,7 +19,20 @@ pub fn table() -> State {
     }
     s
 }
+/// Bàn chuẩn nhưng là lượt 4, của ghế 1.
+pub fn theirs() -> State {
+    let mut s = table();
+    (s.turn, s.active) = (4, 1);
+    s
+}
 impl State {
+    /// Trang bị đang gắn sẵn.
+    pub fn gear(&mut self, seat: Seat, code: &str, on: Uid) -> Uid {
+        let u = self.add(seat, code, Zone::Support);
+        (self.m(u).up, self.m(u).host) = (true, Some(self.obj(on)));
+        self.settle();
+        u
+    }
     pub fn hand(&mut self, seat: Seat, code: &str) -> Uid {
         self.add(seat, code, Zone::Hand)
     }
@@ -66,6 +79,10 @@ impl State {
     }
 }
 impl Duel {
+    /// Đang chờ người đang lượt làm việc của mình, không có gì treo.
+    pub fn idle(&self) -> bool {
+        self.q().ask == Ask::Act && self.live.chain.is_empty()
+    }
     pub fn q(&self) -> &Prompt {
         self.ask
             .as_ref()
