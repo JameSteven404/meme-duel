@@ -118,7 +118,9 @@ fn t070_t145_a_lasting_negation() {
     d.go(Summon, m);
     assert!(d.idle() && d.lp(0) == 8000);
     assert!(
-        d.news.iter().any(|e| e.fact == Fact::Activated { link: 1 }),
+        d.news()
+            .iter()
+            .any(|e| e.fact == Fact::Activated { link: 1 }),
         "vẫn phải kích hoạt, chỉ là không ra gì"
     );
 }

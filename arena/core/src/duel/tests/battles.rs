@@ -206,7 +206,7 @@ fn t088_t089_a_flip_effect_waits_for_the_sums() {
         (Zone::Grave, Zone::Grave, 8000, 8000)
     );
     let aimed: Vec<_> = d
-        .news
+        .news()
         .iter()
         .filter(|e| e.fact == Fact::Targeted)
         .filter_map(|e| e.card)
@@ -221,7 +221,7 @@ fn t090_both_sides_in_one_chain() {
     let mut d = s.duel();
     d.hit(a, Some(b));
     let links: Vec<_> = d
-        .news
+        .news()
         .iter()
         .filter_map(|e| {
             if let Fact::Activated { link } = e.fact {

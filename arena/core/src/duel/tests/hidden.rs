@@ -1,0 +1,371 @@
+//! Bước 16: ai thấy gì, câu mồi, bỏ câu vừa trả lời, băng ghi ván.
+use super::fuzz::{decks, luck};
+use super::play::*;
+use crate::duel::*;
+use Act::*;
+
+fn json(d: &Duel, seat: Seat) -> String {
+    serde_json::to_string(&d.view(seat)).unwrap()
+}
+#[test]
+fn t031_waiting_says_nothing_about_the_answer() {
+    let see = |hand: &str| {
+        let mut s = table();
+        s.decoy = true;
+        let c = s.hand(0, "DRAW2");
+        s.hand(0, "V3");
+        s.hand(1, hand);
+        let mut d = s.duel();
+        d.use_(c);
+        if d.who() == 0 {
+            d.pass();
+        }
+        assert_eq!(d.who(), 1);
+        let v = d.view(0);
+        assert_eq!(
+            (v.ask.kind.as_str(), v.actions.len(), v.actor),
+            ("wait", 0, 1)
+        );
+        assert_eq!(v.sides[1].hand, [HIDDEN]);
+        json(&d, 0)
+    };
+    assert_eq!(see("ASH"), see("V8"));
+}
+#[test]
+fn t138_the_other_seat_gets_counts_and_zones() {
+    let mut s = table();
+    for c in ["V3", "V4", "UP", "TD1"] {
+        s.hand(0, c);
+    }
+    s.set(0, "TORRENT");
+    s.set(0, "NOPE");
+    s.wall(0, "FLIPKILL", false);
+    s.extra(0, "SYN6");
+    let d = s.duel();
+    let v = d.view(1).sides[0].clone();
+    assert_eq!(
+        (v.hand, v.extra, v.deck),
+        (vec![HIDDEN; 4], vec![HIDDEN], 20)
+    );
+    assert_eq!(
+        v.supports
+            .iter()
+            .filter(|x| x.id == HIDDEN && x.hidden)
+            .count(),
+        2
+    );
+    let u = &v.units[0];
+    assert_eq!(
+        (u.id, u.atk, u.def, u.level, u.hidden, u.guard),
+        (HIDDEN, 0, 0, 0, true, true)
+    );
+    assert!(!json(&d, 1).contains("seed") && !json(&d, 1).contains("uid"));
+    let own = d.view(0).sides[0].clone();
+    assert!(own.hand.iter().all(|i| *i >= 0) && own.units[0].id >= 0 && own.extra[0] >= 0);
+}
+#[test]
+fn t139_a_searched_card_is_shown_and_a_drawn_one_is_not() {
+    let mut s = table();
+    let c = s.hand(0, "SEARCHDRAW");
+    s.deck(0, "V4");
+    let mut d = s.duel();
+    d.use_(c);
+    let v = d.view(1);
+    let (v4, v6) = (i32::from(book().print("V4")), i32::from(book().print("V6")));
+    let shown: Vec<i32> = v
+        .events
+        .iter()
+        .filter(|e| e.kind == "shown")
+        .map(|e| e.card.id)
+        .collect();
+    assert_eq!(shown, [v4]);
+    assert!(v.events.iter().all(|e| e.card.id != v6));
+    assert_eq!(v.sides[0].hand, [HIDDEN; 2]);
+    let drawn = |e: &&EventView| e.kind == "moved" && e.card.zone == "hand" && e.card.id == v6;
+    assert_eq!(d.view(0).events.iter().filter(drawn).count(), 1);
+}
+#[test]
+fn t140_the_tape_rebuilds_the_duel() {
+    let mut r = Rng(5);
+    let two = decks(&mut r);
+    let mut d = Duel::start(book(), &two, 77, 0, false);
+    let mut inside = false;
+    for _ in 0..200 {
+        let Some(p) = &d.ask else { break };
+        let i = luck(&mut r, p);
+        d.play(i).unwrap();
+        inside |= !d.live.chain.is_empty();
+        let tape = d.tape(&two, 77, 0);
+        let back: Tape = serde_json::from_str(&serde_json::to_string(&tape).unwrap()).unwrap();
+        if d.moves.len().is_multiple_of(20) || !d.live.chain.is_empty() && d.moves.len() < 60 {
+            let e = Duel::replay(book(), &back).unwrap();
+            assert!(
+                e.live == d.live
+                    && e.ask == d.ask
+                    && json(&e, 0) == json(&d, 0)
+                    && json(&e, 1) == json(&d, 1)
+            );
+        }
+    }
+    assert!(inside);
+    let good = d.tape(&two, 77, 0);
+    for bad in [
+        Tape {
+            version: 2,
+            ..good.clone()
+        },
+        Tape {
+            data: "0".into(),
+            ..good.clone()
+        },
+        Tape {
+            first: 9,
+            ..good.clone()
+        },
+        Tape {
+            moves: vec![999],
+            ..good.clone()
+        },
+    ] {
+        assert!(Duel::replay(book(), &bad).is_err());
+    }
+}
+#[test]
+fn the_stamp_ignores_names_and_other_cards() {
+    let mut r = Rng(1);
+    let mut two = decks(&mut r);
+    two[0].main = vec!["TOKENS".into(); 3];
+    two[0].extra.clear();
+    two[1] = two[0].clone();
+    let with = |code: &str, f: &dyn Fn(&mut Row)| {
+        let mut rows = book().rows.clone();
+        f(rows.iter_mut().find(|r| r.code == code).unwrap());
+        stamp(&Rules::new(rows), &two)
+    };
+    let now = stamp(book(), &two);
+    assert_eq!(now, with("TOKENS", &|r| r.name = "Khác".into()));
+    assert_eq!(now, with("V4", &|r| r.atk = 1));
+    assert_ne!(
+        now,
+        with("TOKEN", &|r| r.atk = 1),
+        "token mà lá tạo ra cũng tính"
+    );
+}
+#[test]
+fn t160_the_first_chooser_keeps_what_they_saw() {
+    let mut s = table();
+    let c = s.hand(0, "XEACH");
+    let a = s.hand(0, "V4");
+    s.hand(0, "V3");
+    s.hand(1, "V4");
+    s.hand(1, "V3");
+    let mut d = s.duel();
+    d.use_(c);
+    let before = d.view(0);
+    d.take(a);
+    let after = d.view(0);
+    assert_eq!(
+        (d.who(), &after.sides, &after.chain),
+        (1, &before.sides, &before.chain)
+    );
+    assert!(d.view(1).sides[0].hand.iter().all(|i| *i == HIDDEN));
+    assert!(after.sides[1].hand.iter().all(|i| *i == HIDDEN));
+}
+#[test]
+fn t161_the_same_packets_whatever_is_in_the_hand() {
+    let film = |other: &str| {
+        let mut s = table();
+        s.decoy = true;
+        let v = s.hand(0, "V4");
+        s.hand(0, other);
+        s.hand(1, "V3");
+        let mut d = s.duel();
+        let mut out = vec![json(&d, 1)];
+        d.go(Summon, v);
+        while d.q().ask == Ask::Respond {
+            out.push(json(&d, 1));
+            d.pass();
+        }
+        out.push(json(&d, 1));
+        out.dedup();
+        assert!(d.idle());
+        out
+    };
+    assert_eq!(film("UP"), film("V3"));
+}
+#[test]
+fn t162_taking_a_choice_back_sends_nothing() {
+    let mut s = table();
+    s.decoy = true;
+    let (v, h) = (s.hand(0, "V4"), s.set(1, "UP"));
+    s.unit(1, "V4");
+    let mut d = s.duel();
+    d.go(Summon, v);
+    while !d.may_use(h) {
+        d.pass();
+    }
+    let (wait, rev) = (json(&d, 0), d.rev(0));
+    assert!(d.who() == 1 && d.find(Back, None).is_none());
+    d.use_(h);
+    assert_eq!((d.q().ask, json(&d, 0) == wait), (Ask::Target, true));
+    d.go(Back, None);
+    assert!(d.q().ask == Ask::Respond && json(&d, 0) == wait && d.rev(0) == rev && d.may_use(h));
+    for _ in 0..2 {
+        d.use_(h).go(Back, None);
+    }
+    d.use_(h);
+    assert!(d.find(Back, None).is_none(), "mỗi bước chỉ được bỏ ba lần");
+}
+#[test]
+fn nothing_can_be_taken_back_after_a_coin_or_a_draw() {
+    // SUMMDRAW giải: chọn lá để gọi, chọn ô, chọn thế, rồi mới rút. Đang chọn thì bỏ được.
+    let mut s = table();
+    let c = s.hand(0, "SUMMDRAW");
+    s.hand(0, "V4");
+    s.hand(0, "V4B");
+    let mut d = s.duel();
+    d.play(d.find(Activate, Some(c)).unwrap()).unwrap();
+    d.play(0).unwrap();
+    assert_eq!(d.q().ask, Ask::Pick);
+    assert!(d.find(Back, None).is_none());
+    d.play(0).unwrap();
+    assert!(d.find(Back, None).is_some());
+    d.go(Back, None);
+    assert_eq!(d.q().ask, Ask::Pick);
+}
+#[test]
+fn searching_does_not_show_the_order_of_the_deck() {
+    let seen = |flip: bool| {
+        let mut s = table();
+        let c = s.hand(0, "SEARCHDRAW");
+        for x in if flip {
+            ["V4B", "V4", "V4B"]
+        } else {
+            ["V4", "V4B", "V4B"]
+        } {
+            s.deck(0, x);
+        }
+        let mut d = s.duel();
+        d.use_(c);
+        assert_eq!((d.q().ask, d.q().opts.len()), (Ask::Pick, 2));
+        serde_json::to_string(&d.view(0).actions).unwrap()
+    };
+    assert_eq!(seen(true), seen(false));
+}
+/// Hai ván chỉ khác một lá kín trên tay. Ghế kia phải nhận đúng cùng một dãy gói.
+fn leak(seed: u64) -> usize {
+    let mut r = Rng(seed);
+    let two = decks(&mut r);
+    let mut a = Duel::start(book(), &two, seed, 0, true);
+    // Chơi một đoạn cho có thế cờ, rồi tách làm hai.
+    for _ in 0..r.below(60) {
+        let Some(p) = &a.ask else { return 0 };
+        let i = luck(&mut r, p);
+        a.play(i).unwrap();
+    }
+    if a.ask.is_none() || !a.answers.is_empty() {
+        return 0;
+    }
+    let h = r.below(2) as Seat;
+    let hand = a.base.p[h as usize].hand.clone();
+    if hand.is_empty() {
+        return 0;
+    }
+    let x = hand[r.below(hand.len())];
+    if a.base
+        .pending
+        .iter()
+        .chain(&a.base.held)
+        .any(|p| p.src.uid == x)
+    {
+        return 0;
+    }
+    let mut other = a.base.clone();
+    let pool: Vec<Print> = (0..book().rows.len() as Print)
+        .filter(|p| {
+            !book().rows[*p as usize].ty.extra() && book().rows[*p as usize].ty != Type::Token
+        })
+        .collect();
+    other.cards[x.0 as usize].print = pool[r.below(pool.len())];
+    let (mut a, mut b) = (Duel::at(a.base), Duel::at(other));
+    let (foe, mut fa, mut fb, mut n) = (1 - h, vec![json(&a, 1 - h)], vec![json(&b, 1 - h)], 0);
+    let key = |o: &Opt| (o.act, o.card, o.n);
+    let quiet = |d: &Duel| -> Option<usize> {
+        let p = d.ask.as_ref()?;
+        let rest: Vec<usize> = (0..p.opts.len())
+            .filter(|i| p.opts[*i].card != Some(x) && p.opts[*i].act != Back)
+            .collect();
+        let stop = |i: &&usize| matches!(p.opts[**i].act, Pass | Done);
+        rest.iter()
+            .find(stop)
+            .or(rest.first().filter(|_| rest.len() == 1))
+            .copied()
+    };
+    for _ in 0..80 {
+        let public =
+            |d: &Duel| {
+                let z = d.live.c(x).zone;
+                z != Zone::Hand
+                    || d.live.log.iter().chain(d.news()).any(|e| {
+                        matches!(e.fact, Fact::Shown) && e.card.is_some_and(|o| o.uid == x)
+                    })
+            };
+        if public(&a) || public(&b) {
+            break;
+        }
+        let same = matches!((&a.ask, &b.ask), (Some(p), Some(q)) if (p.seat, p.ask, p.source, p.picked) == (q.seat, q.ask, q.source, q.picked));
+        if same {
+            assert_eq!(fa, fb, "hạt giống {seed}, sau {n} câu");
+            let (p, q) = (a.ask.clone().unwrap(), b.ask.clone().unwrap());
+            if p.seat == foe {
+                assert_eq!(
+                    p.opts.iter().map(key).collect::<Vec<_>>(),
+                    q.opts.iter().map(key).collect::<Vec<_>>(),
+                    "{seed}"
+                );
+            }
+            let both: Vec<(usize, usize)> = (0..p.opts.len())
+                .filter(|i| p.opts[*i].card != Some(x) && p.opts[*i].act != Back)
+                .filter_map(|i| Some((i, q.opts.iter().position(|o| key(o) == key(&p.opts[i]))?)))
+                .collect();
+            if both.is_empty() {
+                break;
+            }
+            let (i, j) = both[r.below(both.len())];
+            a.play(i).unwrap();
+            b.play(j).unwrap();
+            n += 1;
+        } else {
+            // Một bên có thêm câu hỏi kín cho chủ lá: trả lời lặng lẽ rồi đợi bên kia.
+            let lone = |d: &Duel, e: &Duel| {
+                d.ask.as_ref().is_some_and(|p| p.seat == h)
+                    && (d.answers.len() > e.answers.len()
+                        || e.ask.as_ref().is_none_or(|q| {
+                            q.seat != h || !matches!(q.ask, Ask::Trigger | Ask::Cost | Ask::Pick)
+                        }))
+            };
+            let d = if lone(&a, &b) {
+                &mut a
+            } else if lone(&b, &a) {
+                &mut b
+            } else {
+                break;
+            };
+            let Some(i) = quiet(d) else { break };
+            d.play(i).unwrap();
+        }
+        for (d, f) in [(&a, &mut fa), (&b, &mut fb)] {
+            let now = json(d, foe);
+            if f.last() != Some(&now) {
+                f.push(now);
+            }
+        }
+    }
+    n
+}
+#[test]
+fn a_hidden_card_changes_nothing_for_the_other_seat() {
+    let many: u64 = std::env::var("MEME_DUELS").map_or(300, |n| n.parse().unwrap());
+    let asked: usize = (0..many).map(leak).sum();
+    assert!(asked as u64 > many * 5, "so được quá ít: {asked}");
+}

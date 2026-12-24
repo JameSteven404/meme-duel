@@ -39,10 +39,11 @@ impl Rules {
             rows,
         }
     }
+    pub fn find(&self, code: &str) -> Option<Print> {
+        self.codes.get(code).copied()
+    }
     pub fn print(&self, code: &str) -> Print {
-        *self
-            .codes
-            .get(code)
+        self.find(code)
             .unwrap_or_else(|| panic!("không có lá {code}"))
     }
     pub(super) fn lasting(&self, p: Print) -> bool {
@@ -181,7 +182,8 @@ pub enum Win {
     Resolve,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Why {
     Rule,
     Cost,
@@ -238,6 +240,29 @@ pub struct Event {
     /// Ai gây ra.
     pub by: Option<Seat>,
     pub fact: Fact,
+}
+
+/// Chỗ đứng của một lá, để người xem biết chiếu phim ở đâu. Trong hai bộ bài thì ô là -1.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Spot {
+    pub seat: Seat,
+    pub zone: Zone,
+    pub slot: i8,
+}
+/// Sự kiện dành cho người xem: thêm chỗ đứng lúc đó, và cả hai có biết đó là lá gì không.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Note {
+    pub ev: Event,
+    pub at: Option<Spot>,
+    pub from: Option<Spot>,
+    pub to: Option<Spot>,
+    pub open: bool,
+}
+impl std::ops::Deref for Note {
+    type Target = Event;
+    fn deref(&self) -> &Event {
+        &self.ev
+    }
 }
 
 /// Không ghi ghế: ai đang điều khiển lá lúc `Check` thì người đó được kích hoạt (TRG-15).
@@ -397,7 +422,7 @@ pub struct State {
     pub new: Vec<Event>,
     pub fresh: Vec<Event>,
     /// Mọi sự kiện của bước đang chạy, cho người xem.
-    pub log: Vec<Event>,
+    pub log: Vec<Note>,
     pub pending: Vec<Pending>,
     /// Trigger "khi bị lật" sinh ra ở `DmgBefore`, đợi tới `DmgAfter` (DMG-8).
     pub held: Vec<Pending>,
@@ -414,6 +439,8 @@ pub struct State {
     pub counters: Vec<(Obj, String, u8)>,
     /// Bản cuối cùng của những lá vừa rời chỗ, để đọc ATK của lá đã bị diệt.
     pub ghosts: Vec<Seen>,
+    /// Có người ngồi máy khác: cửa sổ nào cũng hỏi, kể cả khi không có gì để đáp.
+    pub decoy: bool,
     /// Ai đang gây ra việc: chủ mắt xích đang giải.
     pub actor: Option<Seat>,
     /// 0, 1, hoặc -1 là không ai thắng, kèm lý do.
@@ -461,6 +488,8 @@ pub enum Act {
     Card,
     Slot,
     Number,
+    /// Bỏ các câu vừa trả lời trong bước này.
+    Back,
 }
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Opt {
@@ -547,6 +576,7 @@ impl State {
             due: vec![],
             spent: vec![],
             counters: vec![],
+            decoy: false,
             ghosts: vec![],
             actor: None,
             over: None,
@@ -720,8 +750,64 @@ impl State {
             by,
             fact,
         };
-        self.log.push(e.clone());
+        self.note(e.clone());
         self.raw.push(e);
+    }
+    pub(super) fn spot(&self, u: Uid) -> Spot {
+        let c = self.c(u);
+        let p = &self.p[c.owner as usize];
+        let at = |l: &[Uid]| l.iter().rposition(|x| *x == u).map_or(-1, |i| i as i8);
+        let slot = match c.zone {
+            Zone::Hand => at(&p.hand),
+            Zone::Grave => at(&p.grave),
+            Zone::Out => at(&p.out),
+            Zone::Deck | Zone::Extra | Zone::Void => -1,
+            _ => c.slot as i8,
+        };
+        Spot {
+            seat: c.ctrl,
+            zone: c.zone,
+            slot,
+        }
+    }
+    /// Cả hai cùng biết đó là lá gì.
+    pub fn public(&self, u: Uid) -> bool {
+        let c = self.c(u);
+        match c.zone {
+            Zone::Hand | Zone::Deck | Zone::Extra => false,
+            z => c.up || !on_field(z),
+        }
+    }
+    /// Ghi cho người xem.
+    pub(super) fn note(&mut self, ev: Event) {
+        let card = ev.card.map(|o| o.uid);
+        let to = match ev.fact {
+            Fact::Attack(to) => to,
+            _ => ev.partner,
+        };
+        let open = matches!(ev.fact, Fact::Shown | Fact::Activated { .. })
+            || card.is_some_and(|u| self.public(u))
+            || ev.was.is_some_and(|w| w.up && on_field(w.zone));
+        self.log.push(Note {
+            at: card.map(|u| self.spot(u)),
+            from: None,
+            to: to.map(|o| self.spot(o.uid)),
+            open,
+            ev,
+        });
+    }
+    /// Lá vừa đổi chỗ còn được chỉnh chủ, ô hay mặt úp: ghi lại chỗ đứng cho đúng.
+    pub(super) fn renote(&mut self, u: Uid) {
+        let (at, public) = (self.spot(u), self.public(u));
+        if let Some(n) = self.log.iter_mut().rev().find(|n| {
+            n.ev.card.is_some_and(|o| o.uid == u) && matches!(n.ev.fact, Fact::Moved { .. })
+        }) {
+            n.at = Some(at);
+            n.open = public
+                || n.ev.was.is_some_and(|w| {
+                    w.up && on_field(w.zone) || matches!(w.zone, Zone::Grave | Zone::Out)
+                });
+        }
     }
     /// Việc sau đây xảy ra sau việc trước đó, không cùng lúc.
     pub(super) fn split(&mut self) {
@@ -739,7 +825,7 @@ impl State {
         self.mv_by(u, to, slot, why, by);
     }
     pub(super) fn mv_by(&mut self, u: Uid, to: Zone, slot: u8, why: Why, by: Option<Seat>) {
-        let was = self.look(u, true);
+        let (was, left) = (self.look(u, true), self.spot(u));
         let old = *self.c(u);
         let ty = self.row(u).ty;
         let to = match to {
@@ -797,6 +883,8 @@ impl State {
                 why,
             },
         );
+        self.log.last_mut().expect("vừa ghi").from = Some(left);
+        self.renote(u);
         // Quái Xyz rời sân thì nguyên liệu xuống Mộ, không phải "tách" (SUM-53).
         for m in self.under(was.obj).collect::<Vec<_>>() {
             self.mv_by(m, Zone::Grave, 0, Why::Rule, by);
@@ -856,9 +944,16 @@ impl State {
     // ---- hỏi ----
     /// Câu hỏi chỉ có một đáp án thì không hỏi, nên cũng không có trên băng.
     pub(super) fn ask(&mut self, p: Prompt) -> Go<Opt> {
+        // Tự chọn hộ khi chỉ còn một lá kín hợp lệ là nói cho đối thủ biết chỉ có một lá như vậy.
+        let secret = |o: &Opt| o.card.is_some_and(|u| !self.public(u));
+        let bait = self.decoy && p.opts.iter().any(secret);
+        self.ask_or(p, bait)
+    }
+    /// Câu mồi (`bait`) thì hỏi cả khi chỉ có một đáp án, để khoảng dừng không nói ra điều gì.
+    pub(super) fn ask_or(&mut self, p: Prompt, bait: bool) -> Go<Opt> {
         debug_assert!(!p.opts.is_empty(), "câu hỏi không có đáp án: {p:?}");
         let i = match self.answers.get(self.at) {
-            _ if p.opts.len() == 1 => 0,
+            _ if p.opts.len() == 1 && !bait => 0,
             Some(i) => {
                 self.at += 1;
                 *i as usize
@@ -894,7 +989,11 @@ impl State {
     ) -> Go<Vec<Uid>> {
         let mut got = vec![];
         while got.len() < max {
-            let from = offer(self, &got);
+            let mut from = offer(self, &got);
+            // Thứ tự lá đưa ra không được nói gì về thứ tự bộ bài.
+            let deck = |u: &Uid| self.c(*u).zone == Zone::Deck;
+            from.sort_by_key(|u| (deck(u), if deck(u) { self.c(*u).print } else { 0 }));
+            from.dedup_by(|a, b| deck(a) && deck(b) && self.c(*a).print == self.c(*b).print);
             if from.is_empty() {
                 break;
             }

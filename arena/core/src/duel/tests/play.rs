@@ -191,7 +191,12 @@ impl Duel {
     }
     pub fn slots(&self) -> Vec<u8> {
         assert_eq!(self.q().ask, Ask::Slot);
-        self.q().opts.iter().map(|o| o.n).collect()
+        self.q()
+            .opts
+            .iter()
+            .filter(|o| o.act == Act::Slot)
+            .map(|o| o.n)
+            .collect()
     }
     /// Đánh một quái, hoặc đánh thẳng.
     pub fn hit(&mut self, from: Uid, to: Option<Uid>) -> &mut Self {

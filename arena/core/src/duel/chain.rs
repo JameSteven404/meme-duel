@@ -706,16 +706,43 @@ impl State {
         }
         Ok(())
     }
+    /// Chỉ xét tin công khai: ghế này còn lá kín, và trong cả kho có lá đáp được ở cửa sổ này (mục 5.4 của bản thiết kế).
+    /// shortcut: quét cả kho ở mỗi cửa sổ, chỉ khi đấu mạng; chậm thì lập bảng lúc nạp.
+    pub(super) fn might(&self, seat: Seat) -> bool {
+        let hand = !self.p[seat as usize].hand.is_empty();
+        let set = self.field(seat).any(|u| !self.c(u).up);
+        let fits = |r: &Row, e: &Effect| {
+            let hidden = match e.kind {
+                Kind::Quick => hand && e.from.contains(&Zone::Hand),
+                Kind::Trigger => hand && e.from.contains(&Zone::Hand) && !self.fresh.is_empty(),
+                Kind::Activate => {
+                    hand && r.ty == Type::Quick && seat == self.active
+                        || set && (r.ty == Type::Quick || r.ty.class() == Class::Trap)
+                }
+                _ => false,
+            };
+            hidden
+                && (!matches!(self.win, Win::Negation(_))
+                    || matches!(e.on, Some(On::Summoning(..))))
+                && (!self.stage.damage() || fits_damage(e, r.ty, self.stage))
+        };
+        (hand || set) && self.r.rows.iter().any(|r| r.fx.iter().any(|e| fits(r, e)))
+    }
     /// Hỏi một người có muốn đáp không.
     pub(super) fn respond(&mut self, seat: Seat) -> Go<bool> {
         let mut opts = self.activations(seat);
         opts.push(Opt::plain(Act::Pass));
-        let o = self.ask_one(
+        let bait = self.decoy && self.might(seat);
+        let p = Prompt {
             seat,
-            Ask::Respond,
-            self.chain.last().map(|l| l.src.uid),
+            ask: Ask::Respond,
+            source: self.chain.last().map(|l| l.src.uid),
+            picked: 0,
+            min: 1,
+            max: 1,
             opts,
-        )?;
+        };
+        let o = self.ask_or(p, bait)?;
         if o.act == Act::Pass {
             return Ok(false);
         }
@@ -788,11 +815,15 @@ impl State {
                 && self.c(u).zone != Zone::Hand
                 && self.can(seat, u, p.effect as usize, Some(p))
             {
-                opts.push(Opt {
+                let o = Opt {
                     act: Act::Activate,
                     card: Some(u),
                     n: p.effect,
-                });
+                };
+                // Hai việc ở hai lúc khác nhau thì kích hai lần (TRG-10), nhưng mỗi lần chỉ hỏi một dòng.
+                if !opts.contains(&o) {
+                    opts.push(o);
+                }
             }
         }
         if !opts.is_empty() {

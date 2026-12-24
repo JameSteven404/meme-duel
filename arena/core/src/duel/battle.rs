@@ -157,7 +157,9 @@ impl State {
             _ => {}
         }
         let all = self.beat_events();
-        self.log.extend(all.iter().cloned());
+        for ev in &all {
+            self.note(ev.clone());
+        }
         self.raw.extend(all);
         Ok(())
     }

@@ -50,6 +50,28 @@ pub fn card_text(r: &Row, rows: &[Row]) -> String {
         .join(" ")
 }
 
+fn line(s: &[String]) -> String {
+    s.iter()
+        .map(|s| capital(s) + ".")
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+/// Lời của riêng một hiệu ứng, cho nút kích hoạt.
+pub fn effect_text(rows: &[Row], print: Print, k: usize) -> String {
+    let this = &rows[print as usize];
+    line(&Vi { rows, this }.effect(&this.fx[k]))
+}
+/// Lời của một nhánh trong hiệu ứng "chọn một trong các việc sau".
+pub fn choice_text(rows: &[Row], print: Print, k: usize, n: usize) -> String {
+    let this = &rows[print as usize];
+    let e = &this.fx[k];
+    let run = ops(&e.run).find_map(|o| match o {
+        Op::Choose(all) => all.get(n),
+        _ => None,
+    });
+    run.map_or(String::new(), |r| line(&[Vi { rows, this }.run(r, e)]))
+}
+
 /// Viết hoa chữ đầu câu, bỏ qua dấu ngoặc mở đầu.
 fn capital(s: &str) -> String {
     let at = if s.starts_with('(') {

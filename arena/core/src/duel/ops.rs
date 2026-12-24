@@ -234,21 +234,14 @@ impl State {
                     got.push(from.remove(i));
                 }
                 got
-            } else if !p.up_to && from.len() <= n {
+            } else if !p.up_to
+                && from.len() <= n
+                && !(self.decoy && from.iter().any(|u| !self.public(*u)))
+            {
                 from
             } else {
                 let offer = |s: &Self, got: &[Uid]| {
                     let mut v = pool(s, got);
-                    // Trong bộ bài, các bản giống nhau gộp một.
-                    let deck = |u: &Uid| s.c(*u).zone == Zone::Deck;
-                    let mut seen = vec![];
-                    v.retain(|u| {
-                        !deck(u)
-                            || !seen.contains(&s.c(*u).print) && {
-                                seen.push(s.c(*u).print);
-                                true
-                            }
-                    });
                     if cost {
                         v.retain(|u| s.after_cost(cx, &[got, &[*u]].concat()));
                     }
@@ -447,6 +440,7 @@ impl State {
                     if let Some(w) = was {
                         (n.up, n.guard) = (w.up, w.guard);
                     }
+                    self.renote(o.uid);
                     cx.it.push(self.obj(o.uid));
                 }
                 return Ok(!cx.it.is_empty());

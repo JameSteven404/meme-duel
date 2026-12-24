@@ -47,7 +47,7 @@ fn t042_one_new_chain_turn_player_first() {
     assert_eq!((d.who(), d.links()), (1, vec![a]));
     d.use_(b);
     let order: Vec<u8> = d
-        .news
+        .news()
         .iter()
         .filter_map(|e| {
             if let Fact::Resolved { link, .. } = e.fact {

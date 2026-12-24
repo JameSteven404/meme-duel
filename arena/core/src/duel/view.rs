@@ -1,0 +1,473 @@
+//! Gói gửi cho một ghế. Mọi lá kín thành -1; `Uid`, hạt giống và thứ tự bộ bài không bao giờ rời lõi (INFO-9).
+//! Trường nào cũng phẳng vì `JsonUtility` của Unity không đọc được `null`, từ điển hay dữ liệu đa hình.
+use super::data::*;
+use super::run::Duel;
+use super::state::*;
+use super::text::{choice_text, effect_text};
+use serde::Serialize;
+
+/// Ô trống, và lá không được biết.
+pub const EMPTY: i32 = -2;
+pub const HIDDEN: i32 = -1;
+
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct View {
+    pub rev: u32,
+    pub turn: u16,
+    pub stage: Stage,
+    pub active: Seat,
+    pub actor: i8,
+    pub winner: i8,
+    pub reason: &'static str,
+    pub ask: AskView,
+    pub actions: Vec<ActView>,
+    pub chain: Vec<LinkView>,
+    pub summon: SummonView,
+    pub fight: FightView,
+    pub events: Vec<EventView>,
+    pub sides: [SideView; 2],
+}
+#[derive(Clone, PartialEq, Debug, Default, Serialize)]
+pub struct AskView {
+    pub kind: String,
+    #[serde(flatten)]
+    pub card: CardView,
+    pub effect: i8,
+    pub min: u8,
+    pub max: u8,
+    pub picked: u8,
+}
+/// Một lá và chỗ nó đứng. Không có lá thì `zone` rỗng.
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct CardView {
+    pub side: i8,
+    pub zone: String,
+    pub slot: i8,
+    pub id: i32,
+}
+impl Default for CardView {
+    fn default() -> Self {
+        Self {
+            side: -1,
+            zone: String::new(),
+            slot: -1,
+            id: EMPTY,
+        }
+    }
+}
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct ActView {
+    pub act: String,
+    /// Chặng muốn tới, chỉ khi `act` là `go`.
+    pub stage: String,
+    #[serde(flatten)]
+    pub card: CardView,
+    pub effect: i8,
+    pub n: u8,
+    pub text: String,
+}
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct LinkView {
+    pub seat: Seat,
+    #[serde(flatten)]
+    pub card: CardView,
+    pub effect: u8,
+    pub targets: Vec<CardView>,
+    /// `waiting`, `done` hoặc `negated`.
+    pub state: &'static str,
+}
+/// Lượt gọi còn vô hiệu được. Không có thì `id` là -2.
+#[derive(Clone, PartialEq, Debug, Default, Serialize)]
+pub struct SummonView {
+    #[serde(flatten)]
+    pub card: CardView,
+    pub how: String,
+}
+/// Đòn đánh đang diễn ra. Đánh trực tiếp thì `to` để trống.
+#[derive(Clone, PartialEq, Debug, Default, Serialize)]
+pub struct FightView {
+    pub from: CardView,
+    pub to: CardView,
+}
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct EventView {
+    pub kind: String,
+    /// Những việc cùng số thì xảy ra cùng lúc. Đếm lại từ 0 trong mỗi gói.
+    pub batch: u32,
+    #[serde(flatten)]
+    pub card: CardView,
+    pub from: CardView,
+    pub to: CardView,
+    pub by: i8,
+    pub why: String,
+    pub n: i32,
+}
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct Counter {
+    pub name: String,
+    pub n: u8,
+}
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct UnitView {
+    pub id: i32,
+    pub atk: i32,
+    pub def: i32,
+    pub level: i32,
+    pub guard: bool,
+    pub hidden: bool,
+    pub negated: bool,
+    /// Số lần đã đánh trong lượt.
+    pub attacks: u8,
+    pub overlay: Vec<i32>,
+    pub counters: Vec<Counter>,
+}
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct SupportView {
+    pub id: i32,
+    pub hidden: bool,
+    pub negated: bool,
+    /// Quái đang mang trang bị này.
+    pub host_side: i8,
+    pub host_slot: i8,
+    pub counters: Vec<Counter>,
+}
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct SideView {
+    pub lp: i32,
+    pub deck: usize,
+    pub normal: u8,
+    pub hand: Vec<i32>,
+    pub extra: Vec<i32>,
+    pub grave: Vec<i32>,
+    pub out: Vec<i32>,
+    /// Bảy ô: năm ô chính rồi hai Extra Monster Zone.
+    pub units: Vec<UnitView>,
+    pub supports: Vec<SupportView>,
+    pub ground: SupportView,
+}
+
+/// Tên của một nhánh không mang dữ liệu, đúng chữ đã khai trong serde.
+fn word(v: &impl Serialize) -> String {
+    match serde_json::to_value(v).expect("enum") {
+        serde_json::Value::String(s) => s,
+        serde_json::Value::Object(m) => m.keys().next().cloned().unwrap_or_default(),
+        _ => String::new(),
+    }
+}
+struct Eye<'a> {
+    s: &'a State,
+    me: Seat,
+}
+impl Eye<'_> {
+    fn id(&self, u: Uid) -> i32 {
+        let c = self.s.c(u);
+        // Bộ bài chính thì cả chủ cũng không được xem (INFO-3).
+        let mine = c.ctrl == self.me && c.zone != Zone::Deck;
+        if mine || self.s.public(u) {
+            i32::from(c.print)
+        } else {
+            HIDDEN
+        }
+    }
+    fn at(&self, s: Spot, id: i32) -> CardView {
+        let own = s.seat == self.me;
+        CardView {
+            side: s.seat as i8,
+            zone: word(&s.zone),
+            slot: if s.zone == Zone::Extra && !own {
+                -1
+            } else {
+                s.slot
+            },
+            id,
+        }
+    }
+    /// Lá đang ở đâu lúc này.
+    fn card(&self, u: Uid) -> CardView {
+        self.at(self.s.spot(u), self.id(u))
+    }
+    fn obj(&self, o: Obj) -> CardView {
+        if self.s.here(o) {
+            self.card(o.uid)
+        } else {
+            CardView::default()
+        }
+    }
+    fn counters(&self, u: Uid) -> Vec<Counter> {
+        let o = self.s.obj(u);
+        let mine = self.s.counters.iter().filter(|c| c.0 == o);
+        mine.map(|c| Counter {
+            name: c.1.clone(),
+            n: c.2,
+        })
+        .collect()
+    }
+    fn unit(&self, u: Uid) -> UnitView {
+        let c = self.s.c(u);
+        let id = self.id(u);
+        let (v, level) = (self.s.stats(u), self.s.level(u));
+        let known = |n: i32| if id == HIDDEN { 0 } else { n };
+        UnitView {
+            id,
+            atk: known(v.atk),
+            def: known(v.def),
+            level: known(level),
+            guard: c.guard,
+            hidden: !c.up,
+            negated: c.up && self.s.negated(u),
+            attacks: c.attacks,
+            overlay: self
+                .s
+                .under(self.s.obj(u))
+                .map(|m| i32::from(self.s.c(m).print))
+                .collect(),
+            counters: self.counters(u),
+        }
+    }
+    fn support(&self, u: Option<Uid>) -> SupportView {
+        let host = u.and_then(|u| self.s.c(u).host).filter(|h| self.s.here(*h));
+        let host = host.map(|h| self.s.spot(h.uid));
+        SupportView {
+            id: u.map_or(EMPTY, |u| self.id(u)),
+            hidden: u.is_some_and(|u| !self.s.c(u).up),
+            negated: u.is_some_and(|u| self.s.c(u).up && self.s.negated(u)),
+            host_side: host.map_or(-1, |h| h.seat as i8),
+            host_slot: host.map_or(-1, |h| h.slot),
+            counters: u.map_or(vec![], |u| self.counters(u)),
+        }
+    }
+    fn side(&self, seat: Seat) -> SideView {
+        let p = &self.s.p[seat as usize];
+        let ids = |l: &[Uid]| l.iter().map(|u| self.id(*u)).collect();
+        let on = |z: Zone, k: u8| {
+            self.s
+                .field(seat)
+                .find(|u| self.s.c(*u).zone == z && self.s.c(*u).slot == k)
+        };
+        let blank = UnitView {
+            id: EMPTY,
+            atk: 0,
+            def: 0,
+            level: 0,
+            guard: false,
+            hidden: false,
+            negated: false,
+            attacks: 0,
+            overlay: vec![],
+            counters: vec![],
+        };
+        SideView {
+            lp: p.lp,
+            deck: p.deck.len(),
+            normal: p.normal,
+            hand: ids(&p.hand),
+            extra: ids(&p.extra),
+            grave: ids(&p.grave),
+            out: ids(&p.out),
+            units: (0..7)
+                .map(|k| on(Zone::Monster, k).map_or(blank.clone(), |u| self.unit(u)))
+                .collect(),
+            supports: (0..5).map(|k| self.support(on(Zone::Support, k))).collect(),
+            ground: self.support(on(Zone::Ground, 0)),
+        }
+    }
+    fn act(&self, p: &Prompt, o: &Opt) -> ActView {
+        let rows = &self.s.r.rows;
+        // Đang giải mắt xích nào thì các nhánh là của hiệu ứng đó.
+        let link = || {
+            self.s
+                .chain
+                .iter()
+                .find(|l| l.done && Some(l.src.uid) == p.source)
+        };
+        let text = match (o.act, o.card) {
+            (Act::Activate, Some(u)) => effect_text(rows, self.s.c(u).print, o.n as usize),
+            (Act::Number, _) if p.ask == Ask::Option => link().map_or(String::new(), |l| {
+                choice_text(rows, l.print, l.effect as usize, o.n as usize)
+            }),
+            _ => String::new(),
+        };
+        // Lá trong bộ bài chỉ lộ ra khi luật cho tìm, và chỉ lộ mã, không lộ chỗ.
+        let card = o.card.map_or(CardView::default(), |u| {
+            let mut v = self.card(u);
+            if self.s.c(u).zone == Zone::Deck {
+                v.id = i32::from(self.s.c(u).print);
+            }
+            v
+        });
+        ActView {
+            act: word(&o.act),
+            stage: if let Act::Go(to) = &o.act {
+                word(to)
+            } else {
+                String::new()
+            },
+            card,
+            effect: if o.act == Act::Activate {
+                o.n as i8
+            } else {
+                -1
+            },
+            n: o.n,
+            text,
+        }
+    }
+    fn event(&self, n: &Note, batch: u32) -> EventView {
+        let holds = |s: Option<Spot>| {
+            s.is_some_and(|s| s.seat == self.me && !matches!(s.zone, Zone::Deck | Zone::Void))
+        };
+        let id = match n.card {
+            None => EMPTY,
+            Some(o) if n.open || holds(n.at) || holds(n.from) => i32::from(self.s.c(o.uid).print),
+            Some(_) => HIDDEN,
+        };
+        let spot = |s: Option<Spot>| s.map_or(CardView::default(), |s| self.at(s, HIDDEN));
+        let mut card = n.at.map_or(CardView::default(), |s| self.at(s, id));
+        let (kind, why, v) = match &n.fact {
+            Fact::Moved { why, .. } => ("moved", Some(*why), 0),
+            Fact::Used(why) => ("used", Some(*why), 0),
+            Fact::Summoned(_) => ("summoned", None, 0),
+            Fact::SetDown => ("set", None, 0),
+            Fact::Flipped => ("flipped", None, 0),
+            Fact::Turned => ("turned", None, 0),
+            Fact::Attack(_) => ("attack", None, 0),
+            Fact::Aimed => ("aimed", None, 0),
+            Fact::Targeted => ("targeted", None, 0),
+            Fact::Beat => ("beat", None, 0),
+            Fact::Fight(_) => ("fight", None, 0),
+            Fact::Lp { n, why, .. } => ("lp", Some(*why), *n),
+            Fact::Activated { link } => ("activated", None, i32::from(*link)),
+            Fact::Resolved { link, .. } => ("resolved", None, i32::from(*link)),
+            Fact::Enter(_) => ("enter", None, 0),
+            Fact::Shuffled(_) => ("shuffled", None, 0),
+            Fact::Shown => ("shown", None, 0),
+            Fact::Tossed(up) => ("tossed", None, i32::from(*up)),
+        };
+        // Với sự kiện của một người chứ không của một lá, `side` là người đó.
+        match n.fact {
+            Fact::Lp { seat, .. } | Fact::Shuffled(seat) => card.side = seat as i8,
+            _ => {}
+        }
+        EventView {
+            kind: kind.into(),
+            batch,
+            card,
+            from: spot(n.from),
+            to: spot(n.to),
+            by: n.by.map_or(-1, |s| s as i8),
+            why: match &n.fact {
+                Fact::Summoned(how) => word(how),
+                Fact::Enter(to) => word(to),
+                Fact::Fight(at) => word(at),
+                Fact::Resolved { ok: false, .. } => "failed".into(),
+                _ => why.map_or(String::new(), |w| word(&w)),
+            },
+            n: v,
+        }
+    }
+}
+impl Duel {
+    /// `rev` của ghế: số câu ghế đó đã trả lời. Dùng độ dài băng thì đối thủ đếm được bạn đã chọn mấy lần.
+    pub fn rev(&self, seat: Seat) -> u32 {
+        self.own[seat as usize]
+    }
+    pub fn view(&self, me: Seat) -> View {
+        let asked = self.ask.as_ref().filter(|p| p.seat == me);
+        // Ghế không được hỏi chỉ thấy những gì đã xong, hoặc những gì chính nó đã thấy lúc trả lời.
+        let s = match (&asked, &self.mid[me as usize]) {
+            (Some(_), _) => &self.live,
+            (None, Some(m)) => m,
+            (None, None) => &self.base,
+        };
+        let eye = Eye { s, me };
+        let mut notes: Vec<&Note> = self.past.iter().skip(self.seen[me as usize]).collect();
+        if asked.is_some() {
+            let skip = self.seen[me as usize].saturating_sub(self.past.len());
+            notes.extend(self.live.log.iter().skip(skip));
+        }
+        let (mut events, mut last, mut batch) = (vec![], None, 0);
+        for n in notes {
+            if last.is_some_and(|b| b != n.batch) {
+                batch += 1;
+            }
+            last = Some(n.batch);
+            events.push(eye.event(n, batch));
+        }
+        let over = self.base.over;
+        View {
+            rev: self.rev(me),
+            turn: s.turn,
+            stage: s.stage,
+            active: s.active,
+            actor: self.ask.as_ref().map_or(-1, |p| p.seat as i8),
+            winner: over.map_or(-2, |o| o.0),
+            reason: match over.map(|o| o.1) {
+                None => "",
+                Some(Reason::Lp) => "lp",
+                Some(Reason::Deck) => "deck",
+                Some(Reason::WinCard) => "win_card",
+                Some(Reason::Surrender) => "surrender",
+                Some(Reason::Aborted) => "aborted",
+            },
+            ask: match asked {
+                Some(p) => AskView {
+                    kind: word(&p.ask),
+                    card: p.source.map_or(CardView::default(), |u| eye.card(u)),
+                    effect: -1,
+                    min: p.min,
+                    max: p.max,
+                    picked: p.picked,
+                },
+                None => AskView {
+                    kind: if self.ask.is_some() {
+                        "wait".into()
+                    } else {
+                        String::new()
+                    },
+                    effect: -1,
+                    ..AskView::default()
+                },
+            },
+            actions: asked.map_or(vec![], |p| p.opts.iter().map(|o| eye.act(p, o)).collect()),
+            chain: s
+                .chain
+                .iter()
+                .map(|l| LinkView {
+                    seat: l.seat,
+                    card: CardView {
+                        id: i32::from(l.print),
+                        ..eye.obj(l.src)
+                    },
+                    effect: l.effect,
+                    targets: l.targets.concat().into_iter().map(|o| eye.obj(o)).collect(),
+                    state: match l {
+                        l if l.no_act || l.no_fx => "negated",
+                        l if l.done => "done",
+                        _ => "waiting",
+                    },
+                })
+                .collect(),
+            summon: s
+                .summon
+                .as_ref()
+                .map_or(SummonView::default(), |t| SummonView {
+                    card: CardView {
+                        side: t.seat as i8,
+                        zone: word(&Zone::Monster),
+                        slot: t.slot as i8,
+                        id: i32::from(s.c(t.card.uid).print),
+                    },
+                    how: word(&t.how),
+                }),
+            fight: s
+                .fight
+                .as_ref()
+                .map_or(FightView::default(), |f| FightView {
+                    from: eye.obj(f.from),
+                    to: f.to.map_or(CardView::default(), |t| eye.obj(t)),
+                }),
+            events,
+            sides: [eye.side(0), eye.side(1)],
+        }
+    }
+}

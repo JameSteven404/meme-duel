@@ -86,7 +86,20 @@ impl State {
             return Ok(());
         }
         let opts = self.open_options();
-        let o = self.ask_one(tp, Ask::Act, None, opts)?;
+        // Ở chặng chính thì lá nào trên tay cũng có thể là việc để làm, ở chặng khác chỉ có phép nhanh và bẫy.
+        let main = matches!(self.stage, Stage::Main1 | Stage::Main2)
+            && !self.p[tp as usize].hand.is_empty();
+        let bait = self.decoy && (main || self.might(tp));
+        let p = Prompt {
+            seat: tp,
+            ask: Ask::Act,
+            source: None,
+            picked: 0,
+            min: 1,
+            max: 1,
+            opts,
+        };
+        let o = self.ask_or(p, bait)?;
         match o.act {
             Act::Go(to) => (self.want, self.win) = (to, Win::Closing),
             Act::Activate => {
@@ -153,6 +166,7 @@ impl State {
             Act::Set if self.row(u).ty.class() != Class::Monster => {
                 self.lay(tp, u)?;
                 self.m(u).up = false;
+                self.renote(u);
                 self.emit(Some(self.obj(u)), Fact::SetDown);
             }
             Act::Turn => {
@@ -201,7 +215,7 @@ impl State {
         }
         (self.stage, self.win) = (to, Win::Enter);
         // Chỉ để người xem biết: vào chặng không kích trigger nào (TURN-6).
-        self.log.push(Event {
+        self.note(Event {
             batch: self.batch,
             card: None,
             was: None,

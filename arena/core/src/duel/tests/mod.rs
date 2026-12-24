@@ -2,6 +2,8 @@ mod battles;
 mod chains;
 mod data;
 mod extras;
+mod fuzz;
+mod hidden;
 mod limits;
 mod numbers;
 mod oddities;

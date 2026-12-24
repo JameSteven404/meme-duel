@@ -313,6 +313,7 @@ impl State {
         c.came = special.then_some(came);
         c.proper |= proper;
         let print = c.print;
+        self.renote(u);
         if special {
             self.p[seat as usize].called.push(print);
         }
@@ -551,6 +552,7 @@ impl State {
                     self.mv(u, Zone::Monster, slot, Why::Rule);
                     let c = self.m(u);
                     (c.up, c.guard) = (false, true);
+                    self.renote(u);
                     self.emit(Some(self.obj(u)), Fact::SetDown);
                     self.used(&paid, u, Why::Tribute);
                 } else {

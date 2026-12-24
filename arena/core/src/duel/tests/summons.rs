@@ -100,7 +100,7 @@ fn t033_a_negated_summon_is_gone_and_still_spent() {
     assert_eq!((d.who(), d.live.win), (1, Win::Negation(1)));
     d.use_(n);
     assert_eq!((d.lp(1), d.zone(v)), (4000, Zone::Grave));
-    assert!(!d.news.iter().any(|e| matches!(e.fact, Fact::Summoned(_))));
+    assert!(!d.news().iter().any(|e| matches!(e.fact, Fact::Summoned(_))));
     assert!(d.idle() && !d.can(Summon, w) && !d.can(Set, w));
 }
 #[test]

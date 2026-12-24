@@ -113,7 +113,7 @@ pub fn check(rows: &[Row]) -> Vec<String> {
 }
 
 /// Đi trên JSON để không lệnh mới nào bị bỏ sót khi tìm mã lá và tên hệ.
-fn mentions(v: &serde_json::Value, found: &mut impl FnMut(&str, &str)) {
+pub(super) fn mentions(v: &serde_json::Value, found: &mut impl FnMut(&str, &str)) {
     match v {
         serde_json::Value::Object(m) => m.iter().for_each(|(k, v)| match v.as_str() {
             Some(word) => found(k, word),

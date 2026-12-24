@@ -146,7 +146,7 @@ fn small_words() {
     assert_eq!((d.live.p[0].grave.len(), d.live.p[0].deck.len()), (4, 17));
     d.use_(p);
     assert!(d
-        .news
+        .news()
         .iter()
         .any(|e| e.fact == Fact::Shown && e.card == Some(d.live.obj(w))));
     assert_eq!(d.zone(g), Zone::Monster);
