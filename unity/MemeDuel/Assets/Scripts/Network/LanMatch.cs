@@ -198,7 +198,7 @@ namespace MemeDuel
         void ApplyFrame(RoomEvent e,bool catchUp)
         {
             if(e.first<0||e.first>1||e.round<roomRound||e.round>roomRound+1||
-               (uint)e.homeSkin>=DuelStage.FieldCount||(uint)e.awaySkin>=DuelStage.FieldCount||
+               (uint)e.homeSkin>=StoneArt.Count||(uint)e.awaySkin>=StoneArt.Count||
                !DuelFamiliar.Valid(e.homeFamiliar)||!DuelFamiliar.Valid(e.awayFamiliar))
                 throw new InvalidDataException();
             int home=db.PlayIndex(e.home),away=db.PlayIndex(e.away);

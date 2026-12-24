@@ -66,7 +66,7 @@ npx playwright install chromium
 .\arena\out\Windows\MemeDuel.exe
 ```
 
-Pass `-Unity 'path-to-Unity.exe'` for a nonstandard installation. `-StageOnly` prepares the native libraries, printed cards and assets without launching the Editor. To distribute a test build, run `.\scripts\arena\build.ps1 -ReleaseZip`. It checks a fresh staging directory and creates `arena/out/Meme-Duel-Windows.zip`. Extract the entire ZIP on each target machine. Compare the **BẢN** codes before starting a LAN match. `Choi-ngay.html` contains the offline guide.
+Pass `-Unity 'path-to-Unity.exe'` for a nonstandard installation. `-StageOnly` prepares the native libraries, printed cards and assets without launching the Editor. To distribute a test build, run `.\scripts\arena\build.ps1 -ReleaseZip`. It checks a fresh staging directory and creates `arena/out/Meme-Duel-Windows.zip`. The build machine needs [the original clips of the GIF cards that are cleared for use](docs/rust/HAI-TOC-MEME.md#ảnh-động-khi-triệu-hồi). Extract the entire ZIP on each target machine. Compare the **BẢN** codes before starting a LAN match. `Choi-ngay.html` contains the offline guide.
 
 ## Source map
 

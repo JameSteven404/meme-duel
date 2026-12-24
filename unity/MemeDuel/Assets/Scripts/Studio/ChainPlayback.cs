@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -53,6 +54,7 @@ namespace MemeDuel
         void ClearChainPlayback()
         {
             chainBeats.Clear();
+            Array.Clear(linkSize,0,linkSize.Length);
             chainCursor=currentLink=paintedCount=0;
             resultSound=wasReply=chainTableHeld=false;
         }
@@ -115,6 +117,10 @@ namespace MemeDuel
             if(heldPiles!=0){
                 heldPiles=0;
                 HoldGraves();
+            }
+            foreach(var c in spent){
+                heldPiles|=1<<c.side;
+                ShowZone(Find(Zone.Grave,c.side),previousView.sides[c.side]);
             }
             if(destination!=null&&(simpleFly||dramatic))
                 destination.face.enabled=destination.shadow.enabled=false;

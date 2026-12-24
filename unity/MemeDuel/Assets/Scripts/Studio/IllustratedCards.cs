@@ -36,7 +36,7 @@ namespace MemeDuel
                 }catch(Exception){Debug.LogWarning("Dùng mặt bài 2D cho "+code+" vì thiếu lớp tranh tách nền.");}
             }
         }
-        partial void ShowPortrait(Rect bounds,float u,float opacity,ref bool shown)
+        void ShowPortrait(Rect bounds,float u,float opacity,ref bool shown)
         {
             if(active==null)return;
             // The original Atlas print stops halfway up the earth. Place the cut on
@@ -48,7 +48,7 @@ namespace MemeDuel
             }
             active.cut.Draw(bounds,u,opacity);shown=true;
         }
-        partial void ClearPortrait()
+        void ClearPortrait()
         {
             foreach(var item in portraits.Values)item.Dispose();
             portraits.Clear();active=null;

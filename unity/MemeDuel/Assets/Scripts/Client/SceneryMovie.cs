@@ -73,8 +73,8 @@ namespace MemeDuel
             yield return ShowControl("Trở về sân");
             yield return ShowControl("Góc thấp");
             yield return PreviewPan(156,-37,49);
-            yield return ShowControl("Dùng sân này");
-            Verify(profile.skin==2,"preview saves the player's half only");
+            yield return ShowControl("Quay lại");
+            Verify(profile.skin==2,"a choice is the player's half only");
 
             Mark("Trong ván đấu • Chạm vào góc sân rồi kéo bài");
             yield return DragSetup("duo",0);

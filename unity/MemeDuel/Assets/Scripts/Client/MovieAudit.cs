@@ -253,12 +253,11 @@ namespace MemeDuel
                     before.units[2].id==unit&&before.supports[0].id==quick&&before.supports[0].hidden&&
                     before.lp==8000&&Board.actions.Length==2&&Verb("pass")>=0,"same optional response");
                 yield return Frames(use?39:72);
-                yield return ShowControl("ready/0",-1,15,5);
-                Verify(Board.rev==14&&picked>=0&&Board.actions[picked].verb=="trigger"&&
-                    Board.actions[picked].from==0&&Verb("pass")>=0,"inspect without paying or committing");
+                var answer=Board.actions[activations[0].action];
+                Verify(Board.rev==14&&answer.verb=="trigger"&&answer.from==0&&Verb("pass")>=0,"inspect without paying or committing");
                 yield return Frames(use?48:67);
                 Mark(use?"Đáp trả từ sân · Đòn đánh mất mục tiêu":"Không đáp trả · Giữ phép đang úp");
-                yield return ShowControl(use?CommandKey(picked):"Không đáp trả",1,18,9);
+                yield return ShowControl(use?VerbLabel(activations[0].action):"Không đáp trả",-1,18,9);
                 // Leave the result visible before the bot's next move.
                 wait=8;
                 Verify(Board.rev==15&&Board.active==1&&Board.actor==1&&Board.chain.Length==0,
@@ -280,16 +279,65 @@ namespace MemeDuel
                 yield return Frames(use?92:62);
             }
         }
+        // Short, repeatable input demo on the stone board. Each cut resumes a legal
+        // local match. Only the cursor and its tap ring are added by the recorder.
+        IEnumerator TableMovie()
+        {
+            Mark("Chọn lá và xem hai thế");
+            yield return DragSetup("duo",0);
+            Verify(Stone&&Board.rev==0,"stone movie opening");
+            yield return Frames(28);
+            yield return Follow(CardPoint(0),"first card",16,16,false);
+            yield return Frames(27);
+            var place=stage.Bounds(stage.Find(Zone.Unit,0,1)).center;
+            yield return Follow(place,"legal destination",17,7,false);
+            int play=Offered("summon");
+            yield return Frames(20);
+            yield return ShowControl("drop/"+play,-1,15,9);
+            yield return SettleTable();
+            Verify(Board.rev==1&&Board.sides[0].units[1].id==db.Id("Q15"),"selected destination");
+            yield return Frames(19);
+            Mark("Kéo thả và xem trước");
+            yield return ShowDrag(CardPoint(0),stage.Bounds(stage.Find(Zone.Unit,0,3)).center);
+            int follow=Offered("special");
+            yield return Frames(15);
+            yield return ShowControl("drop/"+follow,-1,16,8);
+            yield return SettleTable();
+            Verify(Board.rev==2,"one action per confirmation");
+            yield return Frames(27);
+            Mark("Mở lựa chọn chuyển pha");
+            yield return Scenario("cs","one-piece",11170,1,4);
+            yield return Frames(25);
+            yield return Follow(PhaseTab.center,"phase tab",17,8,false);
+            Verify(PhaseMenu&&Board.rev==4,"choose before leaving the phase");
+            yield return Frames(26);
+            yield return ShowControl("Vào giao tranh",-1,14,9);
+            yield return SettleTable();
+            Verify(Board.phase=="battle","battle on stone");
+            yield return Frames(27);
+            Mark("Lượt đối thủ và quyền đáp trả");
+            yield return Scenario("toang","cs",35,0,14);
+            Verify(Board.active==1&&Board.actor==0&&Board.chain.Length==1,"opponent attack");
+            yield return Frames(81);
+            yield return ShowControl("Không đáp trả",-1,17,14);
+            wait=12;
+            yield return SettleTable();
+            Verify(Board.rev==15&&Board.sides[0].lp==6100,"damage matches the displayed consequence");
+            Mark("Kết quả trừ 1.900 Fan");
+            yield return Frames(56);
+        }
         IEnumerator Movie()
         {
             string take=Option("-duelTake")??"demo";
             profile.shortEffects=profile.reduced=profile.muted=false;profile.coach=true;
             profile.first=0;profile.home=db.Preset("meo");profile.away=db.Preset("ai-hoi");
-            profile.difficulty=1;profile.familiar=0;profile.skin=0;Apply();
+            profile.difficulty=1;profile.familiar=0;profile.neon=take!="table"&&take!="cat";profile.skin=0;Apply();
             audioBus.BeginCapture(movieRate);
             stage.PrintsOnly=true; // Never include private local files in a demo export.
             recording=true;
-            if(take=="chain")yield return ChainTest();
+            if(take=="table")yield return TableMovie();
+            else if(take=="cat")foreach(int i in new[]{3,1,12,6})yield return ShootClip(i);
+            else if(take=="chain")yield return ChainTest();
             else if(take=="response")yield return ResponseMovie();
             else if(take=="controls")yield return InteractionTest();
             else if(take=="companions")yield return CompanionMovie();
@@ -302,11 +350,11 @@ namespace MemeDuel
                     if(i==8){
                         profile.familiar=0;
                         yield return RecordProbe("hit-heavy","Mướp đỡ đòn · 3.200 công");
-                        profile.skin=1;profile.familiar=3;
+                        profile.neon=true;profile.skin=1;profile.familiar=3;
                         yield return RecordProbe("lp-run","Quạc trúng ba đòn · 8.000 LP về 0");
                         profile.familiar=2;
                         yield return RecordProbe("heal","Hồi phục nửa sân · 300 lên 1.700 LP");
-                        profile.skin=0;profile.familiar=0;
+                        profile.neon=true;profile.skin=0;profile.familiar=0;
                     }
                     yield return ShootClip(i);
                 }

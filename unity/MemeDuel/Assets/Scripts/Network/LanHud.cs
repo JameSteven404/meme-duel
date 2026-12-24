@@ -30,29 +30,32 @@ namespace MemeDuel
             string label=RoomNotice();
             if(label==null)return;
             // Keep status visible above a modal, a cut-in or the initial deal.
-            Border(R(505,5,590,31),Ink,LinkDown?Sun:Mint,8);
-            Mid(R(517,5,566,31),label,15,LinkDown?Sun:Mint,Face.Bold,12);
+            Border(R(504,8,592,32),Ink,LinkDown?Sun:Mint,8);
+            Mid(R(520,8,560,32),label,15,LinkDown?Sun:Mint,Face.Bold,12);
         }
+        // Above the far deck.
+        // A healthy link is one dot on the menu button. Words appear only while a move is slow to arrive.
+        float sentAt;
         void NetworkBanner()
         {
             if(!NetworkMatch||RoomInterrupted||showResult)return;
             if(LinkDown){RoomNoticeStrip();return;}
             if(stage.FullOverlay||stage.Spotlight||dealing)return;
-            var text=orderSent?"ĐANG GỬI…":RoomText(roomPing>=0?"LAN  ·  "+(roomPing==0?"<1":roomPing.ToString())+" ms":"LAN  ·  ĐÃ NỐI");
-            Border(R(26,842,254,37),Ink,Thin,8);
-            Diamond(46,860,5,orderSent?Sun:Mint);
-            Text(R(59,842,132,37),text,14,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,11);
-            Right(R(188,842,80,37),"VÁN "+roomRound,13,Mint);
+            if(!orderSent)sentAt=uiTime;
+            bool slow=orderSent&&uiTime-sentAt>1;
+            var dot=new Vector2(Gear.xMax-9,Gear.yMax-9);
+            Box(R(dot.x-9,dot.y-9,18,18),Ink,9);Box(R(dot.x-6,dot.y-6,12,12),slow?Sun:Mint,6);
+            if(slow)Outlined(R(96,32,240,40),"ĐANG GỬI…",18,Sun,Face.Bold,TextAnchor.MiddleLeft);
         }
         void BrokenLink()
         {
             Box(R(0,0,1600,900),C(0x03071d,.76f));
-            Border(R(413,269,774,359),Panel,recovering?Sun:Thin,19,2);
-            Mid(R(456,305,688,68),recovering?RejoinLabel:"ĐÃ NGẮT KẾT NỐI",34,recovering?Sun:Ivory,Face.Smash);
-            Text(R(473,399,654,85),recovering
+            Border(R(416,272,768,360),Panel,recovering?Sun:Thin,19,2);
+            Mid(R(456,304,688,72),recovering?RejoinLabel:"ĐÃ NGẮT KẾT NỐI",34,recovering?Sun:Ivory,Face.Smash);
+            Text(R(472,400,656,88),recovering
                 ?"Giữ trò chơi mở trên cả hai máy. Khi mạng trở lại, hai bên sẽ tiếp tục từ nước đã xác nhận."
                 :roomProblem??"Phòng đã đóng.",20,Pale,Face.Plain,TextAnchor.MiddleCenter,true,16);
-            if(Button(R(562,515,476,63),recovering?"Rời phòng":"Về sảnh",null,true,18)){
+            if(Button(R(560,512,480,64),recovering?"Rời phòng":"Về sảnh",null,true,18)){
                 if(recovering)Pop(Overlay.LeaveRoom);else Home();
             }
         }
@@ -61,26 +64,28 @@ namespace MemeDuel
             "Bạn  ·  "+RoomDeckLabel(host?home:away)+"        /        Đối thủ  ·  "+RoomDeckLabel(host?away:home);
         void RoomMenu()
         {
-            Sheet(R(501,133,598,665),RoomText("PHÒNG LAN    /    VÁN "+roomRound));
-            Mid(R(531,222,538,32),roomDeckLabels,16,Pale,Face.Bold);
-            if(Button(R(548,259,503,55),"TRỞ LẠI BÀN",Mint,true,20,true))ClosePopup();
-            if(Button(R(548,326,244,53),"Cách chơi"))Pop(Overlay.Help);
-            if(Button(R(808,326,243,53),"Cài đặt"))Pop(Overlay.Options);
-            if(Button(R(548,399,247,53),"Nhật ký trận đấu",null,true,16))OpenLog();
-            if(Button(R(805,399,246,53),"Xem bộ của bạn",null,StartingList!=null,16))ViewStartingList();
-            if(Button(R(548,472,247,53),"Xem khu loại đối thủ",null,true,16))OpenPile(1,Zone.Out);
-            if(MotionSwitch(R(805,472,246,53)))return;
-            if(Button(R(548,547,503,53),"Xin thua ván này",Sun,RoomInput&&!Board.Over,18))Pop(Overlay.Surrender);
-            if(Button(R(548,619,503,53),"Rời phòng"))Pop(Overlay.LeaveRoom);
+            Sheet(R(504,136,592,664),RoomText("PHÒNG LAN    /    VÁN "+roomRound));
+            Mid(R(528,221,544,32),roomDeckLabels,16,Pale,Face.Bold);
+            if(roomPing>=0&&!LinkDown)Right(R(816,160,168,32),RoomText("LAN  ·  "+(roomPing==0?"<1":roomPing.ToString())+" ms"),16,Mint);
+            if(Button(R(552,256,496,56),"TRỞ LẠI BÀN",Mint,true,20,true))ClosePopup();
+            if(Button(R(552,328,160,48),"Cách chơi"))Pop(Overlay.Help);
+            if(ViewButton(R(720,328,160,48)))return;
+            if(Button(R(888,328,160,48),"Cài đặt"))Pop(Overlay.Options);
+            if(Button(R(552,400,240,56),"Nhật ký trận đấu",null,true,16))OpenLog();
+            if(Button(R(808,400,240,56),"Xem bộ của bạn",null,StartingList!=null,16))ViewStartingList();
+            if(Button(R(552,472,240,56),"Xem khu loại đối thủ",null,true,16))OpenPile(1,Zone.Out);
+            if(MotionSwitch(R(808,472,240,56)))return;
+            if(Button(R(552,544,496,56),"Xin thua ván này",Sun,RoomInput&&!Board.Over,18))Pop(Overlay.Surrender);
+            if(Button(R(552,616,496,56),"Rời phòng"))Pop(Overlay.LeaveRoom);
             string status=recovering?"Giữ phòng mở trên cả hai máy để nối lại.":
                 lan==null?(UnseenRoomResult?"Đã ngắt kết nối. Trở lại bàn để xem kết quả.":"Kết nối với người kia đã đóng."):
                 AwaitingReceipt?"Đang chờ xác nhận từ máy đối thủ.":
                 UnseenRoomResult?"Trở lại bàn để xem kết quả ván này.":
                 frames.Count>0?"Trở lại bàn để xem cập nhật mới nhất.":
                 Board.Over?"Trở lại bàn để xem kết quả.":"Người kia vẫn có thể chơi khi bạn mở menu.";
-            Mid(R(538,683,524,43),status,16,LinkDown||AwaitingReceipt?Sun:Pale);
-            Border(R(548,735,503,42),Ink,Thin,9);
-            Mid(R(558,735,483,42),roomCheck,18,Mint,Face.Bold);
+            Mid(R(536,680,528,48),status,16,LinkDown||AwaitingReceipt?Sun:Pale);
+            Border(R(552,736,496,40),Ink,Thin,9);
+            Mid(R(560,736,480,40),roomCheck,18,Mint,Face.Bold);
         }
         void SurrenderPrompt()
         {
@@ -91,12 +96,12 @@ namespace MemeDuel
             // A confirmation is tied to the position that was visible when
             // the player opened it. Never submit a surrender on a newer one.
             bool ended=ResultKnown||Board.Over;
-            Sheet(R(449,269,702,354),ended?"Ván đấu đã kết thúc":LinkDown?"Kết nối gián đoạn":"Bàn vừa thay đổi");
+            Sheet(R(448,272,704,352),ended?"Ván đấu đã kết thúc":LinkDown?"Kết nối gián đoạn":"Bàn vừa thay đổi");
             string message=ended?"Đã có kết quả trong lúc bạn mở menu. Yêu cầu xin thua chưa được gửi.":
                 LinkDown?"Yêu cầu xin thua chưa được gửi. Hãy xem lại bàn khi kết nối trở lại.":
                 "Đã có nước mới. Hãy xem lại bàn rồi chọn Xin thua nếu bạn vẫn muốn nhường ván.";
-            Para(R(496,389,606,117),message,21,Pale,Face.Plain,17);
-            if(Button(R(493,519,609,58),ended?"Xem kết quả":"Trở lại bàn",Mint,true,19))
+            Para(R(496,392,608,112),message,21,Pale,Face.Plain,17);
+            if(Button(R(496,520,608,56),ended?"Xem kết quả":"Trở lại bàn",Mint,true,19))
                 overlay=returnTo=Overlay.None;
         }
         void RematchDeck(bool canChange)
@@ -107,11 +112,11 @@ namespace MemeDuel
             int start=full?db.decks.Length:0;
             int count=full?db.curated.Length:db.decks.Length;
             int index=roomDeck-start;
-            if(Arrow(R(452,513,52,52),-1,canChange))PickRoomDeck(start+(index+count-1)%count);
-            if(Arrow(R(882,513,52,52),1,canChange))PickRoomDeck(start+(index+1)%count);
-            Mid(R(510,504,366,36),db.PlayDeck(roomDeck).name,22,Ivory,Face.Smash,15);
-            Mid(R(510,540,366,26),RoomDeckLabel(roomDeck)+"   ·   "+(roomDeck-start+1)+" / "+count,16,full?Mint:Pale);
-            if(Button(R(950,513,198,52),"Sang "+(full?StockLabel:FullArtLabel),null,canChange,16))
+            if(Arrow(R(456,512,48,56),-1,canChange))PickRoomDeck(start+(index+count-1)%count);
+            if(Arrow(R(888,512,48,56),1,canChange))PickRoomDeck(start+(index+1)%count);
+            Mid(R(512,504,368,40),db.PlayDeck(roomDeck).name,22,Ivory,Face.Smash,15);
+            Mid(R(512,544,368,24),RoomDeckLabel(roomDeck)+"   ·   "+(roomDeck-start+1)+" / "+count,16,full?Mint:Pale);
+            if(Button(R(952,512,200,56),"Sang "+(full?StockLabel:FullArtLabel),null,canChange,16))
                 PickRoomDeck(LastRoomDeck(!full));
         }
         void NextRoundPanel()
@@ -119,8 +124,8 @@ namespace MemeDuel
             if(lan==null){
                 string message=roomProblem??"Người kia đã rời phòng.";
                 if(ReceiptMissing)message+=" Chưa rõ người kia đã nhận kết quả chưa.";
-                Text(R(449,511,703,80),message,18,Pale,Face.Plain,TextAnchor.MiddleCenter,true,14);
-                if(Button(R(452,617,696,57),"Về sảnh"))Home();
+                Text(R(448,512,704,80),message,18,Pale,Face.Plain,TextAnchor.MiddleCenter,true,14);
+                if(Button(R(456,616,696,56),"Về sảnh"))Home();
                 return;
             }
             bool canChange=CanPickAgain;
@@ -128,9 +133,9 @@ namespace MemeDuel
             string label=recovering?RejoinLabel:AwaitingReceipt?"Đang gửi kết quả. Hãy giữ phòng mở.":
                 orderSent?"Đang xác nhận bộ bài…":retryVote?VoteAgain:theirReady?"Người kia đã sẵn sàng":
                 myReady?"Đã chọn bộ. Đợi bạn đấu…":roomSeat==0?"Bạn đấu đã nhận kết quả. Ván sau đổi người đi trước.":"Tái đấu sẽ đổi người đi trước";
-            Mid(R(456,566,689,40),label,16,recovering||AwaitingReceipt||retryVote?Sun:theirReady?Mint:Pale);
-            if(Button(R(452,621,391,61),myReady?"Đã sẵn sàng":orderSent?"Đang gửi…":"TÁI ĐẤU",Mint,canChange,21,true))RequestRematch();
-            if(Button(R(861,621,287,61),"Rời phòng")){
+            Mid(R(456,568,688,40),label,16,recovering||AwaitingReceipt||retryVote?Sun:theirReady?Mint:Pale);
+            if(Button(R(456,624,384,56),myReady?"Đã sẵn sàng":orderSent?"Đang gửi…":"TÁI ĐẤU",Mint,canChange,21,true))RequestRematch();
+            if(Button(R(864,624,288,56),"Rời phòng")){
                 if(AwaitingReceipt||recovering||myReady||orderSent||frames.Count>0)Pop(Overlay.LeaveRoom);
                 else Home();
             }

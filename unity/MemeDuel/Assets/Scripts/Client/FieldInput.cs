@@ -46,6 +46,13 @@ namespace MemeDuel
             clearView=show?Board:null;
             stage.FieldOverview(show);
         }
+        // From the pause sheet, so the duel itself carries one button less.
+        bool ViewButton(Rect r)
+        {
+            if(!Button(r,"Góc toàn sân",null,!isReview&&!stage.Busy&&!ChainOpen&&!Board.Over,16))return false;
+            ClosePopup();GUIReset();Overview(true);
+            return true;
+        }
         int seatClicks,lastSeatKey=-1;
         void StrikeProp(int key,int band)
         {
@@ -120,36 +127,21 @@ namespace MemeDuel
         }
         bool RailCoversScenery()
         {
-            if(Mouse.x<RailX||Mouse.x>RailX+RailW)return false;
-            if(Mouse.y>=PhaseTop&&Mouse.y<416||Mouse.y>=768&&Mouse.y<879)return true;
-            if(canPlay&&ChainOpen&&Mouse.y>=648&&Mouse.y<761)return true;
-            if(canPlay&&activations.Count>0){if(CommandArea.Contains(Mouse))return true;}
-            else if(Mouse.y>=452&&Mouse.y<455+(!canPlay?60:Board.phase=="discard"?183:62))return true;
-            if(human&&Mouse.y>=650&&Mouse.y<758){
-                int end=Verb("end");
-                bool go=Verb("battle")>=0||Verb("encore")>=0||Verb("pass")>=0||Verb("stoppendulum")>=0;
-                return Mouse.y<707?go&&end>=0:go||end>=0;
-            }
-            return false;
+            return OnSeal||ToolRow.Contains(Mouse)||BanishedButton.Contains(Mouse)||Gear.Contains(Mouse)||TurnStripArea.Contains(Mouse);
         }
         void FieldDuringDuel(bool covered)
         {
             if(!CanSeeField||Block){Overview(false);return;}
             bool full=WithoutPanels;
-            var toggle=NetworkMatch?R(26,791,254,43):R(24,827,235,46);
-            if(Button(toggle,full?"Trở về sân":"Góc toàn sân",full?(Color?)Mint:null,true,16)){
-                Overview(!full);
-                return;
-            }
+            var toggle=R(16,16,176,48);
+            if(full&&Button(toggle,"Trở về sân",Mint,true,17)){Overview(false);return;}
             if(!Inside||covered||Consumed||raisedIndex>=0||cardUnderPointer!=-2||
-                toggle.Contains(Mouse)||NetworkMatch&&R(26,842,254,37).Contains(Mouse)||OwnerArea.Contains(Mouse)||
+                full&&toggle.Contains(Mouse)||
                 LifeFrame(0).Contains(Mouse)||LifeFrame(1).Contains(Mouse))return;
             if(!full){
-                if(R(18,18,480,50).Contains(Mouse)||RailCoversScenery()||
-                   Board.rev>0&&R(310,76,284,46).Contains(Mouse)||
-                   (profile.coach||Board.pendulum||Board.phase=="discard")&&R(18,82,284,CoachHeight).Contains(Mouse))return;
+                if(RailCoversScenery()||Board.rev>0&&RecentArea.Contains(Mouse))return;
             }
-            if(Mouse.y<=73&&Mouse.x>505&&Mouse.x<1094||HasToast&&R(1000,70,265,58).Contains(Mouse))return;
+            if(Mouse.y<=63&&Mouse.x>505&&Mouse.x<1094||HasToast&&ToastArea.Contains(Mouse))return;
             var e=Event.current;
             if(e.type!=EventType.MouseDown&&e.type!=EventType.MouseUp&&e.type!=EventType.Repaint)return;
             int key=stage.SceneryAt(Mouse,out int segment);

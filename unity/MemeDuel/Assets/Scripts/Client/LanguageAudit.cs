@@ -12,9 +12,12 @@ namespace MemeDuel
         void VerifyMessageLanguage(string code,SortedSet<string> log)
         {
             if(!DuelLanguage.Native){
-                foreach(string text in new[]{"Xoay 360°","Dừng xoay","Dùng trọn bộ","Theo bộ","Sân của bạn","Bộ sân",
-                    "Đang dùng trọn bộ","Thử bệ","Dùng riêng linh thú","Góc trên sân","Góc mặc định","Ban đầu"})
+                foreach(string text in new[]{"Xoay 360°","Dừng xoay","Dùng trọn bộ","Theo bộ","Bệ của bạn","Bộ sân",
+                    "Đang dùng trọn bộ","Thử bệ","Dùng riêng linh thú","Trang trí","Góc trên sân","Góc mặc định","Ban đầu"})
                     Verify(DuelLanguage.Exact(text)!=text,code+" • wardrobe "+text);
+                foreach(string category in decorNames)Verify(DuelLanguage.Exact(category)!=category,code+" • decoration "+category);
+                for(int i=0;i<StoneArt.Count;i++)foreach(string name in new[]{StoneArt.Name(i),DuelStage.RingName(i),DuelStage.StandName(i)})
+                    Verify(DuelLanguage.Exact(name)!=name||name=="Popcat",code+" • decoration "+name);
                 foreach(string name in DuelStage.Names){
                     string pick="CHỌN "+name.ToUpperInvariant(),saved="Đã chọn "+name+".";
                     Verify(DuelLanguage.Exact(pick)!=pick&&DuelLanguage.Exact(saved)!=saved,code+" • mate "+name);
@@ -25,7 +28,7 @@ namespace MemeDuel
                 Verify(DuelLanguage.Display(name)==name,code+" • card name "+item.original.code);
                 foreach(var raw in new[]{"Triệu hồi • "+name,name+" • 1800 công","Bị phá • "+name}){
                     string value=DuelLanguage.Display(raw);
-                    Verify(value.Contains(name)&&(DuelLanguage.Native?value==raw:value!=raw),
+                    Verify(value.Contains(name)&&(DuelLanguage.Native?!borrowedNames.IsMatch(value.Replace(name,"")):value!=raw),
                            code+" • "+raw+" => "+value);
                 }
                 if(!DuelLanguage.Native){
@@ -34,6 +37,7 @@ namespace MemeDuel
                 }
             }
             const string custom="Đồng bộ {0} • Test";
+            DuelLanguage.Keep("Mở bộ khác sẽ bỏ thay đổi chưa lưu trong “"+custom+"”.");
             foreach(string source in new[]{
                 "Đáp lại #8","Mở chuỗi","Chọn 3 lá làm nguyên liệu.","Cần chọn thêm 2 lá.","Chọn thêm 1 lá.","Enter để chọn nguyên liệu",
                 "Trả 800 LP","Đã dùng 2 nguyên liệu.","Loại Mèo Cau Có khỏi mộ để gọi đặc biệt.",
@@ -49,7 +53,7 @@ namespace MemeDuel
             }){
                 string value=DuelLanguage.Display(source);
                 log.Add(code+"\t"+source+"\t"+value);
-                Verify(DuelLanguage.Native?source==value:source!=value,code+" • "+source);
+                Verify(DuelLanguage.Native?!borrowedNames.IsMatch(value.Replace(custom,"")):source!=value,code+" • "+source+" => "+value);
                 foreach(string raw in new[]{"Mèo Cau Có","A113 52F0",custom})
                     Verify(!source.Contains(raw)||value.Contains(raw),code+" • verbatim "+value);
                 if(!DuelLanguage.Native){
@@ -104,9 +108,11 @@ namespace MemeDuel
                     context="dress";
                     yield return Press("Linh thú");
                     yield return Press("Xem thử sân");
-                    yield return TrialStyle(FieldName(2),true);
-                    yield return TrialStyle(FieldName(3),false);
-                    yield return Frames(2);Snap("fields-"+code,true);
+                    foreach(string category in decorNames){
+                        yield return Press(category);
+                        yield return TrialStyle(Stone?StoneArt.Name(3):FieldName(3),false);
+                        yield return Frames(5);Snap("fields-"+decor+"-"+code,true);
+                    }
                     context="diorama";
                     yield return Press("Xem gần");
                     yield return Frames(2);Snap("diorama-"+code,true);
@@ -200,13 +206,25 @@ namespace MemeDuel
                     yield return Scenario("toang","cs",35,0,14);
                     Verify(canPlay&&ChainOpen&&Board.active==1,"response prompt in "+code);
                     Snap("reply-"+code,true);
-                    yield return Press("ready/0");
-                    Verify(HasCommands&&Board.rev==14,"select a legal reply in "+code);
-                    yield return Press("Xem chuỗi");
+                    // A name cut to fit stays a piece of that name. No word of it is translated.
+                    var struck=Board.sides[0].units;
+                    int blow=Board.chain[0].to,whole=struck[blow].id,cut=0;
+                    string longName=db.Name(struck[blow].id=db.Id("GI22")),shown="";
+                    var measureLabels=G.Drawn;
+                    G.Drawn+=(_,text,_,_)=>{
+                        if(!text.StartsWith("× ",StringComparison.Ordinal)&&!text.StartsWith("Mất ",StringComparison.Ordinal))return;
+                        cut++;shown=text;
+                    };
+                    yield return Drawn;yield return Drawn;
+                    G.Drawn=measureLabels;Snap("cut-"+code,true);struck[blow].id=whole;
+                    int end=shown.IndexOf('…');
+                    Verify(cut>0&&end>0&&longName.StartsWith(shown.Substring(shown.IndexOf(' ')+1,end-shown.IndexOf(' ')-1),StringComparison.Ordinal),
+                        "shortened name in "+code+": "+shown);
+                    OpenChain();yield return Drawn;
                     Verify(overlay==Overlay.Chain,"pending response list in "+code);
                     Snap("pending-"+code,true);
                     yield return Press("Về bàn đấu");
-                    Verify(HasCommands&&Board.rev==14,"inspect without spending in "+code);
+                    Verify(ChainOpen&&Board.rev==14,"inspect without spending in "+code);
                     Home();yield return Drawn;
                     context="status";
                     yield return DragSetup("chapter1",3);

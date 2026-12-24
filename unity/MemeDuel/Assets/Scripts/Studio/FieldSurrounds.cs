@@ -10,6 +10,7 @@ namespace MemeDuel
         // field, never per slot per frame. Hull vertices straddle both seats.
         Renderer[] frame;
         public const int FieldCount=4;
+        public static int SafePrint(int id)=>id>=0&&id<FieldCount?id:0;
         // These ids are also used in saved profiles, replays and the LAN handshake.
         static readonly string[] names={"Toàn cầu","Phố đèn lồng","Vịnh san hô","Trạm quỹ đạo"};
         public static string FieldName(int style)=>names[style];
@@ -58,8 +59,8 @@ namespace MemeDuel
             for(int seat=0;seat<2;seat++){
                 int style=seat==0?near:far;
                 if(IsDuel){
-                    platforms[seat].Dress(style,Team(seat),seat==0?1:-1);
-                    DressScenery(seat,style);
+                    platforms[seat].Dress(seat==0?stand:Stone?far:DockOf(far),Team(seat),seat==0?1:-1);
+                    DressScenery(seat,SafePrint(style));
                 }
             }
         }

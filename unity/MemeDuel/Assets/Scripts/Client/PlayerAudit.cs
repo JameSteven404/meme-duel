@@ -25,6 +25,7 @@ namespace MemeDuel
             Journal.Root=Path.Combine(audit,"profile");
             scenario=Option("-scenario")??"smoke";
             G.Probe=new Vector2(1,1);
+            G.Drawn=CollectOldNames;
             G.Inspected=(name,r)=>{if(!string.IsNullOrEmpty(name)){controls.Add((name,r));if(scenario!="movie")surfaceLabels.Add(name+"    "+r);}};
         }
         void FailAudit(string why)
@@ -39,6 +40,7 @@ namespace MemeDuel
             Debug.Log("Audit • "+audit+" • "+scenario);
             if(scenario=="companions"||scenario=="ornaments"||scenario=="movie"||scenario=="chain"||scenario=="impact"||scenario=="festival"||scenario=="clip")Time.captureFramerate=30;
             else if(scenario=="click")Time.captureFramerate=24;
+            else if(scenario=="motion"||scenario=="clan"||scenario=="popcat")Time.captureFramerate=60;
             StartCoroutine(AuditGuard());
         }
         IEnumerator AuditGuard()
@@ -59,11 +61,13 @@ namespace MemeDuel
                 if(recording&&current==Drawn)RecordMovieFrame();
             }
             if(fatal!=null)yield break;
+            // Every scenario also reads all it drew in Vietnamese for a name the game gave up.
+            if(oldNames.Count>0){Fatal(new Exception("old names on screen: "+string.Join(" | ",oldNames)));yield break;}
             File.WriteAllText(Path.Combine(audit,"done.txt"),"PASS "+scenario+" "+sampleCount);
             Debug.Log("Audit • complete "+scenario+" "+sampleCount);
             Application.Quit(0);
         }
-        void AuditUpdate(float dt){surfaceLabels.Clear();controls.Clear();}
+        void AuditUpdate(float dt){surfaceLabels.Clear();controls.Clear();placed.Clear();badText.Clear();}
         void Snap(string key,bool jpeg=false)
         {
             sampleCount++;
@@ -78,9 +82,12 @@ namespace MemeDuel
         {
             if(scenario=="firstopen"){yield return FirstOpenTest();yield break;}
             if(scenario=="performance"){yield return PerformanceTest();yield break;}
+            if(scenario=="gestures"){yield return MeasuredTable();yield break;}
             for(int i=0;i<14;i++)yield return Drawn;
+            if(scenario=="preview"){yield return TablePreviewTest();yield break;}
             if(scenario=="reader"){yield return RulesTest();yield break;}
-            if(scenario=="settings"){yield return SettingsTest();yield break;}
+            if(scenario=="settings"){yield return SettingsTest();yield return ScreensTest();yield break;}
+
             if(scenario=="lan"){yield return NetworkTest();yield break;}
             if(scenario=="clip"){yield return ClipTest();yield break;}
             if(scenario=="clipaudio"){yield return ClipAudioTest();yield break;}
@@ -99,6 +106,12 @@ namespace MemeDuel
 #endif
             }
             if(scenario=="album"){yield return AlbumTest();yield break;}
+            if(scenario=="names"){yield return SummonNamesTest();yield break;}
+            if(scenario=="stone"){yield return StoneTest();yield break;}
+            if(scenario=="popcat"){yield return PopCatTest();yield break;}
+            if(scenario=="measured"){yield return MeasuredTest();yield break;}
+            if(scenario=="motion"){yield return MotionTest();yield break;}
+            if(scenario=="clan"){yield return ClanTest();yield break;}
             if(scenario=="tactics"){yield return TacticsTest();yield break;}
             if(scenario=="fieldstress"){yield return AuditSceneryCache();yield break;}
             if(scenario=="companions"){yield return CompanionTest();yield break;}
@@ -132,8 +145,8 @@ namespace MemeDuel
             StartGame(0,true);EndDeal();
             yield return Drawn;yield return Drawn;Snap("tutorial");
             GUIReset();yield return Drawn;yield return Drawn;Snap("board");
-            profile.skin=1;Apply();yield return Drawn;yield return Drawn;Snap("old");
-            profile.skin=0;Apply();
+            profile.neon=true;profile.skin=1;Apply();yield return Drawn;yield return Drawn;Snap("old");
+            profile.neon=true;profile.skin=0;Apply();
             Hint(true);yield return Drawn;Do(picked);
             for(int k=0;k<150 && (waiting||!human);k++)yield return Drawn;
             yield return Drawn;Snap("two");OpenPile(0,Zone.Extra);yield return Drawn;yield return Drawn;Snap("pile");
@@ -186,10 +199,10 @@ namespace MemeDuel
                         for(int side=0;side<2;side++)loss[side]=Math.Min(loss[side],stage.LifeChange(side));
                         if(!damage&&stage.PointFeedback>.52f&&(loss[0]<0||loss[1]<0)){damage=true;Snap("damage"+i);}
                     }
-                    if(i==16&&stage.QuickPortrait&&stage.PortraitOnScreen&&stage.Elapsed>.35f){
+                    if(i==16&&stage.Busy&&!stage.FullOverlay&&stage.Elapsed>.35f){
                         string expected=duo==0?"Q15":"Q16";
                         if(duo<2&&stage.SummonedCode==expected){
-                            Verify(stage.Channel<0&&stage.Weight==0,"ordinary reaction "+expected);
+                            Verify(stage.Channel<0&&stage.Weight==0&&!stage.ClipOnScreen,"ordinary arrival "+expected);
                             Snap("duo-"+expected);
                             duo++;
                         }
@@ -206,8 +219,7 @@ namespace MemeDuel
                         if(!portrait&&stage.Elapsed>1.93f){portrait=true;Snap("impact"+i);}
                         if(!landed&&stage.Elapsed>2.23f){
                             landed=true;Snap("reveal"+i);
-                            bool expected=SpotlightArt.Supports(code)&&!prints.Customized(stage.Shot.id);
-                            Verify(stage.PortraitOnScreen==expected,"wrong 2D reveal "+code);
+                            Verify(stage.ClipOnScreen==prints.Plays(stage.Shot.id),"wrong 2D reveal "+code);
                         }
                     }else if(stage.Impacting){
                         if(!touch&&stage.SinceContact>.018f){touch=true;Snap("land"+i);}
@@ -229,11 +241,11 @@ namespace MemeDuel
                 }
                 if(i>=12&&i<=14)Verify(attacked&&connected&&smashed&&damage,"attack visibility "+i);
                 if(i==16){
-                    Verify(duo==2&&!portrait&&!touch&&!wave&&peak==0&&max==0,"two ordinary reactions without a board kick");
+                    Verify(duo==2&&!portrait&&!touch&&!wave&&peak==0&&max==0,"two ordinary arrivals without a board kick");
                     Verify(Board.sides[0].units[1].id==db.Id("Q15")&&Board.sides[0].units[3].id==db.Id("Q16"),
                         "Swole Doge and Cheems together on the field");
                 }
-                if(i>=9&&i<=11||i==15||i==18)Verify(landed&&portrait&&code==clipCovers[i]&&SpotlightArt.Supports(code),"2D art "+i);
+                if(i>=9&&i<=11||i==15||i==18)Verify(landed&&portrait&&code==clipCovers[i],"2D art "+i);
                 if(i<6 && (!portrait||!handed))throw new Exception("Missing summon in "+i);
                 if(i==5||i==17)Verify(touch&&wave&&peak==0&&max==0,"light landing only "+i);
                 if((i<5||i==15||i==18) && (!touch || peak<.04f || moved>0&&max<.002f))throw new Exception("Missing impact in "+i);

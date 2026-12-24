@@ -15,11 +15,13 @@ namespace MemeDuel
             public Carry owner;
             public int anchor,action,cursor;
             public bool pairByMonster;
+            public Vector2 pointer;
+            public bool followPointer;
             public readonly List<int> options=new List<int>();
         }
         DropChoice pendingDrop;
         readonly RulesPages dropRules=new RulesPages();
-        const int DropPageSize=2;
+        const int DropPageSize=4;
         bool Placement(int i)
         {
             var m=Board.actions[i];
@@ -33,7 +35,7 @@ namespace MemeDuel
         // Never reinterpret a direct drag onto an actual opponent as a Set.
         void AskDrop(Carry c,int anchor)
         {
-            var d=new DropChoice{owner=c,anchor=anchor,action=anchor};
+            var d=new DropChoice{owner=c,anchor=anchor,action=anchor,pointer=Mouse};
             bool back=Board.actions[anchor].verb=="set";
             foreach(var group in c.modes){
                 int k=group.FindIndex(i=>SameDrop(i,anchor));
@@ -63,7 +65,7 @@ namespace MemeDuel
             }
             d.action=preferred;
             d.cursor=Math.Max(0,d.options.IndexOf(preferred));
-            if(pendingDrop==null)dropRules.at=0;
+            if(pendingDrop==null){dropRules.at=0;dropReveal.Close();}
             pendingDrop=d;
             toastEnd=0;
             audioBus.Cue("tap");
@@ -98,6 +100,7 @@ namespace MemeDuel
         void DropCursor(int next)
         {
             var d=pendingDrop;
+            d.followPointer=false;
             d.cursor=(next+d.options.Count)%d.options.Count;
             d.action=d.options[d.cursor];
         }
@@ -126,36 +129,36 @@ namespace MemeDuel
                 ConsumeCardEvent();
             }
         }
+        int DropPageStart(DropChoice d)=>d.cursor/DropPageSize*DropPageSize;
+        // The commands open above the chosen place, or below it when that would leave the table.
+        // In the back row they stand beside it, off the monsters in front.
         Rect DropPanel(DropChoice d)
         {
             var slot=DropBounds(d.anchor);
-            float width=d.options.Count>1?538:348;
-            const float height=139;
-            float y=slot.y-height-18;
-            if(y<137)y=slot.yMax+18;
-            // Live zones are between the two player panels. Leave the chosen
-            // cell and hand unobstructed, including both shared cells.
-            return R(Mathf.Clamp(slot.center.x-width*.5f,312,1288-width),Mathf.Clamp(y,133,748-height),width,height);
-        }
-        Rect DropButton(Rect r,int j,int visible)
-        {
-            float step=(r.width-12)/visible;
-            return R(r.x+10+j*step,r.y+51,step-8,77);
-        }
-        string DropDetail(DropChoice d,int index)
-        {
-            var a=Board.actions[index];
-            if(!d.pairByMonster&&a.via>=0&&IsHandSpell(d.owner,a))
-                return db.Name(packet.source[index])+"  #"+(a.from+1);
-            if(Aim(index)==Target.Empty){
-                if(a.verb=="summon"&&a.material!=0)return DuelLanguage.Display(CommandNote(index));
-                var source=db.cards[packet.source[index]];
-                string side=a.guard?(a.verb=="summon"?"Úp • Thủ":"Ngửa • Thủ"):"Ngửa • Công";
-                return DuelLanguage.Display(side)+(a.guard?"   DEF "+source.def:"   ATK "+source.atk);
+            int first=DropPageStart(d),count=Math.Min(DropPageSize,d.options.Count-first),lines=1;
+            float step=110;
+            for(int j=first;j<first+count;j++){
+                string caption=CommandCaption(d.options[j]);
+                lines=Math.Max(lines,CaptionLines(caption));
+                step=Mathf.Max(step,CommandStride(caption));
             }
-            if(a.verb=="set"||a.verb=="scale"||Aim(index)==Target.Hand)return DuelLanguage.Display(TargetText(index));
-            if(DestroysAlly(index))return DuelLanguage.Exact("Phá quái của bạn")+" · "+db.Name(Board.sides[0].units[a.to].id);
-            return DuelLanguage.Display(CommandNote(index));
+            float width=count*step+(d.options.Count>DropPageSize?52:0),height=114+lines*16;
+            if(UseList(width,d.options.Count>DropPageSize))return ListFrame(count,d.options.Count>DropPageSize);
+            var place=DropStation(d.anchor);
+            if(place!=null&&place.zone==Zone.Back&&place.side==0){
+                float side=slot.xMax+16+width<=1288?slot.xMax+16:slot.x-16-width;
+                if(side>=336)return R(side,Mathf.Min(636,774-height),width,height);
+            }
+            bool pages=d.options.Count>DropPageSize;
+            // The page button stays off the rival's extra deck count.
+            Rect Above(float gap,float right)=>R(Mathf.Clamp(slot.center.x-width*.5f,336,right-width),slot.y-height-gap,width,height);
+            var over=Above(4,pages?1236:1288);
+            // On the neon table a monster above has its number plate where the captions would go.
+            if(!Stone&&stage.slots.Exists(s=>s.zone==Zone.Unit&&s.occupied&&
+                NumberPlate(stage.SlotBounds(s)).Overlaps(R(over.x,over.y+108,over.width,over.height-108))))
+                over=Above(36,pages?1176:1288);
+            if(over.y<100)over.y=slot.yMax+12;
+            return over;
         }
         void DropMenu()
         {
@@ -163,55 +166,19 @@ namespace MemeDuel
             // Keep reading available until confirmation. Viewing the card
             // must neither spend a resource nor dismiss a chosen cell.
             ReadOnBoard(d.pairByMonster?packet.source[d.action]:d.owner.id,false,-1,0,dropRules);
-            if(overlay!=Overlay.None)return;
+            if(overlay!=Overlay.None||CancelSelection(true))return;
             var panel=DropPanel(d);
-            int pageStart=d.cursor/DropPageSize*DropPageSize;
-            int visible=Math.Min(DropPageSize,d.options.Count-pageStart);
+            int first=DropPageStart(d),visible=Math.Min(DropPageSize,d.options.Count-first);
             bool pages=d.options.Count>DropPageSize;
-            float x=Mathf.Clamp(DropBounds(d.anchor).center.x,panel.x+22,panel.xMax-22);
-            bool above=panel.center.y<DropBounds(d.anchor).center.y;
-            Box(Inset(panel,-5),C(0x02081c,.7f),16);
-            Diamond(x,above?panel.yMax:panel.y,17,Sun);
-            Border(panel,C(0x08122c),Sun,13,2);
-            string heading=d.pairByMonster?db.Name(packet.source[d.action]):
-                Board.actions[d.anchor].verb=="set"&&d.options.Count>1?"Chọn cách dùng phép":"Chọn cách ra bài";
-            Text(R(panel.x+15,panel.y+5,panel.width-(pages?237:76),42),heading,
-                20,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,14);
-            if(pages){
-                int current=pageStart/DropPageSize;
-                int total=(d.options.Count+DropPageSize-1)/DropPageSize;
-                int next=G.Page(R(panel.xMax-211,panel.y+7,150,36),current,total);
-                if(next!=current){
-                    DropCursor(next*DropPageSize+(d.pairByMonster?d.cursor%DropPageSize:0));return;
-                }
+            // A stationary mouse must not undo an arrow key on the next repaint.
+            if(Event.current.type!=EventType.Layout&&Mouse!=d.pointer){
+                d.pointer=Mouse;
+                d.followPointer=true;
             }
-            if(Button(R(panel.xMax-49,panel.y+7,38,36),"×",null,true,21)){CancelChoice(true);return;}
-            for(int j=0;j<visible;j++){
-                int at=pageStart+j,i=d.options[at];
-                var r=DropButton(panel,j,visible);
-                bool hot=Hot(r);
-                if(hot&&Event.current.type!=EventType.Layout)d.cursor=at;
-                bool focus=at==d.cursor;
-                var a=Board.actions[i];
-                var accent=a.guard||a.verb=="set"?Sky:Mint;
-                var ink=focus?Ink:Ivory;
-                Border(r,focus?accent:C(0x142849),hot?Ivory:focus?accent:C(0x475d84),9,2);
-                float pad=Placement(i)?46:12;
-                if(Placement(i)){
-                    bool hidden=a.verb=="set"||a.verb=="summon"&&a.guard;
-                    var symbol=R(r.x+14,r.center.y-16,20,32);
-                    var old=GUI.matrix;
-                    if(a.guard)G.Rotate(90,symbol.center);
-                    Box(Inset(symbol,-2),focus?Ink:accent,4);
-                    prints.DrawFace(symbol,hidden?-1:packet.source[i],3);
-                    GUI.matrix=old;
-                }
-                Text(R(r.x+pad,r.y+4,r.width-pad-9,36),VerbLabel(i),19,ink,
-                     Face.Bold,TextAnchor.MiddleCenter,true,13);
-                Text(R(r.x+pad,r.y+40,r.width-pad-9,31),DropDetail(d,i),15,focus?Ink:accent,
-                     Face.Bold,TextAnchor.MiddleCenter,true,11,true);
-                if(Hit(r,"drop/"+i)){CommitChoice(at);return;}
-            }
+            float reveal=dropReveal.Read(d.anchor*64+first,uiTime,ActionSeconds,profile.reduced);
+            if(panel.x==ListLeft){
+                if(CommandList(panel,first,visible,reveal,d))return;
+            }else if(DropButtons(d,panel,first,visible,pages,reveal))return;
             d.action=d.options[d.cursor];
             // The backdrop swallows clicks so a cancellation cannot also click
             // End Turn, another card, or the board behind the menu.
@@ -225,6 +192,30 @@ namespace MemeDuel
                     if(candidate!=d.anchor)AskDrop(d.owner,candidate);
                 }else CancelChoice(true);
             }
+        }
+        bool DropButtons(DropChoice d,Rect panel,int first,int visible,bool pages,float reveal)
+        {
+            float step=(panel.width-(pages?52:0))/visible;
+            if(pages){
+                var more=R(panel.xMax-46,panel.y+41,46,46);
+                Dial(more,"More",Hot(more));
+                Chevron(more.center+new Vector2(2,0),1,Color.white,9);
+                if(Hit(more,"Sau")){DropCursor(first+DropPageSize<d.options.Count?first+DropPageSize:0);return true;}
+            }
+            string shared=visible<2?"":CommandPrice(d.options[first]);
+            for(int j=1;j<visible;j++)if(CommandPrice(d.options[first+j])!=shared)shared="";
+            if(shared.Length>0){float hud=HudAlpha;HudAlpha*=reveal;PriceTag(new Vector2(panel.x+step*visible*.5f,panel.y+24-TagLift),360,shared);HudAlpha=hud;}
+            for(int j=0;j<visible;j++){
+                int at=first+j,i=d.options[at];
+                var p=new Vector2(panel.x+step*(j+.5f),panel.y+64);
+                var r=CommandCell(p,step,panel.yMax);
+                var button=new CommandButton(r,CommandCaption(i));
+                if(button.Hot&&d.followPointer)d.cursor=at;
+                Command(button,Board.actions[i],shared.Length>0?"":CommandPrice(i),
+                    visible>1?step-6:240,at==d.cursor?Mint:CoolLine,reveal,j);
+                if(button.Hit("drop/"+i)){CommitChoice(at);return true;}
+            }
+            return false;
         }
     }
 }

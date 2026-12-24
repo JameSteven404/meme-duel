@@ -31,7 +31,7 @@ namespace MemeDuel
             yield return ShowControl("Bộ sân");yield return Frames(42);
             for(int i=0;i<4;i++){
                 int id=DuelStage.PackPet(i);
-                Mark(DuelStage.Names[id]+" · "+DuelStage.StandName(i));
+                Mark(DuelStage.Names[id]+" · "+DuelStage.StandName(DuelStage.DockOf(i)));
                 if(i!=0)yield return ShowControl("Thử "+DuelStage.Names[id]);
                 yield return ShowControl("Xem gần");
                 yield return Follow(new Vector2(798,392),"chào",10,2);
@@ -43,7 +43,7 @@ namespace MemeDuel
                 yield return Frames(14);
                 if(i==2){
                     Mark("Thử bệ trên sân của mình");
-                    yield return ShowControl("Sân của bạn");yield return Frames(17);
+                    yield return ShowControl("Bệ của bạn");yield return Frames(17);
                     yield return ShowControl("Thử bệ");yield return Frames(17);
                     yield return ShowControl("Theo bộ");yield return Frames(24);
                 }
@@ -80,9 +80,9 @@ namespace MemeDuel
             yield return ShowControl("drop/"+action);
             yield return SettleTable();yield return Frames(25);
             Verify(Board.rev==1,"one duel action");
-            profile.familiar=7;profile.skin=3;
+            profile.familiar=7;profile.neon=true;profile.skin=3;
             yield return RecordProbe("hit-heavy","Luna đỡ đòn trực tiếp");
-            profile.familiar=5;profile.skin=1;
+            profile.familiar=5;profile.neon=true;profile.skin=1;
             yield return RecordProbe("hit-final","Lân · Đòn quyết định");
             yield return Frames(32);
         }

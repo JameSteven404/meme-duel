@@ -24,6 +24,9 @@ const queryCounts={
     ...Object.fromEntries(Object.values(config("print-aliases")).map(alias=>[alias,1])),
     'Ricardo Milos':7,'Confused Nick Young':1,'BR-12':0,'BR-13':0,'N4':0,'N22':0,'Tuner':28,'con lac':46,'con lắc':46,'đồng bộ':24,'Pendulum':46,'Phép liên tục':37,'bay lien tuc':9,
     'Link 3':10,'Xyz 4':15,'Thang 4':5,'Thang':46,'Bộ phụ':96,'Quái Nghi lễ':4,'Nghi lễ':6,'Bẫy phản công':41,
+    'Meme GIF':185,'gif':185,'Meme tĩnh':326,'gif remix':4,'meme tĩnh remix':20,'Meme GIF • Group':15,'Remix':24,'Group 3':10,'Group x3':10,'Group x2':12,'biến':22,'giữa hai biên':38,'Bound 4':5,'Script':6,'Xếp chồng 4':15,'Biên 4':5,'Biên':46,'Spam':46,'DJ':28,'Quái Kịch bản':4,
+    'Net Speed 4G':162,'clapback spell':61,'final say trap':41,'Meme Group x2':12,'Đỉnh nóc':1,'Mèo Meme':49,'Phong Ấn':6,'Phá Đảo':6,'Tay Phải của Vũ Công Người Brazil':1,
+    'Gắt 2.300':9,'Diss 2300':9,'Lì 2000':37,'Độ hot 4':200,'Đỉnh 4':15,'dinh 4':15,'Mạng 4G':162,'Xưởng chế':96,'Bẫy chốt hạ':41,'Phép 24/7':37,'bẫy 24/7':9,'Phép rep ngay':61,'Phép phông nền':14,'Meme Remix':24,'gia đình':3,
     'Công 2.300':9,'ATK 2,300':9,'Thắng':6,
     'Tốc độ 2':162,'Đồng đội':127,'MM-01':1,'mm01':1,'Mèo “Hả?”':1,'chuỗi không tồn tại 99999':0,
 };
@@ -59,7 +62,7 @@ try{
         for(let start=0;start<rows.length;start+=12){
             await Promise.all(rows.slice(start,start+12).map(async ([code,src])=>{
                 const img=new Image();img.src=src;
-                try{await img.decode();if(img.naturalWidth!==660||img.naturalHeight!==1062)bad.push(code);}catch{bad.push(code);}
+                try{await img.decode();if(img.naturalWidth!==726||img.naturalHeight!==1062)bad.push(code);}catch{bad.push(code);}
             }));
         }
         return bad;
@@ -190,7 +193,7 @@ try{
         assert.deepEqual(await page.locator('#result button').evaluateAll(els=>els.map(e=>e.dataset.code)),
           ['X1','X2','X3','X4','X5','X6','US18']);
         await clicked('#result [data-code=X6]');
-        assert.match(await page.locator('#title').textContent(),/Phần Giữa/);
+        assert.match(await page.locator('#title').textContent(),/Lắc Hông/);
         await clicked('#seals button');
         await page.fill('#find','001');
         assert.equal(await count(),1);

@@ -25,6 +25,25 @@ namespace MemeDuel
         string RateLabel()=>rate.ToString("0.##")+"×";
         public string ActiveFile => episode>=0?"chapter":Training?PracticeFile(db.Preset(match.practice)):"table";
         int queuedAnswer;
+        // Start at the same hand as the demonstration, with a human in control.
+        // Further launches continue the match. Leave finished or damaged saves intact.
+        void OpenTablePreview()
+        {
+            if(freePending){LoadGame("table");return;}
+            if(Journal.Has("table"))return;
+            var demo=Array.Find(reel.clips,t=>t.key=="duo")??Array.Find(tutorials.clips,t=>t.key=="duo");
+            if(demo?.tape==null)return;
+            var tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(demo.tape));
+            tape.moves=Array.Empty<Move>();
+            var start=Engine.Resume(tape);
+            episode=-1;
+            match=new MatchFile{episode=-1,first=tape.first,mine=0,rival=1,level=1,
+                home=tape.decks[0].name,away=tape.decks[1].name,tape=tape};
+            OpenMatch(start,false);
+            SaveGame();
+            BeginDeal();
+            audioBus.Cue("start");
+        }
         void StartGame(int chapter,bool replace=false,int answer=0)
         {
             queuedAnswer=answer;episode=chapter;

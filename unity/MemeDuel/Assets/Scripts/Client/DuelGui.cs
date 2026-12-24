@@ -19,27 +19,34 @@ namespace MemeDuel
         public static Vector2 Mouse {get;private set;}
         public static float Scale {get;private set;}
         public static bool Block;
+        // A layer that arrives over the table takes the controls away with the same speed.
+        public static float HudAlpha=1;
+        internal static Color Shown(Color c){c.a*=HudAlpha;return c;}
         public static bool Consumed {get;private set;}
         public static Vector2? Probe;
         public static bool ProbeClick;
         public static Action Touch;
         public static Action<string,Rect> Inspected;
-        public static readonly Color Panel=C(0x0d193c,.968f),Thin=C(0x97b2ff,.22f),Mute=C(0xabbde6),Card=C(0x1a2b54);
+        // Every button, tab and arrow a screen draws, also one that is switched off. Only a test listens.
+        public static Action<string,Rect> Placed;
+        public static void Place(Rect r,string label){if(!Block&&Event.current.type==EventType.Repaint)Placed?.Invoke(label,r);}
+        // One scale for every screen. Gaps are 8, 16, 24 or 32. A menu keeps 48 from the
+        // edges, a duel 16. A control is 40, 48 or 64 high.
+        public const float Edge=48,Foot=848;
+        public static readonly Color Panel=C(0x101629,.97f),Thin=C(0x44568c),Band=C(0x2f3b6c),Lit=C(0x232d57),Mute=C(0xabbde6),Card=C(0x1b2447);
         public static readonly Vector2 Size=new Vector2(1600,900);
         public static Rect R(float x,float y,float w,float h)=>new Rect(x,y,w,h);
         public static Rect Inset(Rect r,float delta)=>R(r.x+delta,r.y+delta,r.width-2*delta,r.height-2*delta);
-        static bool reducedMotion;
-        public static void Begin(bool reduced)
+        public static void Begin()
         {
-            reducedMotion=reduced;
             if(fonts==null)fonts=new[]{Font("BeVietnamPro-Medium"),Font("BeVietnamPro-ExtraBold"),
-                Font("BeVietnamPro-BlackItalic"),Font("BarlowCondensed-BlackItalic"),Font("BarlowCondensed-ExtraBold")};
+                Font("BeVietnamPro-ExtraBold"),Font("BarlowCondensed-ExtraBold"),Font("BarlowCondensed-ExtraBold")};
             save=GUI.matrix;
             Scale=Mathf.Min(Screen.width/1600f,Screen.height/900f);
             float dx=(Screen.width-1600*Scale)*.5f,dy=(Screen.height-900*Scale)*.5f;
             GUI.matrix=Matrix4x4.TRS(new Vector3(dx,dy,0),Quaternion.identity,Vector3.one*Scale);
             Mouse=Probe??Event.current.mousePosition;
-            Consumed=Block=false;
+            Consumed=Block=false;HudAlpha=1;
             GUI.color=Color.white;
             GUI.contentColor=Color.white;
         }
@@ -79,10 +86,15 @@ namespace MemeDuel
             return style;
         }
         static readonly GUIContent copy=new GUIContent();
-        public static float Width(string text,int px,Face face=Face.Plain)
+        public static float Width(string text,int px,Face face=Face.Plain,bool verbatim=false)
         {
-            copy.text=DuelLanguage.Display(text);
+            copy.text=verbatim?text:DuelLanguage.Display(text);
             return TextStyle(px,face,TextAnchor.MiddleLeft,false,DuelLanguage.Script(copy.text)).CalcSize(copy).x;
+        }
+        public static float Tall(string text,int px,float width)
+        {
+            copy.text=text;
+            return TextStyle(px,Face.Plain,TextAnchor.UpperLeft,true,DuelLanguage.Script(text)).CalcHeight(copy,width);
         }
         public static GUIStyle FitText(Rect r,GUIContent content,int size,Face font,TextAnchor anchor,bool wrap,int minSize)
         {
@@ -105,7 +117,8 @@ namespace MemeDuel
             if(!DuelLanguage.Native&&text!=source&&!verbatim)
                 minSize=Math.Min(minSize>0?minSize:size,Mathf.Clamp(size*2/3,11,16));
             var style=FitText(r,copy,size,font,anchor,wrap,minSize);
-            GUI.color=color;
+            // Glyphs take linear colours. Without this they come out darker than a panel of the same colour.
+            GUI.color=Shown(color.gamma);
             GUI.Label(r,copy,style);
             Drawn?.Invoke(source,text,r,style);
             GUI.color=Color.white;
@@ -113,10 +126,10 @@ namespace MemeDuel
         // Narrow summaries have an adjacent detail action. Keep complete lines
         // visible and signal an excerpt instead of cutting the first or last row.
         public static void SummaryText(Rect r,string text,int px,Color color,Face face=Face.Plain,
-                                       int minimum=0,TextAnchor align=TextAnchor.MiddleLeft)
+                                       int minimum=0,TextAnchor align=TextAnchor.MiddleLeft,bool verbatim=false)
         {
             if(Event.current.type!=EventType.Repaint||string.IsNullOrEmpty(text))return;
-            text=DuelLanguage.Display(text);
+            if(!verbatim)text=DuelLanguage.Display(text);
             copy.text=text;
             var style=FitText(r,copy,px,face,align,true,minimum);
             if(style.CalcHeight(copy,r.width)>r.height-2){
@@ -139,17 +152,19 @@ namespace MemeDuel
         public static void Box(Rect r,Color color,float radius=0)
         {
             if(Event.current.type!=EventType.Repaint||r.width<=0||r.height<=0)return;
-            GUI.DrawTexture(r,Texture2D.whiteTexture,ScaleMode.StretchToFill,true,0,color,0,radius);
+            GUI.DrawTexture(r,Texture2D.whiteTexture,ScaleMode.StretchToFill,true,0,Shown(color),0,radius);
         }
         public static void Border(Rect r,Color fill,Color line,float radius=10,float weight=1)
         {
+            // Panels and cards share one small corner. Only a full circle keeps its radius.
+            if(radius*2<Mathf.Min(r.width,r.height)-1)radius=Mathf.Min(radius,6);
             Box(r,line,radius);
             Box(Inset(r,weight),fill,Mathf.Max(0,radius-weight));
         }
         public static void Picture(Rect r,Texture tex,Color? tint=null,float radius=0)
         {
             if(Event.current.type==EventType.Repaint && tex)
-                GUI.DrawTexture(r,tex,ScaleMode.StretchToFill,true,0,tint??Color.white,0,radius);
+                GUI.DrawTexture(r,tex,ScaleMode.StretchToFill,true,0,Shown(tint??Color.white),0,radius);
         }
         // Compose the pivot in the same 1600x900 UI space even on letterboxed screens.
         public static void Rotate(float angle,Vector2 pivot)
@@ -164,7 +179,8 @@ namespace MemeDuel
             if(v.sqrMagnitude<.001f)return;
             var old=GUI.matrix;
             G.Rotate(Mathf.Atan2(v.y,v.x)*Mathf.Rad2Deg,new Vector2(x1,y1));
-            Box(R(x1,y1-width*.5f,v.magnitude,width),color);
+            // A slanted edge is only smooth when the box is drawn with rounded corners.
+            Box(R(x1,y1-width*.5f,v.magnitude,width),color,v.x*v.y==0?0:width*.5f);
             GUI.matrix=old;
         }
         public static void Chevron(Vector2 center,float sign,Color c,float size=7)
@@ -203,35 +219,73 @@ namespace MemeDuel
             if(!quiet)Touch?.Invoke();
             return true;
         }
+        // The words of a control stay 12 clear of its border. A long label takes a second line
+        // before it gets small, and a word is never broken.
+        public static void Label(Rect r,string label,int size,Color c)
+        {
+            if(Event.current.type!=EventType.Repaint)return;
+            float pad=r.width>72?12:4;
+            var inner=R(r.x+pad,r.y+3,r.width-2*pad,r.height-6);
+            bool two=Width(label,13,Face.Bold)>inner.width-2;
+            string shown=DuelLanguage.Display(label);
+            if(two&&DuelLanguage.Script(shown)==0)foreach(string word in shown.Split(' '))
+                while(size>11&&Width(word,size,Face.Bold,true)>inner.width-2)size--;
+            Text(inner,label,size,c,Face.Bold,TextAnchor.MiddleCenter,two,11);
+        }
+        // A row of controls with words of different length: one type size and the same air beside every word.
+        // Where a language needs more than the row has, its longest labels take two lines.
+        public static (Rect[] cells,int size) Spread(Rect row,int size,params string[] labels)
+        {
+            var cells=new Rect[labels.Length];
+            float free=row.width-8*(cells.Length-1),sum,most=row.width+4,x=row.x;
+            for(;;size--){
+                sum=24*cells.Length;
+                for(int i=0;i<cells.Length;i++)sum+=cells[i].width=Width(labels[i],size,Face.Bold);
+                if(size<=13||sum<=free)break;
+            }
+            do{
+                most-=4;sum=0;
+                foreach(var c in cells)sum+=Mathf.Min(c.width+24,most);
+            }while(sum>free&&most>60);
+            for(int i=0;i<cells.Length;i++){
+                cells[i]=R(x,row.y,Mathf.Min(cells[i].width+24,most)+(free-sum)/cells.Length,row.height);
+                x=cells[i].xMax+8;
+            }
+            return (cells,size);
+        }
         public static bool Button(Rect r,string label,Color? key=null,bool enabled=true,int size=17,bool arrow=false)
         {
-            var target=r;
+            Place(r,label);
             bool hot=enabled&&Hot(r);
-            if(hot&&!reducedMotion)r.y-=2;
-            Color b=key??Card;
-            if(!enabled)b=C(0x18264b);
-            else if(hot)b=Color.Lerp(b,Color.white,key.HasValue?.24f:.09f);
-            Color c=enabled?key.HasValue?Ink:Ivory:Mute;
-            Box(new Rect(r.x,r.y+4,r.width,r.height),C(0x000724,.68f),9);
-            Border(r,b,hot?Ivory:key??C(0x3b5380),9,hot?2:1);
+            // Gold is the one main action of a screen. Any other colour only tints the edge and the words.
+            bool main=enabled&&key.HasValue&&key.Value==Sun;
+            Color tone=enabled&&key.HasValue?key.Value:Thin;
+            Color b=main?Color.Lerp(Sun,Color.white,hot?.35f:0):enabled&&key.HasValue?Color.Lerp(C(0x101629),tone,hot?.24f:.12f):C(!enabled?0x121830:hot?0x2b3769:0x1b2447);
+            Color c=main?Ink:!enabled?C(0x7f8bb5):hot||!key.HasValue?Ivory:Color.Lerp(tone,Color.white,.25f);
+            Border(r,b,hot?Ivory:enabled?tone:C(0x2b3558),4,2);
+            // A long command gets the room of the arrow.
+            if(arrow&&Event.current.type==EventType.Repaint)
+                arrow=Width(DuelLanguage.Display(label),DuelLanguage.Native?13:11,Face.Smash)<=r.width-54;
             if(arrow){
-                Text(R(r.x+19,r.y+1,r.width-51,r.height),label,size,c,Face.Smash,TextAnchor.MiddleLeft,false,13);
-                Chevron(new Vector2(r.xMax-26,r.center.y),1,c,Mathf.Min(r.height*.16f,10));
-            }else Mid(Inset(r,3),label,size,c,key.HasValue&&size>=20?Face.Smash:Face.Bold,12);
-            return enabled&&Hit(target,label);
+                Text(R(r.x+16,r.y,r.width-56,r.height),label,size,c,Face.Bold,TextAnchor.MiddleLeft,false,13);
+                Chevron(new Vector2(r.xMax-24,r.center.y),1,c,Mathf.Min(r.height*.14f,8));
+            }else Label(r,label,size,c);
+            return enabled&&Hit(r,label);
         }
-        public static bool Tab(Rect r,string label,bool selected)
+        public static bool Tab(Rect r,string label,bool selected,int size=16)
         {
+            Place(r,label);
             bool hot=Hot(r);
-            Box(r,selected?C(0x163d53):hot?C(0x21335a):C(0x111f41),6);
-            if(selected)Box(R(r.x+4,r.yMax-3,r.width-8,3),Mint);
-            Mid(Inset(r,2),label,16,selected?Mint:hot?Ivory:Pale,Face.Bold,11);
+            Border(r,selected?Band:hot?Lit:C(0x101629),selected?C(0x6f84c9):Thin,4,2);
+            if(selected)Box(R(r.x+2,r.y+2,r.width-4,4),Mint);
+            Label(r,label,size,selected||hot?Ivory:C(0xa9b4e6));
             return Hit(r,label);
         }
         public static bool Arrow(Rect r,int side,bool enabled=true)
         {
+            Place(r,side>0?"Sau":"Trước");
             bool hot=enabled&&Hot(r);
-            Border(r,hot?C(0x24426a):Card,hot?Mint:Thin,8);
+            Border(r,!enabled?C(0x121830):hot?C(0x2b3769):Card,!enabled?C(0x2b3558):hot?Ivory:Thin,4,2);
             Chevron(r.center,side,enabled?Ivory:Steel);
             return enabled&&Hit(r,side>0?"Sau":"Trước");
         }

@@ -42,7 +42,7 @@ namespace MemeDuel
         {
             var silver=prints.SampleTrim(1);
             var prism=prints.SampleTrim(2);
-            const int w=384,h=618;
+            const int w=422,h=618;
             Verify(silver.Length==w*h&&prism.Length==w*h,"trim size");
             int ink=0,distinct=0;
             for(int y=0;y<h;y++)for(int x=0;x<w;x++){

@@ -126,6 +126,72 @@ namespace MemeDuel
             }finally{log.Dispose();}
         }
 
+        // A separate real-time run with the reader and coaching enabled, starting with
+        // cold controls. The page column is the repetition. Exclude "settle" from gestures.
+        // Do not capture images, write files or change the rules while sampling.
+        IEnumerator MeasuredInput(PerformanceRecorder log,string kind,int run,Vector2 point,
+            CardPointer input=CardPointer.None,bool click=false)
+        {
+            log.Begin();
+            G.Probe=point;
+            if(input!=CardPointer.None)cardProbe=input;
+            if(click)G.ProbeClick=true;
+            yield return Drawn;
+            log.End(kind,run);
+            if(input!=CardPointer.None||click)Verify(G.Consumed&&cardProbe==CardPointer.None,kind+" input read");
+        }
+        IEnumerator MeasuredTable()
+        {
+            G.Inspected=null;
+            G.Drawn=null;
+            yield return Drawn;
+            Verify(Time.captureFramerate==0&&Stone,"real-time on the stone");
+            var log=new PerformanceRecorder(prints,Time.realtimeSinceStartupAsDouble*1000,DateTime.UtcNow.ToFileTimeUtc());
+            try{
+                profile.coach=true;profile.reduced=false;profile.shortEffects=false;
+                yield return DragSetup("duo",0);
+                yield return TimedIdle(log,"settle",1);
+                var left=CardPoint(0);
+                var right=CardPoint(Board.sides[0].hand.Length-1);
+                var cancel=new Vector2(RefusalArea.x+112,RefusalArea.y+20);
+                var a=stage.Bounds(stage.Find(Zone.Unit,0,0)).center;
+                var b=stage.Bounds(stage.Find(Zone.Unit,0,4)).center;
+                for(int run=1;run<=6;run++){
+                    for(int i=0;i<72;i++)yield return MeasuredInput(log,"hover",run,Vector2.Lerp(left,right,Mathf.PingPong(i/35.5f,1f)));
+                    yield return MeasuredInput(log,"commands",run,left,CardPointer.Press);
+                    yield return MeasuredInput(log,"commands",run,left,CardPointer.Release);
+                    Verify(HasCommands&&Board.rev==0,"hand commands");
+                    var panel=CommandArea;
+                    for(int i=0;i<28;i++)yield return MeasuredInput(log,"commands",run,new Vector2(panel.x+panel.width*(i<14?.25f:.75f),panel.y+40));
+                    yield return MeasuredInput(log,"cancel",run,cancel,CardPointer.None,true);
+                    Verify(!hasChoice&&!Carrying,"free cancellation");
+                    yield return MeasuredInput(log,"drag",run,left,CardPointer.Press);
+                    for(int i=1;i<=16;i++)yield return MeasuredInput(log,"drag",run,Vector2.Lerp(left,a,i/16f),CardPointer.Move);
+                    Verify(Carrying,"moving a card");
+                    for(int i=1;i<=44;i++)yield return MeasuredInput(log,"target",run,Vector2.Lerp(a,b,i/44f),CardPointer.Move);
+                    yield return MeasuredInput(log,"drop",run,b,CardPointer.Release);
+                    Verify(pendingDrop!=null&&Board.rev==0,"preview without a move");
+                    var drop=DropPanel(pendingDrop);
+                    for(int i=0;i<36;i++)yield return MeasuredInput(log,"drop",run,new Vector2(drop.x+drop.width*(i<18?.25f:.75f),drop.y+64));
+                    yield return MeasuredInput(log,"cancel",run,cancel,CardPointer.None,true);
+                    Verify(pendingDrop==null&&Board.rev==0,"free drop cancellation");
+                    yield return MeasuredInput(log,"phase",run,PhaseTab.center,CardPointer.None,true);
+                    Verify(PhaseMenu,"phase menu");
+                    for(int i=0;i<21;i++)yield return MeasuredInput(log,"phase",run,PhaseTab.center);
+                    yield return MeasuredInput(log,"phase",run,PhaseTab.center,CardPointer.None,true);
+                    Verify(!PhaseMenu&&Board.rev==0,"phase closed");
+                    G.Probe=noPointer;
+                    yield return TimedIdle(log,"wait",.22,run);
+                }
+                yield return TimedIdle(log,"idle",2);
+                for(int i=0;i<PerformanceRecorder.TimingDelay;i++){
+                    yield return Drawn;log.ReadDelayedTiming();
+                }
+                log.Write(audit,0);
+                sampleCount=log.Count;
+            }finally{log.Dispose();}
+        }
+
         IEnumerator TimedIdle(PerformanceRecorder log,string phase,double seconds,int currentPage=0)
         {
             double until=Time.realtimeSinceStartupAsDouble+seconds;
@@ -150,9 +216,9 @@ namespace MemeDuel
                 bool battle=stage.Striking;
                 bool landing=stage.Impacting;
                 string part=battle?"strike":landing?"landing":!reveal?"setup":
-                    stage.PortraitOnScreen?"art":stage.Elapsed<1.06f?"charge":"card";
+                    stage.ClipOnScreen?"art":stage.Elapsed<1.06f?"charge":"card";
                 log.End(reveal||battle||landing?phase:"replay_wait",clip:index,part:part);
-                portrait|=reveal&&stage.PortraitOnScreen&&stage.SummonedCode==expected;
+                portrait|=reveal&&stage.ShowsCard(stage.Shot.id)&&stage.SummonedCode==expected;
                 contact|=landing;
                 strike|=battle;
             }

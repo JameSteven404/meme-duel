@@ -71,11 +71,11 @@ namespace MemeDuel
         void FieldStatus()
         {
             if(Board!=statusSnapshot||statusLanguage!=DuelLanguage.Current)RebuildStatus(statusSeat);
-            var frame=R(136,54,1328,792);
+            var frame=R(122,54,1356,792);
             Sheet(frame,"Trạng thái sân",titleWidth:604);
             if(overlay!=Overlay.Status)return;
-            if(Tab(R(861,75,241,47),"BẠN",statusSeat==0))RebuildStatus(0);
-            if(Tab(R(1114,75,237,47),"ĐỐI THỦ",statusSeat==1))RebuildStatus(1);
+            if(Tab(R(878,72,240,48),"BẠN",statusSeat==0))RebuildStatus(0);
+            if(Tab(R(1126,72,240,48),"ĐỐI THỦ",statusSeat==1))RebuildStatus(1);
             var side=Board.sides[statusSeat];
             var tone=OwnerText(statusSeat);
             Box(R(170,158,1260,56),C(0x101e3d),9);
@@ -95,7 +95,7 @@ namespace MemeDuel
                     var r=R(170,232+n*75,403,68);
                     bool chosen=slot==statusIndex;
                     Border(r,chosen?C(0x183259):Hot(r)?Card:Night,chosen?tone:Hot(r)?Ivory:Thin,8,chosen?2:1);
-                    prints.DrawFace(R(r.x+10,r.y+7,34,54),id,4);
+                    prints.DrawFace(R(r.x+9,r.y+7,36.9f,54),id,4);
                     Text(R(r.x+56,r.y+3,301,25),UnitLabel(slot),15,tone,Face.Bold,TextAnchor.MiddleLeft,false,12);
                     Text(R(r.x+56,r.y+26,305,39),db.Name(id),18,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,13);
                     Chevron(new Vector2(r.xMax-19,r.center.y),1,chosen?tone:Pale,6);
@@ -112,7 +112,7 @@ namespace MemeDuel
             var card=db.cards[u.id];bool link=card.style=="link";
             var tone=OwnerText(statusSeat);
             Border(R(594,232,836,518),C(0x0d1c38),Thin,11);
-            var icon=R(615,250,114,182);
+            var icon=R(610,250,124.5f,182);
             prints.DrawFace(icon,u.id,6);
             Text(R(755,246,423,58),db.Name(u.id),24,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,15);
             if(Button(R(1191,251,216,46),"Đọc toàn bộ",null,true,16)||Hit(icon,"Xem lá")){Inspect(u.id);return;}
@@ -136,7 +136,7 @@ namespace MemeDuel
                 var r=R(615,503+n*58,792,53);
                 Box(r,item.id>=0&&Hot(r)?Card:Night,7);
                 if(item.id>=0){
-                    prints.DrawFace(R(r.x+8,r.y+4,28,45),item.id,3);
+                    prints.DrawFace(R(r.x+7,r.y+4,30.8f,45),item.id,3);
                     Chevron(new Vector2(r.xMax-17,r.center.y),1,Pale,5);
                     if(Hit(r,"status-source/"+index)){Inspect(item.id);return;}
                 }else Diamond(r.x+20,r.center.y,7,item.tone);

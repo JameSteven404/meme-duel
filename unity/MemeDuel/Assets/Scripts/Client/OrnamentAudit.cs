@@ -8,7 +8,7 @@ namespace MemeDuel
     {
         IEnumerator TryOrnament(int key,int pause=4,int segment=0)
         {
-            Vector2 point=stage.SceneryPoint(key,segment);
+            Vector2 point=BesideSeal(stage.SceneryPoint(key,segment),key);
             int hit=stage.SceneryAt(point,out int result);
             string label=stage.SceneryName(key);
             Debug.Log("Ornament "+key+" • "+label+" • "+point+" hit "+hit+" part "+result);
@@ -18,6 +18,17 @@ namespace MemeDuel
             else yield return HitPoint(point,label);
             Verify(propClicks==n+1&&lastSound==stage.SceneryCode(key),"tactile reaction "+key+" "+label);
             yield return Frames(pause);
+        }
+        // The phase disc lies over part of the scenery and takes the click there.
+        Vector2 BesideSeal(Vector2 p,int key)
+        {
+            if(page!=Place.Arena||(p-Seal).sqrMagnitude>SealRadius*SealRadius)return p;
+            for(int k=0;k<96;k++){
+                float turn=k%16*Mathf.PI/8;
+                var at=Seal+new Vector2(Mathf.Cos(turn),Mathf.Sin(turn))*(SealRadius+3+k/16*6);
+                if(stage.SceneryAt(at,out _)==key)return at;
+            }
+            return p;
         }
         IEnumerator PreviewPan(float dx,float dy,int count)
         {
@@ -33,18 +44,18 @@ namespace MemeDuel
         }
         IEnumerator InspectFields()
         {
-            profile.familiar=profile.skin=0;profile.reduced=false;profile.coach=true;
+            profile.neon=true;profile.familiar=profile.skin=0;profile.reduced=false;profile.coach=true;
             Apply();Home();yield return Frames(4);
             yield return Press("Linh thú");
             yield return Frames(3);Snap("four-fields");
             yield return Press("Xem thử sân");yield return Frames(4);
-            Verify(page==Place.Field&&nearStyle==0&&farStyle==1,"default comparison");
+            Verify(page==Place.Field&&decor==DuelStage.Prints2D&&nearStyle==0&&farStyle==1,"default comparison");
             for(int i=0;i<4;i++){
                 yield return TrialStyle(FieldName(i),true);
                 for(int j=0;j<4;j++){
                     yield return TrialStyle(FieldName(j),false);
                     yield return Frames(3);
-                    Verify(stage.FieldSkin(0)==i&&stage.FieldSkin(1)==j&&profile.skin==0,"independent halves "+i+j);
+                    Verify(stage.FieldSkin(0)==i&&stage.FieldSkin(1)==j&&profile.neon&&profile.skin==i,"independent halves "+i+j);
                     CheckSlotGeometry();Snap("map-"+i+j);
                 }
             }
@@ -89,14 +100,16 @@ namespace MemeDuel
                 Verify(page==Place.Field&&!stage.ViewingItem&&stage.Camera.farClipPlane==85,"camera restored");
             }
             yield return TrialStyle(FieldName(2),true);
-            yield return Press("Dùng sân này");
-            Verify(page==Place.Mascots&&profile.skin==2,"choose coral");
-            yield return Press(FieldName(3));
-            Verify(profile.skin==3,"choose orbit");
+            yield return Press("Quay lại");
+            Verify(page==Place.Mascots&&profile.skin==2&&ReadProfile().skin==2,"choose coral");
+            yield return Press(StoneArt.Name(3));
+            Verify(profile.skin==3&&!profile.neon,"choose the cement table");
+            yield return Press("Sân in");
+            Verify(profile.skin==2&&profile.neon,"back to the printed field from before");
             yield return Press("Xem thử sân");
             yield return TrialStyle(FieldName(1),true);
             yield return Press("Quay lại");
-            Verify(profile.skin==3,"cancelled selection is not saved");
+            Verify(profile.skin==1&&ReadProfile().skin==1&&ReadProfile().neon,"the last selection is saved");
             profile.reduced=true;Apply();yield return Press("Xem thử sân");yield return Frames(4);
             foreach(int quality in new[]{0,1,2}){
                 stage.SetPropDetail(quality);yield return Frames(2);
@@ -104,7 +117,7 @@ namespace MemeDuel
             }
             Snap("still-a");yield return TryOrnament(5,3);Snap("still-lit");
             yield return Frames(38);Snap("still-b");
-            yield return Press("Dùng sân này");
+            yield return Press("Quay lại");
             Home();profile.reduced=false;Apply();yield return Drawn;
             yield return DragSetup("duo",0);
             yield return SettleTable();
@@ -123,22 +136,26 @@ namespace MemeDuel
             string digest=roomDigest;
             int commands=lanCommands;
             yield return Frames(3);
-            int touches=propClicks;
-            var start=stage.SceneryPoint(2);
-            BeginFieldTap(2,0,start);ReleaseFieldTap(2,0,start+Vector2.right*9);
-            BeginFieldTap(2,0,start);ReleaseFieldTap(2,1,start);
-            BeginFieldTap(2,0,start);ReleaseFieldTap(-1,-1,start);
-            BeginFieldTap(2,0,start);StopFieldDrag();ReleaseFieldTap(2,0,start);
-            Verify(touches==propClicks,"moved, missed and cancelled touches are silent");
-            yield return TryOrnament(2,5);
+            // The stone has no props to touch.
+            if(!Stone){
+                // In a duel the panels cover some of the props. These two stay in the open.
+                int touches=propClicks;
+                var start=stage.SceneryPoint(1);
+                BeginFieldTap(1,0,start);ReleaseFieldTap(1,0,start+Vector2.right*9);
+                BeginFieldTap(1,0,start);ReleaseFieldTap(1,1,start);
+                BeginFieldTap(1,0,start);ReleaseFieldTap(-1,-1,start);
+                BeginFieldTap(1,0,start);StopFieldDrag();ReleaseFieldTap(1,0,start);
+                Verify(touches==propClicks,"moved, missed and cancelled touches are silent");
+                yield return TryOrnament(1,5);
+            }
             if(local){
-                yield return TryOrnament(11,7);
-                Snap("roof-tap");
+                yield return TryOrnament(6,7);
+                Snap("far-tap");
             }
             var oldView=stage.Camera.transform.position;
             yield return Press("Góc toàn sân");yield return Frames(2);
             Verify(WithoutPanels&&(stage.Camera.transform.position-oldView).sqrMagnitude>1,"temporary scenery view");
-            yield return TryOrnament(11,6);
+            if(!Stone)yield return TryOrnament(11,6);
             Snap(local?"in-match-open":"guest-tap");
             if(local){
                 for(int k=0;k<DuelStage.ObjectCount-1;k++)

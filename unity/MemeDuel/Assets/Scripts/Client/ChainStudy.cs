@@ -71,23 +71,23 @@ namespace MemeDuel
             bool choose=Board.rev==chainStudy.prefix.moves.Length;
             bool denied=!choose&&Board.resolution?.Length==4&&Board.resolution[0].outcome=="negated";
             Color tone=choose?Sun:denied?Mint:Sky;
-            var box=R(25,151,267,343);
-            Border(box,Panel,Alpha(tone,.73f),14,2);
+            var box=ReplaySide;
+            if(!choose)box.height-=48;
+            Pane(box);
+            float x=box.x+12,y=box.y+12,w=box.width-24;
             var title=choose?"Dừng ở #3 hay nối #4?":denied?"Quái xuống mộ":"Quái vào sân";
             var reason=choose?"Đối thủ vừa dùng Phản Đối! để chặn Y U NO.":
                 denied?"#4 chặn #3. Y U NO ở #2 chặn lần gọi ở #1.":"#3 chặn #2. Lần gọi ở #1 thành công.";
-            Text(R(41,159,235,63),title,22,tone,Face.Smash,TextAnchor.MiddleLeft,true,15);
-            Text(R(41,224,235,73),reason,17,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,13);
-            Text(R(41,298,235,53),"Bạn đã trả 600 LP để kích hoạt Y U NO.",15,Pale,Face.Plain,TextAnchor.MiddleLeft,true,12);
+            Text(R(x,y,w,48),title,20,tone,Face.Bold,TextAnchor.UpperLeft,true,14);
+            Text(R(x,y+50,w,60),reason,15,Ivory,Face.Bold,TextAnchor.UpperLeft,true,12);
+            Text(R(x,y+112,w,34),"Bạn đã trả 600 LP để kích hoạt Y U NO.",14,Pale,Face.Plain,TextAnchor.UpperLeft,true,11);
             if(choose){
-                if(Button(R(41,359,111,56),"Dừng ở #3",null,true,15)){TryReply(false);return;}
-                if(Button(R(159,359,117,56),"Nối #4",Mint,true,16)){TryReply(true);return;}
-            }else{
-                if(Button(R(41,359,235,56),"Xem chuỗi",tone,true,18)){
-                    OpenLog();chainFocus=history.FindLastIndex(row=>row.side==ChainEvent);return;
-                }
+                if(Button(R(x,box.yMax-148,w,40),"Dừng ở #3",null,true,16)){TryReply(false);return;}
+                if(Button(R(x,box.yMax-100,w,40),"Nối #4",Mint,true,16)){TryReply(true);return;}
+            }else if(Button(R(x,box.yMax-100,w,40),"Xem chuỗi",tone,true,16)){
+                OpenLog();chainFocus=history.FindLastIndex(row=>row.side==ChainEvent);return;
             }
-            if(Button(R(41,428,235,47),choose?"Xem lại từ đầu":"Thử cách khác",null,true,16)){
+            if(Button(R(x,box.yMax-52,w,40),choose?"Xem lại từ đầu":"Thử cách khác",null,true,15)){
                 if(choose){playingReplay=true;Step(0,true);wait=.35f;}else Step(-1);
             }
         }

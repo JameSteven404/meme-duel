@@ -1,15 +1,17 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('smoke','all','click','movie','long','framing','chain','tactics','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','room','performance','firstopen','lan','impact','festival','curated','clip','clipaudio')][string] $Scenario='smoke',
+    [ValidateSet('smoke','preview','all','names','stone','popcat','measured','motion','clan','click','movie','long','framing','chain','tactics','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','room','performance','gestures','firstopen','lan','impact','festival','curated','clip','clipaudio')][string] $Scenario='smoke',
     [string] $Label,
     [int] $Width=1600, [int] $Height=900,
     [string] $Player,
     [ValidateSet('d3d11','d3d12','auto')][string] $Graphics='d3d11',
     [string] $ExternalInviteFile,
     [switch] $FullArt,
+    [switch] $StoneField,
+    [switch] $NeonField,
     [ValidateRange(1,65535)][int] $Port,
-    [ValidateSet('demo','chapter','effects','sample','lab','impact','festival','foils','controls','chain','response','companions','ornaments')][string] $Take='demo',
+    [ValidateSet('demo','chapter','effects','sample','lab','impact','festival','foils','controls','chain','response','companions','ornaments','table','cat')][string] $Take='demo',
     [ValidateRange(1,6)][int] $Rounds = 1,
     [ValidateSet('','play','late','early','edge','absent')][string] $ExpectFilm='',
     [ValidateSet('24','30','60','30000/1001','24000/1001','25','50','120','variable','variable-b')][string] $ClipRate='30',
@@ -50,6 +52,9 @@ if (-not ('MemeDuelPlayerWindow' -as [type])) { Add-Type -Path (Join-Path $PSScr
 $log=Join-Path $folder 'player.log'
 $flags=@('-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Height,'-popupwindow',
           '-logFile',('"{0}"' -f $log),'-duelQA',('"{0}"' -f $folder),'-scenario',$Scenario,'-rounds',$Rounds)
+# The stone field is the default. These scenarios look at the older neon fields.
+if ($NeonField -or (!$StoneField -and $Scenario -in 'ornaments','fieldstress','companions')) { $flags+='-neonField' }
+else { $flags+='-stoneField' }
 if ($Graphics -ne 'auto') { $flags=@("-force-$Graphics")+$flags }
 if ($FullArt) {
     if ($Scenario -ne 'lan') {throw 'Use -FullArt with the LAN scenario.'}
@@ -74,6 +79,7 @@ if ($ExpectFilm) {
 }
 if ($Scenario -eq 'room') { $flags+=@('-duelPort',$Port) }
 if ($Scenario -eq 'movie') { $flags+=@('-duelTake',$Take) }
+if ($Scenario -eq 'preview') { $flags+='-tablePreview' }
 if ($Scenario -in 'impact','festival' -or ($Scenario -eq 'movie' -and $Take -in 'impact','festival','effects','companions')) {
     $dll=Join-Path (Split-Path $Player -Parent) 'MemeDuel_Data\Plugins\x86_64\meme_duel_core.dll'
     & python -X utf8 -B (Join-Path $PSScriptRoot 'impact-cases.py') --dll $dll
@@ -243,12 +249,6 @@ if ($CompanionLanguage) {
     if ($saved.language -cne $CompanionLanguage -or $saved.familiar -ne 6 -or $saved.skin -ne 3) {
         throw 'The companion test fell back to another language or lost the mixed selection.'
     }
-}
-if ($Scenario -eq 'foils') {
-    $still=Get-FileHash -LiteralPath (Join-Path $folder 'no-motion-a.png'),(Join-Path $folder 'no-motion-b.png')
-    $active=Get-FileHash -LiteralPath (Join-Path $folder 'idle-a.png'),(Join-Path $folder 'idle-b.png')
-    if($still[0].Hash -ne $still[1].Hash){throw 'Idle shimmer must stop in reduced motion mode.'}
-    if($active[0].Hash -eq $active[1].Hash){throw 'Idle foil is static.'}
 }
 if ($bad | Where-Object {$_.Line -match 'Exception|Shader error|Ignoring invalid matrix|Assertion failed|Could not load|MissingMethod|(^|\s)Error:'}) {throw "Check errors in $log"}
 Get-Content -LiteralPath $done

@@ -43,7 +43,7 @@ function showPair(position) {
     const side=create('div','')
     const image=create('img','')
     image.src=prints+item.code+'.jpg'
-    image.alt='Bản in '+item.code+' · '+item.name
+    image.alt='Bản in '+item.code+' · '+item.shown
     const jump=button('Xem '+item.code,()=>{
       dialog.close()
       if(subset.some(x=>x.code===item.code))select(item.code,true)
@@ -53,7 +53,7 @@ function showPair(position) {
     const verdict=item.status==='confirmed'&&item.art==='match'?'Đã khớp':
       item.status!=='confirmed'?labels.status[item.status]:labels.art[item.art]
     const tag=create('span',verdict,verdict==='Đã khớp'?'ok':'flag')
-    const blurb=create('p',item.name)
+    const blurb=create('p',item.shown)
     side.append(image,jump,tag,blurb)
     host.append(side)
   }
@@ -84,7 +84,7 @@ const choices=new Map(Array.from(get('kind').options,o=>[o.value,o.text]))
 const marks=new Map()
 const collate=new Intl.Collator('en',{numeric:true})
 cards.sort((a,b)=>Number(seals.includes(b.code))-Number(seals.includes(a.code)) || collate.compare(a.code,b.code))
-for (const c of cards) c.query=fmt([c.name,c.meme,c.alias,c.code,c.code.replaceAll('-',''),c.group,c.ticket].join(' '))
+for (const c of cards) c.query=fmt([c.name,c.shown,c.meme,c.alias,c.code,c.code.replaceAll('-',''),c.group,c.ticket].join(' '))
 let active='', subset=[], tab=0, index=0, page=0, changed=false, last=0
 const count=()=>Math.ceil(subset.length/slides)
 const targetLink=(url,title)=>{
@@ -116,7 +116,7 @@ function list(scroll=false) {
     const b=button('',()=>select(c.code,true))
     const saved=marks.get(c.code)
     const small=saved?'Đã ghi · '+choices.get(saved.kind):c.ticket?c.ticket+' · '+labels.art[c.art]:labels.art[c.art]
-    b.append(create('span',c.code,'id'),create('strong',c.name),
+    b.append(create('span',c.code,'id'),create('strong',c.shown),
       create('small',small,saved||c.art!=='match'?'flag':''))
     b.dataset.code=c.code
     b.setAttribute('aria-current',String(active===c.code))
@@ -131,17 +131,17 @@ function center() {
   if(r.bottom>s.bottom-4||r.top<s.top+4)host.scrollTop+=r.top-s.top-.38*s.height
 }
 function display(c) {
-  document.title=c.code+' · '+c.name+' · Meme Duel'
+  document.title=c.code+' · '+c.shown+' · Meme Duel'
   const seal=seals.includes(c.code),held=c.status==='held'
   get('code').textContent=c.code+'　/　'+c.group
-  get('title').textContent=c.name
+  get('title').textContent=c.shown
   get('print').hidden=held
   get('retired').hidden=!held
   if(held) {
     get('print').removeAttribute('src')
     get('retired').firstElementChild.textContent=c.code
   } else {
-    get('print').alt='Bản in '+c.code+' · '+c.name
+    get('print').alt='Bản in '+c.code+' · '+c.shown
     get('print').src=prints+c.code+'.jpg'
   }
   get('tags').replaceChildren(
@@ -273,7 +273,7 @@ function refresh() {
 }
 function edit() {
   const existing=marks.get(active)
-  get('dialogTitle').textContent=active+' · '+codes.get(active).name
+  get('dialogTitle').textContent=active+' · '+codes.get(active).shown
   get('kind').value=existing?.kind||'photo'
   get('body').value=existing?.body||''
   get('url').value=existing?.url||''

@@ -14,7 +14,7 @@ namespace MemeDuel
         IEnumerator AuditSceneryCache()
         {
             Home();
-            profile.familiar=profile.skin=0;
+            profile.neon=true;profile.familiar=profile.skin=0;
             profile.reduced=false;
             profile.graphicsQuality=2;
             Apply();
@@ -69,7 +69,7 @@ namespace MemeDuel
                 }
             }
             Array.Sort(times);
-            LeaveField(false);
+            LeaveField();
             yield return Frames(4);
             Verify(stage.Camera.GetCommandBuffers(CameraEvent.BeforeForwardOpaque).Length==1,"one wardrobe shadow buffer");
             Home();yield return Frames(4);
@@ -87,7 +87,8 @@ namespace MemeDuel
             return new[]{world.GetComponentsInChildren<Transform>(true).Length,
                 world.GetComponentsInChildren<Renderer>(true).Length,
                 Resources.FindObjectsOfTypeAll<Mesh>().Length,
-                Resources.FindObjectsOfTypeAll<Material>().Length,
+                // The font system adds a page when a new size or letter first shows. That is not the field.
+                Array.FindAll(Resources.FindObjectsOfTypeAll<Material>(),m=>!m.name.StartsWith("Hidden/TextCore")).Length,
                 textures,buffers};
         }
     }

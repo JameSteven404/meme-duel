@@ -24,6 +24,8 @@ namespace MemeDuel
             return bits;
         }
 
+        Vector2 ClipMoment(double at)=>new Vector2(ClipTrack.x+ClipTrack.width*(float)(at/clipDraft.Length),ClipTrack.center.y);
+
         bool VariableClip=>Option("-duelVariable")=="1";
         IEnumerator WaitForFrame(string label,double target=-1)
         {
@@ -64,45 +66,45 @@ namespace MemeDuel
             long start=clipDraft.Frame;
             double hz=clipDraft.Rate;
             double time=clipDraft.Position;
-            Snap("clip-before-step");int beforeCode=ClockCode(533,414,962);
+            Snap("clip-before-step");int beforeCode=ClockCode(ClipCanvas.center.x,ClipCanvas.center.y,962);
             yield return Press("Tới 1 khung");yield return WaitForFrame("next",time+1/hz);
-            Snap("clip-after-step");int afterCode=ClockCode(533,414,962);
+            Snap("clip-after-step");int afterCode=ClockCode(ClipCanvas.center.x,ClipCanvas.center.y,962);
             Debug.Log("Codes • "+beforeCode+" -> "+afterCode);
             Verify(VariableClip?afterCode==beforeCode+5:clipDraft.Frame==start+1&&afterCode==beforeCode+1,"advance just one frame");
             yield return Press("Lùi 1 khung");yield return WaitForFrame("previous",5.2);
             Snap("clip-prev-step");
-            Verify(ClockCode(533,414,962)==beforeCode,"single step back");
+            Verify(ClockCode(ClipCanvas.center.x,ClipCanvas.center.y,962)==beforeCode,"single step back");
             yield return Press("Phát");
             for(int i=0;i<12;i++)yield return Drawn;
             yield return Press("Tạm dừng");
             yield return WaitForFrame("paused");
             Verify(clipDraft.Position>5.3,"clock advances");
-            yield return HitPoint(new Vector2(172,763),"early cue");yield return WaitForFrame("ruler",1.2);
+            yield return HitPoint(ClipMoment(1.2),"early cue");yield return WaitForFrame("ruler",1.2);
             yield return Press("Lùi 1 giây");yield return WaitForFrame("too early",.2);
             Verify(!clipDraft.Usable,"first 300ms");Snap("clip-early");
             clipDraft.Seek(2);clipDraft.Seek(4);clipDraft.Seek(1);clipDraft.Seek(10);
             yield return WaitForFrame("end",clipDraft.Length-1/hz);Snap("clip-last");
-            yield return HitPoint(new Vector2(742,763),"late cue");
+            yield return HitPoint(ClipMoment(7.2),"late cue");
             yield return WaitForFrame("late",7.2);
             yield return Press("Tới 1 giây");
             yield return WaitForFrame("hit",8.2);
             double actual=clipDraft.Position;
             long chosen=clipDraft.Frame;
             if(VariableClip){
-                Snap("clip-fast");int code=ClockCode(533,414,962);
+                Snap("clip-fast");int code=ClockCode(ClipCanvas.center.x,ClipCanvas.center.y,962);
                 yield return Press("Tới 1 khung");yield return WaitForFrame("fast next",actual+1.0/60);
                 Snap("clip-fast-next");
-                Verify(code==492&&ClockCode(533,414,962)==493,"VFR fast next frame");
+                Verify(code==492&&ClockCode(ClipCanvas.center.x,ClipCanvas.center.y,962)==493,"VFR fast next frame");
                 yield return Press("Lùi 1 khung");yield return WaitForFrame("fast back",actual);
                 Snap("clip-fast-back");
-                Verify(ClockCode(533,414,962)==code,"VFR fast previous frame");
+                Verify(ClockCode(ClipCanvas.center.x,ClipCanvas.center.y,962)==code,"VFR fast previous frame");
                 yield return Press("Tới 1 khung");yield return WaitForFrame("fast commit",actual+1.0/60);
                 actual=clipDraft.Position;
                 chosen=clipDraft.Frame;
             }
             Snap("clip-marker");
             if(VariableClip)Debug.Log("VFR actual "+actual);
-            int draftCode=ClockCode(533,414,962);
+            int draftCode=ClockCode(ClipCanvas.center.x,ClipCanvas.center.y,962);
             bool stamped=false;
             Debug.Log("X1 preview stamp "+draftCode+" for "+chosen);
             yield return Press("Áp dụng và xem");

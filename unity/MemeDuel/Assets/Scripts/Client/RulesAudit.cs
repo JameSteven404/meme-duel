@@ -108,8 +108,9 @@ namespace MemeDuel
                     tallest=Math.Max(tallest,page.height);
                 }
                 if(badPages||clipped)pagingErrors++;
-                var body=Measure("body",text,DetailRules(recipe,false));
-                var summon=recipe?Measure("recipe",condition,DetailRules(true,true)):default;
+                var sheet=DetailRules(text,condition);
+                var body=Measure("body",text,(sheet.body,sheet.size,18));
+                var summon=recipe?Measure("recipe",condition,(sheet.rule,sheet.small,16)):default;
                 minReader=Minimum(minReader,readerSize);minBody=Minimum(minBody,body.size);
                 if(recipe)minRecipe=Minimum(minRecipe,summon.size);
                 if(clipped)overflow++;
@@ -261,14 +262,14 @@ namespace MemeDuel
                             styleError??=fonts.Error(style,text);
                         }
                         if(overlay!=Overlay.Inspect)return;
-                        var body=DetailRules(recipe,false);
-                        var summon=DetailRules(true,true);
-                        if(area==body.area&&text==DuelLanguage.Exact(card.text))seenBody=true;
-                        else if(recipe&&area==summon.area&&text==DuelLanguage.Exact(card.recipe))seenRecipe=true;
+                        string effect=DuelLanguage.Exact(card.text),condition=recipe?DuelLanguage.Exact(card.recipe):"";
+                        var sheet=DetailRules(effect,condition);
+                        bool body=area.size==sheet.body.size&&text==effect;
+                        if(body)seenBody=true;
+                        else if(recipe&&area.size==sheet.rule.size&&text==condition)seenRecipe=true;
                         else return;
                         styleError??=fonts.Error(style,text);
-                        var layout=area==body.area?body:summon;
-                        if(style.fontSize<layout.min||style.fontSize>layout.size)styleError="detail size "+style.fontSize;
+                        if(style.fontSize!=(body?sheet.size:sheet.small))styleError="detail size "+style.fontSize;
                     };
                     yield return Frames(3);
                     int pages=reader.parts.Count;
@@ -287,7 +288,7 @@ namespace MemeDuel
                                 yield return ResizeReader(target);
                                 Verify(styleError==null,key+" "+styleError);
                                 Verify(seenTag&&reader.id==id&&reader.at==reader.recipeStart&&shown==reader.at&&shownSize==expected&&
-                                    reader.parts[shown].Length>0&&card.recipe.StartsWith(reader.parts[shown],StringComparison.Ordinal),
+                                    reader.parts[shown].Length>0&&DuelLanguage.Exact(card.recipe).StartsWith(reader.parts[shown],StringComparison.Ordinal),
                                     key+" keep recipe at size "+expected);
                                 Snap(key+"-resize-"+expected,true);
                                 resized++;

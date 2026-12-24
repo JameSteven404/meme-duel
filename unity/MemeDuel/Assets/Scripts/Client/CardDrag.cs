@@ -31,10 +31,10 @@ namespace MemeDuel
         CardPointer cardProbe;
         bool probeRepeat;
         Overlay firstPressOverlay;
-        bool firstPressOnDrop;
+        bool firstPressOnDrop,firstPressOnCommand;
         bool Carrying=>carry!=null&&carry.moving;
         bool WaitingForPayment=>payBoard!=null&&Board==payBoard&&payDestination>=0;
-        static readonly Rect ActivateHere=R(705,366,190,79);
+        Rect ActivateHere=>R(722,stage.ToUI(Vector3.zero).y-40,156,79);
         CardPointer CardEvent
         {
             get{
@@ -67,11 +67,13 @@ namespace MemeDuel
             if(!repeat){
                 firstPressOverlay=overlay;
                 firstPressOnDrop=pendingDrop!=null;
+                // Commands open over the field. Once they close, the same spot is a target.
+                firstPressOnCommand=page==Place.Arena&&pendingDrop==null&&(InsideCommands||PhaseMenu||choosingTarget&&InsideDrawer);
                 return;
             }
             bool changed=overlay!=firstPressOverlay||firstPressOnDrop!=(pendingDrop!=null);
             bool command=page==Place.Arena&&overlay==Overlay.None&&pendingDrop==null&&
-                (HasCommands||choosingTarget)&&CommandArea.Contains(Mouse);
+                (firstPressOnCommand||(HasCommands||choosingTarget)&&CommandArea.Contains(Mouse)||!isReview&&OnSeal);
             if(changed||command)ConsumeCardEvent();
         }
         bool HoldCard(Rect rect,Zone zone,int side,int index,int id,bool pile=false,bool command=false,int method=-1)
@@ -83,6 +85,33 @@ namespace MemeDuel
                 bool reselect=studyPart==StudyPart.Method&&Source(Intended)==zone&&Intended.from==index;
                 if(!reselect&&(studyPart!=StudyPart.Card||!StudyWants(zone,side,index)))return false;
             }else if(page!=Place.Arena||(!canPlay&&!pile))return false;
+            var c=Grip(rect,zone,index,id,pile,command,method);
+            if(c==null)return false;
+            returningId=-1;
+            GUI.FocusControl(null);
+            carry=c;
+            ConsumeCardEvent();
+            return true;
+        }
+        // While a card's commands are open, its places are lit. A press on one asks the
+        // same question as a drop there.
+        Carry offer;
+        (Board board,Zone zone,int index) offered;
+        int OfferAt(Station s)
+        {
+            if(!HasCommands||ChainOpen||isReview||selectedSide!=0||s.occupied)return -1;
+            var now=(Board,selectedZone,selectedIndex);
+            if(offered!=now||offer==null){
+                offered=now;
+                offer=Grip(ChosenCard,selectedZone,selectedIndex,selectedId,false,false,-1)??new Carry();
+            }
+            foreach(var group in offer.modes)foreach(int i in group)
+                if(Placement(i)&&DropStation(i)==s)return i;
+            return -1;
+        }
+        // Everything the card may do, one entry per command and place. Null when it can do nothing.
+        Carry Grip(Rect rect,Zone zone,int index,int id,bool pile,bool command,int method)
+        {
             if(method<0)method=moveGroup;
             var c=new Carry{commandIndex=method,source=rect,start=Mouse,zone=zone,index=index,id=id,pile=pile,command=command,board=Board,page=page};
             if(page==Place.Guided)c.modes.Add(new List<int>{studyAction});
@@ -103,7 +132,7 @@ namespace MemeDuel
                     if(existing<0)g.Add(i);
                     else if(i==picked)g[existing]=i;
                 }
-                if(c.modes.Count==0)return false;
+                if(c.modes.Count==0)return null;
                 c.modes.Sort((x,y)=>{
                     int order=CarryPriority(x[0]).CompareTo(CarryPriority(y[0]));
                     return order!=0?order:Board.actions[x[0]].from.CompareTo(Board.actions[y[0]].from);
@@ -113,11 +142,7 @@ namespace MemeDuel
                     if(pref>=0)c.mode=pref;
                 }
             }
-            returningId=-1;
-            GUI.FocusControl(null);
-            carry=c;
-            ConsumeCardEvent();
-            return true;
+            return c;
         }
         int CarryPriority(int i)
         {
@@ -143,7 +168,8 @@ namespace MemeDuel
             returningId=c.id;returningSlot=c.zone==Zone.Hand?c.index:-1;
             returningBoard=Board;returnStart=uiTime;returnFrom=FlyingCard(Mouse);
             returnToCard=page==Place.Guided&&c.zone==Zone.Hand?
-                StudyHandRect(Board.sides[0].hand.Length,c.index,true):c.source;
+                StudyHandRect(Board.sides[0].hand.Length,c.index,true):
+                c.zone==Zone.Hand?HandLayout.Bounds(0,Board.sides[0].hand.Length,c.index,isReview):c.source;
         }
         void EndDragPayment(){payBoard=null;payDestination=-1;}
         bool SameDrop(int action,int other)
@@ -237,6 +263,7 @@ namespace MemeDuel
                 payBoard=Board;payDestination=action;
                 OpenPayments();return;
             }
+            stage.LetGo(DropStation(action));
             Do(action);
         }
         Station DropStation(int i)
@@ -258,17 +285,20 @@ namespace MemeDuel
             var s=DropStation(i);
             if(s!=null)return stage.SlotBounds(s);
             switch(Aim(i)){
-                case Target.Hand:return HandLayout.Bounds(0,Board.sides[0].hand.Length,Board.actions[i].to,false);
+                case Target.Hand:
+                    var card=HandLayout.Bounds(0,Board.sides[0].hand.Length,Board.actions[i].to,false);
+                    card.yMax=Mathf.Min(card.yMax,893);
+                    return card;
                 case Target.Direct:
                     var p=stage.DefendedUI(1);
                     return R(p.x-101,p.y-89,202,175);
                 default:return ActivateHere;
             }
         }
-        int DropAt(Vector2 pos)=>DropAt(pos,carry);
+        int DropAt(Vector2 pos)=>Carrying?DropAt(pos,carry):-1;
         int DropAt(Vector2 pos,Carry current)
         {
-            if(current==null||!current.moving||!Inside)return -1;
+            if(current==null||!Inside)return -1;
             int best=-1;
             float distance=float.PositiveInfinity;
             // Resolve the physical cell before picking any particular command.

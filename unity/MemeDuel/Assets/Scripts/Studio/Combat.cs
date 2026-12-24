@@ -24,6 +24,15 @@ namespace MemeDuel
         public bool PileMoving(Station z)=>z.zone==Zone.Grave&&(heldPiles&(1<<z.side))!=0;
         void HoldGraves()
         {
+            if(dramatic){
+                // A paid card still rises from its slot. Its pile takes it once the scene covers the table.
+                int seat=Shot.side;
+                var before=previousView.sides[seat].grave;
+                if(Shot.paid==null||!System.Array.Exists(Shot.paid,c=>c.id>=0&&Fewer(goalView.sides[seat].grave,before,c.id)))return;
+                heldPiles|=1<<seat;
+                ShowZone(Find(Zone.Grave,seat),previousView.sides[seat]);
+                return;
+            }
             foreach(var e in exits){
                 if(e.kind!="break"||(heldPiles&(1<<e.side))!=0)continue;
                 var old=previousView.sides[e.side];
@@ -167,7 +176,7 @@ namespace MemeDuel
                 float yaw=(e.side==1?180:0)+(e.guard?90:0);
                 float height=t*.91f;
                 if(e.kind=="return"){
-                    pos=Vector3.Lerp(pos,new Vector3(0,.64f,e.side==0?-6:6),collapse);
+                    pos=Vector3.Lerp(pos,new Vector3(0,.64f,e.side==0?-5.35f:4.4f),collapse);
                     height=0;
                 }else if(e.kind=="exile"){
                     height=2.45f*t;
@@ -214,29 +223,12 @@ namespace MemeDuel
             var a=ToUI(arena.TransformPoint(src));
             var b=ToUI(arena.TransformPoint(dst));
             float p=ActionTime;
-            float weight=Ease(0,.13f,p)*(1-Ease(.42f,.53f,p));
+            float weight=Ease(0,.13f,p)*(1-Ease(.26f,.34f,p));
             var u=(b-a).normalized;
             var n=new Vector2(-u.y,u.x);
             var c=Shot.side==0?Mint:Rose;
-            // A narrow targeting line becomes a white core with coloured edges at release.
             if(weight>0){
-                float k=Ease(.23f,.50f,p);
-                var head=Vector2.Lerp(a,b,.24f+.76f*Ease(.05f,.49f,p));
-                Stroke(a,b,Alpha(c,.21f*weight),3);
-                Stroke(a,head,Alpha(c,.33f*weight),9+12*k);
-                Stroke(a,head,Alpha(Ivory,.86f*weight),2+4*k);
-                for(int i=0;i<3;i++){
-                    var h=head-u*(i*17);
-                    Stroke(h-u*17+n*15,h,Alpha(c,weight*(1-.22f*i)),8);
-                    Stroke(h-u*17-n*15,h,Alpha(c,weight*(1-.22f*i)),8);
-                    Stroke(h-u*17-n*15,h,Alpha(Ivory,weight*(1-.22f*i)),2);
-                    Stroke(h-u*17+n*15,h,Alpha(Ivory,weight*(1-.22f*i)),2);
-                }
-                string label=Shot.target<0?"ĐÁNH TRỰC TIẾP":"TẤN CÔNG";
-                var panel=R(543,Shot.side==0?646:143,514,69);
-                Box(panel,Alpha(Ink,.956f*weight),10);
-                Box(R(panel.x+12,panel.y+3,panel.width-24,3),Alpha(c,weight),2);
-                Mid(Inset(panel,4),label+"    /    "+Shot.n+" ATK",26,Alpha(Ivory,weight),Face.Smash,17);
+                DuelClient.Ribbon(a+u*52,Vector2.Lerp(a+u*92,b-u*52,Ease(0,.2f,p)),DuelClient.Charge(Shot.side),p*260,weight);
             }
             if(p<.485f)return;
             float t=Mathf.InverseLerp(.485f,1,p);

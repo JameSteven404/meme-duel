@@ -8,7 +8,7 @@ namespace MemeDuel
     internal sealed partial class CollectionRoom
     {
         internal string SampleState=>JsonUtility.ToJson(draft)+"|"+JsonUtility.ToJson(saved)+"|"+undo.Count+"|"+dirty+
-            "|"+selected+"|"+page+"|"+deckPage+"|"+query+"|"+onExtra+"|"+isEditor+"|"+fromDeck;
+            "|"+selected+"|"+page+"|"+deckPick+"|"+query+"|"+onExtra+"|"+isEditor+"|"+fromDeck;
         internal uint SampleSeed=>sampleSeed;
         internal bool ShowingSample(int at)
         {
@@ -81,7 +81,7 @@ namespace MemeDuel
                     if(!results.Contains(db.Id("Q15"))||results.Exists(id=>db.cards[id].original.held))
                         throw new InvalidOperationException("Missing translated effect "+lang+" / "+query);
                     if(lang!="en"&&lang!="vi")continue;
-                    query=lang=="vi"?"Phá 1 quái địch ngửa có công hiện tại không quá 2.000":"destroy 1 face-up enemy monster";
+                    query=lang=="vi"?"Phá 1 quái địch ngửa có công hiện tại không quá 2.000":"destroy 1 face-up enemy meme";
                     Filter();
                     if(!results.Contains(db.Id("VC3")))
                         throw new InvalidOperationException("A target in effect text became a type filter");
@@ -166,13 +166,13 @@ namespace MemeDuel
                 yield return Press("Đóng");
                 int id=db.Id("LK-E5");
                 libraryRoom.ReadForTest(id);
-                yield return ReadCollectionRules(id,new Rect(54,491,294,180),2,"rules-editor");
+                yield return ReadCollectionRules(id,new Rect(76,492,280,196),2,"rules-editor");
                 yield return Press("Phóng to");
-                yield return ReadCollectionRules(id,new Rect(742,414,619,300),1,"rules-print");
+                yield return ReadCollectionRules(id,new Rect(758,416,588,296),1,"rules-print");
                 yield return Press("Tiếp tục sửa");
                 EscapeLibrary();
                 libraryRoom.ReadForTest(id);
-                yield return ReadCollectionRules(id,new Rect(54,567,390,221),0,"rules-collection");
+                yield return ReadCollectionRules(id,new Rect(76,548,376,172),0,"rules-collection");
             }
             finally{libraryRoom=original;}
             yield return Drawn;
@@ -220,10 +220,10 @@ namespace MemeDuel
             string native=Engine.Save();
             Change(Place.Archive);clipPage=1;yield return Drawn;
             yield return Press("Mở kho tranh 2D");yield return Drawn;
-            Verify(page==Place.Library&&AnimatedTotal>0,"animated gallery");
+            Verify(page==Place.Library&&prints.ClipCount>0,"animated gallery");
             Snap("moving-library");
             yield return Press("Xem trên sân");
-            Verify(FromAlbum&&SpotlightArt.Supports(db.cards[exampleId].original.code),"direct player");
+            Verify(FromAlbum&&prints.ClipInstalled(exampleId),"direct player");
             yield return Press("Về chi tiết lá");
             EscapeLibrary();EscapeLibrary();Home();
             OpenLibrary(true);
@@ -271,7 +271,7 @@ namespace MemeDuel
                 Verify(seen,"demonstration missing "+code);
                 // Let the real player run at least one full example of every animated
                 // print, plus a normal summon, a spell, a chain and a missing image.
-                bool hero=SpotlightArt.Supports(code);
+                bool hero=prints.ClipInstalled(id);
                 if(!hero&&code!="MM-03"&&code!="PN25"&&code!="MM-E3"&&code!="PK14"&&code!="CK-E2"){
                     if(id%30==0)yield return Drawn;
                     continue;
@@ -282,7 +282,7 @@ namespace MemeDuel
                 Verify(page==Place.Arena&&FromAlbum&&Board.rev==step&&clipStart==step,"open example "+code);
                 if(code=="MM-E1"||code=="PK14"||code=="PN25")Snap("start-"+code);
                 if(step>0&&code=="PK14"){
-                    yield return Press("Tạm dừng",0);
+                    yield return Press("Tạm dừng");
                     yield return Press("Xem từ đầu ván");
                     Verify(Board.rev==0&&clipStart==0,"rewind example");
                     yield return Press("Đến nước minh họa");
@@ -294,8 +294,7 @@ namespace MemeDuel
                 bool art=false;
                 for(int frameNo=0;frameNo<1800&&(playingReplay||stage.Busy);frameNo++){
                     yield return Drawn;
-                    if(!art&&stage.PortraitOnScreen&&stage.SummonedCode==code&&stage.Elapsed>=(stage.QuickPortrait?.35f:2.05f)){
-                        if(stage.QuickPortrait)Verify(stage.Channel<0&&!stage.Spotlight&&stage.Weight==0,"simple arrival "+code);
+                    if(!art&&stage.ClipOnScreen&&stage.SummonedCode==code&&stage.Elapsed>=(stage.Spotlight?2.05f:.35f)){
                         art=true;pictures++;Snap("art-"+code);
                     }
                 }
@@ -305,7 +304,7 @@ namespace MemeDuel
                 yield return Press("Về chi tiết lá");
                 Verify(page==Place.Library&&libraryRoom.Showing(id)&&libraryRoom.Draft==draft,"same album state "+code);
             }
-            Verify(pictures==AnimatedTotal,"animation coverage");
+            Verify(pictures==prints.ClipCount,"animation coverage");
             libraryRoom.ChangeDraftForTest();
             var changed=libraryRoom.Draft;
             Verify(libraryRoom.HasDraft&&changed!=draft,"edit before watching the six pieces");

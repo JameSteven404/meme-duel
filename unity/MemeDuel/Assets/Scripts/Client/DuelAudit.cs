@@ -28,6 +28,14 @@ namespace MemeDuel
         {
             var i=controls.FindLastIndex(x=>(prefix?x.label.StartsWith(label,StringComparison.Ordinal):x.label==label)&&
                 (column<0||column==0&&x.rect.center.x<800||column==1&&x.rect.center.x>=800));
+            // The ways out of a phase open on the phase disc, the wide view in the pause sheet.
+            if(i<0&&page==Place.Arena&&overlay==Overlay.None&&!PhaseMenu){
+                bool way=SealReady&&(NextPhase()>=0&&VerbLabel(NextPhase())==label||Verb("end")>=0&&VerbLabel(Verb("end"))==label);
+                if(way||label=="Góc toàn sân"){
+                    yield return HitPoint(way?Seal:Gear.center,way?"phase disc":"menu");
+                    yield return Press(label);yield break;
+                }
+            }
             if(i<0){
                 Snap("missing");
                 throw new InvalidOperationException("Control unavailable • "+label+" page="+page+" popup="+overlay+
@@ -88,7 +96,7 @@ namespace MemeDuel
             yield return Press("Thử Yuzu");
             yield return Press("CHỌN YUZU");
             Verify(profile.familiar==2,"use companion");
-            yield return Press("Phố đèn lồng");
+            yield return Press(decorNames[DuelStage.Prints2D]);
             yield return Press("Đấu tự do");
             Verify(curatedMatch,"wardrobe keeps the new player default");
             yield return Press(StockLabel);
@@ -104,7 +112,7 @@ namespace MemeDuel
             if(dealing){Snap("deal");yield return Press("Bỏ qua   [Space]");}
             yield return WaitForHuman();
             yield return Press("Tạm dừng");yield return Press("Cài đặt");
-            yield return Press("Toàn cầu");yield return Press("Đã xong");
+            yield return Press(StoneArt.Name(0));yield return Press("Đã xong");
             yield return Press("TIẾP TỤC");
             Verify(overlay==Overlay.None&&profile.skin==0,"pause and settings");
             yield return Press("Bộ phụ");Snap("extra");yield return Press("Quay lại");
@@ -160,11 +168,11 @@ namespace MemeDuel
             var goal=Board.winner;
             yield return Press("Xem lại ván này");
             Verify(isReview&&playingReplay&&Board.rev<=1,"watch last game");
-            yield return Press("Tạm dừng",0);
+            yield return Press("Tạm dừng");
             Verify(!playingReplay,"pause replay");
-            yield return Press("Sau",0);
+            yield return Press("Sau");
             int step=Board.rev;
-            yield return Press("Trước",0);
+            yield return Press("Trước");
             Verify(step>0&&Board.rev==step-1,"step back");
             yield return Press("Khoảnh khắc khác");
             Verify(page==Place.Archive&&!isReview,"return to archive");Snap("archive");
@@ -245,7 +253,7 @@ namespace MemeDuel
                 profile.first=story?0:(free/decks+free)%2;
                 profile.difficulty=story?1:new[]{3,1,2}[free/decks%3];
                 profile.reduced=run%5==1;
-                profile.skin=run%DuelStage.FieldCount;profile.familiar=run%DuelFamiliar.Count;profile.custom=null;
+                profile.neon=true;profile.skin=run%DuelStage.FieldCount;profile.familiar=run%DuelFamiliar.Count;profile.custom=null;
                 seedForTest=unchecked((uint)(53511619+free*313721));
                 StartGame(story?run:-1,true);EndDeal();
                 Verify(page==Place.Arena&&Board.rev==0&&!isReview,"fresh match "+run);

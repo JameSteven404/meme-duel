@@ -2,11 +2,12 @@
 // imports it, then compare all bytes that will be visible to the player.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdirSync,readFileSync,lstatSync,readdirSync,realpathSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,lstatSync,readdirSync,realpathSync,rmSync,writeFileSync} from 'node:fs';
 import {join,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {checkBuildPaths} from './build-paths.mjs';
 import {subjectBytes} from './foil/pack.mjs';
+import {convert,original} from './motion.mjs';
 
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const assets=join(root,'unity/MemeDuel/Assets');
@@ -64,16 +65,39 @@ if(step==='stage'){
     // must not be replaced with the corresponding raw originals.
     if(originals[code])names.set('Source/'+code+'.webp',null);
   }
+  // The clips stay out of git. One that is recorded must be there, a GIF meme without a record rocks its print.
+  // A trial clip has no permission yet, so it must not be there.
+  const clips=Object.entries(data('motion')).filter(([,clip])=>!clip.trial);
+  for(const [code] of clips)names.set('Motion/'+code+'.mjpg',null);
+  // The five tables with their stands and pits, arena/blender/field.
+  for(const [i,field] of ['meme','sandstone','slate','jade','cement'].entries()){
+    for(const end of ['.rel','-near.jpg','-far.jpg'])names.set('Field/'+field+end,null);
+    for(const kind of ['table','stand','ring'])names.set('Field/photo-'+kind+i+'.jpg',null);
+    for(const seat of ['near','far']){
+      names.set('Field/stand'+i+'-'+seat+'.piece',null);
+      names.set('Field/ring'+i+'-'+seat+'.piece',null);
+      // The mouth of the cat, from shut to open.
+      if(i===0)for(let k=0;k<4;k++)names.set('Field/ring0-'+seat+'-'+k+'.piece',null);
+    }
+  }
   const paths=collect(join(assets,'StreamingAssets'),true);
+  const more=[...paths.keys()].filter(name=>!names.has(name));
+  assert(!more.length,'Tệp thừa trong StreamingAssets '+more.join(', '));
   const media={};
   for(const [name,path] of paths) {
-    assert(names.has(name),'Tệp thừa trong StreamingAssets '+name);
     const digest=hash(path);
     if(names.get(name))assert.equal(digest,names.get(name),'JPEG đã thay đổi '+name);
     media[name]=digest;
     names.delete(name);
   }
-  assert.equal(names.size,0,'Thiếu tệp '+[...names.keys()].slice(0,5).join(', '));
+  assert.equal(names.size,0,'Thiếu tệp '+[...names.keys()].slice(0,5).join(', ')+([...names.keys()].some(name=>name.startsWith('Motion/'))?'. Đặt clip gốc vào arena/local/motion rồi chạy node scripts/arena/motion.mjs':''));
+  // An older clip can still lie under a code whose record is new, so make each one again from its original.
+  const again=join(build,'clip.mjpg');
+  for(const [code,clip] of clips){
+    convert(original(join(root,'arena/local/motion'),code),again,clip);
+    assert.equal(hash(again),media['Motion/'+code+'.mjpg'],'Clip '+code+' khác tệp gốc. Chạy lại node scripts/arena/motion.mjs');
+    rmSync(again);
+  }
   assert(subjectBytes.equals(readFileSync(join(assets,'Resources/GameArt/subjects.bytes'))),'Mặt nạ chưa khớp với ảnh công khai.');
   // A movie put in Resources would be packed into sharedassets by Unity.
   for(const name of collect(join(assets,'Resources'),true).keys()){

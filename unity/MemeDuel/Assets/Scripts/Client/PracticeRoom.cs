@@ -85,10 +85,10 @@ namespace MemeDuel
         void PracticeSheet()
         {
             var line=practice.clips[trainingPick];var t=line.tape;
-            Sheet(R(163,42,1274,811),"TẬP MỞ MÀN    /    "+t.decks[0].name);
-            Text(R(222,153,848,62),line.label,37,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,20);
-            Right(R(1064,153,315,62),(Learned(trainingPick)?"Đã tập    /    ":"")+t.moves.Length+" bước",21,Mint,Face.Bold);
-            Para(R(224,223,1147,72),line.tip,21,Pale,Face.Plain,16);
+            Sheet(R(176,40,1248,808),"TẬP MỞ MÀN    /    "+t.decks[0].name);
+            Text(R(224,152,848,64),line.label,37,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,20);
+            Right(R(1064,152,312,64),(Learned(trainingPick)?"Đã tập    /    ":"")+t.moves.Length+" bước",21,Mint,Face.Bold);
+            Para(R(224,224,1144,72),line.tip,21,Pale,Face.Plain,16);
             float spacing=Mathf.Min(205,1158f/line.codes.Length);
             float width=Mathf.Min(166,spacing-14), height=width*Prints.FaceH/Prints.FaceW;
             for(int i=0;i<line.codes.Length;i++){
@@ -101,20 +101,20 @@ namespace MemeDuel
                 Mid(R(x-spacing*.5f,585,spacing,34),line.codes[i]+(verified?"":prints.PrivateArt(id)?"  ·  Ảnh riêng":"  ·  Chưa rõ"),16,verified?Mint:Sun,Face.Bold);
                 if(Hit(face,"Đọc "+line.codes[i])){Inspect(id);return;}
             }
-            Box(R(220,626,1160,2),Thin);
-            Text(R(223,642,710,42),"Bạn đi trước    /    Máy dùng bộ "+t.decks[1].name+"    /    Lưu riêng từng bộ",18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,15);
-            Right(R(940,642,436,42),trainingReview,18,practiceMatches[trainingPick]==line.shown.Length?Mint:Sun,Face.Bold,14);
-            Text(R(223,686,1154,38),olderTraining
+            Box(R(224,624,1152,2),Thin);
+            Text(R(224,640,712,48),"Bạn đi trước    /    Máy dùng bộ "+t.decks[1].name+"    /    Lưu riêng từng bộ",18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,15);
+            Right(R(944,640,432,48),trainingReview,18,practiceMatches[trainingPick]==line.shown.Length?Mint:Sun,Face.Bold,14);
+            Text(R(224,688,1152,40),olderTraining
                 ?"Ván đã lưu dùng bài cũ. Chọn Tiếp tục để giữ tay bài ấy, hoặc Tập lại để học bài đang xem."
                 :"Enter để theo gợi ý. Bạn có thể đổi nước hoặc đấu tiếp với máy sau bài tập.",18,olderTraining?Sun:Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
-            if(Button(R(224,756,174,58),"Quay lại")){ClosePopup();return;}
-            if(Button(R(412,756,301,58),"Bài khác đã khớp ảnh",null,nextMatchedPractice>=0,17)){
+            if(Button(R(224,752,176,64),"Quay lại")){ClosePopup();return;}
+            if(Button(R(416,752,296,64),"Bài khác đã khớp ảnh",null,nextMatchedPractice>=0,17)){
                 PickTraining(nextMatchedPractice);return;
             }
-            if(resumeTraining&&Button(R(727,756,214,58),"Tập lại từ đầu",null,true,18)){
+            if(resumeTraining&&Button(R(728,752,216,64),"Tập lại từ đầu",null,true,18)){
                 Pop(Overlay.ConfirmTraining);return;
             }
-            if(Button(R(955,756,421,58),resumeTraining?"Tiếp tục ván tập":"Bắt đầu bài tập",Sun,true,21,true)){
+            if(Button(R(960,752,416,64),resumeTraining?"Tiếp tục ván tập":"Bắt đầu bài tập",Sun,true,21,true)){
                 if(resumeTraining){ClosePopup();LoadGame(PracticeFile(trainingPick));}
                 else StartPractice(trainingPick);
             }

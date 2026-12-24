@@ -8,9 +8,9 @@ const compact=value=>fold(value).replaceAll(' ','');
 const heldCodes=new Set(library.heldCodes.map(compact));
 const unique=values=>[...new Set(values)].sort(byName);
 const options=(id,rows)=>rows.forEach(([key,name])=>$(id).add(new Option(name,key)));
-const kind={monster:'Quái',spell:'Phép',trap:'Bẫy'};
-const type={effect:'hiệu ứng',normal:'thường',quickplay:'nhanh',equip:'trang bị',field:'sân',continuous:'liên tục',counter:'phản công',
-    fusion:'Dung hợp',synchro:'Đồng bộ',xyz:'Xyz',link:'Link',ritual:'Nghi lễ'};
+const kind={monster:'Meme',spell:'Phép',trap:'Bẫy'};
+const type={effect:'hiệu ứng',normal:'thường',quickplay:'rep ngay',equip:'đạo cụ',field:'phông nền',continuous:'24/7',counter:'chốt hạ',
+    fusion:'Cắt ghép',synchro:'Remix',xyz:'Xếp chồng',link:'Group',ritual:'Kịch bản'};
 const tag=c=>kind[c.kind]+' '+type[c.style];
 const changed=c=>c.kind!==c.original.kind||c.style!==c.original.style;
 const photo=c=>library.pictures[c.original.code];
@@ -27,17 +27,20 @@ for(const c of all){
         oldNames.set(alias,c);
         oldNames.set(alias.replace(' cua ',' '),c);
     }
+    if(c.former)oldNames.set(fold(c.former),c);
     codes.set(compact(c.original.code),c);
-    c.words=fold([c.original.name,c.meme,c.alias,c.original.code,compact(c.original.code),c.family_name,...c.labels,c.theme,c.title,c.text,c.recipe,c.role,c.style,tag(c)].join(' '));
+    // "Biên" stays under its old word, or "biến" would find it.
+    const rule=[c.title,c.text,c.recipe].join(' ');
+    c.words=fold([c.original.name,c.meme,c.alias,c.original.code,compact(c.original.code),c.family_name,...c.labels,c.theme,c.before?c.before+' '+rule.replaceAll('biên','thang').replaceAll('Biên','Thang'):rule,c.role,c.style,tag(c)].join(' '));
 }
 for(const field of ['theme','role']){
     const items=unique(all.map(c=>c[field]));
     options(field,items.map(name=>[name,name]));
     for(const name of items) fields.set(fold(name),c=>c[field]===name);
 }
-const types=[...Object.entries(kind),['extra','Bộ phụ'],['tuner','Tuner'],['pendulum','Con lắc'],['ritual','Nghi lễ'],['link','Link'],
-    ['synchro','Đồng bộ'],['xyz','Xyz'],['fusion','Dung hợp'],['quickplay','Phép nhanh'],['equip','Trang bị'],['field','Phép sân'],
-    ['continuous','Liên tục'],['counter','Bẫy phản công'],['normal','Thường']];
+const types=[...Object.entries(kind),['extra','Xưởng chế'],['tuner','DJ'],['pendulum','Spam'],['ritual','Kịch bản'],['link','Lập group'],
+    ['synchro','Remix'],['xyz','Xếp chồng'],['fusion','Cắt ghép'],['quickplay','Phép rep ngay'],['equip','Phép đạo cụ'],['field','Phép phông nền'],
+    ['continuous','24/7'],['counter','Bẫy chốt hạ'],['normal','Thường']];
 options('kind',types);
 const curated = new Map(library.curated.map(row=>[row.deck.id,row]));
 const choices=[...curated.values()].map(row=>row.deck).concat(library.decks);
@@ -56,6 +59,8 @@ function fieldMatch(c,key,n=null){
     const eq=x=>n===null||x===n;
     switch(key){
         case 'monster':case 'spell':case 'trap':return c.kind===key;
+        case 'gif':return c.clan==='Meme GIF';
+        case 'still':return c.clan==='Meme tĩnh';
         case 'tuner':return c.tuner;
         case 'main':return !c.extra;
         case 'extra':return c.extra;
@@ -68,9 +73,10 @@ function fieldMatch(c,key,n=null){
         default:return c.style===key&&eq(c.level);
     }
 }
-const sixPieces=term=>term==='ke nhay mua'||term==='vu cong nguoi brazil';
+const sixPieces=term=>['ke nhay mua','vu cong nguoi brazil','phong an','pha dao'].includes(term);
 function matcher(input){
-    const term=fold(input.replace(/(\d)[.,](?=\d{3}(?!\d))/gu,'$1'));
+    // The card says "Group x2", and recipes of larger groups quote the same words.
+    const term=fold(input.replace(/(\d)[.,](?=\d{3}(?!\d))/gu,'$1')).replace(/^((?:meme |quai )?(?:lap )?group) x(\d)$/,'$1 $2').replace(/\b(mang|net speed) ([345])g\b/,(_,word,n)=>word+' '+(n-2));
     if(term==='thang'&&input.trim().normalize().toLowerCase()==='thắng')
         return c=>c.original.name.normalize().toLowerCase().includes('thắng');
     if(!term)return ()=>true;
@@ -81,17 +87,25 @@ function matcher(input){
     if(exact)return c=>c===exact;
     if(fields.has(term))return fields.get(term);
     if(names.has(term))return c=>fold(c.original.name)===term;
-    let q=' '+term+' ';
-    for (const [key,...phrases] of library.aliases)for (const phrase of phrases)q=q.replaceAll(' '+fold(phrase)+' ',' @'+key+' ');
+    // "Biến" is an ordinary word. "Biên", or "biên" before a number, is the scale filter.
+    let q=' '+(input.normalize().toLowerCase().includes('biên')&&(/^bien( \d+)?$/.test(term)||![...names].some(name=>name.includes(term)))?term.replace(/\bbien\b/g,'thang'):term)+' ';
+    const typed=input.normalize().toLowerCase();
+    for (const [key,...phrases] of library.aliases)for (const phrase of phrases){
+        const words=' '+fold(phrase)+' ';
+        // Without its accents a short new word reads like an ordinary one ("đỉnh" and "định").
+        if(!['gắt','lì','đỉnh','mạng'].includes(phrase)||typed.includes(phrase)||new RegExp(words+'\\d').test(q))q=q.replaceAll(words,' @'+key+' ');
+    }
     const words=q.trim().split(' '),tests=[];
     for(let i=0;i<words.length;i++){
         const word=words[i];
         if(!word.startsWith('@')){tests.push(c=>c.words.includes(word));continue;}
         const key=word.slice(1);
-        const number=!['monster','trap','spell'].includes(key)&&/^\d+$/.test(words[i+1]??'')?Number(words[++i]):null;
+        const number=!['monster','trap','spell','gif','still'].includes(key)&&/^\d+$/.test(words[i+1]??'')?Number(words[++i]):null;
         tests.push(c=>fieldMatch(c,key,number));
     }
-    return c=>tests.every(test=>test(c));
+    // A name or a line of rule text can hold a filter word ("Mèo Meme"). Then the whole phrase counts too.
+    const mixed=words.some(word=>word.startsWith('@'))&&words.some(word=>/^\p{L}/u.test(word));
+    return c=>mixed&&c.words.includes(term)||tests.every(test=>test(c));
 }
 function reason(a,b){
     if(a.theme===b.theme)return 'Chủ đề '+a.theme;
@@ -108,7 +122,7 @@ function paint(){
         const o=c.original,p=photo(c),wait=p.mode==='pending';
         const note=wait?'Chờ ảnh':anchor?reason(c,anchor):p.motion?'Tranh động':c.role;
         return `<button class="tile" data-index="${page*size+i}" aria-label="${safe(o.code+' · '+o.name)}">
-        <img src="${image(c)}" alt="${safe(o.name)}" width="660" height="1062" loading="lazy">
+        <img src="${image(c)}" alt="${safe(o.name)}" width="726" height="1062" loading="lazy">
         <small class="${wait?'wait':''}"><b>${o.code}</b><span title="${safe(note)}">${safe(note)}</span></small></button>`;
     }).join('');
     $('empty').hidden=list.length>0;
@@ -124,7 +138,7 @@ function filter(){
     const plan=deck&&(curated.get(deck.id)?.plan??library.plans.find(p=>p.id===deck.id));
     const lesson=deck&&library.drills?.[deck.id];
     $('deck').hidden=!deck;
-    $('deck').innerHTML=deck?`<b>${safe(titleFor(deck))} · ${deck.main.length} lá chính + ${deck.extra.length} lá phụ</b>
+    $('deck').innerHTML=deck?`<b>${safe(titleFor(deck))} · ${deck.main.length} lá chính + ${deck.extra.length} lá xưởng chế</b>
         <p>${safe(plan.plan)} ${safe(plan.backup)}</p>${lesson?`<small>${safe(lesson.label)} · ${safe(lesson.tip)}</small><br>${lesson.codes.map(code=>`<button data-code="${code}">${code}</button>`).join('')}`:''}`:'';
     if(curated.has(deck?.id)){
         const intro=document.createElement('small');
@@ -146,11 +160,11 @@ function filter(){
 }
 function movePage(delta){page+=delta;paint();window.scrollTo({top:0});}
 function stats(c){
-    if(c.kind!=='monster')return 'Tốc độ '+c.speed;
-    const parts=[(c.style==='link'?'Link ':c.style==='xyz'?'Hạng ':'Cấp ')+c.level,'Công '+c.atk];
-    if(c.style!=='link')parts.push('Thủ '+c.def);
-    if(c.tuner)parts.push('Tuner');
-    if(c.scale)parts.push('Thang '+c.scale);
+    if(c.kind!=='monster')return 'Mạng '+(c.speed+2)+'G';
+    const parts=[(c.style==='link'?'Group x':c.style==='xyz'?'Đỉnh ':'Độ hot ')+c.level,'Gắt '+c.atk];
+    if(c.style!=='link')parts.push('Lì '+c.def);
+    if(c.tuner)parts.push('DJ');
+    if(c.scale)parts.push('Biên '+c.scale);
     return parts.join('   ·   ');
 }
 function view(i){

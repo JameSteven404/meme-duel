@@ -85,7 +85,7 @@ namespace MemeDuel
             Verify(paper.x>.999f&&paper.y>.999f&&paper.z>.999f&&paper.w==0,"paper ignores sparse black text");
             Verify(id>=0&&missing>=0&&prints.Pending(missing),"fixture IDs");
             var window=Prints.ArtWindow;
-            Verify(Mathf.RoundToInt(window.x*Prints.FaceW)==30&&Mathf.RoundToInt((1-window.yMax)*Prints.FaceH)==122&&
+            Verify(Mathf.RoundToInt(window.x*Prints.FaceW)==63&&Mathf.RoundToInt((1-window.yMax)*Prints.FaceH)==122&&
                 Mathf.RoundToInt(window.width*Prints.FaceW)==600&&Mathf.RoundToInt(window.height*Prints.FaceH)==600,
                 "custom and high-resolution thumbnails use the full illustration");
             OpenLibrary(false);
@@ -157,7 +157,7 @@ namespace MemeDuel
             File.Delete(testPath);
             var third=new Prints(db);
             Verify(third.IsPrivate(missing)&&!third.Pending(missing)&&third.Frame(missing).output==ImageFile.Hash(png),"import reload");
-            Verify(third.Get(missing).width==660&&third.Customized(missing),"apply to face");
+            Verify(third.Get(missing).width==Prints.FaceW&&third.Customized(missing),"apply to face");
             Verify(third.Frame(id).output==digest,"per card separation");
             // Move only the isolated audit profile's copy, never a user file.
             var blob=ImageFile.Local(stable,true);

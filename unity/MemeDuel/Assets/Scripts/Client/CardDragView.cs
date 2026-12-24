@@ -21,8 +21,7 @@ namespace MemeDuel
             (carry??pendingDrop.owner).index==handIndex||Returning&&returningSlot==handIndex;
         static Rect FlyingCard(Vector2 point)
         {
-            const float w=106;
-            float h=w*Prints.FaceH/Prints.FaceW;
+            float w=HandLayout.Width(0)+12,h=w*Prints.FaceH/Prints.FaceW;
             return R(Mathf.Clamp(point.x-w*.5f,14,1586-w),Mathf.Clamp(point.y-h*.64f,14,886-h),w,h);
         }
         void DrawReturningCard()
@@ -34,8 +33,12 @@ namespace MemeDuel
             point.y=Mathf.Max(98,point.y-22*Mathf.Sin(t*Mathf.PI));
             var dims=Vector2.Lerp(returnFrom.size,returnToCard.size,ease);
             var rect=new Rect(point-dims*.5f,dims);
+            // It turns into its place in the fan on the way.
+            var saved=GUI.matrix;
+            if(page==Place.Arena&&returningSlot>=0)G.Rotate(HandLayout.Angle(0,Board.sides[0].hand.Length,returningSlot)*ease,rect.center);
             Box(Inset(rect,-3),Ink,7);
             prints.DrawFace(rect,returningId,6);
+            GUI.matrix=saved;
         }
         static void DrawDropRing(Rect r,Color ink,bool hot)
         {
@@ -63,6 +66,10 @@ namespace MemeDuel
         {
             stage.Light(s,true,active);
             stage.SlotCorners(s,out var tl,out var tr,out var br,out var bl);
+            if(Stone){
+                GuideMark(s,stage.SlotBounds(s),active);
+                return;
+            }
             RimCorner(tl,tr,bl,tone,active);RimCorner(tr,tl,br,tone,active);
             RimCorner(br,bl,tr,tone,active);RimCorner(bl,br,tl,tone,active);
         }
@@ -82,13 +89,22 @@ namespace MemeDuel
                 int id=m.verb=="set"||m.verb=="summon"&&m.guard?-1:packet.source[action];
                 stage.PreviewAt(cell,id,m.guard);
             }else stage.ClearPreview();
+            // Zones() below puts the lights out and only a repaint turns them on again.
+            if(Stone&&Event.current.type!=EventType.Repaint)return;
             if(page==Place.Guided){
                 if(d!=null)StudyBanner(false);
                 if(c.zone==Zone.Hand)StudyCards(true);
                 StudyField(true);
             }else{
                 QuietPerimeter();
-                raisedIndex=-1;TurnPointer();Zones();Hands(-1);TurnFlag();
+                raisedIndex=-1;Zones();Hands(-1);
+                // The controls stay where they are and wait, so nothing blinks around a moving card.
+                if(d==null||!DropPanel(d).Overlaps(SealArea))StoneSeal(SealArea,C(0xb99a62),false);
+                StoneTool(0,"H","Gợi ý","Gợi ý nước đi   [H]",true);
+                StoneTool(1,"i","Trạng thái sân","Trạng thái sân",true);
+                StoneTool(2,"≡","Nhật ký","Nhật ký",true);
+                SharedMenu();
+                if(d==null)ReadOnBoard(c.id,false);
             }
             Life(0);Life(1);
             if(Event.current.type!=EventType.Repaint)return;
@@ -106,10 +122,9 @@ namespace MemeDuel
                     else DrawDropRing(region,tone,lit);
                     if(lit&&place&&anchorPreview)continue;
                     if(Aim(i)==Target.None&&Board.actions[i].verb!="discard"){
-                        Border(region,Fade,tone,10,2);
-                        Mid(Inset(region,6),"THẢ ĐỂ KÍCH HOẠT",17,tone,Face.Bold,12);
+                        Outlined(Inset(region,6),"THẢ ĐỂ KÍCH HOẠT",20,lit?Color.white:Mint,Face.Bold,TextAnchor.MiddleCenter,12);
                     }else if(Aim(i)==Target.Direct)MarkDirect(region.center,lit);
-                    else if(Aim(i)==Target.Empty||Aim(i)==Target.Support){
+                    else if(!Stone&&(Aim(i)==Target.Empty||Aim(i)==Target.Support)){
                         if(Aim(i)==Target.Empty&&Board.actions[i].to>=5){
                             Diamond(region.center.x,region.center.y,16,tone);
                             Diamond(region.center.x,region.center.y,8,Ink);
@@ -122,45 +137,26 @@ namespace MemeDuel
                 }
             }
             bool choosing=d!=null;
-            bool reserve=NeedsPayment(m);
-            bool landing=choosing||!c.command&&place;
-            if(!choosing){
-                Border(R(19,167,281,265),Panel,Thin,13);
-                Text(R(36,185,247,26),"ĐANG KÉO",16,Mint,Face.Bold);
-                prints.DrawFace(R(36,224,48,77),c.id,5);
-                Text(R(98,224,184,77),db.Name(c.id),21,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,14);
-                Box(R(36,317,245,1),Thin);
-                string hint=page==Place.Guided?StudyDropTip():m.verb=="attack"?
-                    "Kéo từ quái của bạn đến quái đối thủ hoặc linh thú khi được đánh thẳng.":
-                    c.command?"Thả vào vùng sáng. Thả ra ngoài để đưa lá về chỗ cũ.":"Thả vào ô rồi chọn cách ra bài.";
-                Para(R(36,330,248,83),hint,17,Pale,Face.Plain,13);
+            if(!choosing&&page==Place.Guided){
+                Pane(R(16,88,296,96));
+                Para(R(32,100,264,72),StudyDropTip(),19,Ivory,Face.Bold,14);
             }
-            const float right=1296;
-            Border(R(right,408,285,212),Panel,color,13,2);
-            string heading=choosing?"Đã chọn":hit<0?"CÁCH RA BÀI":landing?"Thả để chọn":"THẢ TẠI ĐÂY";
-            Text(R(right+16,423,254,26),heading,16,color,Face.Bold,TextAnchor.MiddleLeft,false,12);
-            string title=landing?TargetText(hit):VerbLabel(action);
-            Text(R(right+16,454,254,55),title,23,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,15);
-            string note=hit<0?"Chọn một vùng sáng":landing?
-                reserve?(choosing?"Chọn cách gọi, rồi chọn nguyên liệu.":"Chọn nguyên liệu sau khi thả"):page==Place.Guided?VerbLabel(action):"Bấm vào ô sáng khác để đổi vị trí.":
-                Aim(action)==Target.Grave?"Mở mộ để chọn lá":TargetText(action);
-            if(!choosing&&landing&&!reserve)note="Chọn cách ra bài";
-            string fee=LifeCost(action);
-            if(fee.Length>0)note=DuelLanguage.Display(fee)+" · "+DuelLanguage.Display(note);
-            Text(R(right+16,507,254,57),note,17,fee.Length>0||reserve?Sun:Pale,Face.Bold,TextAnchor.MiddleLeft,true,12);
-            Box(R(right+16,569,253,1),Thin);
-            Text(R(right+16,576,253,31),"Esc hoặc chuột phải để hủy",15,Pale,Face.Bold,TextAnchor.MiddleLeft,false,12);
+            if(!choosing&&hit>=0){
+                // Over a place: what the move will cost. Over a target: what the card will do there.
+                string price=CommandPrice(action),line=price.Length>0?price:place?"":VerbLabel(action);
+                var spot=DropBounds(hit);
+                // The rival's numbers stand above their card on the stone field.
+                float lift=Stone&&Aim(hit)==Target.Unit&&Board.actions[hit].side==1?52:34;
+                float y=spot.y-lift<76?spot.yMax+6:spot.y-lift;
+                if(line.Length>0&&Aim(action)!=Target.Direct)
+                    Outlined(R(Mathf.Clamp(spot.center.x-180,340,900),y,360,28),line,18,price.Length>0?Sun:Color.white,Face.Bold,TextAnchor.MiddleCenter,12);
+            }
             if(choosing||anchorPreview)return;
             if(m.verb=="attack"){
                 var end=hit<0?Mouse:DropBounds(hit).center;
                 var origin=c.source.center;
                 var dir=(end-origin).normalized;
-                var side=new Vector2(dir.y,-dir.x);
-                var k=end-dir*26;
-                Line(origin.x,origin.y,k.x,k.y,Ink,10);
-                Line(origin.x,origin.y,k.x,k.y,color,5);
-                Line(end.x,end.y,k.x+side.x*13,k.y+side.y*13,color,6);
-                Line(end.x,end.y,k.x-side.x*13,k.y-side.y*13,color,6);
+                Ribbon(origin+dir*58,hit<0?end:end-dir*(Aim(action)==Target.Direct?80:58),Charge(0));
                 return;
             }
             var flying=FlyingCard(Mouse);

@@ -32,7 +32,7 @@ namespace MemeDuel
             }
         }
         public int GroupStart=>model>=DuelFamiliar.Originals?DuelFamiliar.Originals:0;
-        public int SampleStyle(int i)=>i<DuelFamiliar.Originals||CloseMate&&FieldStand?fieldSkin[0]:i-DuelFamiliar.Originals;
+        public int SampleStyle(int i)=>i<DuelFamiliar.Originals||CloseMate&&FieldStand?stand:DockOf(i-DuelFamiliar.Originals);
         public int VisibleStand(int i)=>samples[i]?.Style??-1;
         public void MatchStand(bool useField)
         {

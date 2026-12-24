@@ -30,9 +30,9 @@ namespace MemeDuel
                 var r=stage.SlotBounds(cell);
                 foreach(bool guard in new[]{false,true}){
                     var paper=stage.PrintBounds(cell,guard);
-                    Verify(r.x+1<paper.x&&r.xMax-1>paper.xMax&&r.y+1<paper.y&&r.yMax-1>paper.yMax,
+                    Verify(r.x+(Stone?-3:1)<paper.x&&r.xMax-(Stone?-3:1)>paper.xMax&&r.y-(Stone?9:-1)<paper.y&&r.yMax-(Stone?-3:1)>paper.yMax,
                         "card fully inside slot "+cell.zone+" "+cell.side+" "+cell.index+" "+guard);
-                    Verify((paper.center-r.center).sqrMagnitude<16,"card centred");
+                    Verify((paper.center-r.center).sqrMagnitude<(Stone?36:16),"card centred");
                 }
             }
         }
@@ -71,11 +71,18 @@ namespace MemeDuel
         }
         IEnumerator TrialStyle(string label,bool local)
         {
-            int index=controls.FindIndex(v=>v.label==label&&(v.rect.y>450)==local);
+            int index=controls.FindIndex(v=>v.label==label&&(v.rect.x>1600-DuelStage.ChoicePanel)==local);
             Verify(index>=0,"field picker control "+label);
             var target=controls[index].rect.center;
             if(recording)yield return Follow(target,label,16,8);
             else yield return HitPoint(target,label);
+            yield return NewTable();
+        }
+        // A new stone appears a moment after the choice, when its painters are done.
+        IEnumerator NewTable()
+        {
+            for(float end=Time.realtimeSinceStartup+30;stage.Cutting&&Time.realtimeSinceStartup<end;)yield return Drawn;
+            Verify(!stage.Cutting,"the chosen stone reaches the table");
         }
         IEnumerator ShowDrag(Vector2 from,Vector2 to)
         {
@@ -188,7 +195,6 @@ namespace MemeDuel
             yield return ShowDrag(CardPoint(1),shared);
             Verify(pendingDrop!=null&&pendingDrop.pairByMonster&&pendingDrop.options.Count>=4,"fusion choices");
             yield return Observe("fusion-first",38);
-            yield return Demonstrate("Sau",1);
             int next=pendingDrop.options[3];
             var wish=Board.actions[next];
             Verify(wish.guard&&wish.to==6&&Board.rev==5,"second monster defense before payment");
@@ -244,17 +250,17 @@ namespace MemeDuel
             CheckSlotGeometry();
             Verify(stage.FieldSkin(0)==0&&stage.FieldSkin(1)==1,"independent previews");
             yield return Observe("field-01",44);
-            yield return TrialStyle("Phố đèn lồng",true);
-            Verify(nearStyle==1&&farStyle==1&&profile.skin==0,"trying a field never writes the profile");
+            yield return TrialStyle(StoneArt.Name(1),true);
+            Verify(nearStyle==1&&farStyle==1&&profile.skin==1&&ReadProfile().skin==1,"a choice counts at once");
             yield return Observe("field-11",37);
-            yield return TrialStyle("Toàn cầu",false);
+            yield return TrialStyle(StoneArt.Name(0),false);
             Verify(nearStyle==1&&farStyle==0&&stage.FieldSkin(1)==0,"reverse mixed fields");
             yield return Observe("field-10",44);
-            yield return TrialStyle("Toàn cầu",true);
-            Verify(nearStyle==0&&farStyle==0,"full arcade field");
+            yield return TrialStyle(StoneArt.Name(0),true);
+            Verify(nearStyle==0&&farStyle==0,"one table for both");
             yield return Observe("field-00",35);
-            yield return Demonstrate("Dùng sân này");
-            Verify(page==Place.Mascots&&profile.skin==0,"applied preview");
+            yield return Demonstrate("Quay lại");
+            Verify(page==Place.Mascots&&profile.skin==0,"back to the wardrobe");
             Home();yield return Drawn;
             if(recording)Mark("Thả vào ô rồi chọn cách ra bài");
             yield return DragSetup("duo",0);
@@ -299,9 +305,8 @@ namespace MemeDuel
                 yield return Press("Về bàn đấu");
                 Verify(Board.rev==14&&Board.active==1&&Board.actor==0&&ChainOpen,"read during a response");
             }
-            yield return Demonstrate("ready/0");
             yield return Observe("reply-detail",57);
-            yield return Demonstrate(CommandKey(picked));
+            yield return Demonstrate(VerbLabel(activations[0].action));
             Verify(Board.rev==15,"defender committed the reply");
             yield return SettleTable();
             yield return Observe("resolved",41);

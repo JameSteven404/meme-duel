@@ -40,6 +40,9 @@ namespace MemeDuel
             return null;
         }
         public string Name => original.name;
+        // The printed name before the rename, for the album search. Decks and tapes store IDs, never names.
+        [NonSerialized] public string former;
+        public string Net => DuelLanguage.Exact("Tốc độ")+" "+(speed+2)+"G";
         public string Kind => kind=="monster" ? "Quái" : kind=="trap" ? "Bẫy" : "Phép";
     }
     [Serializable] internal sealed class Deck
@@ -186,6 +189,10 @@ namespace MemeDuel
         {
             var db=JsonUtility.FromJson<Library>(LibraryJson());
             db.Index();
+            foreach(var card in db.cards){
+                string name=SummonNames.Apply(0,card.Name,card.Name);
+                if(name!=card.Name){card.former=card.Name;card.original.name=name;}
+            }
             return db;
         }
         public static void Validate(Deck deck) => Send("{\"op\":\"validate\",\"deck\":"+JsonUtility.ToJson(deck)+"}");
@@ -226,7 +233,7 @@ namespace MemeDuel
                 foreach(string code in index.expanded??Array.Empty<string>())expanded.Add(db.Id(code));
                 foreach(string code in index.light??Array.Empty<string>())light.Add(db.Id(code));
             }
-            ReadFrames();
+            ReadFrames();FindClips();
         }
         public bool LightBackground(int id)=>light.Contains(id);
         public bool Pending(int id)=>id>=0&&pending.Contains(id)&&!Customized(id);

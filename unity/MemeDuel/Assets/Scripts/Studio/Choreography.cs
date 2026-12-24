@@ -30,7 +30,6 @@ namespace MemeDuel
         public float Elapsed {get;private set;}
         public float Duration {get;private set;}
         public bool Busy => Duration>0 && Elapsed<Duration;
-        public bool QuickPortrait=>Busy && !dramatic && active!=null && !FullOverlay && !contact;
         public bool PlannedSpotlight=>Busy&&dramatic;
         public bool Spotlight => PlannedSpotlight&&!contact&&!FullOverlay;
         public int Channel {get;private set;}
@@ -42,7 +41,7 @@ namespace MemeDuel
         Station destination;
         Vector3 src,dst;
         Color hue;
-        readonly List<Vector2> giftsAt=new List<Vector2>();
+        readonly List<Pose> giftsAt=new List<Pose>();
         static float Ease(float a,float b,float t)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,t));
         static float EaseOut(float f) => 1-Mathf.Pow(1-Mathf.Clamp01(f),3);
         static float Sin(float x) => Mathf.Sin(x);
@@ -71,7 +70,7 @@ namespace MemeDuel
         {
             foreach(var t in trails)t.enabled=false;
             foreach(var q in sparks)q.enabled=false;
-            ShownId=-1;PortraitOnScreen=false;
+            ShownId=-1;ClipOnScreen=false;
             land.enabled=flash.enabled=false;
         }
         public void CancelScene()
@@ -88,7 +87,7 @@ namespace MemeDuel
             NeighborCount=0;
             gifts.Clear();giftsAt.Clear();
             ResetObjects();
-            destination=null;active=null;
+            destination=null;playsClip=clipOpen=false;
             LookBase();
         }
         // A successful arrival carries the public cost from Rust. A rewind or a
@@ -100,7 +99,7 @@ namespace MemeDuel
                 for(int n=0;n<player.supports.Length;n++){
                     var t=player.supports[n];
                     if(t.id<0||t.hidden||db.cards[t.id].scale<=0)continue;
-                    gifts.Add(t.id);giftsAt.Add(Bounds(Find(Zone.Back,cue.side,n)).center);
+                    gifts.Add(t.id);giftsAt.Add(OnTable(Find(Zone.Back,cue.side,n),false,false));
                 }
                 return;
             }
@@ -113,10 +112,11 @@ namespace MemeDuel
                 gifts.Add(cost.id);
                 if(cost.slot>=0){
                     var station=Find(Zone.Unit,cue.side,cost.slot);
-                    giftsAt.Add(station!=null?Bounds(station).center:origin);
+                    var old=from!=null?from.sides[cue.side].units[cost.slot]:default;
+                    giftsAt.Add(station!=null?OnTable(station,old.guard,old.hidden):new Pose(origin,FaceRect(default,151).size,0,false));
                     continue;
                 }
-                var at=new Vector2(800,cue.side==0?839:51);
+                var at=HandLayout.Center(cue.side,1,0,reviewHand);
                 if(selected!=0){
                     var hand=from.sides[0].hand;
                     for(int n=0;n<hand.Length&&n+7<64;n++){
@@ -127,7 +127,7 @@ namespace MemeDuel
                         break;
                     }
                 }
-                giftsAt.Add(at);
+                giftsAt.Add(new Pose(at,FaceRect(default,151).size,0,false));
             }
         }
         public void Play(Board previous,Board goal,Move? input,bool full,bool review=false)
@@ -135,6 +135,7 @@ namespace MemeDuel
             CancelScene();
             reviewHand=review;
             State(goal);
+            feeding=previous!=null;
             Shot=default;Damage=0;hit=false;dramatic=false;simpleFly=false;
             Hurt=0;int priority=0;
             bool delayActors=!reduced&&previous!=null&&goal.resolution?.Length>0;
@@ -187,20 +188,14 @@ namespace MemeDuel
                     secondary.Add(place);
                     place.face.enabled=place.shadow.enabled=false;
                 }
-                if(full) Duration=.81f+.073f*secondary.Count;
-                // Ordinary summons keep the table in view. Reserve a short reaction
-                // only for the first public arrival, never an incidental partner.
-                if(full&&Channel<0&&c.entry!=null){
-                    string code=SummonedCode;
-                    if(code=="MM-01"||code=="MM-05"||code=="Q15"||code=="Q16"){
-                        ReadyPortrait();
-                        if(active!=null)Duration+=.32f;
-                    }
-                }
+                if(full) Duration=(letGo!=null&&letGo==destination&&secondary.Count==0?.36f:.62f)+.07f*secondary.Count;
+                // Ordinary summons keep the table in view. Only the first public arrival
+                // plays its clip as a scene, never an incidental partner.
+                playsClip=full&&prints.Plays(c.id);
+                if(playsClip&&!dramatic)Duration=CutIn+.07f*secondary.Count;
             }
             if(dramatic){
                 Duration=Charge+Reveal;
-                ReadyPortrait();
                 hue=StylesColor[Channel];
                 Collect(previous,goal,input,c);
                 if(destination!=null)destination.face.enabled=destination.shadow.enabled=false;
@@ -227,9 +222,14 @@ namespace MemeDuel
                 }
             }
             TimeBeats(full);
+            // A chain that answers at once leaves no room for the cut-in.
+            playsClip&=dramatic||Duration>=CutIn;
             PlanLanding(enter,full);
+            PlanPaths(input);
             FinishTiming();
             Motion(0);
+            // This step can still be drawn in this frame: its cards must already be on their way.
+            Swallow(0);
         }
         void Stripe(int n,Color a,Color b,float start,float end)
         {
@@ -246,6 +246,7 @@ namespace MemeDuel
         void Motion(float dt)
         {
             if(!Busy)return;
+            WarmClip();
             if(PlayReply(ref dt))return;
             // Keep one full contact frame, even when a hitch or 2× replay
             // advances past the entire impulse. No time change to the rules.
@@ -269,6 +270,7 @@ namespace MemeDuel
             Counters();
             if(force>0 && Elapsed>=touchAt){Landing(Elapsed-touchAt);return;}
             if(dramatic){
+                if(heldPiles!=0&&Elapsed>=.45f)UpdateGraves();
                 if(!swung&&force>=.46f&&Elapsed>=touchAt-.224f){swung=true;sound?.Cue("drop");}
                 if(!hit&&Elapsed>=Charge){sound?.Cue("impact",Channel);hit=true;}
             }else Normal(Mathf.Clamp01(Elapsed/touchAt));

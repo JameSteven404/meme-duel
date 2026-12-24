@@ -506,7 +506,7 @@ namespace MemeDuel
             yield return Press(DuelStage.Names[companion]);
             yield return Press("CHỌN "+DuelStage.Names[companion].ToUpperInvariant());
             Verify(profile.familiar==companion&&profile.skin==0,"a companion leaves the selected half intact");
-            yield return Press(FieldName(skin));
+            yield return Press(StoneArt.Name(skin));
             Back();yield return Drawn;
             yield return Press("ĐẤU VỚI BẠN");
             Verify(!roomHost&&roomFirst==1&&roomDeck==other&&networkPage==other/6,"guest, opener and LAN deck retained");
@@ -603,9 +603,9 @@ namespace MemeDuel
             // from the wardrobe before joining. Keep the Linux example on its original IDs.
             int ownSkin=external?1:host?3:2,otherSkin=external?1:host?2:3;
             int ownPet=external?3:host?6:7,otherPet=external?2:host?7:6;
-            bool ExpectedStyles()=>stage.FieldSkin(0)==ownSkin&&stage.FieldSkin(1)==otherSkin&&
+            bool ExpectedStyles()=>Stone&&!stage.Cutting&&stage.FieldSkin(0)==ownSkin&&stage.FieldSkin(1)==otherSkin&&
                 companions[0]==ownPet&&companions[1]==otherPet;
-            profile.skin=profile.familiar=0;
+            profile.neon=false;profile.skin=profile.familiar=0;
             profile.shortEffects=true;profile.reduced=true;
             // A real local game and its replay must survive hosting and joining.
             seedForTest=3419;StartGame(-1,true);EndDeal();Hint();Do(picked);Home();
@@ -692,6 +692,10 @@ namespace MemeDuel
                     !TryCopyInvite("demo",v=>{},()=>throw new IOException()),"copy failures");
                 yield return Press("Hiện mã");
                 Verify(showCode,"show code");
+                bool plain=false;
+                G.Drawn=(source,rendered,area,style)=>plain|=rendered.StartsWith("7XYZ-",StringComparison.Ordinal);
+                yield return Drawn;G.Drawn=CollectOldNames;
+                Verify(plain,"room code keeps its letters");
                 Back();yield return Drawn;
                 Verify(!showCode&&overlay==Overlay.None&&roomInvite!=null,"first Escape hides host code");
                 Back();yield return Drawn;
@@ -709,7 +713,7 @@ namespace MemeDuel
                 yield return Press("Hiện mã");
                 yield return Press("SAO CHÉP LỜI MỜI");
                 Verify(!showCode&&auditRoomClipboard==roomInvite,"copy and hide");
-                Verify(HasInviteFeedback&&inviteCopied&&!HasToast&&ToastTop>818&&ToastTop+53<900,
+                Verify(HasInviteFeedback&&inviteCopied&&!HasToast&&ToastTop>818&&ToastTop+40<900,
                     "copy feedback stays below the lobby and version");
                 Snap("copy-confirmation");
                 double original=invitationUntil;
@@ -762,7 +766,8 @@ namespace MemeDuel
             if(host&&File.Exists(note)&&ReadInvite(note)==sentInvite)File.Delete(note);
             Verify(page==Place.Arena&&roomRound==1&&roomSeat==(host?0:1),"role");
             Verify(inviteField==""&&roomCode==null&&roomInvite==null,"clear used invitation");
-            Verify(ExpectedStyles(),"both fields and independently selected companions");
+            yield return NewTable();
+            Verify(ExpectedStyles(),"both stone halves and independently selected companions");
             if(!external)Verify(match.first==(host?0:1),"initial order");
             Verify(openedWith==roomDeck,"accepted deck choice");
             Snap("dealt");

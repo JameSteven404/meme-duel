@@ -32,6 +32,8 @@ dist-pages/
 /unity/MemeDuel/Assets/Resources/GeneratedFamiliars.meta
 /unity/MemeDuel/Assets/StreamingAssets/Print/
 /unity/MemeDuel/Assets/StreamingAssets/Print.meta
+/unity/MemeDuel/Assets/StreamingAssets/Motion/
+/unity/MemeDuel/Assets/StreamingAssets/Motion.meta
 
 /unity/MemeDuel/Assets/Plugins/x86_64/meme_duel_image.dll
 /unity/MemeDuel/Assets/Plugins/x86_64/meme_duel_clip.dll
@@ -39,3 +41,6 @@ dist-pages/
 /unity/MemeDuel/Assets/StreamingAssets/Source.meta
 
 /unity/MemeDuel/Assets/Plugins/x86_64/meme_duel_lan.dll
+
+# Blender writes these beside the field scripts.
+__pycache__/

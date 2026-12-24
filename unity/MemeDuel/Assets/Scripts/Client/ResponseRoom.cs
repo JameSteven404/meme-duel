@@ -125,7 +125,7 @@ namespace MemeDuel
             string level=c.style=="link"?"Link":c.style=="xyz"?"Xyz":"Cấp";
             string result=grave?"Khu loại":xyz?"Xyz":bit<7&&c.scale>0?"Bộ phụ":"Mộ";
             int atk=!grave&&bit<7?Board.sides[0].units[bit].atk:c.atk;
-            return level+" "+c.level+(c.tuner?"  ·  Tuner":"")+"  ·  ATK "+atk+"   →   "+result;
+            return level+" "+c.level+(c.tuner?" · Tuner":"")+" · ATK "+atk+" → "+result;
         }
 
         // The whole card toggles the physical copy. Keep reading it as a
@@ -139,7 +139,9 @@ namespace MemeDuel
             Border(r,on?C(0x103b43):hot?Card:legal?C(0x14254b):Panel,line,11,on||hot?2:1);
             float h=large?r.height-184:r.height-16,w=h*Prints.FaceW/Prints.FaceH;
             var face=R(large?r.center.x-w*.5f:r.x+10,r.y+8,w,h);
-            prints.DrawFace(face,id,6,legal?1:.58f);
+            // Dim with the panel colour. A translucent face would show the printed words again.
+            prints.DrawFace(face,id,6);
+            if(!legal)Box(face,Alpha(Panel,.42f),6);
             Rect mark,read;
             if(large){
                 SummaryText(R(r.x+14,face.yMax+3,r.width-28,58),db.Name(id),21,legal?Ivory:Pale,
@@ -154,7 +156,7 @@ namespace MemeDuel
                 float nameHeight=Math.Min(split?58:50,r.height-35);
                 float top=r.center.y-(nameHeight+(split?54:26))*.5f;
                 SummaryText(R(x,top,span,nameHeight),db.Name(id),19,legal?Ivory:Pale,Face.Bold,14);
-                string where=split||string.IsNullOrEmpty(details)?site:site+"   ·   "+details;
+                string where=split||string.IsNullOrEmpty(details)?site:site+" · "+details;
                 Text(R(x,top+nameHeight,span,26),where,16,legal?IceText:Mute,Face.Bold,TextAnchor.MiddleLeft,false,12);
                 if(split)Text(R(x,top+nameHeight+28,span,26),details,16,Pale,Face.Plain,TextAnchor.MiddleLeft,false,13);
                 mark=R(r.xMax-115,r.center.y-35,105,33);
@@ -174,7 +176,7 @@ namespace MemeDuel
                 int k=spellCopies[0];
                 string site=ViaSite(Board.actions[k]);
                 Border(row,Panel,Thin,10);
-                prints.DrawFace(R(row.x+12,row.y+7,41,66),packet.via[k],4);
+                prints.DrawFace(R(row.x+10,row.y+7,45.1f,66),packet.via[k],4);
                 Text(R(row.x+68,row.y,190,row.height),site,18,Sun,Face.Bold,TextAnchor.MiddleLeft,false,13);
                 Text(R(row.x+265,row.y,row.width-406,row.height),db.Name(packet.via[k]),19,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,14);
                 var read=R(row.xMax-119,row.y+20,107,40);
@@ -257,9 +259,9 @@ namespace MemeDuel
             int id=packet.source[proposal];
             var card=db.cards[id];
             string title=a.verb=="summon"?"Chọn quái hiến tế":a.verb=="special"?"Chọn lá để loại":"Chọn nguyên liệu";
-            Sheet(R(76,55,1448,790),title.ToUpperInvariant(),true,760);
+            Sheet(R(63,55,1475,790),title.ToUpperInvariant(),true,760);
             if(overlay!=Overlay.Materials)return;
-            Right(R(957,77,443,48),(a.via>=0?"Nguyên liệu   ":"Đã chọn   ")+paymentCount,24,PaymentComplete?Mint:Sun,Face.Bold,16);
+            Right(R(957,73,443,48),(a.via>=0?"Nguyên liệu   ":"Đã chọn   ")+paymentCount,24,PaymentComplete?Mint:Sun,Face.Bold,16);
             Mid(R(111,153,326,34),"Lá được gọi",18,Mint);
             var preview=R(150,196,248,399);
             prints.DrawFace(preview,id,12);
@@ -352,15 +354,7 @@ namespace MemeDuel
             var b=action.to<0?stage.DefendedUI(1-action.side):
                 stage.Bounds(stage.Find(Zone.Unit,1-action.side,action.to)).center;
             var u=(b-a).normalized;
-            var n=new Vector2(-u.y,u.x);
-            var start=a+u*44;var end=b-u*(action.to<0?16:46);
-            if(Vector2.Dot(end-start,u)<12)return;
-            Line(start.x,start.y,end.x,end.y,Alpha(Ink,.91f),9);
-            Line(start.x,start.y,end.x,end.y,Team(action.side),4);
-            for(int j=-1;j<=1;j+=2){
-                var v=end-u*15+j*n*11;
-                Line(end.x,end.y,v.x,v.y,Sun,5);
-            }
+            Ribbon(a+u*58,b-u*(action.to<0?80:58),Charge(action.side));
         }
         // Use the same source numbers, public cards and newest-first order as
         // the post-resolution log. A pending link has no known outcome yet.
@@ -371,11 +365,11 @@ namespace MemeDuel
             int count=chain.Length;
             int pages=(count+LinksPerPage-1)/LinksPerPage;
             float height=268+Math.Min(count,LinksPerPage)*106;
-            var panel=R(117,(900-height)/2,1366,height);
+            var panel=R(100,(900-height)/2,1400,height);
             Sheet(panel,"CHUỖI ĐÁP TRẢ",titleWidth:560);
             if(overlay!=Overlay.Chain)return;
-            float left=panel.x+31,width=panel.width-62,top=panel.y+162;
-            Text(R(left+620,panel.y+16,width-697,60),"Mắt xích cuối được xử lý trước",19,Pale,
+            float left=panel.x+48,width=panel.width-96,top=panel.y+162;
+            Text(R(left+620,panel.y+12,width-697,60),"Mắt xích cuối được xử lý trước",19,Pale,
                  Face.Bold,TextAnchor.MiddleRight,true,15);
             Text(R(left+10,top-70,384,32),isReview?"Thứ tự xử lý":"Nếu không đáp trả",20,Mint,Face.Bold,TextAnchor.MiddleLeft,false,15);
             Text(R(left+10,top-39,384,29),ResolutionOrder(count),19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
@@ -406,7 +400,7 @@ namespace MemeDuel
             float bottom=panel.yMax-80;
             if(pages>1)chainPage=G.Page(R(left,bottom,211,47),chainPage,pages);
             Text(R(left+(pages>1?242:8),bottom,width-569,49),"Chọn một lá để đọc kỹ hiệu ứng.",18,Pale,Face.Plain,TextAnchor.MiddleLeft,true,14);
-            if(Button(R(panel.xMax-341,bottom,310,52),"Về bàn đấu",Mint,true,19))ClosePopup();
+            if(Button(R(panel.xMax-358,bottom,310,52),"Về bàn đấu",Mint,true,19))ClosePopup();
         }
     }
 }

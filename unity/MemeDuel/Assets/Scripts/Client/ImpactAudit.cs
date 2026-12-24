@@ -49,7 +49,7 @@ namespace MemeDuel
                 yield return RecordProbe("p0-all-hand","Vũ Công Người Brazil · đủ sáu mảnh trên tay");
                 yield break;
             }
-            profile.skin=0;profile.familiar=3;
+            profile.neon=true;profile.skin=0;profile.familiar=3;
             yield return ShootClip(11);
             yield return ShootClip(0);
             yield return ShootClip(12);
@@ -58,10 +58,10 @@ namespace MemeDuel
             yield return RecordProbe("hit-heavy","Mướp đỡ đòn · 3.200 công");
             profile.familiar=2;
             yield return RecordProbe("hit-final","Yuzu trúng đòn quyết định");
-            profile.skin=1;profile.familiar=3;
+            profile.neon=true;profile.skin=1;profile.familiar=3;
             yield return RecordProbe("lp-run","Bị đánh trực tiếp · từ 8.000 LP về 0");
             yield return RecordProbe("heal","Hồi phục · từ 300 lên 1.700 LP");
-            profile.skin=0;profile.familiar=0;
+            profile.neon=true;profile.skin=0;profile.familiar=0;
             yield return RecordProbe("p0-all-hand","Sáu mảnh Phong Ấn · Vũ Công Người Brazil");
         }
         static readonly float[] sealMarks={.34f,.83f,1.57f,2.13f,2.51f,2.81f,3.13f,3.68f,
@@ -158,7 +158,7 @@ namespace MemeDuel
         IEnumerator PetImpact(int pet,int seat)
         {
             profile.familiar=seat==0?pet:(pet+DuelFamiliar.Count-2)%DuelFamiliar.Count;
-            profile.skin=(pet+seat)%DuelStage.FieldCount;
+            profile.neon=true;profile.skin=(pet+seat)%DuelStage.FieldCount;
             if(seat==0)OpenProbe("hit-heavy");
             else PlayClip(Array.FindIndex(reel.clips,c=>c.key=="direct"));
             bool aimed=false,hit=false,hurt=false;
@@ -253,7 +253,7 @@ namespace MemeDuel
         {
             CheckImpactAudio();
             if(scenario=="impact")CheckCombatFeedback();
-            profile.shortEffects=profile.reduced=false;profile.shake=0;profile.skin=0;profile.familiar=2;
+            profile.shortEffects=profile.reduced=false;profile.shake=0;profile.neon=true;profile.skin=0;profile.familiar=2;
             yield return SealProbe("p0-deal",true);
             if(scenario=="festival")yield break;
             foreach(string key in new[]{"p1-deal","p0-all-hand","p0-face5","p0-return","p1-face2","p1-parry"})
@@ -268,7 +268,7 @@ namespace MemeDuel
             Verify(loss&&Board.winner==1&&Board.reason=="LP về 0"&&stage.AtRest,"no false ceremony");
             int caseNumber=0;
             foreach(string key in new[]{"hit-heavy","hit-final","lp-run","heal"}){
-                profile.familiar=caseNumber;profile.skin=caseNumber++%2;
+                profile.familiar=caseNumber;profile.neon=true;profile.skin=caseNumber++%2;
                 OpenProbe(key);
                 yield return Drawn;
                 Snap(key+"-before");

@@ -77,7 +77,7 @@ namespace MemeDuel
             EndDragPayment();
             choosingTarget=paymentCommand=false;targetPage=0;
             selectedZone=Zone.None;selectedId=-2;selectedSide=0;selectedIndex=-1;
-            methods.Clear();moveGroup=paymentIndex=0;picked=-1;isHint=false;reasonHint=null;
+            methods.Clear();moveGroup=paymentIndex=0;picked=-1;isHint=false;reasonHint=null;phaseMenu=null;
             inspectParent=Overlay.None;logPage=0;
         }
         // Match the full, confirmed history. Immediately return to the ordinary public
@@ -357,6 +357,9 @@ namespace MemeDuel
                 if(action>=0){Do(action);return;}
                 if(z!=selectedZone||side!=selectedSide||index!=selectedIndex){Tell(TargetInstruction());return;}
             }
+            // The empty place or the rival's card that a suggestion lights up plays it, like its button and Enter.
+            // The player's own cards still only get selected, because the suggestion may spend them.
+            if(canPlay&&isHint&&!choosingTarget&&(side!=0||At(z,side,index)==-2)&&AimAt(z,side,index)==picked){ChooseAction(moveGroup);return;}
             int id=At(z,side,index);
             if(id==-2){GUIReset();return;}
             if(id<0){Tell("Đối thủ đang úp lá này.");return;}

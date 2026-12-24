@@ -119,9 +119,9 @@ fn each_preset_is_identical_to_the_authoritative_private_view() {
 }
 
 #[test]
-fn all_1024_field_and_familiar_pairs_survive_a_resumed_snapshot() {
+fn all_1600_field_and_familiar_pairs_survive_a_resumed_snapshot() {
     let mut table = Duel::start(["meo".into(), "ai-hoi".into()], 1, [Style::default(); 2]).unwrap();
-    let styles = || (0..4).flat_map(|skin| (0..8).map(move |familiar| Style { skin, familiar }));
+    let styles = || (0..5).flat_map(|skin| (0..8).map(move |familiar| Style { skin, familiar }));
     for home in styles() {
         for away in styles() {
             table.styles = [home, away];
@@ -142,8 +142,8 @@ fn default_styles_and_unknown_ids_are_checked_for_both_seats() {
     let event: Value = serde_json::from_slice(&table.event(1, true).unwrap()).unwrap();
     let verify = |v: &Value| verify_guest(&serde_json::to_vec(v).unwrap());
     for (field, limit) in [
-        ("homeSkin", 4),
-        ("awaySkin", 4),
+        ("homeSkin", 5),
+        ("awaySkin", 5),
         ("homeFamiliar", 8),
         ("awayFamiliar", 8),
     ] {

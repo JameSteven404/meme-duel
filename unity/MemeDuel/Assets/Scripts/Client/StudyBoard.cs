@@ -16,14 +16,14 @@ namespace MemeDuel
                     if(id>=0){Inspect(id);return;}
                 }
                 if(!stage.FullOverlay&&!stage.Spotlight){Life(0);Life(1);}
-                if(Button(R(1331,822,240,53),"Bỏ qua hiệu ứng",null,true,18))SkipStudyAnimation();
+                if(Button(R(1384,812,200,48),"Bỏ qua hiệu ứng",null,true,17))SkipStudyAnimation();
                 return;
             }
             bool result=studyPart==StudyPart.Result;
             Life(0);Life(1);
             float listWidth=Mathf.Clamp(Width("Danh sách bài",18,Face.Bold)+26,96,161);
-            if(Button(R(22,24,listWidth,52),"Danh sách bài",null,true,18)){StudyBack();return;}
-            if(Button(R(32+listWidth,24,275-listWidth,52),"Về sảnh",null,true,18)){Home();return;}
+            if(Button(R(16,16,listWidth,56),"Danh sách bài",null,true,18)){StudyBack();return;}
+            if(Button(R(24+listWidth,16,288-listWidth,56),"Về sảnh",null,true,18)){Home();return;}
             if(StudyTools(result))return;
             StudyBanner(result);
             if(result||StudyPhaseCommand||StudyFinding){
@@ -44,22 +44,22 @@ namespace MemeDuel
         void StudyBanner(bool result)
         {
             Color line=result?Mint:studyMistake!=null&&pendingDrop==null?Rose:Sun;
-            var frame=R(324,16,914,99);
-            Border(frame,Ink,Alpha(line,.7f),14,2);
-            Box(R(338,33,5,65),line,2);
+            var frame=R(328,16,912,96);
+            Border(frame,Ink,Alpha(line,.7f),6,2);
+            Box(R(344,32,4,64),line,2);
             string title=result?"Hoàn tất bước "+(studyStep+1):StudyInstruction();
             string note=result?"Bấm nút vàng trong bảng bên phải.":pendingDrop!=null?StudyLocation():
                 StudyFinding?"Bấm lá hoặc kéo đến đích":studyMistake??StudyLocation();
-            Mid(R(356,22,859,46),title,32,result?Mint:Sun,Face.Bold,19);
-            Mid(R(355,67,861,38),note,21,Ivory,Face.Plain,16);
+            Mid(R(360,20,848,48),title,32,result?Mint:Sun,Face.Bold,19);
+            Mid(R(360,68,848,36),note,21,Ivory,Face.Plain,16);
         }
         bool StudyCardPanel(int id)
         {
             var focus=StudyFocus();
             if(studyPart==StudyPart.Card){
-                Border(R(22,94,285,395),Panel,Thin,13);
-                Text(R(35,100,259,66),db.Name(id),22,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,15);
-                var face=R(89,172,151,151f*Prints.FaceH/Prints.FaceW);
+                Border(R(16,88,296,392),Panel,Thin,6);
+                Text(R(32,92,264,64),db.Name(id),22,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,15);
+                var face=R(89,164,150,150f*Prints.FaceH/Prints.FaceW);
                 Box(Inset(face,-4),Hot(face)?Sun:Card,11);
                 prints.DrawFace(face,id,7);
                 if(!StudyOpensExtra&&HoldCard(face,focus.zone,0,focus.index,id))return true;
@@ -68,7 +68,7 @@ namespace MemeDuel
                     else StudyTap(focus.zone,0,focus.index);
                     return true;
                 }
-                if(Hit(face,null,false,1)||Button(R(42,431,245,43),"Đọc toàn bộ",null,true,17)){
+                if(Hit(face,null,false,1)||Button(R(32,416,264,48),"Đọc toàn bộ",null,true,17)){
                     Inspect(id);return true;
                 }
                 return false;
@@ -88,17 +88,13 @@ namespace MemeDuel
         }
         void StudyTurn()
         {
-            var ink=Board.Over?Mint:OwnerInk(Board.active);
-            var badge=Carrying||pendingDrop!=null?R(1296,348,285,48):R(1286,366,294,48);
+            if(!Board.Over)return;
+            var ink=Mint;var badge=R(LessonX,368,256,48);
             Border(badge,ink,Color.Lerp(ink,Ivory,.34f),10);
-            if(!Board.Over){
-                for(int i=0;i<2;i++){
-                    float x=i==0?badge.x+23:badge.xMax-23;
-                    for(int j=-1;j<=1;j+=2)VerticalPointer(x,badge.center.y+4*j,Board.active==0,Ink,9,3);
-                }
-            }
-            Mid(R(badge.center.x-109,badge.y,218,badge.height),Board.Over?"ĐÃ HOÀN THÀNH":OwnerLabel(Board.active),21,Ink,Face.Smash,16);
+            Mid(R(badge.center.x-109,badge.y,218,badge.height),"ĐÃ HOÀN THÀNH",21,Ink,Face.Smash,16);
         }
+        // Right of the player's deck and graveyard.
+        const float LessonX=1336;
         bool StudyTools(bool result)
         {
             int id=StudyPreview();
@@ -106,32 +102,33 @@ namespace MemeDuel
             var topic=CurrentStudy;
             var tone=StudyColor;
             StudyTurn();
-            Border(R(1286,423,294,454),Panel,Thin,14);
+            Border(R(LessonX,424,256,460),Panel,Thin,6);
+            const float x=LessonX+12,w=232;
             string progress="BÀI "+(studyPick+1).ToString("00")+"    /    BƯỚC "+(studyStep+1)+" TRÊN "+topic.turns.Length;
-            Text(R(1305,429,254,30),progress,17,tone,Face.Bold,TextAnchor.MiddleLeft,false,14);
-            Text(R(1305,459,254,60),topic.title,22,Ivory,Face.Smash,TextAnchor.MiddleLeft,true,16);
-            float span=258f/topic.turns.Length;
+            Text(R(x,436,w,28),progress,17,tone,Face.Bold,TextAnchor.MiddleLeft,false,14);
+            Text(R(x,464,w,60),topic.title,22,Ivory,Face.Smash,TextAnchor.MiddleLeft,true,16);
+            float span=(w+4)/topic.turns.Length;
             for(int i=0;i<topic.turns.Length;i++)
-                Box(R(1305+span*i,525,span-5,6),i<studyStep||result&&i==studyStep?Mint:i==studyStep?Sun:Card,3);
-            Text(R(1305,539,256,32),result?"KẾT QUẢ":OpeningRetry?"THAO TÁC":"VÌ SAO?",18,result?Mint:OpeningRetry?Sun:Sky,Face.Bold);
+                Box(R(x+span*i,532,span-4,6),i<studyStep||result&&i==studyStep?Mint:i==studyStep?Sun:Card,3);
+            Text(R(x,548,w,32),result?"KẾT QUẢ":OpeningRetry?"THAO TÁC":"VÌ SAO?",18,result?Mint:OpeningRetry?Sun:Sky,Face.Bold);
             bool button=result||StudyPhaseCommand;
-            Para(R(1305,579,256,button?199:223),result?Exercise.result:StudyReason(),20,Ivory,Face.Plain,16);
-            var command=R(1303,793,260,60);
+            Para(R(x,584,w,button?208:224),result?Exercise.result:StudyReason(),20,Ivory,Face.Plain,16);
+            var command=R(x,808,w,60);
             if(result){
                 string next=studyStep+1==topic.turns.Length?"XEM TỔNG KẾT":"BƯỚC TIẾP THEO";
                 if(Button(command,next,Sun,true,19,true)){AdvanceStudy();return true;}
             }else if(StudyPhaseCommand){
                 if(Button(command,VerbLabel(studyAction),Sun,true,20,true)){PickStudyMethod();return true;}
             }else{
-                Box(R(1305,816,255,1),Thin);
+                Box(R(x,824,w,1),Thin);
                 bool responding=Board.active!=0&&Board.actor==0;
                 string phase=responding?"Bạn có thể đáp trả":"Lượt "+Board.turn+"    /    "+Phase(Board.phase);
-                Mid(R(1304,824,258,37),phase,18,responding?Sun:Ivory,Face.Bold,14);
+                Mid(R(x,832,w,36),phase,18,responding?Sun:Ivory,Face.Bold,14);
             }
-            if(studyStep>0&&Button(R(22,817,133,52),"Bước trước",null,true,17)){
+            if(studyStep>0&&Button(R(16,828,136,56),"Bước trước",null,true,17)){
                 StartStudy(studyStep-1,true);return true;
             }
-            var secondary=studyStep>0?R(165,817,160,52):R(22,817,285,52);
+            var secondary=studyStep>0?R(160,828,152,56):R(16,828,296,56);
             if(StudyCanTry){
                 if(Button(secondary,studySolo?"Hiện gợi ý  [H]":"Ẩn gợi ý  [H]",null,true,17)){
                     studySolo=!studySolo;return true;
@@ -162,16 +159,20 @@ namespace MemeDuel
         Rect StudyMarkerBounds(Rect anchor)
         {
             if(studyPart==StudyPart.Destination&&Aim(studyAction)==Target.Direct)
-                return R(anchor.center.x-106,anchor.center.y+87,212,34);
+                return StrikeWords(anchor.center);
             bool command=StudyCommand||StudyOpensExtra;
             float w=command?252:167,h=command?58:39;
-            float x=Mathf.Clamp(anchor.center.x-w*.5f,315,1276-w),y=anchor.y-h-28;
+            // On the stone field a monster's numbers stand just outside its card. Stay off them.
+            var focus=StudyFocus();
+            bool monster=Stone&&focus.zone==Zone.Unit&&focus.index>=0&&!StudyOpensExtra;
+            float x=Mathf.Clamp(anchor.center.x-w*.5f,315,LessonX-12-w),y=anchor.y-h-(monster&&focus.side==1?46:28);
             // Keep the turn marker visible, especially while targeting the
             // middle monster. Shared Link zones still point from above.
-            if(y<441&&y+h>379&&x<863&&x+w>737){
+            float seam=stage.ToUI(Vector3.zero).y;
+            if(y<seam+31&&y+h>seam-31&&x<863&&x+w>737){
                 if(anchor.center.x<737)x=732-w;
                 else if(anchor.center.x>863)x=868;
-                else y=anchor.yMax+28;
+                else y=anchor.yMax+(monster&&focus.side==0?54:28);
             }
             return R(x,y,w,h);
         }
@@ -192,7 +193,8 @@ namespace MemeDuel
             // The arrow points to the card, even when a wide command has to
             // be clamped away from the preview or the lesson explanation.
             bool above=marker.center.y<anchor.center.y;
-            float x=anchor.center.x,y=above?anchor.y-11:anchor.yMax+11;
+            bool monster=Stone&&p.zone==Zone.Unit&&p.index>=0&&!StudyOpensExtra;
+            float x=anchor.center.x,y=above?anchor.y-(monster&&p.side==1?29:11):anchor.yMax+(monster&&p.side==0?37:11);
             if(!profile.reduced)y+=2.3f*Mathf.Sin(uiTime*4f);
             float edge=y+(above?-11:11);
             Line(x-11,edge,x,y,Ink,10);Line(x+11,edge,x,y,Ink,10);
@@ -235,7 +237,7 @@ namespace MemeDuel
         }
         bool StudyField(bool result)
         {
-            TurnPointer();
+            LessonSeal();
             if(Carrying||pendingDrop!=null)StudyTurn();
             var focus=StudyFocus();
             var drop=!result&&StudyDragLesson?stage.Find(Zone.Unit,0,Intended.to):null;
@@ -268,10 +270,13 @@ namespace MemeDuel
                 }else if(over&&s.occupied)StudyOutline(r,Sky,2);
                 if(s.zone==Zone.Unit&&s.occupied){
                     var u=Board.sides[s.side].units[s.index];
-                    var stat=R(r.center.x-53,r.yMax-22,106,26);
-                    Box(stat,Ink,5);
-                    string power=u.hidden?"THỦ ÚP":u.atk+" / "+(db.cards[u.id].style=="link"?"L"+db.cards[u.id].level:u.def.ToString());
-                    Mid(stat,power,18,u.hidden?Pale:u.guard?Sky:Sun,Face.Count,12);
+                    if(Stone)StoneStats(u,stage.PrintBounds(s,u.guard),s.side==1,stage.SlotBounds(s).width);
+                    else{
+                        var stat=R(r.center.x-53,r.yMax-22,106,26);
+                        Box(stat,Ink,5);
+                        string power=u.hidden?"THỦ ÚP":u.atk+" / "+(db.cards[u.id].style=="link"?"G"+db.cards[u.id].level:u.def.ToString());
+                        Mid(stat,power,18,u.hidden?Pale:u.guard?Sky:Sun,Face.Count,12);
+                    }
                 }
                 if(s.occupied&&s.id>=0&&!pile&&(s.side==0||!s.concealed)&&Hit(r,null,false,1)){Inspect(s.id);return true;}
                 if(!result&&s.occupied&&!pile&&HoldCard(r,s.zone,s.side,s.index,s.id))return true;

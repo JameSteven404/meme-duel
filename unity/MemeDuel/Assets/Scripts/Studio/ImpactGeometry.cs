@@ -145,7 +145,7 @@ namespace MemeDuel
         }
         // Local +Z half, mirrored for the other player. The first three roots start
         // near the LP display. Severe damage reaches the centre and opposite edge.
-        public static Mesh Wounds()
+        public static Mesh Wounds(System.Predicate<Vector3> spared=null)
         {
             var g=new ImpactGeometry(81461,true);
             var corner=new Vector2(6.06f,3.41f);
@@ -159,6 +159,12 @@ namespace MemeDuel
             g.Path(new Vector2(.28f,.05f),.42f,7.3f,.163f,.59f,1,2);
             g.Path(new Vector2(.28f,.05f),2.97f,8.2f,.13f,.59f,1.04f,2);
             g.Path(new Vector2(-8.90f,1.41f),.28f,8.5f,.123f,.68f,1.11f,2);
+            if(spared!=null){
+                var kept=new List<int>();
+                for(int i=0;i<g.triangles.Count;i+=3)
+                    if(!g.triangles.GetRange(i,3).Exists(n=>spared(g.vertices[n])))kept.AddRange(g.triangles.GetRange(i,3));
+                g.triangles.Clear();g.triangles.AddRange(kept);
+            }
             return g.Build("LP • split ceramic");
         }
         public static Mesh Crater()

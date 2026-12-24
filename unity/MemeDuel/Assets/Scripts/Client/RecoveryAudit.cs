@@ -73,7 +73,7 @@ namespace MemeDuel
                 "saving with no change keeps the other window's progress");
             profile.completed|=2;profile.answered|=2;profile.unlocked=2;
             profile.learned=new[]{"toang"};profile.lessonsDone=new[]{"two"};
-            profile.effects=.25f;profile.skin=1;profile.home=3;profile.preferVerified=false;
+            profile.effects=.25f;profile.neon=true;profile.skin=1;profile.home=3;profile.preferVerified=false;
             Verify(SaveProfile(),"both windows made progress");
             var both=ReadProfile();
             Verify(both.completed==7&&both.answered==6&&both.choiceFlags==4&&both.unlocked==3,"story progress of both windows");

@@ -26,11 +26,11 @@ namespace MemeDuel
         void NetworkTabs(string version)
         {
             if(onlineAvailable&&!RoomLocked&&roomInstallError==null){
-                if(Tab(R(775,42,74,47),"LAN",!onlineRoom))ChooseRoomNetwork(false);
-                if(Tab(R(858,42,165,47),InternetTab,onlineRoom))ChooseRoomNetwork(true);
-                Right(R(1030,45,180,46),version??"",16,Mint);
+                if(Tab(R(736,32,72,48),"LAN",!onlineRoom))ChooseRoomNetwork(false);
+                if(Tab(R(816,32,168,48),InternetTab,onlineRoom))ChooseRoomNetwork(true);
+                Right(R(992,32,240,48),version??"",16,Mint);
             }else{
-                Right(R(868,45,344,46),onlineRoom?"Internet  •  "+version:
+                Right(R(888,32,344,48),onlineRoom?"Internet  •  "+version:
                     version==null?"WI-FI  •  LAN":"WI-FI  •  LAN    /    BẢN "+version,16,Mint);
             }
         }
@@ -75,10 +75,10 @@ namespace MemeDuel
         }
         void OnlineHostSettings()
         {
-            Text(R(798,260,700,49),InternetTab,24,Mint,Face.Bold);
-            Para(R(798,321,700,120),InternetCopy.Host,20,Ivory,Face.Plain,16);
+            Text(R(784,232,736,48),InternetTab,24,Mint,Face.Bold);
+            Para(R(784,296,736,120),InternetCopy.Host,20,Ivory,Face.Plain,16);
             SelectFirstPlayer();
-            if(Button(R(798,615,700,72),InternetCopy.Create,Mint,true,22,true)){
+            if(Button(R(784,608,736,64),InternetCopy.Create,Mint,true,22,true)){
                 GUI.FocusControl(null);OpenRoom(true,OnlineTunnel.Loopback,null);
             }
         }
@@ -98,14 +98,14 @@ namespace MemeDuel
                 (e.shift&&e.keyCode==KeyCode.Insert)))||(e.type==EventType.ExecuteCommand&&e.commandName=="Paste"))){
                 e.Use();PasteOnlineInvite();
             }
-            Text(R(798,260,700,49),"Lời mời từ chủ phòng",22,Ivory,Face.Bold);
-            Para(R(798,316,700,76),"Dán cả dòng chủ phòng gửi bằng Ctrl+V hoặc nút Dán lời mời.",18,Pale);
-            Border(R(798,408,700,86),Ink,Thin,9);
-            Mid(R(810,414,676,72),onlineInvite==null?"MD1.••••.••••":"Mã dùng một lần đã được ẩn",19,
+            Text(R(784,232,736,48),"Lời mời từ chủ phòng",22,Ivory,Face.Bold);
+            Para(R(784,296,736,80),"Dán cả dòng chủ phòng gửi bằng Ctrl+V hoặc nút Dán lời mời.",18,Pale);
+            Border(R(784,392,736,88),Ink,Thin,9);
+            Mid(R(800,400,704,72),onlineInvite==null?"MD1.••••.••••":"Mã dùng một lần đã được ẩn",19,
                 onlineInvite==null?Pale:Mint,Face.Bold,14);
-            if(Button(R(798,511,453,49),"Dán lời mời",Mint,true,18))PasteOnlineInvite();
-            if(Button(R(1265,511,233,49),"Xóa",null,onlineInvite!=null)){onlineInvite=roomProblem=null;}
-            if(Button(R(798,615,700,72),"VÀO PHÒNG",Sun,onlineInvite!=null,23,true)&&
+            if(Button(R(784,496,480,48),"Dán lời mời",Mint,true,18))PasteOnlineInvite();
+            if(Button(R(1280,496,240,48),"Xóa",null,onlineInvite!=null)){onlineInvite=roomProblem=null;}
+            if(Button(R(784,608,736,64),"VÀO PHÒNG",Sun,onlineInvite!=null,23,true)&&
                 OnlineTunnel.Parse(onlineInvite,out string ticket,out _)){
                 GUI.FocusControl(null);StartTunnel(false,ticket);
             }

@@ -68,11 +68,14 @@ namespace MemeDuel
             }
         }
 
+        float ResponseOpacity=>Ease(0,.18f,replyTime)*(1-Ease(replyLength-.18f,replyLength,replyTime));
+        // How far the dark layer of a chain, a big summon or an ending covers the table.
+        public float CoverOpacity=>Responding?ResponseOpacity:Finale?Ease(0,.21f,OutroTime):Spotlight?SummonOpacity:0;
         void DrawResponse()
         {
             if(Event.current.type!=EventType.Repaint||VisibleLinks==0)return;
             float t=LinkProgress;
-            float opacity=Ease(0,.095f,replyTime)*(1-Ease(replyLength-.118f,replyLength,replyTime));
+            float opacity=ResponseOpacity;
             Color accent=Attaching?Sky:Sealing?Violet:Sun;
             // The live board beneath this layer still shows the public decision.
             Box(R(0,0,1600,900),C(0x04091b,(wasReply?.79f:.76f)*opacity));
@@ -81,10 +84,11 @@ namespace MemeDuel
             Box(R(0,611,1600,1),Alpha(accent,.14f*opacity));
             string title=Attaching?"LẬP CHUỖI":Sealing?"CHỐT CHUỖI":"GIẢI QUYẾT";
             float h=Sealing?1+.1f*Sin(Mathf.PI*t):1;
-            Mid(R(357,33,886,79),title,Mathf.RoundToInt(56*h),Alpha(accent,opacity),Face.Smash,27);
+            Mid(R(357,32,886,80),title,Mathf.RoundToInt(48*h),Alpha(accent,opacity),Face.Bold,27);
+            float clear=Mathf.Max(176,Width(DuelLanguage.Display(title),53,Face.Bold)*.5f+32);
             for(int j=0;j<3;j++){
                 float a=opacity*(.75f-.23f*j);
-                float dx=256+24*j+(Sealing?32*Ease(.16f,.86f,t):0);
+                float dx=clear+24*j+(Sealing?24*(1-Ease(.16f,.86f,t)):0);
                 float dir=Resolving?-1:1;
                 Chevron(new Vector2(800-dx,75),dir,Alpha(accent,a),13);
                 Chevron(new Vector2(800+dx,75),Sealing?-1:dir,Alpha(accent,a),13);
@@ -177,6 +181,7 @@ namespace MemeDuel
             }
         }
 
+        readonly float[] linkSize=new float[16],linkClock=new float[16],linkRest=new float[16];
         void DrawLinkCard(int index,float x,float t,float alpha,bool cause)
         {
             var link=replies[index];
@@ -186,19 +191,34 @@ namespace MemeDuel
             string status=OutcomeAt(index);
             Color owner=Team(link.side);
             Color tone=ChainTone(status,owner);
-            float enter=active&&Attaching?EaseOut(t/.36f):1;
+            float enter=active&&Attaching?Travel(t/.40f):1;
             float pulse=select&&Resolving?Sin(Mathf.PI*Ease(0,.56f,t)):0;
-            float height=Sealing?289:select?335+10*pulse:cause?291:done?246:268;
-            float y=LinkY+(1-enter)*51f+(done&&!cause?14:0);
-            var face=FaceRect(new Vector2(x,y),height*(.82f+.18f*enter));
+            float height=Sealing?288:select?336+10*pulse:cause?292:done?244:268;
+            float rest=done&&!cause?1:0;
+            // A link grows, shrinks and dims between two beats. It never changes in one frame.
+            if(index<linkSize.Length){
+                float dt=Mathf.Clamp(clock-linkClock[index],0,.05f);linkClock[index]=clock;
+                
+                float k=linkSize[index]<=0?1:1-Mathf.Exp(-dt*16);
+                height=linkSize[index]=Mathf.Lerp(linkSize[index],height,k);
+                rest=linkRest[index]=Mathf.Lerp(linkRest[index],rest,k);
+            }
+            float y=LinkY+14*rest;
+            var origin=active&&Attaching&&index<linkFrom.Count?linkFrom[index]:null;
+            var place=new Pose(new Vector2(x,y),FaceRect(default,height).size,0,false);
+            var way=origin??new Pose(place.at+Vector2.up*51,place.size*.82f,link.side==0?-9:9,false);
+            var pose=Pose.Mix(way,place,enter);
+            var face=Central(pose.at,pose.size.x*(way.back?Mathf.Max(.014f,Mathf.Abs(Cos(enter*Mathf.PI))):1),pose.size.y);
             chainRects[index-paintedStart]=face;
             var color=cause?ChainTone(OutcomeAt(currentLink),Sun):tone;
-            float a=alpha*(done&&!cause?.60f:1);
-            if(active||cause){
+            float a=alpha*(1-.4f*rest);
+            if((active||cause)&&enter>=1){
                 Box(R(face.xMin-22,y-height*.25f,3,height*.50f),Alpha(color,.52f*a),1);
                 Box(R(face.xMax+19,y-height*.25f,3,height*.50f),Alpha(color,.52f*a),1);
             }
-            FlatPrint(link.id,face,(1-enter)*(link.side==0?-9:9),a,color,select||cause?.93f:.12f);
+            FlatPrint(pose.back?-1:link.id,face,pose.angle,a*(origin.HasValue?1:enter),color,select||cause?.93f:.12f);
+            // The number, the bars and the name wait for the card.
+            alpha*=Ease(.7f,1,enter);
             if(status=="negated"||status=="lost"||status=="ended"){
                 var shade=Alpha(Ink,.56f*alpha);
                 Box(face,shade,9);
@@ -218,7 +238,7 @@ namespace MemeDuel
                 }
             }
             // The numbered tab sits on the same corner throughout both phases.
-            var badge=R(face.xMin-17,face.yMax-42,60,52);
+            var badge=R(face.xMin-56,face.yMax-48,48,48);
             Border(badge,Alpha(owner,alpha),Alpha(Ink,alpha),12,4);
             Mid(badge,(index+1).ToString(),30,Alpha(Ink,alpha),Face.Number,18);
             var tag=R(x-115,570,230,36);
@@ -233,30 +253,30 @@ namespace MemeDuel
             var link=replies[currentLink];
             int source=ResultSource;
             var color=ChainTone(outcome,accent);
-            var panel=R(213,646,1174,145);
-            Border(panel,Alpha(Night,alpha),Alpha(color,.48f*alpha),17,2);
-            Box(R(213,669,6,99),Alpha(color,alpha),3);
+            var panel=R(208,648,1184,144);
+            Border(panel,C(0x101629,.97f*alpha),C(0x44568c,alpha),6,2);
+            Box(R(panel.x+2,panel.y+2,panel.width-4,5),Alpha(color,alpha),2);
             if(Sealing){
-                Mid(R(258,665,1084,47),VisibleLinks==1?"Không đáp trả":"Mắt xích cuối được xử lý trước",30,
+                Mid(R(232,672,1136,48),VisibleLinks==1?"Không đáp trả":"Mắt xích cuối được xử lý trước",30,
                     Alpha(Ivory,alpha),Face.Bold,18);
-                Mid(R(262,718,1076,45),"#"+VisibleLinks+"   "+db.Name(link.id),24,Alpha(accent,alpha),Face.Bold,15);
+                Mid(R(232,720,1136,48),"#"+VisibleLinks+"   "+db.Name(link.id),24,Alpha(accent,alpha),Face.Bold,15);
                 return;
             }
             var owner=Team(link.side);
-            Border(R(249,681,83,75),Alpha(Ink,alpha),Alpha(owner,alpha),13,2);
-            Mid(R(249,681,83,75),"#"+(currentLink+1),30,Alpha(owner,alpha),Face.Bold,18);
-            Text(R(355,661,442,30),link.side==0?"Bạn":"Đối thủ",17,Alpha(owner,alpha),Face.Bold);
-            Text(R(355,688,447,56),db.Name(link.id),28,Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,true,16,true);
+            Border(R(232,680,80,80),Alpha(Ink,alpha),Alpha(owner,alpha),6,2);
+            Mid(R(232,680,80,80),"#"+(currentLink+1),30,Alpha(owner,alpha),Face.Bold,18);
+            Text(R(336,664,464,32),link.side==0?"Bạn":"Đối thủ",17,Alpha(owner,alpha),Face.Bold);
+            Text(R(336,696,464,48),db.Name(link.id),28,Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,true,16,true);
             string phrase=Resolving?LinkResult(link,outcome):Activation(link);
-            Text(R(355,748,447,31),phrase,20,Alpha(color,alpha),Face.Bold,TextAnchor.MiddleLeft,false,13);
-            Box(R(826,667,2,104),Alpha(color,.28f*alpha),1);
+            Text(R(336,744,464,32),phrase,20,Alpha(color,alpha),Face.Bold,TextAnchor.MiddleLeft,false,13);
+            Box(R(824,672,2,104),Alpha(color,.28f*alpha),1);
             if(source>0){
                 var reason=replies[source-1];
-                Chevron(new Vector2(827,719),-1,Alpha(color,alpha),14);
-                Text(R(867,668,262,35),"Nguyên nhân",18,Alpha(color,alpha),Face.Bold);
-                Text(R(1134,668,214,35),reason.side==0?"Bạn":"Đối thủ",17,Alpha(Team(reason.side),alpha),
+                Chevron(new Vector2(825,724),-1,Alpha(color,alpha),14);
+                Text(R(848,672,280,32),"Nguyên nhân",18,Alpha(color,alpha),Face.Bold);
+                Text(R(1152,672,216,32),reason.side==0?"Bạn":"Đối thủ",17,Alpha(Team(reason.side),alpha),
                     Face.Bold,TextAnchor.MiddleRight,false,12);
-                Text(R(867,707,481,65),"#"+source+"   "+db.Name(reason.id),25,Alpha(Ivory,alpha),
+                Text(R(848,712,520,64),"#"+source+"   "+db.Name(reason.id),25,Alpha(Ivory,alpha),
                     Face.Bold,TextAnchor.MiddleLeft,true,15,true);
                 return;
             }
@@ -267,7 +287,7 @@ namespace MemeDuel
             else if((link.verb=="trigger"||link.verb=="hand"||link.verb=="open"||link.verb=="cast")&&
                     (uint)link.id<(uint)db.cards.Length)detail=db.cards[link.id].text;
             else detail=Attaching?"Chờ đáp trả":Activation(link);
-            Text(R(866,660,481,116),detail,20,Alpha(Ivory,alpha),Face.Plain,TextAnchor.MiddleLeft,true,13);
+            Text(R(848,664,520,120),detail,20,Alpha(Ivory,alpha),Face.Plain,TextAnchor.MiddleLeft,true,13);
         }
     }
 }

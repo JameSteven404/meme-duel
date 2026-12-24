@@ -10,6 +10,7 @@ const inbox=read('arena/data/art-inbox.json');
 const requests=new Map(inbox.rows.map(r=>[r.code,r]));
 const byline=read('arena/data/attribution.json');
 const motion=read('arena/data/portraits.json');
+const clips=read('arena/data/motion.json');
 const clean = text=>String(text??'').replace(/[\r\n\t ]+/g,' ').trim();
 const safe = text=>clean(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const columns = values=>values.map(value=>{
@@ -52,7 +53,7 @@ export function pictures(cards,assets){
         const meta=byline[o.code];
         const page=pageUrl(meta?.page||source.page);
         entries[o.code]={mode,raw,label:notes[mode],page,domain:page?new URL(page).hostname.replace(/^www\./,''):'',
-            motion:motion[o.code]??'', author:meta?.author??'', license:meta?.license??'',
+            motion:motion[o.code]??'', clip:existsSync(join(assets,'Motion',o.code+'.mjpg'))?clips[o.code]:null, author:meta?.author??'', license:meta?.license??'',
             terms:pageUrl(meta?.url), detail:meta?.note??'', note:meta?'':clean(source.license)};
     }
     for(const code in motion)if(!entries[code]?.motion)throw Error('Thiếu tranh động '+code);
@@ -113,6 +114,6 @@ export function writeCredits(out,lib,style){
         <p>CE1-F1-1 · Contains public sector information licensed under the Open Government Licence v3.0.</p>`,
         head('<th>Nguồn và ghi công</th><th>Thay đổi ở bản game</th>')+art.map(c=>`<tr>${card(c)}<td>${link(c.page,c.domain||'Thiếu liên kết gốc')}
             ${c.author?`<span>${safe(c.author)}</span><small>${link(c.terms,c.license)}</small>${c.detail?`<small>${safe(c.detail)}</small>`:''}`:c.note?`<small>Ghi chú cũ · ${safe(c.note)}</small>`:'<small>Chưa xác nhận giấy phép</small>'}
-        </td><td>${c.label}${c.motion?`<em>Tranh động 2D</em>${safe(c.motion)}`:''}</td></tr>`).join('')+'</tbody></table>',style));
+        </td><td>${c.label}${c.motion?`<em>Tranh động 2D</em>${safe(c.motion)}`:''}${c.clip?`<em>Ảnh động</em>${link(pageUrl(c.clip.source),c.clip.title)}<small>${safe(c.clip.author)} · ${link(c.clip.terms,c.clip.license)}</small>`:''}</td></tr>`).join('')+'</tbody></table>',style));
     console.log('Ảnh in',art.length,'· có gốc để căn',art.filter(c=>c.raw).length,'· chờ',pending.length,'· có tên nguồn',tagged);
 }

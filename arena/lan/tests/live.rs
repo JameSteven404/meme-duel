@@ -174,7 +174,7 @@ fn lifecycle_and_real_duel() {
             "port",
         ),
         (
-            json!({"op":"host","ip":"127.0.0.1","skin":4,"deck":"meo"}),
+            json!({"op":"host","ip":"127.0.0.1","skin":5,"deck":"meo"}),
             "request",
         ),
         (
@@ -206,7 +206,7 @@ fn lifecycle_and_real_duel() {
     assert_eq!(lobby["seconds"], remaining.div_ceil(1000));
     assert!(!home.accepts(json!({"op":"sync"})));
     let args = json!({"op":"join","invite":lobby["invite"],"deck":"ai-hoi","skin":2,"familiar":7});
-    for (field, limit) in [("skin", 4), ("familiar", 8)] {
+    for (field, limit) in [("skin", 5), ("familiar", 8)] {
         let mut invalid = args.clone();
         invalid[field] = json!(limit);
         Client::open(invalid).err("request", true);

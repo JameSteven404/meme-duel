@@ -138,10 +138,12 @@ namespace MemeDuel
                 RaritySamples();printView=-3;Mark("UR • Ánh sáng riêng trên nhân vật");yield return Frames(111);
                 printView=-1;Mark("Bốn lá thật trong kho");yield return Frames(86);
             }else{
-                yield return Frames(4);Snap("idle-a");
-                yield return Frames(25);Snap("idle-b");
-                profile.reduced=true;Apply();yield return Frames(3);Snap("no-motion-a");
-                yield return Frames(11);Snap("no-motion-b");
+                // This card has no clip, so its foil waits for a tilt with or without reduced motion.
+                var face=new Rect(center-new Vector2(120,180),new Vector2(240,360));
+                yield return Frames(4);Snap("idle-a");var before=Screenshot(face);
+                yield return Frames(25);Snap("idle-b");Verify(Same(Change(before,Screenshot(face))),"a card without a clip is still");
+                profile.reduced=true;Apply();yield return Frames(3);Snap("no-motion-a");before=Screenshot(face);
+                yield return Frames(11);Snap("no-motion-b");Verify(Same(Change(before,Screenshot(face))),"still in reduced motion");
                 Verify(libraryRoom.Showing(id),"unchanged selection");
                 foreach(int dir in new[]{-1,1}){
                     yield return InspectEvent(EventType.MouseDown,center);

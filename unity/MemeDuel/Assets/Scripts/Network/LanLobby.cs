@@ -124,85 +124,85 @@ namespace MemeDuel
             if(page!=Place.Rooms)return;
             if(Block||overlay!=Overlay.None)ConcealRoomCodes();
             DrawRoomDeck();
-            Border(R(755,146,791,672),Panel,Thin,18);
+            Border(R(752,136,800,664),Panel,Thin,18);
             if(roomInstallError!=null){
-                Mid(R(800,344,698,60),"CHƯA THỂ MỞ PHÒNG LAN",28,Sun,Face.Smash);
-                Text(R(837,418,624,111),roomInstallError,20,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,16);
-                Mid(R(800,608,698,53),"Bạn vẫn có thể xem bộ bài và đấu với máy.",17,Pale);
+                Mid(R(784,336,736,56),"CHƯA THỂ MỞ PHÒNG LAN",28,Sun,Face.Smash);
+                Text(R(832,408,640,112),roomInstallError,20,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,16);
+                Mid(R(784,600,736,48),"Bạn vẫn có thể xem bộ bài và đấu với máy.",17,Pale);
                 return;
             }
             if(!RoomLocked){
-                if(Tab(R(783,174,358,57),"Tạo phòng",roomHost)&&!roomHost){
+                if(Tab(R(784,160,364,48),"Tạo phòng",roomHost)&&!roomHost){
                     roomHost=true;roomProblem=onlineInvite=null;HideInvite();inviteField="";GUI.FocusControl(null);
                 }
-                if(Tab(R(1155,174,360,57),"Vào phòng",!roomHost)&&roomHost){roomHost=false;roomProblem=null;}
+                if(Tab(R(1156,160,364,48),"Vào phòng",!roomHost)&&roomHost){roomHost=false;roomProblem=null;}
                 if(onlineRoom){
                     if(roomHost)OnlineHostSettings();else OnlineJoinSettings();
                 }else if(roomHost)HostSettings();else JoinSettings();
             }else WaitingRoom();
             var message=LobbyMessage();
             if(!string.IsNullOrEmpty(message)){
-                Text(R(800,703,698,88),message,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,14);
+                Text(R(784,696,736,88),message,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,14);
             }else{
-                Text(R(800,707,698,82),onlineRoom?InternetCopy.Warning:roomHost
+                Text(R(784,696,736,88),onlineRoom?InternetCopy.Warning:roomHost
                     ?"Cả hai dùng cùng bản game và cùng mạng riêng. Ván đấu bắt đầu khi người kia vào phòng."
                     :"Máy chủ giữ ván đấu đến khi rời phòng. Bản lưu đấu máy và cốt truyện của bạn vẫn được giữ.",
                     17,Pale,Face.Plain,TextAnchor.MiddleCenter,true,15);
             }
             if(!HasToast){
-                if(HasInviteFeedback)DrawInviteFeedback(R(432,ToastTop,736,53));
-                else Mid(R(52,832,1494,41),"Mỗi người chọn bộ bài, linh thú và nửa sân riêng. Bạn có thể đổi bộ khi tái đấu.",16,Pale);
+                if(HasInviteFeedback)DrawInviteFeedback(R(432,ToastTop,736,40));
+                else Mid(R(48,808,1504,40),"Mỗi người chọn bộ bài, linh thú và nửa sân riêng. Bạn có thể đổi bộ khi tái đấu.",16,Pale);
             }
         }
 
         void DrawRoomDeck()
         {
             bool locked=RoomLocked;
-            Border(R(52,146,677,672),Panel,Thin,18);
+            Border(R(48,136,680,664),Panel,Thin,18);
             var plan=db.PlayPlan(roomDeck);
             var shown=db.PlayDeck(roomDeck);
             int id=CoverCard(roomDeck,shown);
-            var card=R(82,178,145,145*Prints.FaceH/(float)Prints.FaceW);
-            Picture(card,prints.Get(id),null,8);
+            var card=R(80,168,144,144*Prints.FaceH/(float)Prints.FaceW);
+            prints.DrawFace(card,id,8);
             if(!locked&&Hit(card,"Đọc lá đại diện"))Inspect(id);
-            Text(R(252,175,440,39),"BỘ CỦA BẠN     /     "+plan.theme.ToUpperInvariant(),15,Mint,Face.Bold);
-            Text(R(252,215,445,57),shown.name,32,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,18);
-            Para(R(252,281,446,89),plan.plan,17,Ivory,Face.Plain,14);
-            Text(R(252,362,437,36),DuelFamiliar.Names[profile.familiar]+"     /     "+FieldName(profile.skin),16,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);
-            ReviewCount(shown,R(252,395,248,39),false);
-            if(!locked&&Button(R(508,395,190,39),"Xem từng lá",null,true,15))OpenRoster(shown);
-            Box(R(84,443,614,1),Thin);
+            Text(R(248,168,448,32),"BỘ CỦA BẠN     /     "+plan.theme.ToUpperInvariant(),15,Mint,Face.Bold);
+            Text(R(248,200,448,56),shown.name,32,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,18);
+            Para(R(248,264,448,80),plan.plan,17,Ivory,Face.Plain,14);
+            Text(R(248,344,448,32),DuelFamiliar.Names[profile.familiar]+"     /     "+DuelLanguage.Display(OwnField),16,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);
+            ReviewCount(shown,R(248,384,248,40),false);
+            if(!locked&&Button(R(504,384,192,40),"Xem từng lá",null,true,15))OpenRoster(shown);
+            Box(R(80,440,616,2),Thin);
             if(locked){
-                Text(R(84,474,606,48),"LỐI CHƠI",18,Sun,Face.Smash);
-                Para(R(84,528,600,124),plan.backup,20,Ivory,Face.Plain,16);
-                Text(R(84,681,606,87),RoomStarting?"Bộ bài và nửa sân đã được chọn. Bạn có thể đổi bộ khi tái đấu.":
+                Text(R(80,464,616,40),"LỐI CHƠI",18,Sun,Face.Smash);
+                Para(R(80,512,616,128),plan.backup,20,Ivory,Face.Plain,16);
+                Text(R(80,672,616,96),RoomStarting?"Bộ bài và nửa sân đã được chọn. Bạn có thể đổi bộ khi tái đấu.":
                     "Bộ bài và nửa sân đã được chọn. Hủy chờ để thay đổi.",18,Pale,Face.Plain,TextAnchor.MiddleLeft,true);
                 return;
             }
             bool filtered=db.IsCurated(roomDeck);
-            if(Tab(R(84,456,177,47),StockLabel,!filtered)&&filtered){
+            if(Tab(R(80,456,176,48),StockLabel,!filtered)&&filtered){
                 PickRoomDeck(LastRoomDeck(false));networkPage=roomDeck/6;filtered=false;
             }
-            if(Tab(R(270,456,195,47),FullArtLabel,filtered)&&!filtered){
+            if(Tab(R(264,456,200,48),FullArtLabel,filtered)&&!filtered){
                 PickRoomDeck(LastRoomDeck(true));networkPage=0;filtered=true;
             }
             int offset=filtered?db.decks.Length:0;
             int count=filtered?db.curated.Length:db.decks.Length;
             int pages=(count+5)/6;
             if(pages>1){
-                networkPage=G.Page(R(498,457,201,44),networkPage,pages);
-                networkPage=Scroll(R(75,516,629,280),networkPage,pages);
+                networkPage=G.Page(R(496,456,200,48),networkPage,pages);
+                networkPage=Scroll(R(72,512,632,280),networkPage,pages);
             }
             if(filtered){
-                Right(R(474,456,222,47),"Meme đã đối chiếu",15,Mint);
-                Para(R(85,717,605,65),"Muốn cả bàn có đủ ảnh, hãy rủ bạn cũng chọn một trong bốn bộ này.",17,Pale);
+                Right(R(480,456,216,48),"Meme đã đối chiếu",15,Mint);
+                Para(R(80,712,616,64),"Muốn cả bàn có đủ ảnh, hãy rủ bạn cũng chọn một trong bốn bộ này.",17,Pale);
             }
             for(int i=0;i<6;i++){
                 int n=offset+networkPage*6+i;
                 if(n>=offset+count)break;
-                var r=R(82+(i%2)*315,521+i/2*91,300,77);
+                var r=R(80+(i%2)*312,520+i/2*88,304,80);
                 bool active=roomDeck==n;
-                Border(r,active?C(0x11394c):Hot(r)?C(0x203b66):Card,active?Mint:Thin,9,active?2:1);
+                Border(r,active?Band:Hot(r)?Lit:Card,active?Mint:Thin,9,active?2:1);
                 var d=db.PlayDeck(n);
                 if(filtered)prints.Artwork(R(r.x+9,r.y+9,59,59),db.Id(db.curated[n-offset].face));
                 float dx=filtered?79:16;
@@ -213,33 +213,35 @@ namespace MemeDuel
         }
         void HostSettings()
         {
-            Text(R(797,258,466,41),"Mạng trên máy của bạn",21,Ivory,Face.Bold);
-            if(Button(R(1350,259,148,41),"Làm mới",null,true,15))ApplyRoomAddresses(LanAddress.Local(),true);
+            Text(R(784,232,480,40),"Mạng trên máy của bạn",21,Ivory,Face.Bold);
+            if(Button(R(1376,232,144,40),"Làm mới",null,true,15))ApplyRoomAddresses(LanAddress.Local(),true);
             if(enterIP){
-                var typed=RoomField(R(798,316,699,67),manualIP,"LocalIP","IPv4 trên mạng nội bộ",15);
+                var typed=RoomField(R(784,296,736,64),manualIP,"LocalIP","IPv4 trên mạng nội bộ",15);
                 if(typed!=manualIP){manualIP=typed;AcceptRoomAddress();}
             }else{
-                if(Arrow(R(798,321,55,55),-1,localAddress>0)){localAddress--;AcceptRoomAddress();}
-                if(Arrow(R(1443,321,55,55),1,localAddress+1<addresses.Count)){localAddress++;AcceptRoomAddress();}
+                if(Arrow(R(784,304,48,48),-1,localAddress>0)){localAddress--;AcceptRoomAddress();}
+                if(Arrow(R(1472,304,48,48),1,localAddress+1<addresses.Count)){localAddress++;AcceptRoomAddress();}
                 var network=addresses[localAddress];
-                Mid(R(864,305,567,48),network.IP,27,Mint,Face.Bold);
-                Mid(R(864,350,567,34),network.Virtual?"Mạng ảo   ·   "+network.Label:network.Label,
-                    16,network.Virtual?Sun:Pale,Face.Plain,12);
+                Mid(R(848,288,608,48),network.IP,27,Mint,Face.Bold);
+                // Windows named the connection, so "TP-Link" stays as it is.
+                string label=network.Label=="Mạng nội bộ"?DuelLanguage.Exact(network.Label):network.Label;
+                Text(R(848,336,608,32),network.Virtual?DuelLanguage.Exact("Mạng ảo")+"   ·   "+label:label,
+                    16,network.Virtual?Sun:Pale,Face.Plain,TextAnchor.MiddleCenter,false,12,true);
             }
-            if(Button(R(797,405,226,44),enterIP?"Chọn từ danh sách":"Nhập IPv4 thủ công",null,!enterIP||addresses.Count>0,15)){
+            if(Button(R(784,392,240,40),enterIP?"Chọn từ danh sách":"Nhập IPv4 thủ công",null,!enterIP||addresses.Count>0,15)){
                 enterIP=!enterIP;AcceptRoomAddress();
             }
-            Right(R(1035,408,463,38),enterIP?"Dùng địa chỉ của chính máy này":"Chọn Wi-Fi hoặc Ethernet đang kết nối",15,Pale,Face.Plain,13);
+            Right(R(1040,392,480,40),enterIP?"Dùng địa chỉ của chính máy này":"Chọn Wi-Fi hoặc Ethernet đang kết nối",15,Pale,Face.Plain,13);
             SelectFirstPlayer();
-            if(Button(R(798,615,700,72),"TẠO PHÒNG LAN",Mint,CanHostHere,22,true)){
+            if(Button(R(784,608,736,64),"TẠO PHÒNG LAN",Mint,CanHostHere,22,true)){
                 GUI.FocusControl(null);AcceptRoomAddress();OpenRoom(true,Address,null);
             }
         }
         void SelectFirstPlayer()
         {
-            Text(R(798,479,620,43),"Người đi trước",19,Ivory,Face.Bold);
+            Text(R(784,464,736,40),"Người đi trước",19,Ivory,Face.Bold);
             for(int i=0;i<3;i++){
-                if(Tab(R(798+i*236,528,228,53),i==0?"Bạn":i==1?"Người kia":"Ngẫu nhiên",roomFirst==i))roomFirst=i;
+                if(Tab(R(784+i*248,512,240,48),i==0?"Bạn":i==1?"Người kia":"Ngẫu nhiên",roomFirst==i))roomFirst=i;
             }
         }
         string RoomField(Rect r,string value,string name,string prompt,int max)
@@ -317,8 +319,8 @@ namespace MemeDuel
         }
         void JoinSettings()
         {
-            var field=R(798,408,700,86);
-            var edit=R(1060,511,244,49);
+            var field=R(784,392,736,88);
+            var edit=R(1048,496,240,48);
             var e=Event.current;
             // Ctrl+V replaces the whole invitation, including when editing a
             // different one. It must not append a second address to the old code.
@@ -330,10 +332,10 @@ namespace MemeDuel
             if(editInvite&&(!InviteVisible||Consumed||e.type==EventType.MouseDown&&!Hot(field)&&!Hot(edit))){
                 HideInvite();GUI.FocusControl(null);
             }
-            Text(R(799,264,642,45),"Lời mời từ chủ phòng",22,Ivory,Face.Bold);
-            Text(R(799,316,700,40),InviteVisible?"Hãy ẩn mã trước khi chụp màn hình hoặc chia sẻ cửa sổ.":
+            Text(R(784,232,736,48),"Lời mời từ chủ phòng",22,Ivory,Face.Bold);
+            Text(R(784,288,736,40),InviteVisible?"Hãy ẩn mã trước khi chụp màn hình hoặc chia sẻ cửa sổ.":
                 "Dán cả dòng chủ phòng gửi bằng Ctrl+V hoặc nút Dán lời mời.",18,Pale);
-            Text(R(799,363,700,37),"IPv4:cổng/mã      ·      Mã gồm 13 nhóm, mỗi nhóm 4 ký tự",17,Mint,Face.Bold);
+            Text(R(784,336,736,40),"IPv4:cổng/mã      ·      Mã gồm 13 nhóm, mỗi nhóm 4 ký tự",17,Mint,Face.Bold);
             if(InviteVisible){
                 // The audit assigns the input directly. Never draw a real invite into
                 // the player's automated screenshots, including failure captures.
@@ -348,14 +350,14 @@ namespace MemeDuel
                     17,empty?Pale:Ivory,Face.Plain,TextAnchor.MiddleLeft,false,14);
                 if(empty&&Hit(field,"Nhập lời mời"))EditInvite();
             }
-            if(Button(R(798,511,249,49),"Dán lời mời",Mint,true,18))PasteRoomInvite();
+            if(Button(R(784,496,256,48),"Dán lời mời",Mint,true,18))PasteRoomInvite();
             if(Button(edit,InviteVisible?"Ẩn mã":inviteField.Length>0?"Hiện và sửa":"Nhập tay")){
                 if(InviteVisible)HideInvite();else EditInvite();
             }
-            if(Button(R(1317,511,181,49),"Xóa",null,inviteField.Length>0)){HideInvite();inviteField="";roomProblem=null;}
-            if(InvitePointsHere())Mid(R(798,568,700,40),
+            if(Button(R(1296,496,224,48),"Xóa",null,inviteField.Length>0)){HideInvite();inviteField="";roomProblem=null;}
+            if(InvitePointsHere())Mid(R(784,552,736,40),
                 "Đây là địa chỉ máy bạn. Nếu đấu trên hai máy, hãy dán lời mời từ máy kia.",16,Sun,Face.Bold,14);
-            if(Button(R(798,615,700,72),"VÀO PHÒNG",Sun,inviteField.Trim().Length>0,23,true)){
+            if(Button(R(784,608,736,64),"VÀO PHÒNG",Sun,inviteField.Trim().Length>0,23,true)){
                 GUI.FocusControl(null);HideInvite();OpenRoom(false,null,inviteField);
             }
         }
@@ -366,34 +368,34 @@ namespace MemeDuel
         {
             bool waiting=!string.IsNullOrEmpty(roomInvite);
             string title=recovering?RejoinLabel:RoomStarting?"ĐÃ GHÉP PHÒNG":waiting?"ĐANG CHỜ BẠN ĐẤU":roomHost?"ĐANG TẠO PHÒNG":"ĐANG KẾT NỐI";
-            Racing(800,220,19,Mint);
-            Text(R(866,192,609,59),title,30,Ivory,Face.Smash);
+            Racing(800,194,19,Mint);
+            Text(R(856,176,640,56),title,30,Ivory,Face.Smash);
             if(waiting){
                 int remaining=InvitationSeconds;
                 bool active=remaining>0;
                 string clock=active?"Mã còn "+(remaining/60)+":"+(remaining%60).ToString("00"):"Mã đã hết hạn";
-                Text(R(800,267,437,44),onlineRoom?InternetTab:roomIP+"  ·  Cổng "+roomPort,21,Sky,Face.Bold,TextAnchor.MiddleLeft,false,16);
-                Right(R(1241,267,256,44),clock,21,remaining<=60?Sun:Mint,Face.Bold);
-                Border(R(798,324,701,118),Ink,Thin,10);
+                Text(R(784,256,472,40),onlineRoom?InternetTab:roomIP+"  ·  Cổng "+roomPort,21,Sky,Face.Bold,TextAnchor.MiddleLeft,false,16);
+                Right(R(1264,256,256,40),clock,21,remaining<=60?Sun:Mint,Face.Bold);
+                Border(R(784,312,736,120),Ink,Thin,10);
                 if(!onlineRoom&&active&&showCode&&roomCode!=null&&!Block&&(isAudit||Application.isFocused)){
-                    string shown=isAudit?"••••-••••-••••-••••-••••-••••-••••-••••-••••-••••-••••-••••-••••":roomCode;
+                    string shown=isAudit?"7XYZ-••••-••••-••••-••••-••••-••••-••••-••••-••••-••••-••••-••••":roomCode;
                     int split=shown.IndexOf('-',27);
-                    Mid(R(810,339,677,41),split>0?shown.Substring(0,split):shown,22,Ivory,Face.Bold,16);
-                    if(split>0)Mid(R(810,382,677,41),shown.Substring(split+1),22,Ivory,Face.Bold,16);
-                }else Mid(R(810,347,677,71),active?"Mã dùng một lần đã được ẩn":"Tạo phòng mới để lấy mã khác",20,Pale);
-                if(Button(R(798,464,onlineRoom?701:460,65),"SAO CHÉP LỜI MỜI",Mint,active,20,true))CopyRoomInvite();
-                if(!onlineRoom&&Button(R(1274,464,225,65),showCode&&active?"Ẩn mã":"Hiện mã",null,active))showCode=!showCode;
+                    Text(R(800,328,704,40),split>0?shown.Substring(0,split):shown,22,Ivory,Face.Bold,TextAnchor.MiddleCenter,false,16,true);
+                    if(split>0)Text(R(800,376,704,40),shown.Substring(split+1),22,Ivory,Face.Bold,TextAnchor.MiddleCenter,false,16,true);
+                }else Mid(R(800,336,704,72),active?"Mã dùng một lần đã được ẩn":"Tạo phòng mới để lấy mã khác",20,Pale);
+                if(Button(R(784,448,onlineRoom?736:496,64),"SAO CHÉP LỜI MỜI",Mint,active,20,true))CopyRoomInvite();
+                if(!onlineRoom&&Button(R(1288,448,232,64),showCode&&active?"Ẩn mã":"Hiện mã",null,active))showCode=!showCode;
                 // Keep the footer free for other notices, including save failures.
                 bool besideCopy=HasToast&&HasInviteFeedback;
-                Mid(besideCopy?R(802,532,691,32):R(802,549,691,48),remaining<=60?"Khi hết hạn, hãy tạo phòng mới và gửi lại lời mời.":
+                Mid(besideCopy?R(784,520,736,32):R(784,536,736,48),remaining<=60?"Khi hết hạn, hãy tạo phòng mới và gửi lại lời mời.":
                     "Người kia chọn Vào phòng và dán toàn bộ lời mời.",17,remaining<=60?Sun:Pale);
-                if(besideCopy)DrawInviteFeedback(R(802,568,691,38));
+                if(besideCopy)DrawInviteFeedback(R(784,560,736,40));
             }else{
                 for(int i=0;i<5;i++)Diamond(1030+58*i,385,10,Alpha(Mint,profile.reduced?.8f:.55f+.42f*Mathf.Sin(uiTime*4-i)));
-                Mid(R(813,452,671,67),recovering?"Giữ game mở trên cả hai máy để tự nối lại.":"Đang ghép hai nửa sân…",20,Pale);
+                Mid(R(784,440,736,64),recovering?"Giữ game mở trên cả hai máy để tự nối lại.":"Đang ghép hai nửa sân…",20,Pale);
             }
             // The host may have consumed the invitation before the first board arrived.
-            if(Button(R(798,615,700,66),RoomStarting?"Rời phòng":"Hủy chờ",null,true,18)){
+            if(Button(R(784,608,736,64),RoomStarting?"Rời phòng":"Hủy chờ",null,true,18)){
                 if(RoomStarting)Pop(Overlay.LeaveRoom);
                 else StopRoom(!roomHost);
             }

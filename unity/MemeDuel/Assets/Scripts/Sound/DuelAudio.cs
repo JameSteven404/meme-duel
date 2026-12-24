@@ -177,7 +177,7 @@ namespace MemeDuel
                 case "charge":case "impact":case "summon":return 7;
                 case "tick":case "chain":return 6;
                 case "linkup":return LinkPitches.Length;
-                case "rush":return 2;
+                case "rush":case "pop":return 2;
                 case "directHit":return 3;
                 case "companion":case "mate":return MateLengths.Length;
                 case "stand":return StandLengths.Length;
@@ -189,7 +189,8 @@ namespace MemeDuel
         public void Cue(string kind, int variant = 0)=>PlayCue(kind,variant,0);
         public void SceneryCue(int id,float x)=>PlayCue("prop",id,x);
         public void MateCue(int index,float x)=>PlayCue("mate",index,x);
-        public void StandCue(int style,float x)=>PlayCue("stand",style,x);
+        // The giant key sounds like the arcade pad.
+        public void StandCue(int style,float x)=>PlayCue("stand",Mathf.Max(0,style-1),x);
         public void EndProps()
         {
             if (bus == null) return;
@@ -718,6 +719,7 @@ namespace MemeDuel
                     case "mate": duration=MateLengths[v];break;
                     case "stand": duration=StandLengths[v];break;
                     case "prop": duration=PropLengths[v];break;
+                    case "pop": duration = .12; break;
                     case "tick": duration = .034; break;
                     case "stop": duration = .19; break;
                     case "empty": duration = .49; break;
@@ -783,6 +785,12 @@ namespace MemeDuel
                         break;
                     case "hover":
                         s.Note(Voice.Keys, 0, 76, .07, .082f);
+                        break;
+                    case "pop":
+                        // Lips parting: a short whistle that shoots up. Closing goes the other way.
+                        s.Brush(0, .011, .20f, .82f);
+                        if (v == 0) { s.Glide(0, .058, 310, 1240, .34f); s.Glide(.003, .045, 640, 1980, .08f); }
+                        else { s.Glide(0, .075, 720, 190, .30f); s.Glide(.004, .05, 330, 130, .12f); }
                         break;
                     case "tap":
                         s.Glide(0, .083, 550, 320, .17f);

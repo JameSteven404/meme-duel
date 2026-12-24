@@ -57,6 +57,14 @@ namespace MemeDuel
             return best;
         }
 
+        // Everything that turns with the head, without hanging or trailing parts below the chin.
+        internal Bounds HeadBounds()
+        {
+            var box=new Bounds(face.position,V.zero);
+            foreach(var part in face.GetComponentsInChildren<Renderer>())if(part.enabled)box.Encapsulate(part.bounds);
+            return box;
+        }
+
         partial void BuildRig(int model)
         {
             Shader shader = Resources.Load<Shader>("Familiars/FamiliarInk");

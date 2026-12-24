@@ -20,16 +20,18 @@ $regions=@(
     @('tribute-partial','Partial count',1184,77,1403,126),
     @('ritual-source','Spell count',959,77,1403,126),
     @('ritual-source','Select spell',473,751,1020,810),
-    @('reply-price','Response window',628,85,972,117),
-    @('reply-price','Active player',1308,344,1539,369),
-    @('reply-price','Activate',1329,477,1548,513),
-    @('reply-price','LP cost',1330,514,1550,540),
-    @('reply-price','Resolution order',1305,654,1487,692),
-    @('reply-price','Pass',1308,709,1545,733),
-    @('reply-price','Pass consequence',1308,734,1544,757),
-    @('reply-price','Opponent nameplate',1320,30,1390,58),
-    @('reply-price','Chain counter',313,79,472,97),
-    @('reply-price','Read all',62,445,250,477),
+    # At the bottom of the board the price of a response and the price of
+    # passing are separate cases. The turn owner and decision are at top left.
+    @('reply-price','Response window',625,673,1108,705),
+    @('reply-price','Active player',89,25,244,48),
+    @('reply-price','Your decision',89,50,270,72),
+    @('reply-price','Activate',945,816,1126,844),
+    @('reply-price','Fan cost',953,845,1119,864),
+    @('reply-price','Reply card',694,711,822,737),
+    @('reply-price','Pass',714,821,894,856),
+    @('answer','Pass consequence',707,845,903,864),
+    @('reply-price','Opponent nameplate',1403,30,1519,50),
+    @('reply-price','Read all',29,286,314,405),
     @('chain9','First link owner',282,217,438,243),
     @('chain9','First link number',161,249,205,275),
     @('chain9','First to resolve',632,226,789,259),
@@ -78,6 +80,11 @@ try {
         # The modal color is the background. Use the 99th percentile of pixel
         # contrast so a single bright pixel cannot stand in for a readable stroke.
         $base=($colors.GetEnumerator() | Sort-Object Value -Descending | Select-Object -First 1).Key
+        # A textured board or a card illustration can have high pixel contrast
+        # even if the label moved away from the sample. Require the flat panel.
+        if ($name -in 'reply-price','answer' -and $colors[$base] -lt 0.45*($right-$left)*($bottom-$top)){
+            throw "Check the position of the label: $name / $label is not on a flat fill"
+        }
         $bg=(Get-DuelLuminance $base)+0.05
         $ratios=foreach($c in $colors.Keys){
             $fg=(Get-DuelLuminance $c)+0.05

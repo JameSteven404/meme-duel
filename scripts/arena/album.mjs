@@ -6,6 +6,7 @@ import {retirePictures} from './picture-output.mjs';
 import {pictures,writeCredits} from './credits.mjs';
 import {plan} from '../../experiments/rooms/cost/plan.mjs';
 import {labels,reviews,samePicture,printAliases} from './review.mjs';
+import {clan,renamed,search} from './names.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const source=join(root,'arena/out/guide');
@@ -32,13 +33,28 @@ if(!player)retirePictures('guide',catalog.map(c=>c.original.code),new Set(lib.ca
 for(const c of lib.cards){
   const row=reviews[c.original.code];
   c.meme=row.meme;
+  c.clan=clan(c);
   if (printAliases[c.original.code]) c.alias=printAliases[c.original.code];
   c.matched=row.status==='confirmed'&&row.art==='match';
 }
 lib.prints=player?'MemeDuel_Data/StreamingAssets/Print/':'cards/';
-lib.aliases=read('arena/data/search.txt').trim().split(/\r?\n/).map(line=>line.split('|'));
+// The page shows the summon names of the app. Its table is the only place that holds them.
+for(const c of lib.cards){
+  const rule=()=>[c.original.name,c.title,c.text,c.recipe,c.role,c.family_name,...c.labels].filter(Boolean).join(' '),before=rule(),name=c.original.name;
+  c.original.name=renamed(name);
+  if(c.original.name!==name)c.former=name;
+  for(const key of ['title','text','recipe','role','family_name'])c[key]=renamed(c[key]);
+  c.labels=c.labels.map(renamed);
+  c.original.reference=renamed(c.original.reference);
+  if(before!==rule())c.before=before;
+}
+for(const deck of [...lib.decks,...lib.curated.map(c=>c.deck)])deck.name=renamed(deck.name);
+for(const row of [...lib.plans,...lib.curated.map(c=>c.plan)])
+  if(row)for(const key of ['plan','backup'])row[key]=renamed(row[key]);
+// The new names go first. "Net speed" and "prop spell" contain an old word.
+lib.aliases=['gif|Meme GIF|gif','still|Meme tĩnh|still meme'].concat(search,read('arena/data/search.txt').trim().split(/\r?\n/)).map(line=>line.split('|'));
 lib.pictures=pictures(lib.cards,assets);
-lib.drills=Object.fromEntries(JSON.parse(read('arena/data/practice.json')).clips.map(({key,label,tip,codes})=>[key,{label,tip,codes}]));
+lib.drills=Object.fromEntries(JSON.parse(read('arena/data/practice.json')).clips.map(({key,label,tip,codes})=>[key,{label:renamed(label),tip:renamed(tip),codes}]));
 for(const c of lib.cards){
   const name=c.original.code+'.jpg';
   const from=join(assets,'Print',name);
@@ -69,7 +85,8 @@ const inbox=new Map(rows.filter(r=>r.category!=='reserved').map(r=>[r.code,r]));
 const references=catalog.map(c=>{
   const code=c.original.code;
   const request=c.original.held ? null : inbox.get(code);
-  return {...reviews[code],code,alias:printAliases[code]??'',group:c.family_name||c.theme||c.original.family,
+  // Exported comments are matched by the reviewed name, so the new one stands beside it.
+  return {...reviews[code],code,note:/Dung Hợp|phép trang bị/.test(reviews[code].note)?renamed(reviews[code].note):reviews[code].note,shown:renamed(reviews[code].name),alias:printAliases[code]??'',group:renamed(c.family_name||c.theme||c.original.family),
     ticket:request?batch+' / '+request.no:'',need:request?.need,
     origin:lib.pictures[code]?.page||''};
 });

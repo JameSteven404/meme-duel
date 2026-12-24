@@ -4,7 +4,7 @@
 **Tiếng Việt** · [English](README.en.md) · [日本語](docs/i18n/ja/README.md) · [한국어](docs/i18n/ko/README.md) · [简体中文](docs/i18n/zh-Hans/README.md) · [繁體中文](docs/i18n/zh-Hant/README.md) · [Español (Latinoamérica)](docs/i18n/es-419/README.md) · [Português (Brasil)](docs/i18n/pt-BR/README.md) · [Français](docs/i18n/fr/README.md) · [Deutsch](docs/i18n/de/README.md) · [Italiano](docs/i18n/it/README.md)
 <!-- /languages -->
 
-**Đấu bằng meme.** Gọi Mèo “Hả?” để kéo Mèo Xoay Vòng Vòng ra sân. Dùng cả hai gọi Hoàng Thượng để tăng công cho cả đàn. Meme Duel là game thẻ bài mã nguồn mở về văn hoá Internet toàn cầu, với phần luật viết bằng Rust, bản Windows dựng bằng Unity và giao diện 11 ngôn ngữ.
+**Đấu bằng meme.** Gọi Mèo “Hả?” để kéo Mèo Xoay Vòng Vòng ra sân. Dùng cả hai gọi Hoàng Thượng để tăng Gắt cho cả đàn. Meme Duel là game thẻ bài mã nguồn mở về văn hoá Internet toàn cầu, với phần luật viết bằng Rust, bản Windows dựng bằng Unity và giao diện 11 ngôn ngữ.
 
 **[Tải bản Windows x64](https://github.com/JameSteven404/meme-duel/releases/latest)** · [Chơi thử bản web](https://jamesteven404.github.io/meme-duel/home.html) · [Trang cộng đồng](https://jamesteven404.github.io/meme-duel/#community) · [Discord](https://discord.gg/dYGuRfzauB) · [GitHub Discussions](https://github.com/JameSteven404/meme-duel/discussions)
 
@@ -34,20 +34,20 @@ Trong **Assets** của bản phát hành, tải gói **Meme-Duel-Windows-x64** c
 | Đọc hiệu ứng | **Kho bài → Phóng to → Xem trên sân** phát một ví dụ hợp lệ của từng lá. **Lá phối hợp** tìm các lá có liên hệ. |
 | Tập một bộ | **Đấu tự do → Học cách đánh**. Mỗi bộ có bài tập mở màn và bản lưu riêng. Bạn có thể đánh tiếp với máy. |
 | Xem chuyển động | **Xem triệu hồi** có 19 đoạn từ ván thật. Màn triệu hồi dùng chính mặt bài hoặc tranh 2D. Bàn cùng [tám linh thú và bốn bệ theo sân](docs/rust/LINH-THU.md) là 3D. |
-| Xem cảnh thắng sáu mảnh | **Xem triệu hồi → Xem Phá Phong Ấn**. Từ **Clip X1 của bạn**, bạn có thể [đánh dấu khung va chạm trong MP4 của mình](docs/rust/CLIP-X1.md). |
+| Xem cảnh thắng sáu phần | **Xem triệu hồi → Xem Phá Đảo**. Từ **Clip X1 của bạn**, bạn có thể [đánh dấu khung va chạm trong MP4 của mình](docs/rust/CLIP-X1.md). |
 | Đấu với bạn | [Tạo phòng hoặc vào phòng qua mạng riêng](docs/rust/LAN.md). Mỗi người chọn một bộ, một linh thú và nửa sân của mình. |
 | Đối chiếu ảnh meme | Mở **Doi-chieu-meme.html** cạnh game. Tra mã, tìm tên meme, xem bản in và xuất góp ý cho nhiều lá trong một tệp. [Cách đọc hồ sơ](docs/rust/NGUON-MEME.md). |
 | Soạn lá độc lập | [Meme Duel Studio](studio/README.md) chạy ngoại tuyến. Chọn một mẫu, thử hiệu ứng, so hai bản bằng máy rồi xuất đề xuất chờ duyệt. |
 | Góp lá, đổi hiệu ứng, cân bằng | Đọc [quy trình đề xuất](CONTRIBUTING.md) và [kết quả 35 bộ](docs/rust/CAN-BANG.md). Ý tưởng cộng đồng được thử riêng trước khi nhà phát triển chốt thông số. |
 | Làm giao diện web | Xem [bản thử TypeScript](design/) hoặc chạy `npx vite design` sau `npm ci`. Bản web và bản Windows có luật, dữ liệu lưu và tình trạng mạng riêng. |
 
-**Nhánh `main`** có **929 lá đang chơi**, gồm 511 quái, 276 phép và 142 bẫy. Bốn mã tạm rút vẫn giữ trong [kho 933 hồ sơ](arena/data/meme-review.json) để tra cứu và đọc lại ván cũ. [Ảnh hưởng của lần thay bộ](docs/rust/CAN-BANG-TAM-RUT.md) đã được đo trên 30.720 cặp ván. Có 35 bộ mẫu, [4 bộ đủ ảnh đã đối chiếu](docs/rust/BON-BO.md), 8 tập truyện và 3 độ khó. Trong **Kho bài**, gõ tên meme hoặc mã lá rồi mở **Gốc meme** để xem nguồn. Có thể đấu với máy hoặc thử LAN. Đã thử hai tiến trình Windows và ghép máy chủ Linux trong WSL với bản chơi Windows trên cùng máy. Chưa xác nhận trên hai máy vật lý. Một số lá chờ đúng ảnh, vẫn xem được luật và sử dụng được trong trận.
+**Nhánh `main`** có **929 lá đang chơi**, gồm 511 meme, 276 phép và 142 bẫy. Bốn mã tạm rút vẫn giữ trong [kho 933 hồ sơ](arena/data/meme-review.json) để tra cứu và đọc lại ván cũ. [Ảnh hưởng của lần thay bộ](docs/rust/CAN-BANG-TAM-RUT.md) đã được đo trên 30.720 cặp ván. Có 35 bộ mẫu, [4 bộ đủ ảnh đã đối chiếu](docs/rust/BON-BO.md), 8 tập truyện và 3 độ khó. Trong **Kho bài**, gõ tên meme hoặc mã lá rồi mở **Gốc meme** để xem nguồn. Có thể đấu với máy hoặc thử LAN. Đã thử hai tiến trình Windows và ghép máy chủ Linux trong WSL với bản chơi Windows trên cùng máy. Chưa xác nhận trên hai máy vật lý. Một số lá chờ đúng ảnh, vẫn xem được luật và sử dụng được trong trận.
 
-Xem [bảng đối chiếu 35 bộ](docs/rust/DOI-CHIEU-BOT.md) để biết mỗi mức máy chơi tốt với bộ nào và cách một lá hỗ trợ thay đổi tỉ lệ gom đủ sáu mảnh. Dùng `node scripts/arena/balance-book.mjs` rồi mở `arena/out/guide/Can-bang.html` để lọc từng đối thủ mà không cần dựng game.
+Xem [bảng đối chiếu 35 bộ](docs/rust/DOI-CHIEU-BOT.md) để biết mỗi mức máy chơi tốt với bộ nào và cách một lá hỗ trợ thay đổi tỉ lệ gom đủ sáu phần. Dùng `node scripts/arena/balance-book.mjs` rồi mở `arena/out/guide/Can-bang.html` để lọc từng đối thủ mà không cần dựng game.
 
-### Nhận đúng sáu mảnh
+### Nhận đúng sáu phần
 
-Gõ **Kẻ Nhảy Múa** hoặc **Vũ Công Người Brazil** để thấy X1–X6. Đây là cùng sáu lá. Gõ **Ricardo Milos** để xem thêm lá Trang Bị US18. Chỉ sáu mã X, tính trên tay và ngửa trên sân của bạn, mới [hợp thành Phong Ấn](docs/rust/PHONG-AN.md). Lá úp, bản trùng và US18 không cộng thêm mảnh.
+Gõ **Kẻ Nhảy Múa** hoặc **Vũ Công Người Brazil** để thấy X1–X6. Đây là cùng sáu lá. Gõ **Ricardo Milos** để xem thêm lá Phép Đạo Cụ US18. Chỉ sáu mã X, tính trên tay và ngửa trên sân của bạn, mới [hợp thành Phá Đảo](docs/rust/PHONG-AN.md). Lá úp, bản trùng và US18 không cộng thêm phần.
 
 **Đã khớp** trong kho có 701 lá đã xác nhận cả meme và ảnh. 133 lá đang chờ đúng tư liệu. Bạn có thể [gửi một ZIP theo số](docs/rust/NHAN-ANH.md), kèm nguồn và mốc của clip nếu có. Hãy giữ nguyên hình gốc khi góp ảnh.
 
@@ -71,7 +71,7 @@ npx playwright install chromium
 .\arena\out\Windows\MemeDuel.exe
 ```
 
-Nếu Unity nằm ngoài thư mục Hub mặc định, truyền `-Unity 'đường-dẫn-tới-Unity.exe'`. Dùng `-StageOnly` để tạo DLL, bản in và dữ liệu Unity mà chưa mở Editor. `arena/out/Windows/Choi-ngay.html` là hướng dẫn đi kèm. Để chuyển máy, chạy `.\scripts\arena\build.ps1 -ReleaseZip`. Lệnh này dựng vào một thư mục phát hành mới, kiểm nội dung rồi tạo `arena/out/Meme-Duel-Windows.zip`. Giải nén toàn bộ gói trên mỗi máy. Vào **Đấu với bạn** và kiểm tra hai bên có cùng mã **BẢN** trước khi tạo phòng. [Cách kiểm tra trên hai máy](docs/rust/LAN.md).
+Nếu Unity nằm ngoài thư mục Hub mặc định, truyền `-Unity 'đường-dẫn-tới-Unity.exe'`. Dùng `-StageOnly` để tạo DLL, bản in và dữ liệu Unity mà chưa mở Editor. `arena/out/Windows/Choi-ngay.html` là hướng dẫn đi kèm. Để chuyển máy, chạy `.\scripts\arena\build.ps1 -ReleaseZip`. Lệnh này dựng vào một thư mục phát hành mới, kiểm nội dung rồi tạo `arena/out/Meme-Duel-Windows.zip`. Máy dựng cần có [clip gốc của các lá Meme GIF đã được phép dùng](docs/rust/HAI-TOC-MEME.md#ảnh-động-khi-triệu-hồi). Giải nén toàn bộ gói trên mỗi máy. Vào **Đấu với bạn** và kiểm tra hai bên có cùng mã **BẢN** trước khi tạo phòng. [Cách kiểm tra trên hai máy](docs/rust/LAN.md).
 
 ## Tìm đúng phần cần sửa
 

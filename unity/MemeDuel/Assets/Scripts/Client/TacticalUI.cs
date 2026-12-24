@@ -35,38 +35,85 @@ namespace MemeDuel
         void ChainCounter()
         {
             int n=Board.chain.Length;
+            // One link is already on the table, and the reply panel has its own way into a longer chain.
+            if(Duelling&&(n==1||DrawerOpen&&!DrawerFolded&&!choosingTarget))return;
             var link=Board.chain[n-1];
-            var area=R(304,75,289,48);
+            var area=RecentArea;
             Border(area,Panel,OwnerInk(link.side),9);
-            Text(R(area.x+11,area.y+1,239,21),DuelLanguage.Exact("Xem chuỗi")+"  #"+n,16,OwnerText(link.side),Face.Bold,TextAnchor.MiddleLeft,false,11,true);
-            SummaryText(R(area.x+11,area.y+21,243,25),db.Name(link.id),16,Ivory,Face.Bold,14);
+            Text(R(area.x+11,area.y+1,area.width-50,21),DuelLanguage.Exact("Xem chuỗi")+"  #"+n,16,OwnerText(link.side),Face.Bold,TextAnchor.MiddleLeft,false,11,true);
+            SummaryText(R(area.x+11,area.y+21,area.width-46,25),db.Name(link.id),16,Ivory,Face.Bold,14);
             Chevron(new Vector2(area.xMax-19,area.center.y),1,OwnerInk(link.side),6);
             if(Hit(area,"Xem chuỗi"))OpenChain();
-            DrawThreat();
+        }
+        // Right of the deck. It keeps its place over a chain, a strike and a summon.
+        static readonly Rect ReplayBar=R(1376,764,208,120);
+        bool ReplayDone=>Board.rev>=endStep&&!stage.Busy&&!waitingForSeal;
+        bool StudyChoice=>ChainStudyActive&&Board.rev>=chainStudy.prefix.moves.Length&&!stage.Busy;
+        // The words about a replay stand on the free ground left of the table, above the companion.
+        // Above the own companion's head, as wide as the card reader.
+        static readonly Rect ReplaySide=R(16,88,228,308);
+        bool ReplayWon=>ReplayDone&&Board.Over;
+        bool ReplayNote=>FromAlbum||StudyChoice||ReplayWon;
+        string ReplayName=>(runAt>=0?runAt+1+" / "+clipOrder.Length+"  •  ":"")+DuelLanguage.Display(
+            ChainStudyActive?"Cùng tình huống, hai kết quả":FromAlbum?db.Name(exampleId):archivePick<reel.clips.Length?reel.clips[archivePick].label:probeName??"Ván gần nhất");
+        bool ReplayKey(Rect r,string key,Color tone,bool words=false)
+        {
+            Place(r,key);
+            bool hot=Hot(r);
+            Border(r,hot?C(0x2b3769):Card,hot?Ivory:tone,4,2);
+            if(words)Label(r,key,14,Ivory);
+            else if(hot){
+                var tip=R(ReplayBar.x,ReplayBar.y-40,136,32);
+                Pane(tip);Mid(Inset(tip,4),key,16,Ivory,Face.Bold,11);
+            }
+            return Hit(r,key);
+        }
+        void Transport()
+        {
+            var r=ReplayBar;
+            bool done=ReplayDone,scene=stage.FullOverlay||stage.Spotlight;
+            Pane(r);
+            float y=r.y+8,at=(Board.rev-clipStart)/Mathf.Max(1f,endStep-clipStart);
+            Box(R(r.x+8,r.y+112,192,3),Thin);Box(R(r.x+8,r.y+112,192*at,3),Mint);
+            if(Arrow(R(r.x+8,y,40,48),-1,Board.rev>clipStart)){Step(-1);return;}
+            var play=R(r.x+56,y,40,48);
+            bool again=done&&!NextScene;
+            if(ReplayKey(play,again?"Xem lại":playingReplay?"Tạm dừng":"Phát",Mint)){ToggleReview();return;}
+            float cx=play.center.x,cy=play.center.y;
+            if(!again&&playingReplay){Box(R(cx-8,cy-9,6,18),Ivory,1);Box(R(cx+2,cy-9,6,18),Ivory,1);}
+            else{
+                // Forward to play, back to the start to see it again.
+                float d=again?-1:1;
+                if(again)Box(R(cx-11,cy-9,4,18),Ivory,1);
+                for(int k=0;k<9;k++)Box(R(cx+d*(k*1.7f-6)-(d<0?1.7f:0),cy-9+k,1.8f,18-2*k),Ivory);
+            }
+            if(Arrow(R(r.x+104,y,40,48),1,!done)){Step(1);return;}
+            if(Button(R(r.x+152,y,48,48),RateLabel(),null,true,15))NextRate();
+            y+=56;
+            Mid(R(r.x+8,y,56,44),(Board.rev-clipStart)+" / "+(endStep-clipStart),20,Pale,Face.Count,12);
+            // The last key does what Esc does.
+            string leave=scene?"Bỏ qua   [Esc]":ChainStudyActive?"Quay lại":FromAlbum?"Về chi tiết lá":fromClipRoom?"Căn lại clip X1":"Khoảnh khắc khác";
+            if(!ReplayKey(R(r.x+72,y,128,44),leave,scene?Ivory:Thin,true))return;
+            if(scene){stage.CancelScene();replayFrozen=false;}else ExitReview();
         }
         void ReplayControls()
         {
-            if(ChainStudyActive&&Board.rev>=chainStudy.prefix.moves.Length&&!stage.Busy){ChainStudyControls();return;}
-            bool done=Board.rev>=endStep&&!stage.Busy&&!waitingForSeal;
-            string name=ChainStudyActive?"Cùng một tình huống, hai kết quả":FromAlbum?db.Name(exampleId):archivePick<reel.clips.Length?reel.clips[archivePick].label:probeName??"Ván gần nhất";
-            Border(R(25,151,267,343),Panel,Thin,14);
-            Text(R(45,172,133,32),FromAlbum?"VÍ DỤ":runAt>=0?"CẢNH "+(runAt+1)+" / "+clipOrder.Length:"PHÁT LẠI",15,Mint,Face.Bold);
-            if(Button(R(191,166,79,37),RateLabel(),null,true,15))NextRate();
-            Text(R(45,210,223,86),name,25,Ivory,Face.Smash,TextAnchor.UpperLeft,true,17);
-            Mid(R(43,289,232,40),FromAlbum?(Board.rev-clipStart)+"  /  "+(endStep-clipStart):Board.rev+"  /  "+endStep,25,Pale,Face.Number);
-            Box(R(48,332,216,4),Thin);
-            Box(R(48,332,216*(Board.rev-clipStart)/Mathf.Max(1f,endStep-clipStart),4),Mint);
-            if(Arrow(R(43,357,46,46),-1,Board.rev>clipStart)){Step(-1);return;}
-            if(Arrow(R(229,357,46,46),1,!done)){Step(1);return;}
-            if(Button(R(98,357,122,46),done&&!NextScene?"Xem lại":playingReplay?"Tạm dừng":"Phát",Mint,true,15)){
-                ToggleReview();return;
-            }
-            if(Button(R(42,422,233,48),ChainStudyActive?"Quay lại":FromAlbum?"Về chi tiết lá":fromClipRoom?"Căn lại clip X1":"Khoảnh khắc khác",null,true,15)){ExitReview();return;}
-            if(FromAlbum&&!stage.Striking)ExamplePanel();
-            if(done&&Board.Over){
-                Border(R(456,309,688,137),Panel,Sun,15);
-                Mid(R(470,322,660,57),Board.winner<0?"Hòa":(Board.winner==0?match.home:match.away)+" thắng",29,Sun,Face.Smash,16);
-                Mid(R(475,381,650,44),VictoryLabel(Board),18,Ivory,Face.Bold,12);
+            float hud=HudAlpha;
+            HudAlpha*=1-stage.BandOpacity;
+            StoneSeal(SealArea,C(0xb99a62),false);
+            HudAlpha=hud;
+            var shown=Board;
+            Transport();
+            if(!isReview||Board!=shown)return;
+            if(StudyChoice)ChainStudyControls();
+            else if(FromAlbum)ExamplePanel();
+            else if(ReplayWon){
+                var r=R(ReplaySide.x,ReplaySide.y,ReplaySide.width,144);
+                Border(r,Panel,Sun,6,2);
+                string victor=Board.winner==0?match.home:match.away;
+                Text(R(r.x+12,r.y+12,r.width-24,72),Board.winner<0?DuelLanguage.Exact("Hòa"):DuelLanguage.Native?DuelLanguage.DeckName(victor)+" thắng":
+                    DuelLanguage.Exact("Thắng")+"  •  "+DuelLanguage.DeckName(victor),24,Sun,Face.Smash,TextAnchor.MiddleLeft,true,14,true);
+                Text(R(r.x+12,r.y+92,r.width-24,40),VictoryLabel(Board),16,Ivory,Face.Bold,TextAnchor.UpperLeft,true,11);
             }
         }
         void SummonCaption()
@@ -78,6 +125,7 @@ namespace MemeDuel
             string rank=card.style=="link"?"LINK "+card.level:card.style=="xyz"?"HẠNG "+card.level:"CẤP "+card.level;
             if(t<1.21f){
                 float p=Mathf.Clamp01(t/.27f);
+                HudAlpha=Mathf.Min(Mathf.Clamp01(t/.2f),Mathf.Clamp01((1.21f-t)/.15f));
                 var rect=R(554,52-(1-p)*45,492,62);
                 Border(rect,Fade,accent,8,2);
                 Mid(rect,("Triệu hồi "+Styles[n]).ToUpperInvariant(),25,accent,Face.Smash);
@@ -88,14 +136,17 @@ namespace MemeDuel
                 if(names.Count>=2 && t<1.07f){
                     string list=string.Join("    +    ",names);
                     float width=Mathf.Clamp(Width(list,20,Face.Bold)+86,336,1412);
+                    HudAlpha=Mathf.Min(Mathf.Clamp01(t/.2f),Mathf.Clamp01((1.07f-t)/.15f));
                     var band=R(800-width*.5f,757,width,58);
                     Box(band,Fade,11);
                     Mid(Inset(band,14),list,20,Ivory,Face.Bold,12);
                 }
+                HudAlpha=1;
             }else if(t<3.07f){
                 float p=Mathf.Min(Mathf.Clamp01((t-1.21f)/.25f),Mathf.Clamp01((3.07f-t)/.21f));
                 float y=704+221*(1-p)*(1-p);
-                float span=Mathf.Clamp(Width(card.Name,42,Face.Smash)+173,635,1012);
+                // In a replay the plate ends before the transport bar.
+                float span=Mathf.Clamp(Width(card.Name,42,Face.Smash)+173,635,isReview?784:1012);
                 float x=800-span*.5f;
                 Box(R(x,y,span,142),C(0x040924,.969f),13);
                 Box(R(x+30,y+1,span-60,4),accent,2);
@@ -107,23 +158,29 @@ namespace MemeDuel
                 string value="ATK "+stage.LiveAttack;
                 if(card.style!="link")value+="      DEF "+stage.LiveGuard;
                 Mid(R(x+16,y+94,span-32,42),value,31,Ivory,Face.Count);
-                var tag=R(41,41,214,42);
-                Box(tag,Fade,8);Diamond(66,62,11,Team(cue.side));
-                Text(R(86,42,160,40),cue.side==0?"BÊN BẠN":"ĐỐI THỦ",16,Ivory,Face.Bold);
+                HudAlpha=p;
+                var tag=R(16,16,216,48);
+                Box(tag,Fade,6);Diamond(40,40,11,Team(cue.side));
+                Text(R(64,16,160,48),cue.side==0?"BÊN BẠN":"ĐỐI THỦ",16,Ivory,Face.Bold);
+                HudAlpha=1;
             }
             CutsceneKeys(accent);
         }
+        // The button that skips crosses over with the round tools it covers. A strike or an ending keeps it.
+        bool SkipStays=>isReview||stage.Finale||stage.Shot.kind=="attack";
         void CutsceneKeys(Color accent)
         {
             if(stage.Responding){
                 int id=stage.PickChainPrint();
                 if(id>=0){Inspect(id);return;}
             }
-            if(isReview){
-                if(Button(R(1296,33,129,42),playingReplay?"Tạm dừng":"Phát",null,true,14))ToggleReview();
-                if(Button(R(1436,33,114,42),RateLabel(),null,true,15))NextRate();
+            if(isReview)Transport();
+            else{
+                HudAlpha=SkipStays?1:stage.CoverOpacity;
+                bool skip=Button(R(1384,812,200,48),"Bỏ qua   [Space]",null,true,14);
+                HudAlpha=1;
+                if(skip)stage.CancelScene();
             }
-            if(Button(R(1358,816,192,46),isReview?"Bỏ qua   [Esc]":"Bỏ qua   [Space]",null,true,14)){stage.CancelScene();replayFrozen=false;}
             Box(R(0,895,1600*stage.BeatProgress,5),accent);
         }
         void ResultView()
@@ -139,8 +196,8 @@ namespace MemeDuel
             bool story=episode>=0;
             if(needsSave&&!string.IsNullOrEmpty(saveIssue)){
                 Text(R(442,429,717,75),saveIssue,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,13);
-                if(Button(R(452,527,696,66),"Thử lưu kết quả",Sun,true,20,true))SaveGame();
-                if(Button(R(452,615,696,57),"Rời không lưu"))Pop(Overlay.Abandon);
+                if(Button(R(452,528,696,64),"Thử lưu kết quả",Sun,true,20,true))SaveGame();
+                if(Button(R(452,608,696,48),"Rời không lưu"))Pop(Overlay.Abandon);
                 return;
             }
             if(story&&Board.winner==0){
@@ -148,13 +205,13 @@ namespace MemeDuel
                 Mid(R(528,422,574,41),"Đã nhận   /   "+Current.prize,21,Sun,Face.Bold,16);
                 Mid(R(524,467,574,38),Board.sides[0].lp+" LP      /      "+Board.sides[1].lp+" LP",25,Pale,Face.Number);
             }
-            if(Button(R(452,527,696,70),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23,true)){
+            if(Button(R(452,528,696,64),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23,true)){
                 if(story)BeginLines(episode,Board.winner==0?1:2);
                 else RestartMatch(!Training);
                 return;
             }
-            if(Button(R(452,616,333,57),"Xem lại ván này")){LoadReplay(match);return;}
-            if(Button(R(806,616,342,57),"Về sảnh"))Home();
+            if(Button(R(452,608,340,48),"Xem lại ván này")){LoadReplay(match);return;}
+            if(Button(R(808,608,340,48),"Về sảnh"))Home();
         }
     }
 }

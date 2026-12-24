@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MemeDuel
@@ -28,14 +29,16 @@ namespace MemeDuel
                 QualitySettings.anisotropicFiltering,QualitySettings.vSyncCount,Application.targetFrameRate);
             var old=JsonUtility.FromJson<Profile>("{\"music\":0.19,\"effects\":0.26,\"skin\":1,\"reduced\":true}");
             ValidateSettings(old,false);
-            Verify(old.master==1&&old.graphicsQuality==2&&old.readerScale==0&&old.reduced&&old.skin==1&&old.music==.19f&&old.effects==.26f,
+            Verify(old.master==1&&old.graphicsQuality==2&&old.readerScale==0&&old.reduced&&!old.stillCards&&old.skin==1&&!old.neon&&old.stand==0&&old.ring==0&&old.music==.19f&&old.effects==.26f,
                 "legacy profile retains audio levels and accessibility");
             old.master=0;ValidateSettings(old,false);
             Verify(old.master==0,"explicit zero survives reload");
             old.master=float.NaN;old.music=float.PositiveInfinity;old.effects=-1;
             old.graphicsQuality=-9;old.windowWidth=int.MaxValue;old.fpsLimit=73;old.readerScale=99;
+            old.skin=StoneArt.Count;old.stand=-1;old.ring=99;old.print=-7;
             ValidateSettings(old,false);
-            Verify(old.master==1&&old.music==.38f&&old.effects==0&&old.graphicsQuality==2&&old.windowWidth==0&&old.fpsLimit==0&&old.readerScale==0,
+            Verify(old.master==1&&old.music==.38f&&old.effects==0&&old.graphicsQuality==2&&old.windowWidth==0&&old.fpsLimit==0&&old.readerScale==0&&
+                old.skin==0&&old.stand==0&&old.ring==0&&old.print==0,
                 "invalid settings fallback");
             Verify(ReaderPointSize(0)==18&&ReaderPointSize(1)==21&&ReaderPointSize(2)==24,"three effect text sizes");
             Verify(WindowLimit(1366,728)*9/16<=664&&WindowLimit(1080,1920)<=1044,"window fits small and portrait monitors");
@@ -112,11 +115,24 @@ namespace MemeDuel
             }
             yield return Press("Nhẹ");
             yield return Press("Rút gọn");
+            // Three rows end in "Tắt". The clips have the first one, the hints the last one.
+            yield return HitPoint(controls.Find(c=>c.label=="Tắt").rect.center,"clips off");
+            Verify(profile.stillCards&&ReadProfile().stillCards&&profile.shake==1&&profile.coach,"saved still cards");
             yield return Press("Tắt");
             foreach(int n in new[]{2,3,1}){
-                yield return Press(FieldName(n));
+                yield return Press(StoneArt.Name(n));
                 Verify(profile.skin==n&&ReadProfile().skin==n,"persist theme "+n);
+                if(n!=2)continue;
+                yield return Press(decorNames[DuelStage.Prints2D]);
+                Verify(ReadProfile().neon&&ReadProfile().skin==0,"a printed field is one of the choices");
             }
+            yield return Press("Trang trí");
+            Verify(page==Place.Field&&overlay==Overlay.None&&decor==DuelStage.Tables,"decorate from the settings");
+            yield return Press("Mộ và vùng loại");yield return TrialStyle(DuelStage.RingName(3),true);
+            yield return Press("Bệ linh thú");yield return TrialStyle(DuelStage.StandName(2),true);
+            yield return Press("Quay lại");
+            Verify(page==Place.Home&&overlay==Overlay.Options&&settingsTab==2,"back to the same settings");
+            Verify(ReadProfile().ring==3&&ReadProfile().stand==2&&ReadProfile().skin==1,"three separate choices");
             yield return Press("Giảm");
             Verify(stage.reduced&&stage.Shake==0&&profile.shake==1&&profile.shortEffects&&!profile.coach&&profile.skin==1&&
                 !controls.Exists(c=>c.label=="Nhẹ"),"reduced motion overrides shake");
@@ -132,7 +148,7 @@ namespace MemeDuel
             yield return Press("Đặt lại mục này");
             yield return Press("Đặt lại");
             saved=ReadProfile();
-            Verify(saved.shake==0&&saved.skin==0&&saved.coach&&!saved.shortEffects&&saved.readerScale==0&&saved.master==.5f&&saved.fpsLimit==120&&
+            Verify(saved.shake==0&&saved.skin==0&&saved.stand==0&&saved.ring==0&&saved.coach&&!saved.stillCards&&!saved.shortEffects&&saved.readerScale==0&&saved.master==.5f&&saved.fpsLimit==120&&
                 saved.home==2&&saved.completed==7&&saved.unlocked==3&&saved.language=="en","tab-only reset");
             yield return Press("Hiển thị");
             yield return Press("Đặt lại mục này");
@@ -144,16 +160,16 @@ namespace MemeDuel
             Verify(profile.master==1&&profile.music==.38f&&profile.effects==.68f&&!profile.muted,"audio defaults");
 
             var measure=new GUIContent();
-            string overflow=null;
+            var overflow=new SortedSet<string>();
             G.Drawn=(source,rendered,area,style)=>{
                 if(G.Block||area.yMin<150||area.yMax>829||string.IsNullOrWhiteSpace(source))return;
                 int sample=settingsTab==2?Array.IndexOf(readerLabels,source):-1;
-                if(sample>=0&&style.fontSize!=ReaderPointSize(sample)&&overflow==null)
-                    overflow=DuelLanguage.Code+" / "+source+" / preview size "+style.fontSize;
+                if(sample>=0&&style.fontSize!=ReaderPointSize(sample))
+                    overflow.Add(DuelLanguage.Code+" / "+source+" / preview size "+style.fontSize);
                 measure.text=rendered;
                 float needed=style.wordWrap?style.CalcHeight(measure,area.width):style.CalcSize(measure).x;
                 float room=style.wordWrap?area.height:area.width;
-                if(needed>room+1.5f&&overflow==null)overflow=DuelLanguage.Code+" / "+source+" / "+rendered;
+                if(needed>room+1.5f)overflow.Add(DuelLanguage.Code+" / "+source+" / "+rendered+" "+needed.ToString("F0")+">"+room.ToString("F0"));
             };
             try{
                 foreach(string code in DuelLanguage.Codes){
@@ -166,14 +182,29 @@ namespace MemeDuel
                     foreach(string tab in new[]{"Âm thanh","Hiển thị","Trận đấu"}){
                         yield return Press(tab);
                         CheckSettingsControls();
-                        Verify(overflow==null,"settings overflow "+overflow);
                     }
                 }
+                Verify(overflow.Count==0,"settings overflow "+string.Join(" | ",overflow));
             }finally{
                 G.Drawn=null;DuelLanguage.Select(profile.language);
             }
             Back();yield return Drawn;
             Verify(overlay==Overlay.None&&page==Place.Home&&!profileDirty,"Esc leaves settings");
+            // A match cannot open the decoration room, so both kinds of table are in this row.
+            int stops=StoneArt.Stops;
+            ChooseField(2,true);StartGame(-1,true);EndDeal();yield return Drawn;
+            Verify(!Stone&&stage.FieldSkin(0)==2,"a match on a printed field");
+            yield return Press("Tạm dừng");yield return Press("Cài đặt");
+            CheckSettingsControls();Snap("settings-in-match");
+            Verify(settingsTab==2&&!controls.Exists(c=>c.label=="Trang trí"),"no way out of a match");
+            yield return Press(StoneArt.Name(1));
+            Verify(Stone&&profile.skin==1&&!ReadProfile().neon,"stone in the middle of a match");
+            yield return NewTable();Snap("stone-in-match");
+            yield return Press(decorNames[DuelStage.Prints2D]);
+            Verify(!Stone&&stage.FieldSkin(0)==2&&ReadProfile().neon&&ReadProfile().skin==2,"back to the printed field of this match");
+            yield return Press(StoneArt.Name(3));yield return NewTable();
+            Verify(Stone&&stage.FieldSkin(0)==3&&Board.rev==0&&StoneArt.Stops==stops,"any table, no move, and no stop to paint");
+            ClosePopup();Home();yield return Drawn;
             Verify(original==(Screen.width,Screen.height,Screen.fullScreenMode,QualitySettings.antiAliasing,
                 QualitySettings.anisotropicFiltering,QualitySettings.vSyncCount,Application.targetFrameRate),"no display changes in QA");
         }

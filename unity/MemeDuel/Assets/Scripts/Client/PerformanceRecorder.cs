@@ -273,6 +273,16 @@ namespace MemeDuel
                 case "attack":return "Clip 12, attack and destruction in the shared zone.";
                 case "home_return":return "Close replay and repaint Home.";
                 case "home_after_replays":return "Final steady Home after the same player session.";
+                case "settle":return "Opening hand, settling before input.";
+                case "hover":return "Pointer over a fan of six cards in both directions.";
+                case "commands":return "Tap on Swole Doge, then hover both command icons.";
+                case "drag":return "Start dragging Swole Doge into the first slot.";
+                case "target":return "Move the preview from slot one to five.";
+                case "drop":return "Release and consider two stances.";
+                case "cancel":return "Use the visible cancel control.";
+                case "phase":return "Open and close the phase selector without a move.";
+                case "wait":return "Brief pause between repetitions.";
+                case "idle":return "Duel with coaching enabled, no input.";
                 default:throw new InvalidOperationException("Unknown performance phase "+name);
             }
         }

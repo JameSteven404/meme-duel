@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -32,12 +33,15 @@ namespace MemeDuel
             OpenMatch(initial,false);
             toastEnd=wait=0;
             Verify(canPlay&&Board.rev==tape.moves.Length,"resume at a decision");
+            if(stage.Cutting)yield return NewTable();
             yield return Drawn;yield return Drawn;
         }
         Vector2 CardPoint(int index)
         {
             int count=Board.sides[0].hand.Length;
-            return new Vector2(HandLayout.Center(0,count,index,isReview).x,828);
+            var at=HandLayout.Center(0,count,index,isReview);
+            // The outer cards of a full hand lie lower.
+            return new Vector2(at.x,Mathf.Max(828,at.y-HandLayout.Height(0)*.5f+20));
         }
         IEnumerator ClickHand(int position)
         {
@@ -123,10 +127,12 @@ namespace MemeDuel
             var back=Control("Quay lại");
             yield return Press("Quay lại");
             Verify(overlay==Overlay.Materials&&requiredCards==(1UL<<keep)&&Board.rev==5,"inspect without losing selection");
-            Verify(controls.Exists(c=>c.label==PaymentLabel()&&c.rect.Contains(back)),"reader back overlaps tribute confirmation");
-            yield return RepeatedClick(back);
-            Verify(overlay==Overlay.Materials&&PaymentComplete&&requiredCards==(1UL<<keep)&&Board.rev==5,
-                "closing the reader twice cannot pay the selected tribute");
+            // The way back stands under the words of the card, so the second click can land on a tribute or on the payment.
+            foreach(var second in new[]{back,Control(PaymentLabel())}){
+                yield return RepeatedClick(second);
+                Verify(overlay==Overlay.Materials&&PaymentComplete&&requiredCards==(1UL<<keep)&&Board.rev==5,
+                    "closing the reader twice cannot pay the selected tribute at "+second);
+            }
             var selectedTile=Control(CostSite(keep));
             yield return Press(CostSite(keep));
             VerifyUnpaid(5);
@@ -157,6 +163,19 @@ namespace MemeDuel
             yield return PayByCard(pairAction);
             Verify(Board.rev==3&&match.tape.moves[2].Equals(pair),"confirmed both chosen sacrifices exactly once");
         }
+        // The lit reply, then its way when the card has several.
+        IEnumerator Answer()
+        {
+            int action=activations[reply].action;
+            yield return Press(VerbLabel(action));
+            if(ChainOpen&&HasCommands)yield return Press(CommandKey(action));
+        }
+        // A target is pressed where it lies. Only materials under a card have a list.
+        IEnumerator PressTarget(int action)
+        {
+            if(TargetList)yield return Press(TargetText(action));
+            else yield return HitPoint(DropBounds(action).center,TargetText(action));
+        }
         IEnumerator RepeatedClick(Vector2 at)
         {
             probeRepeat=true;
@@ -169,11 +188,11 @@ namespace MemeDuel
             var tape=guide.prefix;
             yield return InPosition(tape,1);
             var pass=controls.Find(c=>c.label=="Không đáp trả").rect;
-            yield return Press("chain/details");
+            yield return Press("Xem chuỗi");
             var back=controls.Find(c=>c.label=="Về bàn đấu").rect;
-            var shared=new Vector2(pass.center.x,(pass.yMin+back.yMax)*.5f);
-            Verify(Board.chain.Length==3&&back.Contains(shared)&&pass.Contains(shared),
-                "three-link chain back overlaps the pass button");
+            var shared=back.center;
+            Verify(Board.chain.Length==3&&!back.Overlaps(pass),
+                "closing a three-link chain cannot land on the pass button");
             yield return HitPoint(shared,"Về bàn đấu");
             yield return RepeatedClick(shared);
             Verify(overlay==Overlay.None&&Board.rev==tape.moves.Length&&Board.chain.Length==3&&
@@ -186,22 +205,24 @@ namespace MemeDuel
             Verify(ChainOpen&&choice>=0&&Board.sides[0].lp==8000,"Y U NO is available before replying");
             string key="ready/"+choice;
             var position=Control(key);
-            yield return Press(key);
-            int action=picked;
-            Verify(HasCommands&&CommandNote(action)=="Trả 600 LP"&&Board.sides[0].lp==8000,
+            if(activations.Count>1)yield return Press(key);
+            int action=activations[choice].action;
+            Verify(reply==choice&&CommandPrice(action)=="Trả 600 LP"&&Board.sides[0].lp==8000,
                 "the price is visible before confirming Y U NO");
             probeRepeat=true;
             yield return DragEvent(CardPointer.Press,position);
             probeRepeat=false;
-            Verify(carry==null&&picked==action&&Board.rev==start&&Board.sides[0].lp==8000,
+            Verify(carry==null&&reply==choice&&Board.rev==start&&Board.sides[0].lp==8000,
                 "the repeated click cannot spend LP");
             G.Probe=noPointer;
             yield return Drawn;
             Snap("reply-price");
-            yield return Press(CommandKey(action),1);
+            yield return Answer();
             Verify(Board.rev==start+1&&match.tape.moves[start].Equals(deny)&&Board.sides[0].lp==7400,
                 "an explicit reply spends exactly 600 LP once");
         }
+        bool PassInTray=>controls.Exists(c=>c.label=="Không đáp trả"&&
+            Drawer.Contains(c.rect.min)&&Drawer.Contains(c.rect.max));
         IEnumerator PeekLink(int number)
         {
             yield return Press("Mắt xích "+number);
@@ -225,7 +246,9 @@ namespace MemeDuel
             for(int seat=0;seat<2;seat++){
                 var meter=LifeFrame(seat);
                 var point=stage.DefendedUI(seat);
-                Verify(Math.Abs(point.x-meter.center.x)<26&&point.y>meter.yMax+68&&point.y<meter.yMax+148,"life gauge above companion "+seat);
+                float gap=seat==0?meter.y-point.y:point.y-meter.yMax;
+                Debug.Log("Seat "+seat+" point "+point+" gauge "+meter+" gap "+gap);
+                Verify(point.x>meter.xMin-40&&point.x<meter.xMax-40&&gap>68&&gap<(seat==0?330:330),"life gauge beside companion "+seat);
             }
             Snap("aim-companion");
             G.Probe=LifeFrame(1).center;G.ProbeClick=true;
@@ -245,11 +268,147 @@ namespace MemeDuel
             stage.podiums[1].gameObject.SetActive(false);
             try{
                 var fallback=stage.DefendedUI(1);
-                Verify(Mathf.Abs(fallback.x-800)<1&&fallback.y<120,"seat without companion");
+                Verify(Mathf.Abs(fallback.x-800)<1&&fallback.y<48,"seat without companion");
             }finally{stage.podiums[1].gameObject.SetActive(true);}
+        }
+        // Commands, refusals and the phase seal now sit on or beside the field.
+        // A press there must never reach the card or the next phase underneath.
+        IEnumerator LayoutTest()
+        {
+            yield return Scenario("cs","one-piece",11170,1,4);
+            for(int i=1;i<=Board.sides[0].hand.Length;i++){
+                yield return ClickHand(i);
+                if(!HasCommands)continue;
+                var strip=CommandArea;
+                Verify(strip.xMin>=311.5f&&strip.xMax<=1288.5f&&!strip.Overlaps(ChosenCard),"commands beside hand "+i);
+            }
+            yield return ClickHand(5);
+            var command=Control(CommandKey(picked));
+            yield return HitPoint(command,"command with a target");
+            Verify(choosingTarget&&Board.rev==4,"command opens the target choice");
+            toastEnd=0;
+            yield return RepeatedClick(command);
+            Verify(choosingTarget&&Board.rev==4&&!HasToast,"a double click on a command cannot choose its target");
+            StopTargeting();GUIReset();yield return Drawn;
+            yield return Press("Khu loại");
+            Verify(overlay==Overlay.Pile&&pileZone==Zone.Out&&pileSide==0,"own banished pile");
+            yield return Press("Quay lại");
+            yield return Press("Gợi ý nước đi   [H]");
+            Verify(isHint&&(CardHint||PhaseHint)&&Verb("end")>=0,"a hint while the turn can end");
+            Back();yield return Drawn;
+            Verify(!isHint&&!PhaseMenu&&Board.rev==4,"hint closed");
+            Verify(Verb("battle")>=0,"battle can start");
+            // The first press opens the choice, so a double click on the disc never leaves the phase.
+            yield return HitPoint(Seal,"phase disc");
+            Verify(PhaseMenu&&Board.phase=="main","the disc only opens the choice");
+            yield return RepeatedClick(Seal);
+            Verify(Board.phase=="main"&&Board.rev==4,"a double click on the disc cannot leave the phase");
+            phaseMenu=null;yield return Drawn;
+            yield return HitPoint(Seal,"phase disc");
+            var way=Control("Vào giao tranh");
+            yield return Press("Vào giao tranh");
+            Verify(Board.phase=="battle","the choice starts the battle phase");
+            stage.CancelScene();yield return Drawn;
+            Verify(NextPhase()>=0&&canPlay,"the disc is ready again");
+            G.Probe=way;G.ProbeClick=probeRepeat=true;yield return Drawn;
+            probeRepeat=G.ProbeClick=false;G.Probe=noPointer;yield return Drawn;
+            Verify(Board.phase=="battle"&&!PhaseMenu,"a double click on the choice cannot skip the battle phase");
+            yield return ClickHand(1);
+            Verify(!HasCommands,"hand is closed during battle");
+            bool told=false;
+            G.Drawn=(source,_,_,_)=>told|=source==Unavailable();
+            yield return Drawn;yield return Drawn;
+            G.Drawn=null;
+            Verify(told,"say why the card stays closed");
+            Snap("refusal");
+            GUIReset();yield return Drawn;
+        }
+        // The pass button promises a loss. Let real attacks through and compare.
+        void PassPromises()
+        {
+            int kept=0,fallen=0,hurt=0,silent=0,last=0,trade=0,doomed=0,shields=0;
+            Board near=null;
+            Packet LetThrough(Board b,int pass,string at)
+            {
+                bool told=Foresee(b,out int loss,out bool falls,out bool defeat);
+                if(b.chain[0].to>=0)near??=b;
+                int to=b.chain[0].to,from=b.chain[0].from,lp=b.sides[0].lp;
+                var hit=b.sides[1].units[from];
+                bool shield=to>=0&&b.sides[0].units[to].shield;
+                var after=Engine.Play(b.rev,pass);
+                int lost=0,gone=0,popped=0;bool died=false;
+                foreach(var c in after.state.cues){
+                    if(c.side!=0){died|=c.kind=="break"&&c.slot==from;continue;}
+                    if(c.kind=="damage")lost+=c.n;
+                    if(c.kind=="break")gone++;
+                    if(c.kind=="shield"&&c.id>=0)popped++;
+                }
+                if(died&&!hit.muted&&db.cards[hit.id].skill=="Last")last++;
+                if(died&&!hit.muted&&db.cards[hit.id].skill=="Trade")trade++;
+                if(!told){silent++;return after;}
+                // Every card and every point counts, wherever it was lost.
+                Verify(lost==Math.Min(lp,loss)&&gone==(falls&&!shield?1:0)&&popped==(falls&&shield?1:0),
+                    "pass promise "+at+": "+loss+" "+falls+", happened "+lost+" "+gone+" "+popped);
+                Verify(defeat==(after.state.winner==1),"promised defeat "+at+": "+defeat+", winner "+after.state.winner);
+                kept++;if(falls)fallen++;if(loss>0)hurt++;if(defeat)doomed++;shields+=popped;
+                return after;
+            }
+            // Both sides close to nothing. No sampled duel gets there, so the numbers are set by hand.
+            bool Doomed(string striker,int power,int value,int theirs,int ours)
+            {
+                var b=JsonUtility.FromJson<Board>(JsonUtility.ToJson(near));
+                var blow=b.chain[0];
+                b.sides[0].lp=ours;b.sides[1].lp=theirs;
+                b.sides[1].units[blow.from]=new Fighter{id=db.Id(striker),atk=power};
+                b.sides[0].units[blow.to]=new Fighter{id=db.Id("TG-01"),atk=value};
+                Foresee(b,out _,out _,out bool defeat);
+                return defeat;
+            }
+            // Decks whose monsters still strike when they fall.
+            var strike=new List<int>();
+            foreach(string skill in new[]{"Last","Trade"})for(int i=0;i<db.decks.Length;i++)
+                if(Array.Exists(db.decks[i].main,code=>db.cards[db.Id(code)].skill==skill))strike.Add(i);
+            for(int game=0;game<24+strike.Count*4;game++){
+                int away=game<24?(game*7+3)%db.decks.Length:strike[game%strike.Count];
+                var p=Engine.Start(db,game%db.decks.Length,away,(uint)(9100+game),game%2,null);
+                for(int n=0;n<260&&!p.state.Over;n++){
+                    var b=p.state;
+                    if(b.actor==0){
+                        int pass=Struck(b)?Array.FindIndex(b.actions,a=>a.verb=="pass"):-1;
+                        p=pass<0?Engine.Play(b.rev,p.hint):LetThrough(b,pass,game+"/"+n);
+                        continue;
+                    }
+                    // The computer never runs into a stronger monster. A person may.
+                    if(b.phase=="battle"&&b.active==1&&b.chain.Length==0){
+                        string saved=null;
+                        for(int i=0;i<b.sides[1].units.Length;i++)for(int j=0;j<b.sides[0].units.Length;j++){
+                            var hit=b.sides[1].units[i];var mine=b.sides[0].units[j];
+                            if(hit.id<0||hit.hidden||hit.muted||hit.guard||hit.used||mine.id<0||mine.hidden||mine.guard||mine.atk<hit.atk||
+                                db.cards[hit.id].skill!="Last"&&db.cards[hit.id].skill!="Trade")continue;
+                            saved??=Engine.Save();
+                            var tape=JsonUtility.FromJson<Tape>(saved);
+                            Array.Resize(ref tape.moves,tape.moves.Length+1);
+                            tape.moves[tape.moves.Length-1]=new Move{verb="attack",from=i,to=j,a=-1,b=-1,via=-1};
+                            Packet rash;
+                            try{rash=Engine.Resume(tape);}catch(Exception e){Debug.Log("Not legal • "+e.Message);continue;}
+                            int pass=rash.state.actor==0&&Struck(rash.state)?Array.FindIndex(rash.state.actions,a=>a.verb=="pass"):-1;
+                            if(pass>=0)LetThrough(rash.state,pass,game+"/"+n+" rash "+i+" "+j);
+                        }
+                        if(saved!=null)Engine.Resume(JsonUtility.FromJson<Tape>(saved));
+                    }
+                    p=Engine.Bot(b.rev,1);
+                }
+            }
+            Debug.Log("Pass promises • "+kept+" kept, "+fallen+" cards, "+hurt+" losses, "+doomed+" defeats, "+shields+" shields, "+silent+" not promised, "+last+" and "+trade+" parting strikes");
+            Verify(doomed>0,"at least one promised defeat came true");
+            Verify(!Doomed("CK-02",1500,2000,500,700),"both sides fall when a losing attacker strikes back");
+            Verify(Doomed("CE1-BR1",1600,800,600,800),"a rival healed by the blow outlives the parting strike");
+            Verify(!Doomed("CE1-BR1",1600,800,100,800),"the parting strike still takes a rival with little left");
+            Verify(kept>=30&&fallen>=10&&hurt>=10&&last>0&&trade>0,"enough attacks were let through "+kept+" "+fallen+" "+hurt+" "+last+" "+trade);
         }
         IEnumerator TacticsTest()
         {
+            PassPromises();
             profile.reduced=false;profile.coach=true;
             yield return Scenario("meo","ai-hoi",105,0,0);
             Hint(true);yield return Drawn;
@@ -265,6 +424,7 @@ namespace MemeDuel
             var cast=Board.actions[ground];
             yield return Press(CommandKey(picked));
             Verify(choosingTarget&&Board.rev==4,"choose a field target first");
+            yield return Drawn;
             Snap("ground");
             yield return HitPoint(stage.Bounds(stage.Find(Zone.Ground,1,0)).center,"enemy field spell");
             Verify(Board.rev==5&&match.tape.moves[4].Equals(cast),"field click commits field target");
@@ -280,6 +440,7 @@ namespace MemeDuel
             Snap("revive");yield return Press(revived);
             Verify(Board.rev==5&&match.tape.moves[4].to==1,"grave click commits the selected index");
 
+            yield return LayoutTest();
             yield return TributeTest();
             yield return Scenario("pokemon","vtuber",14094,0,0);
             yield return ClickHand(3);
@@ -323,7 +484,11 @@ namespace MemeDuel
             yield return Press("Quay lại");
             Verify(overlay==Overlay.None&&Board.rev==1,"preview does not act");
             int asUnit=picked;
-            yield return HitPoint(stage.Bounds(stage.Find(Zone.Back,0,2)).center,"paired spell");
+            // The commands stand over this slot, but the space beside a disc still belongs to the card.
+            var paired=stage.Bounds(stage.Find(Zone.Back,0,2));
+            var gapAt=new Vector2(CommandArea.x+12,CommandArea.y+40);
+            Verify(paired.Contains(gapAt),"the commands stand over the paired spell");
+            yield return HitPoint(gapAt,"paired spell");
             Verify(asUnit==picked&&selectedZone==Zone.Back,"transition from ritual to its supporting spell");
             yield return ClickHand(2);
             Verify(asUnit==picked,"back to the same ritual preserves the actual cost");
@@ -370,12 +535,12 @@ namespace MemeDuel
             yield return Press(CommandKey(picked));
             Verify(overlay==Overlay.Materials,"fusion payment is never implicit");
             yield return PayByCard(proposal);
-            if(choosingTarget)yield return Press(TargetText(picked));
+            if(choosingTarget)yield return PressTarget(picked);
             Verify(Board.rev==6&&match.tape.moves[5].Equals(chosen),"committed exact fusion");
 
             yield return Scenario("toang","cs",35,0,14);
-            Verify(controls.Exists(c=>c.label=="Không đáp trả"&&c.rect.height==56&&c.rect.yMin>697&&c.rect.yMax<770),
-                "coached pass remains visible between legal replies and the hint");
+            Verify(PassInTray,
+                "coached pass stays in the tray beside the legal replies");
             Verify(OpeningAction().Contains("Ô chung trái")&&OpeningAction().Contains("Ô quái 3")&&
                 OpeningAction().Contains(db.Name(db.Id("TG-08"))),"attack threat uses public target");
             yield return Press("Tạm dừng");
@@ -386,34 +551,47 @@ namespace MemeDuel
             yield return Drawn;
             Verify(canPlay&&Board.rev==14&&ChainOpen,"quiet mode retains response");
             Snap("reply-quiet");
+            // The longest names still leave the question inside its tray, with both numbers.
+            var blow=Board.chain[0];
+            var hitter=Board.sides[1].units;var struck=Board.sides[0].units;
+            int longest=0,fromId=hitter[blow.from].id,toId=struck[blow.to].id,said=0;
+            for(int k=0;k<db.cards.Length;k++)if(db.cards[k].atk>0&&db.Name(k).Length>db.Name(longest).Length)longest=k;
+            hitter[blow.from].id=struck[blow.to].id=longest;
+            bool inside=true;
+            G.Drawn=(source,_,area,_)=>{
+                if(!source.EndsWith("… "+hitter[blow.from].atk,StringComparison.Ordinal)&&!source.EndsWith("… "+struck[blow.to].atk,StringComparison.Ordinal))return;
+                said++;inside&=area.xMin>=Drawer.xMin&&area.xMax<=Drawer.xMax;
+            };
+            yield return Drawn;yield return Drawn;
+            G.Drawn=null;Snap("reply-long");
+            hitter[blow.from].id=fromId;struck[blow.to].id=toId;
+            Verify(said>=2&&inside,"long names stay inside the reply tray "+said);
             yield return Press("Tạm dừng");
             yield return Press("Giảm chuyển động");
             yield return Press("TIẾP TỤC");
             Verify(!stage.reduced&&canPlay&&ChainOpen&&Board.rev==14,"pause toggle preserves reply window");
-            Snap("threat");yield return Press("chain/details");Snap("attack");
+            yield return Press("drawer/fold");yield return Drawn;
+            Verify(!controls.Exists(c=>c.label=="Không đáp trả")&&canPlay&&Board.rev==14,"folding the tray uncovers the hand without passing");
+            Snap("folded");
+            yield return ClickHand(1);
+            Verify(Board.rev==14,"the uncovered hand can be read during a reply");
+            GUIReset();yield return Drawn;
+            yield return Press("drawer/fold");yield return Drawn;
+            Verify(controls.Exists(c=>c.label=="Không đáp trả"),"the tray opens again");
+            Snap("threat");
+            OpenChain();yield return Drawn;Snap("attack");
             yield return PeekLink(1);yield return Press("Về bàn đấu");
             Verify(Board.rev==14&&overlay==Overlay.None,"view only");
-            var readyPosition=Control("ready/0");
-            yield return Press("ready/0");
-            Verify(picked>=0&&Board.actions[picked].verb!="pass"&&Board.rev==14&&
-                CommandArea.Contains(Control(CommandKey(picked))),"selecting a response opens its command without paying");
-            int reply=picked;
-            Verify(CommandNote(reply).Contains(db.Name(db.Id("TG-08")))&&CommandNote(reply).Contains("Ô quái 3"),
+            int reply=activations[0].action;
+            Verify(Board.actions[reply].verb!="pass"&&Drawer.Contains(Control(VerbLabel(reply))),"the reply waits beside the pass button");
+            Verify(CommandNote(reply).Contains(db.Name(db.Id("TG-08")))&&CommandNote(reply).Contains(DuelLanguage.Display("Ô quái 3")),
                 "quick spell names its fixed target before activation");
-            Verify(controls.Exists(c=>c.label==CommandKey(reply)&&c.rect.Contains(readyPosition)),
-                "command now occupies the ready card's old position");
-            probeRepeat=true;
-            yield return DragEvent(CardPointer.Press,readyPosition);
-            probeRepeat=false;
-            Verify(carry==null&&picked==reply&&Board.rev==14&&!choosingTarget&&overlay==Overlay.None,
-                "a double click on the ready card cannot fire the new command");
-            G.Probe=noPointer;
-            yield return Drawn;
+            yield return Press("ready/0");
+            Verify(overlay==Overlay.Inspect&&Board.rev==14,"the only reply card opens for reading, it is not played");
+            yield return Press("Quay lại");
+            Verify(ChainOpen&&Board.rev==14,"response held");
             Snap("answer");
-            yield return Press("Xem chuỗi");
-            yield return Press("Về bàn đấu");
-            Verify(picked>=0&&Board.rev==14,"response held");
-            yield return Press(CommandKey(picked));
+            yield return Answer();
             Verify(Board.rev==15,"commit reply");
 
             yield return PaidReplyTest();
@@ -439,7 +617,7 @@ namespace MemeDuel
             Snap("enemy-ritual");
             yield return Fixture("chain");
             Verify(Board.chain.Length==9&&ResolutionOrder(9)=="#9 → #8 → #7 → … → #1","long chain active");
-            Verify(controls.Exists(c=>c.label=="Không đáp trả"&&c.rect.height==56),"pass stays available for a long chain");
+            Verify(PassInTray,"pass stays available for a long chain");
             Snap("nine-prompt");
             yield return Press("Xem chuỗi");
             Verify(chainPage==0&&controls.Find(c=>c.label=="Mắt xích 9").rect.y<
@@ -491,6 +669,11 @@ namespace MemeDuel
             Verify(Board.sides[0].hand.Length==11,"wide hand");
             for(int i=1;i<=11;i++)yield return ClickHand(i);
             Snap("wide");
+            G.Probe=CardPoint(9);yield return Frames(20);
+            var beside=handPoses[0][9];
+            Verify(cardUnderPointer==Board.sides[0].hand[9]&&!CommandArea.Overlaps(new Rect(beside.at-beside.size*.5f,beside.size)),
+                "a neighbour does not rise under the open commands");
+            Snap("beside");G.Probe=noPointer;
             yield return Press("Kết thúc lượt",1);
             if(overlay==Overlay.EndTurn)yield return Press("Kết thúc lượt");
             yield return WaitForHuman(false);

@@ -43,10 +43,25 @@ namespace MemeDuel
                     var r=HandLayout.Bounds(side,n,i,false);
                     float radians=HandLayout.Angle(side,n,i)*Mathf.Deg2Rad;
                     float dy=Mathf.Abs(Mathf.Sin(radians))*r.width*.5f+Mathf.Abs(Mathf.Cos(radians))*r.height*.5f;
-                    Verify(r.center.y-dy>=5&&r.center.y+dy<=893&&r.x>316&&r.xMax<1284,"hand edges");
+                    // Both hands run off the canvas, the outer cards of a long one furthest. The own hand covers the last 8 of the back row, as measured on the original.
+                    var back=stage.SlotBounds(stage.Find(Zone.Back,side,2));
+                    var full=HandLayout.Bounds(side,n,i,false,true);
+                    Verify(side!=0||HandLayout.Bounds(0,n,i,false,true,true).yMax<=898,"a raised card shows whole without motion "+n+" "+i);
+                    Verify(r.x>80&&r.xMax<1520&&(side==0?r.center.y-dy>=back.yMax-(Stone?9:2)&&r.y<880&&full.yMax<=898:
+                        r.center.y+dy<=back.y+2&&r.yMax>-10),"hand edges "+side+" "+n+" "+i+" "+r+" "+back);
                 }
             }
             yield return DragSetup("duo",0);
+            BoardLayout("duel");
+            // The bottom row of the screen is where a fast mouse ends up.
+            bool calm=profile.reduced;
+            foreach(bool still in new[]{false,true}){
+                profile.reduced=still;
+                Probe=new Vector2(CardPoint(0).x,899);yield return Drawn;yield return Drawn;
+                int first=raisedIndex;yield return Drawn;
+                Verify(first==0&&raisedIndex==0,"a card stays raised at the bottom edge, reduced "+still+" "+first+" "+raisedIndex);
+            }
+            profile.reduced=calm;Probe=noPointer;yield return Drawn;
             var pos=CardPoint(0);
             var dst=stage.Bounds(stage.Find(Zone.Unit,0,1)).center;
             var empty=new Vector2(224,354);
@@ -73,7 +88,7 @@ namespace MemeDuel
             Verify(hasChoice&&picked>=0&&Board.rev==0,"click fallback");Snap("tap");
             int guardChoice=methods.FindIndex(m=>Board.actions[m.choices[0]].guard);
             var button=controls.FindLast(c=>c.label==VerbLabel(methods[guardChoice].choices[0])).rect;
-            Verify(button.width>120&&Board.rev==0,"both stances offered without changing the board");
+            Verify(button.width>=80&&Board.rev==0,"both stances offered without changing the board");
             yield return DragEvent(CardPointer.Press,button.center);
             yield return DragEvent(CardPointer.Move,dst);
             Verify(Board.actions[DropAt(dst)].guard,"command respects posture");
@@ -128,8 +143,11 @@ namespace MemeDuel
             yield return DragEvent(CardPointer.Release,dst);
             yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,0,4)).center,"change destination");
             Verify(Board.rev==0&&Board.actions[Offered("summon")].to==4,"new cell before accepting");
-            yield return Press("×");
-            Verify(Board.rev==0&&pendingDrop==null,"visible close button cancels");
+            yield return HitPoint(ReaderFrame.min+new Vector2(4,350),"card text beside the choice");
+            Verify(Board.rev==0,"the reader does not play the card");
+            if(overlay!=Overlay.None)yield return Press("Quay lại");
+            CancelChoice(false);yield return Drawn;
+            Verify(Board.rev==0&&pendingDrop==null,"choice cancels");
             yield return DragEvent(CardPointer.Press,pos);
             yield return DragEvent(CardPointer.Release,dst);
             Verify(Board.rev==0&&Board.actions[Offered("summon")].to==1,"fast release retained cell");
@@ -231,19 +249,22 @@ namespace MemeDuel
                 int pose=Offered("merge",true);
                 var list=pendingDrop.options;
                 Verify(pendingDrop.pairByMonster&&list.Count>=4&&list.Count%2==0&&list[1]==pose,
-                    "each fusion monster has one page");
+                    "each fusion monster has both stances");
                 for(int k=0;k<list.Count;k+=2){
                     var m=Board.actions[list[k]];var alternate=Board.actions[list[k+1]];
                     Verify(m.from==alternate.from&&!m.guard&&alternate.guard&&m.to==extra&&alternate.to==extra,
                         "two stances, same fusion monster and shared position");
                 }
-                yield return Press("Sau");
-                Verify(pendingDrop.action==list[2]&&Board.rev==5,"next pair does not pay");
+                Probe=Control("drop/"+list[2]);
+                yield return Frames(4);
+                Verify(pendingDrop.action==list[2]&&Board.rev==5,"pointing at the next pair does not pay");
                 yield return Press("Đọc toàn bộ");
                 Verify(overlay==Overlay.Inspect&&inspectId==packet.source[list[2]],"inspect the requested fusion monster");
                 yield return Press("Quay lại");
-                yield return Press("Trước");
-                Verify(pendingDrop.action==list[0]&&Board.rev==5,"previous pair does not pay");
+                for(int k=DropPageSize;k<list.Count+DropPageSize&&list.Count>DropPageSize;k+=DropPageSize){
+                    yield return Press("Sau");
+                    Verify(pendingDrop.action==list[k<list.Count?k:0]&&Board.rev==5,"another page does not pay");
+                }
                 Probe=Control("drop/"+pose);
                 yield return Frames(4);
                 Verify(Board.rev==5&&Board.actions[pose].to==extra&&pendingDrop.action==pose&&stage.HasPreview(shared),

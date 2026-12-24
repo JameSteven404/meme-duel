@@ -63,25 +63,25 @@ namespace MemeDuel
             int total=recorded.Count;
             int pages=Math.Max(1,(total+PerPage-1)/PerPage);
             if(total==0){
-                Border(R(54,210,1492,442),Panel,Thin,16);
-                Picture(R(731,279,138,138),Tile("mark"));
-                Mid(R(183,464,1234,69),"Chưa có ván nào trong tủ",37,Ivory,Face.Smash);
-                Mid(R(147,534,1306,49),"Chơi xong một ván để xem lại từng nước đi ở đây.",20,Pale);
+                Border(R(48,200,1504,552),Panel,Thin,16);
+                Picture(R(731,320,138,138),Tile("mark"));
+                Mid(R(183,496,1234,64),"Chưa có ván nào trong tủ",37,Ivory,Face.Smash);
+                Mid(R(147,560,1306,48),"Chơi xong một ván để xem lại từng nước đi ở đây.",20,Pale);
             }else{
                 for(int i=0;i<PerPage;i++){
                     int n=recordPage*PerPage+i;
                     if(n>=total)break;
                     var m=recorded[n];
-                    var y=210+i*86;
-                    var r=R(54,y,1492,78);
+                    var y=200+i*88;
+                    var r=R(48,y,1504,80);
                     Color tint=m.outcome==0?Mint:m.outcome==1?Rose:Sun;
-                    Border(r,Hot(r)?C(0x1c305b):Panel,Hot(r)?tint:Thin,12);
+                    Border(r,Hot(r)?Lit:Panel,Hot(r)?tint:Thin,12);
                     Box(R(69,y+13,5,52),tint,2);
                     Mid(R(85,y+10,99,57),m.outcome==0?"Thắng":m.outcome==1?"Thua":"Hòa",22,tint,Face.Smash);
                     string when=new DateTime(m.closedUtc,DateTimeKind.Utc).ToLocalTime().ToString("dd/MM   HH:mm");
                     Text(R(206,y+5,198,34),when,17,Ivory,Face.Bold);
                     Text(R(206,y+37,196,33),m.episode>=0?"Câu chuyện  /  "+(m.episode+1):string.IsNullOrEmpty(m.practice)?"Đấu tự do":"Tập mở màn",15,Pale);
-                    Text(R(422,y+6,660,34),m.home+"   /   "+m.away,20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14);
+                    Text(R(422,y+6,660,34),DuelLanguage.DeckName(m.home)+"   /   "+DuelLanguage.DeckName(m.away),20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
                     Text(R(422,y+39,660,29),m.result,15,Pale,Face.Plain,TextAnchor.MiddleLeft,false,12);
                     Right(R(1090,y+7,176,33),m.turns+" lượt",18,Ivory);
                     Right(R(1090,y+37,176,32),m.tape.moves.Length+" nước",15,Pale);
@@ -93,12 +93,12 @@ namespace MemeDuel
                     }
                 }
             }
-            recordPage=G.Page(R(55,760,258,55),recordPage,pages);
-            recordPage=G.Scroll(R(54,210,1492,513),recordPage,pages);
+            recordPage=G.Page(R(48,Foot-56,256,48),recordPage,pages);
+            recordPage=G.Scroll(R(48,200,1504,520),recordPage,pages);
             string note="Giữ "+RecordLimit+" ván gần nhất trên máy. Tủ đầy sẽ thay ván cũ nhất.";
             if(invalidRecords>0)note+=" Có "+invalidRecords+" tệp chưa đọc được.";
-            Text(R(354,745,771,83),note,17,Pale,Face.Plain,TextAnchor.MiddleLeft,true,14);
-            if(Button(R(1146,751,400,64),"Đấu tự do",Mint,true,21,true))GoSetup(OpenVerified);
+            Text(R(336,Foot-72,784,80),note,17,Pale,Face.Plain,TextAnchor.MiddleLeft,true,14);
+            if(Button(R(1152,Foot-64,400,64),"Đấu tự do",total==0?Sun:(Color?)null,true,21,true))GoSetup(OpenVerified);
         }
     }
 }

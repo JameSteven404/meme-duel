@@ -29,7 +29,8 @@ namespace MemeDuel
                 Verify(pendingDrop!=null&&pendingDrop.action==studyAction&&Board.rev==rev&&
                     StudyInstruction().Contains(VerbLabel(studyAction)),"wait for explicit confirmation");
                 if(attempt==0){
-                    yield return Press("×");
+                    yield return DragEvent(CardPointer.Cancel,slot);
+                    G.Probe=noPointer;yield return Drawn;
                     Verify(pendingDrop==null&&Board.rev==rev&&studyPart==StudyPart.Card,"cancel keeps the hand");
                     // The animated card temporarily takes its hand hit box out
                     // of the control list. Wait for the real return to finish.
