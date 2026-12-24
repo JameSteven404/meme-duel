@@ -8,7 +8,7 @@ Từ chuyên môn của đợt này, kèm cách dùng để ra lệnh cho agent:
 
 | Việc | Bên giữ | Tệp |
 | --- | --- | --- |
-| Viết lõi luật mới theo [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7, luật ở [LUAT-DAC-TA.md](LUAT-DAC-TA.md). Xong bước 1–21: luật, 885 lá và 39 bộ ở định dạng mới (`node scripts/arena/effects.mjs`), cầu nối (`"rules":3`), bot tham lam. Unity chưa gọi luật mới. Tiếp theo là bước 22. Lõi cũ chỉ nhận sửa lỗi sập | Claude | `arena/core/src/duel/`, `arena/core/src/bridge.rs`, `scripts/arena/effects.mjs` |
+| Viết lõi luật mới theo [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7, luật ở [LUAT-DAC-TA.md](LUAT-DAC-TA.md). Xong bước 1–22: luật, 885 lá và 39 bộ ở định dạng mới (`node scripts/arena/effects.mjs`), cầu nối (`"rules":3`), ba mức bot. Unity chưa gọi luật mới. Tiếp theo là bước 23. Lõi cũ chỉ nhận sửa lỗi sập | Claude | `arena/core/src/duel/`, `arena/core/src/bridge.rs`, `scripts/arena/effects.mjs` |
 | Hiệu ứng, bậc và hệ cho đợt meme đầu | chưa ai | `arena/data/memes.json` (ảnh đã có), `arena/data/meme-lists/` |
 
 ## Lộ trình

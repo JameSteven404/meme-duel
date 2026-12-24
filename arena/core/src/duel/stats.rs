@@ -1,6 +1,9 @@
 //! Lá nào khớp mô tả nào, hiệu ứng duy trì nào đang sống, và ATK DEF hiện tại. Không lưu gì lên lá: tính khi cần.
 use super::data::*;
 use super::state::*;
+use std::cell::RefCell;
+use std::marker::PhantomData;
+use std::rc::Rc;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Change {
@@ -60,6 +63,20 @@ struct Gift<'a> {
 pub struct Stats {
     pub atk: i32,
     pub def: i32,
+}
+
+/// Các hiệu ứng duy trì còn sống, và các lá đang bị vô hiệu.
+type Lasting = (Vec<(Uid, &'static Effect)>, Vec<Uid>);
+type Cold = Option<(*const State, Option<Rc<Lasting>>)>;
+thread_local! {
+    /// Bàn đang bị `freeze` và kết quả đã tính cho nó. Con trỏ chỉ để so, không bao giờ được đọc.
+    static COLD: RefCell<Cold> = const { RefCell::new(None) };
+}
+pub(super) struct Frozen<'a>(Cold, PhantomData<&'a State>);
+impl Drop for Frozen<'_> {
+    fn drop(&mut self) {
+        COLD.set(self.0.take());
+    }
 }
 
 impl State {
@@ -136,6 +153,11 @@ impl State {
             && !(f.other && src == Some(s.obj.uid))
     }
     fn fits_raw(&self, f: &Filter, u: Uid, me: Seat, src: Option<Uid>, deep: bool) -> bool {
+        // Phần lớn lá nằm sai vùng, loại trước cho nhanh. `matches` vẫn xét lại đủ.
+        let zone = self.c(u).zone;
+        if zone != Zone::Monster && f.at.is_empty() || !f.at.is_empty() && !f.at.contains(&zone) {
+            return false;
+        }
         self.matches(
             f,
             &self.look(u, deep && (f.atk.is_some() || f.level.is_some())),
@@ -305,7 +327,31 @@ impl State {
     }
     /// Thứ tự cố định: ai bị vô hiệu trước, rồi mới tới ai còn ban được gì (NEG-7).
     /// Trả về các hiệu ứng duy trì còn sống, và các lá đang bị vô hiệu.
-    fn lasting(&self) -> (Vec<(Uid, &'static Effect)>, Vec<Uid>) {
+    fn lasting(&self) -> Rc<Lasting> {
+        let me: *const State = self;
+        let old = COLD.with_borrow(|c| match c {
+            Some((s, found)) if *s == me => found.clone(),
+            _ => None,
+        });
+        old.unwrap_or_else(|| {
+            let found = Rc::new(self.find_lasting());
+            COLD.with_borrow_mut(|c| {
+                if let Some((_, slot)) = c.as_mut().filter(|c| c.0 == me) {
+                    *slot = Some(found.clone());
+                }
+            });
+            found
+        })
+    }
+    /// Trong lúc giữ giá trị trả về, bàn này đang bị mượn nên không ai sửa được, vì vậy `lasting` chỉ tính một lần.
+    pub(super) fn freeze(&self) -> Frozen<'_> {
+        let me: *const State = self;
+        let old = COLD.take();
+        let found = old.as_ref().filter(|c| c.0 == me).and_then(|c| c.1.clone());
+        COLD.set(Some((me, found)));
+        Frozen(old, PhantomData)
+    }
+    fn find_lasting(&self) -> Lasting {
         let mut out: Vec<Uid> = self
             .mods
             .iter()
@@ -351,7 +397,8 @@ impl State {
     }
     fn gifts<T>(&self, u: Uid, mut f: impl FnMut(&Self, Gift) -> Option<T>) -> Option<T> {
         let o = self.obj(u);
-        let (live, out) = self.lasting();
+        let found = self.lasting();
+        let (live, out) = &*found;
         for m in self
             .mods
             .iter()
@@ -370,7 +417,7 @@ impl State {
                 return hit;
             }
         }
-        for (src, e) in live {
+        for &(src, e) in live {
             for op in ops(&e.run) {
                 if let Op::Give { to, give, .. } = op {
                     if self.hits(to, src, u) {
@@ -475,9 +522,9 @@ impl State {
                 }
             }
         }
-        let live = self.lasting().0;
+        let live = self.lasting();
         for u in self.uids() {
-            let on = live.iter().any(|(s, _)| *s == u);
+            let on = live.0.iter().any(|(s, _)| *s == u);
             if on != self.c(u).since.is_some() {
                 let now = on.then(|| self.tick());
                 self.m(u).since = now;

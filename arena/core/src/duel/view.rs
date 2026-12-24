@@ -471,3 +471,48 @@ impl Duel {
         }
     }
 }
+
+/// Một ván có thể đang diễn ra theo những gì `seat` biết: lá kín được chia lại bằng `seed`, thay cả xúc xắc.
+/// Hai trạng thái chỉ khác cách xếp lá kín cho ra cùng một ván. Bot biết đối thủ mang những lá nào, không biết lá nào ở đâu.
+pub fn imagine(s: &State, seat: Seat, seed: u64) -> State {
+    let mut w = s.clone();
+    let mut r = Rng(seed);
+    let dark = |u: &Uid| {
+        let c = s.c(*u);
+        !s.public(*u) && (c.ctrl != seat || c.zone == Zone::Deck)
+    };
+    for owner in 0..2 {
+        for extra in [false, true] {
+            let mut spots: Vec<Uid> = s
+                .uids()
+                .filter(|u| s.c(*u).owner == owner && s.row(*u).ty.extra() == extra && dark(u))
+                .collect();
+            let mut prints: Vec<Print> = spots.iter().map(|u| s.c(*u).print).collect();
+            prints.sort_unstable();
+            r.shuffle(&mut prints);
+            // Lá úp trên sân thì ô đứng đã nói lên loại, nên chia trước. Lá úp ở hàng sau thường là bẫy.
+            spots.sort_by_key(|u| !on_field(s.c(*u).zone));
+            for u in spots {
+                let zone = s.c(u).zone;
+                let ty = |p: &Print| s.r.rows[*p as usize].ty;
+                let fits = |p: &Print| match zone {
+                    Zone::Monster => ty(p).class() == Class::Monster,
+                    Zone::Ground => ty(p) == Type::Field,
+                    Zone::Support => {
+                        !matches!(ty(p).class(), Class::Monster) && ty(p) != Type::Field
+                    }
+                    _ => true,
+                };
+                let waits = |p: &Print| ty(p).class() == Class::Trap || ty(p) == Type::Quick;
+                let trap = (zone == Zone::Support).then(|| prints.iter().position(waits));
+                let i = trap.flatten().or_else(|| prints.iter().position(fits));
+                w.m(u).print = prints.remove(i.expect("cách xếp thật luôn vừa"));
+            }
+        }
+    }
+    // Trigger đang chờ của lá kín là điều `seat` chưa biết, và số hiệu ứng của nó không còn khớp lá.
+    w.pending.retain(|p| !dark(&p.src.uid));
+    w.held.retain(|p| !dark(&p.src.uid));
+    w.rng = Rng(r.0);
+    w
+}

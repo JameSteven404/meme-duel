@@ -4,6 +4,7 @@ use super::data::*;
 use super::run::Duel;
 use super::state::*;
 use super::stats::side;
+use super::view::imagine;
 
 const WIN: i32 = 1_000_000;
 /// Giá trị của lá chưa biết là gì, trên tay hay úp trên sân.
@@ -26,10 +27,20 @@ struct Mind<'a> {
     me: Seat,
 }
 
+/// Nhìn trước: số lựa chọn đứng đầu, số thế giới, số lượt chơi thử, và trần số bước cho một quyết định.
+/// Đã dò: nhiều thế giới hay nhiều lựa chọn hơn không thắng thêm, chỉ chậm thêm.
+const TOP: usize = 4;
+const WORLDS: u64 = 4;
+const TURNS: u16 = 2;
+const BUDGET: u32 = 4_000;
+/// Nước khác phải hơn nước của bot Thường chừng này thì mới đổi, vì vài thế giới thì điểm còn may rủi.
+const MARGIN: i32 = 200;
+
 /// Chọn một lựa chọn cho ghế đang được hỏi. Không bao giờ chọn `Back`.
-/// `level` 0 là Mới: cứ bốn câu thì có một câu chọn bừa.
+/// `level` 0 là Mới: cứ bốn câu thì có một câu chọn bừa. 1 là Thường. Từ 2 là Cao thủ: chơi thử tới hết lượt sau.
 pub fn choose(d: &Duel, level: u8) -> Option<usize> {
     let p = d.ask.as_ref()?;
+    let _cold = d.live.freeze();
     let real = |i: &usize| p.opts[*i].act != Act::Back;
     let some: Vec<usize> = (0..p.opts.len()).filter(real).collect();
     // Số câu đã trả lời là điều ai cũng biết, nên ván phát lại vẫn ra cùng nước đi.
@@ -42,8 +53,77 @@ pub fn choose(d: &Duel, level: u8) -> Option<usize> {
         me: p.seat,
     };
     let score = |i: &usize| m.score(p, &p.opts[*i]);
+    if level >= 2 && some.len() > 1 && d.answers.is_empty() {
+        let mut best: Vec<(i32, usize)> = some.iter().map(|i| (score(i), *i)).collect();
+        best.sort_by_key(|(n, i)| (-n, *i));
+        best.truncate(TOP);
+        if best[0].0 < WIN / 2 {
+            return Some(ahead(d, p, &best));
+        }
+    }
     // Bằng điểm thì lấy lựa chọn đứng trước.
     some.into_iter().rev().max_by_key(score)
+}
+/// Chơi thử từng lựa chọn trong vài thế giới có thể xảy ra, cả hai bên đánh như bot Thường.
+fn ahead(d: &Duel, p: &Prompt, best: &[(i32, usize)]) -> usize {
+    let me = p.seat;
+    let mut sums = vec![0i64; best.len()];
+    sums[0] = i64::from(MARGIN) * WORLDS as i64;
+    let mut left = BUDGET;
+    for world in 0..WORLDS {
+        // Hạt giống chỉ dựa vào số câu đã trả lời, không bao giờ vào xúc xắc thật.
+        let seed = (d.moves.len() as u64) << 8 | world;
+        let start = Duel::at(imagine(&d.base, me, seed));
+        let Some(q) = start.ask.as_ref().filter(|q| q.seat == me) else {
+            continue;
+        };
+        let spots: Vec<Option<usize>> = best
+            .iter()
+            .map(|(_, i)| q.opts.iter().position(|o| *o == p.opts[*i]))
+            .collect();
+        let mut got = vec![0i64; best.len()];
+        for (k, at) in spots.iter().enumerate() {
+            let Some(at) = at else { break };
+            let mut t = start.clone();
+            let _ = t.play(*at);
+            while t.ask.is_some() && t.live.turn < start.live.turn + TURNS && t.steps < left {
+                let Some(i) = choose(&t, 1) else { break };
+                let _ = t.play(i);
+            }
+            left = left.saturating_sub(t.steps);
+            got[k] = i64::from(value(&t.live, me));
+        }
+        // Chỉ tính thế giới mà mọi lựa chọn đều được chơi hết, để so công bằng.
+        if left == 0 || spots.contains(&None) {
+            continue;
+        }
+        for (sum, n) in sums.iter_mut().zip(got) {
+            *sum += n;
+        }
+    }
+    let top = (0..best.len()).rev().max_by_key(|k| sums[*k]);
+    best[top.unwrap_or(0)].1
+}
+/// Thế trận đáng bao nhiêu với `me`, trừ đi phần của đối thủ.
+fn value(s: &State, me: Seat) -> i32 {
+    if let Some((winner, _)) = s.over {
+        return match winner {
+            -1 => 0,
+            w if w == me as i8 => WIN,
+            _ => -WIN,
+        };
+    }
+    let side = |seat: Seat| {
+        let m = Mind { s, me: seat };
+        let units: i32 = s.units(seat).map(|u| m.worth(u)).sum();
+        let back = s.uids().filter(|u| {
+            let c = s.c(*u);
+            c.ctrl == seat && matches!(c.zone, Zone::Support | Zone::Ground)
+        });
+        let p = &s.p[seat as usize];
+        units + 500 * back.count() as i32 + 600 * p.hand.len() as i32 + p.lp / 2
+    };
+    side(me) - side(1 - me)
 }
 
 impl Mind<'_> {

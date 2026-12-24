@@ -118,6 +118,7 @@ impl State {
         Ok(())
     }
     fn open_options(&self) -> Vec<Opt> {
+        let _cold = self.freeze();
         let tp = self.active;
         let mut out = self.activations(tp);
         match self.stage {

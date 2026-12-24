@@ -391,6 +391,9 @@ impl State {
         let normal = p.normal > 0 && !self.barred(tp, |n| *n == No::NormalSummon);
         let gap = !self.gaps(tp, Zone::Monster).is_empty();
         let main = self.units(tp).any(|x| self.c(x).slot < 5);
+        // Tính một lần cho cả vòng: phần lớn thời gian chẳng có lệnh cấm nào.
+        let banned = self.barred(tp, |n| matches!(n, No::SpecialSummon(_)));
+        let ready = self.units(tp).filter(|x| self.c(*x).up).count();
         for &u in p.hand.iter().chain(&p.extra) {
             let (row, from) = (self.row(u), self.c(u).zone);
             if row.ty.class() != Class::Monster {
@@ -407,7 +410,10 @@ impl State {
                 out.push(Opt::card(Act::Summon, u));
                 out.push(Opt::card(Act::Set, u));
             }
-            if self.no_special(tp, self.c(u).print, from) {
+            let print = self.c(u).print;
+            if row.summon_once && p.called.contains(&print)
+                || banned && self.no_special(tp, print, from)
+            {
                 continue;
             }
             if let Some(w) = &row.own_way {
@@ -440,7 +446,8 @@ impl State {
                 Type::Link => Act::Link,
                 _ => continue,
             };
-            if !only && self.mix(u).possible(self) {
+            let least: usize = row.needs.iter().map(|p| usize::from(p.n[0])).sum();
+            if !only && least <= ready && self.mix(u).possible(self) {
                 out.push(Opt::card(act, u));
             }
         }

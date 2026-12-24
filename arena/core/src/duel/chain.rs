@@ -523,6 +523,7 @@ impl State {
         self.conds(&e.cond, seat, u, true) && self.payable(&cx, &e.cost)
     }
     pub(super) fn activations(&self, seat: Seat) -> Vec<Opt> {
+        let _cold = self.freeze();
         let mut out = vec![];
         if self.chain.last().is_some_and(|l| {
             l.seat != seat && self.r.rows[l.print as usize].fx[l.effect as usize].no_reply

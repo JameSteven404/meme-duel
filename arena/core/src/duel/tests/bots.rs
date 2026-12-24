@@ -43,17 +43,32 @@ fn bots_finish_every_duel() {
         game(s, [Some(1), Some((s % 2) as u8)]);
     });
 }
+/// Cao thủ phải hơn hẳn Thường. Mỗi hạt giống đánh hai ván đổi ghế, nên bài tốt xấu tự bù.
+#[test]
+fn looking_ahead_beats_the_greedy_bot() {
+    let won = AtomicU64::new(0);
+    let n = 2 * seeds(12, |s| {
+        for me in 0..2 {
+            let mut brains = [Some(1), Some(1)];
+            brains[me] = Some(2);
+            won.fetch_add(u64::from(game(s, brains) == me as i8), Relaxed);
+        }
+    });
+    let won = won.into_inner();
+    println!("Cao thủ thắng {won}/{n} ván gặp Thường");
+    assert!(won * 100 > n * 55, "thắng {won}/{n}");
+}
 /// Đổi lá kín của đối thủ thì nước đi của bot không được đổi.
 #[test]
 fn the_bot_does_not_peek() {
-    for seed in 0..60 {
+    for (seed, level) in (0..60).map(|s| (s, 1)).chain((60..62).map(|s| (s, 2))) {
         let mut r = Rng(seed);
         let two = [family(&mut r), family(&mut r)];
         let mut d = Duel::start(all(), &two, seed, (seed % 2) as Seat, true);
         while let Some(p) = &d.ask {
-            let (me, pick) = (p.seat, choose(&d, 1).unwrap());
+            let (me, pick) = (p.seat, choose(&d, level).unwrap());
             let mut other = d.clone();
-            let s = &mut other.live;
+            let s = &d.live;
             let dark: Vec<Uid> = s
                 .uids()
                 .filter(|u| {
@@ -78,11 +93,13 @@ fn the_bot_does_not_peek() {
                 let mut prints: Vec<Print> = same.iter().map(|u| s.c(*u).print).collect();
                 r.shuffle(&mut prints);
                 for (u, p) in same.iter().zip(prints) {
-                    s.cards[u.0 as usize].print = p;
+                    // Bot Cao thủ chơi thử từ `base`, nên cả hai bản phải đổi như nhau.
+                    other.live.cards[u.0 as usize].print = p;
+                    other.base.cards[u.0 as usize].print = p;
                 }
             }
             assert_eq!(
-                choose(&other, 1),
+                choose(&other, level),
                 Some(pick),
                 "hạt giống {seed}, câu {} {:?} {:?} chuỗi {:?}",
                 d.moves.len(),
