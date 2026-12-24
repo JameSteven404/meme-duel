@@ -5,11 +5,19 @@ use super::stats::side;
 
 /// Việc hiệu ứng chắc chắn sẽ làm khi giải (NEG-12). Lựa chọn lúc giải thì không tính.
 pub fn does(e: &Effect) -> Vec<Does> {
+    acts(e, &e.run)
+}
+fn acts(e: &Effect, run: &[Item]) -> Vec<Does> {
     let mut out = vec![];
     let graves = |f: &Filter| f.at == [Zone::Grave];
-    for op in ops(&e.run) {
+    for op in ops(run) {
         match op {
             Op::Draw(_) => out.push(Does::Draw),
+            // Mặt nào cũng làm thì mới là chắc chắn.
+            Op::Coin { heads, tails } => {
+                let other = acts(e, tails);
+                out.extend(acts(e, heads).into_iter().filter(|d| other.contains(d)));
+            }
             Op::ToHand(Sel::Pick(p)) if p.of.at.contains(&Zone::Deck) => out.push(Does::Search),
             Op::Summon { what, .. } => {
                 out.push(Does::Summon);
@@ -58,7 +66,7 @@ fn fits_damage(e: &Effect, ty: Type, stage: Stage) -> bool {
     };
     let stats = ops(&e.run).any(|o| matches!(o, Op::Give { give, .. } if give.iter().any(changes)));
     let stops = matches!(e.on, Some(On::Activated(_)))
-        && ops(&e.run).any(|o| matches!(o, Op::Negate(What::Activation | What::Effect)));
+        && ops(&e.run).any(|o| matches!(o, Op::Negate(What::Activation)));
     ty == Type::Counter || stops || stats && early || matches!(e.on, Some(On::Fight(..)))
 }
 fn hand_starter(e: &Effect) -> bool {
@@ -201,7 +209,7 @@ impl State {
         if raw.is_empty() {
             return;
         }
-        for u in self.uids() {
+        for u in self.everyone() {
             for (k, e) in self.row(u).fx.iter().enumerate() {
                 if !matches!(e.kind, Kind::Trigger | Kind::Flip) {
                     continue;
@@ -286,6 +294,7 @@ impl State {
         v.retain(|u| {
             let c = self.c(*u);
             !cx.gone.contains(u)
+                // Quái đã thua trận không làm mục tiêu được nữa (DMG-9). Hiệu ứng không chọn mục tiêu thì vẫn diệt, trục xuất được.
                 && c.marked.is_none()
                 && (!p.of.cause || cx.cause.contains(&self.obj(*u)))
                 && (c.ctrl == me
@@ -324,7 +333,8 @@ impl State {
             gone: [&cx.gone[..], gone].concat(),
             ..cx.clone()
         };
-        self.enough_targets(e, &cx) && self.can_items(&e.run, &cx)
+        // Hiệu ứng bắt buộc vẫn kích dù biết trước là không làm được, như rút khi hết bộ bài (TRG-1).
+        self.enough_targets(e, &cx) && (e.must || self.can_items(&e.run, &cx))
     }
     fn payable(&self, cx: &Cx, cost: &[Op]) -> bool {
         let mut gone = vec![];
@@ -476,6 +486,10 @@ impl State {
         if trigger.is_some() && self.stage.damage() && e.damage_step == Some(false) {
             return false;
         }
+        // Chỉ bẫy phản đòn mới đáp được bẫy phản đòn, kể cả với trigger trên tay (SS-2).
+        if speed < 3 && self.chain.last().is_some_and(|l| self.speed_of(l) == 3) {
+            return false;
+        }
         // Một lá phép bẫy chỉ vào chuỗi một lần (SS-9).
         if row.ty.class() != Class::Monster && self.chain.iter().any(|l| l.src == self.obj(u)) {
             return false;
@@ -530,7 +544,7 @@ impl State {
         }) {
             return out; // FET-11
         }
-        for u in self.uids() {
+        for u in self.everyone() {
             let c = self.c(u);
             if c.ctrl != seat
                 || matches!(c.zone, Zone::Deck | Zone::Extra | Zone::Under | Zone::Void)
@@ -796,10 +810,10 @@ impl State {
         }
         self.pending = wait;
         if self.stage == Stage::BattleStep
-            && self
-                .fight
-                .as_ref()
-                .is_some_and(|f| f.over || !self.here(f.from))
+            && self.fight.as_ref().is_some_and(|f| {
+                f.over || !self.here(f.from) || self.has(f.from.uid, |g| *g == Give::NoAttack)
+                // DMG-12
+            })
         {
             self.fight = None;
         }

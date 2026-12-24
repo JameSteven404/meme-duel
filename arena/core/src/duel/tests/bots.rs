@@ -70,7 +70,7 @@ fn the_bot_does_not_peek() {
             let mut other = d.clone();
             let s = &d.live;
             let dark: Vec<Uid> = s
-                .uids()
+                .everyone()
                 .filter(|u| {
                     let c = s.c(*u);
                     let mine = c.ctrl == me && c.zone != Zone::Deck;

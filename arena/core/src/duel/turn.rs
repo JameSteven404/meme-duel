@@ -10,7 +10,7 @@ impl State {
         self.at = 0;
         self.log.clear();
         // Bản cũ của lá đã rời chỗ chỉ cần tới khi không còn gì nhắc tới nó.
-        if self.win == Win::Open {
+        if self.win == Win::Open && self.due.is_empty() {
             self.ghosts.clear();
         }
         let (tp, ntp) = (self.active, 1 - self.active);

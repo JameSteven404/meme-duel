@@ -135,7 +135,7 @@ impl State {
             .collect()
     }
     fn links(&self) -> impl Iterator<Item = Uid> + '_ {
-        self.uids().filter(|u| {
+        self.everyone().filter(|u| {
             self.c(*u).zone == Zone::Monster && self.c(*u).up && self.row(*u).ty == Type::Link
         })
     }
@@ -198,7 +198,7 @@ impl State {
             free.retain(|k| aimed.contains(&place(seat, *k)));
         }
         let holder = |k: u8| {
-            self.uids().find(|x| {
+            self.everyone().find(|x| {
                 self.c(*x).zone == Zone::Monster && self.c(*x).slot == k && !gone.contains(x)
             })
         };

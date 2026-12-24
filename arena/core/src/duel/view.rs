@@ -484,7 +484,7 @@ pub fn imagine(s: &State, seat: Seat, seed: u64) -> State {
     for owner in 0..2 {
         for extra in [false, true] {
             let mut spots: Vec<Uid> = s
-                .uids()
+                .everyone()
                 .filter(|u| s.c(*u).owner == owner && s.row(*u).ty.extra() == extra && dark(u))
                 .collect();
             let mut prints: Vec<Print> = spots.iter().map(|u| s.c(*u).print).collect();

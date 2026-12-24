@@ -35,3 +35,7 @@
 {"code":"MATEL","name":"MATEL","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"trigger","on":{"used":{"this":true,"why":["material"],"how":["link"]}},"do":[{"give":{"to":"partner","give":[{"atk":300}],"until":"turn_end"}}]}]}
 {"code":"FUSV","name":"FUSV","type":"fusion","theme":"T","level":6,"atk":2200,"def":1800,"needs":[{"n":[1,1],"of":{"card":"V3"}},{"n":[1,1],"of":{"effect":true}}]}
 {"code":"FREEZE","name":"FREEZE","type":"trap","theme":"T","fx":[{"kind":"activate","target":[{"of":{"side":"theirs","face":"up"}}],"do":[{"give":{"to":"target","give":["no_attack"],"until":"their_turn_end"}}]}]}
+{"code":"LATER","name":"LATER","type":"quick","theme":"T","fx":[{"kind":"activate","target":[{"of":{}}],"do":[{"banish":"target"},"then",{"later":{"at":"end","run":[{"to_field":"it"}]}}]}]}
+{"code":"COINDRAW","name":"COINDRAW","type":"spell","theme":"T","fx":[{"kind":"activate","do":[{"coin":{"heads":[{"draw":2}],"tails":[{"draw":1},"also",{"gain":100}]}}]}]}
+{"code":"FREEZE2","name":"FREEZE2","type":"trap","theme":"T","fx":[{"kind":"activate","damage_step":true,"target":[{"of":{"side":"theirs","face":"up"}}],"do":[{"give":{"to":"target","give":["no_attack"],"until":"their_turn_end"}}]}]}
+{"code":"XMUTE2","name":"XMUTE2","type":"counter","theme":"T","fx":[{"kind":"activate","on":{"activated":{}},"do":[{"negate":"activation"}]}]}

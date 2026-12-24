@@ -10,6 +10,7 @@ mod limits;
 mod numbers;
 mod oddities;
 mod play;
+mod reviews;
 mod summons;
 mod text;
 mod triggers;

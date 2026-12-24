@@ -15,6 +15,7 @@ impl State {
             .collect();
         let open = |f: &Uid| !self.has(*f, |g| *g == Give::Hidden);
         // Quái "phải bị đánh" thắng mọi lệnh cấm chọn (BAT-15).
+        // shortcut: có nhiều quái như vậy thì người đánh tự chọn; muốn đúng hẳn thì để bên thủ chọn.
         let aims: Vec<Uid> = if lures.is_empty() {
             foes.iter().copied().filter(open).collect()
         } else {
@@ -106,6 +107,7 @@ impl State {
                 || !self.here(f.from)
                 || a.guard
                 || !a.up
+                || self.has(f.from.uid, |g| *g == Give::NoAttack)
                 || f.to
                     .is_some_and(|t| !self.here(t) || self.c(t.uid).ctrl == a.ctrl)
         })
@@ -207,7 +209,7 @@ impl State {
     /// Quái thua trận rời sân ở nhịp cuối.
     fn bury(&mut self) {
         let dead: Vec<Uid> = self
-            .uids()
+            .everyone()
             .filter(|u| self.c(*u).marked.is_some())
             .collect();
         let Some(f) = self.fight.clone() else { return };

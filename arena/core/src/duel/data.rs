@@ -188,7 +188,7 @@ pub enum Give {
     NoAttack,
     Direct,
     Attacks(u8),
-    /// Đối thủ không được chọn quái khác của bạn để đánh.
+    /// Đối thủ phải đánh quái này, khi đánh được.
     Lure,
     /// Không bị chọn để đánh, và không cản đánh trực tiếp.
     Hidden,

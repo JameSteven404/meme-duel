@@ -181,7 +181,7 @@ impl State {
     }
     fn all_raw(&self, f: &Filter, me: Seat, src: Option<Uid>, deep: bool) -> Vec<Uid> {
         let mut v: Vec<Uid> = self
-            .uids()
+            .everyone()
             .filter(|u| self.fits_raw(f, *u, me, src, deep))
             .collect();
         // Thứ tự không được nói gì về thứ tự bộ bài.
@@ -312,7 +312,8 @@ impl State {
         let c = self.c(u);
         c.up && on_field(c.zone)
             && !self.chain.iter().any(|l| {
-                !l.done
+                // Lượt kích hoạt bị vô hiệu thì lá này không bao giờ có hiệu lực (NEG-1).
+                (!l.done || l.no_act)
                     && l.src == self.obj(u)
                     && self.row(u).fx[l.effect as usize].kind == Kind::Activate
             })
@@ -359,7 +360,7 @@ impl State {
             .map(|m| m.to.uid)
             .collect();
         let mut all: Vec<(Uid, &'static Effect)> = vec![];
-        for u in self.uids() {
+        for u in self.everyone() {
             if self.r.lasting(self.c(u).print) && self.working(u) {
                 all.extend(
                     self.row(u)
@@ -381,7 +382,7 @@ impl State {
                 if let Op::Give { to, give, .. } = op {
                     if give.contains(&Give::Negated) && !out.contains(&src) && on(src, e) {
                         out.extend(
-                            self.uids()
+                            self.everyone()
                                 .filter(|u| on_field(self.c(*u).zone) && self.hits(to, src, *u)),
                         );
                     }
@@ -511,7 +512,7 @@ impl State {
 
     /// Dọn sau mỗi lệnh: trang bị mất chỗ bám thì bị phá, lá duy trì nào vừa có hoặc vừa hết tác dụng.
     pub(super) fn settle(&mut self) {
-        for u in self.uids().collect::<Vec<_>>() {
+        for u in self.everyone().collect::<Vec<_>>() {
             let c = self.c(u);
             if self.row(u).ty == Type::Equip && c.zone == Zone::Support && self.working(u) {
                 let holds = c.host.is_some_and(|h| {
@@ -523,7 +524,7 @@ impl State {
             }
         }
         let live = self.lasting();
-        for u in self.uids() {
+        for u in self.everyone() {
             let on = live.0.iter().any(|(s, _)| *s == u);
             if on != self.c(u).since.is_some() {
                 let now = on.then(|| self.tick());
@@ -537,7 +538,7 @@ impl State {
             return Ok(());
         }
         let wins = |seat: Seat| {
-            self.uids().any(|u| {
+            self.everyone().any(|u| {
                 let c = self.c(u);
                 c.ctrl == seat
                     && self.row(u).fx.iter().any(|e| {

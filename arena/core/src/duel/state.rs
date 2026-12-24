@@ -665,7 +665,7 @@ impl State {
     pub fn row(&self, u: Uid) -> &'static Row {
         &self.r.rows[self.c(u).print as usize]
     }
-    pub fn uids(&self) -> impl Iterator<Item = Uid> + use<> {
+    pub fn everyone(&self) -> impl Iterator<Item = Uid> + use<> {
         (0..self.cards.len() as u16).map(Uid)
     }
     pub(super) fn pile(&mut self, seat: Seat, z: Zone) -> Option<&mut Vec<Uid>> {
@@ -680,7 +680,7 @@ impl State {
         })
     }
     pub fn field(&self, seat: Seat) -> impl Iterator<Item = Uid> + '_ {
-        self.uids()
+        self.everyone()
             .filter(move |u| self.c(*u).ctrl == seat && on_field(self.c(*u).zone))
     }
     pub fn units(&self, seat: Seat) -> impl Iterator<Item = Uid> + '_ {
@@ -689,7 +689,7 @@ impl State {
     }
     /// Quái nằm dưới một quái Xyz.
     pub fn under(&self, host: Obj) -> impl Iterator<Item = Uid> + '_ {
-        self.uids()
+        self.everyone()
             .filter(move |u| self.c(*u).zone == Zone::Under && self.c(*u).host == Some(host))
     }
     /// Ô trống trong năm ô chính. Lượt gọi đang treo đã giữ ô của nó (T157).

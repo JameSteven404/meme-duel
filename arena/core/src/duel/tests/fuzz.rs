@@ -57,7 +57,7 @@ fn sound(s: &State, real: usize) {
     }
     let mut slots = std::collections::BTreeSet::new();
     let mut lost = 0;
-    for u in s.uids() {
+    for u in s.everyone() {
         let (c, ty) = (s.c(u), s.row(u).ty);
         match c.zone {
             Zone::Monster | Zone::Support | Zone::Ground => {

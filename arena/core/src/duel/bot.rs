@@ -116,7 +116,7 @@ fn value(s: &State, me: Seat) -> i32 {
     let side = |seat: Seat| {
         let m = Mind { s, me: seat };
         let units: i32 = s.units(seat).map(|u| m.worth(u)).sum();
-        let back = s.uids().filter(|u| {
+        let back = s.everyone().filter(|u| {
             let c = s.c(*u);
             c.ctrl == seat && matches!(c.zone, Zone::Support | Zone::Ground)
         });
@@ -221,7 +221,7 @@ impl Mind<'_> {
             if cx.seat != self.me {
                 // Lá mình không biết thì không được hỏi nó có khớp không: coi như lá nào cũng khớp.
                 v.retain(|u| self.known(*u));
-                v.extend(self.s.uids().filter(|u| {
+                v.extend(self.s.everyone().filter(|u| {
                     let c = self.s.c(*u);
                     f.at.contains(&c.zone) && !self.known(*u) && side(f.side, c.ctrl, cx.seat)
                 }));
