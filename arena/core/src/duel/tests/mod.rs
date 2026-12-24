@@ -6,6 +6,7 @@ mod data;
 mod extras;
 mod fuzz;
 mod hidden;
+mod lessons;
 mod limits;
 mod numbers;
 mod oddities;

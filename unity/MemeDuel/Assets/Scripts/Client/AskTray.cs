@@ -24,7 +24,9 @@ namespace MemeDuel
         int SkippedReply
         {
             get{
-                if(!Fresh||!human||replies==Replies.Always||keepAsk==Board)return -1;
+                if(!Fresh||!human)return -1;
+                if(studying)return packet.auto?packet.hint:-1;
+                if(replies==Replies.Always||keepAsk==Board)return -1;
                 if(FreeTurn)return Picks.Length==1&&Picks[0].act=="go"?0:-1;
                 if(packet.view.ask.kind!="respond")return -1;
                 bool empty=!Array.Exists(Picks,p=>p.act=="activate");
@@ -131,7 +133,7 @@ namespace MemeDuel
             if(!canPlay||n<0||n>=Picks.Length)return;
             if(NetworkMatch){PlayOnline(n);return;}
             try{Answered(n,Engine.Play(Board.rev,n));}
-            catch(InvalidOperationException e){Tell(e.Message);GUIReset();}
+            catch(InvalidOperationException e){Tell(e.Message);GUIReset();studyHinted=null;}
         }
         // The core took the answer: at once on this machine, with its echo in a room.
         void Answered(int n,Packet after,bool film=true)
@@ -151,7 +153,7 @@ namespace MemeDuel
         }
         void Suggest()
         {
-            int n=NetworkMatch?packet.hint:Engine.Hint();
+            int n=NetworkMatch||studying?packet.hint:Engine.Hint();
             if(n<0)return;
             var p=Picks[n];
             GUIReset();

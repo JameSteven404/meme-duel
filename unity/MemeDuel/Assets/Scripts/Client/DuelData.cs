@@ -171,6 +171,9 @@ namespace MemeDuel
         public Board state;
         public int hint;
         public int[] source,via;
+        // Only a lesson: the step now asked for, and whether the hint is an answer the player need not see.
+        public int step;
+        public bool auto;
         // Only a match of the new core has one.
         [NonSerialized] public Position view;
     }

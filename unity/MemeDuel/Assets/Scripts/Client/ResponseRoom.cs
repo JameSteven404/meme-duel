@@ -23,6 +23,12 @@ namespace MemeDuel
 
         static bool SameSpell(Move a,Move b)=>a.via==b.via&&a.reserve==b.reserve;
         int IngredientId(int n)=>n<7?Board.sides[0].units[n].id:Board.sides[0].hand[n-7];
+        static int CountBits(ulong mask)
+        {
+            int n=0;
+            while(mask!=0){mask&=mask-1;n++;}
+            return n;
+        }
         void OpenPayments()
         {
             if(!canPlay||picked<0||methods.Count==0)return;
@@ -36,7 +42,7 @@ namespace MemeDuel
                 int index=list[0];
                 var a=Board.actions[index];
                 all|=a.material;
-                singleMaterial&=StudyCount(a.material)==1;
+                singleMaterial&=CountBits(a.material)==1;
                 if(a.verb=="special"&&a.a>=0)graveCosts.Add(a.a);
                 if(a.via>=0&&compatibleSpells.Add((a.via,a.reserve)))spellCopies.Add(index);
             }
@@ -70,7 +76,7 @@ namespace MemeDuel
                 if(singleMaterial)availableCards|=a.material;
                 if(!compatible)continue;
                 materialOptions.Add(j);availableCards|=a.material;
-                int count=a.verb=="special"?1:StudyCount(a.material);
+                int count=a.verb=="special"?1:CountBits(a.material);
                 min=Math.Min(min,count);max=Math.Max(max,count);
                 if(a.material==requiredCards&&a.a==selectedGrave&&
                    (a.via<0||selectedSpell>=0))exact=j;

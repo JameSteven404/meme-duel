@@ -155,8 +155,8 @@ namespace MemeDuel
         IEnumerator ChainEdges()
         {
             Home();yield return Frames(3);
-            yield return Press("HƯỚNG DẪN CHƠI");yield return Press("Danh sách bài");
-            yield return Press("Nâng cao");yield return Press("Bài 12");yield return Press("Thử đáp trả");
+            yield return Press("HƯỚNG DẪN CHƠI");LeaveStudy(false);yield return Drawn;
+            yield return Press("Nâng cao");yield return Press("Bài 13");yield return Press("Thử đáp trả");
             Verify(ChainStudyActive&&chainStudyFrom==Place.Academy,"academy entry");
             for(int i=0;i<90&&!stage.Responding;i++)yield return Drawn;
             Verify(stage.Attaching&&stage.LinkNow==1,"first beat");

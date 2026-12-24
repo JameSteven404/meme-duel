@@ -227,21 +227,12 @@ namespace MemeDuel
             if(recording)Mark("Học ngay trên bàn");
             yield return Observe("home",35);
             yield return Demonstrate("HƯỚNG DẪN CHƠI");
+            yield return StudyReady();
             yield return Observe("lesson",55);
-            yield return Demonstrate("Chọn Hand 0");
-            yield return Observe("lesson-command",27);
-            yield return Demonstrate("Triệu hồi thường");
-            yield return SettleTable();
-            yield return Observe("lesson-first",43);
-            yield return Demonstrate("BƯỚC TIẾP THEO");
-            yield return Observe("lesson-cheems",51);
-            var to=stage.SlotBounds(stage.Find(Zone.Unit,0,Intended.to)).center;
-            yield return ShowDrag(Control("Chọn Hand "+Intended.from),to);
-            Verify(Offered("special")==studyAction,"guided special from highlighted hand");
-            yield return Observe("lesson-confirm",39);
-            yield return Demonstrate("drop/"+studyAction);
-            yield return SettleTable();
-            yield return Observe("lesson-pair",42);
+            Verify(studying&&isHint,"a lesson opens on the table");
+            for(int step=studyStep;page==Place.Arena&&studyStep==step;){yield return StudyPress(false);yield return StudyReady();}
+            yield return Observe("lesson-next",51);
+            LeaveStudy(false);yield return Drawn;
             yield return Demonstrate("Về sảnh");
             if(recording)Mark("Hai người chọn hai nửa sân");
             yield return Demonstrate("Linh thú");
@@ -267,7 +258,7 @@ namespace MemeDuel
             CheckSlotGeometry();
             yield return Observe("before",35);
             var start=CardPoint(0);
-            to=stage.SlotBounds(stage.Find(Zone.Unit,0,1)).center;
+            var to=stage.SlotBounds(stage.Find(Zone.Unit,0,1)).center;
             yield return ShowDrag(start,to);
             var choice=Offered("summon",true);
             Verify(Board.rev==0&&Board.actions[choice].to==1,"slot 2 reserved");

@@ -1,19 +1,16 @@
 # Học chơi Meme Duel trên Windows
 
-Ở sảnh, bấm **Hướng dẫn chơi** để vào thẳng bàn tập. Lần đầu bạn sẽ học cách gọi Swole Doge. Lần sau game đưa bạn trở lại bước đang học. Muốn chọn bài khác, mở **Danh sách bài**, chọn một trong 15 bài rồi bấm **Vào bài học** hoặc **Học tiếp**. Cả lộ trình có 39 bước. Mục **Ôn bằng câu hỏi** dành cho lúc bạn muốn tự kiểm tra.
+Ở sảnh, bấm **Hướng dẫn chơi** để vào thẳng bài đang học. Có 15 bài, 50 bước, đi từ dễ tới khó. Mỗi bài diễn ra ngay trên bàn đấu thật, với tay bài và sân đã dọn sẵn.
 
 ## Bài đầu tiên
 
-Mỗi bên bắt đầu với 8.000 Fan. Đưa Fan bên kia về 0 để thắng. Số Gắt của meme cho biết sức đánh của nó. Gọi Swole Doge lên sân không làm bạn mất 1.900 Fan.
+Mỗi bên bắt đầu với 8.000 Fan. Đưa Fan bên kia về 0 để thắng. Số Gắt của meme cho biết sức đánh của nó.
 
-1. Nhìn mũi tên vàng ở mép dưới bàn. Bấm **Swole Doge** rồi bấm **Đăng meme** cạnh lá. Game tự đặt meme ở thế gắt, lá đứng dọc.
-2. Đọc **Kết quả** bên phải. Bạn đã dùng lần đăng meme của lượt này. Cả hai bên vẫn còn 8.000 Fan.
-3. Bấm **Bước tiếp theo**. Giữ chuột trái trên **Cheems**, kéo vào ô sáng rồi **thả tay**. Bấm **Tag vào • Gắt** trong bảng vừa hiện. Swole Doge đang ngửa trên sân, cùng chủ đề và khác mã với Cheems nên bạn có thể gọi thêm Cheems ngay lượt này.
-4. Bấm **Xem tổng kết**. Chọn **Bài tiếp theo** để học tiếp, **Tập lại bài này** để làm lại hoặc **Tập đấu với máy** để thử bộ Hội Anh Em vừa học.
+1. Đọc bảng bên phải: dòng đậm là việc cần làm, dòng dưới là lý do.
+2. Lá cần dùng sáng vàng và lệnh đã hiện sẵn cạnh lá. Bấm **Đăng meme** để đưa **Where Banana** ra sân.
+3. Làm tiếp bước hai theo bảng. Xong bước cuối, game hiện màn tổng kết. Chọn **Bài tiếp theo** để học tiếp hoặc **Tập lại bài này** để làm lại.
 
-Nếu chọn nhầm lá trong hai bước đầu, nhìn mục **Thao tác** bên phải để xem lại cách bấm hoặc kéo. Bàn vẫn giữ nguyên để bạn thử lại. Từ bước thứ hai, khi thấy nút **Ẩn gợi ý**, thử nhấn **H** rồi tự tìm lá.
-
-Ở màn tổng kết bài đầu, nút **Tập đấu với máy** nằm ngay phía trên **Bài tiếp theo**. Bấm nút đó rồi chọn **Bắt đầu bài tập**. Nhấn **Enter** để theo một nước gợi ý hoặc tự chọn cách đánh. Nếu đã có ván tập với bộ này, bạn có thể chọn **Tiếp tục ván tập**.
+Nếu chọn nước khác, game nhắc bằng một dòng chữ và bàn vẫn giữ nguyên để bạn thử lại. Nút **Bước trước** và **Tập lại bước** nằm dưới bảng. Muốn nghỉ hoặc chọn bài khác, bấm **Tạm dừng → Danh sách bài**. Lần sau game đưa bạn về đúng bước đang học.
 
 ## Bấm, kéo hoặc kết hợp cả hai
 
@@ -53,7 +50,7 @@ Vào **Nhật ký → Đã giải luồng rep → Xem luồng rep**. Đọc cộ
 
 **Chuyển động → Giảm** tắt phim luồng rep nhưng vẫn giữ nhật ký.
 
-Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả** hoặc **Hướng dẫn chơi → Danh sách bài → Nâng cao → Bài 12 “Rep thứ ba”**, rồi bấm **Thử đáp trả**. Lần này bạn trả trước 600 Fan cho Y U NO (#2). Chọn **Dừng ở #3** thì #3 chặn #2, Swole Doge vào sân. Bấm **Thử cách khác** để quay về #3 rồi chọn **Nối #4**. Lúc này #4 chặn #3, #2 chặn #1, Swole Doge xuống mộ. Bấm **Xem luồng rep** để xem nguyên nhân. Bài thử không ghi vào ván chơi.
+Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả** hoặc **Hướng dẫn chơi → Danh sách bài → Nâng cao → Bài 13**, rồi bấm **Thử đáp trả**. Lần này bạn trả trước 600 Fan cho Y U NO (#2). Chọn **Dừng ở #3** thì #3 chặn #2, Swole Doge vào sân. Bấm **Thử cách khác** để quay về #3 rồi chọn **Nối #4**. Lúc này #4 chặn #3, #2 chặn #1, Swole Doge xuống mộ. Bấm **Xem luồng rep** để xem nguyên nhân. Bài thử không ghi vào ván chơi.
 
 ## Khi chưa biết bấm đâu
 
@@ -65,11 +62,9 @@ Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả** hoặ
 | **F1** trong trận | Xem luật và cách chơi. |
 | Chuột phải vào lá đang nhìn thấy | Đọc chi tiết lá của mình hoặc lá ngửa của đối thủ. |
 | **H** trong ván với máy | Xem nước gợi ý. Đọc lý do rồi nhấn **Enter** nếu muốn làm theo. |
-| **H** khi chọn lá trong bài tập | Ẩn hoặc hiện chỉ dẫn khi bước đó cho phép tự thử. |
-| **Tập lại bước này** hoặc **Backspace** trên sân tập | Làm lại bước hiện tại. |
-| **Bước trước** hoặc **←** trên sân tập | Xem lại nước vừa học. |
+| **Tập lại bước** và **Bước trước** trong bài học | Làm lại bước hiện tại hoặc bước vừa qua. |
 | Phím cách trong hiệu ứng | Bỏ qua hoạt ảnh. Khi đã hiện kết quả, nhấn phím cách hoặc Enter để đi tiếp. |
-| Esc | Đóng bảng đang mở, hoặc rời sân tập về danh sách. Vào lại và chọn **Học tiếp** để trở về bước đã lưu. |
+| Esc | Đóng bảng đang mở hoặc mở **Tạm dừng**. |
 
 Ví dụ, nếu Hoàng Thượng có 2.600 Gắt thay vì 2.300, hãy tìm dòng **Hộp Các-tông · GẮT +300** trong **Trạng thái sân**. Dòng **Thay đổi tích lũy** gộp phần tăng giảm không ghi riêng theo từng lá.
 
@@ -89,16 +84,12 @@ Khi đấu trên **Sân in**, bấm trực tiếp vào vật trang trí khi rả
 
 | Bài | Thử trên sân |
 |---|---|
-| 01–02 · Cơ bản | Phân biệt Fan với Gắt, đăng meme, tag vào, dùng hai nguyên liệu để Remix, dùng phép rồi kết thúc lượt. |
-| 03–05 · Cơ bản | Chọn meme tấn công, dọn đường, đánh trực tiếp vào linh thú dưới thanh Fan bên kia, đáp trả từ tay và tính đòn kết thúc. |
-| 06–08 · Phối hợp | Thử lại với tay bài khác. Mở xưởng chế, chọn meme Xếp chồng hoặc Group, chọn từng nguyên liệu rồi chọn ô. |
-| 09–10 · Phối hợp | Chọn phép Kịch bản, dùng meme làm nguyên liệu, thử Cắt ghép bốn meme. |
-| 11–13 · Nâng cao | Đặt hai biên, gọi Spam, thêm một rep vào luồng rep và thay cặp nguyên liệu. Bài luồng rep kết thúc khi đối thủ còn quyền đáp. |
-| 14–15 · Nâng cao | Đọc khiên, tính thứ tự ba đòn. Cuối cùng, gom đủ sáu mã X1–X6 trên tay và ngửa trên sân để thắng bằng Phá Đảo. |
+| 01–05 · Cơ bản | Đăng meme, tấn công vào Fan, thế gắt và thế lì, nhường chỗ để gọi meme lớn, phép và bẫy. |
+| 06–10 · Phối hợp | Năm cách gọi từ xưởng chế và từ tay: Remix, Xếp chồng, Group, Cắt ghép, Kịch bản. |
+| 11–15 · Nâng cao | Tự gọi đặc biệt từ tay, đáp trả bằng lá trên tay, luồng rep, tính đòn kết thúc, và gom đủ năm mảnh để thắng ngay. |
 
 ## Từ nước mẫu tới một ván của bạn
 
-- **Giữ bộ vừa học.** Trong danh sách bài hoặc ở màn tổng kết, chọn **Tập đấu với máy**. Tên bộ hiện ngay dưới nút. Bấm **Bắt đầu bài tập** hoặc **Tiếp tục ván tập** nếu đã có bản lưu. Bạn có thể đánh khác gợi ý và chơi tiếp tới hết ván.
 - **Thử bộ khác.** Vào **Đấu tự do → 35 bộ mẫu → Bộ của bạn**, chọn một bộ rồi bấm **Học cách đánh**. Ván tập của từng bộ, ván tự do, cốt truyện và tiến độ bài học được lưu riêng.
 - **Tự xếp bộ.** Trong **Kho bài**, chọn **Sửa bộ** để chỉnh bộ hiện tại. Muốn đổi bộ, mở **Tủ bộ bài** rồi chọn **Bộ mẫu**, **Đã lưu** hoặc **Tạo bộ trống**. Tìm lá theo hiệu ứng như “rút 1 lá”. Cả bộ hiện ở cột phải: bấm một lá để thêm, bớt hoặc **Đổi** lấy lá đang chọn trong kho, bấm chuột phải để bớt nhanh một bản. Chọn **Lưu bản sao** để giữ bộ cũ.
 - **Thử tay mở đầu.** Khi sửa bộ, bấm **Rút thử 5 lá** để xem bài trước lần rút đầu lượt. Nếu nút bị mờ, sửa lỗi của bộ trước. Bấm lá để đọc chi tiết hoặc chọn **Rút lại** để thử tay khác. Bộ bài và ván đang chơi vẫn giữ nguyên.

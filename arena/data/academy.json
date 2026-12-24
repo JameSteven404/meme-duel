@@ -1,607 +1,921 @@
 {
-  "lessons": [
+ "lessons": [
+  {
+   "key": "first",
+   "level": 0,
+   "title": "Lá đầu tiên",
+   "intro": "Mỗi bên có 8.000 LP. Đánh cho LP của đối thủ về 0 là thắng. Muốn đánh thì trước hết phải có quái trên sân.",
+   "summary": "Mỗi lượt bạn được gọi thường một lần. Người đi trước chưa được tấn công ở lượt đầu.",
+   "board": {
+    "turn": 1,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "TG-09",
+       "MM-15",
+       "CN3"
+      ]
+     },
+     {
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
     {
-      "key": "duo",
-      "start": 0,
-      "level": 0,
-      "title": "Lá đầu tiên",
-      "intro": "LP là điểm gốc. Mỗi bên có 8.000 LP. Đưa LP đối thủ về 0 để thắng. Hãy gọi Swole Doge trước, rồi kéo Cheems vào ô sáng để gọi thêm.",
-      "question": "Swole Doge có 1.900 công. Ngay sau khi gọi nó ở lượt đầu, bạn còn bao nhiêu LP?",
-      "choices": [
-        "1.900 LP",
-        "8.000 LP",
-        "6.100 LP"
-      ],
-      "feedback": [
-        "1.900 là sức tấn công của Swole Doge. Hãy nhìn số LP của người chơi, tách riêng với công của quái.",
-        "Đúng. Gọi Swole Doge không tốn điểm gốc. Bạn vẫn còn đủ 8.000 LP.",
-        "Bạn vừa trừ công của quái khỏi LP. Swole Doge không yêu cầu trả điểm gốc để gọi."
-      ],
-      "answer": 1,
-      "turns": [
-        {
-          "verb": "summon",
-          "code": "Q15",
-          "goal": "Gọi Swole Doge vào ô quái thứ hai từ trái sang.",
-          "hint": "Bấm Swole Doge trên tay, rồi bấm Triệu hồi thường cạnh lá. Game tự đặt Swole Doge ở thế công; lá đứng dọc.",
-          "result": "Swole Doge có 1.900 công. Bạn vừa dùng lần gọi thường của lượt này. Cả hai bên vẫn còn 8.000 LP."
-        },
-        {
-          "verb": "special",
-          "code": "Q16",
-          "goal": "Gọi đặc biệt Cheems vào ô quái thứ tư từ trái sang.",
-          "hint": "Giữ chuột trái trên Cheems, kéo vào ô sáng rồi thả tay. Trong bảng vừa hiện, bấm Gọi đặc biệt • Công. Cheems được ra sân vì Swole Doge cùng chủ đề và khác mã.",
-          "result": "Cheems có 800 công. Bạn đã có hai quái trên sân dù chỉ gọi thường một lần."
-        }
-      ],
-      "summary": "Mỗi lượt bạn có một lần gọi thường hoặc úp quái. Cheems vẫn ra sân được nhờ cách gọi đặc biệt ghi trên lá."
+     "goal": "Gọi thường Where Banana ra sân.",
+     "why": "Quái từ cấp 4 trở xuống ra sân ngay, không tốn gì. Lá này có 2.000 công.",
+     "picks": [
+      "summon TG-09"
+     ]
     },
     {
-      "key": "chapter1",
-      "start": 0,
-      "level": 0,
-      "title": "Một lần gọi, hai mèo",
-      "intro": "Bạn đi trước. Mỗi bên nhận 5 lá và rút 1 khi đến lượt mình. Hãy đưa hai mèo ra sân, ghép chúng thành một quái mạnh rồi bảo vệ nó.",
-      "question": "Vì sao bạn chưa thể cho Hoàng Thượng tấn công ở lượt 1?",
-      "choices": [
-        "Vì nó đang có khiên",
-        "Vì đối thủ chưa có quái",
-        "Vì lượt mở màn chưa được giao tranh"
-      ],
-      "feedback": [
-        "Khiên giúp quái tránh bị phá một lần. Nó không cản quái tấn công.",
-        "Ở lượt được giao tranh, khi đối thủ hết quái, bạn có thể đánh trực tiếp.",
-        "Đúng rồi. Lượt 1 vẫn được rút bài, gọi quái và dùng phép. Từ lượt 2 mới có thể vào giao tranh."
-      ],
-      "answer": 2,
-      "turns": [
-        {
-          "verb": "summon",
-          "code": "MM-01",
-          "goal": "Gọi Mèo “Hả?” vào ô giữa hàng quái để rủ thêm một bạn.",
-          "hint": "Chọn Mèo “Hả?” ở cuối tay bài, dùng Triệu hồi thường vào ô 3. Nó gọi kèm quái hợp lệ đầu tiên trên tay.",
-          "result": "Bạn rút 1 lá. Mèo Xoay Vòng Vòng đi cùng vào thế thủ, nằm ngang và bỏ qua lần tung xúc xắc."
-        },
-        {
-          "verb": "fuse",
-          "code": "MM-E1",
-          "goal": "Mở Bộ phụ và ghép hai mèo thành Hoàng Thượng ở giữa.",
-          "hint": "Bấm Mở bộ phụ, chọn Hoàng Thượng rồi bấm Đồng bộ • Công. Nhấp từng mèo ở ô 1 và 3 theo thứ tự tùy ý, sau đó chọn ô 3.",
-          "result": "Một Tuner cấp 2 và một quái cấp 4 vừa đủ gọi Hoàng Thượng cấp 6. Nó có 2.300 công."
-        },
-        {
-          "verb": "cast",
-          "code": "MM-15",
-          "goal": "Dùng phép Hộp Các-tông bảo vệ Hoàng Thượng.",
-          "hint": "Chọn Hộp Các-tông trên tay, dùng Kích hoạt phép rồi chọn Hoàng Thượng ở ô giữa để cấp khiên.",
-          "result": "Hoàng Thượng lên 2.600 công. Khiên chặn một lần bị phá. Bạn vẫn mất LP nếu thua khi so công."
-        },
-        {
-          "verb": "end",
-          "code": "",
-          "goal": "Kết thúc lượt mở màn sau khi đã dựng khiên.",
-          "hint": "Chọn Kết thúc lượt. Lượt đầu chưa thể giao tranh, hãy giữ quái đã có khiên để đón lượt của đối thủ.",
-          "result": "Sang lượt 2 của đối thủ. Bạn giữ Hoàng Thượng có khiên trên sân và 4 lá trên tay."
-        }
-      ],
-      "summary": "Đồng bộ cần đúng một Tuner và ít nhất một quái khác. Chọn quái ngửa có tổng cấp bằng cấp của lá muốn gọi từ Bộ phụ."
-    },
-    {
-      "key": "chapter1",
-      "start": 18,
-      "level": 0,
-      "title": "Mở đường đánh thẳng",
-      "intro": "Lượt 3. Trong ba mèo của bạn, hai con có thể tấn công. Đối thủ chỉ có một quái 800 công. Hãy dọn đường để đánh thẳng vào LP đối thủ.",
-      "question": "Khi quái 2.200 công hạ quái ở thế công có 800 công, đối thủ mất bao nhiêu LP?",
-      "choices": [
-        "1.400 LP",
-        "2.200 LP",
-        "800 LP"
-      ],
-      "feedback": [
-        "Đúng. Cả hai ở thế công nên lấy 2.200 trừ 800, chênh lệch là 1.400 LP.",
-        "2.200 là toàn bộ sức đánh. Đòn này phải vượt qua quái đang chắn với 800 công.",
-        "800 là công của mục tiêu. Đối thủ mất phần chênh lệch giữa hai bên."
-      ],
-      "answer": 0,
-      "turns": [
-        {
-          "verb": "battle",
-          "code": "",
-          "goal": "Bắt đầu giao tranh ở lượt 3.",
-          "hint": "Chọn Vào giao tranh ở bên phải. Hoàng Thượng ở giữa đang bị cấm đánh. Hai mèo còn lại vẫn đánh được.",
-          "result": "Bạn đã sang pha Giao tranh. Đối thủ còn Left on Read ở ô chung trái."
-        },
-        {
-          "verb": "attack",
-          "code": "MM-10",
-          "goal": "Cho Mèo Ngồi Lên Laptop hạ Left on Read.",
-          "hint": "Chọn Mèo Ngồi Lên Laptop ở ô 4, bấm Tấn công rồi nhấp Left on Read ở ô chung trái. Giữ mèo 3.200 công cho đòn sau.",
-          "result": "2.200 công thắng 800 công. Left on Read bị phá và đối thủ giảm từ 8.000 xuống 6.600 LP."
-        },
-        {
-          "verb": "attack",
-          "code": "MM-E1",
-          "goal": "Cho Hoàng Thượng ở ô chung phải đánh trực tiếp.",
-          "hint": "Chọn Hoàng Thượng ở ô chung phải. Bấm Đánh trực tiếp rồi nhấp linh thú đối thủ. Bên kia không còn quái chắn đòn.",
-          "result": "Đòn 3.200 công trừ thẳng 3.200 LP. Đối thủ còn 3.400 LP."
-        },
-        {
-          "verb": "encore",
-          "code": "",
-          "goal": "Rời giao tranh để xem các nước còn lại trước khi hết lượt.",
-          "hint": "Chọn Sang Chính 2. Hai mèo có thể tấn công đều đã đánh, giờ bạn có thể chuẩn bị cho lượt sau.",
-          "result": "Đã sang Chính 2. Bạn có thể dùng các lá hợp lệ, nhưng không thể quay lại giao tranh trong lượt này."
-        },
-        {
-          "verb": "end",
-          "code": "",
-          "goal": "Giữ cả ba mèo trên sân và nhường lượt.",
-          "hint": "Chọn Kết thúc lượt. Bạn đã dùng lần gọi thường, hai lá còn lại có thể giữ trên tay.",
-          "result": "Đến lượt 4 của đối thủ. Bạn còn 7.700 LP, bên kia còn 3.400 LP."
-        }
-      ],
-      "summary": "Khi cả hai quái ở thế công, hãy so chênh lệch. Khi đối thủ hết quái, chọn quái chưa đánh để đánh trực tiếp."
-    },
-    {
-      "key": "reflect",
-      "start": 7,
-      "level": 0,
-      "title": "Bẫy ngay trên tay",
-      "intro": "Lượt đối thủ. Một quái 2.400 công đang đánh thẳng vào bạn. Hãy xem hàng quái bên mình và đọc hiệu ứng Bất ngờ của bẫy Uno Reverse.",
-      "question": "Trong lượt đối thủ, điều gì cho phép dùng Uno Reverse từ tay khi bị đánh?",
-      "choices": [
-        "Bạn còn đúng 6 lá trên tay",
-        "Bạn không có quái trên sân",
-        "Bạn còn đủ 8.000 LP"
-      ],
-      "feedback": [
-        "Số lá trên tay không quyết định. Hãy nhìn hàng quái của bạn khi đòn đánh bắt đầu.",
-        "Đúng. Khi hàng quái trống và đối thủ tấn công, hiệu ứng Bất ngờ cho dùng bẫy này từ tay.",
-        "Bạn vẫn dùng được khi đã mất LP. Điều cần kiểm tra là bạn có còn quái trên sân hay không."
-      ],
-      "answer": 1,
-      "turns": [
-        {
-          "verb": "hand",
-          "code": "LK-02",
-          "goal": "Chặn đòn đánh bằng Uno Reverse ngay từ tay.",
-          "hint": "Chọn Uno Reverse trên tay rồi bấm Đáp trả từ tay. Đang là lượt đối thủ và bạn không có quái.",
-          "result": "Đòn đánh bị chặn. Đối thủ mất 1.200 LP, bằng nửa công của quái. Bạn vẫn đủ 8.000 LP."
-        }
-      ],
-      "summary": "Bẫy đặt trên sân phải chờ qua lượt. Với Bất ngờ, đọc kỹ lúc được dùng từ tay. Uno Reverse trả lại tối đa 1.200 sát thương."
-    },
-    {
-      "key": "final",
-      "start": 37,
-      "level": 0,
-      "title": "Đòn quyết định",
-      "intro": "Đối thủ còn 2.900 LP và không còn quái. Tay bạn trống nhưng trên sân vẫn có quái có thể tấn công. Hãy tìm một đòn đủ thắng.",
-      "question": "Một đòn trực tiếp 3.200 công đánh trúng khi đối thủ còn 2.900 LP sẽ đưa họ về mức nào?",
-      "choices": [
-        "300 LP",
-        "Âm 300 LP",
-        "0 LP"
-      ],
-      "feedback": [
-        "300 là số công dư của đòn đánh. Đối thủ không giữ lại số điểm này.",
-        "Sát thương trừ tối đa số LP đang còn. Trò chơi dừng ở 0.",
-        "Đúng. Đòn này trừ hết 2.900 LP còn lại và bạn thắng."
-      ],
-      "answer": 2,
-      "turns": [
-        {
-          "verb": "attack",
-          "code": "LC1",
-          "goal": "Cho I Had Fun Once. It Was Awful. (LC1) ở ô chung trái ra đòn kết thúc ván.",
-          "hint": "Chọn LC1 ở ô chung trái, bấm Đánh trực tiếp rồi nhấp linh thú đối thủ. Đòn 3.200 công đủ lấy hết 2.900 LP còn lại.",
-          "result": "Đối thủ về 0 LP. Dù không còn lá nào trên tay, bạn vẫn thắng bằng quái đang trên sân."
-        }
-      ],
-      "summary": "Trước khi kết lượt, hãy so LP đối thủ với công của những quái còn đánh được. Tay bài trống vẫn có thể thắng."
-    },
-    {
-      "key": "meo",
-      "start": 0,
-      "level": 1,
-      "title": "Tự ghép lại đàn mèo",
-      "intro": "Vẫn là hai mèo quen, nhưng thứ tự trên tay đã đổi. Hãy tìm lá theo tên, ghép Hoàng Thượng rồi tận dụng một quái đã xuống mộ.",
-      "question": "Vì sao Mèo Chất Lỏng có 1.500 công khi đứng cạnh Hoàng Thượng?",
-      "choices": [
-        "Được cộng 300 công hai lần",
-        "Cứ gọi đặc biệt là tăng 600 công",
-        "Được cộng công của quái trong mộ"
-      ],
-      "feedback": [
-        "Đúng. Hoàng Thượng tăng 300 công cho quái ngửa khác bên bạn, rồi thêm 300 cho đồng đội cùng chủ đề.",
-        "Gọi đặc biệt chỉ đưa nó ra sân. Hai hiệu ứng của Hoàng Thượng mới làm công tăng từ 900 lên 1.500.",
-        "Loại quái khỏi mộ là điều kiện gọi Mèo Chất Lỏng. Lá này không lấy công của quái bị loại."
-      ],
-      "answer": 0,
-      "turns": [
-        {
-          "verb": "summon",
-          "code": "MM-01",
-          "goal": "Tìm Mèo “Hả?” và gọi thường ở giữa để có hai nguyên liệu.",
-          "hint": "Lần này Mèo “Hả?” là lá thứ ba. Gọi thường vào ô 3 để kéo đồng đội phù hợp đầu tiên từ tay.",
-          "result": "Mèo Xoay Vòng Vòng ra thủ ở ô 1. Hai mèo đều ngửa nên có thể dùng để Đồng bộ."
-        },
-        {
-          "verb": "fuse",
-          "code": "MM-E1",
-          "goal": "Ghép Hoàng Thượng vào ô giữa, để trống ô bên phải.",
-          "hint": "Bấm Mở bộ phụ, chọn Hoàng Thượng rồi bấm Đồng bộ • Công. Nhấp hai mèo trên sân có cấp 2 và 4 rồi chọn ô 3.",
-          "result": "Hoàng Thượng ra sân. Hai mèo dùng làm nguyên liệu đã xuống mộ, nơi Mèo Chất Lỏng có thể tận dụng chúng."
-        },
-        {
-          "verb": "special",
-          "code": "MM-09",
-          "goal": "Gọi Mèo Chất Lỏng vào ô 4 bằng cách loại Mèo Xoay Vòng Vòng khỏi mộ.",
-          "hint": "Chọn Mèo Chất Lỏng, bấm Gọi đặc biệt • Công rồi nhấp ô 4. Nước này tự loại Mèo Xoay Vòng Vòng khỏi mộ.",
-          "result": "Mèo Xoay Vòng Vòng vào khu loại. Nhờ Hoàng Thượng, Mèo Chất Lỏng tăng từ 900 lên 1.500 công."
-        }
-      ],
-      "summary": "Sau khi ghép quái, hãy xem lại mộ. Một nguyên liệu vừa dùng có thể mở đường gọi thêm đồng đội từ tay."
-    },
-    {
-      "key": "xyz",
-      "start": 4,
-      "level": 1,
-      "title": "Bên dưới quái Xyz",
-      "intro": "Đối thủ có hai quái, bạn chưa có quái nào. Hãy thử gọi quái Xyz bằng cách chồng các quái ngửa. Quái Xyz có hạng thay cho cấp.",
-      "question": "Đồ Án Nhóm Một Người Gánh cần cặp nguyên liệu nào?",
-      "choices": [
-        "Hai quái bất kỳ có tổng cấp 3",
-        "Hai quái ngửa đều cấp 3",
-        "Một quái cấp 6"
-      ],
-      "feedback": [
-        "Cách cộng cấp dùng cho Đồng bộ. Xyz này yêu cầu từng nguyên liệu đều đạt cấp 3.",
-        "Đúng. Hai quái cấp 3 chồng lên nhau để gọi quái Xyz hạng 3.",
-        "Quái cấp 6 vừa thiếu số lượng vừa sai cấp. Công thức ở đây cần hai quái, mỗi quái cấp 3."
-      ],
-      "answer": 1,
-      "turns": [
-        {
-          "verb": "special",
-          "code": "PT26",
-          "goal": "Gọi đặc biệt Sì Trét vào ô 2 trước khi dùng lần gọi thường.",
-          "hint": "Chọn Sì Trét và Gọi đặc biệt • Công ở ô 2. Chỉ bên kia đang có quái nên bạn dùng được cách này.",
-          "result": "Sì Trét có 800 công. Bạn giữ được lần gọi thường và ngăn quái mạnh nhất bên kia đánh ở lượt tới của nó."
-        },
-        {
-          "verb": "summon",
-          "code": "PT20",
-          "goal": "Gọi thường Kiến Thức Kì Quái Này Đã Được Tiếp Thu (PT20) vào ô 4.",
-          "hint": "Chọn lá PT20 trên tay rồi dùng Triệu hồi thường, ô 4. Quái này cùng cấp 3 với Sì Trét.",
-          "result": "Bạn rút 1 lá. Cả hai quái cấp 3 đều ngửa, đủ điều kiện để chồng chúng lên nhau."
-        },
-        {
-          "verb": "fuse",
-          "code": "CE1-SV-E1",
-          "goal": "Gọi Đồ Án Nhóm Một Người Gánh ở giữa bằng Xyz.",
-          "hint": "Bấm Mở bộ phụ, chọn Đồ Án Nhóm Một Người Gánh rồi bấm Xyz • Công. Nhấp Sì Trét và PT20 trên sân rồi chọn ô 3.",
-          "result": "Quái Xyz có 2.950 công. Nó được cộng 500 vì đứng một mình và thêm 500 vì bên kia có nhiều quái hơn."
-        }
-      ],
-      "summary": "Quái Xyz giữ nguyên liệu ở bên dưới. Trong pha Chính của bạn, có thể tháo 1 lá để tăng 500 công đến hết lượt, mỗi lượt một lần."
-    },
-    {
-      "key": "link",
-      "start": 0,
-      "level": 1,
-      "title": "Link và ô chung",
-      "intro": "Giữa hai nửa sân có hai ô chung. Mỗi bên chỉ giữ được một ô. Hãy chọn vị trí để mũi tên trên quái Link hướng về phía đồng đội.",
-      "question": "Vì sao Boy and Girl Texting cần vào ô chung trong tình huống này?",
-      "choices": [
-        "Vì cả năm ô chính đều đã đầy",
-        "Vì mọi quái Bộ phụ đều phải vào ô chung",
-        "Vì chưa có Link nào chỉ vào ô chính"
-      ],
-      "feedback": [
-        "Bạn vẫn có ô chính trống. Để nhận quái Link, ô đó còn phải được một Link của bạn chỉ tới.",
-        "Dung hợp, Đồng bộ và Xyz còn có thể vào ô chính. Link có điều kiện riêng về vị trí.",
-        "Đúng. Chưa có mũi tên Link của bạn chỉ vào ô chính nên hãy bắt đầu ở một ô chung."
-      ],
-      "answer": 2,
-      "turns": [
-        {
-          "verb": "summon",
-          "code": "AH-04",
-          "goal": "Gọi thường Hỏi chấm ở ô 2 để có đủ hai quái ngửa.",
-          "hint": "Chọn Hỏi chấm rồi dùng Triệu hồi thường ở ô 2. Song hành sẽ đưa thêm một đồng đội từ tay vào thủ.",
-          "result": "Cười Mỉm Và Im Lặng đã vào ô 1. Hai quái khác cấp vẫn dùng được cho lá Link này."
-        },
-        {
-          "verb": "fuse",
-          "code": "AH-E2",
-          "goal": "Gọi Boy and Girl Texting vào ô chung trái.",
-          "hint": "Bấm Mở bộ phụ, chọn Boy and Girl Texting rồi bấm Link • Công. Nhấp từng quái ở ô 1 và 2 rồi chọn ô chung trái.",
-          "result": "Bạn có Link 2 với 1.650 công. Hai mũi tên chéo hướng xuống ô quái 1 và 3 bên bạn."
-        }
-      ],
-      "summary": "Link luôn ở thế công. Mũi tên của Link mở thêm ô chính để gọi Link khác và tăng 300 công cho đồng đội ngửa được chỉ tới."
-    },
-    {
-      "key": "ritual",
-      "start": 0,
-      "level": 1,
-      "title": "Nghi lễ của Magikarp",
-      "intro": "Nghi lễ cần đúng phép và quái đích trên tay. Hãy dùng Tiến Hoá để biến một Magikarp có 0 công thành quái 2.800 công.",
-      "question": "Phép Tiến Hoá cần hiến tế lá nào để gọi Magikarp Hóa Gyarados?",
-      "choices": [
-        "Magikarp Dùng Splash!",
-        "Quái bất kỳ cấp 7",
-        "Hai quái bất kỳ có tổng cấp 7"
-      ],
-      "feedback": [
-        "Đúng. Tiến Hoá ghi rõ tên Magikarp. Bạn có thể hiến tế nó từ tay hoặc từ sân.",
-        "Quái đích cấp 7, nhưng Tiến Hoá yêu cầu đúng Magikarp làm nguyên liệu.",
-        "Cộng đủ cấp vẫn chưa đúng công thức. Hãy đọc tên nguyên liệu ghi trong Điều kiện của quái đích."
-      ],
-      "answer": 0,
-      "turns": [
-        {
-          "verb": "summon",
-          "code": "PK4",
-          "goal": "Đưa Magikarp Dùng Splash! vào ô quái số 2.",
-          "hint": "Chọn Magikarp Dùng Splash! rồi Triệu hồi thường ở ô 2. Ta sẽ thử hiến tế nó từ sân.",
-          "result": "Magikarp có 0 công. Giá trị của nó ở đây là đúng tên nguyên liệu mà phép Nghi lễ cần."
-        },
-        {
-          "verb": "ritual",
-          "code": "PK5",
-          "goal": "Dùng Tiến Hoá gọi Magikarp Hóa Gyarados từ tay vào giữa.",
-          "hint": "Chọn Magikarp Hóa Gyarados, bấm Nghi lễ • Công rồi chọn Tiến Hoá trên tay. Nhấp Magikarp ở ô 2 rồi chọn ô 3.",
-          "result": "Gyarados có 2.800 công. Vì hàng sau đối thủ trống, hiệu ứng khi vào sân khiến họ mất 300 LP."
-        }
-      ],
-      "summary": "Tiến Hoá còn có thể hiến tế Magikarp ngay từ tay để giữ lần gọi thường. Nếu phép bị chặn, bạn vẫn giữ nguyên liệu."
-    },
-    {
-      "key": "fusion",
-      "start": 3,
-      "level": 1,
-      "title": "Dung hợp bốn quái",
-      "intro": "Bạn đã có bốn quái ngửa, trong đó một quái ở thế thủ. Hãy đọc điều kiện trên Italian Brainrot trong Bộ phụ trước khi ghép.",
-      "question": "Quái ở thế thủ có dùng được cho lần Dung hợp trực tiếp này không?",
-      "choices": [
-        "Không, nó phải từng tấn công",
-        "Có, vì nó đang ngửa và đủ điều kiện",
-        "Có, ngay cả khi đang úp"
-      ],
-      "feedback": [
-        "Quái không cần từng tấn công. Điều quan trọng ở đây là nó đang ngửa trên sân.",
-        "Đúng. Tư thế thủ vẫn hợp lệ. Cần đủ bốn quái ngửa, ít nhất một quái cùng chủ đề với lá muốn gọi.",
-        "Quái úp không dùng được cho lần ghép trực tiếp này. Phải có bốn quái ngửa."
-      ],
-      "answer": 1,
-      "turns": [
-        {
-          "verb": "fuse",
-          "code": "BR-E4",
-          "goal": "Dung hợp bốn quái trên sân thành Italian Brainrot ở giữa.",
-          "hint": "Bấm Mở bộ phụ, chọn Italian Brainrot rồi bấm Dung hợp • Công. Nhấp các quái ở ô 1, 2, 4 và 5 theo thứ tự tùy ý rồi chọn ô 3.",
-          "result": "Italian Brainrot có 3.500 công. Nó gọi thêm Boneca Ambalabu từ bộ vào thế thủ ở ô 1."
-        }
-      ],
-      "summary": "Dung hợp trực tiếp dùng quái ngửa trên sân. Phép Dung hợp còn cho lấy quái từ tay. Cả hai cách vẫn phải đủ nguyên liệu."
-    },
-    {
-      "key": "pendulum",
-      "start": 0,
-      "level": 2,
-      "title": "Hai thang, một đợt gọi",
-      "intro": "Một số quái có thể làm thang ở hai đầu hàng hỗ trợ. Khi đủ cả hai thang, bạn mở được một đợt gọi Con lắc, còn gọi là Pendulum.",
-      "question": "Hai thang 1 và 8 cho phép gọi quái có cấp nào?",
-      "choices": [
-        "Từ cấp 1 đến cấp 8",
-        "Chỉ cấp 1 và cấp 8",
-        "Từ cấp 2 đến cấp 7"
-      ],
-      "feedback": [
-        "Hai đầu mút không được tính. Quái cấp 1 hoặc 8 đều nằm ngoài khoảng gọi được.",
-        "Hai số trên thang đặt ra giới hạn. Bạn chọn những cấp nằm giữa chúng.",
-        "Đúng. Lớn hơn 1 và nhỏ hơn 8 nghĩa là các cấp từ 2 đến 7."
-      ],
-      "answer": 2,
-      "turns": [
-        {
-          "verb": "scale",
-          "code": "DD3",
-          "goal": "Đặt Tôi Là Ai? Tôi Đang Ở Đâu? làm thang bên trái.",
-          "hint": "Chọn DD3 trên tay rồi chọn Đặt thang ở ô hỗ trợ 1. Hãy nhìn số thang trên lá, khác với cấp quái.",
-          "result": "Đầu trái hàng hỗ trợ có thang 1. Cần thêm một thang ở đầu kia để xác định khoảng cấp."
-        },
-        {
-          "verb": "scale",
-          "code": "DD4",
-          "goal": "Đặt Đi Ngang Bán Xì Dầu ở đầu phải hàng hỗ trợ.",
-          "hint": "Chọn DD4, dùng Đặt thang ở ô hỗ trợ 5. Dù là quái cấp 1, lá này làm thang 8.",
-          "result": "Cặp thang 1 và 8 đã sẵn sàng. Bạn có thể gọi các quái cấp 2 đến 7 trong một đợt."
-        },
-        {
-          "verb": "pendulum",
-          "code": "DD5",
-          "goal": "Gọi Nằm Thẳng đầu tiên trên tay vào ô quái 2, ở thế công.",
-          "hint": "Chọn bản Nằm Thẳng ngoài cùng bên trái. Dùng Con lắc • Công vào ô 2. Quái cấp 3 nằm giữa hai thang.",
-          "result": "Nằm Thẳng có khiên nhưng chỉ 0 công. Khiên chặn một lần bị phá, vẫn có thể mất LP khi bị đánh."
-        },
-        {
-          "verb": "pendulum",
-          "code": "DD21",
-          "goal": "Gọi tiếp Người Làm Công vào ô quái 4 trong cùng đợt.",
-          "hint": "Chọn Người Làm Công rồi dùng Con lắc • Công ở ô 4. Quái cấp 4 cũng nằm trong khoảng cho phép.",
-          "result": "Người Làm Công vào sân với 1.500 công. Bạn đã gọi hai quái trong một đợt và vẫn còn lần gọi thường."
-        }
-      ],
-      "summary": "Bạn gọi từng quái một. Chọn Dừng gọi con lắc khi đã đủ. Khi tự chơi, cân nhắc dùng thế thủ cho Nằm Thẳng vì nó có 2.100 thủ."
-    },
-    {
-      "key": "chain",
-      "start": 17,
-      "level": 2,
-      "title": "Mắt xích thứ ba",
-      "intro": "Bạn đang gọi Tralalero Tralala. Đối thủ đáp bằng Philomena Cunk Hỏi để trừ 600 LP của bạn và rút bài. Đến lượt bạn nối thêm một lá vào chuỗi.",
-      "question": "Nếu cả hai bên dừng sau mắt xích thứ ba, lá nào được xử lý trước?",
-      "choices": [
-        "Lá ở mắt xích thứ ba",
-        "Lá mở chuỗi",
-        "Lá có chi phí cao nhất"
-      ],
-      "feedback": [
-        "Đúng. Trò chơi xử lý từ mắt xích cuối về đầu. Lá thứ ba sẽ được xử lý trước lá thứ hai.",
-        "Lá mở chuỗi phải đợi các lời đáp được xử lý. Một lời đáp có thể chặn lá ngay trước nó.",
-        "Chi phí có thể quyết định bạn có dùng được lá hay không. Thứ tự xử lý phụ thuộc vị trí trong chuỗi."
-      ],
-      "answer": 0,
-      "turns": [
-        {
-          "verb": "trigger",
-          "code": "BR-17",
-          "goal": "Dùng Tay Chụm Kiểu Ý đáp lại Philomena Cunk Hỏi.",
-          "hint": "Chọn bẫy đã úp ở ô hỗ trợ 3 rồi bấm Đáp trả từ sân. Bẫy này có thể vô hiệu lá đối thủ vừa dùng.",
-          "result": "Tay Chụm Kiểu Ý là mắt xích thứ ba. Đối thủ còn cơ hội đáp trả, nên chưa thể kết luận bẫy nào thành công."
-        }
-      ],
-      "summary": "Đọc từ lá mới nhất về lá đầu tiên. Khi chuỗi còn mở, hãy phân biệt việc đã đánh một lá với việc hiệu ứng của nó đã có tác dụng."
-    },
-    {
-      "key": "trieu-dinh",
-      "start": 0,
-      "level": 2,
-      "title": "Cùng đích, đổi nguyên liệu",
-      "intro": "Bạn cầm bộ Triều Đình. Vẫn là Hoàng Thượng cấp 6 nhưng hai nguyên liệu quen thuộc của bộ Mèo không có trên tay. Hãy thử một cặp khác.",
-      "question": "Trong cặp Usagi và Mèo Thỉnh Kinh, lá nào đóng vai trò Tuner?",
-      "choices": [
-        "Usagi",
-        "Mèo Thỉnh Kinh",
-        "Cả hai đều là Tuner"
-      ],
-      "feedback": [
-        "Usagi gọi thêm đồng đội. Lá có dấu Tuner trong cặp này là Mèo Thỉnh Kinh.",
-        "Đúng. Mèo Thỉnh Kinh là Tuner cấp 3. Ghép với Usagi cấp 3 là vừa đủ 6.",
-        "Đồng bộ cần đúng một Tuner. Hai quái có thể cùng cấp nhưng chỉ Mèo Thỉnh Kinh mang dấu này."
-      ],
-      "answer": 1,
-      "turns": [
-        {
-          "verb": "summon",
-          "code": "CW4",
-          "goal": "Gọi thường Usagi ở giữa để kéo Mèo Thỉnh Kinh ra sân.",
-          "hint": "Chọn Usagi, mã CW4, dùng Triệu hồi thường ở ô 3. Mèo Thỉnh Kinh là đồng đội hợp lệ đầu tiên.",
-          "result": "Usagi kéo Mèo Thỉnh Kinh ra thủ ở ô 1. Bạn còn được thêm một lần gọi thường trong lượt."
-        },
-        {
-          "verb": "fuse",
-          "code": "MM-E1",
-          "goal": "Ghép hai quái cấp 3 thành Hoàng Thượng ở giữa.",
-          "hint": "Bấm Mở bộ phụ, chọn Hoàng Thượng rồi bấm Đồng bộ • Công. Nhấp Mèo Thỉnh Kinh và Usagi trên sân rồi chọn ô 3.",
-          "result": "Hoàng Thượng cấp 6 vào sân với 2.300 công. Lần này hai nguyên liệu cấp 3 đã thay cho cặp cấp 2 và 4."
-        }
-      ],
-      "summary": "Hãy kiểm cả dấu Tuner lẫn tổng cấp. Hai quái cùng cấp vẫn có thể Đồng bộ khi đáp ứng đúng điều kiện của lá muốn gọi."
-    },
-    {
-      "key": "chapter8",
-      "start": 30,
-      "level": 2,
-      "title": "Ba đòn, hai mục tiêu",
-      "intro": "Đối thủ còn 6.800 LP. Quái Cứu có khiên và 1.100 công, còn mảnh X6 chỉ có 500 công. Hãy chọn mục tiêu cho ba đòn để cả mèo nhỏ cũng góp sức.",
-      "question": "Khi Chonky Cat có 3.050 công đánh Cứu có 1.100 công và một khiên, chuyện gì xảy ra?",
-      "choices": [
-        "Khiên giữ cả quái lẫn LP",
-        "Cứu bị phá, đối thủ mất 1.950 LP",
-        "Khiên vỡ, Cứu ở lại, đối thủ mất 1.950 LP"
-      ],
-      "feedback": [
-        "Khiên chỉ cứu quái khỏi một lần bị phá. Phần chênh lệch công vẫn trừ vào LP.",
-        "Bạn tính đúng phần LP. Tuy nhiên, khiên sẽ vỡ để giữ Cứu trên sân thêm một lần.",
-        "Đúng. Chênh lệch là 1.950 công. Khiên vỡ và Cứu ở lại, nên bạn còn có thể đánh nó lần nữa."
-      ],
-      "answer": 2,
-      "turns": [
-        {
-          "verb": "turn",
-          "code": "MM-09",
-          "goal": "Chuyển Mèo Chất Lỏng từ thế thủ sang thế công.",
-          "hint": "Chọn Mèo Chất Lỏng đang nằm ngang ở ô 4 rồi bấm Chuyển sang công. Chỉ 900 công cũng đủ vượt X6.",
-          "result": "Mèo Chất Lỏng đã đứng dọc với 900 công. Bạn có thể dành hai mèo mạnh hơn cho quái có khiên."
-        },
-        {
-          "verb": "battle",
-          "code": "",
-          "goal": "Bắt đầu giao tranh với cả ba mèo ở thế công.",
-          "hint": "Chọn Vào giao tranh. Nhắm hai đòn mạnh vào Cứu ở ô 2, dành đòn của Mèo Chất Lỏng cho X6.",
-          "result": "Đã tới pha Giao tranh. Cứu còn khiên nên hãy tính cả đòn phá khiên lẫn đòn hạ quái."
-        },
-        {
-          "verb": "attack",
-          "code": "CE1-MM-E1",
-          "goal": "Cho Chonky Cat đánh Cứu để phá khiên.",
-          "hint": "Chọn Chonky Cat ở ô chung trái, bấm Tấn công rồi nhấp Cứu ở ô 2 đối thủ. Khiên không chặn sát thương chênh lệch.",
-          "result": "Đối thủ mất 1.950 LP, còn 4.850 LP. Cứu vẫn trên sân nhưng không còn khiên."
-        },
-        {
-          "verb": "attack",
-          "code": "MM-E4",
-          "goal": "Dùng Mèo To Đùng hạ Cứu khi nó đã mất khiên.",
-          "hint": "Chọn Mèo To Đùng ở giữa, bấm Tấn công rồi nhấp Cứu ở ô 2 đối thủ. Lấy 2.750 công trừ 1.100 để tính sát thương.",
-          "result": "Cứu bị phá. Đối thủ mất thêm 1.650 LP, còn 3.200 LP."
-        },
-        {
-          "verb": "attack",
-          "code": "MM-09",
-          "goal": "Để Mèo Chất Lỏng hạ mảnh X6 ở ô 4 đối thủ.",
-          "hint": "Chọn Mèo Chất Lỏng ở ô 4, bấm Tấn công rồi nhấp X6 có 500 công. Mảnh xuống mộ sẽ không còn được tính vào Phong Ấn.",
-          "result": "X6 xuống mộ. Đối thủ mất thêm 400 LP, còn 2.800 LP. Ba đòn vừa lấy đi tổng cộng 4.000 LP."
-        }
-      ],
-      "summary": "Có thể đánh cùng một mục tiêu bằng hai quái khác nhau nếu nó còn trên sân. Đừng bỏ qua quái nhỏ khi nó đủ công hạ một lá quan trọng."
-    },
-    {
-      "key": "seal",
-      "start": 0,
-      "level": 2,
-      "title": "Sáu mảnh Phong Ấn",
-      "intro": "Phong Ấn có cách thắng riêng. Hãy kiểm các mã X1 đến X6 trên tay và trên sân của bạn. Mỗi mảnh khi vào sân có thể tìm thêm một mảnh từ bộ.",
-      "question": "Trường hợp nào đủ điều kiện thắng bằng Phong Ấn?",
-      "choices": [
-        "Bốn mã trên tay và hai mã còn thiếu ngửa trên sân",
-        "Sáu lá trên tay nhưng chỉ có năm mã khác nhau",
-        "Năm mã trên tay và mã còn thiếu đang úp"
-      ],
-      "feedback": [
-        "Đúng. Tính chung tay và quái ngửa trên sân mình, bạn đã có đủ sáu mã khác nhau.",
-        "Mỗi mã chỉ tính một lần. Nếu có hai bản cùng mã thì bạn vẫn thiếu một mảnh khác.",
-        "Mảnh đang úp chưa được tính. Nó cần ở trên tay hoặc ngửa trên sân của bạn."
-      ],
-      "answer": 0,
-      "turns": [
-        {
-          "verb": "summon",
-          "code": "X4",
-          "goal": "Gọi thường Chân Phải của Vũ Công Người Brazil vào ô 2.",
-          "hint": "Chọn Chân Phải, mã X4, dùng Triệu hồi thường ở ô 2. Mảnh ngửa vẫn được tính khi chuyển từ tay xuống sân.",
-          "result": "X4 lấy thêm X2 từ bộ lên tay. Tính cả X4 trên sân, bạn đã có năm mã khác nhau."
-        },
-        {
-          "verb": "cast",
-          "code": "TG-16",
-          "goal": "Dùng phép Lương về để có thêm một lần gọi thường.",
-          "hint": "Chọn Lương về trên tay rồi bấm Kích hoạt phép. Bạn đã dùng lần gọi thường đầu tiên cho X4.",
-          "result": "Bạn rút 1 lá và có thêm một lần gọi thường. Vẫn còn thiếu X6 để hoàn thành Phong Ấn."
-        },
-        {
-          "verb": "summon",
-          "code": "X3",
-          "goal": "Gọi thường Tay Trái của Vũ Công Người Brazil vào ô 4.",
-          "hint": "Chọn Tay Trái, mã X3, rồi dùng Triệu hồi thường ở ô 4. Mảnh này có thể tìm thêm một mảnh trong bộ.",
-          "result": "X3 tìm được X6. Bạn có X3, X4 ngửa trên sân và X1, X2, X5, X6 trên tay. Đủ sáu mã, bạn thắng!"
-        }
-      ],
-      "summary": "Phong Ấn thắng khi đủ sáu mã khác nhau trên tay và ngửa trên sân. Bạn vừa thắng ở lượt đầu khi cả hai bên vẫn còn 8.000 LP."
+     "goal": "Kết thúc lượt.",
+     "why": "Lượt đầu tiên của ván chưa được tấn công. Nhường lượt, giữ quái lại để chắn đòn.",
+     "picks": [
+      "go end"
+     ]
     }
-  ]
+   ],
+   "card": "TG-09"
+  },
+  {
+   "key": "strike",
+   "level": 0,
+   "title": "Đánh vào LP",
+   "intro": "Tấn công ở pha Giao tranh. Hai quái cùng thế công thì so công với nhau, bên thua mất LP bằng phần chênh lệch.",
+   "summary": "Hạ hết quái chắn đường thì những quái còn lại được đánh thẳng vào LP.",
+   "board": {
+    "turn": 3,
+    "active": 0,
+    "seats": [
+     {
+      "field": [
+       "TG-09@1",
+       "MM-07@3"
+      ]
+     },
+     {
+      "field": [
+       "N17@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Vào pha Giao tranh.",
+     "why": "Bấm nút tròn bên phải bàn. Mỗi quái thế công được đánh một lần mỗi lượt.",
+     "picks": [
+      "go battle_start"
+     ]
+    },
+    {
+     "goal": "Cho Where Banana đánh NPC.",
+     "why": "2.000 công gặp 100 công. NPC bị phá và đối thủ mất 1.900 LP.",
+     "picks": [
+      "attack TG-09"
+     ]
+    },
+    {
+     "goal": "Cho Mèo Trọc Bingus đánh thẳng.",
+     "why": "Đối thủ không còn quái nào. Toàn bộ 1.550 công trừ vào LP.",
+     "picks": [
+      "attack MM-07"
+     ]
+    }
+   ],
+   "card": "TG-09"
+  },
+  {
+   "key": "guard",
+   "level": 0,
+   "title": "Thế công và thế thủ",
+   "intro": "Quái ở thế thủ nằm ngang và dùng thủ để đỡ đòn. Khi nó bị phá, bạn không mất LP.",
+   "summary": "Đánh vào quái có thủ cao hơn công của mình thì chính người đánh mất LP. Quái chỉ tấn công được ở thế công.",
+   "board": {
+    "turn": 3,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "PK20",
+       "MM-15"
+      ],
+      "field": [
+       "AH-03@3 guard"
+      ]
+     },
+     {
+      "field": [
+       "AH-08@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Úp Metapod Dùng Harden ở thế thủ.",
+     "why": "Metapod có 600 công nhưng tới 2.000 thủ. Úp xuống thì đối thủ không biết đó là lá gì.",
+     "picks": [
+      "set PK20"
+     ]
+    },
+    {
+     "goal": "Kết thúc lượt.",
+     "why": "Đối thủ sẽ đánh vào lá úp mà không biết nó có 2.000 thủ.",
+     "picks": [
+      "go end"
+     ]
+    },
+    {
+     "goal": "Chuyển Bộ trưởng trả lời? sang thế công.",
+     "why": "Đòn 1.400 công vừa rồi không qua nổi 2.000 thủ, đối thủ mất 600 LP. Giờ tới bạn phản công.",
+     "picks": [
+      "go battle_start",
+      "attack AH-08",
+      "card PK20",
+      "go end",
+      "turn AH-03"
+     ]
+    },
+    {
+     "goal": "Vào pha Giao tranh.",
+     "why": "Quái vừa đổi sang thế công vẫn được đánh ngay trong lượt này.",
+     "picks": [
+      "go battle_start"
+     ]
+    },
+    {
+     "goal": "Đánh vào Cạn lời.",
+     "why": "2.200 công hơn 1.400 công. Quái đối thủ bị phá.",
+     "picks": [
+      "attack AH-03"
+     ]
+    }
+   ],
+   "card": "PK20"
+  },
+  {
+   "key": "tribute",
+   "level": 0,
+   "title": "Hiến tế để gọi quái lớn",
+   "intro": "Quái cấp 5 và 6 cần một quái trên sân nhường chỗ. Cấp 7 trở lên cần hai. Gọi kiểu này vẫn tính là lần gọi thường của lượt.",
+   "summary": "Nhiều quái có hiệu ứng khi vào sân. Đọc chữ trên lá trước khi gọi để chọn đúng lúc.",
+   "board": {
+    "turn": 3,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "AH-09",
+       "MM-15"
+      ],
+      "field": [
+       "N17@2"
+      ]
+     },
+     {
+      "field": [
+       "TG-09@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Hiến tế NPC để gọi Sad Pablo Escobar.",
+     "why": "Lá này cấp 5 nên cần một quái nhường chỗ. Đổi NPC 100 công lấy quái 2.100 công.",
+     "picks": [
+      "summon AH-09"
+     ]
+    },
+    {
+     "goal": "Kích hoạt hiệu ứng, chọn Where Banana.",
+     "why": "Khi được gọi, lá này trừ 500 công của một quái đối thủ.",
+     "picks": [
+      "activate AH-09"
+     ]
+    },
+    {
+     "goal": "Tấn công Where Banana.",
+     "why": "2.100 công gặp 1.500 công. Không bị trừ công thì bạn chỉ hơn được 100.",
+     "picks": [
+      "go battle_start",
+      "attack AH-09"
+     ]
+    }
+   ],
+   "card": "AH-09"
+  },
+  {
+   "key": "support",
+   "level": 0,
+   "title": "Phép và bẫy",
+   "intro": "Phép dùng ngay trong lượt của bạn. Bẫy phải úp xuống trước và chờ sang lượt sau mới lật được.",
+   "summary": "Úp bẫy trước khi kết thúc lượt để đối thủ phải dè chừng. Lật nó đúng lúc điều kiện trên lá xảy ra.",
+   "board": {
+    "turn": 3,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "DD13",
+       "CE1-MM5",
+       "CN3"
+      ],
+      "field": [
+       "MM-07@2"
+      ]
+     },
+     {
+      "field": [
+       "TG-09@2"
+      ],
+      "hand": [
+       "Q2",
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Dùng phép Duang~ cho Mèo Trọc Bingus.",
+     "why": "Mèo có 1.550 công, thua Where Banana. Phép này cộng 900 công tới cuối lượt.",
+     "picks": [
+      "activate DD13"
+     ]
+    },
+    {
+     "goal": "Tấn công Where Banana.",
+     "why": "2.450 công gặp 2.000 công.",
+     "picks": [
+      "go battle_start",
+      "attack MM-07"
+     ]
+    },
+    {
+     "goal": "Úp bẫy Oh No Black Cat.",
+     "why": "Đánh xong là sang pha Chính 2, vẫn được ra bài. Bẫy úp lượt này thì lượt sau mới dùng được.",
+     "picks": [
+      "set CE1-MM5"
+     ]
+    },
+    {
+     "goal": "Kết thúc lượt.",
+     "why": "Hết lượt thì Mèo Trọc Bingus trở lại 1.550 công. Cái bẫy sẽ giữ nó.",
+     "picks": [
+      "go end"
+     ]
+    },
+    {
+     "goal": "Lật bẫy khi đối thủ tấn công.",
+     "why": "Ratio có 1.600 công nên dám đánh mèo của bạn. Bẫy này chặn đòn, phá quái đang đánh và hồi cho bạn 500 LP.",
+     "picks": [
+      "summon Q2",
+      "go battle_start",
+      "attack Q2",
+      "activate CE1-MM5"
+     ]
+    }
+   ],
+   "card": "DD13"
+  },
+  {
+   "key": "synchro",
+   "level": 1,
+   "title": "Đồng bộ",
+   "intro": "Bộ phụ chứa những quái mạnh gọi bằng cách ghép quái trên sân. Đồng bộ cần một quái Tuner và quái khác, tổng cấp bằng đúng cấp của lá muốn gọi.",
+   "summary": "Cấp 2 cộng cấp 4 ra cấp 6. Gọi từ bộ phụ là gọi đặc biệt, không tốn lần gọi thường.",
+   "board": {
+    "turn": 1,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "MM-01",
+       "MM-03",
+       "MM-15"
+      ],
+      "extra": [
+       "RL-E4"
+      ]
+     },
+     {
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Gọi thường Mèo \"Hả?\" rồi rủ thêm Mèo Xoay Vòng Vòng.",
+     "why": "Gọi thường xong, Mèo \"Hả?\" gọi đặc biệt một quái Mèo Meme từ tay. Một lá thành hai quái.",
+     "picks": [
+      "summon MM-01",
+      "activate MM-01 1",
+      "number 0"
+     ]
+    },
+    {
+     "goal": "Đồng bộ hai mèo thành Cursed Cat.",
+     "why": "Mèo \"Hả?\" là Tuner cấp 2, Mèo Xoay Vòng Vòng cấp 4. Cursed Cat cấp 6.",
+     "picks": [
+      "synchro RL-E4",
+      "number 0"
+     ]
+    },
+    {
+     "goal": "Dùng Hộp Các-tông cho Cursed Cat.",
+     "why": "Phép này giúp nó thoát lần bị phá đầu tiên.",
+     "picks": [
+      "activate MM-15"
+     ]
+    }
+   ],
+   "card": "MM-01"
+  },
+  {
+   "key": "xyz",
+   "level": 1,
+   "title": "Xyz",
+   "intro": "Xyz cần các quái cùng cấp. Chúng không xuống mộ mà nằm bên dưới quái Xyz để làm nguyên liệu.",
+   "summary": "Quái Xyz có hạng, không có cấp. Hai quái cấp 4 gọi được quái Xyz hạng 4.",
+   "board": {
+    "turn": 3,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "CE1-MM4",
+       "MM-15"
+      ],
+      "field": [
+       "TG-09@1"
+      ],
+      "extra": [
+       "DD-E5"
+      ]
+     },
+     {
+      "field": [
+       "AH-10@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Gọi thường Mèo Ổ Bánh Mì.",
+     "why": "Where Banana và Mèo Ổ Bánh Mì đều cấp 4. Đủ hai quái cùng cấp.",
+     "picks": [
+      "summon CE1-MM4"
+     ]
+    },
+    {
+     "goal": "Xếp chồng hai quái để gọi Nhìn Gì? Nhìn Mày Thì Sao?",
+     "why": "Chọn cả hai quái cấp 4 làm nguyên liệu.",
+     "picks": [
+      "xyz DD-E5",
+      "number 0"
+     ]
+    },
+    {
+     "goal": "Tấn công Ai Hỏi Mà Mày Trả Lời?",
+     "why": "Quái Xyz có 2.400 công, vượt 1.900 công của đối thủ.",
+     "picks": [
+      "go battle_start",
+      "attack DD-E5"
+     ]
+    }
+   ],
+   "card": "CE1-MM4"
+  },
+  {
+   "key": "link",
+   "level": 1,
+   "title": "Link",
+   "intro": "Quái Link không có thủ và luôn ở thế công. Số Link là số nguyên liệu, mũi tên chỉ vào những ô mở cho quái Link khác.",
+   "summary": "Giữa bàn có hai ô chung, mỗi bên chỉ dùng được một. Đặt Link ở đó để giữ nguyên năm ô quái của mình.",
+   "board": {
+    "turn": 3,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "AH-04",
+       "AH-06"
+      ],
+      "extra": [
+       "AH-E2"
+      ],
+      "grave": [
+       "CN3"
+      ]
+     },
+     {
+      "field": [
+       "TG-09@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Gọi thường Hỏi chấm rồi rủ thêm một quái.",
+     "why": "Gọi thường xong, Hỏi chấm gọi đặc biệt một quái Ai Hỏi từ tay.",
+     "picks": [
+      "summon AH-04",
+      "activate AH-04 1",
+      "number 0"
+     ]
+    },
+    {
+     "goal": "Gọi Boy and Girl Texting vào ô chung.",
+     "why": "Link này nhận hai quái bất kỳ, không cần cùng cấp.",
+     "picks": [
+      "link AH-E2",
+      "slot 5"
+     ]
+    },
+    {
+     "goal": "Lấy lại một lá phép từ mộ.",
+     "why": "Khi được gọi, Boy and Girl Texting đưa một lá phép hoặc bẫy từ mộ về tay.",
+     "picks": [
+      "activate AH-E2"
+     ]
+    }
+   ],
+   "card": "AH-04"
+  },
+  {
+   "key": "fusion",
+   "level": 1,
+   "title": "Dung hợp",
+   "intro": "Dung hợp cần một lá phép Dung hợp. Nguyên liệu lấy được cả trên tay lẫn trên sân.",
+   "summary": "Dung hợp dùng được quái còn trên tay nên không cần gọi chúng ra trước.",
+   "board": {
+    "turn": 3,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "CP27",
+       "CE1-MM4",
+       "TG-09",
+       "DD13"
+      ],
+      "extra": [
+       "LC1"
+      ]
+     },
+     {
+      "field": [
+       "MM-E2@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Dùng Điệu Nhảy Hợp Thể để gọi mèo Grumpy.",
+     "why": "I Had Fun Once. It Was Awful. cần một quái Mèo Meme và một quái bất kỳ. Cả hai đang ở trên tay. Phép này còn gây 300 sát thương.",
+     "picks": [
+      "activate CP27",
+      "number 0"
+     ]
+    },
+    {
+     "goal": "Kích hoạt hiệu ứng, chọn The Cat King.",
+     "why": "Lá này lấy công bằng đúng công của mục tiêu, tức là 2.800.",
+     "picks": [
+      "activate LC1"
+     ]
+    },
+    {
+     "goal": "Dùng phép Duang~ để vượt lên.",
+     "why": "Hai bên đang bằng công, đánh nhau thì cùng bị phá. Cộng thêm 900 công là thắng hẳn.",
+     "picks": [
+      "activate DD13"
+     ]
+    },
+    {
+     "goal": "Tấn công The Cat King.",
+     "why": "3.700 công gặp 2.800 công.",
+     "picks": [
+      "go battle_start",
+      "attack LC1"
+     ]
+    }
+   ],
+   "card": "CP27"
+  },
+  {
+   "key": "ritual",
+   "level": 1,
+   "title": "Nghi lễ",
+   "intro": "Quái Nghi lễ nằm trong bộ chính. Cần có nó trên tay, một lá phép Nghi lễ và quái nhường chỗ đủ tổng cấp.",
+   "summary": "Quái nhường chỗ lấy từ tay hoặc từ sân, tổng cấp bằng hoặc hơn cấp của quái Nghi lễ.",
+   "board": {
+    "turn": 3,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "PK13",
+       "PK5",
+       "PK4"
+      ],
+      "field": [
+       "PK8@2"
+      ]
+     },
+     {
+      "back": [
+       "DD17@2 down"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Dùng Tiến Hoá để gọi Magikarp Hóa Gyarados.",
+     "why": "Gyarados cấp 7. Snorlax cấp 6 trên sân cộng Magikarp cấp 1 trên tay là vừa đủ.",
+     "picks": [
+      "activate PK13",
+      "number 0"
+     ]
+    },
+    {
+     "goal": "Kích hoạt hiệu ứng, phá lá úp của đối thủ.",
+     "why": "Dọn lá úp trước khi đánh thì không sợ dính bẫy.",
+     "picks": [
+      "activate PK5"
+     ]
+    },
+    {
+     "goal": "Đánh thẳng vào LP.",
+     "why": "Đối thủ không còn gì để đỡ 2.800 công.",
+     "picks": [
+      "go battle_start",
+      "attack PK5"
+     ]
+    }
+   ],
+   "card": "PK13"
+  },
+  {
+   "key": "special",
+   "level": 2,
+   "title": "Gọi đặc biệt từ tay",
+   "intro": "Bạn đi sau và sân đang trống. Một số quái tự ra sân khi điều kiện trên lá được đáp ứng, không tốn lần gọi thường.",
+   "summary": "Gọi đặc biệt trước, gọi thường sau. Một lượt có thể ra nhiều quái nếu biết xếp thứ tự.",
+   "board": {
+    "turn": 2,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "AH-03",
+       "MM-07"
+      ],
+      "deck": [
+       "CN3"
+      ]
+     },
+     {
+      "field": [
+       "TG-09@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Gọi đặc biệt Bộ trưởng trả lời?",
+     "why": "Bạn không có quái, đối thủ có quái. Đúng điều kiện nên quái cấp 6 này ra sân không cần hiến tế.",
+     "picks": [
+      "own_way AH-03",
+      "number 0"
+     ]
+    },
+    {
+     "goal": "Lấy lá phép từ bộ bài.",
+     "why": "Khi được gọi, lá này tìm một lá phép hoặc bẫy trong bộ bài rồi đưa lên tay.",
+     "picks": [
+      "activate AH-03"
+     ]
+    },
+    {
+     "goal": "Dùng phép vừa lấy để phá Where Banana.",
+     "why": "Phép này phá một quái có công từ 2.000 trở xuống.",
+     "picks": [
+      "activate CN3"
+     ]
+    },
+    {
+     "goal": "Gọi thường Mèo Trọc Bingus.",
+     "why": "Lần gọi thường của lượt này vẫn còn nguyên.",
+     "picks": [
+      "summon MM-07"
+     ]
+    },
+    {
+     "goal": "Cho cả hai quái đánh thẳng.",
+     "why": "2.200 cộng 1.550 là 3.750 sát thương trong một lượt.",
+     "picks": [
+      "go battle_start",
+      "attack AH-03",
+      "attack MM-07"
+     ]
+    }
+   ],
+   "card": "AH-03"
+  },
+  {
+   "key": "handtrap",
+   "level": 2,
+   "title": "Bẫy ngay trên tay",
+   "intro": "Lượt của đối thủ, sân bạn trống. Vài lá bẫy dùng được thẳng từ tay, không cần úp trước.",
+   "summary": "Giữ một lá đáp trả trên tay thì sân trống cũng chưa chắc đã thua đòn.",
+   "board": {
+    "turn": 4,
+    "active": 1,
+    "seats": [
+     {
+      "hand": [
+       "Q12",
+       "MM-07"
+      ]
+     },
+     {
+      "field": [
+       "TG-09@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Dùng Coffin dance từ tay khi bị đánh thẳng.",
+     "why": "Bạn không có quái và quái đang đánh có không quá 2.100 công. Bẫy chặn đòn rồi phá nó.",
+     "picks": [
+      "go battle_start",
+      "attack TG-09",
+      "activate Q12"
+     ]
+    },
+    {
+     "goal": "Tới lượt bạn. Gọi thường Mèo Trọc Bingus.",
+     "why": "Đối thủ vừa mất quái duy nhất. Đây là lúc phản công.",
+     "picks": [
+      "go end",
+      "summon MM-07"
+     ]
+    },
+    {
+     "goal": "Đánh thẳng vào LP.",
+     "why": "Sân đối thủ trống. Cả 1.550 công vào LP.",
+     "picks": [
+      "go battle_start",
+      "attack MM-07"
+     ]
+    }
+   ],
+   "card": "Q12"
+  },
+  {
+   "key": "chain",
+   "level": 2,
+   "title": "Chuỗi",
+   "intro": "Khi một lá được kích hoạt, hai bên có thể lần lượt đáp trả. Các lá nối thành chuỗi và giải quyết ngược từ lá cuối về lá đầu.",
+   "summary": "Lá thứ tư chặn lá thứ ba, nên lá thứ hai của bạn vẫn có tác dụng và chặn được lá đầu tiên.",
+   "board": {
+    "turn": 4,
+    "active": 1,
+    "seats": [
+     {
+      "back": [
+       "CP20@1 down",
+       "CP20@3 down"
+      ]
+     },
+     {
+      "hand": [
+       "CK-11",
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ],
+      "back": [
+       "CP20@2 down"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Dùng Phản Đối! chặn phép của đối thủ.",
+     "why": "Cà khịa sắp gây 700 sát thương cho bạn. Phản Đối! vô hiệu một phép hoặc bẫy vừa kích hoạt.",
+     "picks": [
+      "activate CK-11",
+      "activate CP20"
+     ]
+    },
+    {
+     "goal": "Dùng tiếp Phản Đối! thứ hai.",
+     "why": "Đối thủ cũng có Phản Đối! để chặn lá của bạn. Chỉ Bẫy phản công mới đáp trả được Bẫy phản công.",
+     "picks": [
+      "activate CP20",
+      "activate CP20"
+     ]
+    }
+   ],
+   "card": "CP20"
+  },
+  {
+   "key": "lethal",
+   "level": 2,
+   "title": "Tính đòn kết thúc",
+   "intro": "Đối thủ còn 3.400 LP và một quái yếu. Cộng sát thương của từng đòn trước khi đánh để biết có thắng ngay được không.",
+   "summary": "Đếm cả phần chênh lệch khi hạ quái lẫn số lần đánh của từng quái. Đủ thì kết thúc luôn.",
+   "board": {
+    "turn": 5,
+    "active": 0,
+    "seats": [
+     {
+      "field": [
+       "TG-09@1",
+       "CP17@3"
+      ]
+     },
+     {
+      "lp": 3400,
+      "field": [
+       "N17@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Vào pha Giao tranh.",
+     "why": "Where Banana đánh NPC được 1.900. Mèo Cầu Vồng Bánh Quy đánh được hai lần, mỗi lần 1.000. Tổng là 3.900.",
+     "picks": [
+      "go battle_start"
+     ]
+    },
+    {
+     "goal": "Cho Where Banana hạ NPC.",
+     "why": "Dùng quái mạnh để dọn đường. Đối thủ còn 1.500 LP.",
+     "picks": [
+      "attack TG-09"
+     ]
+    },
+    {
+     "goal": "Cho Mèo Cầu Vồng Bánh Quy đánh thẳng.",
+     "why": "Đòn thứ nhất lấy 1.000 LP. Còn 500.",
+     "picks": [
+      "attack CP17"
+     ]
+    },
+    {
+     "goal": "Đánh thêm lần nữa.",
+     "why": "Lá này đánh được hai lần mỗi lượt. Đòn này kết thúc ván.",
+     "picks": [
+      "attack CP17"
+     ]
+    }
+   ],
+   "card": "TG-09"
+  },
+  {
+   "key": "five",
+   "level": 2,
+   "title": "Đủ năm mảnh là thắng",
+   "intro": "Không phải ván nào cũng thắng bằng cách đánh hết LP. Có đủ năm mảnh Vũ Công Người Brazil trên tay thì thắng ngay.",
+   "summary": "Bộ bài này chỉ cần rút thật nhanh. Gặp nó thì phải đánh sớm hoặc chặn các lá giúp rút bài.",
+   "board": {
+    "turn": 3,
+    "active": 0,
+    "seats": [
+     {
+      "hand": [
+       "X1",
+       "X2",
+       "X3",
+       "X4",
+       "PN21"
+      ],
+      "deck": [
+       "X5"
+      ]
+     },
+     {
+      "field": [
+       "TG-09@2"
+      ],
+      "hand": [
+       "TL-02",
+       "TL-02",
+       "TL-02",
+       "TL-02"
+      ]
+     }
+    ]
+   },
+   "turns": [
+    {
+     "goal": "Gọi thường À Ra Thế.",
+     "why": "Bạn đã có bốn mảnh. Khi được gọi, lá này cho rút một lá.",
+     "picks": [
+      "summon PN21"
+     ]
+    },
+    {
+     "goal": "Kích hoạt hiệu ứng để rút bài.",
+     "why": "Mảnh còn thiếu là Chân Trái. Nó đang nằm trên cùng bộ bài.",
+     "picks": [
+      "activate PN21"
+     ]
+    }
+   ],
+   "card": "PN21"
+  }
+ ]
 }

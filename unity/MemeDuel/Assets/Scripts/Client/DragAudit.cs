@@ -224,17 +224,6 @@ namespace MemeDuel
             yield return DragEvent(CardPointer.Move,dst);Snap("direct");
             yield return DragEvent(CardPointer.Release,dst);
             Verify(Board.rev==21&&stage.Direct&&stage.Striking,"hit companion by gesture");
-            Home();yield return Drawn;
-            yield return Press("HƯỚNG DẪN CHƠI");
-            Verify(page==Place.Guided&&studyStep==0,"open hands-on practice");
-            pos=controls.Find(x=>x.label=="Chọn Hand 0").rect.center;
-            dst=stage.Bounds(stage.Find(Zone.Unit,0,1)).center;
-            yield return DragEvent(CardPointer.Press,pos);
-            yield return DragEvent(CardPointer.Move,dst);Snap("guided");
-            yield return DragEvent(CardPointer.Release,dst);
-            Verify(Board.rev==0&&pendingDrop!=null,"tutorial also asks");Snap("guided-menu");
-            yield return Press("drop/"+studyAction);
-            Verify(Board.rev==1&&studyPart==StudyPart.Result,"practice drag");
             yield return SpellDropTest();
             yield return ConfirmOwnCardTest();
             yield return Scenario("brainrot","ai-hoi",2466,1,5);

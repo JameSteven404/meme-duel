@@ -53,7 +53,7 @@ Ví dụ [MM-01](../arena/data/rules.tsv) là mã in trên thẻ. **meo-ha** là
 
 | Mục trong game | Nguồn dựng | Dữ liệu để phát lại |
 |---|---|---|
-| [Hướng dẫn chơi](rust/HUONG-DAN-CHOI.md) | [15 bài và 39 bước](../arena/data/academy.json) · [Điều khiển](../unity/MemeDuel/Assets/Scripts/Client/Academy.cs) | [Danh sách](../unity/MemeDuel/Assets/Scripts/Client/StudyMenu.cs) · [Sân tập](../unity/MemeDuel/Assets/Scripts/Client/StudyBoard.cs) · [Kiểm luật](../arena/core/tests/academy.rs) |
+| [Hướng dẫn chơi](rust/HUONG-DAN-CHOI.md) | [15 bài và 50 bước](../arena/data/academy.json) · [Điều khiển](../unity/MemeDuel/Assets/Scripts/Client/Academy.cs) | [Danh sách](../unity/MemeDuel/Assets/Scripts/Client/StudyMenu.cs) · [Chạy bài học](../arena/core/src/duel/lesson.rs) · [Kiểm luật](../arena/core/src/duel/tests/lessons.rs) |
 | Học cách đánh | [practice.py](../scripts/arena/practice.py) | [practice.json](../arena/data/practice.json) · [Bài cũ cho ván đã lưu](../arena/data/practice-archive.json) |
 | Xem triệu hồi | [showcase.py](../scripts/arena/showcase.py) | [showcase.json](../arena/data/showcase.json) |
 | Xem trên sân | [album_lines.rs](../arena/core/examples/album_lines.rs) | [album-lines.json](../arena/data/album-lines.json) |

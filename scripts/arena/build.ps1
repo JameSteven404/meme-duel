@@ -110,7 +110,6 @@ try {
     Copy-DuelFile (Join-Path $root 'arena\data\practice.json') (Join-Path $art 'practice.json')
     Copy-DuelFile (Join-Path $root 'arena\data\album-lines.json') (Join-Path $art 'album-lines.json')
     Copy-DuelFile (Join-Path $root 'arena\data\search.txt') (Join-Path $art 'search.txt')
-    Copy-DuelFile (Join-Path $root 'arena\data\academy.json') (Join-Path $art 'academy.json')
     Copy-DuelFile (Join-Path $root 'arena\data\chain-study.json') (Join-Path $art 'chain-study.json')
     Copy-DuelFile (Join-Path $root 'arena\data\tutorials.json') (Join-Path $art 'tutorials.json')
     Copy-DuelFile (Join-Path $root 'arena\data\showcase.json') (Join-Path $art 'showcase.json')

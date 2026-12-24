@@ -137,10 +137,9 @@ namespace MemeDuel
         // the rival's only a little: their extra deck lies right next to it.
         Rect LifeFrame(int seat,float shown=1)
         {
-            bool lesson=page==Place.Guided;
             float x=seat==0?64:1352;
             // Your own ends before the workshop pile.
-            return R(x+(seat==0?-450:300)*(1-shown),seat==1?24:lesson?504:796,seat==1?240:lesson?208:204,80);
+            return R(x+(seat==0?-450:300)*(1-shown),seat==1?24:796,seat==1?240:204,80);
         }
         Rect LifeBadge(int seat,float shown=1)
         {

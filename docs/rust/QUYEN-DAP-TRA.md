@@ -19,7 +19,7 @@
 
 **Hiệu ứng tự áp dụng** không chờ lựa chọn. Chẳng hạn, Lấy đà của Swole Doge tự tăng 250 Gắt đầu mỗi lượt của bạn, tối đa 1.000 Gắt cộng dồn. Xem `skills.rs` dòng 98 và `resolve.rs` dòng 804.
 
-Trong `arena/data/academy.json`, **bài 4** tập dùng Uno Reverse từ tay khi đối thủ đánh thẳng. **Bài 12** tập nối rep thứ ba bằng Tay Chụm Kiểu Ý khi bạn đang gọi meme. Bài hướng dẫn yêu cầu làm đúng nước mẫu. Trong ván thường, bạn có quyền bỏ qua. Muốn so sánh hai kết quả có sẵn, bấm **Thử đáp trả** ở bài 12. Bài thử riêng đưa bạn vào lượt đối thủ, cho nối thêm Phản Đối! ở #4 hoặc dừng ở #3. Bấm **Thử cách khác** để so sánh.
+Trong `arena/data/academy.json`, **bài 12** tập đáp trả bằng lá trên tay ngay trong lượt đối thủ, **bài 13** tập nối luồng rep. Bài hướng dẫn yêu cầu làm đúng nước mẫu. Trong ván thường, bạn có quyền bỏ qua. Muốn so sánh hai kết quả có sẵn, bấm **Thử đáp trả** ở bài 13. Bài thử riêng đưa bạn vào lượt đối thủ, cho nối thêm Phản Đối! ở #4 hoặc dừng ở #3. Bấm **Thử cách khác** để so sánh.
 
 ## Tám thuật ngữ theo mức ưu tiên
 

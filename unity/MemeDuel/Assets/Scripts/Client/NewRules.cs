@@ -113,7 +113,8 @@ namespace MemeDuel
     }
     [Serializable] internal sealed class NewPacket
     {
-        public int rules,rev,hint=-1;
+        public int rules,rev,hint=-1,step;
+        public bool auto;
         public Position state;
 
         public Packet Read(int[] pool)
@@ -142,7 +143,7 @@ namespace MemeDuel
                     "summon"=>"summon","set"=>OfMonster(a)?"summon":"set","flip"=>"flip","turn"=>"turn","attack"=>"attack",
                     "own_way" or "synchro" or "xyz" or "link"=>"special",_=>"cast"},
                 guard=a.act=="set"});
-            return new Packet{state=board,view=v,hint=hint,
+            return new Packet{state=board,view=v,hint=hint,step=step,auto=auto,
                 source=Array.ConvertAll(v.actions,a=>a.id),via=Array.ConvertAll(v.actions,_=>-1)};
         }
         public static string Way(int id)=>(id>=0?Engine.Kind(id):"") switch{"monster"=>"effect","trap"=>"trap",_=>"cast"};
@@ -166,7 +167,7 @@ namespace MemeDuel
     [Serializable] internal sealed class PoolCard
     {
         public string code,text,kind,style;
-        public int speed,level,atk,def;
+        public int speed,level,scale,atk,def;
         public bool tuner,extra;
         public string[] arrows;
     }
@@ -182,8 +183,24 @@ namespace MemeDuel
         static string[] kinds;
         // What the new core plays a card as. The library may still show the old kind.
         public static string Kind(int id){Pool();return kinds[id];}
-        // The new pool has its own order. Its card texts replace the old ones for the whole run,
-        // so with the flag on, a screen still played by the old core shows the new words too.
+        // Some cards have another type, level, strength or text by the new rules. The library holds one
+        // set of words at a time and `spare` the other, so each screen reads what its duel plays.
+        static PoolCard[] spare;
+        public static bool Worded {get;private set;}
+        public static void Words(bool fresh)
+        {
+            if(Worded==fresh)return;
+            Pool();Worded=fresh;
+            for(int n=0;n<spare.Length;n++){
+                var card=library.cards[pool[n]];var now=spare[n];
+                spare[n]=new PoolCard{code=card.original.code,text=card.text,kind=card.kind,style=card.style,speed=card.speed,level=card.level,
+                    scale=card.scale,atk=card.atk,def=card.def,tuner=card.tuner,extra=card.extra,arrows=card.original.arrows};
+                card.text=now.text;card.kind=now.kind;card.style=now.style;card.speed=now.speed;card.level=now.level;
+                card.scale=now.scale;card.atk=now.atk;card.def=now.def;card.tuner=now.tuner;card.extra=now.extra;
+                card.original.arrows=now.arrows;
+            }
+        }
+        // The new pool has its own order.
         internal static int[] Pool()
         {
             if(pool!=null)return pool;
@@ -194,18 +211,15 @@ namespace MemeDuel
                 map[n]=library.Id(cards[n].code);
                 if(map[n]<0)throw new InvalidOperationException("Thư viện thiếu lá "+cards[n].code+".");
                 kinds[map[n]]=cards[n].kind;
-                if(!NewRules)continue;
-                // The new core plays another type, level or strength for some cards. The reader shows what it plays.
-                var card=library.cards[map[n]];var now=cards[n];
-                card.text=now.text;card.kind=now.kind;card.style=now.style;card.speed=now.speed;card.level=now.level;
-                card.atk=now.atk;card.def=now.def;card.tuner=now.tuner;card.extra=now.extra;card.scale=0;
-                card.original.arrows=now.arrows;
             }
+            spare=cards;
             return pool=map;
         }
         static Packet Read(string text)=>
             text.IndexOf("\"rules\":3",0,Math.Min(48,text.Length),StringComparison.Ordinal)>=0?
                 JsonUtility.FromJson<NewPacket>(text).Read(Pool()):JsonUtility.FromJson<Packet>(text);
+        internal static string BookJson()=>Send("{\"op\":\"book\"}");
+        public static Packet Lesson(int index,int step)=>Run("{\"op\":\"lesson\",\"index\":"+index+",\"step\":"+step+"}");
         public static int Hint()=>JsonUtility.FromJson<Packet>(Send("{\"op\":\"hint\"}")).hint;
     }
 }

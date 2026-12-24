@@ -115,7 +115,7 @@ namespace MemeDuel
                 string now=Board.pendulum?PendulumWindow():Board.phase=="discard"?"Bỏ "+Math.Max(1,Board.sides[0].hand.Length-6)+" lá":"";
                 if(now.Length>0&&!HasToast)Outlined(under,now,22,Sun,Face.Bold,TextAnchor.MiddleCenter,14);
             }
-            ReplySwitch();
+            if(studying)StudyPanel();else ReplySwitch();
             if(StoneTool(0,"H","Gợi ý","Gợi ý nước đi   [H]",canPlay&&!choosingTarget)){Hint();return;}
             if(StoneTool(1,"i","Trạng thái sân","Trạng thái sân",true)){OpenStatus();return;}
             if(StoneTool(2,"≡","Nhật ký","Nhật ký",true)){OpenLog();return;}

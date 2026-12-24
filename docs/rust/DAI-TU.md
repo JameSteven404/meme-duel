@@ -8,7 +8,7 @@ Từ chuyên môn của đợt này, kèm cách dùng để ra lệnh cho agent:
 
 | Việc | Bên giữ | Tệp |
 | --- | --- | --- |
-| Viết lõi luật mới theo [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7, luật ở [LUAT-DAC-TA.md](LUAT-DAC-TA.md). Xong bước 1–26: luật, 885 lá và 39 bộ ở định dạng mới (`node scripts/arena/effects.mjs`), cầu nối (`"rules":3`), ba mức bot, và Unity đánh được trọn ván bằng luật mới khi mở game với `-newRules` (chưa lưu ván), kể cả đấu qua mạng LAN. Tiếp theo là bước 27. Lõi cũ chỉ nhận sửa lỗi sập | Claude | `arena/core/src/duel/`, `arena/core/src/bridge.rs`, `scripts/arena/effects.mjs`, `cs/Client/NewRules.cs`, `AskTray.cs`, `NewRulesAudit.cs` |
+| Viết lõi luật mới theo [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7, luật ở [LUAT-DAC-TA.md](LUAT-DAC-TA.md). Xong bước 1–27: luật, 885 lá và 39 bộ ở định dạng mới (`node scripts/arena/effects.mjs`), cầu nối (`"rules":3`), ba mức bot, và Unity đánh được trọn ván bằng luật mới khi mở game với `-newRules` (chưa lưu ván), kể cả đấu qua mạng LAN. Phần hướng dẫn chơi có 15 bài mới trên bàn thật, không còn trắc nghiệm. Tiếp theo là bước 28. Lõi cũ chỉ nhận sửa lỗi sập | Claude | `arena/core/src/duel/`, `arena/core/src/bridge.rs`, `scripts/arena/effects.mjs`, `cs/Client/NewRules.cs`, `AskTray.cs`, `NewRulesAudit.cs` |
 | Hiệu ứng, bậc và hệ cho đợt meme đầu | chưa ai | `arena/data/memes.json` (ảnh đã có), `arena/data/meme-lists/` |
 
 ## Lộ trình

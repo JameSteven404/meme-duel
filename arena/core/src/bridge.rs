@@ -1,6 +1,6 @@
 //! Single-session UTF-8 ABI. Unity owns neither the cards nor the rules.
 //! Every successful input returns the new observation for seat zero.
-use super::duel::{card_text, choose, pool, Class, Match, Row, Tape, Type, TAPE};
+use super::duel::{card_text, choose, pool, Class, Lesson, Match, Row, Tape, Type, BOOK, TAPE};
 use super::*;
 use serde_json::{json, Value};
 use std::ffi::{c_char, CStr, CString};
@@ -13,6 +13,8 @@ static MATCH: Mutex<Option<Table>> = Mutex::new(None);
 enum Table {
     Old(Game),
     New(Match),
+    /// Bài của Học viện, chỉ nhận đúng nước của bài.
+    Study(Lesson),
 }
 impl Match {
     /// Ghế `seat` đang được hỏi, và máy khách đang nhìn đúng gói mới nhất.
@@ -70,6 +72,13 @@ impl Table {
                 json!({"rules": NEW, "rev": rev, "state": f.duel.view(0)})
             }
             .to_string()),
+            Self::Study(l) => Ok({
+                let (hint, auto) = l.next().map_or((-1, false), |(n, auto)| (n as i32, auto));
+                let rev = l.game.duel.moves.len();
+                let state = l.game.duel.view(0);
+                json!({"rules": NEW, "rev": rev, "hint": hint, "auto": auto, "step": l.step(), "state": state})
+            }
+            .to_string()),
         }
     }
 }
@@ -95,6 +104,13 @@ enum Request {
         custom: Option<Deck>,
         #[serde(default)]
         rules: u8,
+    },
+    /// Các bài của Học viện, nguyên văn `academy.json`.
+    Book,
+    /// Mở bài `index` ở đầu bước `step`.
+    Lesson {
+        index: usize,
+        step: usize,
     },
     Observe,
     /// Nước bot sẽ đi nếu ngồi ghế của bạn. Ở luật cũ con số này nằm sẵn trong gói.
@@ -183,6 +199,9 @@ fn run(input: &str) -> Result<String, String> {
         let cards: Vec<_> = rows.iter().map(|r| printed(r, rows)).collect();
         return Ok(json!({"effects": pool().effects, "cards": cards}).to_string());
     }
+    if let Request::Book = req {
+        return Ok(BOOK.into());
+    }
     if let Request::Validate { deck, rules } = req {
         if rules == NEW {
             pool().deck(&deck)?;
@@ -239,6 +258,10 @@ fn run(input: &str) -> Result<String, String> {
                 f.due(0, rev)?;
                 f.answer(index)?
             }
+            Table::Study(l) => {
+                l.game.due(0, rev)?;
+                l.play(index)?
+            }
         },
         Request::Bot { rev, level } => match lock.as_mut().ok_or(empty)? {
             Table::Old(g) if g.actor() != 1 || g.revision() != rev => {
@@ -250,12 +273,18 @@ fn run(input: &str) -> Result<String, String> {
                 let pick = choose(&f.duel, level).ok_or("Ván đã kết thúc.")?;
                 f.answer(pick)?
             }
+            Table::Study(l) => {
+                l.game.due(1, rev)?;
+                let (pick, _) = l.next().ok_or("Bài học đã xong.")?;
+                l.play(pick)?
+            }
         },
         Request::Observe => {}
         Request::Save => {
             return match lock.as_ref().ok_or(empty)? {
                 Table::Old(g) => serde_json::to_string(g.tape()),
                 Table::New(f) => serde_json::to_string(&f.tape()),
+                Table::Study(_) => return Err("Bài học không ghi lại được.".into()),
             }
             .map_err(|e| e.to_string())
         }
@@ -266,9 +295,11 @@ fn run(input: &str) -> Result<String, String> {
                     choose(&f.duel, 1)
                 }
                 Table::New(_) => None,
+                Table::Study(l) => l.next().map(|(n, _)| n),
             };
             return Ok(json!({"hint": hint.map_or(-1, |i| i as i32)}).to_string());
         }
+        Request::Lesson { index, step } => *lock = Some(Table::Study(Lesson::open(index, step)?)),
         Request::Resume { tape } => *lock = Some(Table::open(tape, None)?),
         Request::Review { tape, step } => return Table::open(tape, Some(step))?.packet(),
         _ => unreachable!(),
@@ -308,6 +339,34 @@ mod tests {
     use super::*;
     // The native ABI intentionally owns one live match. Serialize these fixtures only.
     static SESSION: Mutex<()> = Mutex::new(());
+    #[test]
+    fn a_lesson_runs_to_its_end_through_the_bridge() {
+        let _session = SESSION.lock().unwrap();
+        let ask =
+            |v: Value| -> Value { serde_json::from_str(&run(&v.to_string()).unwrap()).unwrap() };
+        let book = ask(json!({"op":"book"}));
+        let steps = book["lessons"][4]["turns"].as_array().unwrap().len();
+        let mut p = ask(json!({"op":"lesson","index":4,"step":0}));
+        assert_eq!(
+            (&p["rules"], &p["rev"], &p["step"]),
+            (&json!(3), &json!(0), &json!(0))
+        );
+        assert!(run(r#"{"op":"save"}"#).is_err());
+        assert!(run(r#"{"op":"play","rev":0,"index":99}"#).is_err());
+        let mut rivals = 0;
+        while p["step"] != steps {
+            let op = if p["state"]["actor"] == 1 {
+                "bot"
+            } else {
+                "play"
+            };
+            rivals += u32::from(op == "bot");
+            p = ask(json!({"op":op,"rev":p["rev"],"index":p["hint"],"level":0}));
+        }
+        assert!(rivals > 2);
+        assert_eq!(ask(json!({"op":"lesson","index":4,"step":2}))["step"], 2);
+        assert!(run(r#"{"op":"lesson","index":99,"step":0}"#).is_err());
+    }
     #[test]
     fn client_cannot_skip_or_repeat_turns() {
         let _session = SESSION.lock().unwrap();

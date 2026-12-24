@@ -4,7 +4,7 @@ Bản Windows 0.2.0 có 11 lựa chọn, mặc định tiếng Việt. Chọn **
 
 ## Khi sửa lời trong game Windows
 
-1. Tìm cụm từ trong [bảng chung](../../arena/data/i18n/common.json), [giao diện](../../arena/data/i18n/unity-ui.json) hoặc [các câu của trận đấu](../../arena/data/i18n/events.json). Mỗi dòng theo thứ tự mã trong `locales`. Với bài học, giữ nguyên khóa, đáp án và mã nước đi trong từng `academy.json`.
+1. Tìm cụm từ trong [bảng chung](../../arena/data/i18n/common.json), [giao diện](../../arena/data/i18n/unity-ui.json) hoặc [các câu của trận đấu](../../arena/data/i18n/events.json). Mỗi dòng theo thứ tự mã trong `locales`. Bài học trong `academy.json` hiện chỉ có tiếng Việt, mọi thứ tiếng khác đều hiện bản này.
 2. Với một câu thay đổi theo trận, thêm trọn câu và khai báo kiểu từng tham số trong `parameters`. Tiếng Việt đánh số từ `{0}` theo thứ tự xuất hiện. Các tiếng khác có thể đảo vị trí nhưng phải giữ đủ biến. Chỉ dùng `raw` cho tên meme, tên bộ do người chơi đặt hoặc mã cần giữ nguyên. Dùng `num` cho số, `label` cho nhãn đã có bản dịch, `zone` cho ô trên bàn và `coin` cho kết quả tung đồng xu.
 3. Chạy `node scripts/arena/languages.mjs`. Kiểm thư viện hiệu ứng sau khi đã dựng dữ liệu thẻ. Khi đổi ký tự, xem [cách tạo lại bộ phông](../../scripts/arena/fonts/README.md). Bản dựng Windows tự gọi `--unity` và chỉ nạp từ điển của tiếng được chọn.
 4. Chạy bài thử dưới đây trên máy đã cài Unity và Rust.

@@ -11,7 +11,7 @@ namespace MemeDuel
         static string OwnerLabel(int owner)=>owner==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ";
         static Color OwnerInk(int owner)=>owner==0?Mint:C(0xff7297);
         static readonly Color RoseText=C(0xff8fab);
-        // A live duel shows only what the next move needs. Lessons and replays keep their captions.
+        // A live duel shows only what the next move needs. Replays keep their captions.
         bool Duelling=>page==Place.Arena&&!isReview;
         static Color OwnerText(int owner)=>owner==0?Mint:RoseText;
         // The open chain and its result take turns on the free bricks right of the table.
@@ -22,12 +22,6 @@ namespace MemeDuel
             Line(x-size,y-dy*.4f,x,y+dy*.6f,color,weight);
             Line(x-.3f,y+dy*.6f,x+size,y-dy*.4f,color,weight);
         }
-        // A lesson shows the same phase disc as a duel, so the player learns to read it.
-        void LessonSeal()
-        {
-            if(Board!=null&&!Board.Over)StoneSeal(R(1035,stage.ToUI(Vector3.zero).y-65,130,130),C(0xb99a62),false);
-        }
-
         void RecentEvent()
         {
             if(stage.Busy||Board.rev==0||history.Count==0||ChainOpen||HasToast)return;

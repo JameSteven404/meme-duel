@@ -218,7 +218,7 @@ namespace MemeDuel
         bool SaveGame()
         {
             FinishMoveSave();
-            if(page==Place.Guided||isReview||NetworkMatch||Fresh||match==null||packet==null)return false;
+            if(isReview||NetworkMatch||Fresh||match==null||packet==null)return false;
             needsSave=true;
             try{
                 CaptureMove();

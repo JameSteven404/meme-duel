@@ -60,7 +60,7 @@ namespace MemeDuel
         // Keep rapid toggles and paging within the same sheet working.
         void GuardRepeatedPress()
         {
-            if(page!=Place.Arena&&page!=Place.Guided)return;
+            if(page!=Place.Arena)return;
             bool test=isAudit&&Probe.HasValue;
             if(CardEvent!=CardPointer.Press&&!(test&&ProbeClick&&Event.current.type==EventType.Repaint))return;
             bool repeat=test?probeRepeat:Event.current.clickCount>1;
@@ -80,11 +80,7 @@ namespace MemeDuel
         {
             if(carry!=null||pendingDrop!=null||side!=0||id<0||Consumed||!Hot(rect)||CardEvent!=CardPointer.Press||
                 !human||stage.Busy||dealing||RoomInterrupted||showResult)return false;
-            if(page==Place.Arena&&choosingTarget)return false;
-            if(page==Place.Guided){
-                bool reselect=studyPart==StudyPart.Method&&Source(Intended)==zone&&Intended.from==index;
-                if(!reselect&&(studyPart!=StudyPart.Card||!StudyWants(zone,side,index)))return false;
-            }else if(page!=Place.Arena||(!canPlay&&!pile))return false;
+            if(page!=Place.Arena||choosingTarget||!canPlay&&!pile)return false;
             var c=Grip(rect,zone,index,id,pile,command,method);
             if(c==null)return false;
             returningId=-1;
@@ -114,33 +110,30 @@ namespace MemeDuel
         {
             if(method<0)method=moveGroup;
             var c=new Carry{commandIndex=method,source=rect,start=Mouse,zone=zone,index=index,id=id,pile=pile,command=command,board=Board,page=page};
-            if(page==Place.Guided)c.modes.Add(new List<int>{studyAction});
-            else {
-                var groups=new Dictionary<(string,bool,int,bool),List<int>>();
-                for(int i=0;i<Board.actions.Length;i++){
-                    var m=Board.actions[i];
-                    if(!Matches(m,zone,index)||command&&!methods[method].choices.Contains(i))continue;
-                    // Changing stance is a click. Only an actual movement can start a drag.
-                    if(m.verb=="turn"||m.verb=="flip"||m.verb=="detach")continue;
-                    var k=ActionKind(m);
-                    if(!groups.TryGetValue(k,out var g)){
-                        g=new List<int>();groups.Add(k,g);c.modes.Add(g);
-                    }
-                    // Multiple costs can reach the same slot. Keep that slot
-                    // once here. The cost sheet still lists the complete set.
-                    int existing=g.FindIndex(other=>SameDrop(i,other));
-                    if(existing<0)g.Add(i);
-                    else if(i==picked)g[existing]=i;
+            var groups=new Dictionary<(string,bool,int,bool),List<int>>();
+            for(int i=0;i<Board.actions.Length;i++){
+                var m=Board.actions[i];
+                if(!Matches(m,zone,index)||command&&!methods[method].choices.Contains(i))continue;
+                // Changing stance is a click. Only an actual movement can start a drag.
+                if(m.verb=="turn"||m.verb=="flip"||m.verb=="detach")continue;
+                var k=ActionKind(m);
+                if(!groups.TryGetValue(k,out var g)){
+                    g=new List<int>();groups.Add(k,g);c.modes.Add(g);
                 }
-                if(c.modes.Count==0)return null;
-                c.modes.Sort((x,y)=>{
-                    int order=CarryPriority(x[0]).CompareTo(CarryPriority(y[0]));
-                    return order!=0?order:Board.actions[x[0]].from.CompareTo(Board.actions[y[0]].from);
-                });
-                if(picked>=0&&selectedZone==zone&&selectedIndex==index){
-                    int pref=c.modes.FindIndex(v=>v.Contains(picked));
-                    if(pref>=0)c.mode=pref;
-                }
+                // Multiple costs can reach the same slot. Keep that slot
+                // once here. The cost sheet still lists the complete set.
+                int existing=g.FindIndex(other=>SameDrop(i,other));
+                if(existing<0)g.Add(i);
+                else if(i==picked)g[existing]=i;
+            }
+            if(c.modes.Count==0)return null;
+            c.modes.Sort((x,y)=>{
+                int order=CarryPriority(x[0]).CompareTo(CarryPriority(y[0]));
+                return order!=0?order:Board.actions[x[0]].from.CompareTo(Board.actions[y[0]].from);
+            });
+            if(picked>=0&&selectedZone==zone&&selectedIndex==index){
+                int pref=c.modes.FindIndex(v=>v.Contains(picked));
+                if(pref>=0)c.mode=pref;
             }
             return c;
         }
@@ -167,9 +160,7 @@ namespace MemeDuel
             if(profile.reduced)return;
             returningId=c.id;returningSlot=c.zone==Zone.Hand?c.index:-1;
             returningBoard=Board;returnStart=uiTime;returnFrom=FlyingCard(Mouse);
-            returnToCard=page==Place.Guided&&c.zone==Zone.Hand?
-                StudyHandRect(Board.sides[0].hand.Length,c.index,true):
-                c.zone==Zone.Hand?HandLayout.Bounds(0,Board.sides[0].hand.Length,c.index,isReview):c.source;
+            returnToCard=c.zone==Zone.Hand?HandLayout.Bounds(0,Board.sides[0].hand.Length,c.index,isReview):c.source;
         }
         void EndDragPayment(){payBoard=null;payDestination=-1;}
         bool SameDrop(int action,int other)
@@ -219,19 +210,14 @@ namespace MemeDuel
                 carry=null;
                 if(!Inside||!Inset(c.source,-8).Contains(Mouse))return;
                 audioBus.Cue("tap");
-                if(c.command){
-                    if(page==Place.Guided)PickStudyMethod();
-                    else ChooseAction(c.commandIndex);
-                }
+                if(c.command)ChooseAction(c.commandIndex);
                 else if(c.pile){ClosePopup();Select(c.zone,0,c.index);}
-                else if(page==Place.Guided)StudyTap(c.zone,0,c.index);
                 else SelectOrUse(c.zone,0,c.index);
                 return;
             }
             int action=Inside?DropAt(Mouse):-1;
             if(action<0){
                 CancelCarry(true);
-                if(page==Place.Guided)studyMistake="Thả vào vùng được đánh dấu. Bạn có thể kéo lại ngay.";
                 return;
             }
             carry=null;raisedIndex=-1;
@@ -246,12 +232,6 @@ namespace MemeDuel
         {
             stage.ClearPreview();
             if(c.board!=Board||c.page!=page||RoomInterrupted)return;
-            if(page==Place.Guided){
-                studyExtra=false;studyMistake=null;
-                studyPlaced=true;
-                PickStudyMethod();
-                return;
-            }
             if(!canPlay||c.board!=Board)return;
             var m=Board.actions[action];
             if(Aim(action)==Target.Grave){

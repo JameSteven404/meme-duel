@@ -296,8 +296,8 @@ namespace MemeDuel
         void LookBase()
         {
             MateLook(Tilt);
-            if(Stone)Look(Vector3.back*.441f,aside?28.4f:23.9f,Tilt,0,Lens);
-            else Look(Vector3.back*(aside?.401f:.684f),aside?27.575f:23.703f,Tilt,0,Lens);
+            if(Stone)Look(Vector3.back*.441f,23.9f,Tilt,0,Lens);
+            else Look(Vector3.back*.684f,23.703f,Tilt,0,Lens);
         }
 
         public void State(Board prompt)
@@ -379,10 +379,6 @@ namespace MemeDuel
             }
             if(album>=0&&!ViewingItem)FillAlbum();
             if(!badges[0,petKinds[0]])TakeBadge(0);else if(!badges[1,petKinds[1]])TakeBadge(1);
-            // In a lesson the picture of the card stands where the own companion would, so only its face stays.
-            bool seated=!Stone||!aside||!badges[0,petKinds[0]];
-            if(pets[0]&&pets[0].gameObject.activeSelf!=seated)pets[0].gameObject.SetActive(seated);
-            platforms[0].Shade(seated);
             foreach(var s in slots)if(s.occupied&&!(s.zone==Zone.Grave&&Swallows(s.side))){
                 var target=s.at+Vector3.up*(s.lift+(s.pointed&&s!=destination?.12f:0));
                 s.face.transform.localPosition=Vector3.Lerp(s.face.transform.localPosition,target,reduced?1:1-Mathf.Exp(-dt*16));

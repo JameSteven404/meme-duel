@@ -54,26 +54,14 @@ for(const file of files)if(file!=='common.json'&&file!=='unity-ui.json')load(fil
 load('common.json');
 if(files.includes('unity-ui.json'))load('unity-ui.json');
 
-const lessons=locales.map((lang,i)=>read(i?join(dir,lang,'academy.json'):join(data,'academy.json')).lessons);
-for(const list of lessons)assert.equal(list.length,15);
+// The lessons themselves have no translation yet: every language shows the Vietnamese text.
+const lessons=read(join(data,'academy.json')).lessons;
+assert.equal(lessons.length,15);
 let steps=0;
-for(let i=0;i<lessons[0].length;i++){
-  const set=lessons.map(list=>list[i]),first=set[0];
-  for(const l of set){
-    for(const k of ['key','level','answer','start'])assert.equal(l[k],first[k],first.key+' / '+k);
-    assert.equal(l.turns.length,first.turns.length);
-    for(const k of ['choices','feedback'])assert.equal(l[k].length,first[k].length);
-  }
-  const label=(key,fn)=>add(first.key+' / '+key,set.map(fn));
-  for(const key of ['title','intro','summary','question'])label(key,l=>l[key]);
-  for(const key of ['choices','feedback'])for(let j=0;j<first[key].length;j++)label(key,l=>l[key][j]);
-  for(let j=0;j<first.turns.length;j++){
-    steps++;
-    for(const key of ['verb','code'])for(const l of set)assert.equal(l.turns[j][key],first.turns[j][key],first.key+' / '+key);
-    for(const key of ['goal','hint','result'])label(key,l=>l.turns[j][key]);
-  }
+for(const l of lessons){
+  for(const key of ['key','title','intro','summary'])assert(l[key],l.key+' / '+key);
+  for(const t of l.turns){steps++;assert(t.goal&&t.why&&t.picks.length,l.key+' / step');}
 }
-assert.equal(steps,39);
 const library=join(root,'arena/out/guide/library.json');
 let cards=0;
 if(files.includes('cards.json')&&existsSync(library)){

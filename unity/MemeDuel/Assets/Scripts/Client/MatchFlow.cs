@@ -255,7 +255,7 @@ namespace MemeDuel
         void Advance(float dt)
         {
             if(wait>0){wait-=dt;return;}
-            if(moveSave!=null)return;
+            if(moveSave!=null||StudyAdvance())return;
             if(Training&&trainingNotice!=null){
                 if(saveIssue==null){Tell(trainingNotice,4.2f);arenaNotice=true;}
                 trainingNotice=null;

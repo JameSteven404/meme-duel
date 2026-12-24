@@ -91,21 +91,16 @@ namespace MemeDuel
             }else stage.ClearPreview();
             // Zones() below puts the lights out and only a repaint turns them on again.
             if(Stone&&Event.current.type!=EventType.Repaint)return;
-            if(page==Place.Guided){
-                if(d!=null)StudyBanner(false);
-                if(c.zone==Zone.Hand)StudyCards(true);
-                StudyField(true);
-            }else{
-                QuietPerimeter();
-                raisedIndex=-1;Zones();Hands(-1);
-                // The controls stay where they are and wait, so nothing blinks around a moving card.
-                if(d==null||!DropPanel(d).Overlaps(SealArea))StoneSeal(SealArea,C(0xb99a62),false);
-                StoneTool(0,"H","Gợi ý","Gợi ý nước đi   [H]",true);
-                StoneTool(1,"i","Trạng thái sân","Trạng thái sân",true);
-                StoneTool(2,"≡","Nhật ký","Nhật ký",true);
-                SharedMenu();
-                if(d==null)ReadOnBoard(c.id,false);
-            }
+            QuietPerimeter();
+            raisedIndex=-1;Zones();Hands(-1);
+            // The controls stay where they are and wait, so nothing blinks around a moving card.
+            if(d==null||!DropPanel(d).Overlaps(SealArea))StoneSeal(SealArea,C(0xb99a62),false);
+            StoneTool(0,"H","Gợi ý","Gợi ý nước đi   [H]",true);
+            StoneTool(1,"i","Trạng thái sân","Trạng thái sân",true);
+            StoneTool(2,"≡","Nhật ký","Nhật ký",true);
+            SharedMenu();
+            if(d==null)ReadOnBoard(c.id,false);
+            if(studying)StudyPanel();
             Life(0);Life(1);
             if(Event.current.type!=EventType.Repaint)return;
             var color=hit>=0?Sun:Mint;
@@ -137,10 +132,6 @@ namespace MemeDuel
                 }
             }
             bool choosing=d!=null;
-            if(!choosing&&page==Place.Guided){
-                Pane(R(16,88,296,96));
-                Para(R(32,100,264,72),StudyDropTip(),19,Ivory,Face.Bold,14);
-            }
             if(!choosing&&hit>=0){
                 // Over a place: what the move will cost. Over a target: what the card will do there.
                 string price=CommandPrice(action),line=price.Length>0?price:place?"":VerbLabel(action);

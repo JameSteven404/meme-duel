@@ -21,7 +21,7 @@ namespace MemeDuel
         // Every text is whole in every language, and the words of a control stay 12 clear of its border.
         IEnumerator Laid(string screen)
         {
-            float margin=(page==Place.Arena||page==Place.Guided)&&overlay==Overlay.None?10:24;
+            float margin=page==Place.Arena&&overlay==Overlay.None?10:24;
             G.Probe=noPointer;
             yield return Frames(3);
             int before=layoutFaults.Count;
@@ -77,7 +77,7 @@ namespace MemeDuel
             Home();
             string lesson=profile.lastLesson;var done=profile.lessonsDone;
             profile.lastLesson=null;profile.lessonsDone=null;freePending=storyPending=false;yield return Laid("home-first");
-            profile.lastLesson=lesson??"duo-0";profile.lessonsDone=done;freePending=storyPending=true;yield return Laid("home");
+            profile.lastLesson=lesson??"first";profile.lessonsDone=done;freePending=storyPending=true;yield return Laid("home");
             yield return Press("Trang trí sân");yield return Frames(3);
             Verify(page==Place.Field,"the field room opens from the home screen");
             yield return Press("Quay lại");yield return Frames(3);
@@ -105,7 +105,7 @@ namespace MemeDuel
             }
             clipPage=0;
             OpenAcademy();yield return Laid("academy");
-            if(page==Place.Guided){StudyBack();yield return Laid("academy-list");}
+            if(studying){LeaveStudy(false);yield return Laid("academy-list");}
             Change(Place.Chapters);yield return Laid("story");
             Pop(Overlay.Souvenirs);yield return Laid("souvenirs");ClosePopup();
             BeginLines(0,0);yield return Laid("story-lines");

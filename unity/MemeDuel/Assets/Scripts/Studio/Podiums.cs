@@ -74,7 +74,6 @@ namespace MemeDuel
                     StudioModel.Shape("Stone.foot",SoftFoot),StudioModel.Paint("Atmosphere","0",Color.white));
                 StudioModel.Tint(foot,SoftShade);
             }
-            public void Shade(bool on){if(foot)foot.enabled=on;}
             public bool Shaded=>foot&&foot.enabled;
             public void Dress(int style,Color color,int sign=1)
             {

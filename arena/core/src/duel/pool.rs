@@ -86,6 +86,15 @@ impl Match {
             first: tape.first,
         })
     }
+    /// Ván trên bàn dựng sẵn. Nó không có bộ bài để chia lại, nên không ghi băng.
+    pub(super) fn set(duel: Duel) -> Self {
+        Self {
+            duel,
+            decks: Default::default(),
+            seed: 0,
+            first: 0,
+        }
+    }
     pub fn tape(&self) -> Tape {
         self.duel.tape(&self.decks, self.seed, self.first)
     }

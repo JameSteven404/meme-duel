@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static MemeDuel.G;
 using static MemeDuel.Swatch;
 
 namespace MemeDuel
@@ -9,196 +10,115 @@ namespace MemeDuel
     [Serializable] internal sealed class StudyBook { public StudyLesson[] lessons; }
     [Serializable] internal sealed class StudyLesson
     {
-        public int level,start,answer;
-        public string key,title,intro,question,summary;
-        public string[] choices,feedback;
+        public int level;
+        public string key,title,intro,summary,card;
         public StudyTask[] turns;
-        public string Token=>key+"-"+start;
     }
-    [Serializable] internal sealed class StudyTask { public string verb,code,goal,hint,result; }
+    [Serializable] internal sealed class StudyTask { public string goal,why; public string[] picks; }
 #pragma warning restore CS0649
 
-    // Each checkpoint uses Rust's pure review operation. Practising a move
-    // never replaces the active engine slot, a match save or an online room.
+    // A lesson is a real duel by the new core, on the duel's own table. The core knows the script:
+    // it refuses any other move and names the next one, so this side only shows words and the hint.
     internal sealed partial class DuelClient
     {
-        enum StudyPart { Card, Method, Spell, Material, Destination, Result }
         StudyBook book;
-        StudyPart studyPart;
-        int studyPick,studyStep,studyAction,studySource,quizChoice=-1;
-        ulong studyPaid;
-        bool studyExtra,studySummary,studyPlaced,studyQuiz,studySolo;
-        bool StudyCanTry=>studyPart==StudyPart.Card&&!StudyOpensExtra&&!studyExtra&&
-            (studyStep>0||studyPick>0)&&studyMistake==null;
-        bool StudyFinding=>studySolo&&StudyCanTry;
-        string studyMistake;
-        Moment studyLine;
+        int studyPick,studyStep;
+        // On the table now, its last move on show, and its summary on the list.
+        bool studying,studyEnding,studySummary;
+        // The hint opens by itself once for each question. After that the learner may put it away to look around.
+        Board studyHinted;
         StudyLesson CurrentStudy=>book.lessons[studyPick];
         StudyTask Exercise=>CurrentStudy.turns[studyStep];
-        Move Intended=>studyLine.tape.moves[CurrentStudy.start+studyStep];
         Color StudyColor=>CurrentStudy.level==0?Mint:CurrentStudy.level==1?Sky:Sun;
         static readonly string[] Levels={"Cơ bản","Phối hợp","Nâng cao"};
 
-        bool StudyDone(StudyLesson item)=>Array.IndexOf(profile.lessonsDone,item.Token)>=0;
-        int ResumeStep=>profile.lastLesson==CurrentStudy.Token&&profile.nextExercise>0
+        bool StudyDone(StudyLesson item)=>Array.IndexOf(profile.lessonsDone,item.key)>=0;
+        int ResumeStep=>profile.lastLesson==CurrentStudy.key&&profile.nextExercise>0
             &&profile.nextExercise<=CurrentStudy.turns.Length?profile.nextExercise-1:-1;
         int FirstStudy()
         {
-            int cursor=Array.FindIndex(book.lessons,t=>t.Token==profile.lastLesson);
+            int cursor=Array.FindIndex(book.lessons,t=>t.key==profile.lastLesson);
             if(cursor>=0&&(profile.nextExercise>0||!StudyDone(book.lessons[cursor])))return cursor;
             int next=Array.FindIndex(book.lessons,t=>!StudyDone(t));
             return next<0?Math.Max(0,cursor):next;
         }
         void LoadStudyBook()
         {
-            if(book==null)book=JsonUtility.FromJson<StudyBook>(Resources.Load<TextAsset>("GameArt/academy").text);
+            book??=JsonUtility.FromJson<StudyBook>(Engine.BookJson());
             profile.lessonsDone??=Array.Empty<string>();
             ChooseLesson(FirstStudy());
         }
         void OpenAcademy()
         {
             LoadStudyBook();
-            // Learning starts with the next playable move. The quiz is optional.
+            // Learning starts with the next playable move.
             if(StudyDone(CurrentStudy)&&ResumeStep<0)Change(Place.Academy);
             else StartStudy(Math.Max(0,ResumeStep));
         }
-        void OpenStudyList()
-        {
-            LoadStudyBook();
-            Change(Place.Academy);
-        }
-        void ChooseLesson(int index)
-        {
-            studyPick=index;quizChoice=-1;studySummary=studyQuiz=false;
-            studyLine=Array.Find(reel.clips,c=>c.key==CurrentStudy.key)
-                ??Array.Find(tutorials.clips,c=>c.key==CurrentStudy.key)
-                ??Array.Find(practice.clips,c=>c.key==CurrentStudy.key);
-        }
+        void ChooseLesson(int index){studyPick=index;studySummary=false;}
         void StudyBack()
         {
-            if(page==Place.Guided)LeaveStudy(false);
-            else if(studySummary||studyQuiz)ChooseLesson(studyPick);
+            if(studySummary)ChooseLesson(studyPick);
             else Home();
         }
         void LeaveStudy(bool finished)
         {
             stage.CancelScene();waitingForSeal=false;
             match=null;packet=null;studySummary=finished;
-            studyExtra=studyQuiz=false;quizChoice=-1;
             Change(Place.Academy);
         }
         void StudyKeys()
         {
             bool enter=Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter);
-            if(page==Place.Academy){
-                if(studySummary){
-                    if(enter)NextStudy();
-                    return;
-                }
-                if(Input.GetKeyDown(KeyCode.UpArrow)&&studyPick>0)ChooseLesson(studyPick-1);
-                if(Input.GetKeyDown(KeyCode.DownArrow)&&studyPick+1<book.lessons.Length)ChooseLesson(studyPick+1);
-                if(studyQuiz)for(int i=0;i<3;i++)if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))quizChoice=i;
-                if(enter)StartStudy(Math.Max(0,ResumeStep));
+            if(studySummary){
+                if(enter)NextStudy();
                 return;
             }
-            if(stage.Busy||waitingForSeal){
-                if(Input.GetKeyDown(KeyCode.Space))SkipStudyAnimation();
-                return;
-            }
-            if(Input.GetKeyDown(KeyCode.LeftArrow)&&studyStep>0){StartStudy(studyStep-1,true);return;}
-            if(Input.GetKeyDown(KeyCode.Backspace)){RetryStudy();return;}
-            if(studyPart==StudyPart.Result){
-                if(enter||Input.GetKeyDown(KeyCode.Space))AdvanceStudy();
-                return;
-            }
-            if(enter&&studyPart==StudyPart.Method){PickStudyMethod();return;}
-            if(Input.GetKeyDown(KeyCode.H)&&StudyCanTry){studySolo=!studySolo;return;}
-            var ids=studyExtra?Board.sides[0].extra:Board.sides[0].hand;
-            for(int i=0;i<Math.Min(9,ids.Length);i++){
-                if(!Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))continue;
-                StudyTap(studyExtra?Zone.Extra:Zone.Hand,0,i);
-                return;
-            }
+            if(Input.GetKeyDown(KeyCode.UpArrow)&&studyPick>0)ChooseLesson(studyPick-1);
+            if(Input.GetKeyDown(KeyCode.DownArrow)&&studyPick+1<book.lessons.Length)ChooseLesson(studyPick+1);
+            if(enter)StartStudy(Math.Max(0,ResumeStep));
         }
         void StartStudy(int step,bool revisit=false)
         {
-            stage.CancelScene();waitingForSeal=false;
-            studySummary=studyQuiz=false;
-            episode=-1;isReview=false;showResult=false;
+            Packet opened;
+            try{opened=Engine.Lesson(studyPick,step);}
+            catch(InvalidOperationException e){Tell(e.Message,5);return;}
+            episode=runAt=exampleId=-1;
             match=new MatchFile{home="Bạn",away="Máy tập",mine=profile.familiar,rival=RivalPet(profile.familiar)};
-            Change(Place.Guided);Apply();stage.ResetCompanions();
-            studyStep=step;
-            packet=Engine.Review(studyLine.tape,CurrentStudy.start+studyStep);
-            stage.State(Board);
-            PrepareStudy();
-            if(page==Place.Guided&&!revisit)RememberStudy(studyPick,step+1);
+            studying=true;studyEnding=studySummary=false;studyStep=step;
+            OpenMatch(opened,false);
+            if(!revisit)RememberStudy(studyPick,step+1);
         }
         void RememberStudy(int pick,int next)
         {
-            profile.lastLesson=book.lessons[pick].Token;
+            profile.lastLesson=book.lessons[pick].key;
             profile.nextExercise=next;
             SaveProfile();
         }
-        void PrepareStudy()
+        // Runs between two films. True when the lesson is over and nothing more may be answered.
+        bool StudyAdvance()
         {
-            var m=Intended;
-            studyAction=Array.IndexOf(Board.actions,m);
-            if(studyAction<0||Board.actor!=0||Exercise.verb!=m.verb||
-                (!string.IsNullOrEmpty(Exercise.code)&&packet.source[studyAction]!=db.Id(Exercise.code))){
-                LeaveStudy(false);
-                Tell("Tình huống đã đổi trong bản luật này. Hãy chọn bài khác.",5);
-                return;
+            if(!studying)return false;
+            if(packet.step>=CurrentStudy.turns.Length){
+                // The last result stays on the table for a moment before the summary.
+                if(!studyEnding){studyEnding=true;wait=1.2f;}
+                else FinishStudy();
+                return true;
             }
-            // The next Rust packet no longer contains the move we just made.
-            studySource=packet.source[studyAction];
-            ResetStudyChoice();
-        }
-        void RetryStudy()
-        {
-            if(studyPart==StudyPart.Result)StartStudy(studyStep,true);
-            else ResetStudyChoice();
-        }
-        void ResetStudyChoice()
-        {
-            studyPart=Source(Intended)==Zone.None?StudyPart.Method:StudyPart.Card;
-            studyExtra=studySolo=false;studyMistake=null;studyPaid=0;studyPlaced=false;
-        }
-        void PickStudyMethod()
-        {
-            studyMistake=null;studyExtra=false;
-            if(Intended.via>=0)studyPart=StudyPart.Spell;
-            else StudyMaterials();
-        }
-        // The replay already fixes an ordinary summon slot. Only ask for a
-        // meaningful destination (a card, opponent, scale or shared Link zone).
-        bool StudyNeedsTarget=>Aim(studyAction) switch{
-            Target.None=>false,
-            Target.Empty=>Intended.to>=5,
-            _=>true
-        };
-        void StudyMaterials()
-        {
-            if(studyPaid!=Intended.material)studyPart=StudyPart.Material;
-            else if(!studyPlaced&&StudyNeedsTarget)studyPart=StudyPart.Destination;
-            else ResolveStudy();
-        }
-        void ResolveStudy()
-        {
-            var before=Board;
-            packet=Engine.Review(studyLine.tape,before.rev+1);
-            stage.Play(before,Board,Intended,!profile.shortEffects&&!profile.reduced);
-            studyMistake=null;studyPart=StudyPart.Result;studyExtra=false;
-            if(studyStep+1<CurrentStudy.turns.Length){
+            if(packet.step!=studyStep){
+                studyStep=packet.step;
                 // Repeating a previous step must not move the resume point back.
-                if(ResumeStep>=0&&ResumeStep<studyStep+1)RememberStudy(studyPick,studyStep+2);
-            }else{
-                if(!StudyDone(CurrentStudy)){
-                    var passed=new List<string>(profile.lessonsDone){CurrentStudy.Token};
-                    profile.lessonsDone=passed.ToArray();
-                }
-                int next=FollowingStudy();
-                RememberStudy(next<0?studyPick:next,0);
+                if(ResumeStep>=0&&ResumeStep<studyStep)RememberStudy(studyPick,studyStep+1);
             }
+            if(canPlay&&!packet.auto&&studyHinted!=Board&&!Carrying){studyHinted=Board;Suggest();}
+            return false;
+        }
+        void FinishStudy()
+        {
+            if(!StudyDone(CurrentStudy))profile.lessonsDone=new List<string>(profile.lessonsDone){CurrentStudy.key}.ToArray();
+            int next=FollowingStudy();
+            RememberStudy(next<0?studyPick:next,0);
+            LeaveStudy(true);
         }
         int FollowingStudy()
         {
@@ -208,38 +128,27 @@ namespace MemeDuel
             }
             return -1;
         }
-        Deck StudyDeck=>studyLine?.tape?.decks?.Length>0?studyLine.tape.decks[0]:null;
-        int StudyPracticeIndex()
-        {
-            var key=StudyDeck?.id;
-            if(string.IsNullOrEmpty(key)||practice?.clips==null)return -1;
-            int index=Array.FindIndex(practice.clips,c=>c?.key==key);
-            // Practice saves are keyed by the stock deck at the same index.
-            // Never fall back to deck zero or the last free match selection.
-            return index>=0&&index<db.decks.Length&&db.decks[index].id==key?index:-1;
-        }
-        void ShowStudyPractice()
-        {
-            int index=StudyPracticeIndex();
-            if(index>=0){ShowTraining(index);return;}
-            GoSetup();
-            Tell("Không tìm thấy bộ bài này. Hãy chọn lại bộ mẫu.",5);
-        }
         void NextStudy()
         {
             int next=FollowingStudy();
-            if(next<0){ShowStudyPractice();return;}
+            if(next<0){GoSetup();return;}
             ChooseLesson(next);
             StartStudy(Math.Max(0,ResumeStep));
         }
-        void SkipStudyAnimation()
+        // Right of every pile, between the last event and the tools. It stands where a duel has its reply switch.
+        static readonly Rect StudyArea=R(1344,488,248,296);
+        void StudyPanel()
         {
-            waitingForSeal=false;stage.CancelScene();stage.State(Board);
-        }
-        void AdvanceStudy()
-        {
-            if(studyStep+1==CurrentStudy.turns.Length){LeaveStudy(true);return;}
-            studyStep++;PrepareStudy();
+            var tone=StudyColor;var r=StudyArea;var task=Exercise;
+            int steps=CurrentStudy.turns.Length;
+            float x=r.x+12,w=r.width-24,span=(w+4)/steps;
+            Pane(r);
+            Text(R(x,r.y+8,w,24),"BÀI "+(studyPick+1).ToString("00")+"  /  BƯỚC "+(studyStep+1)+" TRÊN "+steps,15,tone,Face.Bold,TextAnchor.MiddleLeft,false,12);
+            for(int i=0;i<steps;i++)Box(R(x+span*i,r.y+36,span-4,6),i<studyStep?Mint:i==studyStep?Sun:Card,3);
+            Text(R(x,r.y+50,w,84),task.goal,21,Ivory,Face.Bold,TextAnchor.UpperLeft,true,15);
+            Para(R(x,r.y+138,w,104),task.why,17,Pale,Face.Plain,14);
+            if(Button(R(x,r.yMax-48,100,40),"Bước trước",null,studyStep>0,14)){StartStudy(studyStep-1,true);return;}
+            if(Button(R(x+108,r.yMax-48,w-108,40),"Tập lại bước",null,true,14))StartStudy(studyStep,true);
         }
     }
 }

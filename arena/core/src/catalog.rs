@@ -75,7 +75,7 @@ impl std::ops::Deref for Card {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]
 pub struct Deck {
     pub id: String,
     pub name: String,

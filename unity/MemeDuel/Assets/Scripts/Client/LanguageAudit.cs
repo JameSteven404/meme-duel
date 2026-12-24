@@ -121,11 +121,11 @@ namespace MemeDuel
                     Home();yield return Drawn;
                     context="academy";
                     yield return Press("HƯỚNG DẪN CHƠI");
-                    Verify(book.lessons.Length==15&&page==Place.Guided,"academy "+code);
-                    var lesson=book.lessons[studyPick];
-                    Verify(DuelLanguage.Native||DuelLanguage.Display(lesson.question)!=lesson.question,"localized lesson "+code);
+                    Verify(book.lessons.Length==15&&studying,"academy "+code);
+                    yield return StudyReady();
+                    // Lessons are written for the new rules and only in Vietnamese so far.
                     Snap("lesson-"+code,true);
-                    yield return Press("Danh sách bài");
+                    LeaveStudy(false);yield return Drawn;
                     Verify(page==Place.Academy,"lesson list "+code);
                     Snap("academy-"+code,true);
                     yield return Press("Về sảnh");

@@ -46,21 +46,17 @@ namespace MemeDuel
         void BoardLayout(string where)
         {
             Rect near=stage.PrintBounds(stage.Find(Zone.Unit,0,2),false),far=stage.PrintBounds(stage.Find(Zone.Back,1,2),false);
-            // Two panels stand beside a lesson, so its cards are smaller. The table fills the room between them.
-            if(stage.aside)Verify(near.width>=81&&near.height>=111&&far.width>=63&&far.height>=81,where+": cards large enough "+near.size+" "+far.size);
-            else{
-                float left=1600,right=0,top=900,bottom=0;
-                foreach(var s in stage.slots){
-                    var r=stage.SlotBounds(s);
-                    left=Mathf.Min(left,r.xMin);right=Mathf.Max(right,r.xMax);top=Mathf.Min(top,r.yMin);bottom=Mathf.Max(bottom,r.yMax);
-                }
-                Debug.Log("Board size • "+(right-left)+" x "+(bottom-top)+" • near card "+near.size+" • far card "+far.size);
-                Verify(right-left>=1050&&bottom-top>=860,where+": the table fills the screen "+(right-left)+" x "+(bottom-top));
-                Verify(near.width>=90&&near.height>=130&&far.width>=74&&far.height>=91,where+": cards large enough "+near.size+" "+far.size);
+            float left=1600,right=0,top=900,bottom=0;
+            foreach(var s in stage.slots){
+                var r=stage.SlotBounds(s);
+                left=Mathf.Min(left,r.xMin);right=Mathf.Max(right,r.xMax);top=Mathf.Min(top,r.yMin);bottom=Mathf.Max(bottom,r.yMax);
             }
+            Debug.Log("Board size • "+(right-left)+" x "+(bottom-top)+" • near card "+near.size+" • far card "+far.size);
+            Verify(right-left>=1050&&bottom-top>=860,where+": the table fills the screen "+(right-left)+" x "+(bottom-top));
+            Verify(near.width>=90&&near.height>=130&&far.width>=74&&far.height>=91,where+": cards large enough "+near.size+" "+far.size);
             var taken=new List<(string name,Rect r)>{("own LP",LifeFrame(0)),("rival LP",LifeFrame(1)),("own face",LifeBadge(0)),("rival face",LifeBadge(1))};
-            if(page==Place.Guided)taken.AddRange(new[]{("lesson",R(LessonX,368,256,516)),("card",R(16,88,296,400)),("reader",ReaderFrame),("back",R(16,828,296,56))});
-            else taken.AddRange(new[]{("seal",SealArea),("recent",RecentArea),("notice",ToastArea),("menu",Gear),("turn",TurnStripArea),("reader",ReaderFrame)});
+            taken.AddRange(new[]{("seal",SealArea),("recent",RecentArea),("notice",ToastArea),("menu",Gear),("turn",TurnStripArea),("reader",ReaderFrame)});
+            if(studying)taken.Add(("lesson",StudyArea));
             if(isReview)taken.AddRange(new[]{("replay words",ReplaySide),("replay bar",ReplayBar),("journal",controls.Find(c=>c.label=="Nhật ký").rect)});
             else if(Duelling)taken.AddRange(new[]{("tools",ToolRow),("reason",RefusalArea)});
             for(int side=0;Stone&&side<2;side++)foreach(var (name,area) in taken)
@@ -92,13 +88,13 @@ namespace MemeDuel
                             where+": numbers of "+s.side+" "+s.index+(guard?" on its side":"")+" clear of "+other.zone+" "+other.side+" "+other.index);
                 }
             }
-            Verify(stage.Pet(0).gameObject.activeSelf!=(Stone&&stage.aside),where+": the own companion makes room for a lesson");
+            Verify(stage.Pet(0).gameObject.activeSelf,where+": the own companion is on the table");
             for(int seat=0;Stone&&seat<2;seat++)Verify(stage.Shaded(seat)==stage.Pet(seat).gameObject.activeSelf,where+": a companion and its shadow "+seat);
-            for(int seat=Stone&&stage.aside?1:0;seat<2;seat++){
+            for(int seat=0;seat<2;seat++){
                 var pet=stage.DefendedUI(seat);
                 Verify(pet.x>20&&pet.x<1580&&pet.y>90&&pet.y<800,where+": companion on screen "+seat+" "+pet);
                 var body=R(pet.x-45,pet.y-60,90,120);
-                Verify(!Stone||stage.aside||pet.x>78&&pet.y>LifeFrame(1).yMax+90,where+": companion whole "+seat+" "+pet);
+                Verify(!Stone||pet.x>78&&pet.y>LifeFrame(1).yMax+90,where+": companion whole "+seat+" "+pet);
                 foreach(var s in stage.slots)Verify(!stage.SlotBounds(s).Overlaps(body),where+": companion off the places "+seat);
                 // The head reaches 80 above the chest. The strike label hangs below the rival's.
                 body=R(pet.x-45,pet.y-80,90,140);
@@ -106,8 +102,7 @@ namespace MemeDuel
                 foreach(var (name,area) in taken){
                     // The reader lies over the own companion while a card is read, as on the original.
                     Verify(name=="reader"&&seat==0||!body.Overlaps(area),where+": "+name+" clear of companion "+seat+" "+body);
-                    // Nothing can be attacked any more when the badge above the lesson's panel appears.
-                    Verify(seat==0||!strike.Overlaps(name=="lesson"?R(LessonX,424,256,460):area),where+": "+name+" clear of the strike label "+strike);
+                    Verify(seat==0||!strike.Overlaps(area),where+": "+name+" clear of the strike label "+strike);
                 }
             }
             if(Stone)for(int x=10;x<1600;x+=20)for(int y=10;y<900;y+=20){
@@ -409,7 +404,7 @@ namespace MemeDuel
             Verify(!dealing&&Board.rev==0,"skip from the fading banner commits no move");
             Home();yield return Drawn;
             yield return Press("HƯỚNG DẪN CHƠI");yield return Drawn;yield return Drawn;
-            Verify(page==Place.Guided,"first lesson");
+            Verify(studying,"first lesson");yield return StudyReady();
             BoardLayout("lesson");Snap("lesson");
             Home();yield return Drawn;
             profile.familiar=(profile.familiar+1)%DuelStage.Names.Length;

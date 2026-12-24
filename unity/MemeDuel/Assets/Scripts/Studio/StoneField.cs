@@ -27,10 +27,6 @@ namespace MemeDuel
             Pit=new Vector2(4.84f,-2.74f),Exile=new Vector2(5.17f,-1.54f),Ground=new Vector2(-4.67f,-1.90f);
         // Constants: the docks are set up from them before this file's own statics exist.
         internal const float MateX=-7f,MateZ=-1.33f;
-        // Lessons and replays keep a panel on each side: the camera steps back until
-        // every pile shows between them.
-        public bool aside;
-
         // The smaller hole next to a graveyard holds the banished cards.
         public Rect VoidBounds(int side)
         {

@@ -101,6 +101,11 @@ namespace MemeDuel
                     if(Button(R(804,480,244,48),"Cài đặt",null,true,16))Pop(Overlay.Options);
                     if(MotionSwitch(R(552,536,496,48)))return;
                     float exits=(496-8*(unsaved?2:1))/(unsaved?3f:2f);
+                    if(studying){
+                        if(Button(R(552,616,exits,64),"Tập lại bài này",null,true,16)){StartStudy(0,true);return;}
+                        if(Button(R(1048-exits,616,exits,64),"Danh sách bài",null,true,17))LeaveStudy(false);
+                        break;
+                    }
                     if(Button(R(552,616,exits,64),"Đấu lại từ đầu",null,true,16)&&RematchAllowed()){
                         if(Training){trainingPick=db.Preset(match.practice);Pop(Overlay.ConfirmTraining);}
                         else {queuedAnswer=match.answer;Pop(Overlay.ConfirmNew);}

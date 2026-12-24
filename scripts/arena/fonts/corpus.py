@@ -44,8 +44,8 @@ def inventory():
     for review in read_json(DATA / "meme-review.json").values():
         shared.update(characters(review["meme"] + " " + review["note"]))
 
-    # Match the messages tables and per-locale Academy files in languages.mjs.
-    regional = {r: read(I18N / lang / "academy.json") for r, lang in LANG.items()}
+    # Match the messages tables in languages.mjs.
+    regional = {r: set() for r in LANG}
     columns = read_json(I18N / "common.json")["locales"]
     for path in sorted(I18N.glob("*.json")):
         table = read_json(path)

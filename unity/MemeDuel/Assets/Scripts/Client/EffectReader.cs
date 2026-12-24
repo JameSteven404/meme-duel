@@ -27,16 +27,17 @@ namespace MemeDuel
             public readonly List<string> parts=new List<string>();
             readonly GUIContent measure=new GUIContent();
             public int id=-1,language=-1,recipeStart=0,at;
+            string source;
             public int size {get;private set;}
             public void Load(int cardId,Entry card,int scale)
             {
                 int nextSize=ReaderPointSize(scale);
-                bool same=id==cardId&&language==DuelLanguage.Current;
+                bool same=id==cardId&&language==DuelLanguage.Current&&source==card.text;
                 if(same&&size==nextSize)return;
                 // Keep the first character of the current page in view after resizing.
                 int offset=0;
                 if(same)for(int n=0;n<at;n++)offset+=parts[n].Length;
-                language=DuelLanguage.Current;id=cardId;size=nextSize;parts.Clear();at=0;
+                language=DuelLanguage.Current;id=cardId;source=card.text;size=nextSize;parts.Clear();at=0;
                 Append(DuelLanguage.Exact(card.text));
                 recipeStart=parts.Count;
                 if(!string.IsNullOrWhiteSpace(card.recipe))Append(DuelLanguage.Exact(card.recipe));
@@ -197,7 +198,7 @@ namespace MemeDuel
         {
             if(c.kind=="trap")return "Đáp trả khi đủ điều kiện";
             if(c.kind!="monster")return "HIỆU ỨNG";
-            if(Engine.NewRules)return c.text.Length>0?"HIỆU ỨNG":"Quái không có hiệu ứng";
+            if(Engine.Worded)return c.text.Length>0?"HIỆU ỨNG":"Quái không có hiệu ứng";
             if(c.skill=="Plain")return "Quái không có hiệu ứng";
             return c.route=="Relay"||c.route=="Chase"||c.route=="Returnee"||c.style=="xyz"?
                 "HIỆU ỨNG":"Tự áp dụng";

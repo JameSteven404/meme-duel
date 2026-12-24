@@ -46,7 +46,7 @@ namespace MemeDuel
         public int outcome,turns;
         public Tape tape;
     }
-    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Guided, Field }
+    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field }
     internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Materials, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status }
     [DefaultExecutionOrder(-500)]
     internal sealed partial class DuelClient:MonoBehaviour
@@ -147,22 +147,22 @@ namespace MemeDuel
         void UseField(bool stone)
         {
             if(DuelStage.Stone==stone)return;
-            bool aside=stage.aside,table=stage.IsDuel,wardrobe=stage.IsStudio;
+            bool table=stage.IsDuel,wardrobe=stage.IsStudio;
             int look=stage.studioIndex;
             bool close=stage.CloseMate,own=stage.FieldStand,costume=stage.Outfit;
             stage.CancelScene();stage.Remove();
             DuelStage.Stone=stone;
-            stage=new DuelStage(transform,db,prints){sound=audioBus,aside=aside,HandPrint=HandPrint,live=true};
+            stage=new DuelStage(transform,db,prints){sound=audioBus,HandPrint=HandPrint,live=true};
             stage.Resize(Screen.width/(float)Math.Max(1,Screen.height));
             stage.studioIndex=look;
             stage.SetMode(table,wardrobe);
             if(close){stage.InspectMate(true);stage.MatchStand(own);}
             if(costume)stage.ShowOutfit(true);
-            if(Board!=null&&(page==Place.Arena||page==Place.Guided))stage.State(Board);
+            if(Board!=null&&page==Place.Arena)stage.State(Board);
         }
         void Apply()
         {
-            if(page==Place.Arena||page==Place.Guided||page==Place.Mascots)UseField(!profile.neon);
+            if(page==Place.Arena||page==Place.Mascots)UseField(!profile.neon);
             ApplyAudioSettings();
             bool inMatch=page==Place.Arena&&match!=null;
             companions[0]=inMatch?DuelFamiliar.Safe(match.mine):profile.familiar;
@@ -195,19 +195,19 @@ namespace MemeDuel
             EndDeal();
             if(page==Place.Arena&&next!=Place.Arena&&arenaNotice)toastEnd=0;
             if(page==Place.ClipRoom&&next!=Place.ClipRoom)CloseClipRoom();
-            if(next!=Place.Arena){fromClipRoom=false;chainStudy=null;}
+            if(next!=Place.Arena){fromClipRoom=studying=false;chainStudy=null;}
             if(next!=Place.Arena&&next!=Place.ClipRoom)clipFromLibrary=false;
             page=next;overlay=Overlay.None;returnTo=Overlay.None;transition=0;
+            // Lessons and rooms always play the new rules.
+            Engine.Words(next==Place.Arena?Fresh:Engine.NewRules||next==Place.Academy||next==Place.Rooms);
             if(next==Place.Home)inShelf=false;
             if(next==Place.Home||next==Place.Chapters){freePending=Ongoing("table");storyPending=Ongoing("chapter");}
             GUIReset();
-            bool onField=next==Place.Arena||next==Place.Guided||next==Place.Field;
+            bool onField=next==Place.Arena||next==Place.Field;
             mateHeld=mateDragged=spinPet=false;
             if(next==Place.Mascots)stage.studioIndex=profile.familiar;
             if(next==Place.Lines)stage.studioIndex=0;
             if(onField||next==Place.Mascots)UseField(!profile.neon);
-            stage.aside=next==Place.Guided;
-            HandLayout.Lesson=next==Place.Guided;
             stage.SetMode(onField,next==Place.Mascots||next==Place.Lines);
             audioBus.EndProps();
             audioBus.SetBattle(onField);
@@ -261,13 +261,12 @@ namespace MemeDuel
                         TrackLife();
                         if(dealing)TickDeal(dt);
                         else if(!paused&&!stage.Busy&&(!isAudit||scenario!="long"&&scenario!="recovery"&&scenario!="room"))Advance(dt*tempo);
-                    }else if(page==Place.Guided)TrackLife();
-                    else if(page==Place.Lines)TalkTick(dt);
+                    }else if(page==Place.Lines)TalkTick(dt);
                     else if(page==Place.Mascots&&spinPet&&!profile.reduced)stage.spin=Mathf.Repeat(stage.spin+dt*51,360);
                 }
                 audioBus.SetPlayback(page==Place.Arena&&(overlay!=Overlay.None||isReview&&replayFrozen),
                     page==Place.Arena&&isReview?rate:1,stage.OutroTime);
-                stage.MixClip((page==Place.Arena||page==Place.Guided)&&!(isReview&&replayFrozen)?LocalClipVolume:0);
+                stage.MixClip(page==Place.Arena&&!(isReview&&replayFrozen)?LocalClipVolume:0);
                 if(isAudit)AuditUpdate(dt);
             }catch(Exception e){Fatal(e);}
         }
@@ -292,12 +291,12 @@ namespace MemeDuel
             if(Input.GetKeyDown(KeyCode.F1)){
                 if(overlay==Overlay.Help)ClosePopup();
                 else if((overlay==Overlay.Pause||overlay==Overlay.None)&&!RoomInterrupted&&
-                    (page==Place.Home||page==Place.Arena||page==Place.Guided||page==Place.Academy||page==Place.Setup))
+                    (page==Place.Home||page==Place.Arena||page==Place.Academy||page==Place.Setup))
                     Pop(Overlay.Help);
                 return;
             }
             if(overlay!=Overlay.None)return;
-            if(page==Place.Academy||page==Place.Guided){StudyKeys();return;}
+            if(page==Place.Academy){StudyKeys();return;}
             if(page==Place.Mascots){
                 if(Input.GetKeyDown(KeyCode.RightArrow))CycleMate(1);
                 if(Input.GetKeyDown(KeyCode.LeftArrow))CycleMate(-1);
@@ -341,7 +340,7 @@ namespace MemeDuel
         {
             if(overlay!=Overlay.None){ClosePopup();return;}
             if(page==Place.Home)Pop(Overlay.ConfirmQuit);
-            else if(page==Place.Academy||page==Place.Guided)StudyBack();
+            else if(page==Place.Academy)StudyBack();
             else if(page==Place.Rooms&&(editInvite||showCode))ConcealRoomCodes();
             else if(page==Place.Rooms&&RoomLocked)Pop(Overlay.LeaveRoom);
             else if(RoomInterrupted){if(lan==null)Home();else Pop(Overlay.LeaveRoom);}
@@ -407,7 +406,6 @@ namespace MemeDuel
                 else switch(page){
                     case Place.Home:Landing();break;
                     case Place.Academy:StudyMenu();break;
-                    case Place.Guided:StudyBoard();break;
                     case Place.Setup:SetupPanel();break;
                     case Place.Rooms:RoomLobby();break;
                     case Place.Mascots:Wardrobe();break;
