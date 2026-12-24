@@ -1,0 +1,89 @@
+# id  số trên tấm  [giây bắt đầu]  [số giây].  "-" là không có ảnh đạt
+doge 3
+cheems 3
+buff-doge 2
+grumpy-cat 1
+keyboard-cat 6 0 4
+maxwell 1
+oiia-cat 1
+banana-cat 1
+big-floppa 1
+moo-deng 4
+capybara 2
+dramatic-chipmunk 1
+inhaling-seagull 6
+pedro-raccoon 1
+nyan-cat 1
+bongo-cat 1
+trollface 3
+this-is-fine 1
+stonks 2
+big-chungus 1
+surprised-pikachu 2
+among-us 2
+spiderman-pointing 1
+mocking-spongebob 5
+shrek 7
+homer-bush 2
+is-this-a-pigeon 1
+two-buttons 1
+grus-plan 1
+panik-kalm 1
+always-has-been 1
+epic-handshake 1
+expanding-brain 1
+batman-slap 2
+futurama-fry 1
+uno-reverse 1
+dat-boi 3
+dancing-baby 1
+crab-rave 4
+skibidi-toilet 5
+tung-sahur 4
+tralalero 5
+chill-guy 5
+nailong 2
+labubu 4
+over-9000 5
+naruto-run 1
+leeroy-jenkins 1
+press-f 1
+all-your-base 2
+kirby-eating 1
+offline-dino 1
+blue-screen 3
+nokia-3310 5
+suez-ship 3
+squid-doll 2
+banana-scale 7
+monkey-puppet 1
+evil-kermit 1
+rickroll 2
+drake-hotline 1
+distracted-boyfriend 1
+hide-the-pain 1
+roll-safe 1
+blinking-guy 1
+gigachad 5
+confused-travolta 1
+math-lady 2
+dicaprio-cheers 4
+absolute-cinema 7
+coffin-dance 3
+salt-bae 1
+gangnam-style 1
+ppap 2
+john-cena 1
+thanos-snap 5
+left-exit 1
+ricardo-dance 1
+flappy-bird 1
+panda-bieu-cam 3
+nguoi-xanh 1 10 2.5
+ghen-co-vy 2 15 4
+ca-map-cap 3 10 4
+ran-quang-tri 2 5 4
+con-cai-nit 5
+bay-mau 1
+do-mixi 6 5 4
+thay-park 1 10 4

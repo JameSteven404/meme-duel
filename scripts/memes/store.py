@@ -26,6 +26,10 @@ def read_list(path=LIST):
     return json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
 
 
+def write_list(seen, path=LIST):
+    path.write_text(json.dumps(dict(sorted(seen.items())), ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
+
+
 def look(path):
     """Giải mã thật cả tệp; ném ValueError nếu hỏng hoặc quá nhỏ."""
     try:
@@ -65,7 +69,7 @@ def twin(seen, info, own):
 def add(a, seen):
     if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', a.id):
         raise ValueError('id chỉ gồm chữ thường không dấu, số và gạch nối')
-    if not re.match(r'https?://', a.source) or not re.match(r'https?://', a.page):
+    if a.source != 'tay' and not (re.match(r'https?://', a.source) and re.match(r'https?://', a.page)):
         raise ValueError('cần địa chỉ tệp và trang nguồn')
     fold = lambda s: ' '.join(s.casefold().split())
     clash = next((k for k, r in seen.items() if k != a.id and fold(r['name']) == fold(a.name)), None)
@@ -119,7 +123,7 @@ def main():
             seen[a.id] = add(a, seen)
         except ValueError as e:
             sys.exit(f'TỪ CHỐI {a.id}: {e}')
-        LIST.write_text(json.dumps(dict(sorted(seen.items())), ensure_ascii=False, indent=1) + '\n', encoding='utf8', newline='\n')
+        write_list(seen)
         print('ĐÃ CẤT', a.id, seen[a.id]['width'], 'x', seen[a.id]['height'], seen[a.id]['frames'], 'khung')
     elif a.do == 'check':
         bad = check(seen)
