@@ -132,6 +132,7 @@ namespace MemeDuel
         {
             if(!canPlay||n<0||n>=Picks.Length)return;
             if(NetworkMatch){PlayOnline(n);return;}
+            FinishMoveSave();
             try{Answered(n,Engine.Play(Board.rev,n));}
             catch(InvalidOperationException e){Tell(e.Message);GUIReset();studyHinted=null;}
         }

@@ -28,6 +28,35 @@ impl Match {
         }
         Ok(())
     }
+    /// Từ nước `step`, chỗ kế tiếp (hoặc trước đó, khi `by` âm) mà trên bàn có chuyện mới, và số sự kiện
+    /// đã kể trước đó. Phần lớn câu trả lời chỉ là bỏ qua hay chọn ô, dừng ở từng câu thì không thấy gì.
+    fn walk(tape: &Tape, step: usize, by: i8) -> Result<(usize, usize), String> {
+        let seen = |f: &Self| f.duel.view(0).events.len();
+        let mut f = Self::open(Tape {
+            moves: vec![],
+            ..tape.clone()
+        })?;
+        let (mut told, mut last) = (seen(&f), (0, 0));
+        for (i, &m) in tape.moves.iter().enumerate() {
+            if by < 0 && i + 1 >= step {
+                break;
+            }
+            // Ghế 0 trả lời xong thì sự kiện của ghế đó đếm lại từ đầu.
+            if f.duel.ask.as_ref().is_some_and(|p| p.seat == 0) {
+                told = 0;
+            }
+            f.answer(m.into())?;
+            let now = seen(&f);
+            if now > told {
+                last = (i + 1, told);
+            }
+            if by > 0 && i + 1 > step && (now > told || i + 1 == tape.moves.len()) {
+                return Ok((i + 1, told));
+            }
+            told = now;
+        }
+        Ok(if by > 0 { (step, told) } else { last })
+    }
     fn answer(&mut self, index: usize) -> Result<(), String> {
         let done = self.duel.play(index);
         done.map_err(|_| "Lựa chọn không hợp lệ.".into())
@@ -130,6 +159,9 @@ enum Request {
     Review {
         tape: Value,
         step: usize,
+        /// Đi tiếp (1) hay lùi (-1) từ `step` tới chỗ gần nhất có chuyện mới trên bàn.
+        #[serde(default)]
+        by: i8,
     },
 }
 
@@ -301,7 +333,16 @@ fn run(input: &str) -> Result<String, String> {
         }
         Request::Lesson { index, step } => *lock = Some(Table::Study(Lesson::open(index, step)?)),
         Request::Resume { tape } => *lock = Some(Table::open(tape, None)?),
-        Request::Review { tape, step } => return Table::open(tape, Some(step))?.packet(),
+        Request::Review { tape, step, by } if by != 0 && tape["version"] == TAPE => {
+            let whole: Tape =
+                serde_json::from_value(tape.clone()).map_err(|_| "Bản ghi bị hỏng.".to_string())?;
+            let (step, told) = Match::walk(&whole, step, by)?;
+            let mut packet: Value =
+                serde_json::from_str(&Table::open(tape, Some(step))?.packet()?).expect("gói");
+            packet["told"] = told.into();
+            return Ok(packet.to_string());
+        }
+        Request::Review { tape, step, .. } => return Table::open(tape, Some(step))?.packet(),
         _ => unreachable!(),
     }
     lock.as_ref().ok_or(empty)?.packet()
@@ -506,6 +547,31 @@ mod tests {
         }
         assert!(moves > 20);
         assert_eq!(ask(json!({"op":"observe"})), p);
+        // Xem lại: tới thì dừng ở mỗi chỗ có chuyện mới, lùi thì về đúng những chỗ đó.
+        let tape = ask(json!({"op":"save"}));
+        let walk =
+            |step: &Value, by: i8| ask(json!({"op":"review","tape":tape,"step":step,"by":by}));
+        let count = |p: &Value| p["state"]["events"].as_array().unwrap().len();
+        let (mut at, mut stops) = (first.clone(), vec![json!(0)]);
+        while at["rev"] != p["rev"] {
+            let next = walk(&at["rev"], 1);
+            assert!(next["rev"].as_u64() > at["rev"].as_u64());
+            assert!(
+                count(&next) as u64 > next["told"].as_u64().unwrap() || next["rev"] == p["rev"]
+            );
+            stops.push(next["rev"].clone());
+            at = next;
+        }
+        assert_eq!(at["state"], p["state"]);
+        assert!(
+            stops.len() > 20 && stops.len() < moves,
+            "{} {moves}",
+            stops.len()
+        );
+        for pair in stops.windows(2).rev() {
+            assert_eq!(walk(&pair[1], -1)["rev"], pair[0]);
+        }
+        assert_eq!(walk(&json!(0), -1)["rev"], 0);
         // Băng bị sửa: bộ thiếu lá, sai phiên bản hay hỏng khuôn đều bị từ chối bằng tiếng Việt.
         let tape = ask(json!({"op":"save"}));
         let spoil = |edit: &dyn Fn(&mut Value)| {

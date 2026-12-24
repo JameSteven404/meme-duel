@@ -114,6 +114,13 @@ namespace MemeDuel
         public ulong seed;
         public Deck[] decks;
         public Move[] moves;
+        // A match by the new rules keeps the number of each answer, and a mark of the cards it was played with.
+        public string data;
+        public bool decoy;
+        public int[] picks;
+        public bool Fresh=>version>=3;
+        // Below zero when the file has no answers at all.
+        public int Length=>(Fresh?picks?.Length:moves?.Length)??-1;
     }
     [Serializable] internal sealed class Moment { public string key,label,tip; public string[] hints,codes,shown; public int step,level; public Tape tape; }
     [Serializable] internal sealed class Highlights { public Moment[] clips; }
@@ -174,6 +181,8 @@ namespace MemeDuel
         // Only a lesson: the step now asked for, and whether the hint is an answer the player need not see.
         public int step;
         public bool auto;
+        // Only a replay: how many of the events the player has already seen.
+        public int told;
         // Only a match of the new core has one.
         [NonSerialized] public Position view;
     }
@@ -211,7 +220,8 @@ namespace MemeDuel
             }
             return db;
         }
-        public static void Validate(Deck deck) => Send("{\"op\":\"validate\",\"deck\":"+JsonUtility.ToJson(deck)+"}");
+        public static void Validate(Deck deck,bool? fresh=null) =>
+            Send("{\"op\":\"validate\",\"deck\":"+JsonUtility.ToJson(deck)+(fresh??NewRules?",\"rules\":3}":"}"));
         public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom, bool fresh=false)
         {
             var payload="{\"op\":\"start\",\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
@@ -223,8 +233,10 @@ namespace MemeDuel
         public static Packet Play(int rev,int index) => Run("{\"op\":\"play\",\"rev\":"+rev+",\"index\":"+index+"}");
         public static Packet Bot(int rev,int level) => Run("{\"op\":\"bot\",\"rev\":"+rev+",\"level\":"+level+"}");
         public static string Save() => Send("{\"op\":\"save\"}");
-        public static Packet Resume(Tape tape) => Run("{\"op\":\"resume\",\"tape\":"+JsonUtility.ToJson(tape)+"}");
-        public static Packet Review(Tape tape,int step) => Run("{\"op\":\"review\",\"step\":"+step+",\"tape\":"+JsonUtility.ToJson(tape)+"}");
+        public static Packet Resume(Tape tape) => Run("{\"op\":\"resume\",\"tape\":"+Wire(tape)+"}");
+        // `by` walks on from that step, or back, to the nearest one that changed the table. New rules only.
+        public static Packet Review(Tape tape,int step,int by=0) =>
+            Run("{\"op\":\"review\",\"step\":"+step+",\"by\":"+by+",\"tape\":"+Wire(tape)+"}");
     }
 
     // Hand and catalogue textures are streamed on demand. Give visible 3D meshes a pin for

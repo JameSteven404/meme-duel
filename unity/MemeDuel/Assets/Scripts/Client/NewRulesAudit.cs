@@ -97,6 +97,15 @@ namespace MemeDuel
                         Verify(LastAnswer(rev)is int got&&(got==n||SamePick(got,want,lastPicks)),"the press gives the answer it shows: "+way);
                     }else Answer(n);
                     answers++;
+                    // Leave in the middle of a match and come back: the same table, the same question.
+                    if(run==1&&answers%40==0&&!Board.Over){
+                        while(moveSave!=null)yield return Drawn;
+                        Verify(match.tape.Fresh&&match.tape.Length==Board.rev,"every answer is kept");
+                        string left=JsonUtility.ToJson(packet.view);var mode=replies;
+                        Home();yield return Drawn;LoadGame("table");yield return Drawn;
+                        Verify(page==Place.Arena&&JsonUtility.ToJson(packet.view)==left,"the match goes on where it was left");
+                        replies=mode;
+                    }
                 }
                 yield return WatchScene();
                 matches++;
@@ -107,10 +116,14 @@ namespace MemeDuel
                     yield return Press("ĐẤU LẠI");yield return Drawn;
                     Verify(Fresh&&!showResult&&Board.turn==1&&Board.winner!=0,"rematch by the new rules");
                     EndDeal();Pop(Overlay.Pause);yield return new WaitForSecondsRealtime(.3f);yield return Drawn;
-                    yield return Press("VỀ SẢNH");yield return Drawn;
-                    Verify(page==Place.Home,"leave a match of the new rules");
+                    string opening=JsonUtility.ToJson(packet.view);
+                    yield return Press("LƯU VÀ VỀ SẢNH");yield return Drawn;
+                    Verify(page==Place.Home&&Ongoing("table"),"a match of the new rules waits at home");
+                    LoadGame("table");yield return Drawn;
+                    Verify(page==Place.Arena&&Fresh&&JsonUtility.ToJson(packet.view)==opening,"it goes on where it was left");
                     continue;
                 }
+                if(run==1)yield return ReplayTest();
                 Debug.Log("Audit • new rules match "+run+" "+Board.reason+" turn "+Board.turn+" rev "+Board.rev);
             }
             foreach(var p in seen)Debug.Log("Audit • shape "+p.Key+" × "+p.Value);
@@ -121,6 +134,34 @@ namespace MemeDuel
                 Verify(filmed.Contains(kind)||runs<6,"never filmed: "+kind);
             foreach(string kind in new[]{"act","respond","target","slot"})
                 Verify(new List<string>(seen.Keys).Exists(s=>s.StartsWith(kind)),"never asked: "+kind);
+        }
+        // The finished match, walked from its first hand to its end and back.
+        IEnumerator ReplayTest()
+        {
+            string end=JsonUtility.ToJson(Board.sides[0]);
+            int turns=Board.turn,length=Board.rev;
+            yield return Press("Xem lại ván này");yield return Drawn;
+            Verify(isReview&&Fresh&&Board.rev==0&&endStep==length,"the replay starts at the first hand");
+            playingReplay=false;
+            var stops=new List<int>{0};int empty=0;
+            while(Board.rev<endStep){
+                waitingForSeal=false;stage.CancelScene();yield return Drawn;
+                Step(1);stops.Add(Board.rev);
+                if(Board.cues.Length==0&&Board.resolution.Length==0)empty++;
+                if(stops.Count is 6 or 30){yield return Drawn;yield return Drawn;Snap("replay-"+stops.Count);}
+            }
+            stage.CancelScene();yield return Drawn;
+            Verify(Board.Over&&Board.turn==turns&&JsonUtility.ToJson(Board.sides[0])==end,"the replay ends as the match did");
+            Verify(stops.Count<length,"passing is not a step of its own");
+            Debug.Log("Audit • replay "+stops.Count+" stops of "+length+" answers, "+empty+" without a cue");
+            for(int k=stops.Count-2;k>=Math.Max(0,stops.Count-12);k--){
+                Step(-1);yield return Drawn;
+                Verify(Board.rev==stops[k],"back to the stop before");
+            }
+            Step(1);Verify(Board.rev==stops[Math.Max(0,stops.Count-12)+1],"and on again");
+            stage.CancelScene();ExitReview();yield return Drawn;
+            RefreshRecordings();
+            Verify(recorded.Exists(m=>m.tape.Fresh&&m.tape.Length==length),"the shelf keeps the match");
         }
         readonly HashSet<string> filmed=new HashSet<string>();
         Board shownRev;

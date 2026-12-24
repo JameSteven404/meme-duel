@@ -111,7 +111,7 @@ namespace MemeDuel
                         else {queuedAnswer=match.answer;Pop(Overlay.ConfirmNew);}
                     }
                     if(unsaved&&Button(R(560+exits,616,exits,64),"Rời không lưu",null,true,16))Pop(Overlay.Abandon);
-                    if(Button(R(1048-exits,616,exits,64),unsaved?"Thử lưu lại":Fresh?"VỀ SẢNH":"LƯU VÀ VỀ SẢNH",unsaved?Sun:(Color?)null,true,17)&&(Fresh||SaveGame()))Home();
+                    if(Button(R(1048-exits,616,exits,64),unsaved?"Thử lưu lại":"LƯU VÀ VỀ SẢNH",unsaved?Sun:(Color?)null,true,17)&&SaveGame())Home();
                     break;
                 case Overlay.Options: Options();break;
                 case Overlay.Language: Languages();break;

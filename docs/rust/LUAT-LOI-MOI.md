@@ -890,7 +890,7 @@ Bộ tình huống nằm ở `duel/tests/`, viết như nhật ký ván đấu, 
 
 - **Mặt lá in sẵn theo dữ liệu cũ.** 156 lá khác loại, 182 lá khác công, 15 lá khác cấp, 12 lá khác thủ. Lệnh `pool` đã sửa bảng đọc và các con số trên bàn, nhưng khung và chữ trong ảnh `StreamingAssets/Print` vẫn là bản cũ. `lab catalog` phải đọc `effects.jsonl` rồi in lại ảnh (làm cùng bước 29).
 - **Chưa dịch.** Chữ mới trên màn đấu và chữ của 885 lá chỉ có tiếng Việt, 10 ngôn ngữ kia chưa có.
-- **Chưa lưu ván.** Ván luật mới không ghi ra đĩa, không xem lại được (bước 28).
+- **Xem lại theo cảnh.** `review` nhận thêm `by` (1 hoặc -1) để nhảy tới chỗ kế tiếp có điều mới, và trả `told` là số sự kiện đã thấy. Nước bấm nửa chừng rồi "Chọn lại" vẫn hiện khi xem lại. Ván LAN chưa lưu.
 - **Chưa gặp trong 24 ván thử.** Câu hỏi `option` (chưa lá nào dùng) và `order`.
 
 **Kho 750 lá trùng hiệu ứng.** Bước 18 và 19 không giải quyết việc này, chỉ biến nó thành danh sách. Danh sách đó chỉ được ngắn lại. Viết hiệu ứng riêng cho từng lá là việc của chặng 2 trong lộ trình, làm được ngay sau bước 21 vì khi đó lá mới chơi thử được liền.

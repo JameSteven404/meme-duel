@@ -113,7 +113,7 @@ namespace MemeDuel
     }
     [Serializable] internal sealed class NewPacket
     {
-        public int rules,rev,hint=-1,step;
+        public int rules,rev,hint=-1,step,told;
         public bool auto;
         public Position state;
 
@@ -143,7 +143,7 @@ namespace MemeDuel
                     "summon"=>"summon","set"=>OfMonster(a)?"summon":"set","flip"=>"flip","turn"=>"turn","attack"=>"attack",
                     "own_way" or "synchro" or "xyz" or "link"=>"special",_=>"cast"},
                 guard=a.act=="set"});
-            return new Packet{state=board,view=v,hint=hint,step=step,auto=auto,
+            return new Packet{state=board,view=v,hint=hint,step=step,auto=auto,told=told,
                 source=Array.ConvertAll(v.actions,a=>a.id),via=Array.ConvertAll(v.actions,_=>-1)};
         }
         public static string Way(int id)=>(id>=0?Engine.Kind(id):"") switch{"monster"=>"effect","trap"=>"trap",_=>"cast"};
@@ -170,6 +170,16 @@ namespace MemeDuel
         public int speed,level,scale,atk,def;
         public bool tuner,extra;
         public string[] arrows;
+    }
+    // The tape as the new core reads and writes it.
+    [Serializable] internal sealed class NewTape
+    {
+        public int version,first;
+        public string data;
+        public ulong seed;
+        public Deck[] decks;
+        public bool decoy;
+        public int[] moves;
     }
     [Serializable] internal sealed class Pool { public string effects; public PoolCard[] cards; }
 #pragma warning restore CS0649
@@ -218,6 +228,16 @@ namespace MemeDuel
         static Packet Read(string text)=>
             text.IndexOf("\"rules\":3",0,Math.Min(48,text.Length),StringComparison.Ordinal)>=0?
                 JsonUtility.FromJson<NewPacket>(text).Read(Pool()):JsonUtility.FromJson<Packet>(text);
+        static string Wire(Tape t)=>JsonUtility.ToJson(!t.Fresh?t:(object)new NewTape{
+            version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,moves=t.picks});
+        public static Tape Recorded()
+        {
+            string text=Save();
+            if(!text.StartsWith("{\"version\":3,",StringComparison.Ordinal))return JsonUtility.FromJson<Tape>(text);
+            var t=JsonUtility.FromJson<NewTape>(text);
+            return new Tape{version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,
+                moves=Array.Empty<Move>(),picks=t.moves};
+        }
         internal static string BookJson()=>Send("{\"op\":\"book\"}");
         public static Packet Lesson(int index,int step)=>Run("{\"op\":\"lesson\",\"index\":"+index+",\"step\":"+step+"}");
         public static int Hint()=>JsonUtility.FromJson<Packet>(Send("{\"op\":\"hint\"}")).hint;

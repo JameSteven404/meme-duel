@@ -49,7 +49,7 @@ namespace MemeDuel
                 if(!Journal.Has(file))continue;
                 try{
                     var item=Journal.Read<MatchFile>(file);
-                    if(item?.tape?.moves==null||!item.KnownCompanions||item.closedUtc<=0||item.closedUtc>DateTime.MaxValue.Ticks||
+                    if(item?.tape==null||item.tape.Length<0||!item.KnownCompanions||item.closedUtc<=0||item.closedUtc>DateTime.MaxValue.Ticks||
                         item.outcome< -1||item.outcome>1)throw new FormatException("replay");
                     recorded.Add(item);
                 }catch(Exception){invalidRecords++;}
@@ -84,7 +84,7 @@ namespace MemeDuel
                     Text(R(422,y+6,660,34),DuelLanguage.DeckName(m.home)+"   /   "+DuelLanguage.DeckName(m.away),20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
                     Text(R(422,y+39,660,29),m.result,15,Pale,Face.Plain,TextAnchor.MiddleLeft,false,12);
                     Right(R(1090,y+7,176,33),m.turns+" lượt",18,Ivory);
-                    Right(R(1090,y+37,176,32),m.tape.moves.Length+" nước",15,Pale);
+                    Right(R(1090,y+37,176,32),m.tape.Length+" nước",15,Pale);
                     Mid(R(1313,y+13,153,52),"Phát lại",19,tint);
                     Chevron(new Vector2(1501,y+39),1,tint);
                     if(Hit(r,"Ván "+(n+1))){

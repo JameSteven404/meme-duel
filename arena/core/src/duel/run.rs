@@ -102,7 +102,8 @@ impl Duel {
             .decks
             .iter()
             .all(|d| d.main.iter().chain(&d.extra).all(known))
-            || t.data != stamp(r, &t.decks)
+            // Chưa đi nước nào thì hiệu ứng có đổi cũng không làm sai ván: đấu lại, rút thử.
+            || !t.moves.is_empty() && t.data != stamp(r, &t.decks)
         {
             return Err("Bản ghi thuộc bộ lá khác.".into());
         }

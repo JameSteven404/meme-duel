@@ -115,12 +115,12 @@ namespace MemeDuel
         }
         void LoadReplay(MatchFile saved)
         {
-            if(saved?.tape?.moves==null||!saved.KnownCompanions)throw new InvalidOperationException("Không tìm thấy ván gần nhất.");
+            if(saved?.tape==null||saved.tape.Length<0||!saved.KnownCompanions)throw new InvalidOperationException("Không tìm thấy ván gần nhất.");
             // Validate the entire tape on entry so a truncated ending cannot strand the player.
-            Engine.Review(saved.tape,saved.tape.moves.Length);
+            Engine.Review(saved.tape,saved.tape.Length);
             var head=Engine.Review(saved.tape,0);
             archivePick=reel.clips.Length;runAt=-1;
-            match=saved;episode=-1;clipStart=0;endStep=saved.tape.moves.Length;
+            match=saved;episode=-1;clipStart=0;endStep=saved.tape.Length;
             playingReplay=true;
             OpenMatch(head,true);
         }
@@ -137,7 +137,7 @@ namespace MemeDuel
             runAt=continuous?Array.IndexOf(clipOrder,index):-1;
             match=new MatchFile{tape=clip.tape,mine=profile.familiar,rival=RivalPet(profile.familiar,1),
                 home=clip.tape.decks[0].name,away=clip.tape.decks[1].name};
-            endStep=clip.tape.moves.Length;
+            endStep=clip.tape.Length;
             clipStart=clip.step;episode=-1;
             playingReplay=true;
             OpenMatch(initial,true);
@@ -164,14 +164,20 @@ namespace MemeDuel
             int mark=Mathf.Clamp(Board.rev+delta,clipStart,endStep);
             bool restart=delta==0 || (mark==Board.rev&&delta>0);
             if(restart)mark=clipStart;
+            // By the new rules most answers, such as passing, leave the table as it is. The replay walks past them.
+            int by=Fresh&&!restart?Math.Sign(delta):0;
             Packet after;
-            try{after=Engine.Review(match.tape,mark);}
+            try{
+                after=Engine.Review(match.tape,by==0?mark:Board.rev,by);
+                if(after.state.rev<clipStart)after=Engine.Review(match.tape,clipStart);
+            }
             catch(Exception ex){ExitReview();Tell("Không đọc được nước tiếp theo. "+ex.Message);return;}
             waitingForSeal=false;
-            if(mark==Board.rev+1){Observe(after,match.tape.moves[Board.rev]);return;}
+            if(by>0){eventsSeen=after.told;Observe(after,null);return;}
+            if(by==0&&mark==Board.rev+1){Observe(after,match.tape.moves[Board.rev]);return;}
             stage.CancelScene();
             stage.ResetCompanions();
-            packet=after;lastShotTurn=-1;stage.State(Board);GUIReset();
+            packet=after;ForgetScenes();lastShotTurn=-1;stage.State(Board);GUIReset();
             if(restart&&Board.rev==0)QueueSeal();
             history.Clear();logFocus=chainFocus=-1;Record(Board);
             wait=.35f;

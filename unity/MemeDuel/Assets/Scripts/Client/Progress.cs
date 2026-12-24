@@ -56,7 +56,7 @@ namespace MemeDuel
         bool CompatibleSlot(string file,MatchFile m)
         {
             var t=m.tape;
-            if(t?.moves==null||t.decks?.Length!=2||t.decks[0]==null||t.decks[1]==null||
+            if(t==null||t.Length<0||t.decks?.Length!=2||t.decks[0]==null||t.decks[1]==null||
                 t.first!=m.first||m.level<0||m.level>3||!m.KnownCompanions||
                 m.answer<0||m.answer>2||m.episode< -1||m.episode>=season.episodes.Length)return false;
             if(m.episode>=0){
@@ -78,7 +78,7 @@ namespace MemeDuel
             Board state=null;
             var result=Journal.Read<MatchFile>(file,saved=>{
                 if(!CompatibleSlot(file,saved))return false;
-                state=Engine.Review(saved.tape,saved.tape.moves.Length).state;
+                state=Engine.Review(saved.tape,saved.tape.Length).state;
                 return true;
             });
             final=state;
@@ -176,8 +176,8 @@ namespace MemeDuel
         Task moveSave;
         void CaptureMove()
         {
-            match.tape=JsonUtility.FromJson<Tape>(Engine.Save());
-            if(match.tape.moves.Length!=Board.rev||!CompatibleSlot(ActiveFile,match))
+            match.tape=Engine.Recorded();
+            if(match.tape.Length!=Board.rev||!CompatibleSlot(ActiveFile,match))
                 throw new InvalidDataException("Bản ghi chưa khớp với ván đang mở.");
         }
         void SaveFailed(Exception error)
@@ -202,8 +202,7 @@ namespace MemeDuel
         }
         void SaveMove()
         {
-            // shortcut: a match of the new core is not kept yet. Its tape gets a type of its own with step 28.
-            if(Fresh)return;
+            if(studying)return;
             if(Board.Over||profileDirty||Journal.NeedsRecovery(ActiveFile)){
                 SaveGame();
                 return;
@@ -218,7 +217,7 @@ namespace MemeDuel
         bool SaveGame()
         {
             FinishMoveSave();
-            if(isReview||NetworkMatch||Fresh||match==null||packet==null)return false;
+            if(isReview||NetworkMatch||studying||match==null||packet==null)return false;
             needsSave=true;
             try{
                 CaptureMove();
@@ -250,9 +249,8 @@ namespace MemeDuel
         // resumable, but check both lists as new decks before a fresh deal.
         bool RematchAllowed()
         {
-            if(Fresh)return true;
             try{
-                foreach(var deck in match.tape.decks)Engine.Validate(deck);
+                foreach(var deck in match.tape.decks)Engine.Validate(deck,match.tape.Fresh);
                 return true;
             }catch(Exception e){
                 Tell("Về sảnh để chọn bộ mới. "+e.Message,5,overResult:true);
@@ -264,14 +262,12 @@ namespace MemeDuel
         void RestartMatch(bool shuffle)
         {
             if(!RematchAllowed())return;
-            // The new core keeps no tape here yet, and the lists cannot change during a match.
-            if(Fresh){StartGame(-1,true);return;}
             // Respect the saved lists even if the player has since changed a preset
             // or deleted a local deck from the collection. A rematch gets a fresh draw.
             var last=match.tape;
             var initial=new Tape{version=last.version,first=last.first,decks=last.decks,
                 seed=shuffle?(uint)(DateTime.UtcNow.Ticks^(DateTime.UtcNow.Ticks>>32)):last.seed,
-                moves=Array.Empty<Move>()};
+                data=last.data,decoy=last.decoy,moves=Array.Empty<Move>(),picks=Array.Empty<int>()};
             try{
                 var first=Engine.Resume(initial);
                 match=new MatchFile{episode=match.episode,answer=match.answer,practice=match.practice,
