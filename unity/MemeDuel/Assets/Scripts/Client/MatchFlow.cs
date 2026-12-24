@@ -71,7 +71,7 @@ namespace MemeDuel
             // the player's current deck. This is labelled on the campaign screen.
             if(chapter==0){home=db.Preset("meo");built=null;}
             try{
-                var started=Engine.Start(db,home,away,seed,first,built);
+                var started=Engine.Start(db,home,away,seed,first,built,Engine.NewRules&&ep==null);
                 match=new MatchFile {
                     episode=episode,answer=chapter<0?0:answer,first=first,mine=profile.familiar,rival=RivalPet(profile.familiar,chapter<0?away:chapter),
                     level=ep!=null&&chapter<2?0:profile.difficulty,
@@ -89,7 +89,7 @@ namespace MemeDuel
             FinishMoveSave();
             needsSave=false;ClearSaveIssue();
             trainingNotice=null;isReview=playback;showResult=savedAtEnd=replayFrozen=recordedAtEnd=false;rate=1;lastShotTurn=-1;
-            packet=initial;raisedIndex=-1;
+            packet=initial;raisedIndex=-1;eventsSeen=stepLog=0;taken.Clear();
             stage.CancelScene();
             Change(Place.Arena);
             Apply();
@@ -179,7 +179,7 @@ namespace MemeDuel
         const int LinkEvent=-2,TieEvent=-1,ChainEvent=-3;
         void AddHistory(string label,int side,int turn=0,int id=-1,Offering[] paid=null,ResolvedLink[] resolution=null)
         {
-            if(history.Count==160){history.RemoveAt(0);if(logFocus>=0)logFocus--;if(chainFocus>=0)chainFocus--;}
+            if(history.Count==160){history.RemoveAt(0);if(stepLog>0)stepLog--;if(logFocus>=0)logFocus--;if(chainFocus>=0)chainFocus--;}
             history.Add((label,side,turn,id,paid,resolution));
         }
         void BeginHistory(Board first)
@@ -214,8 +214,10 @@ namespace MemeDuel
         {
             var prev=Board;
             packet=next;raisedIndex=-1;
+            if(Fresh)Board.cues=NewCues();
             bool focus=(isReview||!profile.shortEffects) && (lastShotTurn!=Board.turn||!Array.Exists(Board.cues,c=>c.entry=="pendulum"));
-            stage.Play(prev,Board,command,focus,isReview);
+            if(Fresh){stage.CancelScene();stage.State(Board);}
+            else stage.Play(prev,Board,command,focus,isReview);
             if(stage.PlannedSpotlight)lastShotTurn=Board.turn;
             GUIReset();
             Record(Board);
@@ -228,6 +230,7 @@ namespace MemeDuel
         {
             if(!canPlay||n<0||n>=Board.actions.Length)return;
             if(NetworkMatch){PlayOnline(n);return;}
+            if(Fresh){Answer(n);return;}
             // A player can skip the animation and confirm immediately. Honor
             // that input after the previous revision is durable, in order.
             FinishMoveSave();
@@ -269,7 +272,7 @@ namespace MemeDuel
                     for(int k=0;k<2;k++)stage.pets[k].React(Board.winner<0?"tap":Board.winner==k?"win":"lose");
                     audioBus.Cue(DuelAudio.ResultCue(Board.winner));
                 }
-            }else if(!NetworkMatch&&Board.actor==1)Observe(Engine.Bot(Board.rev,match.level),null);
+            }else if(!NetworkMatch&&Board.actor==1)Observe(BotMove(),null);
         }
         bool Ongoing(string file)=>OngoingMatch(file)!=null;
         MatchFile OngoingMatch(string file)

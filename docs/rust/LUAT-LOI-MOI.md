@@ -874,6 +874,15 @@ Bộ tình huống nằm ở `duel/tests/`, viết như nhật ký ván đấu, 
 
 **Đủ tệp C#.** 46 tệp đang đọc các trường `verb`, `cues`, `hint`, `resolution`, `phase`, `via`, `material`. Cả 46 đều có tên trong bước 23 đến 28 **[đã đối chiếu]**. Lý do phải kể hết: `JsonUtility` lặng lẽ bỏ qua trường lạ, nên tệp bị quên sẽ hiện màn hình trống chứ không báo lỗi.
 
+**Bước 23 để lại.** Mở game với `-newRules` thì "Ván mới" chạy bằng lõi mới. Mọi câu hỏi đi qua một chỗ (`AskTray.cs`): lá và ô bấm được trên bàn thì bấm ngay trên bàn, còn lại hiện trong khay. Bốn việc phải xong trước bước 30:
+
+**Soát PR sau bước 22.** Đã sửa bảy lỗi, phép thử ở `duel/tests/reviews.rs`. Hai chỗ giữ nguyên có chủ ý: quái đã thua trận không làm mục tiêu cho hiệu ứng nào (DMG-9, ocgcore cũng vậy), và khi có nhiều quái "phải bị đánh" thì người đánh tự chọn, chưa phải bên thủ như BAT-15.
+
+- **Mặt lá in sẵn theo dữ liệu cũ.** 156 lá khác loại, 182 lá khác công, 15 lá khác cấp, 12 lá khác thủ. Lệnh `pool` đã sửa bảng đọc và các con số trên bàn, nhưng khung và chữ trong ảnh `StreamingAssets/Print` vẫn là bản cũ. `lab catalog` phải đọc `effects.jsonl` rồi in lại ảnh (làm cùng bước 29).
+- **Chưa dịch.** Chữ mới trên màn đấu và chữ của 885 lá chỉ có tiếng Việt, 10 ngôn ngữ kia chưa có.
+- **Chưa lưu ván.** Ván luật mới không ghi ra đĩa, không xem lại được (bước 28).
+- **Chưa gặp trong 24 ván thử.** Câu hỏi `option` (chưa lá nào dùng) và `order`.
+
 **Kho 750 lá trùng hiệu ứng.** Bước 18 và 19 không giải quyết việc này, chỉ biến nó thành danh sách. Danh sách đó chỉ được ngắn lại. Viết hiệu ứng riêng cho từng lá là việc của chặng 2 trong lộ trình, làm được ngay sau bước 21 vì khi đó lá mới chơi thử được liền.
 
 ---

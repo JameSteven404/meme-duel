@@ -26,6 +26,7 @@ namespace MemeDuel
                 a.verb=="special"||a.verb=="pendulum"){
                 left=true;break;
             }
+            if(Fresh)left=Array.Exists(Picks,p=>p.Card&&p.act!="set"&&p.act!="flip"&&p.act!="turn");
             if(left)Pop(Overlay.EndTurn);else Do(n);
         }
         void OpenChain()
@@ -210,7 +211,7 @@ namespace MemeDuel
                 else RestartMatch(!Training);
                 return;
             }
-            if(Button(R(452,608,340,48),"Xem lại ván này")){LoadReplay(match);return;}
+            if(Button(R(452,608,340,48),"Xem lại ván này",null,!Fresh)){LoadReplay(match);return;}
             if(Button(R(808,608,340,48),"Về sảnh"))Home();
         }
     }

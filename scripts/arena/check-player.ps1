@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('smoke','preview','all','names','stone','popcat','measured','motion','clan','click','movie','long','framing','chain','tactics','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','room','performance','gestures','firstopen','lan','impact','festival','curated','clip','clipaudio')][string] $Scenario='smoke',
+    [ValidateSet('smoke','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','long','framing','chain','tactics','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','room','performance','gestures','firstopen','lan','impact','festival','curated','clip','clipaudio')][string] $Scenario='smoke',
     [string] $Label,
     [int] $Width=1600, [int] $Height=900,
     [string] $Player,

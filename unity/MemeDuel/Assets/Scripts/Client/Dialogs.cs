@@ -106,7 +106,7 @@ namespace MemeDuel
                         else {queuedAnswer=match.answer;Pop(Overlay.ConfirmNew);}
                     }
                     if(unsaved&&Button(R(560+exits,616,exits,64),"Rời không lưu",null,true,16))Pop(Overlay.Abandon);
-                    if(Button(R(1048-exits,616,exits,64),unsaved?"Thử lưu lại":"LƯU VÀ VỀ SẢNH",unsaved?Sun:(Color?)null,true,17)&&SaveGame())Home();
+                    if(Button(R(1048-exits,616,exits,64),unsaved?"Thử lưu lại":Fresh?"VỀ SẢNH":"LƯU VÀ VỀ SẢNH",unsaved?Sun:(Color?)null,true,17)&&(Fresh||SaveGame()))Home();
                     break;
                 case Overlay.Options: Options();break;
                 case Overlay.Language: Languages();break;
@@ -293,6 +293,7 @@ namespace MemeDuel
                 }
             }
             bool canChoose(Zone zone,int idx){
+                if(Fresh)return human&&FirstPick(zone,side,idx)>=0;
                 if(!human||side!=0)return false;
                 if(zone==Zone.Grave)return choosingTarget&&AimAt(zone,side,idx)>=0;
                 foreach(var a in Board.actions)if(Matches(a,zone,idx))return true;
@@ -326,15 +327,17 @@ namespace MemeDuel
                 var r=R(120+174*(n%8),167+284*(n/8),141,227);
                 if(valid||Hot(r))Box(Inset(r,-5),valid?Mint:Sun,10);
                 prints.DrawFace(r,id,7);
-                string status=valid?(zone==Zone.Grave?"Chọn đích":"Chọn gọi"):zone==Zone.High?"Thang ngửa":"Xem lá";
+                string status=valid?Fresh?"Dùng được":(zone==Zone.Grave?"Chọn đích":"Chọn gọi"):zone==Zone.High?"Thang ngửa":"Xem lá";
                 bool pending=unverified>0&&!prints.Matched(id);
                 if(pending)status=prints.PrivateArt(id)?"Ảnh riêng":prints.Pending(id)?"Chờ ảnh":"Cần đối chiếu";
                 Mid(R(r.x-6,r.yMax+7,r.width+12,27),status,14,pending?Sun:valid?Mint:Pale);
                 if(valid&&zone!=Zone.Grave&&HoldCard(r,zone,side,i,id,true))return;
                 if(Hit(r,db.Name(id))){
                     if(valid){
+                        int asked=Asks?faces.IndexOf(FirstPick(zone,side,i)):-1;
                         ClosePopup();
-                        if(zone==Zone.Grave){
+                        if(asked>=0){GUIReset();reply=asked;}
+                        else if(zone==Zone.Grave&&!Fresh){
                             // A click on a marked grave target is an explicit confirmation.
                             // Resolve it after dismissing a paused drawing/phase transition.
                             int action=AimAt(zone,side,i);

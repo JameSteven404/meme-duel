@@ -10,7 +10,7 @@ namespace MemeDuel
     {
         int cardUnderPointer=-2;
         bool clickableBoard=>!stage.Spotlight&&!showResult;
-        static string Phase(string p)=>p=="battle"?"Giao tranh":p=="encore"?"Chính 2":p=="discard"?"Dọn tay":"Chính 1";
+        static string Phase(string p)=>p=="battle"?"Giao tranh":p=="encore"?"Chính 2":p=="discard"?"Dọn tay":p=="end"?"Kết thúc":p=="draw"?"Rút bài":p=="standby"?"Chuẩn bị":"Chính 1";
         // Hands, points and buttons leave and return together with the dark layer of a scene.
         // The numbers on the table stay out: a chain still shows the board before its result.
         void FadingHud()
@@ -264,8 +264,8 @@ namespace MemeDuel
                 int i=k==n?hover:k;
                 if(i<0||k<n&&i==hover||stage.HideDraw(0,i)||HiddenByDrag(i))continue;
                 bool selected=selectedZone==Zone.Hand&&selectedIndex==i;
-                bool cost=ShowDestinations&&picked>=0&&Paying(Board.actions[picked],Zone.Hand,i);
-                int aimed=ShowDestinations?AimAt(Zone.Hand,0,i):-1;
+                bool cost=Took(Zone.Hand,0,i)||ShowDestinations&&picked>=0&&Paying(Board.actions[picked],Zone.Hand,i);
+                int aimed=Fresh?AskAt(Zone.Hand,0,i):ShowDestinations?AimAt(Zone.Hand,0,i):-1;
                 bool aim=aimed>=0&&(!isHint||choosingTarget||aimed==picked)||cost;
                 bool legal=!choosingTarget&&Usable(Zone.Hand,i);
                 bool raised=i==hover&&Lifts(i)||selected;
@@ -304,6 +304,7 @@ namespace MemeDuel
         bool DirectChoice(out int action)
         {
             action=-1;
+            if(Asks){action=canPlay?Array.FindIndex(Picks,p=>p.act=="attack"&&!p.Card):-1;return action>=0;}
             if(!canPlay||picked<0||methods.Count==0||selectedZone!=Zone.Unit||selectedSide!=0)return false;
             foreach(int k in Targets()){
                 if(Aim(k)!=Target.Direct)continue;
@@ -336,9 +337,9 @@ namespace MemeDuel
                 Rect hit=stage.Bounds(s),r=stage.SlotBounds(s);
                 var p=Board.sides[s.side];
                 bool home=s.side==0;
-                int guide=ShowDestinations?AimAt(s.zone,s.side,s.zone==Zone.Grave?-1:s.index):-1;
+                int guide=Fresh?AskAt(s.zone,s.side,s.zone==Zone.Grave||s.zone==Zone.Extra?-1:s.index):ShowDestinations?AimAt(s.zone,s.side,s.zone==Zone.Grave?-1:s.index):-1;
                 if(isHint&&!choosingTarget&&guide!=picked)guide=-1;
-                bool paying=ShowDestinations&&picked>=0&&home&&Paying(Board.actions[picked],s.zone,s.index);
+                bool paying=Took(s.zone,s.side,s.index)||ShowDestinations&&picked>=0&&home&&Paying(Board.actions[picked],s.zone,s.index);
                 int spot=guide<0?OfferAt(s):-1;
                 bool can=guide>=0||spot>=0||!choosingTarget&&home&&Ready(s.zone,s.index);
                 bool over=!stage.PileMoving(s)&&Hot(hit);

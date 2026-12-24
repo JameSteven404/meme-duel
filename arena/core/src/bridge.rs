@@ -1,6 +1,6 @@
 //! Single-session UTF-8 ABI. Unity owns neither the cards nor the rules.
 //! Every successful input returns the new observation for seat zero.
-use super::duel::{choose, pool, Duel, Tape, TAPE};
+use super::duel::{card_text, choose, pool, Class, Duel, Row, Tape, Type, TAPE};
 use super::*;
 use serde_json::{json, Value};
 use std::ffi::{c_char, CStr, CString};
@@ -107,6 +107,8 @@ const NEW: u8 = 3;
 #[serde(tag = "op", rename_all = "lowercase")]
 enum Request {
     Library,
+    /// Kho lá của luật mới, đúng thứ tự mà số lá trong gói trỏ tới.
+    Pool,
     Validate {
         deck: Deck,
         #[serde(default)]
@@ -162,6 +164,39 @@ fn packet(g: &Game) -> Result<String, String> {
     })
     .map_err(|e| e.to_string())
 }
+/// Mặt lá theo luật mới, bằng những chữ mà thư viện cũ đang dùng.
+fn printed(r: &Row, rows: &[Row]) -> Value {
+    let kind = match r.ty.class() {
+        Class::Monster => "monster",
+        Class::Spell => "spell",
+        Class::Trap => "trap",
+    };
+    let (style, speed) = match r.ty {
+        Type::Normal | Type::Token | Type::Spell => ("normal", 1),
+        Type::Trap => ("normal", 2),
+        Type::Effect => ("effect", 1),
+        Type::Ritual | Type::Rite => ("ritual", 1),
+        Type::Fusion => ("fusion", 1),
+        Type::Synchro => ("synchro", 1),
+        Type::Xyz => ("xyz", 1),
+        Type::Link => ("link", 1),
+        Type::Quick => ("quickplay", 2),
+        Type::Continuous => ("continuous", 1),
+        Type::Lasting => ("continuous", 2),
+        Type::Equip => ("equip", 1),
+        Type::Field => ("field", 1),
+        Type::Counter => ("counter", 3),
+    };
+    let arrows = r
+        .arrows
+        .iter()
+        .map(|a| a.replace("_left", "Left").replace("_right", "Right"));
+    json!({
+        "code": r.code, "text": card_text(r, rows), "kind": kind, "style": style,
+        "speed": speed, "level": r.level, "atk": r.atk, "def": r.def, "tuner": r.tuner,
+        "extra": r.ty.extra(), "arrows": arrows.collect::<Vec<_>>(),
+    })
+}
 fn run(input: &str) -> Result<String, String> {
     if input.len() > 4 * 1024 * 1024 {
         return Err("Bản ghi quá lớn.".into());
@@ -169,6 +204,11 @@ fn run(input: &str) -> Result<String, String> {
     let req: Request = serde_json::from_str(input).map_err(|e| e.to_string())?;
     if let Request::Library = req {
         return serde_json::to_string(catalog()).map_err(|e| e.to_string());
+    }
+    if let Request::Pool = req {
+        let rows = &pool().rules.rows;
+        let cards: Vec<_> = rows.iter().map(|r| printed(r, rows)).collect();
+        return Ok(json!({"effects": pool().effects, "cards": cards}).to_string());
     }
     if let Request::Validate { deck, rules } = req {
         if rules == NEW {
@@ -325,6 +365,76 @@ mod tests {
         }
     }
 
+    #[test]
+    fn the_pool_names_every_card() {
+        let p: Value = serde_json::from_str(&run(r#"{"op":"pool"}"#).unwrap()).unwrap();
+        let cards = p["cards"].as_array().unwrap();
+        assert_eq!(cards.len(), pool().rules.rows.len());
+        assert_eq!(p["effects"], pool().effects);
+        // Unity tra số lá trong gói bằng vị trí ở đây, rồi tìm mã trong thư viện của nó.
+        for (c, row) in cards.iter().zip(&pool().rules.rows) {
+            assert_eq!(c["code"], row.code);
+            let known = catalog().cards.iter().any(|k| k.code == row.code);
+            assert!(known, "{}", row.code);
+            let told = !c["text"].as_str().unwrap().is_empty();
+            assert!(told || row.fx.is_empty(), "{}", row.code);
+        }
+    }
+    /// Kho cũ ghi 156 lá khác loại và 182 lá khác công. Unity phải hiện đúng lá mà lõi đang chơi.
+    #[test]
+    fn the_pool_prints_what_the_core_plays() {
+        let p: Value = serde_json::from_str(&run(r#"{"op":"pool"}"#).unwrap()).unwrap();
+        let find = |code: &str| {
+            let mut all = p["cards"].as_array().unwrap().iter();
+            all.find(|c| c["code"] == code).unwrap().clone()
+        };
+        let face = |code: &str| {
+            let c = find(code);
+            json!([c["kind"], c["style"], c["level"], c["atk"], c["def"], c["speed"]])
+        };
+        assert_eq!(face("CE1-SV4"), json!(["spell", "quickplay", 0, 0, 0, 2]));
+        assert_eq!(face("5B23"), json!(["spell", "normal", 0, 0, 0, 1]));
+        assert_eq!(find("5B7")["atk"], 1650);
+        assert_eq!(find("CK-E5")["def"], 2550);
+        assert_eq!(
+            find("AH-E2")["arrows"],
+            json!(["bottomLeft", "bottomRight"])
+        );
+        for (c, row) in p["cards"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .zip(&pool().rules.rows)
+        {
+            // Chữ mà `TypeLabel` của Unity hiểu.
+            let known = [
+                "normal",
+                "effect",
+                "ritual",
+                "fusion",
+                "synchro",
+                "xyz",
+                "link",
+                "quickplay",
+                "continuous",
+                "equip",
+                "field",
+                "counter",
+            ];
+            assert!(
+                known.contains(&c["style"].as_str().unwrap()),
+                "{}",
+                row.code
+            );
+            let (atk, def) = (c["atk"].as_i64(), c["def"].as_i64());
+            assert_eq!(
+                (atk, def),
+                (Some(row.atk.into()), Some(row.def.into())),
+                "{}",
+                row.code
+            );
+        }
+    }
     #[test]
     fn a_whole_match_by_the_new_rules() {
         let _session = SESSION.lock().unwrap();

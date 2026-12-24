@@ -28,6 +28,7 @@ namespace MemeDuel
             choicesOf=Board;actionWindow=human;
             activations.Clear();reply=0;playableCard=false;
             if(!human)return;
+            if(Fresh){playableCard=Array.Exists(Picks,p=>p.Card);return;}
             for(int i=0;i<Board.actions.Length;i++){
                 var m=Board.actions[i];
                 Zone z=Source(m);
@@ -53,7 +54,7 @@ namespace MemeDuel
         // Cards that can do something now are lit. Turning a monster is always possible, so it does not count.
         bool Ready(Zone zone,int index)
         {
-            if(zone!=Zone.Unit&&zone!=Zone.Back)return Usable(zone,index);
+            if(Fresh||zone!=Zone.Unit&&zone!=Zone.Back)return Usable(zone,index);
             if(HasEffect(zone,index))return true;
             if(human&&zone==Zone.Unit)foreach(var m in Board.actions)if(m.verb=="attack"&&m.from==index)return true;
             return false;
@@ -62,6 +63,7 @@ namespace MemeDuel
         string Unavailable()
         {
             if(!human)return "Chờ tới lượt của bạn.";
+            if(Fresh)return "Lá này chưa dùng được lúc này.";
             if(Board.sides[0].locked&&selectedId>=0&&db.cards[selectedId].kind=="trap")return "Bẫy đang bị khóa";
             if(ChainOpen)return "Chỉ có thể đáp trả trong chuỗi này.";
             if(Board.phase=="discard")return "Chọn lá khác để bỏ.";
@@ -98,7 +100,7 @@ namespace MemeDuel
         static bool OnSeal=>(Mouse-Seal).sqrMagnitude<=SealRadius*SealRadius||PhaseTab.Contains(Mouse);
         Board phaseMenu;
         bool PhaseHint=>isHint&&picked>=0&&methods.Count==0;
-        bool PhaseMenu=>canPlay&&!ChainOpen&&!choosingTarget&&(phaseMenu==Board||PhaseHint);
+        bool PhaseMenu=>canPlay&&(!Fresh||FreeTurn)&&!ChainOpen&&!choosingTarget&&(phaseMenu==Board||PhaseHint);
         void PhaseButtons()
         {
             float shown=HudAlpha;
@@ -173,22 +175,22 @@ namespace MemeDuel
             }
             return -1;
         }
-        bool SealReady=>canPlay&&!ChainOpen&&!choosingTarget&&(NextPhase()>=0||Verb("end")>=0);
+        bool SealReady=>canPlay&&(!Fresh||FreeTurn)&&!ChainOpen&&!choosingTarget&&(NextPhase()>=0||Verb("end")>=0);
         // A reply asks one question at the bottom edge. Folding it brings the hand back.
         bool drawerFolded;
         Board drawerBoard;
-        bool DrawerOpen=>canPlay&&(ChainOpen||choosingTarget);
-        bool DrawerFolded=>drawerFolded&&drawerBoard==Board&&!choosingTarget&&!HasCommands&&!isHint;
+        bool DrawerOpen=>canPlay&&(Fresh?Asks:ChainOpen||choosingTarget);
+        bool DrawerFolded=>drawerFolded&&drawerBoard==Board&&!choosingTarget&&!HasCommands&&!isHint&&(!Fresh||WideAsk);
         // Targets are pressed on the table itself. Only materials under a card need a list.
         bool TargetList=>choosingTarget&&picked>=0&&Aim(picked)==Target.Overlay;
         Rect Drawer=>choosingTarget?TargetList?R(432,708,736,176):R(432,picked>=0&&Aim(picked)==Target.Hand?624:836,736,48):
-            DrawerFolded?R(1208,812,160,48):R(560,668,600,216);
+            DrawerFolded?R(1208,812,160,48):Fresh?AskArea:R(560,668,600,216);
         static readonly Rect FoldTab=R(1108,638,52,32),ChainTab=R(956,638,144,32);
         // The scene that ends in a question leaves the hand's place free for it.
         bool TrayNext=>stage.Busy&&human&&ChainOpen&&!(stage.Responding&&stage.BeatProgress<.5f);
         // The answered tray goes under the dark layer without the hand flashing up in its place.
         bool trayShown,trayFades;
-        bool TrayOverHand=>trayFades||TrayNext||DrawerOpen&&!choosingTarget&&!DrawerFolded&&!Carrying&&pendingDrop==null;
+        bool TrayOverHand=>trayFades||TrayNext||DrawerOpen&&(!Fresh||WideAsk)&&!choosingTarget&&!DrawerFolded&&!Carrying&&pendingDrop==null;
         Board trayBoard;
         float trayOpened;
         // The tray opens where the hand was. A press already on its way to a card must not answer.
@@ -205,7 +207,7 @@ namespace MemeDuel
             if(priced)SummaryText(R(r.x+8,r.y+r.height*.54f,r.width-16,r.height*.42f),price,18,main?Ink:Sun,Face.Bold,12,TextAnchor.MiddleCenter,verbatim);
             return Hit(r,key??label);
         }
-        bool Answers(Zone zone,int index)=>DrawerOpen&&!choosingTarget&&reply<activations.Count&&
+        bool Answers(Zone zone,int index)=>Fresh?DrawerOpen&&reply<faces.Count&&Offers(faces[reply],zone,0,index):DrawerOpen&&!choosingTarget&&reply<activations.Count&&
             activations[reply].zone==zone&&activations[reply].index==index;
         bool ResponseDrawer()
         {
@@ -213,17 +215,18 @@ namespace MemeDuel
             if(trayBoard!=Board){trayBoard=Board;trayOpened=uiTime;}
             if(DrawerFolded){
                 Pane(tray);
-                Text(R(tray.x+13,tray.y,tray.width-46,tray.height),"Đáp trả",18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,12);
+                Text(R(tray.x+13,tray.y,tray.width-46,tray.height),Fresh&&!ByEffect?"Chọn lá":"Đáp trả",18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,12);
                 VerticalPointer(tray.xMax-23,tray.center.y,false,Mint,8,3);
                 if(Hit(tray,"drawer/fold"))drawerFolded=false;
                 return false;
             }
+            if(Fresh&&!WideAsk)return AskSheet(tray);
             // Choosing a card on the table or in the hand turns the question to that card.
             if(hasChoice&&selectedSide==0){
                 int chosen=activations.FindIndex(c=>c.zone==selectedZone&&c.index==selectedIndex);
                 if(chosen>=0)reply=chosen;
             }
-            reply=Mathf.Clamp(reply,0,Math.Max(0,activations.Count-1));
+            if(!Fresh)reply=Mathf.Clamp(reply,0,Math.Max(0,activations.Count-1));
             float reveal=replyReveal.Read(Board.rev,uiTime,.2f,profile.reduced);
             Pane(tray,10);
             // Hold the question and the buttons still. Draw the accent from its centre.
@@ -235,6 +238,7 @@ namespace MemeDuel
             Pane(fold);VerticalPointer(fold.center.x,fold.center.y-2,true,Ivory,8,3);
             if(Hit(fold,"drawer/fold")){drawerFolded=true;drawerBoard=Board;GUIReset();return true;}
             if(ChainDetailButton())return true;
+            if(Fresh)return AskSheet(tray);
             ReplyQuestion(R(tray.x+16,tray.y+4,tray.width-32,32));
             int go=NextPhase();
             bool advised=isHint&&picked>=0;

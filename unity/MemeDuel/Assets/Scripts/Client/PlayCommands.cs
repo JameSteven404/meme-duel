@@ -33,6 +33,7 @@ namespace MemeDuel
             if(!canPlay||picked<0||choosingTarget)return;
             if(methods.Count==0){if(isHint)Do(picked);return;}
             if(group<0||group>=methods.Count)return;
+            if(Fresh){Answer(methods[group].choices[0]);return;}
             if(group!=moveGroup)SetMethod(group);
             if(NeedsPayment(Board.actions[picked])){
                 OpenPayments();paymentCommand=overlay==Overlay.Materials;return;
@@ -74,6 +75,7 @@ namespace MemeDuel
         }
         string LifeCost(int i)
         {
+            if(Fresh)return "";
             var a=Board.actions[i];
             if(a.verb!="cast"&&a.verb!="open"&&a.verb!="trigger"&&a.verb!="hand")return "";
             if(packet.source[i]<0)return "";
@@ -102,6 +104,7 @@ namespace MemeDuel
         }
         string CommandNote(int index)
         {
+            if(Fresh)return "";
             var a=Board.actions[index];
             string lp=LifeCost(index);
             if(lp.Length>0)return lp;
@@ -135,6 +138,7 @@ namespace MemeDuel
         // What the move costs or asks for. Attack, stance and "choose a target" are plain on the table.
         string CommandPrice(int index)
         {
+            if(Fresh)return "";
             var a=Board.actions[index];
             bool pays=LifeCost(index).Length>0||DestroysAlly(index);
             if(!pays&&NeedsPayment(a)&&ViaSelected(a))return "Chọn nguyên liệu";
@@ -155,6 +159,7 @@ namespace MemeDuel
             get{
                 if(selectedZone==Zone.Hand)
                     return HandLayout.Bounds(0,Board.sides[0].hand.Length,selectedIndex,false,true,profile.reduced);
+                if(selectedZone==Zone.Out)return stage.VoidBounds(selectedSide);
                 var pile=selectedZone==Zone.High?Zone.Extra:selectedZone;
                 var slot=stage.Find(pile,selectedSide,pile==Zone.Unit||pile==Zone.Back?selectedIndex:0);
                 return slot==null?R(750,700,100,60):stage.SlotBounds(slot);
@@ -231,7 +236,7 @@ namespace MemeDuel
             var at=new Vector2(box.x+step*(offset+.5f),box.y+40);
             return new CommandButton(CommandCell(at,step,box.yMax),CommandCaption(action));
         }
-        bool InsideDrawer=>DrawerOpen&&(Drawer.Contains(Mouse)||!choosingTarget&&!DrawerFolded&&(FoldTab.Contains(Mouse)||Board.chain.Length>1&&ChainTab.Contains(Mouse)));
+        bool InsideDrawer=>DrawerOpen&&(Drawer.Contains(Mouse)||!choosingTarget&&!DrawerFolded&&(!Fresh||WideAsk)&&(FoldTab.Contains(Mouse)||Board.chain.Length>1&&ChainTab.Contains(Mouse)));
 
         // A suggestion is one key away from being played, so it says what it takes first.
         string HintPrice(int action)
@@ -251,7 +256,9 @@ namespace MemeDuel
             bool one=w<r.width;
             var plate=R(r.center.x-w*.5f,r.y+(one?8:0),w,r.height-(one?16:0));
             Box(plate,C(0x101629,.86f),10);
-            Text(R(plate.x+10,plate.y+1,plate.width-20,plate.height-2),words,17,Ivory,Face.Bold,TextAnchor.MiddleCenter,!one,13);
+            var inner=R(plate.x+10,plate.y+1,plate.width-20,plate.height-2);
+            if(one)Text(inner,words,17,Ivory,Face.Bold,TextAnchor.MiddleCenter,false,13);
+            else SummaryText(inner,words,17,Ivory,Face.Bold,13,TextAnchor.MiddleCenter);
         }
         // Across the middle row, between the number plates of both sides and beside the turn disc.
         // Only a monster in that row has its advice below its commands, still above the hand.
@@ -291,6 +298,7 @@ namespace MemeDuel
                 var button=MenuButton(box,step,k,action);
                 Command(button,Board.actions[action],CardHint?HintPrice(action):shared.Length>0?"":CommandPrice(action),
                     count>1?step-6:CardHint?380:240,CardHint?Sun:j==moveGroup?Mint:CoolLine,reveal,k);
+                if(Fresh&&button.Hot&&Picks[action].text.Length>0)Reason(ReasonArea(box),Picks[action].text);
                 if(button.Hot&&HoldCard(button.cell,selectedZone,selectedSide,selectedIndex,selectedId,false,true,j))return;
                 if(button.Hit(CommandKey(action))){ChooseAction(j);return;}
             }

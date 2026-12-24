@@ -206,6 +206,7 @@ namespace MemeDuel
             }
             if(Carrying)return Placement(carry.modes[carry.mode][0])?"Chọn ô trên sân":"Chọn mục tiêu sáng";
             if(choosingTarget)return "Chọn mục tiêu sáng";
+            if(Asks)return packet.view.ask.kind switch{"respond"=>"Đến lượt bạn đáp trả","slot"=>"Chọn một ô sáng","trigger" or "order"=>"Chọn hiệu ứng","stance" or "option"=>"Chọn thao tác",_=>Faced?"Chọn một lá":"Chọn một lá sáng"};
             if(ChainOpen)return "Đến lượt bạn đáp trả";
             if(CardHint)return "Gợi ý";
             if(HasCommands)return !DuelLanguage.Native?"Chọn thao tác":CommandArea.x==ListLeft?"Chọn lệnh bên phải":"Chọn lệnh cạnh lá";

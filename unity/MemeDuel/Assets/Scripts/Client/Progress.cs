@@ -202,6 +202,8 @@ namespace MemeDuel
         }
         void SaveMove()
         {
+            // shortcut: a match of the new core is not kept yet. Its tape gets a type of its own with step 28.
+            if(Fresh)return;
             if(Board.Over||profileDirty||Journal.NeedsRecovery(ActiveFile)){
                 SaveGame();
                 return;
@@ -216,7 +218,7 @@ namespace MemeDuel
         bool SaveGame()
         {
             FinishMoveSave();
-            if(page==Place.Guided||isReview||NetworkMatch||match==null||packet==null)return false;
+            if(page==Place.Guided||isReview||NetworkMatch||Fresh||match==null||packet==null)return false;
             needsSave=true;
             try{
                 CaptureMove();
@@ -248,6 +250,7 @@ namespace MemeDuel
         // resumable, but check both lists as new decks before a fresh deal.
         bool RematchAllowed()
         {
+            if(Fresh)return true;
             try{
                 foreach(var deck in match.tape.decks)Engine.Validate(deck);
                 return true;
@@ -261,6 +264,8 @@ namespace MemeDuel
         void RestartMatch(bool shuffle)
         {
             if(!RematchAllowed())return;
+            // The new core keeps no tape here yet, and the lists cannot change during a match.
+            if(Fresh){StartGame(-1,true);return;}
             // Respect the saved lists even if the player has since changed a preset
             // or deleted a local deck from the collection. A rematch gets a fresh draw.
             var last=match.tape;

@@ -1,0 +1,294 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using static MemeDuel.G;
+using static MemeDuel.Swatch;
+
+namespace MemeDuel
+{
+    // Every question of the new core is "choose one of these". A card or a place on the table and in the
+    // hand is pressed where it lies. Everything else is chosen in one tray at the bottom edge.
+    internal sealed partial class DuelClient
+    {
+        bool Fresh=>packet?.view!=null;
+        // The open turn: summon, set, attack, activate, leave the phase. The other kinds ask for one answer.
+        bool FreeTurn=>Fresh&&packet.view.ask.kind=="act";
+        bool Asks=>Fresh&&human&&packet.view.ask.kind.Length>0&&!FreeTurn;
+        Pick[] Picks=>packet.view.actions;
+        // Faces are the cards that cannot be pressed on the table. Keys are the answers without a card.
+        readonly List<int> faces=new List<int>(),keys=new List<int>();
+        // What this question has already taken. The core only counts them.
+        readonly List<Spot> taken=new List<Spot>();
+        Board askedOf;
+        // The log as it was before the step that "Chọn lại" takes back.
+        int eventsSeen,stepLog;
+        // Which effect goes next is a matter of its words, so these always come as a list.
+        bool ByEffect=>packet.view.ask.kind is "respond" or "trigger" or "order";
+        bool HandPicks,TablePicks;
+        void PrepareAsk()
+        {
+            if(askedOf==Board)return;
+            askedOf=Board;faces.Clear();keys.Clear();HandPicks=TablePicks=false;
+            if(!Asks)return;
+            var list=Picks;
+            bool InReach(Spot p)=>p.OnTable||p.Where==Zone.Hand&&p.side==0;
+            bool sheet=ByEffect||Array.Exists(list,p=>p.Card&&!InReach(p));
+            for(int i=0;i<list.Length;i++){
+                var p=list[i];
+                if(p.act=="slot")continue;
+                if(!p.Card)keys.Add(i);
+                else if(ByEffect||sheet&&!p.OnTable)faces.Add(i);
+                else if(p.Where==Zone.Hand)HandPicks=true;
+                else TablePicks|=p.side==0;
+            }
+        }
+        bool Faced{get{PrepareAsk();return faces.Count>0;}}
+        // Long words need their own rows. Two short answers stand on the strip.
+        bool Worded=>Asks&&packet.view.ask.kind=="option";
+        bool WideAsk=>Faced||Worded;
+        bool Offers(int i,Zone zone,int side,int index)
+        {
+            var p=Picks[i];
+            if(p.act=="slot"){
+                var ask=packet.view.ask;
+                return zone==(ask.id>=0&&db.cards[ask.id].kind!="monster"?Zone.Back:Zone.Unit)&&p.n==index&&(side==0||index>=5);
+            }
+            if(!p.Card||p.Where!=zone||p.side!=side)return false;
+            // The pile answers for all its cards. The workshop has no order, so a card there is known by its face.
+            return index<0||(zone==Zone.Extra?p.id==At(zone,side,index):p.slot==index);
+        }
+        int FirstPick(Zone zone,int side,int index)
+        {
+            if(Fresh&&human)for(int i=0;i<Picks.Length;i++)if(Offers(i,zone,side,index))return i;
+            return -1;
+        }
+        // A place that answers the question with one press.
+        int AskAt(Zone zone,int side,int index)
+        {
+            if(!Asks||Faced&&(ByEffect||zone==Zone.Hand))return -1;
+            return FirstPick(zone,side,index);
+        }
+        bool Took(Zone zone,int side,int index)=>Asks&&taken.Exists(t=>t.Where==zone&&t.side==side&&t.slot==index);
+        bool Touch(Zone zone,int side,int index)
+        {
+            if(!Asks||!canPlay)return false;
+            // The second press of a double click still lies where the last answer was.
+            if(trayBoard!=Board||!TraySettled)return true;
+            int n=AskAt(zone,side,index);
+            if(n>=0){Answer(n);return true;}
+            n=faces.FindIndex(i=>Offers(i,zone,side,index));
+            if(n>=0){GUIReset();reply=n;}
+            return n>=0;
+        }
+        void Commands(Zone zone,int index,int specific)
+        {
+            if(!FreeTurn)return;
+            for(int i=0;i<Picks.Length;i++){
+                if(!Offers(i,zone,0,index))continue;
+                // Two copies in the workshop give the same command twice.
+                var p=Picks[i];
+                if(zone==Zone.Extra&&methods.Exists(m=>Picks[m.choices[0]].act==p.act&&Picks[m.choices[0]].effect==p.effect))continue;
+                if(i==specific)moveGroup=methods.Count;
+                var way=new Method();way.choices.Add(i);methods.Add(way);
+            }
+            if(methods.Count>0)SetMethod(moveGroup,specific);
+        }
+        void Answer(int n)
+        {
+            if(!canPlay||n<0||n>=Picks.Length)return;
+            var ask=packet.view.ask;
+            var pick=Picks[n];
+            try{
+                eventsSeen=0;
+                if(pick.act=="back"){
+                    if(stepLog<history.Count)history.RemoveRange(stepLog,history.Count-stepLog);
+                    logFocus=chainFocus=-1;
+                }else if(!Array.Exists(Picks,p=>p.act=="back"))stepLog=history.Count;
+                Observe(Engine.Play(Board.rev,n),null);
+                var next=packet.view.ask;
+                if(pick.Card&&Asks&&next.kind==ask.kind&&next.id==ask.id&&next.picked==ask.picked+1)taken.Add(pick);
+                else taken.Clear();
+            }catch(InvalidOperationException e){Tell(e.Message);GUIReset();}
+        }
+        void Suggest()
+        {
+            int n=Engine.Hint();
+            if(n<0)return;
+            var p=Picks[n];
+            GUIReset();
+            if(FreeTurn&&p.Card){
+                int index=p.Where==Zone.Extra?Array.IndexOf(Board.sides[0].extra,p.id):p.slot;
+                Select(p.Where,0,index,n);
+            }else{
+                picked=n;
+                int face=faces.IndexOf(n);
+                if(face>=0)reply=face;
+            }
+            isHint=true;
+        }
+        // The rival thinks in several small answers. Only one that changes the table is worth a look.
+        Packet BotMove()
+        {
+            var next=Engine.Bot(Board.rev,match.level);
+            for(int k=0;k<60&&next.view!=null&&next.state.actor==1&&next.view.events.Length<=eventsSeen;k++)
+                next=Engine.Bot(next.state.rev,match.level);
+            return next;
+        }
+        // shortcut: only what the log needs. Step 24 gives every event its own scene.
+        Cue[] NewCues()
+        {
+            var found=new List<Cue>();
+            var all=packet.view.events;
+            for(int i=Math.Min(eventsSeen,all.Length);i<all.Length;i++){
+                var e=all[i];
+                var cue=new Cue{side=Math.Max(0,e.side),slot=e.slot,id=e.id,n=Math.Abs(e.n),target=-1,dest=-1,paid=Array.Empty<Offering>()};
+                switch(e.kind){
+                    case "summoned":cue.kind="summon";break;
+                    case "activated":cue.kind="spell";break;
+                    case "attack":cue.kind="attack";break;
+                    case "lp":cue.kind=e.n<0?"damage":"heal";cue.id=-1;cue.text=(e.n<0?"Mất ":"Hồi ")+cue.n+" LP";break;
+                    default:continue;
+                }
+                found.Add(cue);
+            }
+            eventsSeen=all.Length;
+            return found.ToArray();
+        }
+        string PickLabel(int n)
+        {
+            var p=Picks[n];
+            string kind=packet.view.ask.kind;
+            switch(p.act){
+                case "go":return p.stage=="battle_start"?"Vào giao tranh":p.stage=="end"?"Kết thúc lượt":p.stage=="battle_end"?"Sang Chính 2":"Tiếp tục";
+                case "summon":return "Triệu hồi thường";
+                case "set":return Board.actions[n].verb=="summon"?"Úp quái ở thế thủ":"Úp lá hỗ trợ";
+                case "flip":return "Triệu hồi lật";
+                case "turn":return Board.sides[0].units[p.slot].guard?"Chuyển sang công":"Chuyển sang thủ";
+                case "own_way":return "Gọi đặc biệt";
+                case "synchro":return "Đồng bộ";
+                case "xyz":return "Xyz";
+                case "link":return "Link";
+                case "attack":return p.Card?"Tấn công":"Đánh trực tiếp";
+                case "activate":
+                    int all=0,mine=0;
+                    for(int i=0;i<Picks.Length;i++)if(Picks[i].act=="activate"&&Picks[i].id==p.id&&Picks[i].zone==p.zone&&Picks[i].slot==p.slot){all++;if(i<=n)mine++;}
+                    return all>1?"Hiệu ứng "+mine:p.id>=0&&db.cards[p.id].kind!="monster"?"Kích hoạt phép":"Kích hoạt hiệu ứng";
+                case "pass":return kind=="respond"?"Không đáp trả":kind=="replay"?"Thôi đánh":"Bỏ qua";
+                case "done":return "Xong";
+                case "back":return "Chọn lại";
+                case "number":return kind=="stance"?p.n==0?"Thế công":"Thế thủ":p.text;
+                default:return "Chọn";
+            }
+        }
+        // What is asked in the player's words, then the card that asks.
+        string Question()
+        {
+            var ask=packet.view.ask;
+            string name=ask.id>=0?db.Name(ask.id):"",words;
+            switch(ask.kind){
+                case "respond":
+                    var chain=packet.view.chain;
+                    if(chain.Length>0){
+                        var last=chain[chain.Length-1];
+                        words=last.seat==0?"Bạn vừa kích hoạt. Đáp trả tiếp?":"Đối thủ kích hoạt. Bạn có đáp trả không?";
+                        name=db.Name(last.id);
+                    }else if(packet.view.summon.Card){
+                        words=packet.view.summon.side==0?"Bạn đang gọi quái. Có đáp trả không?":"Đối thủ đang gọi quái. Có đáp trả không?";
+                        name=db.Name(packet.view.summon.id);
+                    }else if(packet.view.fight.from.Card){
+                        words=packet.view.fight.from.side==0?"Quái của bạn đang đánh. Có đáp trả không?":"Đối thủ đang đánh. Bạn có đáp trả không?";
+                        name=db.Name(packet.view.fight.from.id);
+                    }else words="Bạn có muốn kích hoạt gì không?";
+                    break;
+                case "trigger":words="Chọn hiệu ứng muốn kích hoạt";name="";break;
+                case "order":words="Chọn hiệu ứng lên chuỗi trước";name="";break;
+                case "target":words="Chọn mục tiêu";break;
+                case "cost":words="Chọn lá để trả phí";break;
+                case "tribute":words="Chọn quái hiến tế";break;
+                case "material":words="Chọn nguyên liệu";break;
+                case "slot":words="Chọn một ô sáng";break;
+                case "stance":words="Chọn tư thế";break;
+                case "victim":words="Chọn nơi đánh vào";break;
+                case "replay":words="Sân đã đổi. Đánh lại vào đâu?";break;
+                case "discard":words="Bỏ bớt lá trên tay";name="";break;
+                case "option":words="Chọn một tác dụng";break;
+                default:words="Chọn lá";break;
+            }
+            words=DuelLanguage.Display(words);
+            if(ask.max>1)words+="  "+ask.picked+"/"+ask.max;
+            return name.Length>0?words+"  ·  "+name:words;
+        }
+        // Cards in the hand rise to 660 and number plates end at 646, so a question about both stands above the middle row.
+        Rect AskArea=>WideAsk?R(560,668,600,216):R(432,HandPicks?TablePicks?284:624:836,736,48);
+        bool AskKey(Rect r,int n)
+        {
+            bool advised=isHint&&picked==n;
+            if(!Choice(r,PickLabel(n),"",advised?Sun:C(0x8fa0d8),advised)||!TraySettled)return false;
+            Answer(n);return true;
+        }
+        // The caller has already drawn the tab that folds a tall tray away.
+        bool AskSheet(Rect tray)
+        {
+            if(!WideAsk){
+                Pane(tray);
+                float left=tray.xMax-4;
+                for(int k=keys.Count-1;k>=0;k--){
+                    left-=148;
+                    if(AskKey(R(left+4,tray.y+4,144,40),keys[k]))return true;
+                }
+                Text(R(tray.x+16,tray.y,left-tray.x-20,48),Question(),18,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);
+                return false;
+            }
+            const int row=7;
+            int pages=(faces.Count+row-1)/row;
+            Text(R(tray.x+16,tray.y+4,tray.width-(pages>1?172:32),32),Question(),19,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,13,true);
+            if(Worded){
+                float tall=Mathf.Min(48,(tray.height-46)/keys.Count);
+                for(int k=0;k<keys.Count;k++)
+                    if(AskKey(R(tray.x+16,tray.y+42+k*tall,tray.width-32,tall-4),keys[k]))return true;
+                return false;
+            }
+            int turned=Mathf.Clamp(Scroll(tray,reply,faces.Count),0,faces.Count-1);
+            // Advice belongs to the card it named, not to the next one.
+            if(turned!=reply){GUIReset();reply=turned;}
+            int first=reply/row*row;
+            if(pages>1){
+                int page=G.Page(R(tray.xMax-148,tray.y+4,136,30),reply/row,pages);
+                if(page!=reply/row){GUIReset();reply=page*row;return true;}
+            }
+            for(int n=first;n<Math.Min(first+row,faces.Count);n++){
+                var p=Picks[faces[n]];
+                var face=R(576+76*(n-first),712,63,92);
+                bool on=n==reply;
+                if(on){CardGlow(face,C(0x2df0a4),1.6f);Box(Inset(face,-2.5f),Color.white,6);}
+                else if(Hot(face))Box(Inset(face,-2),Ivory,6);
+                prints.DrawFace(face,p.id,5);
+                // Where it lies decides what it costs. The same card can wait in two places.
+                if(p.side!=0)Box(R(face.x,face.y,face.width,4),Rose,1);
+                if(Hot(face))PointAtCard(p.id,p.Where==Zone.Unit?p.slot:-1,Math.Max(0,p.side));
+                if(Hit(face,null,true,1)){Inspect(p.id);return true;}
+                if(Hit(face,"pick/"+n)){GUIReset();reply=n;return true;}
+            }
+            var chosen=Picks[faces[reply]];
+            float at=576+76*Math.Min(row,faces.Count-first)+8,room=1144-at;
+            string place=PlaceName(chosen);
+            if(room<150)Text(R(576,812,112,56),db.Name(chosen.id),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);
+            else{
+                Text(R(at,710,room,28),db.Name(chosen.id),19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
+                SummaryText(R(at,740,room,64),chosen.text.Length>0?chosen.text:place,16,C(0xd3dbf5),align:TextAnchor.UpperLeft);
+            }
+            float wide=(224-8*Math.Max(0,keys.Count-1))/Math.Max(1,keys.Count);
+            for(int k=0;k<keys.Count;k++)if(AskKey(R(696+k*(wide+8),812,wide,56),keys[k]))return true;
+            bool mine=isHint&&picked==faces[reply];
+            if(Choice(R(928,812,216,56),ByEffect?"Kích hoạt":"Chọn",place,mine?Sun:Mint,true)&&TraySettled){Answer(faces[reply]);return true;}
+            return false;
+        }
+        static string PlaceName(Spot p)
+        {
+            string name=p.Where switch{
+                Zone.Hand=>"Trên tay",Zone.Grave=>"Trong mộ",Zone.Out=>"Khu loại",Zone.Extra=>"Bộ phụ",Zone.Deck=>"Trong bộ",
+                Zone.None=>"Dưới quái Xyz",_=>"Trên sân"};
+            return p.side==0?name:name+" • Đối thủ";
+        }
+    }
+}

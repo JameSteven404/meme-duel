@@ -160,11 +160,13 @@ namespace MemeDuel
         public Board state;
         public int hint;
         public int[] source,via;
+        // Only a match of the new core has one.
+        [NonSerialized] public Position view;
     }
     [Serializable] internal class Failure { public string error; }
 #pragma warning restore CS0649
 
-    internal static class Engine
+    internal static partial class Engine
     {
         [DllImport("meme_duel_core", CallingConvention=CallingConvention.Cdecl)]
         static extern IntPtr md_request([In] byte[] request);
@@ -183,12 +185,12 @@ namespace MemeDuel
                 throw new InvalidOperationException(JsonUtility.FromJson<Failure>(response).error);
             return response;
         }
-        static Packet Run(string data) => JsonUtility.FromJson<Packet>(Send(data));
+        static Packet Run(string data) => Read(Send(data));
         internal static string LibraryJson()=>Send("{\"op\":\"library\"}");
         public static Library Load()
         {
             var db=JsonUtility.FromJson<Library>(LibraryJson());
-            db.Index();
+            db.Index();library=db;
             foreach(var card in db.cards){
                 string name=SummonNames.Apply(0,card.Name,card.Name);
                 if(name!=card.Name){card.former=card.Name;card.original.name=name;}
@@ -196,11 +198,12 @@ namespace MemeDuel
             return db;
         }
         public static void Validate(Deck deck) => Send("{\"op\":\"validate\",\"deck\":"+JsonUtility.ToJson(deck)+"}");
-        public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom)
+        public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom, bool fresh=false)
         {
             var payload="{\"op\":\"start\",\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
                 "\",\"seed\":"+seed+",\"first\":"+first;
             if(custom!=null)payload+=",\"custom\":"+JsonUtility.ToJson(custom);
+            if(fresh)payload+=",\"rules\":3";
             return Run(payload+"}");
         }
         public static Packet Play(int rev,int index) => Run("{\"op\":\"play\",\"rev\":"+rev+",\"index\":"+index+"}");

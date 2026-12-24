@@ -67,6 +67,7 @@ namespace MemeDuel
         bool Usable(Zone z,int index)
         {
             if(!human)return false;
+            if(Fresh)return FreeTurn&&FirstPick(z,0,z==Zone.Extra||z==Zone.Grave||z==Zone.Out?-1:index)>=0;
             foreach(var m in Board.actions)
                 if(z==Zone.Extra&& (Source(m)==Zone.Extra||Source(m)==Zone.High) || Matches(m,z,index))return true;
             return false;
@@ -104,6 +105,7 @@ namespace MemeDuel
         }
         void Hint(bool tutorial=false)
         {
+            if(Fresh){if(human)Suggest();return;}
             if(!human||packet.hint<0)return;
             var lesson=Lesson();
             int n=lesson==null?packet.hint:Array.IndexOf(Board.actions,lesson.tape.moves[Board.rev]);
@@ -135,6 +137,7 @@ namespace MemeDuel
             selectedZone=z;selectedSide=side;selectedIndex=index;
             selectedId=At(z,side,index);
             if(!human||side!=0)return;
+            if(Fresh){Commands(z,index,specific);return;}
             var group=new Dictionary<(string,bool,int,bool),int>();
             int preference=-1;
             for(int k=0;k<Board.actions.Length;k++){
@@ -229,6 +232,7 @@ namespace MemeDuel
         }
         Target Aim(int i)
         {
+            if(Fresh)return Target.None;
             var a=Board.actions[i];
             switch(a.verb){
                 case "summon":case "special":case "merge":case "fuse":case "ritual":case "pendulum":return Target.Empty;
@@ -263,6 +267,7 @@ namespace MemeDuel
         }
         string VerbLabel(int n)
         {
+            if(Fresh)return PickLabel(n);
             var a=Board.actions[n];
             switch(a.verb){
                 case "summon":return a.guard?"Úp quái ở thế thủ":"Triệu hồi thường";
@@ -352,6 +357,7 @@ namespace MemeDuel
         }
         void SelectOrUse(Zone z,int side,int index)
         {
+            if(Touch(z,side,index))return;
             if(canPlay&&choosingTarget){
                 int action=AimAt(z,side,index);
                 if(action>=0){Do(action);return;}

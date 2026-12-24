@@ -347,8 +347,9 @@ namespace MemeDuel
         }
         void DrawThreat()
         {
-            if(Board.chain.Length==0||stage.Busy)return;
-            var action=Board.chain[0];
+            if(Fresh?!packet.view.fight.from.Card:Board.chain.Length==0||stage.Busy)return;
+            var blow=packet.view?.fight;
+            var action=blow!=null?new ChainLink{verb="attack",side=blow.from.side,from=blow.from.slot,to=blow.to.slot}:Board.chain[0];
             if(action.verb!="attack"||action.from<0)return;
             var a=stage.Bounds(stage.Find(Zone.Unit,action.side,action.from)).center;
             var b=action.to<0?stage.DefendedUI(1-action.side):

@@ -187,6 +187,7 @@ namespace MemeDuel
             // While a reply is asked for, the card that would answer matters most.
             else if(DrawerOpen&&!DrawerFolded&&reply<activations.Count&&At(activations[reply].zone,0,activations[reply].index)>=0)
                 ReadOnBoard(At(activations[reply].zone,0,activations[reply].index),false);
+            else if(DrawerOpen&&!DrawerFolded&&Fresh&&reply<faces.Count&&Picks[faces[reply]].id>=0)ReadOnBoard(Picks[faces[reply]].id,false);
             else if(Board.chain.Length>0&&!TrayNext){
                 var link=Board.chain[Board.chain.Length-1];
                 ReadOnBoard(link.id,false,link.verb=="attack"?link.from:-1,link.side);

@@ -97,6 +97,7 @@ namespace MemeDuel
                 // In QA this nests under the test directory instead of touching a real profile.
                 bool preview=Array.IndexOf(args,"-tablePreview")>=0;
                 if(preview)Journal.Root=Path.Combine(Journal.Root,"TablePreview");
+                Engine.NewRules=Array.IndexOf(args,"-newRules")>=0;
                 db=Engine.Load();
                 profile=ReadProfile();
                 committed=Copy(profile);
@@ -333,7 +334,7 @@ namespace MemeDuel
                     else if(Input.GetKeyDown(KeyCode.LeftArrow))SetMethod((moveGroup+methods.Count-1)%methods.Count);
                 }
                 for(int i=0;i<Math.Min(9,Board.sides[0].hand.Length);i++)
-                    if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))Select(Zone.Hand,0,i);
+                    if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i))&&!Touch(Zone.Hand,0,i))Select(Zone.Hand,0,i);
             }
         }
         void Back()
