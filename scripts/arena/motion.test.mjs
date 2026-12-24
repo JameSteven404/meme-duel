@@ -56,11 +56,22 @@ test('a GIF keeps its rhythm and stops at the limit', {skip:spawnSync('ffmpeg',[
     assert.equal(convert(held,join(dir,'d.mjpg'),{start:.5,seconds:1}),rate);
     const list=pictures(readFileSync(join(dir,'d.mjpg')));
     assert.ok(Math.abs(list.lastIndexOf(list[0])+1-rate/2)<=1,String(list.lastIndexOf(list[0])));
-    const web=make('e.webp','-f','lavfi','-i','testsrc=s=64x64:r=10:d=1','-c:v','libwebp_anim');
-    assert.equal(convert(web,join(dir,'e.mjpg')),rate);
     // An odd size in 4:2:0 also takes a square that ends inside the picture.
     const odd=make('f.webm','-f','lavfi','-i','testsrc=s=321x241:r=25:d=1','-c:v','libvpx-vp9','-pix_fmt','yuv420p');
     assert.equal(convert(odd,join(dir,'f.mjpg'),{window:[0,0,240]}),rate);
+  }finally{rmSync(dir,{recursive:true,force:true})}
+});
+
+test('a moving WebP keeps its rhythm', t => {
+  const dir=mkdtempSync(join(tmpdir(),'motion-'));
+  try{
+    const web=join(dir,'e.webp');
+    const made=spawnSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','testsrc=s=64x64:r=10:d=1','-c:v','libwebp_anim',web]);
+    if(made.error)return t.skip('no ffmpeg');
+    assert.equal(made.status,0);
+    // Older ffmpeg writes a moving WebP but cannot read one back.
+    if(spawnSync('ffmpeg',['-v','error','-i',web,'-frames:v','1','-f','null','-']).status)return t.skip('this ffmpeg cannot read a moving WebP');
+    assert.equal(convert(web,join(dir,'e.mjpg')),rate);
   }finally{rmSync(dir,{recursive:true,force:true})}
 });
 
