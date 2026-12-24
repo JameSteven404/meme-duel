@@ -79,17 +79,26 @@ def add(a, seen):
     same = twin(seen, info, a.id)
     if same:
         raise ValueError(f'trùng ảnh với {same}')
+    if a.sound and not Path(a.sound).is_file():
+        raise ValueError(f'không thấy tệp âm {a.sound}')
     folder = store() / 'memes' / a.id
     folder.mkdir(parents=True, exist_ok=True)
-    for old in folder.glob('art.*'):
-        old.unlink()
-    ext = info.pop('ext')
-    shutil.copyfile(a.file, folder / f'art{ext}')
-    row = {'name': a.name, 'file': f'memes/{a.id}/art{ext}', 'moving': info['frames'] > 1, **info,
+    files = {'art': (a.file, info.pop('ext'))}
+    if a.sound:
+        files['sound'] = (a.sound, Path(a.sound).suffix.lower())
+    # Chép xong hết rồi mới thay, để lỗi giữa chừng không làm mất tệp cũ.
+    for part, (src, ext) in files.items():
+        shutil.copyfile(src, folder / f'moi-{part}{ext}')
+    for part, (_, ext) in files.items():
+        (folder / f'moi-{part}{ext}').replace(folder / f'{part}{ext}')
+        for old in folder.glob(f'{part}.*'):
+            if old.name != f'{part}{ext}':
+                old.unlink()
+    path = {part: f'memes/{a.id}/{part}{ext}' for part, (_, ext) in files.items()}
+    row = {'name': a.name, 'file': path['art'], 'moving': info['frames'] > 1, **info,
            'source': a.source, 'page': a.page, 'author': a.author or 'chưa rõ', 'person': a.person}
     if a.sound:
-        shutil.copyfile(a.sound, folder / f'sound{Path(a.sound).suffix.lower()}')
-        row['sound'] = f'memes/{a.id}/sound{Path(a.sound).suffix.lower()}'
+        row['sound'] = path['sound']
     return row
 
 

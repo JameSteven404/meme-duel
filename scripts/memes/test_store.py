@@ -39,6 +39,14 @@ class Store(unittest.TestCase):
         (store.store() / row['file']).write_bytes(b'x')
         self.assertEqual(store.check({'meo': row}), ['meo: tệp đã đổi'])
 
+    def test_a_failed_replacement_keeps_the_old_picture(self):
+        row = self.add(picture(self.dir / 'a.png', 1), {})
+        new = Namespace(file=picture(self.dir / 'b.png', 9), id='meo', name='Mèo', source='https://a/b.png', page='https://a',
+                        author='', sound=str(self.dir / 'khong-co.wav'), person=False)
+        with self.assertRaises(ValueError):
+            store.add(new, {'meo': row})
+        self.assertEqual(store.check({'meo': row}), [])
+
     def test_counts_every_frame_of_a_gif(self):
         row = self.add(picture(self.dir / 'a.gif', 1, (300, 300), 5), {})
         self.assertEqual((row['moving'], row['frames'], row['ms']), (True, 5, 400))
