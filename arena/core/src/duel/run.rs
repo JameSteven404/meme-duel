@@ -109,7 +109,7 @@ impl Duel {
         let mut d = Self::start(r, &t.decks, t.seed, t.first, t.decoy);
         for (i, m) in t.moves.iter().enumerate() {
             d.play(*m as usize)
-                .map_err(|e| format!("Bản ghi hỏng ở nước {i}: {e:?}."))?;
+                .map_err(|_| format!("Bản ghi hỏng ở nước {}.", i + 1))?;
         }
         Ok(d)
     }
@@ -211,6 +211,10 @@ pub fn stamp(r: &Rules, decks: &[Deck; 2]) -> String {
             mentions(&row["fx"], &mut |_, code| todo.push(code.to_string()));
         }
     }
+    digest(r, codes)
+}
+/// Mã băm của những lá đó, không phụ thuộc cách xuống dòng của tệp.
+pub(super) fn digest(r: &Rules, codes: BTreeSet<String>) -> String {
     let mut h = 0xcbf2_9ce4_8422_2325_u64;
     for c in codes {
         let mut row = serde_json::to_value(&r.rows[r.print(&c) as usize]).expect("dữ liệu lá");

@@ -103,10 +103,19 @@ fn sound(s: &State, real: usize) {
     assert!(lost <= 1 && seen.iter().all(|n| *n == 1), "{seen:?}");
 }
 fn one(seed: u64) -> (usize, Reason) {
-    let mut r = Rng(seed);
-    let two = decks(&mut r);
+    let two = decks(&mut Rng(seed));
+    play(book(), &two, seed, |_| ())
+}
+/// Một ván bừa giữa hai bộ, soi trạng thái và phát lại dọc đường. `each` xem ván sau mỗi câu trả lời.
+pub fn play(
+    rules: &'static Rules,
+    two: &[Deck; 2],
+    seed: u64,
+    mut each: impl FnMut(&Duel),
+) -> (usize, Reason) {
+    let mut r = Rng(!seed);
     let first = (seed % 2) as Seat;
-    let mut d = Duel::start(book(), &two, seed, first, seed.is_multiple_of(3));
+    let mut d = Duel::start(rules, two, seed, first, seed.is_multiple_of(3));
     let real = d.live.cards.len();
     while let Some(p) = &d.ask {
         assert!(p.opts.len() > 1 || d.live.decoy, "{p:?}");
@@ -116,8 +125,9 @@ fn one(seed: u64) -> (usize, Reason) {
         let i = luck(&mut r, p);
         d.play(i).unwrap();
         sound(&d.base, real);
+        each(&d);
         if r.below(150) == 0 {
-            let e = Duel::replay(book(), &d.tape(&two, seed, first)).unwrap();
+            let e = Duel::replay(rules, &d.tape(two, seed, first)).unwrap();
             assert!(
                 e.live == d.live
                     && e.ask == d.ask

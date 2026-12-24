@@ -6,7 +6,7 @@ use super::state::*;
 type Aims = (Vec<Obj>, Vec<Obj>, bool);
 
 impl State {
-    fn aims(&self, u: Uid) -> Aims {
+    pub(super) fn aims(&self, u: Uid) -> Aims {
         let foes: Vec<Uid> = self.units(1 - self.c(u).ctrl).collect();
         let lures: Vec<Uid> = foes
             .iter()

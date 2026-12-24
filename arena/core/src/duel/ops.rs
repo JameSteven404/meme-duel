@@ -529,7 +529,7 @@ impl State {
                             seat,
                             no: no.clone(),
                             until: until.unwrap_or(Until::TurnEnd),
-                            turn: self.turn,
+                            turn: self.born(until.unwrap_or(Until::TurnEnd), me),
                         });
                     }
                 }
@@ -575,7 +575,7 @@ impl State {
                                 card: o,
                                 back,
                                 until: *until,
-                                turn: self.turn,
+                                turn: self.born(*until, me),
                             });
                         } else {
                             self.loans.retain(|l| l.card != o);

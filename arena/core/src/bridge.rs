@@ -1,10 +1,107 @@
 //! Single-session UTF-8 ABI. Unity owns neither the cards nor the rules.
 //! Every successful input returns the new observation for seat zero.
+use super::duel::{choose, pool, Duel, Tape, TAPE};
 use super::*;
+use serde_json::{json, Value};
 use std::ffi::{c_char, CStr, CString};
 use std::sync::Mutex;
 
-static MATCH: Mutex<Option<Game>> = Mutex::new(None);
+static MATCH: Mutex<Option<Table>> = Mutex::new(None);
+
+/// Ván đang mở. Hai lõi sống chung tới khi mọi màn hình chuyển sang luật mới (bước 30).
+#[allow(clippy::large_enum_variant)] // Chỉ có một ván.
+enum Table {
+    Old(Game),
+    New(Fresh),
+}
+/// Ván theo luật mới, kèm những gì cần để ghi băng.
+struct Fresh {
+    duel: Duel,
+    decks: [Deck; 2],
+    seed: u64,
+    first: u8,
+}
+impl Fresh {
+    fn start(decks: [Deck; 2], seed: u64, first: u8) -> Result<Self, String> {
+        if first > 1 {
+            return Err("Người đi trước không hợp lệ.".into());
+        }
+        let duel = Duel::start(&pool().rules, &decks, seed, first, false);
+        Ok(Self {
+            duel,
+            decks,
+            seed,
+            first,
+        })
+    }
+    fn open(tape: Tape) -> Result<Self, String> {
+        // Băng nằm trên máy người chơi, sửa được, nên bộ bài trong đó cũng phải đúng luật.
+        for d in &tape.decks {
+            pool().deck(d)?;
+        }
+        Ok(Self {
+            duel: Duel::replay(&pool().rules, &tape)?,
+            decks: tape.decks,
+            seed: tape.seed,
+            first: tape.first,
+        })
+    }
+    /// Ghế `seat` đang được hỏi, và máy khách đang nhìn đúng gói mới nhất.
+    fn due(&self, seat: u8, rev: usize) -> Result<(), String> {
+        let asked = self.duel.ask.as_ref().map(|p| p.seat);
+        if asked != Some(seat) {
+            return Err("Chưa tới lượt trả lời.".into());
+        }
+        if self.duel.moves.len() != rev {
+            return Err("Ván đấu đã thay đổi.".into());
+        }
+        Ok(())
+    }
+    fn answer(&mut self, index: usize) -> Result<(), String> {
+        let done = self.duel.play(index);
+        done.map_err(|_| "Lựa chọn không hợp lệ.".into())
+    }
+}
+impl Table {
+    /// Băng của lõi nào thì mở bằng lõi đó, chỉ chơi `step` nước đầu nếu có.
+    fn open(tape: Value, step: Option<usize>) -> Result<Self, String> {
+        if tape["version"] == TAPE {
+            let mut tape: Tape =
+                serde_json::from_value(tape).map_err(|_| "Bản ghi bị hỏng.".to_string())?;
+            if step.is_some_and(|n| n > tape.moves.len()) {
+                return Err("Bản ghi không có nước đó.".into());
+            }
+            tape.moves.truncate(step.unwrap_or(usize::MAX));
+            return Fresh::open(tape).map(Self::New);
+        }
+        if tape["version"]
+            .as_u64()
+            .is_some_and(|v| v >= u64::from(NEW))
+        {
+            return Err("Bản ghi thuộc phiên bản khác.".into());
+        }
+        let tape: Replay =
+            serde_json::from_value(tape).map_err(|_| "Bản ghi bị hỏng.".to_string())?;
+        match step {
+            Some(n) => Game::replay_to(&tape, n),
+            None => Game::replay(&tape),
+        }
+        .map(Self::Old)
+    }
+    fn packet(&self) -> Result<String, String> {
+        match self {
+            Self::Old(g) => packet(g),
+            Self::New(f) => Ok({
+                // `rev` tăng theo mọi câu trả lời, nên một lệnh gửi lặp không chạy hai lần.
+                let rev = f.duel.moves.len();
+                json!({"rules": NEW, "rev": rev, "state": f.duel.view(0)})
+            }
+            .to_string()),
+        }
+    }
+}
+/// Giá trị của `rules` để mở ván theo luật mới. Để trống là luật cũ.
+const NEW: u8 = 3;
 
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "lowercase")]
@@ -12,6 +109,8 @@ enum Request {
     Library,
     Validate {
         deck: Deck,
+        #[serde(default)]
+        rules: u8,
     },
     Start {
         home: String,
@@ -19,8 +118,12 @@ enum Request {
         seed: u64,
         first: Seat,
         custom: Option<Deck>,
+        #[serde(default)]
+        rules: u8,
     },
     Observe,
+    /// Nước bot sẽ đi nếu ngồi ghế của bạn. Ở luật cũ con số này nằm sẵn trong gói.
+    Hint,
     Play {
         rev: usize,
         index: usize,
@@ -31,10 +134,10 @@ enum Request {
     },
     Save,
     Resume {
-        tape: Replay,
+        tape: Value,
     },
     Review {
-        tape: Replay,
+        tape: Value,
         step: usize,
     },
 }
@@ -67,7 +170,11 @@ fn run(input: &str) -> Result<String, String> {
     if let Request::Library = req {
         return serde_json::to_string(catalog()).map_err(|e| e.to_string());
     }
-    if let Request::Validate { deck } = req {
+    if let Request::Validate { deck, rules } = req {
+        if rules == NEW {
+            pool().deck(&deck)?;
+            return Ok("{}".into());
+        }
         catalog().validate(&deck)?;
         return Ok("{}".into());
     }
@@ -80,6 +187,27 @@ fn run(input: &str) -> Result<String, String> {
             seed,
             first,
             custom,
+            rules: NEW,
+        } => {
+            let ready = |id: &str| pool().decks.iter().find(|d| d.id == id).cloned();
+            let own = match custom {
+                Some(d) => pool().deck(&d)?,
+                None => ready(&home).ok_or("Bộ của bạn không hợp lệ.")?,
+            };
+            let bot = ready(&away).ok_or("Thiếu bộ của máy.")?;
+            *lock = Some(Table::New(Fresh::start(
+                [own, bot],
+                seed,
+                u8::try_from(first).unwrap_or(u8::MAX),
+            )?));
+        }
+        Request::Start {
+            home,
+            away,
+            seed,
+            first,
+            custom,
+            ..
         } => {
             let own = custom
                 .or_else(|| catalog().preset(&home).cloned())
@@ -88,32 +216,50 @@ fn run(input: &str) -> Result<String, String> {
                 .preset(&away)
                 .cloned()
                 .ok_or("Thiếu bộ của máy.")?;
-            *lock = Some(Game::start([own, bot], seed, first)?);
+            *lock = Some(Table::Old(Game::start([own, bot], seed, first)?));
         }
-        Request::Play { rev, index } => {
-            let g = lock.as_mut().ok_or(empty)?;
-            if g.actor() != 0 {
-                return Err("Đang chờ đối thủ.".into());
+        Request::Play { rev, index } => match lock.as_mut().ok_or(empty)? {
+            Table::Old(g) if g.actor() != 0 => return Err("Đang chờ đối thủ.".into()),
+            Table::Old(g) => g.select(rev, index)?,
+            Table::New(f) => {
+                f.due(0, rev)?;
+                f.answer(index)?
             }
-            g.select(rev, index)?
-        }
-        Request::Bot { rev, level } => {
-            let g = lock.as_mut().ok_or(empty)?;
-            if g.actor() != 1 || g.revision() != rev {
+        },
+        Request::Bot { rev, level } => match lock.as_mut().ok_or(empty)? {
+            Table::Old(g) if g.actor() != 1 || g.revision() != rev => {
                 return Err("Lượt của máy đã thay đổi.".into());
             }
-            g.bot(level)?
-        }
+            Table::Old(g) => g.bot(level)?,
+            Table::New(f) => {
+                f.due(1, rev)?;
+                let pick = choose(&f.duel, level).ok_or("Ván đã kết thúc.")?;
+                f.answer(pick)?
+            }
+        },
         Request::Observe => {}
         Request::Save => {
-            return serde_json::to_string(lock.as_ref().ok_or(empty)?.tape())
-                .map_err(|e| e.to_string())
+            return match lock.as_ref().ok_or(empty)? {
+                Table::Old(g) => serde_json::to_string(g.tape()),
+                Table::New(f) => serde_json::to_string(&f.duel.tape(&f.decks, f.seed, f.first)),
+            }
+            .map_err(|e| e.to_string())
         }
-        Request::Resume { tape } => *lock = Some(Game::replay(&tape)?),
-        Request::Review { tape, step } => return packet(&Game::replay_to(&tape, step)?),
+        Request::Hint => {
+            let hint = match lock.as_ref().ok_or(empty)? {
+                Table::Old(g) => decide(&g.view(0)),
+                Table::New(f) if f.duel.ask.as_ref().is_some_and(|p| p.seat == 0) => {
+                    choose(&f.duel, 1)
+                }
+                Table::New(_) => None,
+            };
+            return Ok(json!({"hint": hint.map_or(-1, |i| i as i32)}).to_string());
+        }
+        Request::Resume { tape } => *lock = Some(Table::open(tape, None)?),
+        Request::Review { tape, step } => return Table::open(tape, Some(step))?.packet(),
         _ => unreachable!(),
     }
-    packet(lock.as_ref().ok_or(empty)?)
+    lock.as_ref().ok_or(empty)?.packet()
 }
 
 /// # Safety
@@ -146,7 +292,6 @@ pub unsafe extern "C" fn md_release(p: *mut c_char) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use serde_json::json;
     // The native ABI intentionally owns one live match. Serialize these fixtures only.
     static SESSION: Mutex<()> = Mutex::new(());
     #[test]
@@ -178,6 +323,82 @@ mod tests {
             assert!(s.contains("Mèo"));
             md_release(p);
         }
+    }
+
+    #[test]
+    fn a_whole_match_by_the_new_rules() {
+        let _session = SESSION.lock().unwrap();
+        let ask = |v: Value| {
+            let s = run(&v.to_string()).unwrap_or_else(|e| panic!("{e}: {v}"));
+            serde_json::from_str::<Value>(&s).unwrap()
+        };
+        let begin =
+            json!({"op":"start","rules":3,"home":"meo","away":"ai-hoi","first":0,"seed":81});
+        let mut p = ask(begin.clone());
+        assert_eq!(p["rules"], 3);
+        let first = p.clone();
+        let mut moves = 0;
+        while p["state"]["winner"] == -2 {
+            let s = &p["state"];
+            let rev = &p["rev"];
+            let old = json!({"op":"play","rev":rev.as_u64().unwrap() + 1,"index":0});
+            assert!(run(&old.to_string()).is_err());
+            let next = if s["actor"] == 0 {
+                assert!(run(&json!({"op":"bot","rev":rev,"level":1}).to_string()).is_err());
+                let hint = &ask(json!({"op":"hint"}))["hint"];
+                json!({"op":"play","rev":rev,"index":hint})
+            } else {
+                assert_eq!(ask(json!({"op":"hint"}))["hint"], -1);
+                json!({"op":"bot","rev":rev,"level":1})
+            };
+            p = ask(next);
+            moves += 1;
+            if moves % 20 == 0 {
+                let tape = ask(json!({"op":"save"}));
+                assert_eq!(ask(json!({"op":"resume","tape":tape})), p);
+                assert_eq!(ask(json!({"op":"review","tape":tape,"step":0})), first);
+                let far = json!({"op":"review","tape":tape,"step":moves + 1});
+                assert!(run(&far.to_string()).is_err());
+            }
+        }
+        assert!(moves > 20);
+        assert_eq!(ask(json!({"op":"observe"})), p);
+        // Băng bị sửa: bộ thiếu lá, sai phiên bản hay hỏng khuôn đều bị từ chối bằng tiếng Việt.
+        let tape = ask(json!({"op":"save"}));
+        let spoil = |edit: &dyn Fn(&mut Value)| {
+            let mut t = tape.clone();
+            edit(&mut t);
+            run(&json!({"op":"resume","tape":t}).to_string()).unwrap_err()
+        };
+        let short = spoil(&|t| drop(t["decks"][0]["main"].as_array_mut().unwrap().split_off(3)));
+        assert!(short.contains("Main Deck"), "{short}");
+        assert_eq!(
+            spoil(&|t| t["version"] = json!(4)),
+            "Bản ghi thuộc phiên bản khác."
+        );
+        assert_eq!(spoil(&|t| t["moves"] = json!("x")), "Bản ghi bị hỏng.");
+        // Bộ tự xếp ghi bằng mã bền; lá chưa có ở luật mới thì từ chối bằng tên lá.
+        let mut deck = catalog().preset("meo").unwrap().clone();
+        let gone = catalog().cards.iter().find(|c| c.scale > 0).unwrap();
+        let known = |id: &String| {
+            pool()
+                .rules
+                .find(&card(catalog().id(id).unwrap()).code)
+                .is_some()
+        };
+        deck.main.retain(known);
+        deck.extra.retain(known);
+        let short = run(&json!({"op":"validate","rules":3,"deck":deck}).to_string());
+        assert_eq!(short.is_ok(), deck.main.len() >= 40);
+        deck.main[0] = gone.id.clone();
+        let bad = run(&json!({"op":"validate","rules":3,"deck":deck}).to_string());
+        assert!(bad.unwrap_err().contains(&gone.name));
+        // Ván cũ vẫn mở bằng luật cũ.
+        assert!(
+            ask(json!({"op":"start","home":"meo","away":"ai-hoi","first":0,"seed":81}))["state"]
+                ["phase"]
+                .is_string()
+        );
     }
 
     /// Each guide must still win with the moves the current engine offers the

@@ -1,10 +1,12 @@
 //! Lõi luật mới, theo `docs/rust/LUAT-LOI-MOI.md`. Mã luật như TRG-6 nằm ở `docs/rust/LUAT-DAC-TA.md`.
 //! Chưa nối vào game: lõi cũ còn chạy cho tới bước 30 của bản thiết kế.
 mod battle;
+mod bot;
 mod chain;
 mod check;
 mod data;
 mod ops;
+mod pool;
 mod run;
 mod state;
 mod stats;
@@ -14,8 +16,10 @@ mod tests;
 mod text;
 mod turn;
 mod view;
+pub use bot::choose;
 pub use check::*;
 pub use data::*;
+pub use pool::*;
 pub use run::*;
 pub use state::*;
 pub use stats::Stats;

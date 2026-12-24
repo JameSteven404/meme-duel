@@ -139,7 +139,12 @@ impl State {
                     && !(w.this && matches!(to, Zone::Deck | Zone::Extra))
                     && saw(w, *why)
             }
-            (On::Used(w), Fact::Used(why)) => saw(w, *why),
+            // `how` là cách con quái kia được gọi. Lượt gọi bị vô hiệu thì nó không có cách nào.
+            (On::Used(w), Fact::Used(why)) => {
+                let how = ev.partner.and_then(|o| self.c(o.uid).how);
+                let way = w.how.is_empty() || how.is_some_and(|h| same_way(&w.how, h));
+                way && saw(w, *why)
+            }
             (On::AttackDeclared(w), Fact::Attack(_))
             | (On::Aimed(w), Fact::Aimed)
             | (On::BeatInBattle(w), Fact::Beat) => saw(w, Why::ByBattle),
@@ -183,6 +188,7 @@ impl State {
         let from = w.from.is_empty()
             || match ev.fact {
                 Fact::Moved { from, .. } => w.from.contains(&from),
+                Fact::Used(_) => ev.was.is_some_and(|s| w.from.contains(&s.zone)),
                 _ => card
                     .and_then(|x| self.c(x).came)
                     .is_some_and(|z| w.from.contains(&z)),
@@ -369,7 +375,7 @@ impl State {
         row.fx[l.effect as usize].speed(row.ty)
     }
     /// Lá, hiệu ứng này có đang đáp đúng thứ nó chờ không. Trả về lá đã gây ra.
-    fn heard(&self, seat: Seat, u: Uid, e: &Effect) -> Option<Cause> {
+    pub(super) fn heard(&self, seat: Seat, u: Uid, e: &Effect) -> Option<Cause> {
         let none = Some((vec![], None));
         match &e.on {
             None => none,

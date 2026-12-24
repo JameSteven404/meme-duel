@@ -527,6 +527,10 @@ impl State {
             other => other.clone(),
         }
     }
+    /// Lượt để tính thời hạn. Dùng trong lượt đối thủ thì "lượt kế tiếp của họ" chưa phải lượt này.
+    pub(super) fn born(&self, until: Until, me: Seat) -> u16 {
+        self.turn + u16::from(until == Until::TheirTurnEnd && self.active != me)
+    }
     pub(super) fn give(&mut self, to: Obj, give: &Give, until: Until, cx: &Cx) {
         let list = if *give == Give::Swapped {
             let s = self.stats(to.uid);
@@ -547,7 +551,7 @@ impl State {
                 to,
                 give,
                 until,
-                turn: self.turn,
+                turn: self.born(until, cx.seat),
                 stamp,
                 own,
             });

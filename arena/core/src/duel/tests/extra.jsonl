@@ -30,3 +30,8 @@
 {"code":"SNIPE","name":"SNIPE","type":"trap","theme":"T","fx":[{"kind":"activate","damage_step":true,"target":[{"of":{"side":"theirs"}}],"do":[{"destroy":"target"}]}]}
 {"code":"LNKB","name":"LNKB","type":"link","theme":"T","level":2,"atk":100,"arrows":["top","right"],"needs":[{"n":[2,2],"of":{}}]}
 {"code":"LNKD","name":"LNKD","type":"link","theme":"T","level":2,"atk":200,"arrows":["top","left"],"needs":[{"n":[2,2],"of":{}}]}
+{"code":"MATEF","name":"MATEF","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"trigger","on":{"used":{"this":true,"why":["material"],"how":["special"],"from":["monster"]}},"do":[{"give":{"to":"partner","give":[{"atk":300}],"until":"turn_end"}}]}]}
+{"code":"MATEH","name":"MATEH","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"trigger","on":{"used":{"this":true,"why":["material"],"from":["hand"]}},"do":[{"give":{"to":"partner","give":[{"atk":300}],"until":"turn_end"}}]}]}
+{"code":"MATEL","name":"MATEL","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"trigger","on":{"used":{"this":true,"why":["material"],"how":["link"]}},"do":[{"give":{"to":"partner","give":[{"atk":300}],"until":"turn_end"}}]}]}
+{"code":"FUSV","name":"FUSV","type":"fusion","theme":"T","level":6,"atk":2200,"def":1800,"needs":[{"n":[1,1],"of":{"card":"V3"}},{"n":[1,1],"of":{"effect":true}}]}
+{"code":"FREEZE","name":"FREEZE","type":"trap","theme":"T","fx":[{"kind":"activate","target":[{"of":{"side":"theirs","face":"up"}}],"do":[{"give":{"to":"target","give":["no_attack"],"until":"their_turn_end"}}]}]}

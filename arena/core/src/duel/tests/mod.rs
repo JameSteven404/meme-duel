@@ -1,5 +1,7 @@
 mod battles;
+mod bots;
 mod chains;
+mod content;
 mod data;
 mod extras;
 mod fuzz;

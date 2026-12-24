@@ -275,6 +275,46 @@ fn materials_speak_to_what_they_made() {
         (Zone::Under, vec![v])
     );
 }
+/// "Từ sân" là nơi nguyên liệu vừa rời, "để gọi Link" là cách con quái kia được gọi.
+#[test]
+fn materials_know_where_they_stood_and_what_for() {
+    // (nguyên liệu, trên sân hay trên tay, dùng để Dung hợp hay Synchro) → có lên tiếng không
+    for (code, field, fusion, speaks) in [
+        ("MATEF", true, false, true),
+        ("MATEF", true, true, true),
+        ("MATEF", false, true, false),
+        ("MATEH", false, true, true),
+        ("MATEH", true, true, false),
+        ("MATEL", true, false, false),
+    ] {
+        let mut s = table();
+        let m = if field {
+            s.unit(0, code)
+        } else {
+            s.hand(0, code)
+        };
+        let mut d = if fusion {
+            s.hand(0, "V3");
+            s.extra(0, "FUSV");
+            let c = s.hand(0, "FUSE");
+            let mut d = s.duel();
+            d.use_(c);
+            d
+        } else {
+            s.unit(0, "T2");
+            let x = s.extra(0, "SYN6");
+            let mut d = s.duel();
+            d.go(Synchro, x);
+            d
+        };
+        while d.q().ask == Ask::Material {
+            let u = d.q().opts[0].card.unwrap();
+            d.take(u);
+        }
+        assert_eq!(d.zone(m), Zone::Grave, "{code}");
+        assert_eq!(d.may_use(m), speaks, "{code} sân {field} dung hợp {fusion}");
+    }
+}
 #[test]
 fn t065_a_negated_summon_does_not_use_up_the_name() {
     let mut s = table();
@@ -307,4 +347,28 @@ fn t118_reviving_the_other_players_boss() {
     assert_eq!((d.zone(x), d.live.c(x).ctrl), (Zone::Monster, 0));
     d.end(Stage::End).use_(h).calm();
     assert!(d.live.p[1].grave.contains(&x));
+}
+/// "Tới hết lượt kế tiếp của đối thủ" phải phủ trọn lượt sau của họ, dù dùng trong lượt nào.
+#[test]
+fn a_freeze_covers_their_next_turn() {
+    for (mut s, thaws) in [(table(), 6), (theirs(), 8)] {
+        let (t, foe) = (s.set(0, "FREEZE"), s.unit(1, "V4"));
+        let mut d = s.duel();
+        while d.who() != 0 {
+            d.end(Stage::End);
+        }
+        d.use_(t).calm();
+        while d.live.turn < thaws + 1 {
+            let main = d.idle() && d.live.stage == Stage::Main1;
+            if main && d.live.turn % 2 == 0 {
+                let free = d.live.turn >= thaws;
+                assert_eq!(d.live.may_attack(foe), free, "lượt {}", d.live.turn);
+            }
+            let last = d.q().opts.len() - 1;
+            match d.find(Act::Go(Stage::End), None) {
+                Some(i) => d.play(i).unwrap(),
+                None => d.play(last).unwrap(),
+            }
+        }
+    }
 }

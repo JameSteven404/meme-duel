@@ -504,7 +504,7 @@ impl Vi<'_> {
             Give::NoDestroy(By::Effect) => "không bị hiệu ứng phá".into(),
             Give::NoDestroy(By::Any) => "không bị phá".into(),
             Give::Shield(by) => format!(
-                "thoát lần bị {} đầu tiên",
+                "thoát lần bị {} đầu tiên mỗi lượt",
                 match by {
                     By::Battle => "phá trong giao tranh",
                     By::Effect => "hiệu ứng phá",
@@ -1137,6 +1137,7 @@ fn till(u: Until) -> &'static str {
         Until::EndPhase => " tới pha Kết thúc",
         Until::TurnEnd => " tới cuối lượt này",
         Until::NextTurnEnd => " tới cuối lượt sau",
+        Until::TheirTurnEnd => " tới hết lượt kế tiếp của đối thủ",
         Until::Forever => "",
     }
 }

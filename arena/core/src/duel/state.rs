@@ -741,6 +741,16 @@ impl State {
                 Some(f.from)
             }
         });
+        // Lá đã dùng làm nguyên liệu thì nhớ nó như lúc còn đứng ở chỗ cũ.
+        let was = was.or_else(|| {
+            let old = |o: Obj| {
+                self.ghosts
+                    .iter()
+                    .rfind(|g| g.obj.uid == o.uid && g.obj.visit + 1 == o.visit)
+                    .copied()
+            };
+            card.filter(|_| matches!(fact, Fact::Used(_))).and_then(old)
+        });
         let was = was.or_else(|| card.map(|o| self.look(o.uid, true)));
         let e = Event {
             batch: self.batch,

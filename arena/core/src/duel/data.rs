@@ -19,7 +19,8 @@ words! {
     How { Normal, Tribute, Flip, Special, Fusion, Ritual, Synchro, Xyz, Link }
     Join { Then, IfSo, And, Also }
     /// `end_phase` trả lại trong End Phase, `turn_end` hết hạn khi lượt đóng (TURN-15).
-    Until { DamageEnd, EndPhase, TurnEnd, NextTurnEnd, Forever }
+    /// `their_turn_end` là hết lượt kế tiếp của đối thủ, dùng trong lượt của ai cũng vậy.
+    Until { DamageEnd, EndPhase, TurnEnd, NextTurnEnd, TheirTurnEnd, Forever }
     By { Battle, Effect, Any }
     /// Vì sao một lá rời chỗ hoặc vì sao mất LP.
     Via { Battle, Effect, Cost, Tribute, Material }

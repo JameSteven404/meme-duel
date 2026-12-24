@@ -144,6 +144,10 @@ pub struct Catalog {
     pub decks: Vec<Deck>,
     pub plans: Vec<Plan>,
     pub curated: Vec<Curated>,
+    /// Luật mới: mã băm hiệu ứng, vị trí trong `cards` của từng lá, và bộ dựng sẵn ghi bằng mã bền.
+    pub effects: String,
+    pub prints: Vec<Id>,
+    pub ready: Vec<Deck>,
     #[serde(skip)]
     aliases: BTreeMap<String, String>,
     #[serde(skip)]
@@ -316,8 +320,31 @@ impl Catalog {
         if plans.len() != web.decks.len() {
             return Err("Số chiến thuật không khớp số bộ mẫu.".into());
         }
+        let new = crate::duel::pool();
+        let known = |code: &String| {
+            let at = codes.get(code).copied();
+            at.ok_or_else(|| format!("Danh mục thiếu lá {code}."))
+        };
+        let prints = new.rules.rows.iter().map(|r| known(&r.code));
+        let prints = prints.collect::<Result<Vec<Id>, _>>()?;
+        let stable = |codes: &[String]| {
+            let ids = codes.iter().map(|c| Ok(cards[known(c)?].id.clone()));
+            ids.collect::<Result<Vec<_>, String>>()
+        };
+        let mut ready = vec![];
+        for d in &new.decks {
+            ready.push(Deck {
+                id: d.id.clone(),
+                name: d.name.clone(),
+                main: stable(&d.main)?,
+                extra: stable(&d.extra)?,
+            });
+        }
         let cat = Self {
             version: RULESET,
+            effects: new.effects.clone(),
+            prints,
+            ready,
             cards,
             plans,
             curated: serde_json::from_str(include_str!("../../data/curated.json"))

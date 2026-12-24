@@ -104,13 +104,13 @@ Rally	Mọi quái ngửa khác của bạn được +300 công.
 Squad	Được +300 công với mỗi quái ngửa khác của bạn.
 Viral	Nếu lá này phá một quái trong giao tranh: bạn có thể khiến lá này được +500 công.
 Guard	Buộc đối thủ phải đánh nó trước.
-Ward	Nếu lá này được gọi: bạn có thể khiến lá này thoát lần bị phá đầu tiên.
+Ward	Nếu lá này được gọi: bạn có thể khiến lá này thoát lần bị phá đầu tiên mỗi lượt.
 Ghost	Không bị đối thủ chọn làm mục tiêu.
 Leech	Nếu đối thủ chịu sát thương trong giao tranh do lá này: bạn có thể hồi 600 LP.
 Last	Nếu lá này bị phá: bạn có thể gây 700 sát thương.
 Legacy	Nếu lá này bị phá: bạn có thể rút 1 lá.
 Repost	Nếu lá này bị phá: bạn có thể thêm lá này lên tay. Chỉ dùng hiệu ứng này của "Repost" 1 lần mỗi ván.
-Chill	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; mục tiêu đó không tấn công được tới cuối lượt sau.
+Chill	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; mục tiêu đó không tấn công được tới hết lượt kế tiếp của đối thủ.
 Burn	Nếu lá này được gọi: bạn có thể gây 500 sát thương.
 Heal	Nếu lá này được gọi: bạn có thể hồi 900 LP.
 Thorns	Nếu lá này bị chọn để đánh: bạn có thể gây 400 sát thương.
@@ -124,7 +124,7 @@ Pop	Nếu lá này được gọi: bạn có thể chọn 1 lá phép, bẫy c�
 Copy	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; lá này có công bằng công của mục tiêu đó.
 Pivot	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; đổi thế của mục tiêu đó.
 Focus	Trong pha Chờ của bạn: lá này được +250 công.
-Swarm	Nếu lá này được gọi: bạn có thể gọi đặc biệt 1 quái có công 1200 trở xuống từ bộ bài.
+Swarm	Nếu lá này được gọi: bạn có thể gọi đặc biệt 1 quái T có công 1200 trở xuống từ bộ bài, trừ "Swarm". Chỉ dùng hiệu ứng này của "Swarm" 1 lần mỗi lượt.
 Drain	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; mục tiêu đó mất 500 công.
 Pierce	Xuyên thủ.
 Solo	Nếu bạn không có quái khác: lá này được +500 công.
@@ -142,7 +142,7 @@ Exile	Trả 800 LP; chọn 1 quái ngửa của đối thủ; loại bỏ mục 
 Boost	Chọn 1 quái ngửa của bạn; mục tiêu đó được +900 công tới cuối lượt này.
 Charge	Chọn 1 quái ngửa của bạn; mục tiêu đó được +450 công và được +450 thủ.
 Team	Mọi quái ngửa của bạn được +400 công tới cuối lượt này.
-Shell	Chọn 1 quái ngửa của bạn; mục tiêu đó thoát lần bị phá đầu tiên.
+Shell	Chọn 1 quái ngửa của bạn; mục tiêu đó thoát lần bị phá đầu tiên mỗi lượt.
 HealUp	Hồi 1400 LP.
 Ping	Gây 700 sát thương.
 Payback	Nếu bạn ít LP hơn đối thủ: gây 1000 sát thương.
@@ -156,7 +156,7 @@ Return	Chọn 1 quái ngửa của đối thủ; trả mục tiêu đó lên tay
 Erase	Chọn 1 quái ngửa có công 2000 trở xuống của đối thủ; phá mục tiêu đó.
 Crash	Chọn 1 quái ngửa của bạn và 1 quái ngửa của đối thủ; phá mục tiêu đó, nếu làm được thì phá mục tiêu thứ hai.
 Block	Chọn 1 quái ngửa của đối thủ; mục tiêu đó mất 500 công và bị vô hiệu hiệu ứng tới cuối lượt này.
-Jam	Chọn 1 quái ngửa của đối thủ; chuyển mục tiêu đó sang thế thủ ngửa, đồng thời mục tiêu đó không tấn công được tới cuối lượt sau.
+Jam	Chọn 1 quái ngửa của đối thủ; chuyển mục tiêu đó sang thế thủ ngửa, đồng thời mục tiêu đó không tấn công được tới hết lượt kế tiếp của đối thủ.
 Swap	Chọn 1 quái ngửa trên sân; mục tiêu đó bị đổi công với thủ và đổi thế của mục tiêu đó.
 Clean	Chọn 1 lá phép, bẫy của đối thủ trên sân; phá mục tiêu đó, nếu làm được thì rút 1 lá.
 Quiet	Đối thủ không được kích hoạt lá bẫy trên sân tới cuối lượt này, đồng thời rút 1 lá.
@@ -167,14 +167,14 @@ Revenge	Trả 600 LP; chọn 1 quái ngửa của bạn; mục tiêu đó đư�
 Weak	Chọn 1 quái ngửa của đối thủ; mục tiêu đó mất 700 công và mất 700 thủ.
 DrainLife	Gây 450 sát thương và hồi 450 LP.
 Wind	Chọn 1 quái ngửa của bạn; trả mục tiêu đó lên tay, nếu làm được thì rút 1 lá.
-Fresh	Xáo mọi lá trên tay vào bộ bài, rồi rút 1 lá với mỗi lá đó.
+Fresh	Xáo mọi lá trên tay vào bộ bài, rồi rút 1 lá với mỗi lá đó, đồng thời rút 1 lá.
 Hype	Rút 1 lá, đồng thời mọi quái T ngửa của bạn được +350 công tới cuối lượt này.
 Intercept	Khi đối thủ sắp gọi đặc biệt quái: vô hiệu lượt gọi đó.
 Nope	Khi đối thủ kích hoạt phép: vô hiệu kích hoạt đó, nếu làm được thì rút 1 lá.
 Deny	Khi đối thủ sắp gọi quái: trả 600 LP; vô hiệu lượt gọi đó.
 Parry	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì rút 1 lá.
 Reflect	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì gây sát thương bằng nửa công của quái đó.
-Snare	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì chuyển quái đó sang thế thủ ngửa, đồng thời quái đó không tấn công được tới cuối lượt sau.
+Snare	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì chuyển quái đó sang thế thủ ngửa, đồng thời quái đó không tấn công được tới hết lượt kế tiếp của đối thủ.
 Kick	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì trả quái đó lên tay.
 Ambush	Khi một quái có công 2100 trở xuống của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì phá quái đó.
 Rescue	Khi một quái của đối thủ tuyên bố tấn công: chọn 1 quái có công 1700 trở xuống trong mộ của bạn; chặn đòn đánh đó, nếu làm được thì gọi đặc biệt mục tiêu đó ở thế thủ.

@@ -339,7 +339,8 @@ impl State {
         let done = |until: Until, from: u16| {
             until == now
                 || now == Until::TurnEnd
-                    && (until == Until::EndPhase || until == Until::NextTurnEnd && from < turn)
+                    && (until == Until::EndPhase
+                        || matches!(until, Until::NextTurnEnd | Until::TheirTurnEnd) && from < turn)
         };
         let before = (self.mods.len(), self.loans.len());
         self.mods.retain(|m| !done(m.until, m.turn));
