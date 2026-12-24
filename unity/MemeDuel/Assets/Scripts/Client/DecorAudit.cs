@@ -27,6 +27,7 @@ namespace MemeDuel
             for(int i=0;i<a.Length;i++)sum+=Mathf.Abs(a[i].r-b[i].r)+Mathf.Abs(a[i].g-b[i].g)+Mathf.Abs(a[i].b-b[i].b);
             return sum/a.Length/3;
         }
+        static int StagePictures()=>System.Linq.Enumerable.Count(Resources.FindObjectsOfTypeAll<Texture2D>(),t=>t.name.StartsWith("Stone ")||t.name.StartsWith("Cat ")||t.name.StartsWith("Badge "));
         Rect ChoiceAt(int i)=>controls.FindLast(c=>c.label==DecorName(decor,i)&&c.rect.x>1600-DuelStage.ChoicePanel).rect;
         IEnumerator DecorTest()
         {
@@ -85,6 +86,17 @@ namespace MemeDuel
                     if(i>0){for(int n=0;n<90&&stage.Cutting;n++)yield return Drawn;yield return Drawn;Snap("choice-"+category+i);}
                 }
             }
+            // Looking at the other kind of field rebuilds the stage. It keeps the choice, and leaves nothing behind.
+            yield return Press(decorNames[DuelStage.Tables]);yield return Frames(3);
+            int held=StagePictures();
+            for(int n=0;n<2;n++){
+                yield return Press(decorNames[DuelStage.Prints2D]);yield return Frames(3);
+                yield return Press(decorNames[DuelStage.Tables]);yield return Frames(3);
+            }
+            int now=StagePictures();
+            Verify(nearStyle==StoneArt.Count-1&&stage.FieldSkin(0)==nearStyle&&DecorChosen==nearStyle,"back on the stone in use, not on "+StoneArt.Name(nearStyle));
+            Verify(now<=held,"rebuilding the stage frees its pictures, "+held+" before and "+now+" after");
+            yield return Press(decorNames[DuelStage.Prints2D]);yield return Drawn;
             // The printed fields are one more kind of table. The first press takes one, a stone takes it back.
             Verify(DecorChosen==-1,"no printed field in use yet");
             yield return TrialStyle(FieldName(2),true);

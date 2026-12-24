@@ -116,6 +116,8 @@ namespace MemeDuel
         Profile committed;
         static readonly string[] deckChoice={"home","away","custom","preferVerified","verifiedHome","verifiedAway"};
         static readonly string[] lessonPlace={"lastLesson","nextExercise"};
+        // skin counts within the kind of field that neon names.
+        static readonly string[] fieldChoice={"neon","skin","print"};
         // Unity stores null strings, arrays and decks as empty ones. Compare like with like.
         static Profile Copy(Profile p)=>JsonUtility.FromJson<Profile>(JsonUtility.ToJson(p));
 
@@ -136,7 +138,7 @@ namespace MemeDuel
                 object a=field.GetValue(before),b=field.GetValue(mine);
                 return a is Deck?JsonUtility.ToJson(a)!=JsonUtility.ToJson(b):!Equals(a,b);
             }
-            bool decks=deckChoice.Any(Changed),lesson=lessonPlace.Any(Changed);
+            var set=new[]{deckChoice,lessonPlace,fieldChoice}.Where(names=>names.Any(Changed)).SelectMany(names=>names).ToArray();
             foreach(var field in fields){
                 object a=field.GetValue(before),b=field.GetValue(mine),c=field.GetValue(disk);
                 switch(field.Name){
@@ -152,8 +154,7 @@ namespace MemeDuel
                         field.SetValue(disk,((string[])c).Except(was.Except(now)).Union(now.Except(was)).ToArray());
                         break;
                     default:
-                        if(Array.IndexOf(deckChoice,field.Name)>=0?decks:
-                            Array.IndexOf(lessonPlace,field.Name)>=0?lesson:Changed(field.Name))field.SetValue(disk,b);
+                        if(set.Contains(field.Name)||Changed(field.Name))field.SetValue(disk,b);
                         break;
                 }
             }

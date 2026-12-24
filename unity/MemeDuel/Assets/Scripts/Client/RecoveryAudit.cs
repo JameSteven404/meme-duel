@@ -81,6 +81,11 @@ namespace MemeDuel
             Verify(both.music==.2f&&both.effects==.25f&&both.skin==1,"only settings changed here replace the other window's");
             Verify(both.home==3&&both.away==profile.away&&!both.preferVerified,"deck choice stays one consistent set");
             Verify(profile.music!=.2f&&profile.completed==2,"the other window never changes the open session");
+            // A field is a kind and a number. One window's kind never pairs with the other's number.
+            profile.neon=false;profile.skin=0;Verify(SaveProfile(),"a stone field in both windows");
+            other=ReadProfile();other.neon=true;other.skin=0;Journal.Store("player",other);
+            profile.skin=1;
+            Verify(SaveProfile()&&!ReadProfile().neon&&ReadProfile().skin==1,"a field choice stays one consistent set");
             // While the other window is committing, wait. Never write over it.
             string committed=File.ReadAllText(path);
             profile.badge=2;

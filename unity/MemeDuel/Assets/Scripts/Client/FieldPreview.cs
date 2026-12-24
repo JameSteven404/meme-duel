@@ -47,7 +47,8 @@ namespace MemeDuel
             // Only the printed fields need the other set of parts. A stand is shown on the field in use.
             UseField(category==DuelStage.Stands?!profile.neon:category!=DuelStage.Prints2D);
             stage.album=category;
-            nearStyle=Stone?nearStyle:DuelStage.SafePrint(nearStyle);farStyle=Stone?farStyle:DuelStage.SafePrint(farStyle);
+            // The number of a stone means nothing among the printed fields, so take back the one in use.
+            nearStyle=Stone!=profile.neon?profile.skin:DuelStage.SafePrint(nearStyle);farStyle=Stone?farStyle:DuelStage.SafePrint(farStyle);
             stage.ShowFieldPreview();
             ApplyTrial(0);
             stage.AimField(decorAims[decor].x,decorAims[decor].y);

@@ -26,6 +26,8 @@ namespace MemeDuel
             if(printSignal)Object.Destroy(printSignal);
             if(hitInk)Object.Destroy(hitInk);
             if(paper){paper.Release();Object.Destroy(paper);}
+            for(int n=0;n<2;n++){halves[n]?.Drop();halves[n]=null;}
+            foreach(var badge in badges)Object.Destroy(badge);
             CloseSeal();
             DisposeSurface();
         }
