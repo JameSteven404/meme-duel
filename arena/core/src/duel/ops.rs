@@ -1,0 +1,754 @@
+//! Chạy các bước của một hiệu ứng. Trước khi kích hoạt, `can_op` hỏi bước đó có làm được gì không.
+use super::data::*;
+use super::state::*;
+use super::stats::side;
+
+/// Lá này đang được chọn làm gì.
+#[derive(Clone, Copy)]
+pub(super) struct For<'a> {
+    pub op: &'a Op,
+    pub seat: Seat,
+    pub cost: bool,
+    /// Lá sẽ rời chỗ trước khi bước này chạy.
+    pub gone: &'a [Uid],
+}
+
+impl State {
+    /// Bước này có thật sự tác động được lên lá đó không.
+    pub(super) fn apt(&self, w: For, u: Uid) -> bool {
+        let (c, ty) = (self.c(u), self.row(u).ty);
+        // Quái đã thua trận không dùng làm phí được (DMG-10).
+        if w.cost && c.marked.is_some() {
+            return false;
+        }
+        let busy = || {
+            self.chain.iter().any(|l| {
+                l.src == self.obj(u)
+                    && !ty.stays()
+                    && self.row(u).fx[l.effect as usize].kind == Kind::Activate
+            })
+        };
+        match w.op {
+            Op::ToHand(_) | Op::ToDeck(_) => {
+                c.marked.is_none()
+                    && !busy()
+                    && !(c.zone == Zone::Deck
+                        && matches!(w.op, Op::ToHand(_))
+                        && self.barred(w.seat, |n| *n == No::Search))
+            }
+            Op::Summon { .. } => self.special_ok(w.seat, u, w.gone),
+            Op::Discard(_) => c.zone == Zone::Hand,
+            Op::Turn { to, .. } => match to {
+                Pose::Down => c.up && !matches!(ty, Type::Token | Type::Link),
+                Pose::Defense => ty != Type::Link && !(c.guard && c.up),
+                Pose::Attack => c.guard || !c.up,
+                Pose::Swap => c.up && ty != Type::Link,
+            },
+            Op::Control { .. } => {
+                c.ctrl != w.seat && c.zone == Zone::Monster && self.has_gap(w.seat, w.gone)
+            }
+            Op::Equip(_) => c.zone == Zone::Monster && c.up,
+            Op::Attach(_) => ty != Type::Token,
+            _ => true,
+        }
+    }
+    pub(super) fn dose(&self, d: &Dose, usual: Seat, cx: &Cx) -> [i32; 2] {
+        let mut out = [0; 2];
+        match d {
+            Dose::Usual(n) => out[usual as usize] = self.num(n, cx, true).max(0),
+            Dose::To { n, who } => {
+                let n = self.num(n, cx, true).max(0);
+                for s in 0..2 {
+                    if side(*who, s, cx.seat) {
+                        out[s as usize] = n;
+                    }
+                }
+            }
+        }
+        out
+    }
+    pub(super) fn can_items(&self, run: &[Item], cx: &Cx) -> bool {
+        // Bước đầu phải làm được. Nối bằng "and" thì cả cụm phải làm được, nối bằng "also" thì một bước là đủ (SS-6).
+        let mut join = Join::Also;
+        let mut any = None;
+        for i in run {
+            match i {
+                Item::Join(Join::Then | Join::IfSo) => break,
+                Item::Join(j) => join = *j,
+                Item::Op(o) => {
+                    let can = self.can_op(o, cx, false);
+                    any = Some(match (any, join) {
+                        (None, _) => can,
+                        (Some(a), Join::And) => a && can,
+                        (Some(a), _) => a || can,
+                    });
+                }
+            }
+        }
+        any.unwrap_or(true)
+    }
+    pub(super) fn can_op(&self, o: &Op, cx: &Cx, cost: bool) -> bool {
+        let seat = cx.seat;
+        let w = For {
+            op: o,
+            seat,
+            cost,
+            gone: &cx.gone,
+        };
+        let free = |u: &Uid| !cx.gone.contains(u);
+        let some = |s: &Sel| match s {
+            Sel::Pick(p) => {
+                let need = if p.up_to { 1 } else { p.n as usize };
+                let enough = |by: Seat, me: Seat| {
+                    let n = self
+                        .all(&p.of, me, Some(cx.src.uid))
+                        .into_iter()
+                        .filter(|u| free(u) && self.apt(For { seat: by, ..w }, *u))
+                        .count();
+                    n >= if cost { need } else { need.min(1) }
+                };
+                match p.by {
+                    Side::Both => enough(0, 0) || enough(1, 1),
+                    _ => enough(seat, seat),
+                }
+            }
+            Sel::All(f) => self
+                .all(f, seat, Some(cx.src.uid))
+                .into_iter()
+                .any(|u| free(&u) && self.apt(w, u)),
+            Sel::This => self.apt(w, cx.src.uid),
+            _ => true,
+        };
+        match o {
+            Op::Draw(d) => {
+                let n = self.dose(d, seat, cx);
+                (0..2).all(|i| self.p[i].deck.len() >= n[i] as usize) && n != [0; 2]
+            }
+            Op::Mill(d) => {
+                let n = self.dose(d, seat, cx);
+                (0..2).all(|i| self.p[i].deck.len() >= n[i] as usize) && n != [0; 2]
+            }
+            Op::Pay(n) => self.p[seat as usize].lp >= self.num(n, cx, true),
+            Op::Detach(n) => self.under(self.obj(cx.src.uid)).count() >= *n as usize,
+            Op::Destroy(s)
+            | Op::Banish(s)
+            | Op::Send(s)
+            | Op::Discard(s)
+            | Op::Tribute(s)
+            | Op::ToHand(s)
+            | Op::ToDeck(s)
+            | Op::ToField(s)
+            | Op::Reveal(s)
+            | Op::Equip(s)
+            | Op::Attach(s)
+            | Op::Summon { what: s, .. }
+            | Op::Turn { what: s, .. }
+            | Op::Control { what: s, .. } => some(s),
+            Op::Give { to, .. } => some(to),
+            Op::Counter { on, name, n } => {
+                *n > 0 && some(on)
+                    || *n < 0
+                        && self.named(on, cx, true).iter().any(|o| {
+                            self.counters
+                                .iter()
+                                .any(|c| c.0 == *o && c.1 == *name && i32::from(c.2) + n >= 0)
+                        })
+            }
+            Op::Fuse { of, with } => !self.fusions(of, with, seat, &cx.gone).is_empty(),
+            Op::RiteSummon { of, with, exact } => {
+                !self.rites(of, with, *exact, seat, &cx.gone).is_empty()
+            }
+            Op::Token { card, .. } => {
+                self.has_gap(seat, &cx.gone)
+                    && !self.no_special(seat, self.r.print(card), Zone::Void)
+            }
+            Op::Coin { heads, tails } => self.can_items(heads, cx) || self.can_items(tails, cx),
+            Op::Choose(all) => all.iter().any(|run| self.can_items(run, cx)),
+            Op::Damage(_)
+            | Op::Gain(_)
+            | Op::Negate(_)
+            | Op::Lock { .. }
+            | Op::MoreSummon(_)
+            | Op::EndBattle
+            | Op::If { .. }
+            | Op::Later { .. }
+            | Op::Win => true,
+        }
+    }
+
+    // ---- chọn lá lúc giải ----
+    /// Lá mà bước này tác động tới. Lá đã rời chỗ thì không còn là lá đó (TGT-5).
+    pub(super) fn select(&mut self, cx: &Cx, s: &Sel, op: &Op, cost: bool) -> Go<Vec<Obj>> {
+        let Sel::Pick(p) = s else {
+            let mut v = self.named(s, cx, true);
+            v.retain(|o| self.here(*o));
+            if matches!(s, Sel::All(_)) {
+                v.retain(|o| {
+                    self.apt(
+                        For {
+                            op,
+                            seat: cx.seat,
+                            cost,
+                            gone: &[],
+                        },
+                        o.uid,
+                    )
+                });
+            }
+            return Ok(v);
+        };
+        let me = cx.seat;
+        let turns = match p.by {
+            Side::Mine => vec![(me, me)],
+            Side::Theirs => vec![(1 - me, me)],
+            // RES-2: người đang lượt chọn trước, mỗi người chọn phần của mình.
+            Side::Both => vec![
+                (self.active, self.active),
+                (1 - self.active, 1 - self.active),
+            ],
+        };
+        let mut out = vec![];
+        for (by, view) in turns {
+            let pool = |s: &Self, got: &[Uid]| -> Vec<Uid> {
+                let mut v = s.all(&p.of, view, Some(cx.src.uid));
+                v.retain(|u| {
+                    !got.contains(u)
+                        && s.apt(
+                            For {
+                                op,
+                                seat: if p.by == Side::Both { by } else { me },
+                                cost,
+                                gone: &[],
+                            },
+                            *u,
+                        )
+                });
+                v
+            };
+            let n = p.n as usize;
+            let from = pool(self, &[]);
+            let got = if p.random {
+                let (mut from, mut got) = (from, vec![]);
+                while got.len() < n && !from.is_empty() {
+                    let i = self.rng.below(from.len());
+                    got.push(from.remove(i));
+                }
+                got
+            } else if !p.up_to && from.len() <= n {
+                from
+            } else {
+                let offer = |s: &Self, got: &[Uid]| {
+                    let mut v = pool(s, got);
+                    // Trong bộ bài, các bản giống nhau gộp một.
+                    let deck = |u: &Uid| s.c(*u).zone == Zone::Deck;
+                    let mut seen = vec![];
+                    v.retain(|u| {
+                        !deck(u)
+                            || !seen.contains(&s.c(*u).print) && {
+                                seen.push(s.c(*u).print);
+                                true
+                            }
+                    });
+                    if cost {
+                        v.retain(|u| s.after_cost(cx, &[got, &[*u]].concat()));
+                    }
+                    v
+                };
+                let ask = if cost { Ask::Cost } else { Ask::Pick };
+                self.choose(
+                    (by, ask, cx.src.uid),
+                    [if p.up_to { 1 } else { n }, n],
+                    &offer,
+                    &|_, _| p.up_to,
+                )?
+            };
+            out.extend(got.into_iter().map(|u| self.obj(u)));
+        }
+        Ok(out)
+    }
+
+    // ---- chạy ----
+    /// Trả về việc cuối cùng có xảy ra không.
+    pub(super) fn items(&mut self, cx: &mut Cx, run: &'static [Item]) -> Go<bool> {
+        let (mut ok, mut join, mut at) = (true, Join::Also, 0);
+        while at < run.len() {
+            let Item::Op(op) = &run[at] else {
+                let Item::Join(j) = &run[at] else {
+                    unreachable!()
+                };
+                join = *j;
+                at += 1;
+                continue;
+            };
+            // "A and B" là cùng làm hoặc cùng không (TRG-22): gom cả cụm rồi mới xét.
+            let mut group = vec![op];
+            while let (Some(Item::Join(Join::And)), Some(Item::Op(o))) =
+                (run.get(at + 1), run.get(at + 2))
+            {
+                group.push(o);
+                at += 2;
+            }
+            at += 1;
+            // Hai từ nối này đòi việc trước phải xảy ra (TRG-20, TRG-21).
+            if matches!(join, Join::Then | Join::IfSo) && !ok {
+                continue;
+            }
+            if join == Join::Then {
+                self.split();
+            }
+            ok = group.len() == 1 || group.iter().all(|o| self.can_op(o, cx, false));
+            if ok {
+                for o in group {
+                    ok &= self.exec(cx, o)?;
+                    self.settle();
+                }
+            }
+            join = Join::Also;
+        }
+        Ok(ok)
+    }
+    pub(super) fn exec(&mut self, cx: &mut Cx, op: &'static Op) -> Go<bool> {
+        let cost = cx.why == Why::Cost;
+        let (me, foe) = (cx.seat, 1 - cx.seat);
+        let src = Some(cx.src);
+        match op {
+            Op::Draw(d) => {
+                let n = self.dose(d, me, cx).map(|n| n as usize);
+                self.draw(n)?;
+                return Ok(n != [0; 2]);
+            }
+            Op::Mill(d) => {
+                let n = self.dose(d, me, cx);
+                cx.it.clear();
+                for seat in [self.active, foe_of(self.active)] {
+                    for _ in 0..n[seat as usize] {
+                        let Some(&u) = self.p[seat as usize].deck.last() else {
+                            break;
+                        };
+                        self.mv(u, Zone::Grave, 0, cx.why);
+                        cx.it.push(self.obj(u));
+                    }
+                }
+                return Ok(!cx.it.is_empty());
+            }
+            Op::Damage(d) => {
+                let n = self.dose(d, foe, cx).map(|n| -n);
+                self.lp(n, Why::Effect, src)?;
+                return Ok(n != [0; 2]);
+            }
+            Op::Gain(d) => {
+                let n = self.dose(d, me, cx);
+                self.lp(n, Why::Rule, src)?;
+                return Ok(n != [0; 2]);
+            }
+            Op::Pay(n) => {
+                let mut all = [0; 2];
+                all[me as usize] = -self.num(n, cx, true);
+                self.lp(all, Why::Cost, src)?;
+            }
+            Op::Detach(n) => {
+                let host = self.obj(cx.src.uid);
+                let offer =
+                    |s: &Self, got: &[Uid]| s.under(host).filter(|u| !got.contains(u)).collect();
+                let n = *n as usize;
+                let got =
+                    self.choose((me, Ask::Cost, cx.src.uid), [n, n], &offer, &|_, _| false)?;
+                cx.it.clear();
+                for u in &got {
+                    self.pay_with(cx, *u);
+                    self.mv(*u, Zone::Grave, 0, cx.why);
+                    cx.it.push(self.obj(*u));
+                }
+                return Ok(got.len() == n);
+            }
+            Op::Destroy(s) => {
+                // Bị vô hiệu kích hoạt thì lá phép không còn được coi là đang ở trên sân: không gì bảo vệ được (NEG-2).
+                let void = *s == Sel::Answered
+                    && cx.answered.is_some_and(|i| {
+                        self.chain[i].no_act
+                            && self.row(self.chain[i].src.uid).ty.class() != Class::Monster
+                    });
+                let v = self.select(cx, s, op, cost)?;
+                let safe: Vec<Obj> = v
+                    .into_iter()
+                    .filter(|o| void || !self.spared(o.uid, By::Effect))
+                    .collect();
+                cx.it.clear();
+                for o in safe {
+                    self.mv(o.uid, Zone::Grave, 0, Why::ByEffect);
+                    cx.it.push(self.obj(o.uid));
+                }
+                return Ok(!cx.it.is_empty());
+            }
+            Op::Banish(s)
+            | Op::Send(s)
+            | Op::Discard(s)
+            | Op::Tribute(s)
+            | Op::ToHand(s)
+            | Op::ToDeck(s) => {
+                let to = match op {
+                    Op::Banish(_) => Zone::Out,
+                    Op::ToHand(_) => Zone::Hand,
+                    Op::ToDeck(_) => Zone::Deck,
+                    _ => Zone::Grave,
+                };
+                let why = if matches!(op, Op::Tribute(_)) {
+                    Why::Tribute
+                } else {
+                    cx.why
+                };
+                let v = self.select(cx, s, op, cost)?;
+                let mut mixed: Vec<Seat> = vec![];
+                cx.it.clear();
+                for o in &v {
+                    let (from, owner) = (self.c(o.uid).zone, self.c(o.uid).owner);
+                    self.pay_with(cx, o.uid);
+                    self.mv(o.uid, to, 0, why);
+                    let now = self.obj(o.uid);
+                    if from == Zone::Deck && to == Zone::Hand {
+                        self.emit(Some(now), Fact::Shown); // INFO-7
+                    }
+                    if (from == Zone::Deck || self.c(o.uid).zone == Zone::Deck)
+                        && !mixed.contains(&owner)
+                    {
+                        mixed.push(owner);
+                    }
+                    cx.it.push(now);
+                }
+                if let Op::Tribute(_) = op {
+                    for o in cx.it.clone() {
+                        self.emit(Some(o), Fact::Used(Why::Tribute));
+                    }
+                }
+                for seat in mixed {
+                    self.shuffle(seat);
+                }
+                return Ok(!v.is_empty());
+            }
+            Op::ToField(s) => {
+                let v = self.select(cx, s, op, cost)?;
+                cx.it.clear();
+                for o in v {
+                    let c = *self.c(o.uid);
+                    let Some(slot) = self.gaps(c.owner, Zone::Monster).first().copied() else {
+                        continue;
+                    };
+                    let was = self
+                        .ghosts
+                        .iter()
+                        .rev()
+                        .find(|g| g.obj.uid == o.uid && g.zone == Zone::Monster)
+                        .copied();
+                    self.mv(o.uid, Zone::Monster, slot, Why::Rule);
+                    let turn = self.turn.saturating_sub(1);
+                    let n = self.m(o.uid);
+                    // Trục xuất tạm rồi về thì vẫn là quái được gọi theo cách cũ, và được đổi thế ngay (POS-6, POS-10).
+                    (n.how, n.came, n.placed) = (c.how, c.came, turn);
+                    if let Some(w) = was {
+                        (n.up, n.guard) = (w.up, w.guard);
+                    }
+                    cx.it.push(self.obj(o.uid));
+                }
+                return Ok(!cx.it.is_empty());
+            }
+            Op::Reveal(s) => {
+                let v = self.select(cx, s, op, cost)?;
+                for o in &v {
+                    self.emit(Some(*o), Fact::Shown);
+                }
+                cx.it.clone_from(&v);
+                return Ok(!v.is_empty());
+            }
+            Op::Summon { what, pose } => {
+                let v = self.select(cx, what, op, cost)?;
+                let mut decks = vec![];
+                cx.it.clear();
+                for o in v {
+                    if !self.special_ok(me, o.uid, &[]) {
+                        continue;
+                    }
+                    let c = *self.c(o.uid);
+                    let slot = self.ask_slot(me, o.uid)?;
+                    let guard = self.ask_stance(me, o.uid, *pose)?;
+                    self.arrive(o.uid, me, (slot, guard), How::Special, false, c.zone);
+                    if c.zone == Zone::Deck && !decks.contains(&c.owner) {
+                        decks.push(c.owner);
+                    }
+                    cx.it.push(self.obj(o.uid));
+                }
+                for seat in decks {
+                    self.shuffle(seat);
+                }
+                return Ok(!cx.it.is_empty());
+            }
+            Op::Token { n, card } => {
+                cx.it.clear();
+                for _ in 0..*n {
+                    if !self.can_op(op, cx, false) {
+                        break;
+                    }
+                    let u = self.add(me, card, Zone::Void);
+                    let slot = self.ask_slot(me, u)?;
+                    let guard = self.ask_stance(me, u, None)?;
+                    self.arrive(u, me, (slot, guard), How::Special, false, Zone::Void);
+                    cx.it.push(self.obj(u));
+                }
+                return Ok(!cx.it.is_empty());
+            }
+            Op::Fuse { of, with } => return self.fuse(cx, of, with),
+            Op::RiteSummon { of, with, exact } => return self.rite(cx, of, with, *exact),
+            Op::Negate(What::Summon) => match &mut self.summon {
+                Some(t) => t.negated = true,
+                None => return Ok(false),
+            },
+            Op::Negate(What::Attack) => return Ok(self.fight.take().is_some()),
+            Op::Negate(w) => {
+                let Some(i) = cx.answered.filter(|i| !self.chain[*i].done) else {
+                    return Ok(false);
+                };
+                if *w == What::Effect {
+                    self.chain[i].no_fx = true;
+                } else {
+                    self.chain[i].no_act = true;
+                    self.refund(i);
+                }
+            }
+            Op::Give { to, give, until } => {
+                let v = self.select(cx, to, op, cost)?;
+                for o in &v {
+                    for g in give {
+                        self.give(*o, g, until.unwrap_or(Until::Forever), cx);
+                        if *g == Give::Negated {
+                            for l in self.chain.iter_mut().filter(|l| !l.done && l.src == *o) {
+                                l.muted = true;
+                            }
+                        }
+                    }
+                }
+                cx.it.clone_from(&v);
+                return Ok(!v.is_empty());
+            }
+            Op::Lock { who, no, until } => {
+                for seat in 0..2 {
+                    if side(*who, seat, me) {
+                        self.bars.push(Bar {
+                            seat,
+                            no: no.clone(),
+                            until: until.unwrap_or(Until::TurnEnd),
+                            turn: self.turn,
+                        });
+                    }
+                }
+            }
+            Op::Turn { what, to } => {
+                let v = self.select(cx, what, op, cost)?;
+                cx.it.clear();
+                for o in v {
+                    if self.apt(
+                        For {
+                            op,
+                            seat: me,
+                            cost,
+                            gone: &[],
+                        },
+                        o.uid,
+                    ) {
+                        self.turn_to(o.uid, *to);
+                        cx.it.push(o);
+                    }
+                }
+                return Ok(!cx.it.is_empty());
+            }
+            Op::Control { what, until } => {
+                let v = self.select(cx, what, op, cost)?;
+                cx.it.clear();
+                for o in v {
+                    if self.apt(
+                        For {
+                            op,
+                            seat: me,
+                            cost,
+                            gone: &[],
+                        },
+                        o.uid,
+                    ) {
+                        let slot = self.ask_slot(me, o.uid)?;
+                        let back = self.c(o.uid).ctrl;
+                        self.hand_over(o.uid, me, slot);
+                        // Người mượn sau cùng trả về chủ trước đó: mỗi lần mượn là một khoản riêng.
+                        if *until != Until::Forever {
+                            self.loans.push(Loan {
+                                card: o,
+                                back,
+                                until: *until,
+                                turn: self.turn,
+                            });
+                        } else {
+                            self.loans.retain(|l| l.card != o);
+                        }
+                        cx.it.push(o);
+                    }
+                }
+                return Ok(!cx.it.is_empty());
+            }
+            Op::Equip(s) => {
+                let v = self.select(cx, s, op, cost)?;
+                let Some(h) = v
+                    .first()
+                    .copied()
+                    .filter(|h| self.here(cx.src) && self.c(h.uid).up)
+                else {
+                    return Ok(false);
+                };
+                self.m(cx.src.uid).host = Some(h);
+            }
+            Op::Attach(s) => {
+                if !self.here(cx.src) || self.c(cx.src.uid).zone != Zone::Monster {
+                    return Ok(false);
+                }
+                let v = self.select(cx, s, op, cost)?;
+                for o in &v {
+                    self.mv(o.uid, Zone::Under, 0, Why::Effect);
+                    self.m(o.uid).host = Some(cx.src);
+                }
+                return Ok(!v.is_empty());
+            }
+            Op::Counter { on, name, n } => {
+                let v = self.select(cx, on, op, cost)?;
+                for o in &v {
+                    let i = self
+                        .counters
+                        .iter()
+                        .position(|c| c.0 == *o && c.1 == *name)
+                        .unwrap_or_else(|| {
+                            self.counters.push((*o, name.clone(), 0));
+                            self.counters.len() - 1
+                        });
+                    self.counters[i].2 = (i32::from(self.counters[i].2) + n).clamp(0, 255) as u8;
+                }
+                self.counters.retain(|c| c.2 > 0);
+                return Ok(!v.is_empty());
+            }
+            Op::MoreSummon(n) => self.p[me as usize].normal += n,
+            Op::EndBattle => {
+                if self.stage.phase() != PhaseIs::Battle {
+                    return Ok(false);
+                }
+                self.fight = None;
+                self.stage = Stage::BattleEnd;
+            }
+            Op::If { test, run } => {
+                return if self.conds(test, me, cx.src.uid, true) {
+                    self.items(cx, run)
+                } else {
+                    Ok(false)
+                }
+            }
+            Op::Coin { heads, tails } => {
+                let up = self.rng.below(2) == 1;
+                self.emit(src, Fact::Tossed(up));
+                return self.items(cx, if up { heads } else { tails });
+            }
+            Op::Choose(all) => {
+                let opts: Vec<Opt> = (0..all.len())
+                    .filter(|i| self.can_items(&all[*i], cx))
+                    .map(|i| Opt {
+                        act: Act::Number,
+                        card: None,
+                        n: i as u8,
+                    })
+                    .collect();
+                if opts.is_empty() {
+                    return Ok(false);
+                }
+                let n = self.ask_one(me, Ask::Option, Some(cx.src.uid), opts)?.n;
+                return self.items(cx, &all[n as usize]);
+            }
+            Op::Later { at, run } => self.due.push(Due {
+                at: *at,
+                run,
+                cx: Cx {
+                    why: Why::Effect,
+                    answered: None,
+                    ..cx.clone()
+                },
+            }),
+            Op::Win => return self.end(me as i8, Reason::WinCard),
+        }
+        Ok(true)
+    }
+    /// Ghi lại lá trước khi nó rời đi làm phí, để hiệu ứng đọc được ATK của nó.
+    fn pay_with(&self, cx: &mut Cx, u: Uid) {
+        if cx.why == Why::Cost {
+            cx.paid.push(self.look(u, true));
+        }
+    }
+    /// Có gì giữ lá này khỏi bị phá không. Lá chắn dùng một lần thì mất ở đây.
+    pub(super) fn spared(&mut self, u: Uid, by: By) -> bool {
+        let fits = |b: &By| *b == By::Any || *b == by;
+        if self.has(u, |g| matches!(g, Give::NoDestroy(b) if fits(b))) {
+            return true;
+        }
+        let o = self.obj(u);
+        let shield = |g: &Give| matches!(g, Give::Shield(b) if fits(b));
+        if let Some(i) = self.mods.iter().position(|m| m.to == o && shield(&m.give)) {
+            self.mods.remove(i);
+            return true;
+        }
+        if !self.c(u).saved && self.has(u, shield) {
+            self.m(u).saved = true;
+            return true;
+        }
+        false
+    }
+    /// Đổi thế, úp hoặc lật bằng hiệu ứng.
+    pub(super) fn turn_to(&mut self, u: Uid, to: Pose) {
+        let o = self.obj(u);
+        let was = *self.c(u);
+        let c = self.m(u);
+        match to {
+            Pose::Down => {
+                // POS-8, OPT-1: úp xuống là mất dấu, thay đổi và lượt đã dùng.
+                (c.up, c.guard, c.used, c.used_up, c.came, c.since) =
+                    (false, true, 0, 0, None, None);
+                self.shed(o);
+            }
+            Pose::Attack => (c.up, c.guard) = (true, false),
+            Pose::Defense => (c.up, c.guard) = (true, true),
+            Pose::Swap => c.guard = !c.guard,
+        }
+        let c = *self.c(u);
+        if let Some(f) = &mut self.fight {
+            f.over |= f.from == o && (!c.up || c.guard);
+        }
+        self.emit(
+            Some(o),
+            if c.up && !was.up {
+                Fact::Flipped
+            } else {
+                Fact::Turned
+            },
+        );
+    }
+    pub(super) fn hand_over(&mut self, u: Uid, to: Seat, slot: u8) {
+        let o = self.obj(u);
+        let c = self.m(u);
+        (c.ctrl, c.slot) = (to, slot);
+        if let Some(f) = &mut self.fight {
+            f.over |= f.from == o;
+        }
+        self.emit(Some(o), Fact::Turned);
+    }
+}
+pub(super) fn foe_of(seat: Seat) -> Seat {
+    1 - seat
+}
+impl Type {
+    /// Ở lại sân sau khi giải (ST-2).
+    pub fn stays(self) -> bool {
+        matches!(
+            self,
+            Self::Continuous | Self::Equip | Self::Field | Self::Lasting
+        )
+    }
+}
