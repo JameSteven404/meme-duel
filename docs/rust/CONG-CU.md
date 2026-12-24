@@ -40,4 +40,13 @@ Nhạc từ ACE Music: giấy phép cho dùng khi doanh thu dưới 500.000 USD 
 
 ## Còn thiếu
 
-**Giấy phép Unity.** Thử ngày 24/12/2026, Editor báo "No valid Unity Editor license found". Bản Personal chỉ kích hoạt được bằng cách đăng nhập Unity Hub, nên chủ máy phải tự làm. Có nó rồi mới dựng được bản game mới, thêm AudioMixer và chạy Unity Profiler.
+**Giấy phép Unity.** Editor trên máy này chưa có giấy phép. Điều khoản Unity Editor cho bản 6000.3.30f1 đã được chấp nhận theo lời chủ dự án ngày 24/12/2026. Còn hai bước, chạy bằng Unity CLI (`%LOCALAPPDATA%\Unity\bin\unity.exe`):
+
+1. `unity auth login`: chủ máy tự đăng nhập trên trình duyệt.
+2. `unity license activate --personal --accept-eula`: lấy giấy phép Personal miễn phí.
+
+Có giấy phép rồi mới dựng được bản game mới, thêm AudioMixer và chạy Unity Profiler.
+
+**Agent chỉ được dùng Unity qua Unity CLI.** [Điều khoản Unity](https://unity.com/legal/terms-of-service) bản 16/11/2026, mục 17.2 (ff) và định nghĩa "Authorized Agentic Access", cấm agent dùng Unity bằng đường khác. Vì vậy agent không bấm chuột trong Unity Hub hay Editor, và không gọi thẳng `Unity.exe`. `scripts/arena/build.ps1` và `scripts/arena/familiars/check.ps1` còn gọi thẳng `Unity.exe`: phải chuyển sang `unity run` trước khi agent dựng game.
+
+Điều khoản không cho dùng gói Unity Build Server với bản Personal, và không nói rõ bản Personal chạy không cửa sổ qua CLI thì sao.
