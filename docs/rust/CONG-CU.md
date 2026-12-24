@@ -10,7 +10,7 @@ Phần nặng nằm ở `E:\MemeDuel\tools`. Script chỉ thêm PATH cho cửa s
 
 | Khâu | Công cụ | Bản | Lấy từ |
 | --- | --- | --- | --- |
-| Dựng game | Unity Editor | 6000.3.30f1 | Unity Hub |
+| Dựng game | Unity Editor | 6000.3.30f1 | Unity CLI |
 | Lõi luật | Rust, rustfmt, clippy | 1.100.1, ghim ở `rust-toolchain.toml` | rustup |
 | Biên dịch C cho Rust | WinLibs (GCC, CMake, Ninja, GDB) | 16.2.0-14.0.0-r3 | github.com/brechtsanders/winlibs_mingw |
 | Chạy phép thử | cargo-nextest | 0.9.154 | github.com/nextest-rs/nextest |
@@ -38,15 +38,10 @@ Chạy bằng `E:\MemeDuel\tools\venv-audio\Scripts\python.exe`. Script kiểm c
 
 Nhạc từ ACE Music: giấy phép cho dùng khi doanh thu dưới 500.000 USD mỗi năm, và không được lấy nhạc đó đi huấn luyện AI khác. Ghi "ACE Music" trong phần ghi công của game.
 
-## Còn thiếu
+## Unity
 
-**Giấy phép Unity.** Editor trên máy này chưa có giấy phép. Điều khoản Unity Editor cho bản 6000.3.30f1 đã được chấp nhận theo lời chủ dự án ngày 24/12/2026. Còn hai bước, chạy bằng Unity CLI (`%LOCALAPPDATA%\Unity\bin\unity.exe`):
+**Giấy phép Unity.** Chủ dự án đã đăng nhập Unity CLI (`%LOCALAPPDATA%\Unity\bin\unity.exe`) và máy này có giấy phép Unity Personal từ ngày 24/12/2026. Xem lại bằng `unity license status`. Mất giấy phép thì chủ máy chạy `unity auth login`, mỗi trang đăng nhập chỉ chờ 5 phút, rồi chạy `unity license activate --personal --accept-eula`.
 
-1. `unity auth login`: chủ máy tự đăng nhập trên trình duyệt.
-2. `unity license activate --personal --accept-eula`: lấy giấy phép Personal miễn phí.
-
-Có giấy phép rồi mới dựng được bản game mới, thêm AudioMixer và chạy Unity Profiler.
-
-**Agent chỉ được dùng Unity qua Unity CLI.** [Điều khoản Unity](https://unity.com/legal/terms-of-service) bản 16/11/2026, mục 17.2 (ff) và định nghĩa "Authorized Agentic Access", cấm agent dùng Unity bằng đường khác. Vì vậy agent không bấm chuột trong Unity Hub hay Editor, và không gọi thẳng `Unity.exe`. `scripts/arena/build.ps1` và `scripts/arena/familiars/check.ps1` còn gọi thẳng `Unity.exe`: phải chuyển sang `unity run` trước khi agent dựng game.
+**Agent chỉ được dùng Unity qua Unity CLI.** [Điều khoản Unity](https://unity.com/legal/terms-of-service) bản 16/11/2026, mục 17.2 (ff) và định nghĩa "Authorized Agentic Access", cấm agent dùng Unity bằng đường khác. Vì vậy agent không bấm chuột trong Unity Hub hay Editor, và không gọi thẳng `Unity.exe`. Script gọi `Invoke-DuelUnity` trong [unity.ps1](../../scripts/tools/unity.ps1). Hàm này cũng che mã đăng nhập mà Editor chép vào nhật ký.
 
 Điều khoản không cho dùng gói Unity Build Server với bản Personal, và không nói rõ bản Personal chạy không cửa sổ qua CLI thì sao.

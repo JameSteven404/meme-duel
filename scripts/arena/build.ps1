@@ -14,6 +14,7 @@ param(
     [string] $LogName = 'unity-build'
 )
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot '..\tools\unity.ps1')
 if ($OnlineBeta -and (!$ReleaseZip -or !$VCRuntime -or !$Tunnel)) {
     throw 'For an online beta pass -ReleaseZip, -VCRuntime and -Tunnel.'
 }
@@ -150,7 +151,7 @@ try {
     [void][IO.Directory]::CreateDirectory($logs)
     $log=Join-Path $logs "$LogName.log"
     $method=if ($RoomLab) {'MemeDuel.ArenaBuild.BuildRoomLab'} elseif ($Timings) {'MemeDuel.ArenaBuild.BuildTimings'} else {'MemeDuel.ArenaBuild.BuildWindows'}
-    $flags=@('-batchmode','-quit','-nographics','-projectPath',('"{0}"' -f $project),'-logFile',('"{0}"' -f $log),'-executeMethod',$method)
+    $flags=@('-nographics','-executeMethod',$method)
     $playerArgs=@('--player')
     if ($ReleaseZip) {
         $package='Release-'+[Guid]::NewGuid().ToString('N')
@@ -165,11 +166,10 @@ try {
         $flags+=@('-duelPackage',$package)
         $playerArgs+="--package=$package"
     }
-    $proc=Start-Process -FilePath $Unity -ArgumentList $flags -PassThru -WindowStyle Hidden
-    $proc.WaitForExit()
-    if ($proc.ExitCode -ne 0 -or (Select-String -LiteralPath $log -Pattern 'Shader error in |error CS[0-9]{4}:' -Quiet)) {
+    $code=Invoke-DuelUnity $Unity $project $log $flags
+    if ($code -ne 0 -or (Select-String -LiteralPath $log -Pattern 'Shader error in |error CS[0-9]{4}:' -Quiet)) {
         Select-String -LiteralPath $log -Pattern 'error CS|error [A-Z]|BuildFailed|compilation errors|Shader error|Exception:|No valid Unity|Build completed|failed building' | Select-Object -Last 20
-        throw "Unity exited with $($proc.ExitCode). See $log"
+        throw "Unity exited with $code. See $log"
     }
     $win=if ($ReleaseZip) {Join-Path $build 'Windows'} elseif ($RoomLab) {Join-Path $out 'RoomLab'} elseif ($Timings) {Join-Path $out 'Timings'} else {Join-Path $out 'Windows'}
     if (!(Test-Path -LiteralPath (Join-Path $win 'MemeDuel.exe'))) {throw 'No Windows player.'}

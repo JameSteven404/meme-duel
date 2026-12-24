@@ -109,12 +109,12 @@ Tên tệp FBX quyết định biến thể. Khi đưa bản mới vào Unity, t
 Các mẫu nhỏ trong trận do [mã Unity](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Rig.cs) dựng. Để xem chúng trong Blender, đóng phiên Unity đang mở cùng dự án rồi chạy [ExportCompanionAssets](../../unity/MemeDuel/Assets/Scripts/Studio/ScenerySamples.cs) để lấy [các tư thế](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Export.cs) và âm thanh. Dùng [export-glb.mjs](../../scripts/arena/familiars/export-glb.mjs) để chuyển nhân vật thành GLB, [pedestals.mjs](../../scripts/arena/familiars/pedestals.mjs) để chuyển bệ và [gallery.mjs](../../scripts/arena/familiars/gallery.mjs) để ghép phòng xem. Cần có Node.js trên đường dẫn thực thi.
 
 ```powershell
-$unity = (Resolve-Path '..\tooling\Unity-6000.3.30f1\Editor\Unity.exe').Path
+. .\scripts\tools\env.ps1
+. .\scripts\tools\unity.ps1
 $project = (Resolve-Path '.\unity\MemeDuel').Path
-$flags = @('-batchmode','-quit','-projectPath',('"{0}"' -f $project),
-           '-executeMethod','MemeDuel.DuelStage.ExportCompanionAssets')
-$run = Start-Process -FilePath $unity -ArgumentList $flags -WindowStyle Hidden -Wait -PassThru
-if ($run.ExitCode -ne 0) { throw "Unity exit $($run.ExitCode)" }
+$log = Join-Path $PWD 'arena\out\Logs\companions.log'
+$code = Invoke-DuelUnity $env:UNITY_EDITOR $project $log @('-executeMethod','MemeDuel.DuelStage.ExportCompanionAssets')
+if ($code -ne 0) { throw "Unity exit $code" }
 foreach ($step in 'export-glb','pedestals','check-docks','gallery') {
     $options = if ($step -eq 'check-docks') { @('--glb', 'arena/out/guide/companions') } else { @() }
     node ".\scripts\arena\familiars\$step.mjs" @options
@@ -154,9 +154,9 @@ Mở tệp và nhấn **Space**. Ba đoạn trong NLA giữ tốc độ 60 khung
 Từ thư mục gốc kho mã, chạy [check.ps1](../../scripts/arena/familiars/check.ps1) trong PowerShell 5.1 trở lên trên Windows có Direct3D 11. Chọn thư mục thử trống lần đầu. Các lần sau có thể dùng lại thư mục đó để tận dụng bộ nhớ đệm Unity.
 
 ```powershell
-$unity = (Resolve-Path '..\tooling\Unity-6000.3.30f1\Editor\Unity.exe').Path
+. .\scripts\tools\env.ps1
 $workspace = Join-Path $PWD '..\tooling\MemeDuel-FamiliarCheck'
-.\scripts\arena\familiars\check.ps1 -Unity $unity -Workspace $workspace
+.\scripts\arena\familiars\check.ps1 -Workspace $workspace
 ```
 
 Thêm `-FloorSweep` để [đo khoảng hở dưới linh thú](../../scripts/arena/familiars/probes/DuelFamiliar.GroundAudit.cs) ở bảy góc nhìn. Phép thử duyệt các đỉnh sau khi biến đổi, kể cả khi đỡ đòn. Nếu thấy linh thú lún, mở `Floor/worst.csv` để xác định bộ phận và thời điểm, rồi đối chiếu `Floor/frames.csv`. Trong bản 11 có 405.104 tư thế được đo. Đây là các mẫu rời rạc.

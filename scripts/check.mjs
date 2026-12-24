@@ -15,7 +15,7 @@ export const jobs={
   rust:[['cargo','fmt','--all','--check'],['cargo','clippy','--workspace','--all-targets','--locked','--quiet','--','-D','warnings'],
     ['cargo','nextest','run','--workspace','--locked','--release','--no-fail-fast','--status-level','fail','--final-status-level','fail','--cargo-quiet']],
   'du-lieu':[['titles.mjs','--check'],['export.mjs','--check'],['sources.mjs','--inputs-only'],['foil/pack.mjs'],['web-frames.mjs'],['balance-book.mjs']].map(([f,...a])=>['node','scripts/arena/'+f,...a]),
-  'kich-ban':[['node','--test',...['review','performance','balance-book','balance-replay','names','motion'].map(n=>`scripts/arena/${n}.test.mjs`)],['node','--test','scripts/check.test.mjs']],
+  'kich-ban':[['node','--test',...['review','performance','balance-book','balance-replay','names','motion'].map(n=>`scripts/arena/${n}.test.mjs`)],['node','--test','scripts/check.test.mjs','scripts/tools/unity.test.mjs']],
   memes:[[python,'-X','utf8','-B','-m','unittest','discover','-s','scripts/memes']],
   web:[['node','node_modules/typescript/bin/tsc','--noEmit'],['node','node_modules/vitest/vitest.mjs','run','--reporter=dot']],
 };

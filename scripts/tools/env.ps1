@@ -25,6 +25,7 @@ $want = @(
     @('Git LFS', 'git-lfs', '--version', '3.8.'),
     @('FFmpeg', 'ffmpeg', '-version', '9.1'),
     @('Blender', $blender, '--version', '5.3.1'),
+    @('Unity CLI', "$env:LOCALAPPDATA\Unity\bin\unity.exe", '--version', '1.'),
     @('RenderDoc', 'renderdoccmd', 'version', 'v1.47'),
     @('yt-dlp', 'yt-dlp', '--version', '2026.12.12'),
     @('gallery-dl', 'gallery-dl', '--version', '1.32.23'),

@@ -49,5 +49,5 @@ Mỗi chặng một PR. Chặng sau chỉ bắt đầu khi chặng trước qua 
 ## Đang vướng
 
 - Reddit và Know Your Meme từ chối script ngay ở máy chủ của họ; đổi DNS không giúp được. Không lách. Ảnh từ hai nơi này do người lưu vào `E:\MemeDuel\inbox-tay`, rồi chạy `find.py drop`.
-- Unity chưa có giấy phép trên máy này, xem [CONG-CU.md](CONG-CU.md). Agent chỉ được dùng Unity qua Unity CLI. Trong lúc chờ, mã C# được biên dịch bằng `csc` rồi vá vào bản game đã dựng. Cách đó không đổi được cảnh, shader hay AudioMixer.
+- Agent chỉ được dùng Unity qua Unity CLI, xem [CONG-CU.md](CONG-CU.md). Dựng game: `. .\scripts\tools\env.ps1` rồi `.\scripts\arena\build.ps1`, mất khoảng 3 phút.
 - Kịch bản `room` chưa chạy vì cần bản dựng RoomLab.
