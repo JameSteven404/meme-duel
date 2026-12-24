@@ -58,14 +58,21 @@ namespace MemeDuel
         public int version;
         public Entry[] cards;
         public int Playable { get; private set; }
-        public Deck[] decks;
+        public Deck[] decks,ready;
         public Plan[] plans;
         public Curated[] curated;
         // Only free matches and LAN use the combined list. Story, deck editor and
         // practice still store positions in the original ordered list.
         public int PlayCount=>decks.Length+curated.Length;
         public bool IsCurated(int index)=>index>=decks.Length&&index<PlayCount;
-        public Deck PlayDeck(int index)=>IsCurated(index)?curated[index-decks.Length].deck:decks[index];
+        public Deck PlayDeck(int index)
+        {
+            var old=IsCurated(index)?curated[index-decks.Length].deck:decks[index];
+            return Engine.NewRules?Fresh(old):old;
+        }
+        // A room always plays the new rules, and some decks hold other cards there.
+        public Deck RoomDeck(int index)=>Fresh(IsCurated(index)?curated[index-decks.Length].deck:decks[index]);
+        Deck Fresh(Deck old)=>Array.Find(ready,d=>d.id==old.id)??throw new InvalidOperationException("Thiếu bộ "+old.name+" cho luật mới.");
         public Plan PlayPlan(int index)=>IsCurated(index)?curated[index-decks.Length].plan:plans[index];
         public int PlayIndex(string id)
         {
@@ -125,11 +132,14 @@ namespace MemeDuel
         public int side,slot,id,n,dest,target;
     }
     [Serializable] internal struct StatMod { public int id,atk,def; }
+    // What acts on a monster or a player, in words. A negative id: an effect that has already resolved.
+    [Serializable] internal struct Mark { public int id; public string text; }
     [Serializable] internal struct Fighter
     {
         public int id,atk,def;
         public bool guard,hidden,used,spent,shield,muted,frozen,pierce;
         public StatMod[] mods;
+        public Mark[] marks;
         public int[] overlay;
     }
     [Serializable] internal struct Support { public int id,bound; public bool hidden,exposed; }
@@ -138,6 +148,7 @@ namespace MemeDuel
         public int lp,deck,normal,ground;
         public int[] hand,extra,grave,@out,high;
         public bool locked;
+        public Mark[] bans;
         public Fighter[] units;
         public Support[] supports;
     }

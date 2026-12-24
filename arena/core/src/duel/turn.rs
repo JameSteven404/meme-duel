@@ -215,7 +215,10 @@ impl State {
             self.phased.clear();
         }
         (self.stage, self.win) = (to, Win::Enter);
-        // Chỉ để người xem biết: vào chặng không kích trigger nào (TURN-6).
+        self.enters(to);
+    }
+    /// Chỉ để người xem biết: vào chặng không kích trigger nào (TURN-6).
+    fn enters(&mut self, to: Stage) {
         self.note(Event {
             batch: self.batch,
             card: None,
@@ -293,6 +296,7 @@ impl State {
         }
         self.phased.clear();
         (self.stage, self.win) = (Stage::Draw, Win::Enter);
+        self.enters(Stage::Draw);
     }
     /// Cả hai đã bỏ qua mà chặng còn việc bắt buộc: người đang lượt làm của mình trước (TURN-6).
     fn forced(&mut self) -> Go {

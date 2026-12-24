@@ -11,9 +11,14 @@ use std::time::{Duration, Instant};
 const PING_EVERY: Duration = Duration::from_secs(4);
 const SILENT: Duration = Duration::from_secs(10);
 
-pub(crate) fn publish(ui: &Worker, w: &mut Wire, table: &Duel, resumed: bool) -> Result<()> {
-    ui.emit(table.event(0, resumed)?)?;
-    w.send(wire::STATE, &table.event(1, resumed)?)
+pub(crate) fn publish(ui: &Worker, w: &mut Wire, table: &mut Duel, resumed: bool) -> Result<()> {
+    if table.news(0) || resumed {
+        ui.emit(table.event(0, resumed)?)?;
+    }
+    if table.news(1) || resumed {
+        w.send(wire::STATE, &table.event(1, resumed)?)?;
+    }
+    Ok(())
 }
 
 fn apply(ui: &Worker, w: &mut Wire, table: &mut Duel, seat: usize, cmd: Command) -> Result<()> {
@@ -97,7 +102,7 @@ fn connected(
                 wire::RESULT_ACK => {
                     let (_, table) = host.as_mut().ok_or(Fault::Protocol)?;
                     let ack: ResultAck = wire::decode(&body)?;
-                    if table.acknowledge(ack)? {
+                    if let Some(ack) = table.acknowledge(ack)? {
                         ui.event(json!({"kind":"resultAck","round":ack.round,
                             "rev":ack.rev,"winner":ack.winner}))?;
                     }

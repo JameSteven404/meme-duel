@@ -221,12 +221,24 @@ pub enum Fact {
     },
     Resolved {
         link: u8,
-        ok: bool,
+        end: Fate,
     },
     Enter(Stage),
     Shuffled(Seat),
     Shown,
     Tossed(bool),
+}
+/// Một mắt xích kết thúc ra sao.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Fate {
+    Applied,
+    /// Một mắt xích sau nó đã vô hiệu nó.
+    Negated,
+    /// Lá của nó đang bị vô hiệu trên sân.
+    Muted,
+    /// Mục tiêu hoặc chính lá đó không còn, hoặc không làm được gì.
+    Lost,
 }
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Event {
@@ -423,6 +435,8 @@ pub struct State {
     pub fresh: Vec<Event>,
     /// Mọi sự kiện của bước đang chạy, cho người xem.
     pub log: Vec<Note>,
+    /// Từ lúc mắt xích này bắt đầu giải đã có bước nào làm được chưa.
+    pub acted: bool,
     pub pending: Vec<Pending>,
     /// Trigger "khi bị lật" sinh ra ở `DmgBefore`, đợi tới `DmgAfter` (DMG-8).
     pub held: Vec<Pending>,
@@ -564,6 +578,7 @@ impl State {
             new: vec![],
             fresh: vec![],
             log: vec![],
+            acted: false,
             pending: vec![],
             held: vec![],
             phased: vec![],

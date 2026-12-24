@@ -369,3 +369,67 @@ fn a_hidden_card_changes_nothing_for_the_other_seat() {
     let asked: usize = (0..many).map(leak).sum();
     assert!(asked as u64 > many * 5, "so được quá ít: {asked}");
 }
+/// Bảng trạng thái sân nói đúng lá nào đang làm gì với quái nào, và ai đang bị cấm gì.
+#[test]
+fn the_field_says_what_acts_on_each_monster() {
+    let told =
+        |m: &[Mark]| -> Vec<(i32, String)> { m.iter().map(|m| (m.id, m.text.clone())).collect() };
+    let print = |d: &Duel, u| i32::from(d.live.c(u).print);
+    let mut s = table();
+    let (v, f, b) = (s.unit(0, "V4"), s.open(1, "DRAIN"), s.unit(0, "BANNER"));
+    let up = s.hand(0, "UP");
+    let mut d = s.duel();
+    d.use_(up).take(v).calm();
+    let seen = d.view(1).sides[0]
+        .units
+        .iter()
+        .find(|u| u.id == print(&d, v))
+        .unwrap()
+        .marks
+        .clone();
+    assert_eq!(
+        told(&seen),
+        [
+            (-1, "Được +1000 công".into()),
+            (print(&d, f), "Bị vô hiệu hiệu ứng".into())
+        ]
+    );
+    // Lá cấm bị vô hiệu thì không cấm được ai.
+    assert!(d.view(0).sides[0].bans.is_empty());
+    assert!(d.live.negated(b));
+
+    let mut s = table();
+    let (v, b, _) = (s.unit(0, "V4"), s.unit(0, "BANNER"), s.wall(1, "V4", false));
+    let d = s.duel();
+    let view = d.view(1);
+    let seen = view.sides[0]
+        .units
+        .iter()
+        .find(|u| u.id == print(&d, v))
+        .unwrap();
+    assert_eq!(told(&seen.marks), [(print(&d, b), "Được +300 công".into())]);
+    let ban = (
+        print(&d, b),
+        "Không được gọi đặc biệt quái từ mộ".to_string(),
+    );
+    for side in &view.sides {
+        assert_eq!(told(&side.bans), std::slice::from_ref(&ban));
+    }
+    assert!(view.sides[1].units.iter().all(|u| u.marks.is_empty()));
+}
+/// Chế độ Auto bỏ qua câu hỏi lúc hết chặng, nên giao diện phải biết câu nào là câu đó.
+#[test]
+fn a_question_at_the_end_of_a_phase_says_so() {
+    let mut s = table();
+    s.set(1, "UP");
+    s.unit(0, "V4");
+    let draw = s.hand(0, "DRAW2");
+    let mut d = s.duel();
+    d.use_(draw);
+    let ask = d.view(1).ask;
+    assert_eq!((ask.kind.as_str(), ask.closing), ("respond", false));
+    d.calm();
+    d.end(Stage::BattleStart);
+    let ask = d.view(1).ask;
+    assert_eq!((ask.kind.as_str(), ask.closing), ("respond", true));
+}

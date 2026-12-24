@@ -1,6 +1,8 @@
 //! Lá nào khớp mô tả nào, hiệu ứng duy trì nào đang sống, và ATK DEF hiện tại. Không lưu gì lên lá: tính khi cần.
 use super::data::*;
 use super::state::*;
+use super::text::{ban_text, give_text};
+use super::view::Mark;
 use std::cell::RefCell;
 use std::marker::PhantomData;
 use std::rc::Rc;
@@ -508,6 +510,38 @@ impl State {
     pub(super) fn barred(&self, seat: Seat, test: impl Fn(&No) -> bool) -> bool {
         self.bars.iter().any(|b| b.seat == seat && test(&b.no))
             || self.lasting().0.iter().any(|(src, e)| ops(&e.run).any(|o| matches!(o, Op::Lock { who, no, .. } if side(*who, seat, self.c(*src).ctrl) && test(no))))
+    }
+
+    /// Mọi thứ đang tác động lên một quái ngửa, bằng lời.
+    pub(super) fn marks(&self, u: Uid) -> Vec<Mark> {
+        let mut out = vec![];
+        self.gifts(u, |s, g| {
+            let print = s.c(g.src).print;
+            out.push(Mark {
+                id: if g.lasting { i32::from(print) } else { -1 },
+                text: give_text(&s.r.rows, print, g.give),
+            });
+            None::<()>
+        });
+        out
+    }
+    pub(super) fn bans(&self, seat: Seat) -> Vec<Mark> {
+        let live = self.lasting();
+        let made = self.bars.iter().filter(|b| b.seat == seat).map(|b| Mark {
+            id: -1,
+            text: ban_text(&self.r.rows, 0, &b.no),
+        });
+        let kept = live.0.iter().flat_map(|(src, e)| {
+            let c = self.c(*src);
+            ops(&e.run).filter_map(move |o| match o {
+                Op::Lock { who, no, .. } if side(*who, seat, c.ctrl) => Some(Mark {
+                    id: i32::from(c.print),
+                    text: ban_text(&self.r.rows, c.print, no),
+                }),
+                _ => None,
+            })
+        });
+        made.chain(kept).collect()
     }
 
     /// Dọn sau mỗi lệnh: trang bị mất chỗ bám thì bị phá, lá duy trì nào vừa có hoặc vừa hết tác dụng.

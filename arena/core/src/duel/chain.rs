@@ -902,9 +902,18 @@ impl State {
             && c.up
             && on_field(c.zone)
             && self.negated(l.src.uid);
-        let mut ok = !(l.no_act || l.no_fx || gone || l.muted || quiet);
+        let mut end = if l.no_act || l.no_fx {
+            Fate::Negated
+        } else if gone {
+            Fate::Lost
+        } else if l.muted || quiet {
+            Fate::Muted
+        } else {
+            Fate::Applied
+        };
         self.actor = Some(l.seat);
-        if ok {
+        let mut over = false;
+        if end == Fate::Applied {
             // "Lá đó" phải còn ở chỗ cũ và còn đúng mô tả (TGT-4, TGT-5).
             for (k, p) in e.target.iter().enumerate() {
                 l.targets[k]
@@ -924,9 +933,22 @@ impl State {
                 why: Why::Effect,
                 answered: i.checked_sub(1),
             };
-            ok = aimed && self.items(&mut cx, &e.run)?;
+            let old = (self.log.len(), self.mods.len());
+            self.acted = false;
+            if aimed {
+                match self.items(&mut cx, &e.run) {
+                    // Ván hết ngay trong lúc giải: mắt xích này vẫn là đã làm xong việc của nó.
+                    Err(Halt::Over) => over = true,
+                    ran => _ = ran?,
+                }
+            }
+            if !self.acted && !over && (self.log.len(), self.mods.len()) == old {
+                end = Fate::Lost;
+            }
         }
-        self.settle();
+        if !over {
+            self.settle();
+        }
         self.tell(
             Some(l.src),
             None,
@@ -934,10 +956,13 @@ impl State {
             Some(l.seat),
             Fact::Resolved {
                 link: i as u8 + 1,
-                ok,
+                end,
             },
         );
         self.actor = None;
+        if over {
+            return Err(Halt::Over);
+        }
         self.check_win()
     }
     /// Hết chuỗi: dọn phép, bẫy đã dùng. Việc này không tính là việc xảy ra sau cùng.

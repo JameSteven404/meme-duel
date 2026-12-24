@@ -127,7 +127,7 @@ namespace MemeDuel
         }
         bool RailCoversScenery()
         {
-            return OnSeal||ToolRow.Contains(Mouse)||BanishedButton.Contains(Mouse)||Gear.Contains(Mouse)||TurnStripArea.Contains(Mouse);
+            return OnSeal||ToolRow.Contains(Mouse)||Fresh&&ReplyArea.Contains(Mouse)||BanishedButton.Contains(Mouse)||Gear.Contains(Mouse)||TurnStripArea.Contains(Mouse);
         }
         void FieldDuringDuel(bool covered)
         {

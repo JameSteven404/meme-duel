@@ -37,6 +37,8 @@ namespace MemeDuel
                 case "trigger":return "Đáp trả";
                 case "attack":return "Tuyên bố tấn công";
                 case "cast":case "open":case "ritual":case "merge":return "Kích hoạt phép";
+                case "trap":return "Kích hoạt bẫy";
+                case "effect":return "Kích hoạt hiệu ứng";
                 case "summon":return "Triệu hồi thường";
                 case "special":case "fuse":case "pendulum":return "Triệu hồi đặc biệt";
                 default:return "Kích hoạt";
@@ -284,7 +286,7 @@ namespace MemeDuel
             if(outcome=="lost")detail="Mục tiêu không còn hợp lệ.";
             else if(outcome=="ended")detail="Ván đã kết thúc.";
             else if(outcome=="negated")detail="Bị chặn";
-            else if((link.verb=="trigger"||link.verb=="hand"||link.verb=="open"||link.verb=="cast")&&
+            else if((link.verb=="trigger"||link.verb=="hand"||link.verb=="open"||link.verb=="cast"||link.verb=="trap"||link.verb=="effect")&&
                     (uint)link.id<(uint)db.cards.Length)detail=db.cards[link.id].text;
             else detail=Attaching?"Chờ đáp trả":Activation(link);
             Text(R(848,664,520,120),detail,20,Alpha(Ivory,alpha),Face.Plain,TextAnchor.MiddleLeft,true,13);

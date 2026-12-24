@@ -82,7 +82,7 @@ namespace MemeDuel
                 AwaitingReceipt?"Đang chờ xác nhận từ máy đối thủ.":
                 UnseenRoomResult?"Trở lại bàn để xem kết quả ván này.":
                 frames.Count>0?"Trở lại bàn để xem cập nhật mới nhất.":
-                Board.Over?"Trở lại bàn để xem kết quả.":"Người kia vẫn có thể chơi khi bạn mở menu.";
+                Board.Over?"Trở lại bàn để xem kết quả.":"Đối thủ phải đợi nếu tới lúc bạn đáp trả.";
             Mid(R(536,680,528,48),status,16,LinkDown||AwaitingReceipt?Sun:Pale);
             Border(R(552,736,496,40),Ink,Thin,9);
             Mid(R(560,736,480,40),roomCheck,18,Mint,Face.Bold);

@@ -87,7 +87,7 @@ namespace MemeDuel
                     report.snapshots++;
                 }
                 raw[seat] = next;
-                var local = table[seat] = RoomPerspective.ForTable(next, seat);
+                var local = table[seat] = OldRoomPerspective.ForTable(next, seat);
                 var b = local.state;
                 Verify(b.actor == (msg.state.actor ^ seat) && b.active == (msg.state.active ^ seat)
                     && b.winner == (msg.state.winner < 0 ? msg.state.winner : msg.state.winner ^ seat),
@@ -253,7 +253,7 @@ namespace MemeDuel
         {
             Verify(int.TryParse(Option("-duelPort"), out int port) && port > 0 && port <= 65535, "room loopback port");
             Verify(db.version == 2 && db.cards.Length == 933, "room local rules");
-            RoomPerspective.Configure(db.cards);
+            OldRoomPerspective.Configure(db.cards);
             using (var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(180)))
             using (var trial = new RoomTrial(port, deadline.Token))
             {

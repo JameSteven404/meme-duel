@@ -1,6 +1,6 @@
 //! Single-session UTF-8 ABI. Unity owns neither the cards nor the rules.
 //! Every successful input returns the new observation for seat zero.
-use super::duel::{card_text, choose, pool, Class, Duel, Row, Tape, Type, TAPE};
+use super::duel::{card_text, choose, pool, Class, Match, Row, Tape, Type, TAPE};
 use super::*;
 use serde_json::{json, Value};
 use std::ffi::{c_char, CStr, CString};
@@ -12,40 +12,9 @@ static MATCH: Mutex<Option<Table>> = Mutex::new(None);
 #[allow(clippy::large_enum_variant)] // Chỉ có một ván.
 enum Table {
     Old(Game),
-    New(Fresh),
+    New(Match),
 }
-/// Ván theo luật mới, kèm những gì cần để ghi băng.
-struct Fresh {
-    duel: Duel,
-    decks: [Deck; 2],
-    seed: u64,
-    first: u8,
-}
-impl Fresh {
-    fn start(decks: [Deck; 2], seed: u64, first: u8) -> Result<Self, String> {
-        if first > 1 {
-            return Err("Người đi trước không hợp lệ.".into());
-        }
-        let duel = Duel::start(&pool().rules, &decks, seed, first, false);
-        Ok(Self {
-            duel,
-            decks,
-            seed,
-            first,
-        })
-    }
-    fn open(tape: Tape) -> Result<Self, String> {
-        // Băng nằm trên máy người chơi, sửa được, nên bộ bài trong đó cũng phải đúng luật.
-        for d in &tape.decks {
-            pool().deck(d)?;
-        }
-        Ok(Self {
-            duel: Duel::replay(&pool().rules, &tape)?,
-            decks: tape.decks,
-            seed: tape.seed,
-            first: tape.first,
-        })
-    }
+impl Match {
     /// Ghế `seat` đang được hỏi, và máy khách đang nhìn đúng gói mới nhất.
     fn due(&self, seat: u8, rev: usize) -> Result<(), String> {
         let asked = self.duel.ask.as_ref().map(|p| p.seat);
@@ -72,7 +41,11 @@ impl Table {
                 return Err("Bản ghi không có nước đó.".into());
             }
             tape.moves.truncate(step.unwrap_or(usize::MAX));
-            return Fresh::open(tape).map(Self::New);
+            // Băng nằm trên máy người chơi, sửa được, nên bộ bài trong đó cũng phải đúng luật.
+            for d in &tape.decks {
+                pool().deck(d)?;
+            }
+            return Match::open(tape).map(Self::New);
         }
         if tape["version"]
             .as_u64()
@@ -235,10 +208,11 @@ fn run(input: &str) -> Result<String, String> {
                 None => ready(&home).ok_or("Bộ của bạn không hợp lệ.")?,
             };
             let bot = ready(&away).ok_or("Thiếu bộ của máy.")?;
-            *lock = Some(Table::New(Fresh::start(
+            *lock = Some(Table::New(Match::start(
                 [own, bot],
                 seed,
                 u8::try_from(first).unwrap_or(u8::MAX),
+                false,
             )?));
         }
         Request::Start {
@@ -281,7 +255,7 @@ fn run(input: &str) -> Result<String, String> {
         Request::Save => {
             return match lock.as_ref().ok_or(empty)? {
                 Table::Old(g) => serde_json::to_string(g.tape()),
-                Table::New(f) => serde_json::to_string(&f.duel.tape(&f.decks, f.seed, f.first)),
+                Table::New(f) => serde_json::to_string(&f.tape()),
             }
             .map_err(|e| e.to_string())
         }

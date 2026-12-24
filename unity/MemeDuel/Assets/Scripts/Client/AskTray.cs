@@ -13,7 +13,40 @@ namespace MemeDuel
         bool Fresh=>packet?.view!=null;
         // The open turn: summon, set, attack, activate, leave the phase. The other kinds ask for one answer.
         bool FreeTurn=>Fresh&&packet.view.ask.kind=="act";
-        bool Asks=>Fresh&&human&&packet.view.ask.kind.Length>0&&!FreeTurn;
+        bool Asks=>Fresh&&human&&packet.view.ask.kind.Length>0&&!FreeTurn&&SkippedReply<0;
+        // When to be asked for a reply. Only this screen knows it: the core and the rival see an ordinary pass.
+        enum Replies { Auto,Always,Never }
+        Replies replies;
+        // The question that was open while the switch was pressed.
+        Board keepAsk;
+        // The answer that a question gets by itself, or -1. A room also asks when there is nothing to choose, so that
+        // a pause tells nothing about a hand. Then a phase with one way on is left like in a match with the machine.
+        int SkippedReply
+        {
+            get{
+                if(!Fresh||!human||replies==Replies.Always||keepAsk==Board)return -1;
+                if(FreeTurn)return Picks.Length==1&&Picks[0].act=="go"?0:-1;
+                if(packet.view.ask.kind!="respond")return -1;
+                bool empty=!Array.Exists(Picks,p=>p.act=="activate");
+                return empty||replies==Replies.Never||packet.view.ask.closing?Array.FindIndex(Picks,p=>p.act=="pass"):-1;
+            }
+        }
+        static readonly Rect ReplyArea=R(1408,752,184,40);
+        // A long list of commands stands in the same place, and then nothing can be asked anyway.
+        void ReplySwitch()
+        {
+            if(!Fresh||isReview||HasCommands&&CommandArea.x==ListLeft)return;
+            bool hot=Hot(ReplyArea);
+            Pane(ReplyArea);
+            Text(R(1420,752,74,40),"Đáp trả",15,Pale,Face.Bold,TextAnchor.MiddleLeft,false,11);
+            Text(R(1492,752,90,40),replies==Replies.Auto?"Tự động":replies==Replies.Always?"Luôn hỏi":"Không hỏi",16,
+                hot?Ivory:replies==Replies.Never?RoseText:Mint,Face.Bold,TextAnchor.MiddleRight,false,11);
+            if(!Hit(ReplyArea,"Đáp trả"))return;
+            // The question on screen stays open, so passing through "Không hỏi" cannot throw it away.
+            replies=(Replies)(((int)replies+1)%3);keepAsk=Board;askedOf=null;GUIReset();
+            Tell(replies==Replies.Auto?"Hỏi khi bạn có lá đáp được, trừ lúc hết pha.":replies==Replies.Always?
+                "Hỏi mọi lúc bạn đáp được, kể cả lúc hết pha.":"Tự bỏ qua mọi lần đáp trả.");
+        }
         Pick[] Picks=>packet.view.actions;
         // Faces are the cards that cannot be pressed on the table. Keys are the answers without a card.
         readonly List<int> faces=new List<int>(),keys=new List<int>();
@@ -51,7 +84,7 @@ namespace MemeDuel
             var p=Picks[i];
             if(p.act=="slot"){
                 var ask=packet.view.ask;
-                return zone==(ask.id>=0&&db.cards[ask.id].kind!="monster"?Zone.Back:Zone.Unit)&&p.n==index&&(side==0||index>=5);
+                return zone==(ask.id>=0&&Engine.Kind(ask.id)!="monster"?Zone.Back:Zone.Unit)&&p.n==index&&(side==0||index>=5);
             }
             if(!p.Card||p.Where!=zone||p.side!=side)return false;
             // The pile answers for all its cards. The workshop has no order, so a card there is known by its face.
@@ -96,23 +129,29 @@ namespace MemeDuel
         void Answer(int n)
         {
             if(!canPlay||n<0||n>=Picks.Length)return;
+            if(NetworkMatch){PlayOnline(n);return;}
+            try{Answered(n,Engine.Play(Board.rev,n));}
+            catch(InvalidOperationException e){Tell(e.Message);GUIReset();}
+        }
+        // The core took the answer: at once on this machine, with its echo in a room.
+        void Answered(int n,Packet after,bool film=true)
+        {
             var ask=packet.view.ask;
             var pick=Picks[n];
-            try{
-                eventsSeen=0;
-                if(pick.act=="back"){
-                    if(stepLog<history.Count)history.RemoveRange(stepLog,history.Count-stepLog);
-                    logFocus=chainFocus=-1;
-                }else if(!Array.Exists(Picks,p=>p.act=="back"))stepLog=history.Count;
-                Observe(Engine.Play(Board.rev,n),null);
-                var next=packet.view.ask;
-                if(pick.Card&&Asks&&next.kind==ask.kind&&next.id==ask.id&&next.picked==ask.picked+1)taken.Add(pick);
-                else taken.Clear();
-            }catch(InvalidOperationException e){Tell(e.Message);GUIReset();}
+            eventsSeen=0;
+            if(pick.act=="back"){
+                if(stepLog<history.Count)history.RemoveRange(stepLog,history.Count-stepLog);
+                logFocus=chainFocus=-1;
+            }else if(!Array.Exists(Picks,p=>p.act=="back"))stepLog=history.Count;
+            Observe(after,null,film);
+            var next=packet.view.ask;
+            // The room may still be sending, and then nothing is open to this player yet.
+            if(pick.Card&&Board.actor==0&&next.kind==ask.kind&&next.id==ask.id&&next.picked==ask.picked+1)taken.Add(pick);
+            else taken.Clear();
         }
         void Suggest()
         {
-            int n=Engine.Hint();
+            int n=NetworkMatch?packet.hint:Engine.Hint();
             if(n<0)return;
             var p=Picks[n];
             GUIReset();
@@ -134,26 +173,6 @@ namespace MemeDuel
                 next=Engine.Bot(next.state.rev,match.level);
             return next;
         }
-        // shortcut: only what the log needs. Step 24 gives every event its own scene.
-        Cue[] NewCues()
-        {
-            var found=new List<Cue>();
-            var all=packet.view.events;
-            for(int i=Math.Min(eventsSeen,all.Length);i<all.Length;i++){
-                var e=all[i];
-                var cue=new Cue{side=Math.Max(0,e.side),slot=e.slot,id=e.id,n=Math.Abs(e.n),target=-1,dest=-1,paid=Array.Empty<Offering>()};
-                switch(e.kind){
-                    case "summoned":cue.kind="summon";break;
-                    case "activated":cue.kind="spell";break;
-                    case "attack":cue.kind="attack";break;
-                    case "lp":cue.kind=e.n<0?"damage":"heal";cue.id=-1;cue.text=(e.n<0?"Mất ":"Hồi ")+cue.n+" LP";break;
-                    default:continue;
-                }
-                found.Add(cue);
-            }
-            eventsSeen=all.Length;
-            return found.ToArray();
-        }
         string PickLabel(int n)
         {
             var p=Picks[n];
@@ -172,7 +191,7 @@ namespace MemeDuel
                 case "activate":
                     int all=0,mine=0;
                     for(int i=0;i<Picks.Length;i++)if(Picks[i].act=="activate"&&Picks[i].id==p.id&&Picks[i].zone==p.zone&&Picks[i].slot==p.slot){all++;if(i<=n)mine++;}
-                    return all>1?"Hiệu ứng "+mine:p.id>=0&&db.cards[p.id].kind!="monster"?"Kích hoạt phép":"Kích hoạt hiệu ứng";
+                    return all>1?"Hiệu ứng "+mine:NewPacket.Way(p.id) switch{"effect"=>"Kích hoạt hiệu ứng","trap"=>"Kích hoạt bẫy",_=>"Kích hoạt phép"};
                 case "pass":return kind=="respond"?"Không đáp trả":kind=="replay"?"Thôi đánh":"Bỏ qua";
                 case "done":return "Xong";
                 case "back":return "Chọn lại";

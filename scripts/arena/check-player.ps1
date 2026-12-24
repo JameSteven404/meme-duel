@@ -62,6 +62,8 @@ if ($FullArt) {
 }
 $duo=$Scenario -eq 'lan' -and !$ExternalInviteFile
 if ($OnlineBeta) { $flags+=@('-duelOnline','beta') }
+# Rooms always play the new rules. The flag gives the cards their new texts, until step 30 of LUAT-LOI-MOI.md.
+if ($Scenario -eq 'lan') { $flags+='-newRules' }
 if ($duo) {
     $guestFolder=Join-Path $folder 'guest'
     [void][IO.Directory]::CreateDirectory($guestFolder)
@@ -206,9 +208,11 @@ try {
         }
         if ($guest) {
             if ($guest.ExitCode -ne 0 -or !(Test-Path -LiteralPath (Join-Path $guestFolder 'done.txt'))) {throw "Guest failed. Inspect $guestFolder"}
-            $serverTrace=Get-FileHash -LiteralPath (Join-Path $folder 'public.trace')
-            $guestTrace=Get-FileHash -LiteralPath (Join-Path $guestFolder 'public.trace')
-            if ($serverTrace.Hash -ne $guestTrace.Hash) {throw 'Public round histories diverged'}
+            . (Join-Path $PSScriptRoot 'public-trace.ps1')
+            $hostTrace=@(Get-Content -LiteralPath (Join-Path $folder 'public.trace'))
+            $guestTrace=@(Get-Content -LiteralPath (Join-Path $guestFolder 'public.trace'))
+            $shared=(Compare-DuelTrace $hostTrace $guestTrace)+(Compare-DuelTrace $guestTrace $hostTrace)
+            if ($shared -lt 2 -or $hostTrace[-1].Substring(0,64) -cne $guestTrace[-1].Substring(0,64)) {throw 'The two players ended on different tables.'}
             if ($OnlineBeta) {
                 foreach ($location in @($folder,$guestFolder)) {
                     $playerLog=Join-Path $location 'player.log'
@@ -217,7 +221,7 @@ try {
                     }
                 }
             }
-            Write-Output "Both players agree on every public revision • $($serverTrace.Hash)"
+            Write-Output "Both players agree on $shared shared public positions"
         }
     } finally {
         foreach ($child in @($job,$guest)) {

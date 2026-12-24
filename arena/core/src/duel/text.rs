@@ -61,6 +61,16 @@ pub fn effect_text(rows: &[Row], print: Print, k: usize) -> String {
     let this = &rows[print as usize];
     line(&Vi { rows, this }.effect(&this.fx[k]))
 }
+/// Điều một lá đang chịu, để hiện ở bảng trạng thái sân.
+pub(super) fn give_text(rows: &[Row], print: Print, g: &Give) -> String {
+    let this = &rows[print as usize];
+    capital(&Vi { rows, this }.give(g))
+}
+/// Điều một người đang không được làm.
+pub(super) fn ban_text(rows: &[Row], print: Print, no: &No) -> String {
+    let this = &rows[print as usize];
+    capital(&format!("không được {}", Vi { rows, this }.ban(no)))
+}
 /// Lời của một nhánh trong hiệu ứng "chọn một trong các việc sau".
 pub fn choice_text(rows: &[Row], print: Print, k: usize, n: usize) -> String {
     let this = &rows[print as usize];

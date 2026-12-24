@@ -6,11 +6,11 @@
 
 | Lệnh | Trường bắt buộc |
 |---|---|
-| `start` | `home` và `away` là mã bộ mẫu. `seed` là chuỗi đúng 16 chữ số thập lục phân. `first` là 0 hoặc 1. |
+| `start` | `home` và `away` là mã bộ mẫu. `seed` là chuỗi đúng 16 chữ số thập lục phân. `first` là 0 hoặc 1. `rules` tùy chọn: 3 là lõi luật mới, bỏ trống là lõi cũ (tới bước 30 của `docs/rust/LUAT-LOI-MOI.md`). |
 | `sync` | `tape` là chuỗi bản ghi mới nhất do lõi trả về. |
 | `play` | `tape`, `seat`, `rev` và `index`. Chỉ số nước đi bắt đầu từ 0 trong `state.actions` của ghế đang có quyền đi. |
 
-Lệnh nào cũng cần trường `op` tương ứng. Lõi từ chối trường thừa. Khi thành công, kết quả gồm `tape`, `packets` và `over`. Mỗi phần tử của `packets` có `state`, `hint`, `source` và `via`. Hai ghế luôn giữ thứ tự 0 và 1, kể cả khi ghế 1 đi trước. Quyền đáp trả theo `state.actor`, có thể khác bên đang giữ lượt `state.active`.
+Lệnh nào cũng cần trường `op` tương ứng. Lõi từ chối trường thừa. Khi thành công, kết quả gồm `tape`, `packets` và `over`. Mỗi phần tử của `packets` có `state`, `hint`, `source` và `via`. Với luật mới, mỗi phần tử có `rules`, `rev` riêng của ghế đó, `hint` và `state`. Hai ghế luôn giữ thứ tự 0 và 1, kể cả khi ghế 1 đi trước. Quyền đáp trả theo `state.actor`, có thể khác bên đang giữ lượt `state.active`.
 
 **Chỉ gửi `packets[seat]` cho người chơi ở ghế đó.** Bản ghi chứa cả hai bộ bài và hạt xáo bài. Worker lưu nguyên chuỗi `tape` sau khi lệnh thành công. Đọc lại rồi ghi JSON bên trong chuỗi bằng JavaScript có thể làm tròn số 64 bit. Lõi chỉ dùng bộ nhớ đệm khi chuỗi khớp từng byte. Một bản ghi cũ hợp lệ vẫn có thể dựng lại thế trận cũ, vì vậy Worker luôn lấy bản ghi từ kho riêng của phòng.
 

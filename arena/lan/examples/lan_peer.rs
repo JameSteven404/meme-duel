@@ -1,8 +1,8 @@
 //! A single headless participant. Run once per machine. Only public digests and
 //! local timing go to stdout. Never put an invitation in a command line.
-use blake2::{Blake2s256, Digest};
 use meme_duel_lan::{running, Session};
 use serde_json::{json, Value};
+use sha2::Digest;
 use std::fs::{self, OpenOptions};
 use std::io::{self, BufRead, Read, Write};
 use std::path::PathBuf;
@@ -98,48 +98,15 @@ fn open() -> Result<Peer> {
     })
 }
 
-// Exclude private card IDs, prompts, hidden slot data, hints and acknowledgements.
-fn public_hash(event: &Value) -> String {
-    let b = &event["packet"]["state"];
-    let mut state = json!([
-        event["round"],
-        event["first"],
-        b["rev"],
-        b["actor"],
-        b["active"],
-        b["turn"],
-        b["phase"],
-        b["winner"],
-        b["reason"],
-        b["chain"],
-        b["cues"]
-    ]);
-    for p in b["sides"].as_array().unwrap() {
-        let mut side = json!([
-            p["lp"],
-            p["deck"],
-            p["grave"],
-            p["out"],
-            p["ground"],
-            p["high"],
-            p["hand"].as_array().unwrap().len(),
-            p["extra"].as_array().unwrap().len()
-        ]);
-        for name in ["units", "supports"] {
-            for card in p[name].as_array().unwrap() {
-                side.as_array_mut()
-                    .unwrap()
-                    .push(if card["hidden"] == true {
-                        json!(-1)
-                    } else {
-                        card.clone()
-                    });
-            }
-        }
-        state.as_array_mut().unwrap().push(side);
+/// The asked seat sees a cost or a pick before the other one does. At these questions nothing is
+/// halfway, so both players see the same table. The same holds when a round ends by itself.
+fn at_rest(e: &Value) -> bool {
+    let state = &e["packet"]["state"];
+    match state["ask"]["kind"].as_str() {
+        Some("act" | "respond" | "trigger" | "victim") => true,
+        Some("") => state["reason"] != "surrender",
+        _ => false,
     }
-    let bytes = Blake2s256::digest(state.to_string().as_bytes());
-    bytes[..12].iter().map(|b| format!("{b:02x}")).collect()
 }
 
 // Cross-check Unity's player trace, independently serialized here in seat order.
@@ -173,6 +140,18 @@ fn unity_hash(e: &Value) -> String {
             int(buf, card.as_i64().unwrap().try_into().unwrap());
         }
     }
+    fn counters(buf: &mut Vec<u8>, array: &Value) {
+        for c in count(buf, array) {
+            text(buf, &c["name"]);
+            integers(buf, c, &["n"]);
+        }
+    }
+    fn marks(buf: &mut Vec<u8>, array: &Value) {
+        for m in count(buf, array) {
+            integers(buf, m, &["id"]);
+            text(buf, &m["text"]);
+        }
+    }
     let mut data = Vec::with_capacity(1024);
     let bytes = &mut data;
     let b = &e["packet"]["state"];
@@ -188,40 +167,52 @@ fn unity_hash(e: &Value) -> String {
             "awayFamiliar",
         ],
     );
-    integers(bytes, b, &["rev", "active", "actor", "turn", "winner"]);
-    flag(bytes, &b["pendulum"]);
-    text(bytes, &b["phase"]);
+    integers(bytes, b, &["turn", "active", "actor", "winner"]);
+    text(bytes, &b["stage"]);
     text(bytes, &b["reason"]);
     for link in count(bytes, &b["chain"]) {
-        integers(bytes, link, &["side", "id"]);
-        text(bytes, &link["verb"]);
-        integers(bytes, link, &["from", "to", "target"]);
+        integers(bytes, link, &["seat", "id", "effect"]);
+        text(bytes, &link["state"]);
+        for t in count(bytes, &link["targets"]) {
+            integers(bytes, t, &["side"]);
+            text(bytes, &t["zone"]);
+            // Only a place on the table is public. The target may be face-down.
+            if t["zone"] == "monster" || t["zone"] == "support" {
+                integers(bytes, t, &["slot"]);
+            }
+        }
+    }
+    integers(bytes, &b["summon"], &["id"]);
+    text(bytes, &b["summon"]["how"]);
+    for fighter in ["from", "to"] {
+        integers(bytes, &b["fight"][fighter], &["side", "slot"]);
     }
     for side in b["sides"].as_array().unwrap() {
         integers(bytes, side, &["lp", "deck", "normal"]);
         count(bytes, &side["hand"]);
         count(bytes, &side["extra"]);
-        integers(bytes, side, &["ground"]);
-        flag(bytes, &side["locked"]);
-        for stack in ["grave", "out", "high"] {
-            pile(bytes, &side[stack]);
-        }
+        pile(bytes, &side["grave"]);
+        pile(bytes, &side["out"]);
+        marks(bytes, &side["bans"]);
         for u in count(bytes, &side["units"]) {
             flag(bytes, &u["hidden"]);
             if u["hidden"] == true {
                 continue;
             }
-            integers(bytes, u, &["id", "atk", "def"]);
-            for f in ["guard", "used", "shield", "muted", "frozen"] {
-                flag(bytes, &u[f]);
-            }
+            integers(bytes, u, &["id", "atk", "def", "level", "attacks"]);
+            flag(bytes, &u["guard"]);
+            flag(bytes, &u["negated"]);
             pile(bytes, &u["overlay"]);
+            counters(bytes, &u["counters"]);
+            marks(bytes, &u["marks"]);
         }
-        for s in count(bytes, &side["supports"]) {
+        let supports = count(bytes, &side["supports"]);
+        for s in supports.iter().chain([&side["ground"]]) {
             flag(bytes, &s["hidden"]);
-            flag(bytes, &s["exposed"]);
             if s["hidden"] != true {
-                integers(bytes, s, &["id", "bound"]);
+                integers(bytes, s, &["id", "host_side", "host_slot"]);
+                flag(bytes, &s["negated"]);
+                counters(bytes, &s["counters"]);
             }
         }
     }
@@ -239,7 +230,6 @@ fn run(mut peer: Peer) -> Result<()> {
     let mut timings = Vec::new();
     let mut resume_count = 0;
     let mut dropped = false;
-    let mut trace = Blake2s256::new();
     let mut event_bytes = 0;
     let mut pending_result: Option<(u64, u64, i64)> = None;
     let (moves, winner) = loop {
@@ -291,23 +281,21 @@ fn run(mut peer: Peer) -> Result<()> {
         drop(invite.take());
         deadline = Instant::now() + Duration::from_secs(60);
         let b = &e["packet"]["state"];
-        let rev = b["rev"].as_u64().ok_or("missing revision")?;
-        let hash = public_hash(&e);
+        let rev = e["packet"]["rev"].as_u64().ok_or("missing revision")?;
+        let serial = e["serial"].as_u64().ok_or("missing serial")?;
+        let hash = unity_hash(&e);
         let resumed = e["resumed"] == true;
         let repeated = last
             .as_ref()
-            .is_some_and(|(old, h)| resumed && *old == rev && *h == hash);
-        if !repeated && rev != last.as_ref().map_or(0, |(old, _)| old + 1) {
+            .is_some_and(|(old, h)| resumed && *old == serial && *h == hash);
+        if !repeated && serial != last.as_ref().map_or(0, |(old, _)| old + 1) {
             return Err("out-of-order state");
-        }
-        if !repeated {
-            trace.update(hash.as_bytes());
         }
         if resumed {
             resume_count += 1;
         }
         event_bytes += raw.as_bytes().len();
-        last = Some((rev, hash.clone()));
+        last = Some((serial, hash.clone()));
         let ms = sent
             .take()
             .map(|start| received.duration_since(start).as_secs_f64() * 1000.0);
@@ -316,8 +304,8 @@ fn run(mut peer: Peer) -> Result<()> {
         }
         println!(
             "{}",
-            json!({"kind":"step","seat":peer.seat,"rev":rev,"hash":hash,
-            "resumed":resumed,"unity":unity_hash(&e),"ackMs":ms,"chain":b["chain"].as_array().map(Vec::len)})
+            json!({"kind":"step","seat":peer.seat,"serial":serial,"position":hash,"asked":at_rest(&e),
+            "resumed":resumed,"ackMs":ms,"chain":b["chain"].as_array().map(Vec::len)})
         );
         if b["winner"] != -2 {
             let winner = b["winner"].as_i64().ok_or("missing winner")?;
@@ -347,15 +335,10 @@ fn run(mut peer: Peer) -> Result<()> {
     };
     timings.sort_by(f64::total_cmp);
     let p = |n: usize| timings.get(timings.len().saturating_sub(1) * n / 100);
-    let summary = trace
-        .finalize()
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect::<String>();
     println!(
         "{}",
         json!({"kind":"complete","seat":peer.seat,"moves":moves,
-        "winner":winner,"trace":summary,"stateBytes":event_bytes,"reconnects":resume_count,
+        "winner":winner,"stateBytes":event_bytes,"reconnects":resume_count,
         "actions":timings.len(),"p50Ms":p(50),"p95Ms":p(95),"maxMs":timings.last()})
     );
     Ok(())
@@ -380,21 +363,27 @@ mod comparison {
     fn fixture() -> Value {
         let side = json!({
             "lp":6100, "deck":22, "normal":0, "hand":[712], "extra":[143],
-            "ground":-2, "locked":false, "grave":[17,11], "out":[], "high":[4],
+            "ground":{"id":-2,"hidden":false,"negated":false,"host_side":-1,"host_slot":-1,"counters":[]},
+            "grave":[17,11], "out":[], "bans":[{"id":4,"text":"Không được đánh"}],
             "units":[
-                {"id":4, "atk":2300, "def":900, "hidden":false, "guard":true,
-                 "shield":false, "muted":false, "frozen":false, "used":false, "overlay":[54]},
-                {"id":533, "hidden":true, "def":2800}
+                {"id":4, "atk":2300, "def":900, "level":7, "attacks":0, "hidden":false, "guard":true,
+                 "negated":false, "overlay":[54], "counters":[{"name":"a","n":1}],
+                 "marks":[{"id":-1,"text":"+500 ATK"}]},
+                {"id":533, "hidden":true, "def":2800, "level":4}
             ],
-            "supports":[{"id":12, "hidden":true,"exposed":false,"bound":-1},
-                        {"id":15, "hidden":false,"exposed":false,"bound":1}]
+            "supports":[{"id":12, "hidden":true},
+                        {"id":15, "hidden":false,"negated":false,"host_side":0,"host_slot":1,"counters":[]}]
         });
         json!({
             "round":1, "first":0, "homeSkin":1, "awaySkin":0, "homeFamiliar":0, "awayFamiliar":2,
-            "packet":{"hint":4,"state":{
-                "sides":[&side,&side],"rev":17,"actor":1,"active":0,"turn":4,"phase":"Main1",
-                "winner":-2,"reason":"","pendulum":false,
-                "chain":[{"side":0,"id":5,"verb":"Spell","from":-1,"to":2,"target":1}]
+            "packet":{"rev":17,"hint":4,"state":{
+                "sides":[&side,&side],"actor":1,"active":0,"turn":4,"stage":"main1",
+                "winner":-2,"reason":"","ask":{"kind":"respond"},
+                "summon":{"id":-2,"how":""},
+                "fight":{"from":{"id":4,"side":0,"slot":0},"to":{"id":533,"side":1,"slot":1}},
+                "chain":[{"seat":0,"id":5,"effect":0,"state":"waiting",
+                    "targets":[{"id":533,"side":1,"zone":"monster","slot":1},
+                               {"id":9,"side":1,"zone":"extra","slot":3}]}]
             }}
         })
     }
@@ -404,11 +393,16 @@ mod comparison {
         let mut frame = fixture();
         let before = unity_hash(&frame);
         frame["packet"]["hint"] = json!(-1);
-        for side in frame["packet"]["state"]["sides"].as_array_mut().unwrap() {
+        frame["packet"]["rev"] = json!(3);
+        let state = &mut frame["packet"]["state"];
+        state["ask"]["kind"] = json!("wait");
+        state["fight"]["to"]["id"] = json!(-1);
+        state["chain"][0]["targets"][0]["id"] = json!(-1);
+        state["chain"][0]["targets"][1]["slot"] = json!(-1);
+        for side in state["sides"].as_array_mut().unwrap() {
             side["hand"][0] = json!(-1);
             side["extra"][0] = json!(-1);
-            side["units"][1]["id"] = json!(-1);
-            side["units"][1]["def"] = json!(0);
+            side["units"][1] = json!({"id":-1,"hidden":true,"def":0,"level":0});
             side["supports"][0]["id"] = json!(-1);
         }
         assert_eq!(before, unity_hash(&frame));
@@ -420,18 +414,20 @@ mod comparison {
         let before = unity_hash(&frame);
         for (path, value) in [
             ("/sides/0/units/0/guard", json!(false)),
-            ("/sides/0/units/0/used", json!(true)),
-            ("/sides/0/units/0/frozen", json!(true)),
-            ("/sides/0/units/0/muted", json!(true)),
-            ("/sides/0/units/0/shield", json!(true)),
+            ("/sides/0/units/0/attacks", json!(1)),
+            ("/sides/0/units/0/negated", json!(true)),
+            ("/sides/0/units/0/level", json!(8)),
             ("/sides/0/units/0/overlay/0", json!(4)),
-            ("/sides/1/locked", json!(true)),
-            ("/sides/1/supports/0/exposed", json!(true)),
-            ("/sides/1/supports/1/bound", json!(0)),
-            ("/sides/1/high/0", json!(1)),
-            ("/chain/0/target", json!(0)),
-            ("/chain/0/to", json!(1)),
-            ("/chain/0/verb", json!("Hand")),
+            ("/sides/0/units/0/counters/0/n", json!(2)),
+            ("/sides/0/units/0/marks/0/text", json!("+400 ATK")),
+            ("/sides/1/bans/0/id", json!(5)),
+            ("/sides/1/supports/1/host_slot", json!(0)),
+            ("/sides/1/ground/id", json!(6)),
+            ("/chain/0/targets/0/slot", json!(0)),
+            ("/chain/0/state", json!("done")),
+            ("/chain/0/effect", json!(1)),
+            ("/fight/to/slot", json!(-1)),
+            ("/summon/id", json!(5)),
         ] {
             let mut change = frame.clone();
             *change["packet"]["state"].pointer_mut(path).unwrap() = value;

@@ -1,8 +1,8 @@
 //! Kho lá và bộ dựng sẵn của luật mới, đọc một lần từ `arena/data`.
 use super::check::legal_deck;
 use super::data::Row;
-use super::run::digest;
-use super::state::Rules;
+use super::run::{digest, Duel, Tape};
+use super::state::{Rules, Seat};
 use crate::Deck;
 use std::sync::OnceLock;
 
@@ -55,5 +55,38 @@ impl Pool {
             main: codes(main),
             extra: codes(extra),
         })
+    }
+}
+
+/// Một ván đang mở, kèm những gì cần để ghi băng. Game và phòng đấu dùng chung.
+pub struct Match {
+    pub duel: Duel,
+    decks: [Deck; 2],
+    seed: u64,
+    first: Seat,
+}
+impl Match {
+    /// Hai bộ bài phải đúng luật từ trước. `decoy` hỏi cả khi không đáp được, để khoảng dừng không khai lá trên tay.
+    pub fn start(decks: [Deck; 2], seed: u64, first: Seat, decoy: bool) -> Result<Self, String> {
+        if first > 1 {
+            return Err("Người đi trước không hợp lệ.".into());
+        }
+        Ok(Self {
+            duel: Duel::start(&pool().rules, &decks, seed, first, decoy),
+            decks,
+            seed,
+            first,
+        })
+    }
+    pub fn open(tape: Tape) -> Result<Self, String> {
+        Ok(Self {
+            duel: Duel::replay(&pool().rules, &tape)?,
+            decks: tape.decks,
+            seed: tape.seed,
+            first: tape.first,
+        })
+    }
+    pub fn tape(&self) -> Tape {
+        self.duel.tape(&self.decks, self.seed, self.first)
     }
 }

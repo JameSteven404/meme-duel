@@ -74,7 +74,7 @@ def run(dll, stats, idle=False):
                 raise RuntimeError("could not queue sync")
             current = receive(dll, guest, "state")
             ms = elapsed_ms(start)
-            if current != initial or current["packet"]["state"]["rev"] != 0:
+            if current != initial or current["packet"]["rev"] != 0:
                 raise RuntimeError("unexpected change in the guest view")
             if n >= 5:
                 stats["sync"].append(ms)

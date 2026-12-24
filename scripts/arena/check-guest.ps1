@@ -43,23 +43,20 @@ try {
     $records=Get-Content -LiteralPath $log -Encoding UTF8 | Where-Object { $_.StartsWith('{') } | ForEach-Object {$_|ConvertFrom-Json}
     $complete=$records | Where-Object {$_.kind -eq 'complete'} | Select-Object -Last 1
     if (!$complete -or $complete.moves -lt 1) {throw 'Missing completed match.'}
+    . (Join-Path $PSScriptRoot 'public-trace.ps1')
     $public=Join-Path (Split-Path $directory -Parent) "$Label\public.trace"
-    $trace=Get-Content -LiteralPath $public -Encoding UTF8
-    if ($trace.Count -ne $complete.moves+1) {throw 'Revision count differs.'}
-    $positions=@{}
-    foreach ($step in $records | Where-Object {$_.kind -eq 'step'}) {
-        $i=[int]$step.rev
-        if ($i -lt 0 -or $i -ge $trace.Count -or $step.unity -notmatch '^[A-F0-9]{64}$' -or $trace[$i] -cne "1 $i $($step.unity)") {
-            throw "Public position mismatch at revision $i."
-        }
-        $positions[$i]=$true
-    }
-    if ($positions.Count -ne $trace.Count) {throw 'Missing revisions on the host.'}
+    $trace=@(Get-Content -LiteralPath $public)
+    $last=-1
+    $steps=@(foreach ($step in $records | Where-Object {$_.kind -eq 'step'}) {
+        if ([int]$step.serial -gt $last) {$last=[int]$step.serial;"$($step.position) $([int]$step.asked)"}
+    })
+    $shared=(Compare-DuelTrace $steps $trace)+(Compare-DuelTrace $trace $steps)
+    if ($shared -lt 2) {throw 'No shared positions.'}
     $messages=Get-Content -LiteralPath (Join-Path (Split-Path $public -Parent) 'player.log') -Encoding UTF8
     $winner=if ($complete.winner -lt 0) {-1} else {1-$complete.winner}
-    if (!($messages -match "LAN round 1 .*moves $($complete.moves) .*result $winner ")) {throw 'Result differs.'}
+    if (!($messages -match "LAN round 1 .*result $winner ")) {throw 'Result differs.'}
     if (Test-Path -LiteralPath $note) {throw 'Invitation was not retired.'}
-    Write-Output "PASS Linux guest host and Windows player. $($complete.moves) moves, $($positions.Count) matching public positions, $($complete.reconnects) reconnects."
+    Write-Output "PASS Linux guest host and Windows player. $shared shared public positions, $($complete.reconnects) reconnects."
 } finally {
     if (!$guest.HasExited) {$guest.Kill()}
 }

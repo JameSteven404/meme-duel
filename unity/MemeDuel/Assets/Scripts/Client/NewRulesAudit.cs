@@ -15,30 +15,58 @@ namespace MemeDuel
             var seen=new Dictionary<string,int>();
             var pressed=new Dictionary<string,int>();
             int matches=0,answers=0,undone=0,runs=int.TryParse(Option("-rounds"),out int asked)?Mathf.Max(1,asked):1;
-            profile.reduced=false;profile.shortEffects=true;profile.custom=null;profile.difficulty=1;
+            filmed.Clear();shownRev=null;int statusShots=0;
+            profile.reduced=false;profile.shortEffects=false;profile.custom=null;profile.difficulty=1;
             for(int run=0;run<4*runs;run++){
                 profile.home=run%db.decks.Length;profile.away=(run*5+3)%db.decks.Length;profile.first=run%2;
                 seedForTest=(uint)(70211+run*7919);
                 StartGame(-1,true);EndDeal();
                 Verify(Fresh&&page==Place.Arena&&Board.sides[0].hand.Length>=5,"a match of the new core");
+                Verify(replies==Replies.Auto,"a match starts on automatic replies");
+                // Every question is answered here, in one match of four only those that are no reply.
+                if(run==1){
+                    yield return Drawn;yield return Drawn;
+                    yield return Press("Đáp trả");Verify(replies==Replies.Always,"always asked");
+                    yield return Press("Đáp trả");Verify(replies==Replies.Never,"never asked");
+                    yield return Drawn;yield return Drawn;Snap("replies");
+                    Verify(Asks||packet.view.ask.kind!="respond","the switch leaves the open question alone");
+                    // Nobody has a monster yet, and something is still forbidden.
+                    var bans=Board.sides[0].bans;
+                    Board.sides[0].bans=new[]{new Mark{id=Board.sides[0].hand[0],text="Không được gọi đặc biệt"}};
+                    RebuildStatus(0);Pop(Overlay.Status);
+                    yield return Drawn;yield return Drawn;Snap("status-ban");
+                    Verify(activeRules.Count==1,"a ban shows without a monster");
+                    Board.sides[0].bans=bans;ClosePopup();yield return Drawn;
+                }else replies=Replies.Always;
                 // The old library calls these spells or traps. They fight as monsters now.
                 foreach(string code in new[]{"AH-02","Q9","RL29","PT8"})Verify(Engine.Kind(db.Id(code))=="monster","a monster again: "+code);
                 Verify(Array.TrueForAll(Board.sides[1].hand,x=>x==-1),"private hand");
                 while(!Board.Over){
                     Verify(Board.rev<4000,"finite game");
+                    yield return WatchScene();
                     wait=0;stage.CancelScene();
-                    if(!human){
+                    if(!human||SkippedReply>=0){
                         int before=Board.rev;
                         for(int k=0;k<600&&Board.rev==before;k++)yield return Drawn;
                         Verify(Board.rev>before,"the bot answers at rev "+before);
                         continue;
                     }
+                    Verify(replies!=Replies.Never||Board==keepAsk||packet.view.ask.kind!="respond","no reply is asked for");
                     if(showResult)break;
                     for(int k=0;k<600&&(!canPlay||stage.Busy);k++){stage.CancelScene();yield return Drawn;}
                     yield return Drawn;yield return Drawn;
                     var ask=packet.view.ask;
                     PrepareAsk();
                     string shape=ask.kind+(FreeTurn?"":faces.Count>0?"-tray":HandPicks?"-hand":"-table")+(ask.picked>0?"-more":"");
+                    if(statusShots<2&&FreeTurn){
+                        int own=Array.FindIndex(Board.sides[0].units,u=>u.marks?.Length>statusShots&&u.marks[0].id>=0);
+                        if(own>=0){
+                            RebuildStatus(0,own);FocusStatus(own);Pop(Overlay.Status);
+                            yield return Drawn;yield return Drawn;Snap("status-"+statusShots++);
+                            Verify(activeRules.Count>=Board.sides[0].units[own].marks.Length,"the panel names what acts on a monster");
+                            ClosePopup();yield return Drawn;
+                        }
+                    }
                     if(!seen.ContainsKey(shape)){
                         seen[shape]=0;
                         // The tray opens over a few frames.
@@ -70,6 +98,7 @@ namespace MemeDuel
                     }else Answer(n);
                     answers++;
                 }
+                yield return WatchScene();
                 matches++;
                 for(int k=0;k<900&&!showResult;k++)yield return Drawn;
                 yield return Drawn;Snap("result-"+run);
@@ -87,8 +116,54 @@ namespace MemeDuel
             foreach(var p in seen)Debug.Log("Audit • shape "+p.Key+" × "+p.Value);
             foreach(var p in pressed)Debug.Log("Audit • pressed "+p.Key+" × "+p.Value);
             Debug.Log("Audit • "+matches+" matches, "+answers+" answers, "+undone+" taken back");
+            Debug.Log("Audit • filmed "+string.Join(", ",filmed));
+            foreach(string kind in new[]{"attack","direct","summon","chain-2","chain-3","negated","fusion"})
+                Verify(filmed.Contains(kind)||runs<6,"never filmed: "+kind);
             foreach(string kind in new[]{"act","respond","target","slot"})
                 Verify(new List<string>(seen.Keys).Exists(s=>s.StartsWith(kind)),"never asked: "+kind);
+        }
+        readonly HashSet<string> filmed=new HashSet<string>();
+        Board shownRev;
+        // Each kind of scene plays to its end once, with a few frames kept. The rest is only checked.
+        IEnumerator WatchScene()
+        {
+            if(shownRev==Board)yield break;
+            shownRev=Board;
+            var links=Board.resolution;
+            foreach(var l in links){
+                Verify(l.outcome is "applied" or "negated" or "lost","every link of a film has ended: "+l.outcome);
+                Verify(l.cause==0||l.cause<=links.Length,"what stopped a link stands in the film");
+            }
+            Verify(links.Length==0||!Array.Exists(Board.cues,c=>c.kind=="attack"&&c.target>=7),"a blow lands on the table");
+            var names=new List<string>();
+            if(links.Length>1)names.Add("chain-"+links.Length);
+            if(Array.Exists(links,l=>l.outcome=="negated"))names.Add("negated");
+            foreach(var c in Board.cues){
+                if(c.kind=="attack")names.Add(c.target<0?"direct":"attack");
+                if(c.kind=="summon"||c.kind=="extra")names.Add(c.entry=="merge"?"fusion":c.entry=="ritual"?"ritual":c.entry=="fuse"?db.cards[c.id].style:c.paid.Length>0?"tribute":"summon");
+                if(c.kind is "break" or "exile" or "return" or "spell" or "trap" or "effect" or "turn")names.Add(c.kind);
+            }
+            string key=names.Find(n=>!filmed.Contains(n));
+            if(key==null)yield break;
+            foreach(string n in names)filmed.Add(n);
+            Verify(stage.Busy,"a scene for "+key);
+            if(links.Length>0)Verify(stage.ReplyCount==links.Length,"the stage shows every link of "+key);
+            float all=stage.Duration;
+            bool paused=links.Length<2;
+            for(int n=0,frame=0;stage.Busy&&frame<3000;frame++){
+                if(!paused&&stage.Resolving){
+                    // The menu stops a chain halfway, and it goes on from the same link.
+                    int at=stage.LinkNow;float beat=stage.BeatProgress;paused=true;
+                    Pop(Overlay.Pause);yield return new WaitForSecondsRealtime(.6f);
+                    Verify(stage.Resolving&&stage.LinkNow==at&&stage.BeatProgress-beat<.12f,"the chain waits for the menu");
+                    ClosePopup();
+                }
+                if(n<9&&frame%(links.Length>1?40:14)==5)Snap("film-"+key+"-"+n++);
+                yield return Drawn;
+            }
+            Verify(!stage.Busy,"the scene of "+key+" ends");
+            Debug.Log("Audit • film "+key+" "+all.ToString("0.00")+" s • "+string.Join(" | ",Array.ConvertAll(Board.cues,c=>c.kind+" "+c.text))+" • "+
+                string.Join(" ",Array.ConvertAll(links,l=>(l.link.id>=0?db.Name(l.link.id):"?")+"="+l.outcome+(l.cause>0?"<"+l.cause:""))));
         }
         Pick[] lastPicks;
         // Two copies of one card in the workshop are the same answer.

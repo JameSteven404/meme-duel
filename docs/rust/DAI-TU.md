@@ -1,6 +1,6 @@
 # Đại tu Meme Duel · Lộ trình và bàn giao
 
-Cập nhật 24/12/2026. Đọc [AGENTS.md](../../AGENTS.md) trước. Tệp này ghi việc đang đứng ở đâu để Claude hoặc Codex làm tiếp được mà không cần cuộc trò chuyện cũ.
+Cập nhật 25/12/2026. Đọc [AGENTS.md](../../AGENTS.md) trước. Tệp này ghi việc đang đứng ở đâu để Claude hoặc Codex làm tiếp được mà không cần cuộc trò chuyện cũ.
 
 Từ chuyên môn của đợt này, kèm cách dùng để ra lệnh cho agent: [REFRAME-DAI-TU.md](REFRAME-DAI-TU.md).
 
@@ -8,7 +8,7 @@ Từ chuyên môn của đợt này, kèm cách dùng để ra lệnh cho agent:
 
 | Việc | Bên giữ | Tệp |
 | --- | --- | --- |
-| Viết lõi luật mới theo [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7, luật ở [LUAT-DAC-TA.md](LUAT-DAC-TA.md). Xong bước 1–23: luật, 885 lá và 39 bộ ở định dạng mới (`node scripts/arena/effects.mjs`), cầu nối (`"rules":3`), ba mức bot, và Unity đánh được trọn ván bằng luật mới khi mở game với `-newRules` (chưa có phim, chưa lưu ván). Tiếp theo là bước 24. Lõi cũ chỉ nhận sửa lỗi sập | Claude | `arena/core/src/duel/`, `arena/core/src/bridge.rs`, `scripts/arena/effects.mjs`, `cs/Client/NewRules.cs`, `AskTray.cs`, `NewRulesAudit.cs` |
+| Viết lõi luật mới theo [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7, luật ở [LUAT-DAC-TA.md](LUAT-DAC-TA.md). Xong bước 1–26: luật, 885 lá và 39 bộ ở định dạng mới (`node scripts/arena/effects.mjs`), cầu nối (`"rules":3`), ba mức bot, và Unity đánh được trọn ván bằng luật mới khi mở game với `-newRules` (chưa lưu ván), kể cả đấu qua mạng LAN. Tiếp theo là bước 27. Lõi cũ chỉ nhận sửa lỗi sập | Claude | `arena/core/src/duel/`, `arena/core/src/bridge.rs`, `scripts/arena/effects.mjs`, `cs/Client/NewRules.cs`, `AskTray.cs`, `NewRulesAudit.cs` |
 | Hiệu ứng, bậc và hệ cho đợt meme đầu | chưa ai | `arena/data/memes.json` (ảnh đã có), `arena/data/meme-lists/` |
 
 ## Lộ trình

@@ -197,6 +197,7 @@ namespace MemeDuel
         {
             if(c.kind=="trap")return "Đáp trả khi đủ điều kiện";
             if(c.kind!="monster")return "HIỆU ỨNG";
+            if(Engine.NewRules)return c.text.Length>0?"HIỆU ỨNG":"Quái không có hiệu ứng";
             if(c.skill=="Plain")return "Quái không có hiệu ứng";
             return c.route=="Relay"||c.route=="Chase"||c.route=="Returnee"||c.style=="xyz"?
                 "HIỆU ỨNG":"Tự áp dụng";

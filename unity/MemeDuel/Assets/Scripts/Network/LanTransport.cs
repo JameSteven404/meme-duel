@@ -40,10 +40,10 @@ namespace MemeDuel
         [Serializable] internal sealed class Event
         {
             public string kind,error,invite,ip,code,home,away;
-            public int port,seat,round,first,ms,seconds,remainingMs,rev,winner;
+            public int port,seat,round,serial,first,ms,seconds,remainingMs,rev,winner;
             public int homeSkin,awaySkin,homeFamiliar,awayFamiliar;
             public bool resumed,fatal,homeReady,awayReady;
-            public Packet packet;
+            public NewPacket packet;
         }
 #pragma warning restore CS0649
 

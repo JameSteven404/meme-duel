@@ -2,7 +2,9 @@
 //! a message. Surrender is a room result, not a made-up move in the rules engine.
 use super::protocol::{preset, random, Command, Fault, Result, ResultAck, Style};
 use super::wire::STATE_LIMIT;
+use meme_duel_core::duel::{AskView, TAPE as RULES};
 use meme_duel_room::Room;
+use serde::de::IgnoredAny;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, value::RawValue, Value};
 
@@ -48,6 +50,8 @@ struct State<'a> {
     seat: usize,
     round: u32,
     first: u8,
+    /// Tăng một mỗi khi gói của ghế nhận đổi. Gửi lại gói cũ thì giữ số cũ.
+    serial: u32,
     home: &'a str,
     away: &'a str,
     home_ready: bool,
@@ -82,89 +86,93 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Packet {
-        state: Board,
+        rules: u32,
+        rev: u32,
         hint: i32,
-        source: Vec<i32>,
-        via: Vec<i32>,
+        state: Board,
     }
     #[derive(Deserialize)]
     struct Board {
-        actor: usize,
-        rev: u32,
+        actor: i32,
         winner: i32,
-        actions: Vec<serde::de::IgnoredAny>,
+        ask: Ask,
+        actions: Vec<IgnoredAny>,
         sides: [Cards; 2],
+    }
+    #[derive(Deserialize)]
+    struct Ask {
+        kind: String,
     }
     #[derive(Deserialize)]
     struct Cards {
         hand: Vec<i32>,
         extra: Vec<i32>,
-        units: [Slot; 7],
-        supports: [Slot; 5],
+        units: [Unit; 7],
+        supports: [Support; 5],
+        ground: Support,
     }
     #[derive(Deserialize)]
-    struct Slot {
+    struct Unit {
+        id: i32,
+        atk: i32,
+        def: i32,
+        level: i32,
+        hidden: bool,
+        negated: bool,
+        overlay: Vec<i32>,
+        counters: Vec<IgnoredAny>,
+        marks: Vec<IgnoredAny>,
+    }
+    #[derive(Deserialize)]
+    struct Support {
         id: i32,
         hidden: bool,
-        #[serde(default)]
-        exposed: bool,
-        #[serde(default)]
-        mods: Vec<serde::de::IgnoredAny>,
-        #[serde(default)]
-        spent: bool,
-        #[serde(default)]
-        pierce: bool,
+        negated: bool,
     }
     let p: Packet = serde_json::from_str(event.packet.get()).map_err(|_| Fault::Protocol)?;
-    let count = p.state.actions.len();
-    if p.source.len() != count
-        || p.via.len() != count
-        || p.state.actor > 1
-        || !(-2..=1).contains(&p.state.winner)
-        || (count > 0) != (p.state.actor == 1 && p.state.winner == -2)
-        || (count == 0 && p.hint != -1)
-        || (count != 0 && p.hint as usize >= count)
+    let (b, count) = (&p.state, p.state.actions.len());
+    let over = b.winner != -2;
+    let mine = b.actor == 1 && !over;
+    // Ghế đang được hỏi luôn có ít nhất một lựa chọn, ghế kia không bao giờ có.
+    if p.rules != RULES
+        || !(-1..=1).contains(&b.actor)
+        || !(-2..=1).contains(&b.winner)
+        || (b.actor == -1) != over
+        || (count > 0) != mine
+        || (b.ask.kind != if over { "" } else { "wait" }) != mine
+        || (if mine {
+            p.hint < 0 || p.hint as usize >= count
+        } else {
+            p.hint != -1
+        })
     {
         return Err(Fault::Protocol);
     }
-    for (seat, side) in p.state.sides.iter().enumerate() {
-        if side
-            .hand
-            .iter()
-            .chain(&side.extra)
-            .any(|&id| if seat == 1 { id < 0 } else { id != -1 })
+    for (seat, side) in b.sides.iter().enumerate() {
+        // Lá kín của mình thì biết mã, của người kia thì không bao giờ.
+        let wrong = |id: i32| if seat == 1 { id < 0 } else { id != -1 };
+        let leak = |u: &Unit| {
+            wrong(u.id)
+                || u.negated
+                || !(u.counters.is_empty() && u.marks.is_empty())
+                // Quái Xyz lật úp vẫn giữ nguyên liệu, và nguyên liệu là tin công khai.
+                || u.overlay.iter().any(|id| *id < 0)
+                || seat == 0 && (u.atk, u.def, u.level) != (0, 0, 0)
+        };
+        let back = side.supports.iter().chain([&side.ground]);
+        if side.hand.iter().chain(&side.extra).any(|id| wrong(*id))
+            || side.units.iter().any(|u| u.hidden && leak(u))
+            || back
+                .into_iter()
+                .any(|s| s.hidden && (wrong(s.id) || s.negated))
         {
             return Err(Fault::Protocol);
         }
-        for slot in &side.units {
-            if !slot.hidden {
-                continue;
-            }
-            let wrong_id = if seat == 1 {
-                slot.id < 0
-            } else {
-                slot.id != -1
-            };
-            if wrong_id || !slot.mods.is_empty() || slot.spent || slot.pierce {
-                return Err(Fault::Protocol);
-            }
-        }
-        for slot in &side.supports {
-            if slot.hidden
-                && (if seat == 1 || slot.exposed {
-                    slot.id < 0
-                } else {
-                    slot.id != -1
-                })
-            {
-                return Err(Fault::Protocol);
-            }
-        }
     }
-    Ok((p.state.winner != -2).then_some(ResultAck {
+    Ok(over.then_some(ResultAck {
         round: event.round,
-        rev: p.state.rev,
-        winner: p.state.winner,
+        rev: p.rev,
+        winner: b.winner,
     }))
 }
 
@@ -173,7 +181,11 @@ pub(crate) struct Duel {
     current: Snapshot,
     round: u32,
     first: u8,
-    rev: u32,
+    /// Số câu mỗi ghế đã trả lời, và số lần gói của ghế đó đã đổi nội dung trong hiệp này.
+    revs: [u32; 2],
+    serials: [u32; 2],
+    /// Thứ gần nhất đã gửi cho mỗi ghế: hiệp, số thứ tự gói, ai đã xin tái đấu.
+    told: [Option<(u32, u32, [bool; 2])>; 2],
     decks: [String; 2],
     styles: [Style; 2],
     ready: [Option<String>; 2],
@@ -194,7 +206,7 @@ fn confirmation_requires_the_current_final_result_once() {
         winner: 1,
     };
     assert_eq!(verify_guest(&table.event(1, false).unwrap()), Ok(None));
-    assert!(!table.acknowledge(expected).unwrap());
+    assert_eq!(table.acknowledge(expected), Ok(None));
     table
         .apply(0, Command::Surrender { round: 1, rev: 0 })
         .unwrap();
@@ -217,14 +229,14 @@ fn confirmation_requires_the_current_final_result_once() {
             ..expected
         },
     ] {
-        assert!(!table.acknowledge(wrong).unwrap());
+        assert_eq!(table.acknowledge(wrong), Ok(None));
     }
     for resumed in [false, true] {
         let ack = verify_guest(&table.event(1, resumed).unwrap())
             .unwrap()
             .unwrap();
         assert_eq!(ack, expected);
-        assert_eq!(table.acknowledge(ack), Ok(!resumed));
+        assert_eq!(table.acknowledge(ack), Ok((!resumed).then_some(ack)));
     }
     for seat in [0, 1] {
         table
@@ -240,52 +252,12 @@ fn confirmation_requires_the_current_final_result_once() {
     table
         .apply(0, Command::Surrender { round: 2, rev: 0 })
         .unwrap();
-    assert!(!table.acknowledge(expected).unwrap());
-    assert!(table
-        .acknowledge(ResultAck {
-            round: 2,
-            ..expected
-        })
-        .unwrap());
-}
-
-#[cfg(test)]
-#[test]
-fn surrender_after_a_completed_chain_never_replays_its_resolution() {
-    let reel: Value = serde_json::from_str(include_str!("../../data/showcase.json")).unwrap();
-    let chain = reel["clips"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|c| c["key"] == "chain")
-        .unwrap();
-    let tape: meme_duel_core::Replay = serde_json::from_value(chain["tape"].clone()).unwrap();
-    let decks = tape.decks.each_ref().map(|d| d.id.clone());
-    let mut table = Duel::start(decks, tape.first as u8, [Style::default(); 2]).unwrap();
-    let rev = tape.moves.len() as u32;
-    let saved = serde_json::to_string(&tape).unwrap();
-    table.rev = rev;
-    table.current = ask(&mut table.room, json!({"op":"sync", "tape":saved})).unwrap();
-    for packet in &table.current.packets {
-        let prior: Value = serde_json::from_str(packet.get()).unwrap();
-        assert_eq!(prior["state"]["resolution"].as_array().unwrap().len(), 4);
-    }
-    table
-        .apply(0, Command::Surrender { round: 1, rev })
-        .unwrap();
-    assert_eq!(table.current.tape, saved);
-    for seat in 0..2 {
-        for resumed in [false, true] {
-            let event: Value =
-                serde_json::from_slice(&table.event(seat, resumed).unwrap()).unwrap();
-            let state = &event["packet"]["state"];
-            assert_eq!(state["rev"], rev);
-            assert_eq!(state["reason"], "Đầu hàng");
-            for key in ["actions", "chain", "resolution", "cues"] {
-                assert_eq!(state[key], json!([]));
-            }
-        }
-    }
+    assert_eq!(table.acknowledge(expected), Ok(None));
+    let second = ResultAck {
+        round: 2,
+        ..expected
+    };
+    assert_eq!(table.acknowledge(second), Ok(Some(second)));
 }
 
 impl Duel {
@@ -298,7 +270,7 @@ impl Duel {
         let current = ask(
             &mut room,
             json!({
-                "op":"start","home":decks[0],"away":decks[1],
+                "op":"start","rules":RULES,"home":decks[0],"away":decks[1],
                 "first":first,"seed":format!("{seed:016x}")
             }),
         )?;
@@ -307,25 +279,28 @@ impl Duel {
             current,
             round,
             first,
-            rev: 0,
+            revs: [0; 2],
+            serials: [0; 2],
+            told: [None; 2],
             decks,
             styles,
             ready: [None, None],
             acknowledged: false,
         })
     }
-    pub(crate) fn acknowledge(&mut self, ack: ResultAck) -> Result<bool> {
-        if self.acknowledged || !self.current.over || ack.round != self.round || ack.rev != self.rev
+    /// Khách đã đọc kết quả thật của hiệp này, kể cả hoà. Mỗi hiệp báo một lần, theo số câu của chủ phòng.
+    pub(crate) fn acknowledge(&mut self, ack: ResultAck) -> Result<Option<ResultAck>> {
+        if self.acknowledged
+            || !self.current.over
+            || verify_guest(&self.event(1, false)?)? != Some(ack)
         {
-            return Ok(false);
-        }
-        // A surrender keeps the revision of the last ongoing state. Compare
-        // with the actual guest result, including a possible draw, once per round.
-        if verify_guest(&self.event(1, false)?)? != Some(ack) {
-            return Ok(false);
+            return Ok(None);
         }
         self.acknowledged = true;
-        Ok(true)
+        Ok(Some(ResultAck {
+            rev: self.revs[0],
+            ..ack
+        }))
     }
     pub(crate) fn event(&self, seat: usize, resumed: bool) -> Result<Vec<u8>> {
         serde_json::to_vec(&State {
@@ -333,6 +308,7 @@ impl Duel {
             seat,
             round: self.round,
             first: self.first,
+            serial: self.serials[seat],
             home: &self.decks[0],
             away: &self.decks[1],
             home_ready: self.ready[0].is_some(),
@@ -346,11 +322,33 @@ impl Duel {
         })
         .map_err(|_| Fault::Internal)
     }
-    fn check(&self, round: u32, rev: u32) -> Result<()> {
+    /// Có gì mới cho ghế này không. Ghế không được hỏi mà nhận thêm gói là đã biết đối thủ vừa chọn mấy lần.
+    pub(crate) fn news(&mut self, seat: usize) -> bool {
+        let ready = self.ready.each_ref().map(Option::is_some);
+        let now = Some((self.round, self.serials[seat], ready));
+        std::mem::replace(&mut self.told[seat], now) != now
+    }
+    fn show(&mut self, next: Snapshot) -> Result<()> {
+        #[derive(Deserialize)]
+        struct Head {
+            rev: u32,
+        }
+        for seat in 0..2 {
+            let packet = next.packets[seat].get();
+            if packet != self.current.packets[seat].get() {
+                self.serials[seat] += 1;
+            }
+            let head: Head = serde_json::from_str(packet).map_err(|_| Fault::Internal)?;
+            self.revs[seat] = head.rev;
+        }
+        self.current = next;
+        Ok(())
+    }
+    fn check(&self, seat: usize, round: u32, rev: u32) -> Result<()> {
         if round != self.round {
             return Err(Fault::Round);
         }
-        if rev != self.rev {
+        if rev != self.revs[seat] {
             return Err(Fault::Rev);
         }
         if self.current.over {
@@ -358,37 +356,43 @@ impl Duel {
         }
         Ok(())
     }
+    /// Xin thua không phải một câu trả lời, nên không vào băng. Sự kiện giữ nguyên để phim không chiếu lại.
     fn finish(&mut self, winner: usize) -> Result<()> {
-        for packet in &mut self.current.packets {
-            let mut value: Value =
-                serde_json::from_str(packet.get()).map_err(|_| Fault::Internal)?;
-            value["state"]["winner"] = json!(winner);
-            value["state"]["reason"] = json!("Đầu hàng");
-            for name in ["actions", "chain", "resolution", "cues"] {
-                value["state"][name] = json!([]);
-            }
+        let packets = self.current.packets.each_ref().map(|packet| {
+            let mut value: Value = serde_json::from_str(packet.get()).ok()?;
+            let state = &mut value["state"];
+            state["winner"] = json!(winner);
+            state["reason"] = json!("surrender");
+            state["actor"] = json!(-1);
+            state["ask"] = json!(AskView::default());
+            state["actions"] = json!([]);
+            state["chain"] = json!([]);
             value["hint"] = json!(-1);
-            value["source"] = json!([]);
-            value["via"] = json!([]);
-            *packet = serde_json::value::to_raw_value(&value).map_err(|_| Fault::Internal)?;
-        }
-        self.current.over = true;
-        Ok(())
+            serde_json::value::to_raw_value(&value).ok()
+        });
+        let [Some(home), Some(away)] = packets else {
+            return Err(Fault::Internal);
+        };
+        self.show(Snapshot {
+            tape: self.current.tape.clone(),
+            packets: [home, away],
+            over: true,
+        })
     }
     pub(crate) fn apply(&mut self, seat: usize, command: Command) -> Result<()> {
         match command {
             Command::Play { round, rev, index } => {
-                self.check(round, rev)?;
-                self.current = ask(
+                self.check(seat, round, rev)?;
+                let next = ask(
                     &mut self.room,
                     json!({
                         "op":"play","tape":self.current.tape,"seat":seat,"rev":rev,"index":index
                     }),
                 )?;
-                self.rev += 1;
+                self.show(next)?;
             }
             Command::Surrender { round, rev } => {
-                self.check(round, rev)?;
+                self.check(seat, round, rev)?;
                 self.finish(1 - seat)?;
             }
             Command::Rematch { round, deck } => {

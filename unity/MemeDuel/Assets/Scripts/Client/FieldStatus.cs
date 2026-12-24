@@ -42,18 +42,29 @@ namespace MemeDuel
         void FocusStatus(int location)
         {
             statusIndex=location;statusPage=0;activeRules.Clear();
-            if(location<0)return;
+            void Bans()
+            {
+                if(Fresh)foreach(var ban in Board.sides[statusSeat].bans)
+                    activeRules.Add((ban.id,ban.id<0?ban.text:db.Name(ban.id),ban.id<0?"":ban.text,Rose));
+            }
+            if(location<0){Bans();return;}
             var u=Board.sides[statusSeat].units[location];
             if(!PublicUnit(u))return;
             var card=db.cards[u.id];
             void State(string name,string detail,Color tone)=>activeRules.Add((-1,name,detail,tone));
-            if(u.muted)State("Hiệu ứng bị vô hiệu","KHÓA",Rose);
+            if(Fresh){
+                // The new core names every effect in words, with the card it comes from.
+                foreach(var mark in u.marks)activeRules.Add((mark.id,mark.id<0?mark.text:db.Name(mark.id),mark.id<0?"Đã giải xong":mark.text,Mint));
+                if(u.used&&Board.active==statusSeat)State("Đã đánh trong lượt này","ĐÃ ĐÁNH",Sun);
+                Bans();
+            }
+            if(u.muted&&!Fresh)State("Hiệu ứng bị vô hiệu","KHÓA",Rose);
             if(u.frozen)State("Không thể tấn công","GIỮ",Rose);
             if(u.pierce)State("Đánh quái thủ vẫn gây sát thương chênh lệch.","Xuyên thủ",Mint);
             if(u.shield)State("Chặn lần bị phá kế tiếp, vẫn nhận sát thương.","KHIÊN",Sky);
-            if(!u.muted&&card.skill=="Guard")State("Chỉ được tấn công quái bảo vệ.","",Sun);
+            if(!Fresh&&!u.muted&&card.skill=="Guard")State("Chỉ được tấn công quái bảo vệ.","",Sun);
             if(u.spent)State("Đã dùng hiệu ứng","Xyz",Sun);
-            if(u.used&&Board.active==statusSeat)State("Đã hết lần tấn công","ĐÃ ĐÁNH",Sun);
+            if(!Fresh&&u.used&&Board.active==statusSeat)State("Đã hết lần tấn công","ĐÃ ĐÁNH",Sun);
             if(u.mods!=null)foreach(var mod in u.mods){
                 // All attribution and math come from Rust. Never infer a buff
                 // by comparing the names or tags on two different prints.
@@ -88,7 +99,9 @@ namespace MemeDuel
             if(side.locked)Text(R(1090,159,321,51),"Bẫy đang bị khóa",17,Rose,Face.Bold,TextAnchor.MiddleRight,true,13);
             else Right(R(1090,159,321,51),side.lp+" LP",21,tone,Face.Bold,14);
             if(statusUnits.Count==0){
-                Mid(R(230,409,1140,65),"Chưa có quái ngửa ở phía này.",26,Pale,Face.Bold,16);
+                Mid(R(230,activeRules.Count>0?300:409,1140,65),"Chưa có quái ngửa ở phía này.",26,Pale,Face.Bold,16);
+                if(activeRules.Count>0)StatusRules(tone);
+                if(overlay!=Overlay.Status)return;
             }else{
                 for(int n=0;n<statusUnits.Count;n++){
                     int slot=statusUnits[n],id=side.units[slot].id;
@@ -121,6 +134,10 @@ namespace MemeDuel
             Text(R(973,315,434,51),StatText(card.atk,card.def,link),20,Pale,Face.Bold);
             Text(R(755,370,214,52),"Hiện tại",17,tone,Face.Bold,TextAnchor.MiddleLeft,false,13);
             Text(R(973,370,434,52),StatText(u.atk,u.def,link),22,Ivory,Face.Bold);
+            StatusRules(tone);
+        }
+        void StatusRules(Color tone)
+        {
             Box(R(615,449,792,1),Thin);
             Text(R(617,456,577,45),"Giới hạn và hiệu ứng",17,tone,Face.Bold,TextAnchor.MiddleLeft,false,13);
             int pages=Math.Max(1,(activeRules.Count+3)/4);

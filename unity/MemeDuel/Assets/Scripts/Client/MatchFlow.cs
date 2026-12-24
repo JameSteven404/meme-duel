@@ -89,7 +89,7 @@ namespace MemeDuel
             FinishMoveSave();
             needsSave=false;ClearSaveIssue();
             trainingNotice=null;isReview=playback;showResult=savedAtEnd=replayFrozen=recordedAtEnd=false;rate=1;lastShotTurn=-1;
-            packet=initial;raisedIndex=-1;eventsSeen=stepLog=0;taken.Clear();
+            packet=initial;raisedIndex=-1;stepLog=0;taken.Clear();replies=Replies.Auto;ForgetScenes();
             stage.CancelScene();
             Change(Place.Arena);
             Apply();
@@ -185,8 +185,6 @@ namespace MemeDuel
         void BeginHistory(Board first)
         {
             history.Clear();logFocus=chainFocus=-1;
-            // A resumed first packet can already be several moves into a new round.
-            if(NetworkMatch)NoteRoomGap(0,first);
             Record(first);
         }
         void Record(Board state)
@@ -210,14 +208,23 @@ namespace MemeDuel
             if(state.resolution?.Length>0)
                 AddHistory(state.resolution.Length>1?"Đã giải chuỗi":"Đã xử lý 1 mắt xích",ChainEvent,state.turn,resolution:state.resolution);
         }
-        void Observe(Packet next,Move? command)
+        // Without its film, a step only puts the new table in place.
+        void Observe(Packet next,Move? command,bool film=true)
         {
             var prev=Board;
             packet=next;raisedIndex=-1;
-            if(Fresh)Board.cues=NewCues();
+            int told=eventsSeen;
+            if(Fresh)TellEvents();
+            if(!film){
+                // Giving up adds no event. Whatever is told now got lost with the connection, and still belongs in the log.
+                if(NetworkMatch&&RoomSurrender(Board)&&told>=eventsSeen){Board.resolution=Array.Empty<ResolvedLink>();Board.cues=Array.Empty<Cue>();}
+                stage.CancelScene();stage.ResetCompanions();stage.State(Board);GUIReset();Record(Board);wait=.18f;
+                return;
+            }
             bool focus=(isReview||!profile.shortEffects) && (lastShotTurn!=Board.turn||!Array.Exists(Board.cues,c=>c.entry=="pendulum"));
-            if(Fresh){stage.CancelScene();stage.State(Board);}
-            else stage.Play(prev,Board,command,focus,isReview);
+            // Every packet of the new core follows the one on screen, but its number counts only our answers.
+            stage.NothingMissed=Fresh;
+            stage.Play(prev,Board,command,focus,isReview);
             if(stage.PlannedSpotlight)lastShotTurn=Board.turn;
             GUIReset();
             Record(Board);
@@ -272,7 +279,8 @@ namespace MemeDuel
                     for(int k=0;k<2;k++)stage.pets[k].React(Board.winner<0?"tap":Board.winner==k?"win":"lose");
                     audioBus.Cue(DuelAudio.ResultCue(Board.winner));
                 }
-            }else if(!NetworkMatch&&Board.actor==1)Observe(BotMove(),null);
+            }else if(SkippedReply>=0){wait=.15f;Answer(SkippedReply);}
+            else if(!NetworkMatch&&Board.actor==1)Observe(BotMove(),null);
         }
         bool Ongoing(string file)=>OngoingMatch(file)!=null;
         MatchFile OngoingMatch(string file)

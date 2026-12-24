@@ -36,6 +36,8 @@ pub struct AskView {
     pub min: u8,
     pub max: u8,
     pub picked: u8,
+    /// Được chen vì đối thủ muốn rời chặng, không phải vì vừa có chuyện gì xảy ra.
+    pub closing: bool,
 }
 /// Một lá và chỗ nó đứng. Không có lá thì `zone` rỗng.
 #[derive(Clone, PartialEq, Debug, Serialize)]
@@ -120,6 +122,14 @@ pub struct UnitView {
     pub attacks: u8,
     pub overlay: Vec<i32>,
     pub counters: Vec<Counter>,
+    /// Những gì đang tác động lên quái ngửa này.
+    pub marks: Vec<Mark>,
+}
+/// `id`: lá đang gây ra, hoặc -1 khi hiệu ứng đã giải xong và lá đó không còn liên quan.
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct Mark {
+    pub id: i32,
+    pub text: String,
 }
 #[derive(Clone, PartialEq, Debug, Serialize)]
 pub struct SupportView {
@@ -144,6 +154,8 @@ pub struct SideView {
     pub units: Vec<UnitView>,
     pub supports: Vec<SupportView>,
     pub ground: SupportView,
+    /// Những gì người này đang không được làm.
+    pub bans: Vec<Mark>,
 }
 
 /// Tên của một nhánh không mang dữ liệu, đúng chữ đã khai trong serde.
@@ -222,6 +234,7 @@ impl Eye<'_> {
                 .map(|m| i32::from(self.s.c(m).print))
                 .collect(),
             counters: self.counters(u),
+            marks: if c.up { self.s.marks(u) } else { vec![] },
         }
     }
     fn support(&self, u: Option<Uid>) -> SupportView {
@@ -255,6 +268,7 @@ impl Eye<'_> {
             attacks: 0,
             overlay: vec![],
             counters: vec![],
+            marks: vec![],
         };
         SideView {
             lp: p.lp,
@@ -269,6 +283,7 @@ impl Eye<'_> {
                 .collect(),
             supports: (0..5).map(|k| self.support(on(Zone::Support, k))).collect(),
             ground: self.support(on(Zone::Ground, 0)),
+            bans: self.s.bans(seat),
         }
     }
     fn act(&self, p: &Prompt, o: &Opt) -> ActView {
@@ -359,7 +374,7 @@ impl Eye<'_> {
                 Fact::Summoned(how) => word(how),
                 Fact::Enter(to) => word(to),
                 Fact::Fight(at) => word(at),
-                Fact::Resolved { ok: false, .. } => "failed".into(),
+                Fact::Resolved { end, .. } => word(end),
                 _ => why.map_or(String::new(), |w| word(&w)),
             },
             n: v,
@@ -417,6 +432,7 @@ impl Duel {
                     min: p.min,
                     max: p.max,
                     picked: p.picked,
+                    closing: s.win == Win::Closing && s.chain.is_empty(),
                 },
                 None => AskView {
                     kind: if self.ask.is_some() {

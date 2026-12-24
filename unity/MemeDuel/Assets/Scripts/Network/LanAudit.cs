@@ -24,91 +24,77 @@ namespace MemeDuel
             Verify(OwnerLabel(view.active)==(owner==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ"),
                 "LAN turn label follows the owner, including while responding");
         }
+        // The newest packet on screen, as it came. The checks below change copies of it, never the room.
+        NewPacket lanPacket;
+        (int round,int serial) lanSeen;
+        NewPacket RoomProbe()
+        {
+            var copy=JsonUtility.FromJson<NewPacket>(JsonUtility.ToJson(lanPacket));
+            var b=copy.state;
+            b.winner=-2;b.actor=1-roomSeat;copy.hint=-1;
+            b.actions=Array.Empty<Pick>();b.chain=Array.Empty<Link>();b.events=Array.Empty<Happening>();
+            return copy;
+        }
         void CheckShortRoomTurns()
         {
             // A shuffled deck can win before turn three. Exercise both handoffs
-            // on a separate projection without advancing the room or offline game.
-            var raw=new Board{
-                sides=roomSeat==0?Board.sides:new[]{Board.sides[1],Board.sides[0]},
-                actions=Array.Empty<Move>(),chain=Array.Empty<ChainLink>(),cues=Array.Empty<Cue>()
-            };
-            var probe=new Packet{state=raw,hint=-1,source=Array.Empty<int>(),via=Array.Empty<int>()};
+            // on a separate packet without advancing the room or offline game.
             for(int n=0;n<3;n++){
-                raw.turn=n+1;
-                raw.active=raw.actor=n%2;
+                var probe=RoomProbe();
+                var b=probe.state;
+                b.turn=n+1;b.active=b.actor=n%2;
+                if(b.actor==roomSeat){b.actions=new[]{new Pick{act="go",stage="end"}};probe.hint=0;}
                 int expected=n%2==roomSeat?0:1;
                 CheckTurnOwner(RoomPerspective.ForTable(probe,roomSeat).state,expected,expected);
             }
         }
-        void CheckRoomResolution()
+        void CheckRoomSeats()
         {
-            // A full chain is not guaranteed in a shuffled duel. Project a set Ritual
-            // spell, a set counter and a hand response without touching either player.
-            var raw=new Board{
-                sides=roomSeat==0?Board.sides:new[]{Board.sides[1],Board.sides[0]},
-                actions=Array.Empty<Move>(),chain=Array.Empty<ChainLink>(),cues=Array.Empty<Cue>(),winner=-2
+            // Both players sit at the bottom of their own screen. A shuffled duel may never fill the shared
+            // places, so put one chain on a copy and look at it from this seat.
+            var probe=RoomProbe();
+            probe.state.chain=new[]{
+                new Link{seat=0,side=0,zone="support",slot=1,id=5,state="waiting",targets=new[]{
+                    new Spot{side=1,zone="monster",slot=5,id=7},new Spot{side=1,zone="monster",slot=3,id=-1}}},
+                new Link{seat=1,side=1,zone="hand",slot=-1,id=6,state="waiting",targets=Array.Empty<Spot>()}
             };
-            var probe=new Packet{state=raw,hint=-1,source=Array.Empty<int>(),via=Array.Empty<int>()};
-            Board Project()=>RoomPerspective.ForTable(probe,roomSeat).state;
-            void Reject(string reason)
+            string before=JsonUtility.ToJson(probe);
+            var table=RoomPerspective.ForTable(probe,roomSeat);
+            Verify(before==JsonUtility.ToJson(probe),"LAN packet stays as it came");
+            bool home=roomSeat==0;
+            var first=table.view.chain[0];var second=table.view.chain[1];
+            Verify(first.seat==roomSeat&&first.side==roomSeat&&first.slot==(home?1:3)&&second.seat==1-roomSeat&&
+                second.side==1-roomSeat&&second.slot==-1,"LAN links belong to the right player");
+            Verify(first.targets[0].side==1-roomSeat&&first.targets[0].slot==(home?5:6)&&
+                first.targets[1].side==1-roomSeat&&first.targets[1].slot==(home?1:3)&&first.targets[1].id==-1,
+                "LAN targets keep their place, also in the two shared ones");
+            void Reject(string reason,Action<NewPacket> change,int seat)
             {
-                try{Project();}
+                var bad=RoomProbe();
+                change(bad);
+                try{RoomPerspective.ForTable(bad,seat);}
                 catch(InvalidDataException){return;}
                 throw new InvalidOperationException("LAN accepted "+reason);
             }
-            var ritual=new ChainLink{side=0,verb="ritual",id=db.Id("PK13"),from=1,to=4,target=0};
-            var counter=new ChainLink{side=1,verb="trigger",id=db.Id("PK14"),from=4,to=-1,target=-1};
-            var hand=new ChainLink{side=0,verb="hand",id=db.Id("AH-02"),from=-1,to=-1,target=-1};
-            raw.chain=new[]{ritual,counter,hand};
-            var pending=Project();
-            Verify(pending.resolution==null,"LAN pending chain has no result");
-            raw.chain=Array.Empty<ChainLink>();
-            var settled=raw.resolution=new[]{
-                new ResolvedLink{link=ritual,outcome="applied"},
-                new ResolvedLink{link=counter,outcome="negated",cause=3},
-                new ResolvedLink{link=hand,outcome="applied"}
-            };
-            var shown=Project().resolution;
-            Verify(shown?.Length==3&&!ReferenceEquals(shown,settled)&&settled[0].link.Equals(ritual)
-                &&settled[1].link.Equals(counter)&&settled[2].link.Equals(hand),"LAN immutable resolved links");
-            for(int i=0;i<3;i++)
-                Verify(shown[i].link.Equals(pending.chain[i])&&shown[i].outcome==settled[i].outcome
-                    &&shown[i].cause==settled[i].cause,"LAN matching live and completed links");
-            Verify(shown[0].link.side==roomSeat&&shown[0].link.target==roomSeat
-                &&shown[0].link.from==(roomSeat==0?1:3)&&shown[0].link.to==(roomSeat==0?4:0)
-                &&shown[1].link.side==1-roomSeat&&shown[1].link.from==(roomSeat==0?4:0)
-                &&shown[1].cause==3&&shown[2].link.from==-1&&shown[2].link.target==-1,"LAN ritual and hidden hand response");
-            settled[0]=new ResolvedLink{link=new ChainLink{side=0,id=db.Id("AH-E1"),verb="attack",from=5,to=1,target=1},
-                outcome="lost",cause=3};
-            var lost=Project().resolution[0];
-            Verify(lost.cause==3&&lost.link.from==(roomSeat==0?5:6)&&lost.link.to==(roomSeat==0?1:3)
-                &&lost.link.target==1-roomSeat,"LAN lost target keeps public coordinates and nonadjacent cause");
-            // Clean can lose the target that left its own slot to respond, even
-            // though the third link subsequently negates that response.
-            settled[0]=new ResolvedLink{link=new ChainLink{side=0,id=db.Id("CS17"),verb="cast",from=-1,to=3,target=1},
-                outcome="lost",cause=2};
-            settled[1].link.id=db.Id("TN15");settled[1].link.from=3;
-            settled[2].link=new ChainLink{side=0,id=db.Id("CP20"),verb="trigger",from=0,to=-1,target=-1};
-            var paid=Project().resolution;
-            Verify(paid[0].cause==2&&paid[1].cause==3&&paid[0].link.to==paid[1].link.from
-                &&paid[0].link.to==(roomSeat==0?3:1),"LAN lost target can point to a negated response");
-            settled[0].cause=1;Reject("self-referential cause");
-            settled[0].cause=4;Reject("out-of-range cause");
-            settled[2].link=hand;
-            settled[0]=new ResolvedLink{link=new ChainLink{side=0,id=db.Id("CS12"),verb="cast",from=-1,to=-1,target=-1},
-                outcome="ended"};
-            Verify(Project().resolution[0].link.to==-1,"LAN concealed discard");
-            settled[0].link.to=2;settled[0].link.target=0;Reject("private discard index");
-            settled[0].link.to=-1;settled[0].link.target=-1;
-            settled[2].link.from=1;Reject("private hand response index");
-            settled[2].link=hand;settled[0].outcome="unknown";Reject("unknown outcome");
+            Reject("the other seat's packet",_=>{},1-roomSeat);
+            Reject("a rival card in hand",p=>p.state.sides[1-roomSeat].hand=new[]{3},roomSeat);
+            Reject("a rival extra card",p=>p.state.sides[1-roomSeat].extra=new[]{3},roomSeat);
+            Reject("a face-down rival monster by name",p=>{
+                ref var u=ref p.state.sides[1-roomSeat].units[2];u.id=3;u.hidden=true;},roomSeat);
+            Reject("a face-down rival support by name",p=>{
+                ref var u=ref p.state.sides[1-roomSeat].supports[2];u.id=3;u.hidden=true;},roomSeat);
+            Reject("the rival's choices",p=>p.state.actions=new[]{new Pick{act="go",stage="end"}},roomSeat);
+            Reject("older rules",p=>p.rules=2,roomSeat);
         }
         void CheckRoomFrame(LanTransport.Event e,string digest)
         {
             if(scenario!="lan")return;
             if(e.resumed)lanResumed++;
+            lanPacket=e.packet;
             var b=e.packet.state;
-            Verify(roomRound==e.round&&Board.rev==b.rev&&roomCheck.EndsWith(PublicPosition.Short(digest),StringComparison.Ordinal),
+            bool settled=PublicPosition.Settled(e),over=b.winner!=-2;
+            Verify(roomRound==e.round&&roomSerial==e.serial&&Board.rev==e.packet.rev&&
+                (!settled||roomCheck.EndsWith(PublicPosition.Short(digest),StringComparison.Ordinal)),
                 "room comparison refers to the displayed frame");
             Verify(stage.FieldSkin(0)==(e.seat==0?e.homeSkin:e.awaySkin)&&
                 stage.FieldSkin(1)==(e.seat==0?e.awaySkin:e.homeSkin),"LAN halves follow each seat, including on reconnect");
@@ -118,38 +104,27 @@ namespace MemeDuel
             ConfirmSeat(1,e.seat==0?e.awaySkin:e.homeSkin,e.seat==0?e.awayFamiliar:e.homeFamiliar);
             int owner=e.first^((b.turn-1)&1);
             Verify(b.turn>=1&&Board.turn==b.turn&&b.active==owner,"LAN opening seat alternates each turn");
-            CheckTurnOwner(Board,owner==e.seat?0:1,b.actor==e.seat?0:1);
-            bool localDecision=!b.Over&&b.actor==e.seat;
+            CheckTurnOwner(Board,owner==e.seat?0:1,over?-1:b.actor==e.seat?0:1);
+            bool localDecision=!over&&b.actor==e.seat;
             Verify((Board.actions.Length>0)==localDecision&&human==(localDecision&&RoomInput),
                 "LAN only the decision seat receives controls");
-            if(RoomSurrender(b))
-                Verify((b.resolution?.Length??0)==0&&(Board.resolution?.Length??0)==0,
+            if(RoomSurrender(Board))
+                Verify((Board.resolution?.Length??0)==0&&Board.chain.Length==0,
                     "LAN surrender cannot replay the last resolved chain");
-            if(b.resolution?.Length>0){
-                Verify(Board.chain.Length==0&&Board.resolution?.Length==b.resolution.Length,
-                    "LAN completed chain replaces the response window");
-                for(int i=0;i<b.resolution.Length;i++){
-                    var raw=b.resolution[i];var shown=Board.resolution[i];
-                    Verify(shown.link.id==raw.link.id&&shown.link.side==(raw.link.side^roomSeat)
-                        &&shown.link.target==(raw.link.target<0?-1:raw.link.target^roomSeat)
-                        &&shown.outcome==raw.outcome&&shown.cause==raw.cause,"LAN completed chain keeps activation order");
-                }
+            if(!over){
+                Verify(Board.chain.Length==b.chain.Length,"LAN every open link is on screen");
+                for(int i=0;i<b.chain.Length;i++)
+                    Verify(Board.chain[i].side==(b.chain[i].seat^roomSeat),"LAN links keep their owner and order");
             }
-            if(!b.Over){
-                int links=Board.chain.Length;
-                Verify(Board.actor==(links==0?Board.active:1-Board.chain[links-1].side),
-                    "LAN priority belongs to the other side after a chain link");
-                if(links>0&&localDecision)
-                    Verify(Verb("pass")>=0&&(Verb("trigger")>=0||Verb("hand")>=0),"LAN legal response and pass");
-            }
-            string line=FormattableString.Invariant($"{e.round} {b.rev} {digest}");
-            if(lanTrace.Count==0||lanTrace[lanTrace.Count-1]!=line){
-                lanTrace.Add(line);
-                if(e.round!=1)return;
-                if(lanLastTurn>0&&b.turn==lanLastTurn+1)lanTurnChanges++;
-                lanLastTurn=b.turn;
-                if(localDecision&&Board.active==1)lanAwayReplies++;
-            }
+            // The same number again only brings a vote or answers a request to sync.
+            if(lanSeen==(e.round,e.serial))return;
+            lanSeen=(e.round,e.serial);
+            // Where this seat is asked and nothing is halfway, and at a natural end, the other one looks at the same table.
+            lanTrace.Add(digest+((localDecision||over)&&settled?" 1":" 0"));
+            if(e.round!=1)return;
+            if(lanLastTurn>0&&b.turn==lanLastTurn+1)lanTurnChanges++;
+            lanLastTurn=b.turn;
+            if(localDecision&&Board.active==1)lanAwayReplies++;
         }
         IEnumerator NetworkWait(Func<bool> ready,string label,float limit=40)
         {
@@ -158,7 +133,10 @@ namespace MemeDuel
                 yield return Drawn;
                 if(ready())yield break;
                 if((page!=Place.Home&&!recovering&&lan==null&&roomProblem!=null)||Time.realtimeSinceStartup-start>limit)
-                    throw new InvalidOperationException("Room test • "+label+" • "+(roomProblem??"time limit"));
+                    throw new InvalidOperationException("Room test • "+label+" • "+(roomProblem??"time limit")+
+                        (Board==null||packet?.view==null?"":" • turn "+Board.turn+" "+Board.phase+", seat "+Board.actor+" is asked "+packet.view.ask.kind+
+                        ", rev "+Board.rev+" serial "+roomSerial+", sent "+roomOrder+", queued "+frames.Count+", busy "+stage.Busy+", "+overlay+
+                        ", waits "+wait+", skips "+SkippedReply+", dealing "+dealing));
             }
         }
         static string ReadInvite(string path)
@@ -415,11 +393,22 @@ namespace MemeDuel
             if(dealing)EndDeal();
             if(stage.Busy)stage.CancelScene();
             string waiting=Path.Combine(root,"guest","menu.waiting");
-            string sent=Path.Combine(root,"moves.sent-");
+            string sent=Path.Combine(root,"moves.sent");
             string finished=Path.Combine(root,"guest","menu.checked");
+            // The screens pass empty questions by themselves. A card that can answer the draw or standby phase is a real one.
+            yield return NetworkWait(()=>{
+                if(stage.Busy)stage.CancelScene();
+                if(frames.Count==0&&!orderSent&&Board.phase=="main"&&(host?FreeTurn&&canPlay:Board.actor==1))return true;
+                if(canPlay&&SkippedReply<0&&!FreeTurn){Do(packet.hint);lanCommands++;}
+                return false;
+            },"first main phase");
+            int began=Board.rev,serial=roomSerial;
             if(host){
                 yield return NetworkWait(()=>File.Exists(waiting),"guest menu open");
-                for(int i=0;i<2&&canPlay;i++){
+                // Not every answer changes what the guest sees, so give a few of them.
+                for(int i=0;i<6;i++){
+                    for(int k=0;k<60&&!canPlay;k++)yield return Drawn;
+                    if(!canPlay)break;
                     int rev=Board.rev;
                     Do(packet.hint);lanCommands++;
                     Verify(orderSent&&!canPlay&&PhaseWait==ConfirmingMove,"no false turn change after sending");
@@ -431,8 +420,8 @@ namespace MemeDuel
                     yield return NetworkWait(()=>Board.rev==rev+1,"host move accepted");
                     if(stage.Busy)stage.CancelScene();
                 }
-                Verify(Board.rev>0,"at least one queued action");
-                File.WriteAllText(sent+Board.rev,"ok");
+                Verify(Board.rev>began,"at least one queued action");
+                File.WriteAllText(sent,"ok");
                 yield return NetworkWait(()=>File.Exists(finished),"reconnect journal checked");
                 yield break;
             }
@@ -441,42 +430,31 @@ namespace MemeDuel
             Pop(Overlay.Pause);
             yield return Drawn;Snap("position-code");
             File.WriteAllText(waiting,"ok");
-            yield return NetworkWait(()=>File.Exists(sent+1)||File.Exists(sent+2),"host submitted two moves");
-            int count=File.Exists(sent+2)?2:1;
-            yield return NetworkWait(()=>frames.Count>=count,"receive before disconnect");
-            Verify(Board.rev==0&&frames.Count==count,"menu keeps old board");
-            var expected=history.ConvertAll(e=>(e.label,e.resolution));
-            foreach(var e in frames){
-                var position=RoomPerspective.ForTable(e.packet,roomSeat).state;
-                foreach(var cue in position.cues){
-                    var label=cue.text;
-                    if(string.IsNullOrWhiteSpace(label))
-                        label=cue.kind=="attack"?db.Name(cue.id)+" tấn công":cue.id>=0?db.Name(cue.id):null;
-                    if(!string.IsNullOrEmpty(label))expected.Add((label,null));
-                }
-                if(position.resolution?.Length>0)
-                    expected.Add((position.resolution.Length>1?"Đã giải chuỗi":"Đã xử lý 1 mắt xích",position.resolution));
+            yield return NetworkWait(()=>File.Exists(sent)&&frames.Count>0,"host moves arrive behind the menu");
+            for(int still=0,last=0;still<30;still++){
+                if(frames.Count!=last){last=frames.Count;still=0;}
+                yield return Drawn;
             }
+            int count=frames.Count,known=eventsSeen,lines=history.Count;
+            Verify(Board.rev==began&&roomSerial==serial,"menu keeps old board");
             Verify(lan.SimulateDrop(),"disconnect queued moves");
             yield return NetworkWait(()=>catchUpFrames==count,"resume before leaving menu");
-            Verify(!RoomInput&&frames.Count==count+1&&Board.rev==0&&roomDigest==beforeMenu,"preserve outstanding snapshots");
+            Verify(!RoomInput&&frames.Count==count+1&&roomSerial==serial&&roomDigest==beforeMenu,"preserve outstanding snapshots");
             Snap("queued-position");
+            // Every packet repeats all that happened since our last answer, and we have not answered yet.
+            var newest=frames.ToArray()[count];
+            var told=new List<Happening>(newest.packet.state.events).GetRange(known,newest.packet.state.events.Length-known);
             yield return Press("TRỞ LẠI BÀN");
             yield return NetworkWait(()=>frames.Count==0&&lanResumed>0,"replay queued moves");
-            Verify(Board.rev==count&&history.Count==expected.Count&&roomDigest!=beforeMenu,"keep full journal");
+            Verify(Board.rev==began&&roomSerial==newest.serial,"the last queued position is on screen");
+            Verify(!PublicPosition.Settled(newest)||roomDigest==PublicPosition.Digest(newest)&&roomDigest!=beforeMenu,"code of the last position");
             Pop(Overlay.Pause);yield return Drawn;Snap("resumed-position");ClosePopup();
-            for(int i=0;i<expected.Count;i++){
-                var entry=history[i];var links=expected[i].resolution;
-                Verify(entry.label==expected[i].label,"one copy of each public cue");
-                if(links==null){
-                    Verify(entry.resolution==null&&(entry.side==LinkEvent||entry.side==TieEvent||(uint)entry.side<2),"public cue owner");
-                    continue;
-                }
-                Verify(entry.side==ChainEvent&&entry.resolution?.Length==links.Length,"one copy of each settled chain");
-                for(int j=0;j<links.Length;j++)
-                    Verify(entry.resolution[j].Equals(links[j]),"reconnected chain retains all public links");
-            }
-            Debug.Log("LAN journal • kept "+count+" actions • "+history.Count+" labels");
+            foreach(var (start,kind) in new[]{("Triệu hồi • ","summoned"),("Úp 1 ","set"),("Kích hoạt • ","activated")})
+                Verify(history.GetRange(lines,history.Count-lines).FindAll(l=>l.label.StartsWith(start,StringComparison.Ordinal)).Count==
+                    told.FindAll(e=>e.kind==kind&&(kind!="summoned"||e.why!="flip"&&e.Where==Zone.Unit&&e.id>=0)).Count,
+                    "the log tells every "+kind+" card exactly once");
+            Verify(history.Count>lines,"something happened behind the menu");
+            Debug.Log("LAN journal • kept "+count+" packets • "+(history.Count-lines)+" labels");
             if(!Board.Over){
                 Pop(Overlay.Log);yield return Drawn;Snap("resumed-journal");ClosePopup();
             }
@@ -552,17 +530,26 @@ namespace MemeDuel
         }
         void CheckFirstRoomHistory()
         {
-            // Model the first snapshot after a lost rematch opening, without touching the wire or current board.
-            var first=new Board{rev=3,winner=-2,cues=new[]{new Cue{side=1,text="Nước mới nhất"}}};
+            // Model a rematch whose surrender arrives first, without touching the wire or current board.
+            var first=new Board{winner=0,reason="Xin thua",cues=Array.Empty<Cue>()};
             BeginHistory(first);
-            Verify(history.Count==2&&history[0].side==LinkEvent&&history[0].label.Contains("thiếu 2 nước")&&
-                history[1].label=="Nước mới nhất"&&history[1].side==1,"opening gap precedes latest cue");
-            first.rev=1;BeginHistory(first);
-            Verify(history.Count==1&&history[0].side==1,"first decision has no gap");
-            first.rev=3;first.winner=0;first.reason="Đầu hàng";first.cues=Array.Empty<Cue>();
-            BeginHistory(first);
-            Verify(history.Count==2&&history[0].side==LinkEvent&&history[0].label.Contains("thiếu 3 nước")&&
-                history[1].label=="Xin thua ván này."&&history[1].side==1,"surrender carries no previous decision");
+            Verify(history.Count==1&&history[0].label=="Xin thua ván này."&&history[0].side==1,"surrender carries no previous decision");
+            // A lost connection can swallow the last move and the surrender behind it. One packet then tells both.
+            var before=packet;
+            int seen=eventsSeen;
+            var probe=RoomProbe();
+            probe.state.winner=roomSeat;probe.state.actor=-1;probe.state.reason="surrender";
+            probe.state.events=new[]{new Happening{kind="moved",why="draw",side=1-roomSeat,zone="hand",slot=0,id=-1,
+                from=new Spot{side=1-roomSeat,zone="deck"},to=new Spot()}};
+            for(int k=0;k<2;k++){
+                history.Clear();
+                eventsSeen=k;
+                Observe(RoomPerspective.ForTable(probe,roomSeat),null,false);
+                Verify(history.FindAll(l=>l.label=="Rút 1 lá").Count==1-k&&history.FindAll(l=>l.label=="Xin thua ván này.").Count==1,
+                    k==0?"a surrender keeps the moves that got lost before it":"a surrender repeats no move");
+            }
+            Observe(before,null,false);
+            eventsSeen=seen;
             BeginHistory(Board);
         }
         void CheckInterruptedOrders()
@@ -608,7 +595,10 @@ namespace MemeDuel
             profile.neon=false;profile.skin=profile.familiar=0;
             profile.shortEffects=true;profile.reduced=true;
             // A real local game and its replay must survive hosting and joining.
+            // shortcut: matches by the new rules are not saved until step 28, so this one is by the old ones.
+            bool fresh=Engine.NewRules;Engine.NewRules=false;
             seedForTest=3419;StartGame(-1,true);EndDeal();Hint();Do(picked);Home();
+            Engine.NewRules=fresh;
             var file=Journal.PathOf("table");
             string saved=File.ReadAllText(file),live=Engine.Save();
             yield return Drawn;
@@ -636,7 +626,7 @@ namespace MemeDuel
                 yield return Press(FullArtLabel);
                 yield return Press("Chọn "+(host?"Phong Ấn":"Đấu Đồ"));
                 yield return Press("Xem từng lá");
-                Verify(overlay==Overlay.Roster&&roster==db.PlayDeck(roomDeck),"room roster");
+                Verify(overlay==Overlay.Roster&&roster==db.RoomDeck(roomDeck),"room roster");
                 Snap("lineup");yield return Press("Quay lại");
                 yield return Press(StockLabel);
                 Verify(roomDeck==profile.home,"stock choice survived");
@@ -761,7 +751,7 @@ namespace MemeDuel
                 Verify(tunnel!=null&&onlineReady&&onlineInvite==null&&onlineRoom,"online connection active");
                 Debug.Log("Internet beta connection active");
             }
-            CheckRoomResolution();
+            CheckRoomSeats();
             if(!host&&!external)Verify(!recovering&&!RoomInterrupted,"first state clears join retry");
             if(host&&File.Exists(note)&&ReadInvite(note)==sentInvite)File.Delete(note);
             Verify(page==Place.Arena&&roomRound==1&&roomSeat==(host?0:1),"role");
@@ -775,7 +765,7 @@ namespace MemeDuel
                 CheckFirstRoomHistory();
                 Pop(Overlay.Pause);yield return Drawn;
                 yield return Press("Xem bộ của bạn");
-                Verify(overlay==Overlay.Roster&&roster==db.PlayDeck(openedWith)&&members.Count>0,"local starting list for this seat");
+                Verify(overlay==Overlay.Roster&&roster==db.RoomDeck(openedWith)&&members.Count>0,"local starting list for this seat");
                 Snap("room-starting-list");
                 yield return Press("Quay lại");
                 Verify(overlay==Overlay.Pause,"return from starting list to room");
@@ -803,7 +793,8 @@ namespace MemeDuel
                     Array.TrueForAll(Board.sides[1].extra,id=>id==-1),"private opponent hand");
                 if(dealing)EndDeal();
                 if(stage.Busy)stage.CancelScene();
-                if(canPlay&&Time.frameCount%2==0){
+                // A question nobody can use is passed by the game itself a moment later.
+                if(canPlay&&SkippedReply<0&&Time.frameCount%2==0){
                     if(!drop&&Board.rev>=(host?9:3)&&lan!=null){
                         drop=true;
                         int previous=lanResumed;
@@ -813,7 +804,7 @@ namespace MemeDuel
                             // A cable pull in place of the submitted command models
                             // a transport that accepted the request but lost delivery.
                             Verify(MarkSent(lan.SimulateDrop(),RoomOrder.Play),"interrupt play");
-                            sentMove=Board.actions[packet.hint];GUIReset();
+                            sentChoice=packet.hint;GUIReset();
                             Verify(orderSent&&!canPlay,"pending before cable pull");
                         }else Verify(lan.SimulateDrop(),"disconnect");
                         Pop(Overlay.Pause);
@@ -827,7 +818,7 @@ namespace MemeDuel
                         yield return NetworkWait(()=>lanResumed>previous,"resume");
                         Verify(ExpectedStyles(),"resume keeps both fields and companions");
                         if(missing){
-                            Verify(Board.rev==before&&sentMove==null&&!orderSent&&interrupted.order==RoomOrder.None&&
+                            Verify(Board.rev==before&&!orderSent&&interrupted.order==RoomOrder.None&&
                                 history[history.Count-1].label==ChooseAgain&&history[history.Count-1].side==LinkEvent&&
                                 toast==ChooseAgain,"unconfirmed move can be reselected but never replayed");
                             yield return Drawn;Snap("move-not-received");
@@ -837,7 +828,8 @@ namespace MemeDuel
                         Verify(move>=0&&move<Board.actions.Length,"legal choice");
                         if(!photo&&Board.rev>10){photo=true;Snap("mid");}
                         Do(move);
-                        Verify(orderSent&&!canPlay&&PhaseWait==ConfirmingMove,"block repeated submission");
+                        Verify(orderSent&&!canPlay&&PhaseWait==ConfirmingMove,"block repeated submission • "+
+                            orderSent+" "+canPlay+" "+PhaseWait+" • "+packet.view.ask.kind+" "+Picks[move].act+" • "+toast);
                         Do(move);
                         lanCommands++;
                     }
@@ -856,14 +848,14 @@ namespace MemeDuel
             if(drop)Verify(lanResumed>=1,"recovered");
             Verify(saved==File.ReadAllText(file)&&live==Engine.Save(),"separate table");
             Snap("result");
-            Debug.Log("LAN round 1 • seat "+roomSeat+" • moves "+Board.rev+" • result "+Board.winner+" • resumes "+lanResumed);
+            Debug.Log("LAN round 1 • seat "+roomSeat+" • answers "+Board.rev+" • result "+Board.winner+" • resumes "+lanResumed);
             if(!external){
                 yield return CheckRematchPicker();
                 // In the stock run the guest explicitly picks a different group.
                 // In the curated run both seats stay with reviewed artwork.
                 if(!full&&!host)yield return Press("Sang "+FullArtLabel);
                 int nextPick=roomDeck;
-                Verify(StartingList==db.PlayDeck(openedWith),"changing a vote keeps the finished round deck");
+                Verify(StartingList==db.RoomDeck(openedWith),"changing a vote keeps the finished round deck");
                 Verify(db.IsCurated(nextPick)==(full||!host),"rematch group before voting");
                 // Host votes first. The guest votes without reading that vote,
                 // then receives the opponent's ready frame ahead of its own.
@@ -890,7 +882,7 @@ namespace MemeDuel
                 yield return NetworkWait(()=>roomRound==2,"rematch");
                 if(dealing)EndDeal();
                 Verify(match.first==(host?1:0)&&Board.rev==0&&roomDeck==nextPick,"swap and use submitted deck");
-                Verify(StartingList==db.PlayDeck(nextPick),"starting list follows the new round");
+                Verify(StartingList==db.RoomDeck(nextPick),"starting list follows the new round");
                 Verify(!orderSent&&!ResultKnown&&!ReceiptMissing,"clear previous outcome");
                 Verify(ExpectedStyles(),"rematch keeps both fields and companions");
                 yield return NetworkWait(()=>!dealing&&!stage.Busy,"ready after deal");
@@ -945,7 +937,7 @@ namespace MemeDuel
                     yield return Press("Xem kết quả");
                 }
                 yield return NetworkWait(()=>showResult,"surrender");
-                Verify(Board.winner==(host?1:0)&&Board.reason=="Đầu hàng","surrender mirrors");
+                Verify(Board.winner==(host?1:0)&&Board.reason=="Xin thua","surrender mirrors");
                 yield return NetworkWait(()=>frames.Count==0&&!recovering,"finish queued handshake");
                 Verify(history.FindAll(line=>line.label=="Xin thua ván này.").Count==1,"exactly one surrender cue");
                 Snap("surrender");

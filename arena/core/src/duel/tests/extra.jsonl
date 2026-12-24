@@ -39,3 +39,5 @@
 {"code":"COINDRAW","name":"COINDRAW","type":"spell","theme":"T","fx":[{"kind":"activate","do":[{"coin":{"heads":[{"draw":2}],"tails":[{"draw":1},"also",{"gain":100}]}}]}]}
 {"code":"FREEZE2","name":"FREEZE2","type":"trap","theme":"T","fx":[{"kind":"activate","damage_step":true,"target":[{"of":{"side":"theirs","face":"up"}}],"do":[{"give":{"to":"target","give":["no_attack"],"until":"their_turn_end"}}]}]}
 {"code":"XMUTE2","name":"XMUTE2","type":"counter","theme":"T","fx":[{"kind":"activate","on":{"activated":{}},"do":[{"negate":"activation"}]}]}
+{"code":"HALFWAY","name":"HALFWAY","type":"spell","theme":"T","fx":[{"kind":"activate","do":[{"draw":1},"also",{"destroy":{"all":{"side":"theirs"}}}]}]}
+{"code":"NOPEIF","name":"NOPEIF","type":"counter","theme":"T","fx":[{"kind":"activate","on":{"activated":{}},"do":[{"negate":"activation"},"also",{"if":{"test":[{"have":{"of":{"side":"mine","face":"up"}}}],"run":[{"damage":300}]}}]}]}

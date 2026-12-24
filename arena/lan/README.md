@@ -6,7 +6,7 @@ Dùng IPv4 cụ thể thuộc 10/8, 172.16/12, 192.168/16 hoặc `127.0.0.1` khi
 
 ## Giao diện Unity
 
-Giao thức LAN hiện là **phiên bản 4**: có năm sân, và mã sân 0 nay là Sân meme. Bản v0.2.0 và v0.3.0-beta.1 dùng phiên bản 3. Các máy dùng giao thức 1, 2 hoặc 3 sẽ nhận lỗi `version` khi ghép phòng, kể cả khi hai bên chọn sân và linh thú cũ. Hãy dựng lại cả thư viện LAN cho Unity và `lan_peer`. Các hàm C và định dạng mã mời giữ nguyên.
+Giao thức LAN hiện là **phiên bản 5**: đấu theo lõi luật mới (`"rules":3`), mỗi ghế có số riêng. Phiên bản 4 có năm sân, và mã sân 0 là Sân meme. Bản v0.2.0 và v0.3.0-beta.1 dùng phiên bản 3. Các máy dùng giao thức 1 đến 4 sẽ nhận lỗi `version` khi ghép phòng, kể cả khi hai bên chọn sân và linh thú cũ. Hãy dựng lại cả thư viện LAN cho Unity và `lan_peer`. Các hàm C và định dạng mã mời giữ nguyên.
 
 Tên thư viện là `meme_duel_lan`. Gọi theo Cdecl, dùng `uint` cho handle, `Encoding.UTF8.GetBytes(json + '\0')` cho đầu vào và `Marshal.PtrToStringUTF8` cho đầu ra. Mỗi chuỗi gửi vào dài tối đa 4.096 byte trước NUL. Chỉ gửi các trường của lệnh tương ứng.
 
@@ -61,12 +61,12 @@ Chỉ máy chủ nhận `{kind:"hosting",seat:0,ip,port,code,invite}`. Lời m�
 | Lệnh | Kết quả |
 | --- | --- |
 | `{"op":"play","round":1,"rev":0,"index":2}` | Máy chủ kiểm ván, phiên bản bàn, lượt phản ứng và chỉ mục trong danh sách lệnh hợp lệ. |
-| `{"op":"surrender","round":1,"rev":0}` | Dùng được cả khi đối thủ đang đi. Bên kia thắng, giữ nguyên rev, xóa lựa chọn và hiệu ứng chờ. |
+| `{"op":"surrender","round":1,"rev":0}` | Dùng được cả khi đối thủ đang đi. Bên kia thắng với lý do `surrender`, giữ nguyên `rev`, xóa câu hỏi, lựa chọn và chuỗi đang chờ. |
 | `{"op":"rematch","round":1,"deck":"meo"}` | Mỗi bên đồng ý một lần sau khi kết thúc. Đủ hai phiếu mới lật bộ mới, tăng round, đổi người đi trước và đưa rev về 0. |
 | `{"op":"sync"}` | Gửi lại trạng thái riêng cho người yêu cầu. |
 | `{"op":"drop"}` | Chỉ dùng trong QA để ngắt kết nối của chính bên gọi. |
 
-- `kind="state"` có `seat, round, first, home, away, homeReady, awayReady, homeSkin, awaySkin, homeFamiliar, awayFamiliar, resumed, packet`. Round bắt đầu từ 1. `home` và `away` là ID bộ đang dùng. Hai bên cùng dùng hệ tọa độ máy chủ. Áp dụng `RoomPerspective.ForTable(packet, seat)` một lần, giữ nguyên thứ tự lệnh và gửi đúng `index`. Xử lý cả trạng thái cùng rev khi có đầu hàng, đồng ý tái đấu hay nối lại. Tránh chạy lại hiệu ứng cũ.
+- `kind="state"` có `seat, round, first, home, away, homeReady, awayReady, homeSkin, awaySkin, homeFamiliar, awayFamiliar, serial, resumed, packet`. Round bắt đầu từ 1. `packet.rev` là số câu **chính ghế nhận** đã trả lời và chỉ dùng để gửi kèm lệnh. `serial` tăng 1 mỗi khi nội dung gói của đúng ghế đó đổi, gửi lại gói cũ thì giữ số cũ. Ghế nào không thấy gì đổi thì không nhận gói. Sự kiện trong gói tính từ câu trả lời gần nhất của ghế nhận. `home` và `away` là ID bộ đang dùng. Hai bên cùng dùng hệ tọa độ máy chủ. Áp dụng `RoomPerspective.ForTable(packet, seat)` một lần, giữ nguyên thứ tự lệnh và gửi đúng `index`. Xử lý cả trạng thái cùng `serial` khi có phiếu tái đấu, `sync` hay nối lại. Tránh chạy lại hiệu ứng cũ.
 - Chỉ chủ phòng nhận `{"kind":"resultAck","round":1,"rev":49,"winner":0}`. Khách tự gửi xác nhận sau khi `lan_poll` lấy trạng thái kết thúc ván. `winner` là 0 nếu chủ thắng, 1 nếu khách thắng và -1 khi hòa. Chủ giữ phòng tới khi cả ba trường khớp kết quả đang xem. Lưu xác nhận ngay cả khi hiệu ứng cuối ván còn chạy. Sự kiện xác nhận ứng dụng khách đã lấy gói, chưa cho biết người chơi đã xem xong.
 - `kind="ping"` có `ms` đo khứ hồi, tối đa khoảng một mẫu mỗi 4 giây nếu hàng đợi đang trống. Hết 10 giây sau yêu cầu ping mà chưa có đáp thì coi kết nối đã gián đoạn.
 - `kind="reconnecting"` có `remainingMs` tính từ lúc đọc hàng đợi đến hạn nối lại của luồng Rust trên máy này. `seconds` làm tròn lên, từ 0 đến 45. Khi đọc muộn, thời gian đã nằm trong hàng đợi được trừ đi. Hai trường này là thông tin cục bộ. Khóa thao tác và bỏ lệnh đang chờ. Khách tự nối bằng vé riêng trong RAM rồi hai bên nhận `state` với `resumed=true`. Có thể rev đã tăng nếu máy chủ nhận nước trước khi đường truyền đứt. Không tự gửi lại nước cũ. Tắt ứng dụng làm mất vé hoặc ván đấu.
@@ -98,7 +98,7 @@ Unity khách → lan_send → TCP qua Noise ────┤ ghế 1
                                                        khách đọc lan_poll
 ```
 
-Mỗi lệnh `play` hợp lệ tăng `rev` đúng một lần. Tại máy chủ, ghế do đầu kết nối xác định. Người gửi không tự khai ghế trong lệnh. Khi lệnh bị từ chối, chỉ bên gửi nhận lỗi. Máy khách có thể gửi `sync` để lấy lại trạng thái của mình.
+Mỗi lệnh `play` hợp lệ tăng `rev` của ghế gửi đúng một lần; số của ghế kia giữ nguyên. Tại máy chủ, ghế do đầu kết nối xác định. Người gửi không tự khai ghế trong lệnh. Khi lệnh bị từ chối, chỉ bên gửi nhận lỗi. Máy khách có thể gửi `sync` để lấy lại trạng thái của mình.
 
 Nếu đường truyền đứt ở nước cuối, khách gửi lại xác nhận khi lấy kết quả từ kết nối mới. Chủ phát sự kiện đúng một lần mỗi ván, kể cả khi có yêu cầu `sync`, nối lại hay bỏ phiếu tái đấu. Khi khách lấy kết quả rồi rời ngay, luồng nền ưu tiên gửi xác nhận trước lúc đóng và không chặn giao diện. Nếu mạng đã mất hoặc ứng dụng bị tắt đột ngột, xác nhận có thể chưa đến chủ phòng.
 
@@ -132,23 +132,23 @@ Trên máy chủ, thay IPv4 ví dụ bằng địa chỉ máy. Ví dụ QA ghi t
 Get-Content -LiteralPath 'E:\MemeDuel-QA\invite.txt' -Raw | & $exe join ai-hoi 1
 ```
 
-Số cuối là mốc thử đứt đường truyền ở nước đầu tiên bên đó có quyền đi từ rev tương ứng. Bỏ số cuối nếu muốn đấu liên tục. Hai tiến trình tự chọn nước gợi ý đến khi hết ván. So sánh `hash` từng rev và `trace` cuối ván. Các giá trị này chỉ dùng dữ liệu công khai. `ackMs` đo từ lúc gửi tới lúc nhận bàn mới, gồm xử lý luật và nhịp đọc gói. Ở máy chủ đây là thời gian xử lý cục bộ. `stateBytes` đếm số byte JSON trạng thái giao cho ứng dụng, chưa gồm TCP hay mã hóa.
+Số cuối là mốc thử đứt đường truyền ở nước đầu tiên bên đó có quyền đi từ rev tương ứng. Bỏ số cuối nếu muốn đấu liên tục. Hai tiến trình tự chọn nước gợi ý đến khi hết ván. Mỗi dòng `step` có `position` (dấu băm phần công khai của bàn) và `asked` (ghế này đang được hỏi và không có gì chọn dở). Mọi `position` có `asked` của một bên phải xuất hiện đúng thứ tự ở bên kia. `ackMs` đo từ lúc gửi tới lúc nhận bàn mới, gồm xử lý luật và nhịp đọc gói. Ở máy chủ đây là thời gian xử lý cục bộ. `stateBytes` đếm số byte JSON trạng thái giao cho ứng dụng, chưa gồm TCP hay mã hóa.
 
 ### Mẫu tự động trên một máy
 
 Các lệnh sau dùng Python 3 với thư viện chuẩn, hai đầu kết nối ở `127.0.0.1`. Chỉ nạp tệp thực thi và thư viện do mình tin cậy.
 
 ```powershell
-python -B arena/lan/examples/check_peers.py $exe --limit 1
-python -B arena/lan/examples/check_peers.py $exe
+python -B scripts/arena/check_peer.py loopback $exe
+python -B scripts/arena/check_peer.py loopback $exe --matches 100
 $dll = Join-Path $env:CARGO_TARGET_DIR 'release\meme_duel_lan.dll'
 python -B arena/lan/examples/latency_ab.py $dll --idle
 ```
 
-- `check_peers.py` chạy lần lượt 35 ván bằng hai tiến trình riêng. Bộ mẫu thứ `i` gặp bộ `(i + 7) % 35`. Ván đầu và mỗi bốn ván tiếp theo bật thử ngắt kết nối ở cả hai máy. Chương trình kiểm ghế, thứ tự rev, dấu băm từng bước công khai, số lần nối lại và kết quả hai đầu. Không ghi lời mời ra màn hình.
+- `check_peer.py loopback` chạy từng ván bằng hai tiến trình riêng, `--matches N` đi lần lượt qua mọi bộ mẫu. Ván nào cũng thử ngắt kết nối ở phía khách. Chương trình kiểm ghế, thứ tự `serial`, vị trí công khai của hai bên, số lần nối lại và kết quả hai đầu. Không ghi lời mời ra màn hình. Hai người chơi thật trong Unity dùng cùng phép so ở `scripts/arena/public-trace.ps1`.
 - `latency_ab.py` gọi thẳng C ABI. Khi kiểm hai bản, chạy `python -B arena/lan/examples/latency_ab.py $dllCu $dll --idle` sau khi đặt `$dllCu` là đường dẫn bản cũ. Chương trình chạy luân phiên A B B A B A A B. Mỗi lượt mở phòng mới với bộ Mèo gặp Ai Hỏi, chủ đi trước, bỏ 5 mẫu làm nóng rồi đo 50 yêu cầu `sync` từ khách tại rev 0. Mẫu tính đến sau khi Python đọc và giải mã JSON, có chờ 1 ms giữa hai lần đọc rỗng. Nếu chạy một bản, kết quả mang nhãn A.
-- `cargo test --locked -p meme-duel-lan` còn kiểm riêng từng góc nhìn với `Game::replay`, đổi ghế nhầm, bài ẩn, sai mã, lệch phiên bản, khung lớn, nước trùng, đầu hàng, đổi bộ khi tái đấu, đóng luồng và cấp phát khi đọc hàng đợi rỗng.
-- `cargo test --locked -p meme-duel-lan stalled_host` kiểm tình huống máy chủ ngừng đọc sự kiện trong lúc khách đi liên tiếp 18 nước hợp lệ. Khi đọc lại, chủ phải nhận đủ trạng thái theo thứ tự từ `rev` 8 đến 25.
+- `cargo test --locked -p meme-duel-lan` còn kiểm riêng góc nhìn của khách, đổi ghế nhầm, bài ẩn, sai mã, lệch phiên bản, khung lớn, nước trùng, đầu hàng, đổi bộ khi tái đấu, đóng luồng và cấp phát khi đọc hàng đợi rỗng.
+- `cargo test --locked -p meme-duel-lan stalled_host` kiểm tình huống máy chủ ngừng đọc sự kiện trong lúc khách trả lời liên tiếp nhiều câu. Khi đọc lại, chủ phải nhận đủ trạng thái, `serial` tăng đúng 1 mỗi gói.
 - `cargo test --locked -p meme-duel-lan --test receipt -- --include-ignored --nocapture` kiểm cả 12 ván tái đấu nhanh, lấy kết quả sau nối lại rồi rời ngay và chờ đủ 45 giây khi khách chưa lấy kết quả. Số đo từ lúc khách lấy gói đến khi chủ đọc xác nhận gồm cả nhịp đọc sự kiện trên cùng máy.
 
 ### Kết quả tham khảo trên Windows

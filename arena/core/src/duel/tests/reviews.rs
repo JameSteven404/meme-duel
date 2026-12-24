@@ -100,3 +100,74 @@ fn an_attacker_that_may_not_attack_stops() {
         assert_eq!((d.zone(v), d.lp(1)), (Zone::Monster, 8000), "{at:?}");
     }
 }
+/// Phim cần biết vì sao một mắt xích không chạy.
+#[test]
+fn each_link_says_how_it_ended() {
+    let ends = |d: &Duel| -> Vec<(i32, String)> {
+        d.view(0)
+            .events
+            .iter()
+            .filter(|e| e.kind == "resolved")
+            .map(|e| (e.n, e.why.clone()))
+            .collect()
+    };
+    let told = |list: &[(i32, &str)]| -> Vec<(i32, String)> {
+        list.iter().map(|(n, w)| (*n, w.to_string())).collect()
+    };
+    let mut s = table();
+    let (a, n) = (s.hand(0, "DRAW2"), s.set(1, "NOPE"));
+    let mut d = s.duel();
+    d.use_(a).use_(n);
+    assert_eq!(ends(&d), told(&[(2, "applied"), (1, "negated")]));
+
+    let mut s = table();
+    let (i, t) = (s.unit(0, "IGN"), s.open(1, "DRAIN"));
+    let mut d = s.duel();
+    d.use_(i).calm();
+    assert!(d.zone(t) == Zone::Support);
+    assert_eq!(ends(&d), told(&[(1, "muted")]));
+
+    let mut s = table();
+    let (v, u, b) = (s.unit(0, "V4"), s.hand(0, "UP"), s.set(1, "BLINK"));
+    let mut d = s.duel();
+    d.use_(u).use_(b).calm();
+    assert!(d.zone(v) == Zone::Monster);
+    assert_eq!(ends(&d), told(&[(2, "applied"), (1, "lost")]));
+
+    // Làm được một nửa thì vẫn là có làm.
+    let mut s = table();
+    let h = s.hand(0, "HALFWAY");
+    let mut d = s.duel();
+    d.use_(h).calm();
+    assert_eq!((d.held(0), ends(&d)), (1, told(&[(1, "applied")])));
+
+    // Vô hiệu được rồi, vế "nếu" sau đó không đạt thì mắt xích vẫn là có làm.
+    let mut s = table();
+    let (a, n) = (s.hand(0, "DRAW2"), s.set(1, "NOPEIF"));
+    let mut d = s.duel();
+    d.use_(a).use_(n);
+    assert_eq!(ends(&d), told(&[(2, "applied"), (1, "negated")]));
+
+    // Đòn kết liễu cũng là một mắt xích đã giải.
+    let mut s = table();
+    let b = s.hand(0, "BURN");
+    s.p[1].lp = 500;
+    let mut d = s.duel();
+    d.use_(b).calm();
+    assert_eq!(ends(&d), told(&[(1, "applied")]));
+    assert_eq!(d.view(0).winner, 0);
+}
+#[test]
+fn a_new_turn_is_told() {
+    let mut d = table().duel();
+    let now = d.view(1).turn;
+    d.turn();
+    let told = |d: &Duel| {
+        d.view(1)
+            .events
+            .iter()
+            .any(|e| e.kind == "enter" && e.why == "draw")
+    };
+    assert_eq!(d.view(1).turn, now + 1);
+    assert!(told(&d));
+}

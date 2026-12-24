@@ -1,6 +1,6 @@
 //! Only the UI boundary accepts an address or invitation. They are never network commands.
 use blake2::{Blake2s256, Digest};
-use meme_duel_core::{catalog, RULESET};
+use meme_duel_core::{catalog, duel::pool, RULESET};
 use serde::{Deserialize, Serialize};
 use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
 use std::sync::OnceLock;
@@ -124,9 +124,9 @@ impl Version {
             // serde skips Catalog's internal lookups. The public card/action order matters.
             let bytes = serde_json::to_vec(catalog()).expect("catalog is JSON");
             Version {
-                // v4 adds a fifth field, and field 0 is another one than before. Reject
-                // older peers before exchanging styles, even with the same catalog.
-                protocol: 4,
+                // v5 plays the new rules: other packets, and a revision and serial of its own for
+                // each seat. Reject older peers before exchanging styles, even with the same catalog.
+                protocol: 5,
                 build: env!("CARGO_PKG_VERSION").to_owned(),
                 ruleset: RULESET,
                 catalog: Blake2s256::digest(bytes).into(),
@@ -232,7 +232,7 @@ pub(crate) fn destination(
 }
 
 pub(crate) fn preset(id: &str) -> Result<()> {
-    if catalog().preset(id).is_none() {
+    if !pool().decks.iter().any(|d| d.id == id) {
         return Err(Fault::Deck);
     }
     Ok(())
@@ -251,8 +251,8 @@ mod tests {
                 .unwrap()
         };
         assert!(fresh().check().is_ok());
-        assert_eq!(fresh().protocol, 4);
-        for protocol in [1, 2, 3] {
+        assert_eq!(fresh().protocol, 5);
+        for protocol in [1, 2, 3, 4] {
             let mut previous = fresh();
             previous.protocol = protocol;
             assert_eq!(previous.check(), Err(Fault::Version));

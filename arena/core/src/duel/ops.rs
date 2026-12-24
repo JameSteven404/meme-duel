@@ -292,7 +292,10 @@ impl State {
             ok = group.len() == 1 || group.iter().all(|o| self.can_op(o, cx, false));
             if ok {
                 for o in group {
-                    ok &= self.exec(cx, o)?;
+                    let done = self.exec(cx, o)?;
+                    // Vế rẽ nhánh tự ghi những bước nằm trong nó.
+                    self.acted |= done && !matches!(o, Op::If { .. } | Op::Coin { .. });
+                    ok &= done;
                     self.settle();
                 }
             }
