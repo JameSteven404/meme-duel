@@ -27,3 +27,6 @@
 {"code":"WINA","name":"WINA","type":"effect","theme":"T","level":4,"atk":1000,"def":1000}
 {"code":"SHARE","name":"SHARE","type":"spell","theme":"T","fx":[{"kind":"activate","do":[{"draw":{"n":1,"who":"both"}}]}]}
 {"code":"SPILL","name":"SPILL","type":"trap","theme":"T","fx":[{"kind":"activate","do":[{"mill":{"n":1,"who":"both"}}]}]}
+{"code":"SNIPE","name":"SNIPE","type":"trap","theme":"T","fx":[{"kind":"activate","damage_step":true,"target":[{"of":{"side":"theirs"}}],"do":[{"destroy":"target"}]}]}
+{"code":"LNKB","name":"LNKB","type":"link","theme":"T","level":2,"atk":100,"arrows":["top","right"],"needs":[{"n":[2,2],"of":{}}]}
+{"code":"LNKD","name":"LNKD","type":"link","theme":"T","level":2,"atk":200,"arrows":["top","left"],"needs":[{"n":[2,2],"of":{}}]}

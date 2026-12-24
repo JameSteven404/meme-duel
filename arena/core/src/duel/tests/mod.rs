@@ -1,7 +1,10 @@
+mod battles;
 mod chains;
 mod data;
+mod extras;
 mod limits;
 mod numbers;
+mod oddities;
 mod play;
 mod summons;
 mod text;

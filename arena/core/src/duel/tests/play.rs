@@ -199,10 +199,10 @@ impl Duel {
             self.end(Stage::BattleStart).calm();
         }
         if self.live.stage == Stage::BattleStart {
-            self.end(Stage::BattleStep);
+            self.end(Stage::BattleStep).calm();
         }
         self.go(Act::Attack, from);
-        if matches!(self.q().ask, Ask::Victim) {
+        if self.ask.as_ref().is_some_and(|a| a.ask == Ask::Victim) {
             match to {
                 Some(t) => self.take(t),
                 None => self.go(Act::Attack, None),
