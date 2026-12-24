@@ -778,8 +778,8 @@ Chọn hai lá trong mười là hai câu hỏi. Lõi chỉ đưa lá còn dẫn
 
 ### 5.3 `rev` và `Back`
 
-- Chơi với máy và xem lại: `rev` bằng độ dài băng. C# đang dựa vào điều này ở `Academy.cs`, `AlbumExamples.cs`, `ChainStudy.cs`.
-- LAN: `rev` của một ghế bằng số bước đã xong cộng số câu ghế đó đã trả lời. Nếu dùng độ dài băng, đối thủ đếm được bạn đã chọn mấy lần, tức bạn có mấy lá để chọn.
+- `Academy.cs`, `AlbumExamples.cs`, `ChainStudy.cs` đang coi `rev` là độ dài băng. Khi nối lõi mới phải dùng độ dài băng riêng cho ba chỗ này.
+- `rev` của một ghế là số câu **chính ghế đó** đã trả lời, ở cả LAN lẫn chơi với máy. Bản đầu cộng thêm số bước đã xong, nhưng số bước để lộ việc đối thủ vừa được hỏi thêm. Gói không đổi thì không gửi lại; sự kiện trong gói tính từ câu trả lời gần nhất của ghế nhận.
 - Chủ phòng chỉ gửi gói cho ghế đang chờ khi nội dung gói đổi. Nếu không, số gói tin cũng nói ra số lần chọn. Kích hoạt, chọn dở rồi bấm Back: ghế kia không nhận gói nào (T162).
 - `Back` xoá các câu đã trả lời của bước đang chạy. Chỉ hiện khi trong bước đó chưa tung xúc xắc, chưa lộ lá kín, chưa có câu trả lời của ghế kia, và chưa dùng quá ba lần. `Back` vẫn nằm trên băng để `rev` luôn tăng.
 
@@ -848,7 +848,7 @@ Bộ tình huống nằm ở `duel/tests/`, viết như nhật ký ván đấu, 
 | 14 | Synchro, Xyz, giới hạn hồi sinh | `duel/summon.rs`, `duel/ops.rs` | T038, T065, T099, T100, T101, T102, T110, T114, T115, T116, T118, T149 | Đủ 12 tình huống |
 | 15 | Token, đổi quyền điều khiển, hẹn giờ, chọn một trong nhiều, tung xu, `win`, thêm lượt gọi, kết thúc Battle Phase | `duel/ops.rs` | T125, T127, T128, T129, T130, T148, T150, T163 | Mỗi lệnh trong `Op` có ít nhất một phép thử |
 | 16 | Góc nhìn từng ghế, sự kiện từng ghế, câu mồi, `rev`, `Back` | `duel/view.rs`, `duel/run.rs` | T031, T138, T139, T140, T160, T161, T162 | Phép thử rò tin: đổi lá kín ở tay của **một trong hai ghế** thì cả dãy gói của ghế kia giống từng byte. Đủ 163 tình huống |
-| 17 | Máy thử lớn và đối chiếu ocgcore | `arena/core/tests/duel_fuzz.rs`, `experiments/ocgcore/compare.test.ts` | 10.000 ván ngẫu nhiên | Mọi ván kết thúc hoặc chạm trần, phát lại giống hệt, mở lại ở mỗi câu thứ mười giống hệt. 20 tình huống khớp ocgcore, chỗ lệch có ghi lý do |
+| 17 | Máy thử lớn và đối chiếu ocgcore | `duel/tests/fuzz.rs`, `duel/tests/hidden.rs`, `experiments/ocgcore/rules.test.ts` | 10.000 ván ngẫu nhiên | Mọi ván kết thúc hoặc chạm trần, phát lại giống hệt, mở lại ở mỗi câu thứ mười giống hệt. Ít nhất 20 tình huống khớp ocgcore, chỗ lệch có ghi lý do. Chạy đợt lớn: `MEME_DUELS=10000 cargo test --release -p meme-duel-core --lib duel::tests::fuzz` |
 
 ### Đoạn 2: nội dung và nối vào game
 
@@ -931,8 +931,8 @@ Không câu nào chặn bước 1 đến 17. Nếu chủ dự án không nói g�
 | 5 | Chế độ đáp trả lúc mới cài? | Auto |
 | 6 | Đổi tên BR-03 hay RL3? | Đổi RL3. Tên mới do chủ dự án đặt |
 | 7 | Danh sách lá hạn chế (SET-3)? | Chưa có. Lõi nhận trường `limit` của danh mục, mặc định 3 |
-| 8 | Phép và bẫy dùng xong rời sân sau mắt xích của nó hay sau cả chuỗi? | Sau cả chuỗi. Đối chiếu ocgcore ở bước 17 |
-| 9 | Mắt xích không làm gì có làm lỡ thời điểm của sự kiện ở mắt xích trước không? | Có, đọc theo TRG-6. Đối chiếu ocgcore ở bước 17 |
+| 8 | Phép và bẫy dùng xong rời sân sau mắt xích của nó hay sau cả chuỗi? | Sau cả chuỗi. Đã đối chiếu ocgcore, khớp |
+| 9 | Mắt xích không làm gì có làm lỡ thời điểm của sự kiện ở mắt xích trước không? | Có, đọc theo TRG-6. Đã đối chiếu ocgcore, khớp |
 | 10 | Các điểm chưa có nguồn: WIN-7, WIN-11, SS-8, DMG-7, DMG-18, INFO-8 | Theo cột "What to build" ở mục 19 của `LUAT-DAC-TA.md` |
 | 11 | Mười bản dịch? | Để sau, đúng quyết định hiện có. Khi dịch thì dịch bảng cụm từ, không dịch từng lá |
 | 12 | Giới hạn thời gian mỗi lượt, đấu ba ván có Side Deck, khán giả? | Không làm trong đợt này |

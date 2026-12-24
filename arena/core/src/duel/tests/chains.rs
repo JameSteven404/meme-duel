@@ -264,3 +264,19 @@ fn costs_and_effects_remember_the_attack_of_what_left() {
     d.use_(a).calm();
     assert_eq!((d.lp(1), d.zone(v)), (5000, Zone::Grave));
 }
+#[test]
+fn spells_and_traps_leave_after_the_whole_chain() {
+    // Câu hỏi 8 của bản thiết kế, đã đối chiếu với ocgcore.
+    let mut s = table();
+    let (a, b) = (s.hand(0, "DRAW2"), s.set(0, "TD1"));
+    let mut d = s.duel();
+    d.use_(a).use_(b).calm();
+    let kinds: Vec<String> = d
+        .view(0)
+        .events
+        .iter()
+        .filter(|e| e.kind == "resolved" || e.kind == "moved" && e.card.zone == "grave")
+        .map(|e| e.kind.clone())
+        .collect();
+    assert_eq!(kinds, ["resolved", "resolved", "moved", "moved"]);
+}

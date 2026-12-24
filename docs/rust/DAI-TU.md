@@ -8,7 +8,7 @@ Từ chuyên môn của đợt này, kèm cách dùng để ra lệnh cho agent:
 
 | Việc | Bên giữ | Tệp |
 | --- | --- | --- |
-| Viết lõi luật mới theo [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7, luật ở [LUAT-DAC-TA.md](LUAT-DAC-TA.md). Lõi cũ chỉ nhận sửa lỗi sập | Claude | `arena/core/src/duel/` |
+| Viết lõi luật mới theo [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7, luật ở [LUAT-DAC-TA.md](LUAT-DAC-TA.md). Xong bước 1–17 (luật, chưa nối vào game), tiếp theo là bước 18. Lõi cũ chỉ nhận sửa lỗi sập | Claude | `arena/core/src/duel/` |
 | Hiệu ứng, bậc và hệ cho đợt meme đầu | chưa ai | `arena/data/memes.json` (ảnh đã có), `arena/data/meme-lists/` |
 
 ## Lộ trình
