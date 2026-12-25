@@ -8,26 +8,11 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        string PendulumWindow()
-        {
-            var supports=Board.sides[0].supports;
-            int Scale(Support s)=>s.id<0||s.hidden?0:db.cards[s.id].scale;
-            int l=Scale(supports[0]),r=Scale(supports[supports.Length-1]);
-            int lo=Math.Min(l,r)+1,hi=Math.Max(l,r)-1;
-            if(l==0||r==0||hi<lo)return "";
-            return lo==hi?"Gọi cấp "+lo:"Gọi cấp "+lo+"–"+hi;
-        }
         string PhaseWait=>Board.Over?"Đã phân thắng bại":
             NetworkMatch?RoomWait:"Đối thủ đang chọn…";
         void AskEnd(int n)
         {
-            bool left=activations.Count>0;
-            foreach(var a in Board.actions)if(a.verb=="summon"||a.verb=="attack"||a.verb=="fuse"||a.verb=="ritual"||a.verb=="merge"||
-                a.verb=="special"||a.verb=="pendulum"){
-                left=true;break;
-            }
-            if(Fresh)left=Array.Exists(Picks,p=>p.Card&&p.act!="set"&&p.act!="flip"&&p.act!="turn");
-            if(left)Pop(Overlay.EndTurn);else Do(n);
+            if(Array.Exists(Picks,p=>p.Card&&p.act!="set"&&p.act!="flip"&&p.act!="turn"))Pop(Overlay.EndTurn);else Answer(n);
         }
         void OpenChain()
         {
@@ -37,7 +22,7 @@ namespace MemeDuel
         {
             int n=Board.chain.Length;
             // One link is already on the table, and the reply panel has its own way into a longer chain.
-            if(Duelling&&(n==1||DrawerOpen&&!DrawerFolded&&!choosingTarget))return;
+            if(Duelling&&(n==1||DrawerOpen&&!DrawerFolded))return;
             var link=Board.chain[n-1];
             var area=RecentArea;
             Border(area,Panel,OwnerInk(link.side),9);

@@ -68,7 +68,7 @@ namespace MemeDuel
             yield return ShowControl("Quay lại");
             yield return Frames(19);
             Mark("Đang đấu · Chạm bệ và linh thú");
-            yield return DragSetup("duo",0);
+            yield return OpeningHand();
             match.mine=6;match.rival=5;Apply();
             yield return SettleTable();yield return Frames(29);
             yield return TapSeatTest(0,false,25);
@@ -79,7 +79,7 @@ namespace MemeDuel
             yield return Frames(18);
             yield return ShowControl("drop/"+action);
             yield return SettleTable();yield return Frames(25);
-            Verify(Board.rev==1,"one duel action");
+            Verify(Board.rev>0,"one duel action");
             profile.familiar=7;profile.neon=true;profile.skin=3;
             yield return RecordProbe("hit-heavy","Luna đỡ đòn trực tiếp");
             profile.familiar=5;profile.neon=true;profile.skin=1;

@@ -49,20 +49,6 @@ namespace MemeDuel
             heldPiles=0;
         }
         Station attacker,defender;
-        (bool broken,string label) clash;
-        // Rust also emits "shield" without a card or a slot for equal ATK/DEF.
-        // Only the shield at the actual target can colour this strike.
-        internal static (bool broken,string label) StrikeNotice(Cue attack,Cue[] cues)
-        {
-            if(attack.target<0)return default;
-            bool tied=false;
-            foreach(var e in cues){
-                if(e.kind!="shield"||e.side!=attack.dest)continue;
-                if(e.slot==attack.target)return (true,"VỠ KHIÊN");
-                if(e.slot==-1)tied=true;
-            }
-            return tied?(false,"Hòa chỉ số • Không mất LP"):default;
-        }
         int faceDefender;
         Vector3 strikeUnit,strikeSide;
         public bool Acting(Station z)
@@ -92,7 +78,7 @@ namespace MemeDuel
             dst=defender!=null?Over(defender):DefendedPoint(c.dest);
             strikeUnit=dst-src;strikeUnit.y=0;strikeUnit.Normalize();
             strikeSide=Vector3.Cross(strikeUnit,Vector3.up);
-            faceDefender=-1;clash=StrikeNotice(c,goalView.cues);
+            faceDefender=-1;
             if(defender!=null){
                 var f=previousView.sides[c.dest].units[c.target];
                 if(!f.hidden)faceDefender=f.id;
@@ -153,7 +139,7 @@ namespace MemeDuel
             float scale=deadly?1.43f:1;
             float ring=(.72f+3.73f*EaseOut(t))*scale;
             Panel(land,focus+Vector3.up*.12f,Quaternion.identity,ring,ring);
-            Tint(land,Alpha(clash.broken?Sky:hue,.86f*burst));
+            Tint(land,Alpha(hue,.86f*burst));
             float blaze=.57f+1.03f*bend+.86f*energy+3.41f*scale*burst;
             Panel(flash,focus+Vector3.up*.13f,Quaternion.identity,blaze,blaze);
             Tint(flash,Alpha(Color.Lerp(hue,Ivory,tip*.85f),Mathf.Clamp01(bend+energy+burst)));
@@ -233,22 +219,14 @@ namespace MemeDuel
             if(p<.485f)return;
             float t=Mathf.InverseLerp(.485f,1,p);
             float f=Ease(.0f,.06f,t)*(1-Ease(.12f,.77f,t));
-            if(f<=.002f&&clash.label==null)return;
+            if(f<=.002f)return;
             float radius=(deadly?283:182)*EaseOut(t*1.6f);
-            var accent=clash.broken?Sky:c;
-            for(int j=0;j<22&&f>.002f;j++){
+            for(int j=0;j<22;j++){
                 var v=Rot2(j*2.399963f+p*.19f);
                 float r=radius*(.54f+.15f*(j%4));
                 var core=b+v*r*(.16f+.71f*t);
-                Stroke(core,b+v*r,Alpha(accent,.43f*f),j%3==0?7:3);
+                Stroke(core,b+v*r,Alpha(c,.43f*f),j%3==0?7:3);
                 Stroke(core,b+v*r,Alpha(Ivory,f),j%3==0?2:1);
-            }
-            if(clash.label!=null){
-                float opacity=Ease(.0f,.06f,t)*(1-Ease(.75f,1,t));
-                float width=clash.broken?236:424;
-                var panel=R(Mathf.Clamp(b.x-width/2,310,1290-width),b.y-51,width,46);
-                Border(panel,Alpha(Ink,.94f*opacity),Alpha(clash.broken?Sky:Pale,opacity),9);
-                Mid(Inset(panel,5),clash.label,22,Alpha(Ivory,opacity),Face.Bold,14);
             }
         }
     }

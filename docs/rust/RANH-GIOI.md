@@ -88,7 +88,7 @@ Chỗ nối còn ba đường nữa:
 
 ### Thứ đang đứng yên, đổi là vỡ
 
-- **`"rules":3` trong 48 ký tự đầu của gói** và **`{"version":3,` ở đầu băng**: Unity nhận ra luật mới bằng cách dò chuỗi này. Thêm một khoá cấp cao xếp trước `rules` là đủ vỡ. Frontend sẽ thay bằng cách đọc JSON tử tế; trước lúc đó backend không thêm khoá cấp cao vào gói.
+- **`"rules":3` ở cấp cao nhất của gói** và **`"version":3` của băng**: Unity đọc JSON theo tên trường và từ chối số khác. Backend được thêm khoá cấp cao, ở bất kỳ vị trí nào.
 - **`rev` cấp cao** là số câu trả lời của cả hai ghế. Unity dùng nó làm độ dài băng.
 - **`Tape` và `Deck`** (`duel/run.rs`): Rust từ chối khoá lạ, Unity chép một danh sách trường cố định. Thêm trường cũng là đổi, không phải "thêm".
 - **Thứ tự và số lựa chọn lõi đưa ra, câu hỏi tự động, cách dùng số ngẫu nhiên**: băng chỉ lưu số thứ tự câu trả lời. Đổi một trong các thứ này làm hỏng bản lưu của người chơi, kệ thước phim, `showcase.json`, `practice.json`, `album-lines.json` và các băng trong `scripts/arena/fixtures/`.

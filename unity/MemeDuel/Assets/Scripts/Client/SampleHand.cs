@@ -26,7 +26,7 @@ namespace MemeDuel
                 var tape = new Tape
                 {
                     version = Tape.Current, first = 1, seed = unchecked(++sampleSeed),
-                    decks = new[] { draft, db.decks[0] }, moves = Array.Empty<Move>(), picks = Array.Empty<int>()
+                    decks = new[] { draft, db.decks[0] }, picks = Array.Empty<int>()
                 };
                 var hand = Engine.Review(tape, 0).state.sides[0].hand;
                 if (hand.Length != SampleSlots.Length)

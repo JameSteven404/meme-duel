@@ -7,7 +7,7 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        // A long spell can offer two stances for each of several named monsters.
+        // A card can offer more ways than fit beside it.
         // Put that list below the event history, out of all the legal slots. Keep
         // the same page button in place even when the last page has a single row.
         const float ListLeft=1408,ListWidth=184,ListStep=68,TextWidth=126;
@@ -24,12 +24,10 @@ namespace MemeDuel
             int perPage=dragged?DropPageSize:CommandsPerPage;
             int pages=(total+perPage-1)/perPage,pageIndex=first/perPage;
             int At(int offset)=>dragged?drop.options[first+offset]:CommandAt(offset);
-            string shared=CommandPrice(At(0));
-            for(int k=1;k<count&&shared.Length>0;k++)if(CommandPrice(At(k))!=shared)shared="";
             var head=R(box.x,box.y,box.width,40);
             Border(head,Night,Thin,5,1);
-            Text(R(head.x+8,head.y+2,head.width-(pages>1?72:16),36),shared.Length>0?shared:"Chọn thao tác",
-                15,shared.Length>0?Sun:Ivory,Face.Bold,TextAnchor.MiddleLeft,true,11);
+            Text(R(head.x+8,head.y+2,head.width-(pages>1?72:16),36),"Chọn thao tác",
+                15,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,11);
             if(pages>1){
                 var more=R(head.xMax-60,head.y,60,40);
                 Box(more,Hot(more)?Ivory:BrassLight,5);
@@ -46,8 +44,8 @@ namespace MemeDuel
             // One size for the whole list. A long name must not make its neighbours look like headings.
             int size=16;
             for(int k=0;k<count&&Event.current.type==EventType.Repaint;k++)
-                size=FitText(R(0,0,TextWidth,shared.Length==0&&CommandPrice(At(k)).Length>0?40:60),
-                    new GUIContent(DuelLanguage.Display(CommandCaption(At(k)))),size,Face.Bold,TextAnchor.MiddleLeft,true,11).fontSize;
+                size=FitText(R(0,0,TextWidth,60),
+                    new GUIContent(DuelLanguage.Display(PickLabel(At(k)))),size,Face.Bold,TextAnchor.MiddleLeft,true,11).fontSize;
             for(int k=0;k<count;k++){
                 int action=At(k),index=first+k;
                 var row=R(box.x,box.y+44+k*ListStep,box.width,ListStep-4);
@@ -70,15 +68,10 @@ namespace MemeDuel
                     GUI.matrix=saved*Matrix4x4.TRS(center,Quaternion.identity,Vector3.one*(.48f+.1f*enter))*Matrix4x4.Translate(-center);
                     CommandSign(Board.actions[action],disc.center);
                     GUI.matrix=saved;
-                    string price=shared.Length==0?CommandPrice(action):"";
-                    var text=R(row.x+52,row.y+2,TextWidth,price.Length>0?40:60);
-                    Text(text,CommandCaption(action),size,ink,Face.Bold,TextAnchor.MiddleLeft,true,11);
-                    if(price.Length>0)Text(R(text.x,row.y+42,text.width,20),price,14,hot?Ink:Sun,
-                        Face.Bold,TextAnchor.MiddleLeft,false,10);
+                    Text(R(row.x+52,row.y+2,TextWidth,60),PickLabel(action),size,ink,Face.Bold,TextAnchor.MiddleLeft,true,11);
                     HudAlpha=hud;
                 }
-                if(!dragged&&HoldCard(row,selectedZone,selectedSide,selectedIndex,selectedId,false,true,index))return true;
-                if(Hit(row,dragged?"drop/"+action:CommandKey(action))){
+                if(Hit(row,dragged?"drop/"+action:PickLabel(action))){
                     if(dragged)CommitChoice(index);else ChooseAction(index);
                     return true;
                 }

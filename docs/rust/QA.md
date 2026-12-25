@@ -36,12 +36,11 @@ $crt = Get-ChildItem "$env:VCToolsRedistDir\x64\Microsoft.VC*.CRT\vcruntime140.d
 .\scripts\arena\build.ps1 -ReleaseZip -VCRuntime $crt.FullName
 $dir = Join-Path $env:TEMP ('duel-table-' + [guid]::NewGuid().ToString('N'))
 Expand-Archive .\arena\out\Meme-Duel-Windows.zip $dir
-$label = 'tactics-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
-.\scripts\arena\check-player.ps1 -Player "$dir\MemeDuel.exe" -Scenario tactics -Width 1280 -Height 720 -Label $label
-.\scripts\arena\check-decision-contrast.ps1 -Folder "arena\out\qa\$label" | Format-Table
+$label = 'controls-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+.\scripts\arena\check-player.ps1 -Player "$dir\MemeDuel.exe" -Scenario controls -Width 1280 -Height 720 -Label $label
 ```
 
-Kiểm tra `tribute-start`, `tribute-partial`, `tribute-ready`, `cost120`, `ritual-source`, `threat`, `reply-price`, `chain9` và `chain-hover` trong thư mục ảnh. Lặp lại ở 1920 × 1080 với nhãn khác. Bản thử tiếng Việt lấy mẫu 30 vùng chữ trên ảnh 16∶9. Mỗi vùng dùng màu nền phổ biến nhất và mức tương phản tại phân vị 99 để ước tính nét chữ, với mốc kiểm tra 4,5∶1. Đo lại tọa độ vùng mẫu nếu đổi bố cục. Phép đo này không bao quát mọi dòng chữ và trạng thái.
+Xem ảnh trong thư mục của nhãn: lệnh cạnh lá, ô sáng, khay hỏi, chuỗi và bảng trạng thái phải đọc được. Lặp lại ở 1920 × 1080 với nhãn khác.
 
 Khi chơi thử, hỏi người chơi lá nào sẽ rời sân, bấm nút gì để đổi ý và mắt xích nào sẽ được xử lý trước nếu họ bỏ qua. Ghi riêng lần cần gợi ý và lần bấm nhầm.
 
@@ -99,7 +98,7 @@ Expand-Archive -LiteralPath 'arena\out\Meme-Duel-Windows.zip' -DestinationPath $
 $player = (Resolve-Path (Join-Path $folder 'MemeDuel.exe')).Path
 node scripts/arena/check-guide.mjs $folder
 node scripts/arena/check-prints.mjs --assets (Join-Path $folder 'MemeDuel_Data\StreamingAssets')
-foreach ($case in 'firstopen','curated','all','tactics','chain','languages','click','framing','practice','recovery','album','impact','festival','lan') {
+foreach ($case in 'firstopen','curated','all','drag','chain','languages','click','framing','practice','recovery','album','impact','festival','lan') {
     .\scripts\arena\check-player.ps1 -Player $player -Scenario $case -Label "$batch-$case" -Timeout 600
 }
 .\scripts\arena\check-player.ps1 -Player $player -Scenario lan -FullArt -Label "$batch-full"

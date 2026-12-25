@@ -47,7 +47,7 @@ namespace MemeDuel
         public Tape tape;
     }
     internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field }
-    internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Materials, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status }
+    internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status }
     [DefaultExecutionOrder(-500)]
     internal sealed partial class DuelClient:MonoBehaviour
     {
@@ -189,15 +189,13 @@ namespace MemeDuel
         }
         void Change(Place next)
         {
-            CancelCarry();EndDragPayment();StopFieldDrag();clearView=null;phaseMenu=null;
+            CancelCarry();StopFieldDrag();clearView=null;phaseMenu=null;
             EndDeal();
             if(page==Place.Arena&&next!=Place.Arena&&arenaNotice)toastEnd=0;
             if(page==Place.ClipRoom&&next!=Place.ClipRoom)CloseClipRoom();
             if(next!=Place.Arena){fromClipRoom=studying=false;}
             if(next!=Place.Arena&&next!=Place.ClipRoom)clipFromLibrary=false;
             page=next;overlay=Overlay.None;returnTo=Overlay.None;transition=0;
-            // Lessons and rooms always play the new rules.
-            Engine.Words(next!=Place.Arena||Fresh);
             if(next==Place.Home)inShelf=false;
             if(next==Place.Home||next==Place.Chapters){freePending=Ongoing("table");storyPending=Ongoing("chapter");}
             GUIReset();
@@ -308,7 +306,6 @@ namespace MemeDuel
                 return;
             }
             if(page!=Place.Arena)return;
-            if(choosingTarget&&canPlay)return;
             if(Input.GetKeyDown(KeyCode.Space)){
                 if(dealing)EndDeal();
                 else if(isReview)ToggleReview();
@@ -323,10 +320,10 @@ namespace MemeDuel
             }else if(canPlay){
                 if(Input.GetKeyDown(KeyCode.H))Hint();
                 if(Input.GetKeyDown(KeyCode.Return)&&picked>=0){
-                    if(!choosingTarget)ChooseAction(moveGroup);
+                    ChooseAction(moveGroup);
                     return;
                 }
-                if(methods.Count>1&&!choosingTarget){
+                if(methods.Count>1){
                     if(Input.GetKeyDown(KeyCode.RightArrow))SetMethod((moveGroup+1)%methods.Count);
                     else if(Input.GetKeyDown(KeyCode.LeftArrow))SetMethod((moveGroup+methods.Count-1)%methods.Count);
                 }
@@ -348,7 +345,6 @@ namespace MemeDuel
                 else if(stage.Busy){stage.CancelScene();replayFrozen=false;}
                 else if(isReview)ExitReview();
                 else if(PhaseMenu){phaseMenu=null;GUIReset();}
-                else if(choosingTarget)StopTargeting();
                 else if(hasChoice)GUIReset();
                 else Pop(Overlay.Pause);
             }else if(page==Place.Field){if(stage.ViewingItem)EndLook();else LeaveField();}
@@ -371,7 +367,6 @@ namespace MemeDuel
         }
         void ClosePopup()
         {
-            if(overlay==Overlay.Materials){EndDragPayment();paymentCommand=false;}
             if(overlay==Overlay.ConfirmQuit&&interruptQuit){RestoreMenu();return;}
             if(overlay==Overlay.Language){LeaveLanguages();return;}
             if(overlay==Overlay.Options&&!ClosePlayerSettings())return;

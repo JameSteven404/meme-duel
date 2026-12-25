@@ -30,7 +30,7 @@ namespace MemeDuel
                 (column<0||column==0&&x.rect.center.x<800||column==1&&x.rect.center.x>=800));
             // The ways out of a phase open on the phase disc, the wide view in the pause sheet.
             if(i<0&&page==Place.Arena&&overlay==Overlay.None&&!PhaseMenu){
-                bool way=SealReady&&(NextPhase()>=0&&VerbLabel(NextPhase())==label||Verb("end")>=0&&VerbLabel(Verb("end"))==label);
+                bool way=SealReady&&(NextPhase()>=0&&PickLabel(NextPhase())==label||Verb("end")>=0&&PickLabel(Verb("end"))==label);
                 if(way||label=="Góc toàn sân"){
                     yield return HitPoint(way?Seal:Gear.center,way?"phase disc":"menu");
                     yield return Press(label);yield break;
@@ -254,7 +254,7 @@ namespace MemeDuel
                 profile.neon=true;profile.skin=run%DuelStage.FieldCount;profile.familiar=run%DuelFamiliar.Count;profile.custom=null;
                 seedForTest=unchecked((uint)(53511619+free*313721));
                 StartGame(story?run:-1,true);EndDeal();
-                Verify(Fresh&&page==Place.Arena&&Board.rev==0&&!isReview,"fresh match "+run);
+                Verify(page==Place.Arena&&Board.rev==0&&!isReview,"fresh match "+run);
                 Verify(Board.sides[1].hand.Length>=5&&Board.sides[0].hand.Length>=5,"initial hand");
                 // A chapter may be lost. Following the hints has to win it within a few tries.
                 for(int tries=1;;tries++){

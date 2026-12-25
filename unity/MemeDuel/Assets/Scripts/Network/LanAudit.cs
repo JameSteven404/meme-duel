@@ -399,7 +399,7 @@ namespace MemeDuel
             yield return NetworkWait(()=>{
                 if(stage.Busy)stage.CancelScene();
                 if(frames.Count==0&&!orderSent&&Board.phase=="main"&&(host?FreeTurn&&canPlay:Board.actor==1))return true;
-                if(canPlay&&SkippedReply<0&&!FreeTurn){Do(packet.hint);lanCommands++;}
+                if(canPlay&&SkippedReply<0&&!FreeTurn){Answer(packet.hint);lanCommands++;}
                 return false;
             },"first main phase");
             int began=Board.rev,serial=roomSerial;
@@ -410,7 +410,7 @@ namespace MemeDuel
                     for(int k=0;k<60&&!canPlay;k++)yield return Drawn;
                     if(!canPlay)break;
                     int rev=Board.rev;
-                    Do(packet.hint);lanCommands++;
+                    Answer(packet.hint);lanCommands++;
                     Verify(orderSent&&!canPlay&&PhaseWait==ConfirmingMove,"no false turn change after sending");
                     if(i==0){
                         holdRoomInbox=true;
@@ -544,11 +544,11 @@ namespace MemeDuel
             for(int k=0;k<2;k++){
                 history.Clear();
                 eventsSeen=k;
-                Observe(RoomPerspective.ForTable(probe,roomSeat),null,false);
+                Observe(RoomPerspective.ForTable(probe,roomSeat),false);
                 Verify(history.FindAll(l=>l.label=="Rút 1 lá").Count==1-k&&history.FindAll(l=>l.label=="Xin thua ván này.").Count==1,
                     k==0?"a surrender keeps the moves that got lost before it":"a surrender repeats no move");
             }
-            Observe(before,null,false);
+            Observe(before,false);
             eventsSeen=seen;
             BeginHistory(Board);
         }
@@ -824,10 +824,10 @@ namespace MemeDuel
                         int move=packet.hint;
                         Verify(move>=0&&move<Board.actions.Length,"legal choice");
                         if(!photo&&Board.rev>10){photo=true;Snap("mid");}
-                        Do(move);
+                        Answer(move);
                         Verify(orderSent&&!canPlay&&PhaseWait==ConfirmingMove,"block repeated submission • "+
                             orderSent+" "+canPlay+" "+PhaseWait+" • "+packet.view.ask.kind+" "+Picks[move].act+" • "+toast);
-                        Do(move);
+                        Answer(move);
                         lanCommands++;
                     }
                 }

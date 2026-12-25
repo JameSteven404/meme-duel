@@ -20,7 +20,7 @@ namespace MemeDuel
                 profile.home=run%db.decks.Length;profile.away=(run*5+3)%db.decks.Length;profile.first=run%2;
                 seedForTest=(uint)(70211+run*7919);
                 StartGame(-1,true);EndDeal();
-                Verify(Fresh&&page==Place.Arena&&Board.sides[0].hand.Length>=5,"a match of the new core");
+                Verify(page==Place.Arena&&Board.sides[0].hand.Length>=5,"a match of the new core");
                 Verify(replies==Replies.Auto,"a match starts on automatic replies");
                 // Every question is answered here, in one match of four only those that are no reply.
                 if(run==1){
@@ -99,7 +99,7 @@ namespace MemeDuel
                     // Leave in the middle of a match and come back: the same table, the same question.
                     if(run==1&&answers%40==0&&!Board.Over){
                         while(moveSave!=null)yield return Drawn;
-                        Verify(match.tape.Fresh&&match.tape.Length==Board.rev,"every answer is kept");
+                        Verify(match.tape.Length==Board.rev,"every answer is kept");
                         string left=JsonUtility.ToJson(packet.view);var mode=replies;
                         Home();yield return Drawn;LoadGame("table");yield return Drawn;
                         Verify(page==Place.Arena&&JsonUtility.ToJson(packet.view)==left,"the match goes on where it was left");
@@ -113,13 +113,13 @@ namespace MemeDuel
                 Verify(Board.reason.Length>0||Board.winner==2,"a reason for the end");
                 if(run==0){
                     yield return Press("ĐẤU LẠI");yield return Drawn;
-                    Verify(Fresh&&!showResult&&Board.turn==1&&Board.winner!=0,"rematch by the new rules");
+                    Verify(!showResult&&Board.turn==1&&Board.winner!=0,"rematch by the new rules");
                     EndDeal();Pop(Overlay.Pause);yield return new WaitForSecondsRealtime(.3f);yield return Drawn;
                     string opening=JsonUtility.ToJson(packet.view);
                     yield return Press("LƯU VÀ VỀ SẢNH");yield return Drawn;
                     Verify(page==Place.Home&&Ongoing("table"),"a match of the new rules waits at home");
                     LoadGame("table");yield return Drawn;
-                    Verify(page==Place.Arena&&Fresh&&JsonUtility.ToJson(packet.view)==opening,"it goes on where it was left");
+                    Verify(page==Place.Arena&&JsonUtility.ToJson(packet.view)==opening,"it goes on where it was left");
                     continue;
                 }
                 if(run==1)yield return ReplayTest();
@@ -140,7 +140,7 @@ namespace MemeDuel
             string end=JsonUtility.ToJson(Board.sides[0]);
             int turns=Board.turn,length=Board.rev;
             yield return Press("Xem lại ván này");yield return Drawn;
-            Verify(isReview&&Fresh&&Board.rev==0&&endStep==length,"the replay starts at the first hand");
+            Verify(isReview&&Board.rev==0&&endStep==length,"the replay starts at the first hand");
             playingReplay=false;
             var stops=new List<int>{0};int empty=0;
             while(Board.rev<endStep){
@@ -160,7 +160,7 @@ namespace MemeDuel
             Step(1);Verify(Board.rev==stops[Math.Max(0,stops.Count-12)+1],"and on again");
             stage.CancelScene();ExitReview();yield return Drawn;
             RefreshRecordings();
-            Verify(recorded.Exists(m=>m.tape.Fresh&&m.tape.Length==length),"the shelf keeps the match");
+            Verify(recorded.Exists(m=>m.tape.Length==length),"the shelf keeps the match");
         }
         readonly HashSet<string> filmed=new HashSet<string>();
         Board shownRev;
@@ -210,10 +210,9 @@ namespace MemeDuel
         static bool SamePick(int got,Pick want,Pick[] list)=>(uint)got<list.Length&&list[got].act==want.act&&list[got].id==want.id&&list[got].zone==want.zone;
         int? LastAnswer(int rev)
         {
-            var tape=JsonUtility.FromJson<Tape16>(Engine.Save());
-            return rev<tape.moves.Length?tape.moves[rev]:(int?)null;
+            var given=Engine.Recorded().picks;
+            return rev<given.Length?given[rev]:(int?)null;
         }
-        [Serializable] sealed class Tape16 { public int[] moves=null; }
         IEnumerator PressPick(int n,string shape,bool photo)
         {
             lastPicks=Picks;
@@ -234,12 +233,12 @@ namespace MemeDuel
                     yield return Drawn;
                 }
                 Verify(HasCommands,"commands open for "+p.act+" of "+db.Name(p.id));
-                int at=methods.FindIndex(m=>Picks[m.choices[0]].act==p.act&&Picks[m.choices[0]].effect==p.effect);
+                int at=methods.FindIndex(m=>Picks[m].act==p.act&&Picks[m].effect==p.effect);
                 Verify(at>=0,"a command for "+p.act);
                 if(at/CommandsPerPage*CommandsPerPage!=FirstCommand){SetMethod(at);yield return Drawn;}
                 yield return new WaitForSecondsRealtime(.25f);yield return Drawn;
                 if(photo)Snap("command-"+p.act);
-                yield return Press(PickLabel(methods[at].choices[0]));
+                yield return Press(PickLabel(methods[at]));
                 yield break;
             }
             int face=faces.IndexOf(n);

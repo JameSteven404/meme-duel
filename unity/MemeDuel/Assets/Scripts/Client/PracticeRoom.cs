@@ -132,7 +132,7 @@ namespace MemeDuel
         // Between two films: hint every answer of the opening, and notice when the goal stands on the field.
         void Coach()
         {
-            if(!Training||!Fresh||match.openingCompleted||!canPlay||Carrying||coached==Board)return;
+            if(!Training||match.openingCompleted||!canPlay||Carrying||coached==Board)return;
             var line=practice.clips[db.Preset(match.practice)];
             if(match.tape.seed!=line.tape.seed)return;
             if(Board.turn>1){

@@ -6,7 +6,6 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        int lastShotTurn=-1;
         bool needsSave,recordedAtEnd;
         float rate=1;
         bool replayFrozen,waitingForSeal;
@@ -25,6 +24,7 @@ namespace MemeDuel
         string RateLabel()=>rate.ToString("0.##")+"×";
         public string ActiveFile => episode>=0?"chapter":Training?PracticeFile(db.Preset(match.practice)):"table";
         int queuedAnswer;
+        const string OldSave="Bản lưu trước không tương thích. Tệp cũ sẽ được giữ riêng.";
         // Start at the same hand as the demonstration, with a human in control.
         // Further launches continue the match. Leave finished or damaged saves intact.
         void OpenTablePreview()
@@ -34,7 +34,7 @@ namespace MemeDuel
             var demo=Array.Find(reel.clips,t=>t.key=="duo");
             if(demo?.tape==null)return;
             var tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(demo.tape));
-            tape.moves=Array.Empty<Move>();tape.picks=Array.Empty<int>();tape.first=0;
+            tape.picks=Array.Empty<int>();tape.first=0;
             var start=Engine.Resume(tape);
             episode=-1;
             match=new MatchFile{episode=-1,first=tape.first,mine=0,rival=1,level=1,
@@ -54,7 +54,7 @@ namespace MemeDuel
                     if(old!=null&&!prior.Over){
                         Pop(Overlay.ConfirmNew);return;
                     }
-                }catch(Exception){Tell("Bản lưu trước không tương thích. Tệp cũ sẽ được giữ riêng.");}
+                }catch(Exception){Tell(OldSave);}
             }
             var ep=chapter<0?null:season.episodes[chapter];
             int home=profile.home,away=ep!=null?db.Preset(ep.away):profile.away;
@@ -88,8 +88,8 @@ namespace MemeDuel
         {
             FinishMoveSave();
             needsSave=false;ClearSaveIssue();
-            trainingNotice=null;coached=null;isReview=playback;showResult=savedAtEnd=replayFrozen=recordedAtEnd=false;rate=1;lastShotTurn=-1;
-            packet=initial;raisedIndex=-1;stepLog=0;taken.Clear();replies=Replies.Auto;ForgetScenes();
+            trainingNotice=null;coached=null;isReview=playback;showResult=savedAtEnd=replayFrozen=recordedAtEnd=false;rate=1;
+            packet=initial;raisedIndex=-1;stepLog=0;taken.Clear();replies=Replies.Auto;plan=null;ForgetScenes();
             stage.CancelScene();
             Change(Place.Arena);
             Apply();
@@ -127,7 +127,7 @@ namespace MemeDuel
         void PlayClip(int index,bool continuous=false)
         {
             if(index==reel.clips.Length){
-                try{LoadReplay(Journal.Read<MatchFile>("last"));}catch(Exception e){Tell(e.Message);}
+                try{LoadReplay(Journal.Read<MatchFile>("last",m=>m.tape?.Length>=0?true:throw new InvalidOperationException(OldSave)));}catch(Exception e){Tell(e.Message);}
                 return;
             }
             var clip=reel.clips[index];
@@ -157,8 +157,8 @@ namespace MemeDuel
             int mark=Mathf.Clamp(Board.rev+delta,clipStart,endStep);
             bool restart=delta==0 || (mark==Board.rev&&delta>0);
             if(restart)mark=clipStart;
-            // By the new rules most answers, such as passing, leave the table as it is. The replay walks past them.
-            int by=Fresh&&!restart?Math.Sign(delta):0;
+            // Most answers, such as passing, leave the table as it is. The replay walks past them.
+            int by=restart?0:Math.Sign(delta);
             Packet after;
             try{
                 after=Engine.Review(match.tape,by==0?mark:Board.rev,by);
@@ -166,11 +166,10 @@ namespace MemeDuel
             }
             catch(Exception ex){ExitReview();Tell("Không đọc được nước tiếp theo. "+ex.Message);return;}
             waitingForSeal=false;
-            if(by>0){eventsSeen=after.told;Observe(after,null);return;}
-            if(by==0&&mark==Board.rev+1){Observe(after,match.tape.moves[Board.rev]);return;}
+            if(by>0){eventsSeen=after.told;Observe(after);return;}
             stage.CancelScene();
             stage.ResetCompanions();
-            packet=after;ForgetScenes();lastShotTurn=-1;stage.State(Board);GUIReset();
+            packet=after;ForgetScenes();stage.State(Board);GUIReset();
             if(restart&&Board.rev==0)QueueSeal();
             history.Clear();logFocus=chainFocus=-1;Record(Board);
             wait=.35f;
@@ -208,43 +207,26 @@ namespace MemeDuel
                 AddHistory(state.resolution.Length>1?"Đã giải chuỗi":"Đã xử lý 1 mắt xích",ChainEvent,state.turn,resolution:state.resolution);
         }
         // Without its film, a step only puts the new table in place.
-        void Observe(Packet next,Move? command,bool film=true)
+        void Observe(Packet next,bool film=true)
         {
             var prev=Board;
             packet=next;raisedIndex=-1;
             int told=eventsSeen;
-            if(Fresh)TellEvents();
+            TellEvents();
             if(!film){
                 // Giving up adds no event. Whatever is told now got lost with the connection, and still belongs in the log.
                 if(NetworkMatch&&RoomSurrender(Board)&&told>=eventsSeen){Board.resolution=Array.Empty<ResolvedLink>();Board.cues=Array.Empty<Cue>();}
                 stage.CancelScene();stage.ResetCompanions();stage.State(Board);GUIReset();Record(Board);wait=.18f;
                 return;
             }
-            bool focus=(isReview||!profile.shortEffects) && (lastShotTurn!=Board.turn||!Array.Exists(Board.cues,c=>c.entry=="pendulum"));
-            // Every packet of the new core follows the one on screen, but its number counts only our answers.
-            stage.NothingMissed=Fresh;
-            stage.Play(prev,Board,command,focus,isReview);
-            if(stage.PlannedSpotlight)lastShotTurn=Board.turn;
+            bool focus=isReview||!profile.shortEffects;
+            stage.Play(prev,Board,focus,isReview);
             GUIReset();
             Record(Board);
             if(!isReview&&!NetworkMatch)SaveMove();
             wait=isReview?.53f:Board.actor==1?.42f:.08f;
             if(Board.Over)wait=.34f;
             if(isReview&&NextScene&&Board.rev==endStep)wait=Board.Over?1.95f:1.04f;
-        }
-        void Do(int n)
-        {
-            if(!canPlay||n<0||n>=Board.actions.Length)return;
-            if(NetworkMatch){PlayOnline(n);return;}
-            if(Fresh){Answer(n);return;}
-            // A player can skip the animation and confirm immediately. Honor
-            // that input after the previous revision is durable, in order.
-            FinishMoveSave();
-            var move=Board.actions[n];
-            try{
-                Observe(Engine.Play(Board.rev,n),move);
-            }
-            catch(InvalidOperationException e){Tell(e.Message);GUIReset();}
         }
         void Advance(float dt)
         {
@@ -275,7 +257,8 @@ namespace MemeDuel
                     audioBus.Cue(DuelAudio.ResultCue(Board.winner));
                 }
             }else if(SkippedReply>=0){wait=.15f;Answer(SkippedReply);}
-            else if(!NetworkMatch&&Board.actor==1)Observe(BotMove(),null);
+            else if(Planned>=0){int n=Planned;plan=null;Answer(n);}
+            else if(!NetworkMatch&&Board.actor==1)Observe(BotMove());
         }
         bool Ongoing(string file)=>OngoingMatch(file)!=null;
         MatchFile OngoingMatch(string file)

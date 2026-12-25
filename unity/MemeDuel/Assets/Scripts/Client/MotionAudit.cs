@@ -71,72 +71,45 @@ namespace MemeDuel
             for(int k=0;k<tail;k++)yield return MotionFrame(k%4==0);
             motionTake=null;
         }
-        // The rival opens. The recording starts at the player's first decision.
-        int FirstChoice(string home,string away,uint seed)
-        {
-            var g=Engine.Start(db,db.Preset(home),db.Preset(away),seed,1,null,false);
-            int n=0;
-            while(n==0||g.state.actor!=0){g=g.state.actor==0?Engine.Play(n,g.hint):Engine.Bot(n,1);n++;}
-            return n;
-        }
         // Partners of a large summon that lay turned on the table: sideways, or facing the rival's seat.
         Dictionary<int,float> leaving;
-        bool TurnedPartner(Board b,Board next,int side)=>b.chain.Length==0&&next.chain.Length==0&&!(next.resolution?.Length>0)&&
-            Array.Exists(next.cues,c=>c.side==side&&c.paid!=null&&(c.entry=="fuse"||c.entry=="merge"||c.entry=="ritual")&&
-                c.slot>=0&&next.sides[side].units[c.slot].id==c.id&&
-                Array.Exists(c.paid,o=>o.id>=0&&o.slot>=0&&!b.sides[side].units[o.slot].hidden&&(side==1||b.sides[0].units[o.slot].guard)));
         IEnumerator PartnerTake(int side)
         {
-            string home=null,away=null;uint seed=0;int from=-1,at=-1;
-            for(uint game=0;game<400&&at<0;game++){
-                home=db.decks[(int)(game%db.decks.Length)].name;away=db.decks[(int)((game*7+3)%db.decks.Length)].name;seed=9100+game;from=-1;
-                var p=Engine.Start(db,db.Preset(home),db.Preset(away),seed,1,null,false);
-                for(int n=0;n<160&&!p.state.Over;n++){
-                    var b=p.state;
-                    if(b.actor==0)from=n;
-                    p=b.actor==0?Engine.Play(n,p.hint):Engine.Bot(n,1);
-                    if(from>=0&&TurnedPartner(b,p.state,side)){at=n;break;}
-                }
+            bool Turned(Board b,Happening e)=>e.kind=="moved"&&e.why=="material"&&e.from.side==side&&e.from.Where==Zone.Unit&&
+                !b.sides[side].units[e.from.slot].hidden&&(side==1||b.sides[0].units[e.from.slot].guard);
+            var clip=Film("a large summon with a turned partner for side "+side,(b,p)=>b.state.chain.Length==0&&p.state.chain.Length==0&&
+                Array.Exists(p.view.events,e=>Turned(b.state,e))&&Told() is var told&&Array.Exists(told,e=>Turned(b.state,e))&&
+                Array.Exists(told,e=>e.kind=="summoned"&&e.side==side)&&!Array.Exists(told,e=>e.kind=="activated"),null,null,400);
+            OpenProbe(clip);
+            if(stage.Cutting)yield return NewTable();
+            yield return Drawn;yield return Drawn;
+            var before=Board;
+            var lay=new Dictionary<int,float>();
+            for(int j=0;j<before.sides[side].units.Length;j++){
+                var u=before.sides[side].units[j];var s=stage.Find(Zone.Unit,side,j);
+                if(u.id<0||s==null||s.concealed)continue;
+                stage.FaceCorners(s,out var tl,out var tr,out _,out _);
+                lay[u.id]=Mathf.Atan2(tr.y-tl.y,tr.x-tl.x)*Mathf.Rad2Deg;
             }
-            Verify(at>=0,"a large summon with a turned partner for side "+side);
-            Debug.Log("Turned partner • "+home+" "+away+" "+seed+" "+from+" "+at);
-            yield return Scenario(home,away,seed,1,from);
-            while(Board.rev<=at){
-                for(int k=0;k<240&&!canPlay&&Board.actor==0;k++)yield return Drawn;
-                stage.CancelScene();wait=0;yield return Drawn;
-                int rev=Board.rev;
-                var before=Board;
-                var lay=new Dictionary<int,float>();
-                for(int j=0;j<before.sides[side].units.Length;j++){
-                    var u=before.sides[side].units[j];var s=stage.Find(Zone.Unit,side,j);
-                    if(u.id<0||s==null||s.concealed)continue;
-                    stage.FaceCorners(s,out var tl,out var tr,out _,out _);
-                    lay[u.id]=Mathf.Atan2(tr.y-tl.y,tr.x-tl.x)*Mathf.Rad2Deg;
+            leaving=new Dictionary<int,float>();
+            for(int k=0;k<120&&!stage.Busy;k++)yield return Drawn;
+            Verify(stage.PlannedSpotlight,"a large summon of side "+side);
+            yield return RollTake("partner-big-"+side);
+            int turned=0;
+            foreach(var cost in stage.Shot.paid)
+                if(cost.slot>=0&&lay.TryGetValue(cost.id,out float was)&&Mathf.Abs(Mathf.DeltaAngle(was,0))>60){
+                    turned++;
+                    Verify(leaving.TryGetValue(cost.id,out float now)&&Mathf.Abs(Mathf.DeltaAngle(was,now))<60,
+                        "a partner leaves the table as it lay "+db.Name(cost.id)+": "+was+" > "+now);
                 }
-                lastShotTurn=-1;
-                if(canPlay){Hint();yield return Drawn;Do(picked);}else Advance(1);
-                for(int k=0;k<30&&Board.rev==rev;k++)yield return Drawn;
-                Verify(Board.rev>rev,"the scenario moves on");
-                if(rev<at)continue;
-                Verify(stage.PlannedSpotlight,"a large summon of side "+side);
-                leaving=new Dictionary<int,float>();
-                yield return RollTake("partner-big-"+side);
-                int turned=0;
-                foreach(var cost in stage.Shot.paid)
-                    if(cost.slot>=0&&lay.TryGetValue(cost.id,out float was)&&Mathf.Abs(Mathf.DeltaAngle(was,0))>60){
-                        turned++;
-                        Verify(leaving.TryGetValue(cost.id,out float now)&&Mathf.Abs(Mathf.DeltaAngle(was,now))<60,
-                            "a partner leaves the table as it lay "+db.Name(cost.id)+": "+was+" > "+now);
-                    }
-                Verify(turned>0,"a partner lay turned for side "+side);
-                leaving=null;
-            }
+            Verify(turned>0,"a partner lay turned for side "+side);
+            leaving=null;ExitReview();
         }
         IEnumerator MotionTest()
         {
             profile.reduced=false;profile.shortEffects=false;profile.coach=true;Shader.WarmupAllShaders();
             Prints.Watch=LogFace;
-            yield return Scenario("cs","one-piece",11170,1,4);
+            yield return OpeningHand();
             // The pointer runs across the hand, then leaves it.
             BeginTake("hover");
             int n=Board.sides[0].hand.Length;
@@ -146,23 +119,23 @@ namespace MemeDuel
             }
             motionTake=null;
             var seen=new HashSet<string>();
-            foreach(var (home,away,seed) in new[]{("cs","one-piece",11170u),("ai-hoi","toang",183u),("hoyo","doraemon",568u),("brainrot","meo",77u)}){
-                yield return Scenario(home,away,seed,1,FirstChoice(home,away,seed));
-                for(int step=0;step<44&&!Board.Over;step++){
+            for(int game=0;game<4;game++){
+                yield return Opening(game);
+                for(int step=0;step<320&&!Board.Over;step++){
                     for(int k=0;k<240&&!canPlay&&Board.actor==0;k++)yield return Drawn;
                     stage.CancelScene();wait=0;yield return Drawn;
                     int rev=Board.rev;
-                    if(canPlay){Hint();yield return Drawn;Do(picked);}else Advance(1);
+                    if(canPlay){Hint();yield return Drawn;Answer(picked);}else Advance(1);
                     for(int k=0;k<30&&Board.rev==rev;k++)yield return Drawn;
                     if(Board.rev==rev)break;
                     var c=stage.Shot;
                     string key=string.Join("-",c.kind,c.entry??"",stage.PlannedSpotlight?"big":"small",c.side).Replace("--","-");
                     if(!stage.Busy||!seen.Add(key))continue;
-                    yield return RollTake(home+rev+"-"+key);
+                    yield return RollTake(game+"-"+rev+"-"+key);
                 }
             }
             // The same card dropped by hand lands where it was let go.
-            yield return Scenario("cs","one-piece",11170,1,4);
+            yield return OpeningHand();
             yield return DragEvent(CardPointer.Press,CardPoint(0));
             var goal=stage.Bounds(stage.Find(Zone.Unit,0,3)).center;
             yield return DragEvent(CardPointer.Move,goal);
@@ -171,6 +144,8 @@ namespace MemeDuel
                 BeginTake("drop");
                 for(int k=0;k<4;k++)yield return MotionFrame(k==0);
                 CommitChoice(pendingDrop.options.IndexOf(pendingDrop.action));
+                // The place is answered a moment after the card itself.
+                for(int k=0;k<60&&!stage.Busy;k++)yield return MotionFrame(false);
                 yield return RollTake("drop");
             }
             yield return PartnerTake(0);

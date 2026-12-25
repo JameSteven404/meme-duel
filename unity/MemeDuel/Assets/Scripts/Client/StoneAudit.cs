@@ -124,7 +124,7 @@ namespace MemeDuel
             yield return HitPoint(edge,"close phase label");
             Verify(!PhaseMenu&&Board.rev==turn,"phase label closes without a move");
 
-            yield return DragSetup("duo",0);
+            yield return OpeningHand();
             foreach(bool still in new[]{true,false}){
                 profile.reduced=still;
                 yield return Drawn;
@@ -142,41 +142,41 @@ namespace MemeDuel
                     Verify(!hasChoice&&Board.rev==0,"deselect is free and available without motion");
                 }
             }
-            int action=CommandAt(0),target=Board.actions[action].to;
+            int action=CommandAt(0);
             Rect label=default;
             var before=G.Drawn;
-            G.Drawn+=(source,_,area,_)=>{if(source==CommandCaption(action))label=area;};
+            G.Drawn+=(source,_,area,_)=>{if(source==PickLabel(action))label=area;};
             yield return Frames(2);
             G.Drawn=before;
-            var dial=controls.FindLast(c=>c.label==CommandKey(action)).rect;
+            var dial=controls.FindLast(c=>c.label==PickLabel(action)).rect;
             var far=new Vector2(label.xMax-4,label.center.y);
             Verify(dial.width>=80&&far.x>dial.xMax,"command caption reaches beyond the icon");
             // The empty corner beside the disc lies inside the menu's protected area.
             Probe=new Vector2(far.x,dial.y+12);ProbeClick=true;yield return Drawn;
             Verify(!Consumed&&Board.rev==0&&HasCommands,"empty space neither confirms nor clicks through");
-            yield return DragEvent(CardPointer.Press,far);
-            yield return DragEvent(CardPointer.Release,far);
-            Verify(Board.rev==1&&Board.sides[0].units[target].id==db.Id("Q15"),"caption commits exactly once");
+            yield return HitPoint(far,"command caption");
+            Verify(Board.rev==1&&packet.view.ask.kind=="slot","caption commits exactly once");
             stage.CancelScene();
-            yield return DragSetup("duo",0);
+            yield return OpeningHand();
             var dst=stage.Bounds(stage.Find(Zone.Unit,0,1)).center;
             yield return DragEvent(CardPointer.Press,CardPoint(0));
             yield return DragEvent(CardPointer.Move,dst);
             yield return DragEvent(CardPointer.Release,dst);
-            int guard=Offered("summon",true),upright=Offered("summon",false);
+            int guard=Offered("set"),upright=Offered("summon");
             Probe=Control("drop/"+guard);yield return Frames(2);
             Verify(pendingDrop.action==guard,"hover selects the second stance");
             DropCursor(pendingDrop.options.IndexOf(upright));yield return Frames(3);
             Verify(pendingDrop.action==upright&&Board.rev==0,"stationary pointer respects keyboard choice");
             label=default;
-            G.Drawn+=(source,_,area,_)=>{if(source==CommandCaption(guard))label=area;};
+            G.Drawn+=(source,_,area,_)=>{if(source==PickLabel(guard))label=area;};
             yield return Drawn;
             G.Drawn=before;
             Verify(label.width>86,"defensive caption is wider than the dial");
             yield return HitPoint(new Vector2(label.xMax-3,label.center.y),"drop caption");
-            Verify(pendingDrop==null&&Board.rev==1&&Board.sides[0].units[1].hidden,"caption plays the chosen stance");
-            stage.CancelScene();
-            yield return DragSetup("duo",0);
+            Verify(pendingDrop==null&&Board.rev==1,"one press, one answer");
+            yield return Decided();
+            Verify(Board.sides[0].units[1].hidden,"caption plays the chosen stance");
+            yield return OpeningHand();
             yield return DragEvent(CardPointer.Press,CardPoint(0));
             yield return DragEvent(CardPointer.Release,dst);
             Verify(pendingDrop!=null,"confirmation after moving from hand");
@@ -206,7 +206,7 @@ namespace MemeDuel
             StartGame(-1,true);
             yield return Drawn;yield return Drawn;
             MeasuredPlaces();Snap("empty");
-            yield return Scenario("ai-hoi","toang",183,1,15);
+            yield return Crowded();
             Snap("full",true);
             var board=capture.EncodeToPNG();
             Verify(board.Length>1000,"a picture of the table");
@@ -214,7 +214,7 @@ namespace MemeDuel
         IEnumerator StoneTest()
         {
             profile.reduced=false;profile.coach=true;
-            yield return Scenario("cs","one-piece",11170,1,4);
+            yield return Ready();
             Verify(Stone,"started with the stone field");
             BoardLayout("duel");
             Snap("board");
@@ -277,67 +277,33 @@ namespace MemeDuel
             yield return HitPoint(new Vector2(700,560),"outside the phase choice");
             Verify(!PhaseMenu&&Board.phase=="main","a press elsewhere closes the choice");
             yield return Press("Vào giao tranh");
-            Verify(Board.phase=="battle","the disc starts the battle phase");
+            for(int k=0;k<600&&Board.phase=="main";k++)yield return Drawn;
+            // Without a monster to attack with, the battle phase is over at once.
+            Verify(Board.phase!="main","the disc leaves the phase");
             for(int k=0;k<240&&!(stage.Announcing&&stage.ActionTime>.3f);k++)yield return Drawn;
             Verify(stage.Announcing,"the new phase is announced");Snap("band");
 
-            // All of the spell's names and stances stay readable outside the playing area.
-            var lesson=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(Array.Find(OldClips("old-practice").clips,c=>c.key=="brainrot").tape));
-            Array.Resize(ref lesson.moves,2);
-            yield return InPosition(lesson,1);
-            yield return Press("Gợi ý nước đi   [H]");
-            for(picked=0;picked<Board.actions.Length&&Board.actions[picked].verb!="merge";)picked++;
-            Verify(picked<Board.actions.Length,"a fusion spell to suggest");
-            Verify(SelectCommand(Zone.Hand,Board.actions[picked].via,picked),"select the fusion spell");
-            string label=CommandCaption(picked);bool fits=false;
-            G.Drawn+=(source,text,area,style)=>{
-                if(source==label)fits=style.CalcHeight(new GUIContent(text),area.width)<=area.height+2;
-            };
-            yield return Drawn;yield return Drawn;
-            G.Drawn=observe;
-            Verify(fits,"complete command "+label);
-            var list=CommandArea;
-            Verify(list.x==ListLeft&&!list.Overlaps(ToolRow)&&!list.Overlaps(ToastArea),"long commands clear of tools");
-            Verify(list.x==ToolRow.x&&list.xMax==ToolRow.xMax&&ToolRow.y-list.yMax>=8&&list.y-ToastArea.yMax>=8,"the list keeps to the column of the tools");
-            foreach(var slot in stage.slots)
-                Verify(!stage.SlotBounds(slot).Overlaps(list),"command list clear of "+slot.zone+" "+slot.side);
-            yield return Frames(20);Snap("long-hint");
-            int pages=(methods.Count+CommandsPerPage-1)/CommandsPerPage;
-            Verify(pages>1&&FirstCommand==0,"multi-page list opens at the first pair");
-            for(int n=1;n<=pages;n++){
-                yield return Press("Sau");
-                Verify(CommandArea==list&&FirstCommand==n%pages*CommandsPerPage&&Board.rev==2&&
-                    !WaitingForPayment,"stable list and no payment on page "+n);
-            }
-            yield return Press("card/deselect");
-            Verify(!hasChoice&&Board.rev==2,"dismiss the list without using the spell");
-
-            // What a hint lights up, a second lit slot and the words under a disc all answer a click.
-            yield return Scenario("cs","one-piece",11170,1,4);
-            yield return Press("Gợi ý nước đi   [H]");
-            Verify(CardHint&&Placement(picked),"a hinted place");
-            int revision=Board.rev;
-            yield return HitPoint(DropBounds(picked).center,"hinted slot");
-            Verify(Board.rev==revision+1,"the lit slot plays the hint");
-            yield return Scenario("cs","one-piece",11170,1,4);
+            // A second lit slot and the words under a disc answer a click too.
+            yield return Ready();
             yield return ClickHand(1);
             foreach(int column in new[]{1,3}){
                 yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,0,column)).center,"slot "+column);
-                Verify(pendingDrop!=null&&Board.actions[pendingDrop.anchor].to==column,"the choice moves to slot "+column);
+                Verify(pendingDrop?.goal.at==stage.Find(Zone.Unit,0,column),"the choice moves to slot "+column);
             }
             CancelChoice(true);GUIReset();yield return Drawn;
-            yield return HitPoint(Seal,"phase disc");
+            yield return HitPoint(Seal,"phase disc");yield return Drawn;
             yield return HitPoint(new Vector2(1030,563),"words under the disc");
-            Verify(Board.phase=="battle","the words answer like the disc above them");
-            yield return Scenario("cs","one-piece",11170,1,4);
+            for(int k=0;k<600&&Board.phase=="main";k++)yield return Drawn;
+            Verify(Board.phase!="main","the words answer like the disc above them");
+            yield return Ready();
             yield return TableControls();
 
-            // Both rows, the shared slot and the graveyard filled by ordinary play.
-            yield return Scenario("ai-hoi","toang",183,1,15);
+            // Both rows and the graveyard filled by ordinary play.
+            yield return Crowded();
             var mine=Board.sides[0];
-            Verify(mine.units[3].id>=0&&mine.units[6].id>=0&&mine.supports[3].hidden&&mine.supports[4].hidden&&mine.grave.Length==2,"cards on the stone");
+            int own=Array.FindIndex(mine.units,u=>u.id>=0&&!u.guard),back=Array.FindIndex(mine.supports,s=>s.id!=-2),rival=Array.FindIndex(Board.sides[1].units,u=>u.id!=-2);
             Snap("cards");
-            foreach(var (zone,side,index) in new[]{(Zone.Unit,0,3),(Zone.Unit,0,6),(Zone.Back,0,4),(Zone.Extra,0,0),(Zone.Ground,1,0),(Zone.Unit,1,0),(Zone.Grave,0,0)}){
+            foreach(var (zone,side,index) in new[]{(Zone.Unit,0,own),(Zone.Back,0,back),(Zone.Extra,0,0),(Zone.Unit,1,rival),(Zone.Grave,0,0)}){
                 var s=stage.Find(zone,side,index);
                 G.Probe=stage.Bounds(s).center;yield return Drawn;yield return Drawn;
                 Verify(s.pointed&&s.halo.enabled,"lit "+zone+" "+side+" "+index);
@@ -347,12 +313,12 @@ namespace MemeDuel
             yield return HitPoint(stage.Bounds(stage.Find(Zone.Grave,0)).center,"graveyard");
             Verify(overlay==Overlay.Pile&&pileZone==Zone.Grave&&pileSide==0,"own graveyard");
             yield return Press("Quay lại");
-            yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,0,3)).center,"unit on the stone");
-            Verify(selectedZone==Zone.Unit&&selectedIndex==3,"select a unit on the stone");
+            yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,0,own)).center,"unit on the stone");
+            Verify(selectedZone==Zone.Unit&&selectedIndex==own,"select a unit on the stone");
             Snap("selected");
             // The card being read leaves the rival's piles free, and their click too.
             foreach(var (zone,at) in new[]{(Zone.Out,stage.VoidBounds(1).center),(Zone.Grave,stage.Bounds(stage.Find(Zone.Grave,1)).center)}){
-                Verify(ReaderOpen&&selectedIndex==3,"a card is being read");
+                Verify(ReaderOpen&&selectedIndex==own,"a card is being read");
                 yield return HitPoint(at,"rival "+zone+" beside the reader");
                 Verify(overlay==Overlay.Pile&&pileZone==zone&&pileSide==1,"the reader leaves the rival's "+zone+" its click");
                 overlay=Overlay.None;yield return Drawn;
@@ -363,30 +329,28 @@ namespace MemeDuel
             toastEnd=0;
             // An attacker's commands open below its numbers and above the hand.
             GUIReset();G.Probe=noPointer;yield return Press("Vào giao tranh");
-            for(int k=0;k<600&&stage.Busy;k++)yield return Drawn;
-            yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,0,3)).center,"attacker on the stone");
-            Verify(HasCommands&&selectedZone==Zone.Unit&&selectedIndex==3,"commands of an attacker");
-            var fighter=stage.PrintBounds(stage.Find(Zone.Unit,0,3),false);
-            Verify(CommandPrice(CommandAt(0)).Length==0&&CommandArea.y-(StatLine(fighter,false,false)+StatHalf)>=3,"attack commands clear of the attacker's numbers "+CommandArea+" "+fighter);
+            yield return Decided();
+            yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,0,own)).center,"attacker on the stone");
+            Verify(HasCommands&&selectedZone==Zone.Unit&&selectedIndex==own,"commands of an attacker");
+            var fighter=stage.PrintBounds(stage.Find(Zone.Unit,0,own),false);
+            Verify(CommandArea.y-(StatLine(fighter,false,false)+StatHalf)>=3,"attack commands clear of the attacker's numbers "+CommandArea+" "+fighter);
             for(int i=0;i<mine.hand.Length;i++)
                 Verify(HandLayout.Bounds(0,mine.hand.Length,i,false,false,true).y-CommandArea.yMax>=3.9f,"attack commands clear of hand card "+i+" "+CommandArea);
             yield return Frames(20);Snap("attacker");
             // The same command as a suggestion: its advice stays off the hand and off the attacker.
             isHint=true;yield return Drawn;
             var tip=ReasonArea(CommandArea);
-            Verify(CardHint&&tip.yMax<=776&&tip.yMax<=stage.SlotBounds(stage.Find(Zone.Unit,0,3)).y-4&&!tip.Overlaps(SealArea)&&
-                tip.yMax<=StatLine(stage.PrintBounds(stage.Find(Zone.Unit,0,6),false),false,false)-16.5f,"advice clear of the hand, the attacker, the shared monster's numbers and the phase disc");
+            Verify(CardHint&&tip.yMax<=776&&tip.yMax<=stage.SlotBounds(stage.Find(Zone.Unit,0,own)).y-4&&!tip.Overlaps(SealArea),"advice clear of the hand, the attacker and the phase disc");
             yield return Frames(20);Snap("advice");
-            yield return Scenario("hoyo","doraemon",103,1,28);
-            Verify(Board.sides[0].units[4].guard,"a guarding unit on the stone");
+            yield return Reach("a guarding unit",p=>Turn(p)&&Array.Exists(p.state.sides[0].units,u=>u.id>=0&&u.guard&&!u.hidden));
             Snap("guard");
             yield return Press("Góc toàn sân");yield return Drawn;yield return Drawn;Snap("orbit");
-            yield return Scenario("hoyo","doraemon",568,0,35);
+            yield return Crowded();
             yield return Frames(20);Snap("full");
             Board.sides[0].lp=900;Board.sides[1].lp=2600;stage.State(Board);yield return Drawn;yield return Drawn;
             Snap("worn");
-            yield return Scenario("ai-hoi","toang",183,1,15);
-            Do(Verb("end"));yield return Drawn;yield return Drawn;
+            yield return Crowded();
+            Answer(Verb("end"));yield return Drawn;yield return Drawn;
             for(int k=0;k<400&&stage.Busy;k++)yield return Drawn;
             Snap("rival");
             // The two screens with a panel on the right.

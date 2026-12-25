@@ -201,7 +201,7 @@ namespace MemeDuel
         // Real clips beside still cards of every stock, in the hand, on the table and in the reader.
         IEnumerator StillAndMoving()
         {
-            yield return Scenario("meo","doraemon",568,1,FirstChoice("meo","doraemon",568));
+            yield return OpeningHand();
             int ultra=db.Id("MM-E1"),super=db.Id("MM-10"),rare=db.Id("MM-05"),plain=db.Id("CE1-MM4");
             var mine=Board.sides[0];
             // Only the picture of the table changes. No move is played here.
@@ -310,18 +310,23 @@ namespace MemeDuel
             }
             return far/cells;
         }
-        static readonly string[] arrivals={"clip-big","clip-small","clip-small-answered","still-big","still-small"};
+        static readonly string[] arrivals={"clip-big","clip-small","still-big","still-small"};
+        bool Arrives(Packet p,Predicate<Happening> how)=>Array.Exists(p.view.events,e=>e.kind=="summoned"&&e.Card&&prints.ClipInstalled(e.id)&&how(e))&&
+            Array.Exists(Told(),e=>e.kind=="summoned"&&e.Card&&prints.ClipInstalled(e.id)&&how(e));
+        IEnumerator ClipArrival(int game)=>
+            game==0?Before("a large summon with a clip",(_,p)=>Arrives(p,e=>db.cards[e.id].style is "fusion" or "synchro" or "xyz" or "link"),"hoi-ae"):
+            Opening(game);
         // Summons as the match plays them, until each kind of arrival was seen.
         IEnumerator ClanSummons(HashSet<string> seen)
         {
-            foreach(var (home,away,seed) in new[]{("hoi-ae","hoyo",99u),("meo","ai-hoi",14u),("hoyo","doraemon",568u),("cs","one-piece",11170u),("brainrot","meo",77u),("doraemon","hoyo",91u)}){
-                yield return Scenario(home,away,seed,1,FirstChoice(home,away,seed));
-                for(int step=0;step<44&&!Board.Over;step++){
+            for(int game=0;game<24;game++){
+                yield return ClipArrival(game);
+                for(int step=0;step<320&&!Board.Over;step++){
                     for(int k=0;k<240&&!canPlay&&Board.actor==0;k++)yield return Drawn;
                     // The rival waits for this loop, so no summon passes unseen on a busy computer.
                     stage.CancelScene();FinishMoveSave();wait=600;yield return Drawn;
                     int rev=Board.rev;
-                    if(canPlay){Hint();yield return Drawn;Do(picked);}else{wait=0;Advance(1);}
+                    if(canPlay){Hint();yield return Drawn;Answer(picked);}else{wait=0;Advance(1);}
                     if(Board.rev==rev)break;
                     wait=600;
                     int id=stage.Shot.id;
@@ -369,15 +374,17 @@ namespace MemeDuel
         {
             profile.reduced=reduced;profile.stillCards=!reduced;Apply();
             bool big=false,small=false;
-            foreach(var (home,away,seed) in new[]{("hoi-ae","hoyo",5u),("meo","ai-hoi",14u)}){
-                yield return Scenario(home,away,seed,1,FirstChoice(home,away,seed));
-                for(int step=0;step<4&&!Board.Over;step++){
+            // Reduced motion has neither entrance to wait for.
+            for(int game=0;game<(reduced?2:12)&&!(big&&small);game++){
+                yield return ClipArrival(game);
+                for(int step=0;step<120&&!(big&&small)&&!Board.Over;step++){
                     for(int k=0;k<240&&!canPlay&&Board.actor==0;k++)yield return Drawn;
                     stage.CancelScene();FinishMoveSave();wait=600;yield return Drawn;
-                    if(canPlay){Hint();yield return Drawn;Do(picked);}else{wait=0;Advance(1);}
+                    if(canPlay){Hint();yield return Drawn;Answer(picked);}else{wait=0;Advance(1);}
                     wait=600;
                     bool clip=stage.Shot.id>=0&&prints.ClipInstalled(stage.Shot.id);
-                    for(int k=0;k<400&&stage.Busy;k++){
+                    // Only the scene of a card with a clip is watched to its end.
+                    for(int k=0;k<(clip?400:12)&&stage.Busy;k++){
                         yield return Drawn;
                         Verify(!stage.ClipOnScreen&&prints.ClipsHeld==0,"every picture is still "+(reduced?"in reduced motion":"when the setting is off"));
                         if(clip&&stage.ShowsCard(stage.Shot.id)){big|=stage.Spotlight;small|=!stage.PlannedSpotlight;}

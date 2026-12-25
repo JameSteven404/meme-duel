@@ -79,6 +79,9 @@ namespace MemeDuel
             var seenText=new SortedSet<string>(StringComparer.Ordinal);
             var measurement=new GUIContent();
             string context="";
+            var asks=Array.ConvertAll(new[]{"tribute","material","target","respond"},kind=>(kind,tape:Search("a question "+kind,(_,p)=>!p.state.Over&&p.state.actor==0&&
+                (kind=="respond"?Reply(p)&&p.state.chain.Length>0:p.view.ask.kind==kind))));
+            var marked=Search("a monster under an effect",(_,p)=>!p.state.Over&&p.state.actor==0&&Turn(p)&&Array.Exists(p.state.sides[0].units,u=>u.id>=0&&!u.hidden&&u.marks.Length>0));
             G.Drawn=(source,rendered,area,style)=>{
                 if(area.yMax<=0||area.yMin>=900||area.xMax<=0||area.xMin>=1600||string.IsNullOrWhiteSpace(source))return;
                 string row=DuelLanguage.Code+"\t"+context+"\t"+source.Replace("\n"," ")+"\t"+rendered.Replace("\n"," ");
@@ -134,7 +137,7 @@ namespace MemeDuel
                     context="chain";
                     yield return TranslatedChain(code);
                     context="table";
-                    yield return DragSetup("duo",0);
+                    yield return OpeningHand();
                     context="roster";
                     ViewStartingList();
                     yield return Frames(3);
@@ -153,7 +156,7 @@ namespace MemeDuel
                     yield return DragEvent(CardPointer.Press,start);
                     yield return DragEvent(CardPointer.Release,dst);
                     context="drop";
-                    Verify(Board.rev==0&&Offered("summon",true)>=0,"guard option in "+code);
+                    Verify(Board.rev==0&&Offered("set")>=0,"guard option in "+code);
                     Snap("drop-"+code,true);
                     yield return DragEvent(CardPointer.Cancel,dst);
                     context="table";
@@ -161,13 +164,12 @@ namespace MemeDuel
                     yield return DragEvent(CardPointer.Release,start);
                     Verify(hasChoice&&picked>=0&&Board.rev==0,"tap in "+code);
                     Snap("tap-"+code,true);
-                    int guard=methods.FindIndex(m=>Board.actions[m.choices[0]].guard);
-                    var button=controls.FindLast(c=>c.label==VerbLabel(methods[guard].choices[0])).rect;
-                    yield return DragEvent(CardPointer.Press,button.center);
-                    yield return DragEvent(CardPointer.Move,dst);
-                    Snap("drag-"+code,true);
-                    yield return DragEvent(CardPointer.Release,dst);
-                    Verify(Board.rev==1&&Board.sides[0].units[1].hidden,"mixed input in "+code);
+                    GUIReset();yield return Drawn;
+                    yield return Drop(start,dst,"drag-"+code);
+                    yield return ConfirmDrop("set");
+                    yield return Decided();
+                    int begun=Board.rev;
+                    Verify(Board.sides[0].units[1].hidden,"mixed input in "+code);
                     stage.CancelScene();Probe=noPointer;
                     yield return Drawn;
                     context="pause";
@@ -177,59 +179,24 @@ namespace MemeDuel
                     yield return Press("Ngôn ngữ");
                     yield return Press("locale/"+code);
                     yield return Press("Đã xong");
-                    Verify(overlay==Overlay.Pause&&Board.rev==1,"pause history "+code);
+                    Verify(overlay==Overlay.Pause&&Board.rev==begun,"pause history "+code);
                     ClosePopup();Home();
                     yield return Drawn;
-                    context="shared";
-                    yield return Scenario("brainrot","ai-hoi",2466,1,5);
-                    var shared=stage.Bounds(stage.Find(Zone.Unit,0,6)).center;
-                    yield return DragEvent(CardPointer.Press,CardPoint(1));
-                    yield return DragEvent(CardPointer.Release,shared);
-                    Verify(pendingDrop!=null&&pendingDrop.pairByMonster,"paired fusion in "+code);
-                    yield return Frames(2);
-                    Snap("fusion-"+code,true);
-                    context="materials";
-                    yield return Press("drop/"+pendingDrop.anchor);
-                    VerifyUnpaid(5);
-                    yield return Press(CostSite(ingredients[0]));
-                    Snap("materials-"+code,true);
-                    yield return Press("Quay lại");
-                    Verify(!WaitingForPayment&&overlay==Overlay.None&&Board.rev==5,"cancel fusion in "+code);
-                    context="tribute";
-                    yield return OpenTwoTributes();
-                    yield return Press(CostSite(1));
-                    VerifyUnpaid(2);
-                    yield return Press(CostSite(3));
-                    Verify(PaymentComplete&&requiredCards==10&&Board.rev==2,"two selected tributes in "+code);
-                    Snap("tribute-"+code,true);
-                    yield return Press("Quay lại");
-                    Home();yield return Drawn;
-                    context="reply";
-                    yield return Scenario("toang","cs",35,0,14);
-                    Verify(canPlay&&ChainOpen&&Board.active==1,"response prompt in "+code);
-                    Snap("reply-"+code,true);
-                    // A name cut to fit stays a piece of that name. No word of it is translated.
-                    var struck=Board.sides[0].units;
-                    int blow=Board.chain[0].to,whole=struck[blow].id,cut=0;
-                    string longName=db.Name(struck[blow].id=db.Id("GI22")),shown="";
-                    var measureLabels=G.Drawn;
-                    G.Drawn+=(_,text,_,_)=>{
-                        if(!text.StartsWith("× ",StringComparison.Ordinal)&&!text.StartsWith("Mất ",StringComparison.Ordinal))return;
-                        cut++;shown=text;
-                    };
-                    yield return Drawn;yield return Drawn;
-                    G.Drawn=measureLabels;Snap("cut-"+code,true);struck[blow].id=whole;
-                    int end=shown.IndexOf('…');
-                    Verify(cut>0&&end>0&&longName.StartsWith(shown.Substring(shown.IndexOf(' ')+1,end-shown.IndexOf(' ')-1),StringComparison.Ordinal),
-                        "shortened name in "+code+": "+shown);
+                    foreach(var (kind,tape) in asks){
+                        context=kind;
+                        yield return InPosition(tape);
+                        Verify(Asks&&packet.view.ask.kind==kind,kind+" in "+code);
+                        yield return Frames(20);Snap("ask-"+kind+"-"+code,true);
+                    }
+                    int waiting=Board.rev;
                     OpenChain();yield return Drawn;
                     Verify(overlay==Overlay.Chain,"pending response list in "+code);
                     Snap("pending-"+code,true);
                     yield return Press("Về bàn đấu");
-                    Verify(ChainOpen&&Board.rev==14,"inspect without spending in "+code);
+                    Verify(Board.rev==waiting,"inspect without spending in "+code);
                     Home();yield return Drawn;
                     context="status";
-                    yield return DragSetup("chapter1",3);
+                    yield return InPosition(marked);
                     OpenStatus();
                     yield return Frames(3);
                     Verify(overlay==Overlay.Status&&statusUnits.Count>0,"translated field status "+code);

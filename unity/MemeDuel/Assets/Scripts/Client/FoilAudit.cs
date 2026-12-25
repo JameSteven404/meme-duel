@@ -159,7 +159,7 @@ namespace MemeDuel
                 FinishDrag();
                 Verify(!prints.HeldToInspect&&prints.InspectionAngle==Vector2.zero,"interrupted drag");
                 Home();yield return Drawn;
-                yield return DragSetup("duo",0);
+                yield return OpeningHand();
                 Inspect(db.Id("Q15"));yield return Frames(3);
                 var p=new Vector2(497,477);
                 yield return InspectEvent(EventType.MouseDown,p);

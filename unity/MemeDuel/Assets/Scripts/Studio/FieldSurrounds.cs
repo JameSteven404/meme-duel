@@ -72,7 +72,7 @@ namespace MemeDuel
             for(int seat=0;seat<2;seat++)DisplayWear(seat,8000);
             foreach(var cell in slots){
                 if(cell.zone==Zone.Unit&&cell.index>=5)cell.side=0;
-                cell.id=-2;cell.occupied=cell.guard=cell.shown=cell.concealed=false;
+                cell.id=-2;cell.occupied=cell.guard=cell.concealed=false;
                 cell.face.enabled=cell.shadow.enabled=false;
                 foreach(var layer in cell.stack)layer.enabled=false;
                 Light(cell,false,false);

@@ -65,7 +65,7 @@ namespace MemeDuel
                 Text(R(x,r.y+29,wide,46),hasChain?visible?db.Name(id):"Lá úp":entry.label,16,Ivory,Face.Plain,TextAnchor.UpperLeft,true,12,hasChain&&visible);
                 if(hasChain||hasMaterials)Chevron(more.center,1,Hot(more)||hasChain&&Hot(r)?Sun:Pale,7);
                 if(hasChain&&Hit(r,"Xem chuỗi")){chainFocus=k;chainHistoryPage=0;return;}
-                if(hasMaterials&&Hit(more,"Xem nguyên liệu")){logFocus=k;materialPage=0;return;}
+                if(hasMaterials&&Hit(more,"log-paid/"+k)){logFocus=k;materialPage=0;return;}
                 if(face&&!hasChain&&Hit(r,"log-card/"+k)){Inspect(id);return;}
             }
             if(pages>1)logPage=G.Page(R(panel.x+16,panel.yMax-50,240,44),logPage,pages);

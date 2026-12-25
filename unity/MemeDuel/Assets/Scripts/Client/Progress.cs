@@ -229,7 +229,7 @@ namespace MemeDuel
         bool RematchAllowed()
         {
             try{
-                foreach(var deck in match.tape.decks)Engine.Validate(deck,match.tape.Fresh);
+                foreach(var deck in match.tape.decks)Engine.Validate(deck);
                 return true;
             }catch(Exception e){
                 Tell("Về sảnh để chọn bộ mới. "+e.Message,5,overResult:true);
@@ -246,7 +246,7 @@ namespace MemeDuel
             var last=match.tape;
             var initial=new Tape{version=last.version,first=last.first,decks=last.decks,
                 seed=shuffle?(uint)(DateTime.UtcNow.Ticks^(DateTime.UtcNow.Ticks>>32)):last.seed,
-                data=last.data,decoy=last.decoy,moves=Array.Empty<Move>(),picks=Array.Empty<int>()};
+                data=last.data,decoy=last.decoy,picks=Array.Empty<int>()};
             try{
                 var first=Engine.Resume(initial);
                 match=new MatchFile{episode=match.episode,answer=match.answer,practice=match.practice,

@@ -62,7 +62,7 @@ namespace MemeDuel
             return new Tape{
                 version=Tape.Current,data=row.data,first=row.first,seed=checked((ulong)row.seed),
                 decks=new[]{db.PlayDeck(db.PlayIndex(row.home)),db.PlayDeck(db.PlayIndex(row.away))},
-                moves=Array.Empty<Move>(),picks=row.picks
+                picks=row.picks
             };
         }
     }
@@ -100,7 +100,7 @@ namespace MemeDuel
             var initial=Engine.Review(match.tape,step);
             stage.CancelScene();
             packet=initial;ForgetScenes();stage.ResetCompanions();stage.State(Board);
-            clipStart=step;lastShotTurn=-1;
+            clipStart=step;
             GUIReset();history.Clear();logFocus=chainFocus=-1;Record(Board);
             replayFrozen=false;playingReplay=true;wait=1.1f;
         }

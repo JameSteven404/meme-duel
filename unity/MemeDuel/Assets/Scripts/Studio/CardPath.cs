@@ -55,13 +55,11 @@ namespace MemeDuel
             return n>0;
         }
         // Where the card lay in the previous snapshot. The rival's hand only tells its size.
-        Pose? Origin(int seat,int id,Move? act,float towards)
+        Pose? Origin(int seat,int id,float towards)
         {
             if(previousView==null)return null;
             var old=previousView.sides[seat];var now=goalView.sides[seat];
             if(id>=0&&old.hand.Length>0&&old.hand[0]>=0&&Fewer(old.hand,now.hand,id)){
-                int from=act.HasValue?act.Value.from:-1;
-                if((uint)from<(uint)old.hand.Length&&old.hand[from]==id&&left.Add(from))return InHand(previousView,seat,from);
                 for(int i=old.hand.Length-1;i>=0;i--)if(old.hand[i]==id&&left.Add(i))return InHand(previousView,seat,i);
             }
             if(id>=0)for(int n=0;n<old.supports.Length;n++){
@@ -70,8 +68,8 @@ namespace MemeDuel
                     return OnTable(Find(Zone.Back,seat,n),false,a.hidden);
             }
             if(id>=0&&Fewer(old.grave,now.grave,id))return OnTable(Find(Zone.Grave,seat),false,false);
-            if(id>=0&&db.cards[id].extra&&old.extra.Length+old.high.Length>now.extra.Length+now.high.Length)
-                return OnTable(Find(Zone.Extra,seat),false,!Fewer(old.high,now.high,id));
+            if(id>=0&&db.cards[id].extra&&old.extra.Length>now.extra.Length)
+                return OnTable(Find(Zone.Extra,seat),false,true);
             if(old.hand.Length>0&&old.hand[0]<0&&old.hand.Length>now.hand.Length-gaining[seat]&&left.Count<old.hand.Length){
                 // Any back may leave. The nearest one crosses the fewest cards.
                 int pick=-1;float best=float.PositiveInfinity;
@@ -91,7 +89,7 @@ namespace MemeDuel
             if(activated!=null)activated.face.enabled=activated.shadow.enabled=activated.occupied;
             activated=null;activeFrom=activeTo=null;settling=false;
         }
-        void PlanPaths(Move? act)
+        void PlanPaths()
         {
             var dropped=letGo;letGo=null;
             if(reduced||previousView==null)return;
@@ -99,19 +97,19 @@ namespace MemeDuel
                 // Links already shown by an earlier revision stay where they are.
                 bool fresh=false;
                 foreach(var beat in chainBeats)fresh|=beat.phase==LinkPhase.Attach&&beat.index==i;
-                linkFrom.Add(fresh?Origin(replies[i].side,replies[i].id,act,800):null);
+                linkFrom.Add(fresh?Origin(replies[i].side,replies[i].id,800):null);
             }
             if(wasReply&&!dramatic)foreach(var link in replies)Spend(link.side,link.id);
             if(simpleFly){
                 settling=dropped==destination&&Shot.side==0;
-                starts.Add(settling?(Pose?)null:Origin(Shot.side,destination.id,act,Bounds(destination).center.x));
-                foreach(var s in secondary)starts.Add(Origin(s.side,s.id,null,Bounds(s).center.x));
+                starts.Add(settling?(Pose?)null:Origin(Shot.side,destination.id,Bounds(destination).center.x));
+                foreach(var s in secondary)starts.Add(Origin(s.side,s.id,Bounds(s).center.x));
                 return;
             }
             if(replyLength>0||Shot.id<0||Shot.kind!="spell"&&Shot.kind!="trap"&&Shot.kind!="cancel")return;
             int seat=Shot.side;
             activeFrom=Shot.kind=="trap"&&Shot.slot>=0?OnTable(Find(Zone.Back,seat,Shot.slot),false,
-                previousView.sides[seat].supports[Shot.slot].hidden):Origin(seat,Shot.id,act,800);
+                previousView.sides[seat].supports[Shot.slot].hidden):Origin(seat,Shot.id,800);
             var now=goalView.sides[seat];
             for(int n=0;n<now.supports.Length&&activated==null;n++)
                 if(now.supports[n].id==Shot.id&&!now.supports[n].hidden)activated=Find(Zone.Back,seat,n);

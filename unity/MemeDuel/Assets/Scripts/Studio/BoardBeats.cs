@@ -150,7 +150,7 @@ namespace MemeDuel
         }
         // Winning on the initial draw has no preceding command, including in LAN.
         // Use the adjudicated finish reason, never the number of cards in a hand.
-        public static bool Sealed(Board b)=>b!=null&&b.Over&&(uint)b.winner<2&&b.reason is "Đủ 5 mảnh Phong Ấn" or "Đủ 6 mảnh Phong Ấn";
+        public static bool Sealed(Board b)=>b!=null&&b.Over&&(uint)b.winner<2&&b.reason=="Đủ 5 mảnh Phong Ấn";
         public static string VictoryLabel(Board b)=>Sealed(b)?"Vũ Công Người Brazil   /   "+b.reason:b.reason;
         public void PlaySeal(Board b)
         {

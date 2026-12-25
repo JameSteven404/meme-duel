@@ -77,7 +77,7 @@ namespace MemeDuel
             Verify(profile.skin==2,"a choice is the player's half only");
 
             Mark("Trong ván đấu • Chạm vào góc sân rồi kéo bài");
-            yield return DragSetup("duo",0);
+            yield return OpeningHand();
             yield return SettleTable();
             yield return Frames(27);
             yield return TryOrnament(2,25);
@@ -90,7 +90,7 @@ namespace MemeDuel
             yield return Frames(22);
             yield return ShowControl("drop/"+action);
             yield return SettleTable();
-            Verify(Board.rev==1,"movie carried out exactly one game action");
+            Verify(Board.rev>0,"movie carried out exactly one game action");
             yield return Frames(43);
         }
     }

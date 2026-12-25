@@ -14,7 +14,7 @@ namespace MemeDuel
         public Transform rim;
         public Renderer pad,face,shadow;
         public Renderer[] stack;
-        public bool occupied,guard,concealed,shown,glowing,pointed;
+        public bool occupied,guard,concealed,glowing,pointed;
         // On the stone: a soft light around the place, and a tint inside it.
         public Renderer halo,fill;
         public int look=-9;
@@ -316,17 +316,17 @@ namespace MemeDuel
         {
             int j=s.index;
             int id=-2,count=0,layers=0;
-            s.concealed=s.guard=s.shown=false;
+            s.concealed=s.guard=false;
             switch(s.zone){
                 case Zone.Unit:
                     var u=p.units[j];id=u.id;s.guard=u.guard;s.concealed=u.hidden;count=u.overlay.Length;
                     layers=s.concealed?0:Math.Min(count,3);break;
                 case Zone.Back:
-                    var t=p.supports[j];id=t.id;s.concealed=t.hidden;s.shown=t.exposed;break;
+                    var t=p.supports[j];id=t.id;s.concealed=t.hidden;break;
                 case Zone.Ground:id=p.ground;break;
                 case Zone.Deck:count=p.deck;id=count>0?-1:-2;break;
                 case Zone.Grave:count=p.grave.Length;id=count>0?p.grave[count-1]:-2;break;
-                case Zone.Extra:count=p.extra.Length+p.high.Length;id=count==0?-2:p.high.Length>0?p.high[p.high.Length-1]:-1;break;
+                case Zone.Extra:count=p.extra.Length;id=count==0?-2:-1;break;
             }
             if(s.zone==Zone.Deck||s.zone==Zone.Extra||s.zone==Zone.Grave)
                 layers=Math.Min(6,Math.Max(0,count-1));

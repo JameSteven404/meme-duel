@@ -7,11 +7,10 @@ namespace MemeDuel
     internal sealed partial class DuelStage
     {
         const float SealLength=9.65f;
-        static readonly string[] marks={"X1","X2","X3","X4","X5","X6"};
-        static readonly int[] gems={0xffec54,0x39ffb7,0x42caff,0xff8753,0xff548d,0xffcd21};
-        readonly int[] sealIds=new int[6];
-        // Matches of the old rules needed a sixth piece.
-        int Pieces=>goalView.reason=="Đủ 6 mảnh Phong Ấn"?6:5;
+        static readonly string[] marks={"X1","X2","X3","X4","X5"};
+        static readonly int[] gems={0xffec54,0x39ffb7,0x42caff,0xff8753,0xff548d};
+        readonly int[] sealIds=new int[5];
+        const int Pieces=5;
         Material festival;
         SealSource selection;
         public SealSource Selection
@@ -79,7 +78,7 @@ namespace MemeDuel
             float gather=Ease(2.02f,2.435f,t);
             float heading=(1-Ease(1.61f,1.95f,t))*fade;
             Mid(R(276,71,1048,50),"PHONG ẤN     /     "+(goalView.winner==0?"BÊN BẠN":"ĐỐI THỦ"),21,Alpha(theme,heading));
-            Mid(R(190,116,1220,89),Pieces==6?"SÁU MẢNH HỢP NHẤT":"NĂM MẢNH HỢP NHẤT",62,Alpha(Ivory,heading),Face.Smash);
+            Mid(R(190,116,1220,89),"NĂM MẢNH HỢP NHẤT",62,Alpha(Ivory,heading),Face.Smash);
             VisibleSeals=0;
             for(int i=0;i<Pieces;i++){
                 float age=t-i*.20f;
@@ -103,7 +102,7 @@ namespace MemeDuel
                 Border(label,Alpha(Ink,tag),Alpha(C(gems[i]),tag),7);
                 Mid(label,marks[i],23,Alpha(C(gems[i]),tag),Face.Bold);
             }
-            Mid(R(326,739,948,51),Pieces==6?"Đủ 6 mảnh khác nhau trên tay và trên sân ngửa":"Đủ 5 mảnh khác nhau trên tay",21,Alpha(Paper,heading));
+            Mid(R(326,739,948,51),"Đủ 5 mảnh khác nhau trên tay",21,Alpha(Paper,heading));
         }
         void SealName(float t,float fade)
         {

@@ -92,21 +92,9 @@ namespace MemeDuel
         }
         // A successful arrival carries the public cost from Rust. A rewind or a
         // reconnect in the middle of a chain needs no private move history.
-        void Collect(Board from,Board goal,Move? act,Cue cue)
+        void Collect(Board from,Cue cue)
         {
-            var player=goal.sides[cue.side];
-            if(cue.entry=="pendulum"){
-                for(int n=0;n<player.supports.Length;n++){
-                    var t=player.supports[n];
-                    if(t.id<0||t.hidden||db.cards[t.id].scale<=0)continue;
-                    gifts.Add(t.id);giftsAt.Add(OnTable(Find(Zone.Back,cue.side,n),false,false));
-                }
-                return;
-            }
             if(cue.paid==null)return;
-            // Only the local player's last selection may supply a hand position.
-            ulong selected=cue.side==0&&from!=null&&from.actor==0&&from.chain.Length==0?
-                (act?.material??0UL):0UL;
             foreach(var cost in cue.paid){
                 if(cost.id<0)continue;
                 gifts.Add(cost.id);
@@ -117,20 +105,10 @@ namespace MemeDuel
                     continue;
                 }
                 var at=HandLayout.Center(cue.side,1,0,reviewHand);
-                if(selected!=0){
-                    var hand=from.sides[0].hand;
-                    for(int n=0;n<hand.Length&&n+7<64;n++){
-                        ulong bit=1UL<<(n+7);
-                        if((selected&bit)==0||hand[n]!=cost.id)continue;
-                        at=HandLayout.Center(0,hand.Length,n,reviewHand);
-                        selected&=~bit;
-                        break;
-                    }
-                }
                 giftsAt.Add(new Pose(at,FaceRect(default,151).size,0,false));
             }
         }
-        public void Play(Board previous,Board goal,Move? input,bool full,bool review=false)
+        public void Play(Board previous,Board goal,bool full,bool review=false)
         {
             CancelScene();
             reviewHand=review;
@@ -147,23 +125,23 @@ namespace MemeDuel
                 }
                 if(!delayActors&&(e.kind=="trap"||e.kind=="cancel"))pets[e.side].React("trap");
                 int rank=e.kind=="extra"?19:e.kind=="summon"?16:e.kind=="attack"?13:e.kind=="trap"?11:
-                    e.kind=="cancel"?10:e.kind=="spell"?9:e.kind=="setunit"||e.kind=="set"||e.kind=="scale"?8:
-                    e.kind=="flip"||e.kind=="turncard"?7:e.kind=="turn"?5:e.kind=="offer"?4:e.kind=="draw"?3:1;
+                    e.kind=="cancel"?10:e.kind=="spell"?9:e.kind=="setunit"||e.kind=="set"?8:
+                    e.kind=="flip"||e.kind=="turncard"?7:e.kind=="turn"?5:e.kind=="draw"?3:1;
                 if(rank>priority){Shot=e;priority=rank;}
             }
             PrepareBeats(previous,goal,full);
-            if(priority==0){Duration=touchAt=.12f;FinishTiming();return;}
+            if(priority==0){Duration=touchAt=.12f;FinishTiming();Swallow(0);return;}
             var c=Shot;
             bool enter=(c.kind=="extra"||c.kind=="summon") && c.id>=0;
             var style=c.id>=0?db.cards[c.id].style:"";
-            Channel=c.entry=="pendulum"?5:c.entry=="ritual"?3:
+            Channel=c.entry=="ritual"?3:
                 c.entry=="merge"?0:c.entry!="fuse"?-1:
                 style=="fusion"?0:style=="synchro"?1:style=="xyz"?2:style=="link"?4:-1;
             if(c.id>=0){LiveAttack=db.cards[c.id].atk;LiveGuard=db.cards[c.id].def;}
             if(enter&&Channel<0&&db.cards[c.id].level>=7)Channel=6;
             dramatic=full && !reduced && enter && Channel>=0;
             bool unit=enter||c.kind=="flip"||c.kind=="turncard"||c.kind=="setunit";
-            if(unit||c.kind=="set"||c.kind=="scale")destination=Find(unit?Zone.Unit:Zone.Back,c.side,c.slot);
+            if(unit||c.kind=="set")destination=Find(unit?Zone.Unit:Zone.Back,c.side,c.slot);
             dst=destination==null?Vector3.zero:destination.at+Vector3.up*destination.lift;
             if(enter){
                 if(!delayActors)pets[c.side].React(c.kind);
@@ -197,7 +175,7 @@ namespace MemeDuel
             if(dramatic){
                 Duration=Charge+Reveal;
                 hue=StylesColor[Channel];
-                Collect(previous,goal,input,c);
+                Collect(previous,c);
                 if(destination!=null)destination.face.enabled=destination.shadow.enabled=false;
                 ScheduleSound("charge");
             }else{
@@ -215,7 +193,7 @@ namespace MemeDuel
                     case "summon":case "extra": ScheduleSound("summon");break;
                     case "turn":ScheduleSound("turn");break;
                     case "attack":ScheduleSound(Direct&&!reduced?"coil":"attack");break;
-                    case "spell":case "offer":ScheduleSound("chain");break;
+                    case "spell":ScheduleSound("chain");break;
                     case "set":case "flip":case "turncard":ScheduleSound("flip");break;
                     case "draw":ScheduleSound("draw");break;
                     default:ScheduleSound("move");break;
@@ -225,7 +203,7 @@ namespace MemeDuel
             // A chain that answers at once leaves no room for the cut-in.
             playsClip&=dramatic||Duration>=CutIn;
             PlanLanding(enter,full);
-            PlanPaths(input);
+            PlanPaths();
             FinishTiming();
             Motion(0);
             // This step can still be drawn in this frame: its cards must already be on their way.

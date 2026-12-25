@@ -15,26 +15,25 @@ namespace MemeDuel
             Verify(cardProbe==CardPointer.None&&Consumed,"pointer "+dragEventNumber+" "+input+" "+p+" at "+page+" "+overlay+" rev "+Board?.rev);
             yield return Drawn;
         }
-        IEnumerator DragSetup(string key,int rev)
-        {
-            var original=Array.Find(OldClips("old-showcase").clips,t=>t.key==key)??Array.Find(OldClips("old-tutorials").clips,t=>t.key==key);
-            var copy=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(original.tape));
-            Array.Resize(ref copy.moves,rev);
-            Probe=noPointer;
-            yield return InPosition(copy,1);
-        }
-        int Offered(string verb,bool guard=false)
+        Vector2 PlaceOf(Zone zone,int side,int index)=>stage.Bounds(stage.Find(zone,side,index)).center;
+        int Offered(string act)
         {
             Verify(pendingDrop!=null&&pendingDrop.owner.board==Board&&overlay==Overlay.None,"waiting for player after release");
-            int action=pendingDrop.options.FindIndex(i=>Board.actions[i].verb==verb&&Board.actions[i].guard==guard);
-            Verify(action>=0,"post-drop option "+verb+"/"+guard+" • "+string.Join(" ",pendingDrop.options.ConvertAll(i=>VerbLabel(i))));
-            return pendingDrop.options[action];
+            int way=pendingDrop.options.Find(i=>Picks[i].act==act);
+            Verify(Picks[way].act==act,"post-drop option "+act+" • "+string.Join(" ",pendingDrop.options.ConvertAll(i=>Picks[i].act)));
+            return way;
         }
-        IEnumerator ConfirmDrop(string verb,bool guard=false)
+        IEnumerator ConfirmDrop(string act)
         {
-            int action=Offered(verb,guard);
-            yield return Press("drop/"+action);
-            Verify(pendingDrop==null,"choice dismissed after "+verb);
+            yield return Press("drop/"+Offered(act));
+            Verify(pendingDrop==null,"choice dismissed after "+act);
+        }
+        IEnumerator Drop(Vector2 from,Vector2 to,string picture=null)
+        {
+            yield return DragEvent(CardPointer.Press,from);
+            yield return DragEvent(CardPointer.Move,to);
+            if(picture!=null)Snap(picture);
+            yield return DragEvent(CardPointer.Release,to);
         }
         IEnumerator DragTest()
         {
@@ -51,7 +50,7 @@ namespace MemeDuel
                         r.center.y+dy<=back.y+2&&r.yMax>-10),"hand edges "+side+" "+n+" "+i+" "+r+" "+back);
                 }
             }
-            yield return DragSetup("duo",0);
+            yield return OpeningHand();
             BoardLayout("duel");
             // The bottom row of the screen is where a fast mouse ends up.
             bool calm=profile.reduced;
@@ -63,247 +62,146 @@ namespace MemeDuel
             }
             profile.reduced=calm;Probe=noPointer;yield return Drawn;
             var pos=CardPoint(0);
-            var dst=stage.Bounds(stage.Find(Zone.Unit,0,1)).center;
+            var dst=PlaceOf(Zone.Unit,0,1);
             var empty=new Vector2(224,354);
+            int start=Board.rev,mine=Board.sides[0].hand[0];
+            bool Untouched()=>Board.rev==start&&Board.sides[0].hand[0]==mine&&!Carrying;
             for(int j=0;j<5;j++){
                 var slot=stage.Find(Zone.Unit,0,j);
                 var place=stage.Bounds(slot).center;
-                yield return DragEvent(CardPointer.Press,CardPoint(0));
-                yield return DragEvent(CardPointer.Move,place);
-                yield return DragEvent(CardPointer.Release,place);
-                int defense=Offered("summon",true);
-                Probe=Control("drop/"+defense);
+                yield return Drop(pos,place);
+                int set=Offered("set");
+                Probe=Control("drop/"+set);
                 yield return Frames(4);
-                Verify(Board.rev==0&&Board.actions[defense].to==j&&pendingDrop.action==defense&&stage.HasPreview(slot),
-                    "defense preview at column "+(j+1));
+                Verify(Untouched()&&pendingDrop.goal.at==slot&&pendingDrop.action==set&&stage.HasPreview(slot),"set preview at column "+(j+1));
                 Snap("slot-"+(j+1));
                 yield return DragEvent(CardPointer.Cancel,place);
-                Probe=noPointer;
-                yield return Drawn;
-                Verify(!stage.HasPreview(slot)&&pendingDrop==null&&Board.rev==0,"cancel each column");
+                Probe=noPointer;yield return Drawn;
+                Verify(!stage.HasPreview(slot)&&pendingDrop==null&&Untouched(),"cancel each column");
             }
             // A single click still selects. A short movement before release is a click, too.
             yield return DragEvent(CardPointer.Press,pos);
             yield return DragEvent(CardPointer.Release,pos+new Vector2(3,-2));
-            Verify(hasChoice&&picked>=0&&Board.rev==0,"click fallback");Snap("tap");
-            int guardChoice=methods.FindIndex(m=>Board.actions[m.choices[0]].guard);
-            var button=controls.FindLast(c=>c.label==VerbLabel(methods[guardChoice].choices[0])).rect;
-            Verify(button.width>=80&&Board.rev==0,"both stances offered without changing the board");
-            yield return DragEvent(CardPointer.Press,button.center);
-            yield return DragEvent(CardPointer.Move,dst);
-            Verify(Board.actions[DropAt(dst)].guard,"command respects posture");
-            Snap("hybrid");
-            yield return DragEvent(CardPointer.Release,dst);
-            Verify(Board.rev==1&&Board.sides[0].units[1].hidden,"button then drag resolves once");
-            yield return DragSetup("duo",0);
-            yield return DragEvent(CardPointer.Press,pos);
-            yield return DragEvent(CardPointer.Release,pos);
-            var directButton=controls.FindLast(c=>c.label==VerbLabel(picked)).rect;
-            int target=Board.actions[picked].to;
-            yield return DragEvent(CardPointer.Press,directButton.center);
-            yield return DragEvent(CardPointer.Release,directButton.center);
-            Verify(Board.rev==1&&Board.sides[0].units[target].id==db.Id("Q15"),"click suggested slot once");
-            stage.CancelScene();yield return Drawn;
-            var other=stage.Bounds(stage.Find(Zone.Unit,0,target==3?1:3)).center;
-            yield return DragEvent(CardPointer.Press,CardPoint(0));
-            yield return DragEvent(CardPointer.Release,other);
-            Verify(Board.rev==1&&pendingDrop!=null,"second release is not a play");
-            yield return ConfirmDrop("special");
-            Verify(Board.rev==2,"click and drag in one turn");
-            yield return DragSetup("duo",0);
-            GUIReset();
+            Verify(hasChoice&&methods.Count==2&&Untouched(),"click fallback");Snap("tap");
+            // A lit place asks the same question as a drop there.
+            yield return HitPoint(dst,"lit place");
+            Verify(pendingDrop!=null&&pendingDrop.goal.at==stage.Find(Zone.Unit,0,1)&&Untouched(),"a lit place offers both ways");
+            CancelChoice(false);GUIReset();yield return Drawn;
+
             yield return DragEvent(CardPointer.Press,pos);
             yield return DragEvent(CardPointer.Move,empty);
-            Verify(Carrying&&DropAt(empty)<0,"invalid spot");
+            Verify(Carrying&&DropAt(empty)==null,"invalid spot");
             yield return DragEvent(CardPointer.Release,empty);
-            Verify(!hasChoice&&Board.rev==0&&!Carrying&&Board.sides[0].hand[0]==db.Id("Q15"),"bounce");
-            yield return DragEvent(CardPointer.Press,pos);
-            yield return DragEvent(CardPointer.Move,dst);
-            Snap("summon");
-            Verify(Board.rev==0&&!Board.actions[DropAt(dst)].guard,"attack stance");
-            yield return DragEvent(CardPointer.Release,dst);
-            int guard=Offered("summon",true);
-            Verify(pendingDrop.options.Count==2&&Board.rev==0,"both positions offered without spending");
-            Snap("decide");
-            Probe=controls.FindLast(item=>item.label=="drop/"+guard).rect.center;
-            yield return Frames(4);
-            Verify(pendingDrop.action==guard&&stage.HasPreview(stage.Find(Zone.Unit,0,1)),"defense preview");
-            Snap("rotate");
+            Verify(!hasChoice&&Untouched(),"bounce");
+            yield return Drop(pos,dst,"summon");
+            Verify(pendingDrop.options.Count==2&&Untouched(),"both ways offered without spending");Snap("decide");
+            int down=Offered("set");
+            Probe=Control("drop/"+down);yield return Frames(4);
+            Verify(pendingDrop.action==down&&stage.HasPreview(stage.Find(Zone.Unit,0,1)),"set preview");Snap("rotate");
             yield return Press("Đọc toàn bộ");
-            Verify(overlay==Overlay.Inspect&&inspectId==db.Id("Q15")&&Board.rev==0,"read during decision");
+            Verify(overlay==Overlay.Inspect&&inspectId==mine&&Untouched(),"read during decision");
             yield return Press("Quay lại");
-            Verify(pendingDrop!=null&&pendingDrop.action==guard&&overlay==Overlay.None&&Board.rev==0,"reading preserves unconfirmed slot and pose");
-            yield return DragEvent(CardPointer.Cancel,dst);
-            Verify(Board.rev==0&&carry==null&&pendingDrop==null,"post-drop cancel");
-            yield return DragEvent(CardPointer.Press,pos);
-            yield return DragEvent(CardPointer.Release,dst);
+            Verify(pendingDrop!=null&&pendingDrop.action==down&&overlay==Overlay.None&&Untouched(),"reading keeps the place and the way");
             yield return HitPoint(new Vector2(70,672),"outside drop choices");
-            Verify(Board.rev==0&&pendingDrop==null&&!hasChoice,"outside cancels");
-            yield return DragEvent(CardPointer.Press,pos);
-            yield return DragEvent(CardPointer.Release,dst);
-            yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,0,4)).center,"change destination");
-            Verify(Board.rev==0&&Board.actions[Offered("summon")].to==4,"new cell before accepting");
+            Verify(Untouched()&&pendingDrop==null&&!hasChoice,"outside cancels");
+            yield return Drop(pos,dst);
+            yield return HitPoint(PlaceOf(Zone.Unit,0,4),"change destination");
+            Verify(Untouched()&&pendingDrop.goal.at==stage.Find(Zone.Unit,0,4),"new cell before accepting");
             yield return HitPoint(ReaderFrame.min+new Vector2(4,350),"card text beside the choice");
-            Verify(Board.rev==0,"the reader does not play the card");
+            Verify(Untouched(),"the reader does not play the card");
             if(overlay!=Overlay.None)yield return Press("Quay lại");
             CancelChoice(false);yield return Drawn;
-            Verify(Board.rev==0&&pendingDrop==null,"choice cancels");
+            Verify(Untouched()&&pendingDrop==null,"choice cancels");
+            // The core asks for a place of its own. The drop has already answered it.
             yield return DragEvent(CardPointer.Press,pos);
             yield return DragEvent(CardPointer.Release,dst);
-            Verify(Board.rev==0&&Board.actions[Offered("summon")].to==1,"fast release retained cell");
             yield return ConfirmDrop("summon");
-            Verify(Board.rev==1&&Board.sides[0].units[1].id==db.Id("Q15")&&!Board.sides[0].units[1].guard,"fast release");
-            stage.CancelScene();yield return Drawn;
-            pos=CardPoint(0);dst=stage.Bounds(stage.Find(Zone.Unit,0,3)).center;
-            yield return DragEvent(CardPointer.Press,pos);
-            yield return DragEvent(CardPointer.Move,dst);
-            yield return DragEvent(CardPointer.Release,dst);
-            Verify(Board.rev==1&&Offered("special",true)>=0,"both special positions");Snap("special");
-            yield return ConfirmDrop("special");
-            Verify(Board.rev==2&&Board.sides[0].units[3].id==db.Id("Q16"),"special summon");
-            stage.CancelScene();yield return Drawn;Snap("placed");
-
-            yield return DragSetup("duo",0);
-            yield return DragEvent(CardPointer.Press,CardPoint(0));
-            yield return DragEvent(CardPointer.Move,dst);
-            yield return DragEvent(CardPointer.Release,dst);
-            yield return ConfirmDrop("summon",true);
-            Verify(Board.rev==1&&Board.sides[0].units[3].guard&&Board.sides[0].units[3].hidden,"set by gesture");
-
-            stage.CancelScene();Probe=noPointer;yield return Frames(4);Snap("guard");
-            yield return Press("Trạng thái sân");
-            Verify(overlay==Overlay.Status&&statusUnits.Count==0&&activeRules.Count==0,"no details or sources for a set monster");
-            Snap("status-private");
-            yield return Press("Về bàn đấu");
-            yield return DragSetup("chapter1",1);
-            yield return Press("Bộ phụ");
-            int card=db.Id("MM-E1");
-            var item=controls.Find(x=>x.label==db.Name(card));
-            Verify(item.rect.width>0,"extra list");
-            dst=stage.Bounds(stage.Find(Zone.Unit,0,2)).center;
-            yield return DragEvent(CardPointer.Press,item.rect.center);
-            yield return DragEvent(CardPointer.Move,dst);
-            Verify(overlay==Overlay.None&&carry.pile&&Carrying,"leave pile while dragging");Snap("fusion");
-            yield return DragEvent(CardPointer.Release,dst);
-            Verify(Board.rev==1&&!WaitingForPayment&&pendingDrop!=null,"extra confirmation first");
-            yield return Press("drop/"+pendingDrop.anchor);
-            Verify(Board.rev==1&&WaitingForPayment&&overlay==Overlay.Materials,"no automatic payment");Snap("price");
-            Verify(requiredCards==0&&!PaymentComplete,"drop did not preselect materials");
-            yield return Press(CostSite(ingredients[0]));
-            Verify(requiredCards!=0&&!PaymentComplete&&Board.rev==1,"partial payment never spends the dropped card");
-            yield return Press("Quay lại");
-            Verify(Board.rev==1&&!WaitingForPayment&&overlay==Overlay.None,"cost canceled");
-            yield return Press("Bộ phụ");
-            yield return DragEvent(CardPointer.Press,item.rect.center);
-            yield return DragEvent(CardPointer.Release,dst);
-            yield return Press("drop/"+pendingDrop.anchor);
-            Verify(requiredCards==0&&!PaymentComplete,"cancelled selections do not carry over");
-            var dropped=Board.actions[picked];
-            yield return PayByCard(picked);
-            Verify(Board.rev==2&&Board.sides[0].units[2].id==card&&match.tape.moves[1].Equals(dropped),
-                "pay once at the requested slot using the selected materials");
-            stage.CancelScene();yield return Drawn;
-            yield return DragEvent(CardPointer.Press,CardPoint(1));
-            yield return DragEvent(CardPointer.Move,dst);Snap("spell");
-            yield return DragEvent(CardPointer.Release,dst);
-            Verify(Board.rev==3,"target spell by drop");
-            yield return DragSetup("chapter1",19);
-            pos=stage.Bounds(stage.Find(Zone.Unit,0,3)).center;
-            dst=stage.Bounds(stage.Find(Zone.Unit,1,5)).center;
-            yield return DragEvent(CardPointer.Press,pos);
-            yield return DragEvent(CardPointer.Move,dst);Snap("attack");
-            yield return DragEvent(CardPointer.Release,dst);
-            Verify(Board.rev==20,"attack a monster");
-            stage.CancelScene();yield return Drawn;
-            pos=stage.Bounds(stage.Find(Zone.Unit,0,6)).center;
-            yield return DragEvent(CardPointer.Press,pos);
-            yield return DragEvent(CardPointer.Release,LifeFrame(1).center);
-            Verify(Board.rev==20,"life gauge is not a target");
-            dst=stage.DefendedUI(1);
-            yield return DragEvent(CardPointer.Press,pos);
-            yield return DragEvent(CardPointer.Move,dst);Snap("direct");
-            yield return DragEvent(CardPointer.Release,dst);
-            Verify(Board.rev==21&&stage.Direct&&stage.Striking,"hit companion by gesture");
-            yield return SpellDropTest();
-            yield return Scenario("brainrot","ai-hoi",2466,1,5);
-            Verify(Board.sides[0].hand[1]==db.Id("BR-15"),"second card is the fusion spell");
-            for(int extra=5;extra<=6;extra++){
-                var shared=stage.Find(Zone.Unit,0,extra);
-                var place=stage.Bounds(shared).center;
-                yield return DragEvent(CardPointer.Press,CardPoint(1));
-                yield return DragEvent(CardPointer.Move,place);
-                Verify(DropAt(place)>=0,"shared zone is a valid target "+extra);
-                yield return DragEvent(CardPointer.Release,place);
-                int pose=Offered("merge",true);
-                var list=pendingDrop.options;
-                Verify(pendingDrop.pairByMonster&&list.Count>=4&&list.Count%2==0&&list[1]==pose,
-                    "each fusion monster has both stances");
-                for(int k=0;k<list.Count;k+=2){
-                    var m=Board.actions[list[k]];var alternate=Board.actions[list[k+1]];
-                    Verify(m.from==alternate.from&&!m.guard&&alternate.guard&&m.to==extra&&alternate.to==extra,
-                        "two stances, same fusion monster and shared position");
-                }
-                Probe=Control("drop/"+list[2]);
-                yield return Frames(4);
-                Verify(pendingDrop.action==list[2]&&Board.rev==5,"pointing at the next pair does not pay");
-                yield return Press("Đọc toàn bộ");
-                Verify(overlay==Overlay.Inspect&&inspectId==packet.source[list[2]],"inspect the requested fusion monster");
-                yield return Press("Quay lại");
-                for(int k=DropPageSize;k<list.Count+DropPageSize&&list.Count>DropPageSize;k+=DropPageSize){
-                    yield return Press("Sau");
-                    Verify(pendingDrop.action==list[k<list.Count?k:0]&&Board.rev==5,"another page does not pay");
-                }
-                Probe=Control("drop/"+pose);
-                yield return Frames(4);
-                Verify(Board.rev==5&&Board.actions[pose].to==extra&&pendingDrop.action==pose&&stage.HasPreview(shared),
-                    "fusion preview in shared column "+extra);
-                Snap("shared-"+(extra-4));
-                yield return DragEvent(CardPointer.Cancel,place);
-                Probe=noPointer;yield return Drawn;
-                Verify(!stage.HasPreview(shared)&&pendingDrop==null&&Board.rev==5,"no cost for a shared slot preview");
-            }
-            Debug.Log("Drag checks • click, release, cancel, guard, summon, special, payment, spell, attack, direct, guided");
+            yield return Decided();
+            Verify(Board.sides[0].units[1].id==mine&&!Board.sides[0].units[1].hidden,"summoned where it was let go");Snap("placed");
+            yield return OpeningHand();
+            mine=Board.sides[0].hand[0];
+            yield return Drop(CardPoint(0),PlaceOf(Zone.Unit,0,3));
+            yield return ConfirmDrop("set");
+            yield return Decided();
+            var guard=Board.sides[0].units[3];
+            Verify(guard.id==mine&&guard.guard&&guard.hidden,"set where it was let go");Snap("guard");
+            yield return SpellDrops();
+            yield return AttackDrops();
+            yield return ExtraDrop();
+            Debug.Log("Drag checks • click, release, cancel, set, summon, spell, attack, direct, extra");
         }
-        IEnumerator SpellDropTest()
+        // One spell, one free cell of the back row: played there, set there, or played from the open middle.
+        IEnumerator SpellDrops()
         {
-            // Same hand and back-row cell. The spell can target either enemy,
-            // and only the final choice of a victim should spend its 800 LP.
-            foreach(bool activate in new[]{false,true}){
-                yield return Scenario("cs","meo",3,1,7);
-                int spell=db.Id("CS16"),lp=Board.sides[0].lp,victim=Board.sides[1].units[5].id;
-                Verify(Board.sides[0].hand[2]==spell&&victim>=0,"paid spell and second target");
-                var cell=stage.Find(Zone.Back,0,3);
-                yield return ShowDrag(CardPoint(2),stage.SlotBounds(cell).center);
-                int cast=Offered("cast"),set=Offered("set");
-                var placed=Board.actions[set];
-                Verify(pendingDrop.options.Count==2&&placed.from==2&&placed.to==3&&placed.side==0&&
-                    Board.actions[cast].from==2&&LifeCost(cast)=="Trả 800 LP","activate or set the dragged spell");
-                Verify(Board.rev==7&&Board.sides[0].lp==lp&&Board.sides[0].supports[3].id==-2,"release spends nothing");
-                if(!activate){
-                    Snap("spell-choices");
-                    yield return ConfirmDrop("set");
-                    var support=Board.sides[0].supports[3];
-                    Verify(Board.rev==8&&match.tape.moves[7].Equals(placed)&&support.hidden&&support.id==spell&&
-                        Board.sides[0].lp==lp&&Board.sides[1].units[5].id==victim,"set only in the requested cell");
-                    continue;
+            foreach(string way in new[]{"set","activate","middle"}){
+                int hand=-1;
+                yield return Reach("a spell to drop",p=>{
+                    if(!Turn(p)||p.state.sides[0].supports[3].id!=-2)return false;
+                    hand=Array.FindIndex(p.state.sides[0].hand,id=>id>=0&&Engine.Kind(id)=="spell"&&db.cards[id].style!="field");
+                    return hand>=0&&PickOf(p,"set",Zone.Hand,hand)>=0&&PickOf(p,"activate",Zone.Hand,hand)>=0;
+                });
+                int spell=Board.sides[0].hand[hand],start=Board.rev;
+                if(way=="middle"){
+                    yield return Drop(CardPoint(hand),ActivateHere.center,"spell-middle");
+                    Verify(pendingDrop==null&&Board.rev>start,"the middle only activates");
+                }else{
+                    yield return Drop(CardPoint(hand),PlaceOf(Zone.Back,0,3));
+                    Verify(pendingDrop.options.Count==2&&Board.rev==start&&Board.sides[0].supports[3].id==-2,"release spends nothing");
+                    Snap("spell-"+way);
+                    yield return ConfirmDrop(way);
                 }
-                yield return ConfirmDrop("cast");
-                Verify(choosingTarget&&Board.rev==7&&Board.sides[0].lp==lp&&!stage.HasPreview(cell),
-                    "activation awaits a target without spending LP");
-                int target=AimAt(Zone.Unit,1,5);
-                Verify(target>=0&&AimAt(Zone.Unit,1,2)>=0&&target!=cast,"choose a different legal enemy");
-                var chosen=Board.actions[target];
-                Snap("spell-target");
-                yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,1,5)).center,"target second enemy");
-                Verify(Board.rev==8&&match.tape.moves[7].Equals(chosen)&&Board.sides[0].lp==lp-800&&
-                    Board.sides[0].supports[3].id==-2&&Board.sides[1].units[5].id==-2&&
-                    Array.IndexOf(Board.sides[1].@out,victim)>=0,"activate once and banish the selected enemy");
-                Verify(Array.Exists(Board.cues,e=>e.kind=="damage"&&e.n==800&&e.side==0&&e.text=="Trả 800 LP")&&
-                    history.Exists(e=>e.label=="Trả 800 LP"&&e.side==0),"paid LP identified in the public journal");
-                stage.CancelScene();Probe=noPointer;
-                yield return Drawn;
-                OpenLog();yield return Drawn;Snap("spell-paid");ClosePopup();
+                if(way=="set"){
+                    yield return Decided();
+                    var support=Board.sides[0].supports[3];
+                    Verify(support.hidden&&support.id==spell,"set only in the requested cell");
+                }else Verify(Array.Exists(packet.view.events,e=>e.kind=="activated"&&e.id==spell)||
+                    packet.view.ask.id==spell||Array.Exists(packet.view.chain,l=>l.id==spell),"the spell is being played");
             }
+        }
+        IEnumerator AttackDrops()
+        {
+            // Two targets, so the core would ask which one.
+            int from=-1;
+            yield return Reach("an attack with two targets",p=>Turn(p)&&(from=PickOf(p,"attack",Zone.Unit,-1))>=0&&
+                Array.FindAll(p.state.sides[1].units,u=>u.id!=-2).Length>1);
+            int attacker=Picks[from].slot,victim=Array.FindLastIndex(Board.sides[1].units,u=>u.id!=-2);
+            var origin=PlaceOf(Zone.Unit,0,attacker);
+            yield return DragEvent(CardPointer.Press,origin);
+            yield return DragEvent(CardPointer.Release,LifeFrame(1).center);
+            Verify(!Carrying&&pendingDrop==null&&FreeTurn,"life gauge is not a target");
+            yield return Drop(origin,PlaceOf(Zone.Unit,1,victim),"attack");
+            Verify(plan==null||Planned>=0,"the chosen target is offered");
+            for(int k=0;k<120&&plan!=null&&packet.view.ask.kind=="victim";k++){stage.CancelScene();wait=0;yield return Drawn;}
+            Verify(Array.Exists(packet.view.events,e=>e.kind=="attack"&&e.to.slot==victim)||packet.view.fight.to.slot==victim,"attack the monster it was dropped on");
+            yield return Reach("a direct attack",p=>Turn(p)&&(from=PickOf(p,"attack",Zone.Unit,-1))>=0&&
+                Array.TrueForAll(p.state.sides[1].units,u=>u.id==-2));
+            int rev=Board.rev;
+            yield return Drop(PlaceOf(Zone.Unit,0,Picks[from].slot),stage.DefendedUI(1),"direct");
+            Verify(Board.rev>rev,"attack the rival by gesture");
+        }
+        // The list of the extra deck closes under the card. Its cost is still chosen in the core's own questions.
+        IEnumerator ExtraDrop()
+        {
+            int way=-1;
+            yield return Reach("a summon from the extra deck",p=>Turn(p)&&
+                (way=Array.FindIndex(p.view.actions,a=>a.act is "synchro" or "xyz" or "link"))>=0);
+            int id=Picks[way].id;
+            yield return Press("Bộ phụ");
+            var item=controls.Find(x=>x.label==db.Name(id));
+            Verify(item.rect.width>0,"extra list");
+            var to=Grip(item.rect,Zone.Extra,Array.IndexOf(Board.sides[0].extra,id),id,true).drops[0].goal;
+            int rev=Board.rev;
+            yield return DragEvent(CardPointer.Press,item.rect.center);
+            yield return DragEvent(CardPointer.Move,stage.Bounds(to.at).center);
+            Verify(overlay==Overlay.None&&carry.pile&&Carrying&&Board.rev==rev,"leave pile while dragging");Snap("extra");
+            yield return DragEvent(CardPointer.Release,stage.Bounds(to.at).center);
+            for(int k=0;k<20&&!Array.Exists(Board.sides[0].units,u=>u.id==id);k++){
+                yield return Decided();
+                if(FreeTurn)break;
+                if(!Array.Exists(Board.sides[0].units,u=>u.id==id))Answer(Engine.Hint());
+            }
+            Verify(Board.sides[0].units[to.at.index].id==id,"the big monster stands where it was let go");
+            yield return Decided();Snap("extra-placed");
         }
     }
 }

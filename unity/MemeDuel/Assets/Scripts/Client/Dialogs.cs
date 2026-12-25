@@ -80,7 +80,7 @@ namespace MemeDuel
                     Confirm("Rời khi chưa lưu?", "Nước vừa đi hoặc phần thưởng mới có thể mất. Bạn có thể quay lại để thử lưu lần nữa.",
                         "Rời không lưu",()=>{needsSave=false;Home();});break;
                 case Overlay.EndTurn:
-                    Confirm("Kết thúc lượt?","Bạn vẫn còn nước đi trên sân. Bạn muốn chuyển lượt cho đối thủ ngay?","Kết thúc lượt",()=>Do(Verb("end")));break;
+                    Confirm("Kết thúc lượt?","Bạn vẫn còn nước đi trên sân. Bạn muốn chuyển lượt cho đối thủ ngay?","Kết thúc lượt",()=>Answer(Verb("end")));break;
                 case Overlay.LeaveRoom:
                     if(AwaitingReceipt)Confirm("Đang chờ xác nhận",PendingResultWarning,"Vẫn rời phòng",Home,true);
                     else Confirm(RoomText("Rời phòng LAN?"),RoomText("Kết nối với người kia sẽ đóng. Ván LAN không được lưu để chơi lại."),"Rời phòng",Home);
@@ -119,7 +119,6 @@ namespace MemeDuel
                 case Overlay.Inspect: Detail();break;
                 case Overlay.Pile: Pile();break;
                 case Overlay.Roster: Roster();break;
-                case Overlay.Materials: Payments();break;
                 case Overlay.Chain: ChainSheet();break;
                 case Overlay.Souvenirs: Souvenirs();break;
                 case Overlay.Status: FieldStatus();break;
@@ -282,18 +281,11 @@ namespace MemeDuel
             var visible=new List<(Zone,int,int,bool)>();
             void Add(Zone zone,int[] cards){
                 for(int n=0;n<cards.Length;n++)if(cards[n]>=0){
-                    bool valid=canChoose(zone,n);
+                    bool valid=FirstPick(zone,side,n)>=0;
                     visible.Add((zone,n,cards[n],valid));
                 }
             }
-            bool canChoose(Zone zone,int idx){
-                if(Fresh)return human&&FirstPick(zone,side,idx)>=0;
-                if(!human||side!=0)return false;
-                if(zone==Zone.Grave)return choosingTarget&&AimAt(zone,side,idx)>=0;
-                foreach(var a in Board.actions)if(Matches(a,zone,idx))return true;
-                return false;
-            }
-            if(z==Zone.Extra){Add(z,p.extra);Add(Zone.High,p.high);}
+            if(z==Zone.Extra)Add(z,p.extra);
             else if(z==Zone.Grave)Add(z,p.grave);else Add(z,p.@out);
             // The shelf starts with sourced faces. Let the viewer inspect the
             // entire original list on demand. Never filter a playable choice.
@@ -321,7 +313,7 @@ namespace MemeDuel
                 var r=R(120+174*(n%8),167+284*(n/8),141,227);
                 if(valid||Hot(r))Box(Inset(r,-5),valid?Mint:Sun,10);
                 prints.DrawFace(r,id,7);
-                string status=valid?Fresh?"Dùng được":(zone==Zone.Grave?"Chọn đích":"Chọn gọi"):zone==Zone.High?"Thang ngửa":"Xem lá";
+                string status=valid?"Dùng được":"Xem lá";
                 bool pending=unverified>0&&!prints.Matched(id);
                 if(pending)status=prints.PrivateArt(id)?"Ảnh riêng":prints.Pending(id)?"Chờ ảnh":"Cần đối chiếu";
                 Mid(R(r.x-6,r.yMax+7,r.width+12,27),status,14,pending?Sun:valid?Mint:Pale);
@@ -331,13 +323,6 @@ namespace MemeDuel
                         int asked=Asks?faces.IndexOf(FirstPick(zone,side,i)):-1;
                         ClosePopup();
                         if(asked>=0){GUIReset();reply=asked;}
-                        else if(zone==Zone.Grave&&!Fresh){
-                            // A click on a marked grave target is an explicit confirmation.
-                            // Resolve it after dismissing a paused drawing/phase transition.
-                            int action=AimAt(zone,side,i);
-                            if(stage.Busy)stage.CancelScene();
-                            Do(action);
-                        }
                         else Select(zone,side,i);
                     }else Inspect(id);
                     return;

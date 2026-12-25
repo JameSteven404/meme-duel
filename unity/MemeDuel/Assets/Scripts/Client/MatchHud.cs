@@ -101,7 +101,7 @@ namespace MemeDuel
             actionHover=new Hover[4],dropHover=new Hover[DropPageSize];
         // Keys 1–9 already select the corresponding hand card. This small tab
         // doubles as a non-colour cue for the available ones.
-        bool ShowKeys=>profile.coach&&canPlay&&!choosingTarget&&!Carrying&&pendingDrop==null&&!hasChoice&&
+        bool ShowKeys=>profile.coach&&canPlay&&!Carrying&&pendingDrop==null&&!hasChoice&&
             !PhaseMenu&&!ChainOpen&&Board.sides[0].hand.Length<=9;
         static Rect HandTab(Rect face)=>R(face.center.x-14,face.y-15,28,16);
         static void HandKey(Rect face,int index)
@@ -204,13 +204,10 @@ namespace MemeDuel
                 if(DuelLanguage.Native&&pendingDrop!=null&&DropPanel(pendingDrop).x==ListLeft)return "Chọn lệnh bên phải";
                 return "Chọn thao tác";
             }
-            if(Carrying)return Placement(carry.modes[carry.mode][0])?"Chọn ô trên sân":"Chọn mục tiêu sáng";
-            if(choosingTarget)return "Chọn mục tiêu sáng";
+            if(Carrying)return carry.drops[0].goal.Own?"Chọn ô trên sân":"Chọn mục tiêu sáng";
             if(Asks)return packet.view.ask.kind switch{"respond"=>"Đến lượt bạn đáp trả","slot"=>"Chọn một ô sáng","trigger" or "order"=>"Chọn hiệu ứng","stance" or "option"=>"Chọn thao tác",_=>Faced?"Chọn một lá":"Chọn một lá sáng"};
-            if(ChainOpen)return "Đến lượt bạn đáp trả";
             if(CardHint)return "Gợi ý";
             if(HasCommands)return !DuelLanguage.Native?"Chọn thao tác":CommandArea.x==ListLeft?"Chọn lệnh bên phải":"Chọn lệnh cạnh lá";
-            if(Board.phase=="discard")return "Bỏ "+Mathf.Max(1,Board.sides[0].hand.Length-6)+" lá";
             if(!playableCard)return SealReady?PhaseAction:"";
             return "Chọn một lá sáng";
         }
