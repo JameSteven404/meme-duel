@@ -27,12 +27,12 @@ struct Mind<'a> {
     me: Seat,
 }
 
-/// Nhìn trước: số lựa chọn đứng đầu, số thế giới, số lượt chơi thử, và trần số bước cho một quyết định.
+/// Nhìn trước: số lựa chọn đứng đầu, số thế giới, số lượt chơi thử, và trần số bước cho một thế giới.
 /// Đã dò: nhiều thế giới hay nhiều lựa chọn hơn không thắng thêm, chỉ chậm thêm.
 const TOP: usize = 4;
 const WORLDS: u64 = 4;
 const TURNS: u16 = 2;
-const BUDGET: u32 = 4_000;
+const BUDGET: u32 = 1_000;
 /// Nước khác phải hơn nước của bot Thường chừng này thì mới đổi, vì vài thế giới thì điểm còn may rủi.
 const MARGIN: i32 = 200;
 
@@ -69,38 +69,40 @@ fn ahead(d: &Duel, p: &Prompt, best: &[(i32, usize)]) -> usize {
     let me = p.seat;
     let mut sums = vec![0i64; best.len()];
     sums[0] = i64::from(MARGIN) * WORLDS as i64;
-    let mut left = BUDGET;
-    for world in 0..WORLDS {
+    let play = |world: u64| -> Option<Vec<i64>> {
         // Hạt giống chỉ dựa vào số câu đã trả lời, không bao giờ vào xúc xắc thật.
         let seed = (d.moves.len() as u64) << 8 | world;
         let start = Duel::at(imagine(&d.base, me, seed));
-        let Some(q) = start.ask.as_ref().filter(|q| q.seat == me) else {
-            continue;
-        };
-        let spots: Vec<Option<usize>> = best
+        let q = start.ask.as_ref().filter(|q| q.seat == me)?;
+        // Chỉ tính thế giới mà mọi lựa chọn đều được chơi hết, để so công bằng.
+        let spots: Option<Vec<usize>> = best
             .iter()
             .map(|(_, i)| q.opts.iter().position(|o| *o == p.opts[*i]))
             .collect();
-        let mut got = vec![0i64; best.len()];
-        for (k, at) in spots.iter().enumerate() {
-            let Some(at) = at else { break };
+        let mut left = BUDGET;
+        let mut got = vec![];
+        for at in spots? {
             let mut t = start.clone();
-            let _ = t.play(*at);
+            let _ = t.play(at);
             while t.ask.is_some() && t.live.turn < start.live.turn + TURNS && t.steps < left {
                 let Some(i) = choose(&t, 1) else { break };
                 let _ = t.play(i);
             }
             left = left.saturating_sub(t.steps);
-            got[k] = i64::from(value(&t.live, me));
+            got.push(i64::from(value(&t.live, me)));
         }
-        // Chỉ tính thế giới mà mọi lựa chọn đều được chơi hết, để so công bằng.
-        if left == 0 || spots.contains(&None) {
-            continue;
+        (left > 0).then_some(got)
+    };
+    // Mỗi thế giới một luồng: nước của máy chạy ngay trên luồng vẽ của Unity, chậm là khựng hình.
+    std::thread::scope(|on| {
+        let play = &play;
+        let jobs: Vec<_> = (0..WORLDS).map(|w| on.spawn(move || play(w))).collect();
+        for got in jobs.into_iter().filter_map(|j| j.join().expect("chơi thử")) {
+            for (sum, n) in sums.iter_mut().zip(got) {
+                *sum += n;
+            }
         }
-        for (sum, n) in sums.iter_mut().zip(got) {
-            *sum += n;
-        }
-    }
+    });
     let top = (0..best.len()).rev().max_by_key(|k| sums[*k]);
     best[top.unwrap_or(0)].1
 }
