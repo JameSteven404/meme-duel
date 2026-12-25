@@ -300,7 +300,8 @@ impl State {
             ..self.quiet_cx(u)
         }
     }
-    fn limit_ok(&self, u: Uid, k: usize) -> bool {
+    /// Giới hạn lượt của hiệu ứng `k` còn cho dùng nữa không.
+    pub(super) fn limit_ok(&self, u: Uid, k: usize) -> bool {
         let (c, e) = (self.c(u), &self.row(u).fx[k]);
         let key = e.share.unwrap_or(k as u8);
         let copy = |bits: u32| (bits >> (4 * key) & 15) as u8;

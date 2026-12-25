@@ -417,6 +417,52 @@ fn the_field_says_what_acts_on_each_monster() {
     }
     assert!(view.sides[1].units.iter().all(|u| u.marks.is_empty()));
 }
+/// Gói nói hiệu ứng nào đã hết lượt, và không để lộ lá kín cùng tên.
+#[test]
+fn the_packet_lists_effects_with_no_uses_left() {
+    let told = |d: &Duel, me: Seat, seat: usize| -> Vec<(String, i8, i32, u8)> {
+        let all = d.view(me).sides[seat].spent.clone();
+        assert!(all.iter().all(|x| x.card.side == seat as i8));
+        all.into_iter()
+            .map(|x| (x.card.zone, x.card.slot, x.card.id, x.effect))
+            .collect()
+    };
+    let mut s = table();
+    let (ign, _, hard) = (s.unit(0, "IGN"), s.unit(0, "IGN"), s.unit(0, "HARD"));
+    s.hand(0, "V3");
+    s.hand(0, "HARD");
+    s.unit(1, "HARD");
+    let mut d = s.duel();
+    assert!(told(&d, 0, 0).is_empty() && told(&d, 1, 0).is_empty());
+    let said = |d: &Duel, u: Uid| {
+        let all = d.view(0).actions;
+        let slot = d.live.c(u).slot as i8;
+        let x = all
+            .into_iter()
+            .find(|a| a.act == "activate" && a.card.zone == "monster" && a.card.slot == slot);
+        x.map(|a| (a.text, a.words)).unwrap()
+    };
+    let want = [said(&d, ign), said(&d, hard)];
+    d.use_(ign).calm();
+    d.use_(hard).calm();
+    let at = |u: Uid| (d.live.c(u).slot as i8, i32::from(d.live.c(u).print));
+    let ((i, ign), (h, hard)) = (at(ign), at(hard));
+    // Giới hạn theo lá chỉ chặn đúng lá đó. Giới hạn theo tên chặn cả lá cùng tên trên tay.
+    let field = [
+        ("monster".to_string(), i, ign, 0),
+        ("monster".to_string(), h, hard, 0),
+    ];
+    let hand = ("hand".to_string(), 1, hard, 0);
+    assert_eq!(told(&d, 0, 0), [&field[..], &[hand]].concat());
+    // Đối thủ thấy lá ngửa, không thấy lá trên tay. Lá cùng tên của đối thủ có lượt riêng.
+    assert_eq!(told(&d, 1, 0), field);
+    assert!(told(&d, 0, 1).is_empty());
+    // Đúng nguyên câu nút kích hoạt đã nói.
+    let seen = d.view(0).sides[0].spent.clone();
+    for (x, y) in seen.iter().zip(want) {
+        assert_eq!((x.text.clone(), x.words.clone()), y);
+    }
+}
 /// Chế độ Auto bỏ qua câu hỏi lúc hết chặng, nên giao diện phải biết câu nào là câu đó.
 #[test]
 fn a_question_at_the_end_of_a_phase_says_so() {

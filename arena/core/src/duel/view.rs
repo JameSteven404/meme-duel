@@ -154,6 +154,15 @@ pub struct SupportView {
     pub host_slot: i8,
     pub counters: Vec<Counter>,
 }
+/// Một hiệu ứng đang bị chính giới hạn lượt của nó chặn. `words` như ở `ActView`.
+#[derive(Clone, PartialEq, Debug, Serialize)]
+pub struct SpentView {
+    #[serde(flatten)]
+    pub card: CardView,
+    pub effect: u8,
+    pub text: String,
+    pub words: String,
+}
 #[derive(Clone, PartialEq, Debug, Serialize)]
 pub struct SideView {
     pub lp: i32,
@@ -169,6 +178,8 @@ pub struct SideView {
     pub ground: SupportView,
     /// Những gì người này đang không được làm.
     pub bans: Vec<Mark>,
+    /// Hiệu ứng đã hết lượt dùng, trên những lá người xem được biết. Không kể bộ bài và nguyên liệu.
+    pub spent: Vec<SpentView>,
 }
 
 /// Tên của một nhánh không mang dữ liệu, đúng chữ đã khai trong serde.
@@ -298,7 +309,31 @@ impl Eye<'_> {
             supports: (0..5).map(|k| self.support(on(Zone::Support, k))).collect(),
             ground: self.support(on(Zone::Ground, 0)),
             bans: self.s.bans(seat),
+            spent: self.spent(seat),
         }
+    }
+    fn spent(&self, seat: Seat) -> Vec<SpentView> {
+        let mut all = vec![];
+        for u in self.s.everyone() {
+            let c = self.s.c(u);
+            let shown = on_field(c.zone)
+                || matches!(c.zone, Zone::Hand | Zone::Grave | Zone::Out | Zone::Extra);
+            if c.ctrl != seat || !shown || self.id(u) == HIDDEN {
+                continue;
+            }
+            for k in 0..self.s.row(u).fx.len() {
+                if !self.s.limit_ok(u, k) {
+                    let say = effect_text(&self.s.r.rows, c.print, k);
+                    all.push(SpentView {
+                        card: self.card(u),
+                        effect: k as u8,
+                        text: say.text(),
+                        words: say.words(),
+                    });
+                }
+            }
+        }
+        all
     }
     fn act(&self, p: &Prompt, o: &Opt) -> ActView {
         let rows = &self.s.r.rows;
