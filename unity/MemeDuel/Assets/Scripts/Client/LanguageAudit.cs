@@ -23,7 +23,6 @@ namespace MemeDuel
                     Verify(DuelLanguage.Exact(pick)!=pick&&DuelLanguage.Exact(saved)!=saved,code+" • mate "+name);
                 }
             }
-            int untold=0;
             foreach(var item in db.cards){
                 string name=item.Name;
                 Verify(DuelLanguage.Display(name)==name,code+" • card name "+item.original.code);
@@ -32,12 +31,10 @@ namespace MemeDuel
                     Verify(value.Contains(name)&&(DuelLanguage.Native?!borrowedNames.IsMatch(value.Replace(name,"")):value!=raw),
                            code+" • "+raw+" => "+value);
                 }
-                if(!DuelLanguage.Native){
-                    // shortcut: card texts of the new rules are Vietnamese only, demand them once the cards are final.
-                    if(!string.IsNullOrEmpty(item.text)&&DuelLanguage.Exact(item.text)==item.text)untold++;
-                }
+                string told=DuelLanguage.Exact(item.text);
+                Verify(DuelLanguage.Native||string.IsNullOrEmpty(item.text)||item.original.held||told!=item.text&&told.IndexOfAny(new[]{'{','}','[',']'})<0,
+                       code+" • card text "+item.original.code+" => "+told);
             }
-            if(untold>0)Debug.Log("Card texts only in Vietnamese • "+code+" • "+untold);
             const string custom="Đồng bộ {0} • Test";
             DuelLanguage.Keep("Mở bộ khác sẽ bỏ thay đổi chưa lưu trong “"+custom+"”.");
             foreach(string source in new[]{

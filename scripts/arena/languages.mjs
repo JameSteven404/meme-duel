@@ -54,7 +54,20 @@ for(const file of files)if(file!=='common.json'&&file!=='unity-ui.json')load(fil
 load('common.json');
 if(files.includes('unity-ui.json'))load('unity-ui.json');
 
-// The card effects have no translation yet: every language shows the Vietnamese text.
+// Card effects are told phrase by phrase, see CardWords.cs for the marks inside a phrase.
+// arena/core/tests/words.rs checks that every phrase of a card is here.
+const cards=read(join(data,'card-words.json'));
+assert.deepEqual(cards.locales,locales,'card-words.json');
+const slots=s=>[...new Set([...s.matchAll(/\{(\d)|<(\d)|\[[a-z](\d):/g)].map(m=>m[1]??m[2]??m[3]))].sort();
+for(const [key,row] of Object.entries(cards.phrases)){
+  assert.equal(row.length,locales.length,'card phrase '+key);
+  for(const [i,item] of row.entries()){
+    const where='card phrase '+key+' / '+locales[i];
+    assert(clean(item),where);
+    assert.deepEqual(slots(item),slots(row[0]),where+' / slots');
+    for(const pair of ['{}','[]'])assert.equal(item.split(pair[0]).length,item.split(pair[1]).length,where+' / '+pair);
+  }
+}
 const lessons=read(join(data,'academy.json')).lessons;
 assert.equal(lessons.length,15);
 let steps=0;
@@ -82,14 +95,14 @@ function glyphs(name){
 }
 for(const [code,font] of [['ja','JP'],['ko','KR'],['zh-Hans','SC'],['zh-Hant','TC']]){
   const held=glyphs('MemeDuelSans'+font+'.ttf'),missing=new Set();
-  for(const row of entries.values())for(const c of row[locales.indexOf(code)])if(c>' '&&!held.has(c.codePointAt(0)))missing.add(c);
+  for(const row of [...entries.values(),...Object.values(cards.phrases)])for(const c of row[locales.indexOf(code)])if(c>' '&&!held.has(c.codePointAt(0)))missing.add(c);
   assert(!missing.size,code+' font lacks '+[...missing].join('')+'. Run scripts/arena/fonts/prepare.py');
 }
 if(args.includes('--unity')){
   mkdirSync(output,{recursive:true});
   for(let i=1;i<locales.length;i++){
     const code=locales[i];
-    const lines=[],formats=[];
+    const lines=[],formats=[],words=Object.entries(cards.phrases).map(([source,row])=>({source,value:row[i]}));
     for(const [source,row] of entries){
       const spec=templates.get(source);
       if(spec)formats.push({...spec,value:row[i]});
@@ -98,8 +111,8 @@ if(args.includes('--unity')){
     // Match more specific patterns before shorter alternatives.
     formats.sort((a,b)=>b.chunks.join('').length-a.chunks.join('').length);
     const path=join(output,'lang-'+code+'.json');
-    const text=JSON.stringify({code,lines,formats})+'\n';
+    const text=JSON.stringify({code,lines,formats,words})+'\n';
     if(!existsSync(path)||readFileSync(path,'utf8')!==text)writeFileSync(path,text);
   }
 }
-console.log(locales.length+' languages · '+entries.size+' phrases · '+steps+' practice steps');
+console.log(locales.length+' languages · '+entries.size+' phrases · '+Object.keys(cards.phrases).length+' card phrases · '+steps+' practice steps');

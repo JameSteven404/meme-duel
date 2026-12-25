@@ -20,7 +20,7 @@ namespace MemeDuel
     [Serializable] internal sealed class Entry
     {
         public PrintInfo original;
-        public string family_name, kind, style, theme, role, title, text;
+        public string family_name, kind, style, theme, role, title, text, words;
         public int atk, def, level, speed, scale;
         public bool extra, tuner;
         public string[] labels;
@@ -139,7 +139,7 @@ namespace MemeDuel
         public int side,slot,id,n,dest,target;
     }
     // What acts on a monster or a player, in words. A negative id: an effect that has already resolved.
-    [Serializable] internal struct Mark { public int id; public string text; }
+    [Serializable] internal struct Mark { public int id; public string text,words; public string Told=>DuelLanguage.Sentence(text,words); }
     [Serializable] internal struct Fighter
     {
         public int id,atk,def;

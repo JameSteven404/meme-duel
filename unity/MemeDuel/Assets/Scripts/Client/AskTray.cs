@@ -200,7 +200,7 @@ namespace MemeDuel
                 case "pass":return kind=="respond"?"Không đáp trả":kind=="replay"?"Thôi đánh":"Bỏ qua";
                 case "done":return "Xong";
                 case "back":return "Chọn lại";
-                case "number":return kind=="stance"?p.n==0?"Thế công":"Thế thủ":p.text;
+                case "number":return kind=="stance"?p.n==0?"Thế công":"Thế thủ":DuelLanguage.Sentence(p.text,p.words);
                 default:return "Chọn";
             }
         }
@@ -299,7 +299,7 @@ namespace MemeDuel
             if(room<150)Text(R(576,812,112,56),db.Name(chosen.id),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);
             else{
                 Text(R(at,710,room,28),db.Name(chosen.id),19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
-                SummaryText(R(at,740,room,64),chosen.text.Length>0?chosen.text:place,16,C(0xd3dbf5),align:TextAnchor.UpperLeft);
+                SummaryText(R(at,740,room,64),chosen.text.Length>0?DuelLanguage.Sentence(chosen.text,chosen.words):place,16,C(0xd3dbf5),align:TextAnchor.UpperLeft);
             }
             float wide=(224-8*Math.Max(0,keys.Count-1))/Math.Max(1,keys.Count);
             for(int k=0;k<keys.Count;k++)if(AskKey(R(696+k*(wide+8),812,wide,56),keys[k]))return true;

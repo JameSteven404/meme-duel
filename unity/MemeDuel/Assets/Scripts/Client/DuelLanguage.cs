@@ -17,7 +17,7 @@ namespace MemeDuel
         public static bool Native=>Current==0;
 
 #pragma warning disable CS0649
-        [Serializable] sealed class DictionaryFile { public string code; public Pair[] lines; public Pattern[] formats; }
+        [Serializable] sealed class DictionaryFile { public string code; public Pair[] lines,words; public Pattern[] formats; }
         [Serializable] sealed class Pair { public string source,value; }
         // The Rust feed stays Vietnamese in every locale. Parse only complete,
         // known formats. Values such as deck names, card names and table hashes
@@ -97,11 +97,14 @@ namespace MemeDuel
         static readonly HashSet<string> translations=new HashSet<string>(StringComparer.Ordinal);
         static readonly HashSet<string> stockDecks=new HashSet<string>(StringComparer.Ordinal);
         static readonly HashSet<string> kept=new HashSet<string>(StringComparer.Ordinal);
+        // The phrases of card texts, and the cards that use them. See CardWords.
+        static readonly Dictionary<string,string> phrasebook=new Dictionary<string,string>(StringComparer.Ordinal);
+        static Entry[] printed=Array.Empty<Entry>();
         public static int LabelCount=>labels.Count;
 
         public static void Register(Library library)
         {
-            fixedNames.Clear();former.Clear();
+            fixedNames.Clear();former.Clear();printed=library.cards;
             foreach(var card in library.cards){
                 fixedNames.Add(card.Name);
                 if(card.former!=null)former[card.former]=card.Name;
@@ -124,9 +127,9 @@ namespace MemeDuel
                 try{input=JsonUtility.FromJson<DictionaryFile>(file.text);}
                 catch(ArgumentException){return false;}
                 finally{Resources.UnloadAsset(file);}
-                if(input==null||input.code!=code||input.lines==null||input.lines.Length==0)return false;
+                if(input==null||input.code!=code||input.lines==null||input.lines.Length==0||input.words==null)return false;
             }
-            labels.Clear();composed.Clear();phrases.Clear();translations.Clear();
+            labels.Clear();composed.Clear();phrases.Clear();translations.Clear();phrasebook.Clear();
             formats=input?.formats??Array.Empty<Pattern>();
             Current=index;
             if(index==0)return true;
@@ -173,11 +176,17 @@ namespace MemeDuel
             foreach(string name in fixedNames)Name(name,name);
             foreach(var p in former)Name(p.Key,p.Value);
             foreach(var list in phrases.Values)list.Sort((x,y)=>y.source.Length.CompareTo(x.source.Length));
+            foreach(var p in input.words)phrasebook[p.source]=p.value;
+            var told=new string[printed.Length];
+            System.Threading.Tasks.Parallel.For(0,told.Length,i=>told[i]=CardWords.Write(printed[i].words,phrasebook,index,Known));
+            for(int i=0;i<told.Length;i++)Add(printed[i].text,told[i]);
             return true;
         }
         // A deck named by the player keeps the words the player typed. Only a deck that comes
         // with the game has a translated name. Draw the result verbatim.
         public static string DeckName(string name)=>!stockDecks.Contains(name)?name:Exact(name);
+        // The name a card has now. The core writes the one it had before.
+        internal static string Present(string name)=>former.TryGetValue(name,out string now)?now:name;
         static string Known(string name)=>name!=null&&labels.TryGetValue(name,out string value)?value:name;
         // The same for a whole message that quotes such a name.
         public static string Keep(string message){kept.Add(message);return message;}
@@ -198,6 +207,14 @@ namespace MemeDuel
         {
             if(Native)return string.IsNullOrEmpty(key)?key:Rename(key);
             return Known(key);
+        }
+        // A sentence of the rules core. Without a translation of every phrase it stays whole in Vietnamese.
+        public static string Sentence(string text,string words)
+        {
+            if(Native||string.IsNullOrEmpty(words)||translations.Contains(text)||labels.ContainsKey(text))return Exact(text);
+            string told=CardWords.Write(words,phrasebook,Current,Known);
+            if(told==null)translations.Add(text);else Add(text,told);
+            return told??text;
         }
         public static string Display(string source)=>Translate(source,0);
         static string Translate(string source,int depth)

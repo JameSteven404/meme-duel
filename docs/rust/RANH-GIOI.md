@@ -156,5 +156,4 @@ Lời hứa không giữ được ranh giới bằng một bài kiểm. Các bà
 
 - Bản lưu và kệ thước phim của luật cũ: xoá lõi cũ thì các ván đó không mở lại được. Hiện tạm định: từ chối bằng một câu rõ ràng, giữ nguyên tệp.
 - Trong lúc đại tu, backend có được làm hỏng bản lưu của luật mới mỗi khi đổi hiệu ứng không.
-- Chữ hiệu ứng ở 11 ngôn ngữ: chỉ dịch khung đọc, hay in luôn mặt lá cho từng ngôn ngữ (885 ảnh mỗi ngôn ngữ).
 - Ai có tiếng nói cuối về câu chữ trên lá và lời bài học.

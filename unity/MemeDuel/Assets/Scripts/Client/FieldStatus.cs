@@ -45,13 +45,13 @@ namespace MemeDuel
             void Bans()
             {
                 foreach(var ban in Board.sides[statusSeat].bans)
-                    activeRules.Add((ban.id,ban.id<0?ban.text:db.Name(ban.id),ban.id<0?"":ban.text,Rose));
+                    activeRules.Add((ban.id,ban.id<0?ban.Told:db.Name(ban.id),ban.id<0?"":ban.Told,Rose));
             }
             if(location<0){Bans();return;}
             var u=Board.sides[statusSeat].units[location];
             if(!PublicUnit(u))return;
             // The core names every effect in words, with the card it comes from.
-            foreach(var mark in u.marks)activeRules.Add((mark.id,mark.id<0?mark.text:db.Name(mark.id),mark.id<0?"Đã giải xong":mark.text,Mint));
+            foreach(var mark in u.marks)activeRules.Add((mark.id,mark.id<0?mark.Told:db.Name(mark.id),mark.id<0?"Đã giải xong":mark.Told,Mint));
             if(u.used&&Board.active==statusSeat)activeRules.Add((-1,"Đã đánh trong lượt này","ĐÃ ĐÁNH",Sun));
             Bans();
             if(u.overlay!=null)foreach(int material in u.overlay)

@@ -35,7 +35,7 @@ namespace MemeDuel
     }
     [Serializable] internal sealed class Pick:Spot
     {
-        public string act,stage,text;
+        public string act,stage,text,words;
         public int effect,n;
         public override void Cross(){base.Cross();if(act=="slot")n=Shared(n);}
     }
@@ -149,7 +149,7 @@ namespace MemeDuel
         static Side Table(SideState p,bool rival,int[] pool)
         {
             int[] Known(int[] ids)=>Array.ConvertAll(ids,id=>id<0?id:pool[id]);
-            Mark[] Turned(Mark[] list)=>Array.ConvertAll(list,m=>new Mark{id=m.id<0?m.id:pool[m.id],text=m.text});
+            Mark[] Turned(Mark[] list)=>Array.ConvertAll(list,m=>new Mark{id=m.id<0?m.id:pool[m.id],text=m.text,words=m.words});
             var side=new Side{bans=Turned(p.bans),
                 lp=p.lp,deck=p.deck,normal=p.normal,ground=p.ground.id<0?p.ground.id:pool[p.ground.id],
                 hand=Known(p.hand),extra=Known(p.extra),grave=Known(p.grave),@out=Known(p.@out),
@@ -162,7 +162,7 @@ namespace MemeDuel
             return side;
         }
     }
-    [Serializable] internal sealed class PoolCard { public string code; }
+    [Serializable] internal sealed class PoolCard { public string code,words; }
     // The tape as the new core reads and writes it.
     [Serializable] internal sealed class NewTape
     {
@@ -183,10 +183,12 @@ namespace MemeDuel
         static int[] pool;
         // What the core plays a card as.
         public static string Kind(int id)=>library.cards[id].kind;
-        // The place in the library of each card of the pool, which has its own order.
+        // The place in the library of each card of the pool, which has its own order and alone brings the phrases.
         internal static int[] Pool()=>pool??=Array.ConvertAll(JsonUtility.FromJson<Pool>(Send("{\"op\":\"pool\"}")).cards,c=>{
             int id=library.Id(c.code);
-            return id>=0?id:throw new InvalidOperationException("Thư viện thiếu lá "+c.code+".");
+            if(id<0)throw new InvalidOperationException("Thư viện thiếu lá "+c.code+".");
+            library.cards[id].words=c.words;
+            return id;
         });
         static Packet Read(string text)=>JsonUtility.FromJson<NewPacket>(text).Read(Pool());
         static string Wire(Tape t)=>JsonUtility.ToJson(new NewTape{

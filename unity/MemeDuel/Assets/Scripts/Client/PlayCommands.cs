@@ -130,7 +130,7 @@ namespace MemeDuel
                 int action=CommandAt(k),j=CardHint?moveGroup:FirstCommand+k;
                 var button=MenuButton(box,step,k,action);
                 Command(button,Board.actions[action],CardHint,CardHint?Sun:j==moveGroup?Mint:CoolLine,reveal,k);
-                if(button.Hot&&Picks[action].text.Length>0)Reason(ReasonArea(box),Picks[action].text);
+                if(button.Hot&&Picks[action].text.Length>0)Reason(ReasonArea(box),DuelLanguage.Sentence(Picks[action].text,Picks[action].words));
                 if(button.Hit(PickLabel(action))){ChooseAction(j);return;}
             }
         }
