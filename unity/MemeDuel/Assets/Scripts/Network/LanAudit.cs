@@ -139,6 +139,25 @@ namespace MemeDuel
                         ", waits "+wait+", skips "+SkippedReply+", dealing "+dealing));
             }
         }
+        // The host takes the cat's face. Whoever wins the toss sends the turn to the seat this check wants first.
+        IEnumerator RoomToss(bool host,bool first,bool external,float limit)
+        {
+            yield return NetworkWait(()=>page==Place.Toss,"the coin comes before the cards",limit);
+            int round=toss.round;
+            Verify(round==roomRound+1&&toss.Online&&toss.until-Time.realtimeSinceStartup is >0 and <26,"time to choose a side");
+            yield return Drawn;Snap("toss-sides-"+round);
+            if(host)yield return Press(CoinSides[0]);
+            yield return NetworkWait(()=>toss==null||toss.side>=0,"the coin is thrown");
+            if(external)yield break;
+            Verify(toss!=null&&toss.mine==(host?0:1)&&toss.chooser==(toss.mine==toss.side?0:1),"both seats see the same coin");
+            yield return NetworkWait(()=>CoinLanded,"the coin lands");
+            yield return Drawn;Snap("toss-choice-"+round);
+            bool chooses=toss.chooser==0;
+            Verify(controls.Exists(c=>c.label=="ĐI TRƯỚC")==chooses,"only the winner chooses the turn");
+            if(chooses)yield return Press(first?"ĐI TRƯỚC":"ĐI SAU");
+            yield return NetworkWait(()=>toss==null||toss.first>=0,"the turn is chosen");
+            if(toss!=null){Verify(toss.first==(first?0:1),"the winner's word decides who begins");Snap("toss-order-"+round);}
+        }
         static string ReadInvite(string path)
         {
             using(var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read)){
@@ -466,10 +485,9 @@ namespace MemeDuel
             bool prefer=profile.preferVerified;
             int other=stock/6*6;
             if(other==stock)other++;
-            Verify(roomHost&&roomFirst==2&&LastRoomDeck(false)==stock,"first visit follows profile");
+            Verify(roomHost&&LastRoomDeck(false)==stock,"first visit follows profile");
             yield return Press(StockLabel);
             yield return Press("Chọn "+db.decks[other].name);
-            yield return Press("Người kia");
             yield return Press("Vào phòng");
             yield return Press("Nhập tay");
             manualIP="10.1.2.3";inviteField="127.0.0.1:41234/";
@@ -487,13 +505,11 @@ namespace MemeDuel
             yield return Press(StoneArt.Name(skin));
             Back();yield return Drawn;
             yield return Press("ĐẤU VỚI BẠN");
-            Verify(!roomHost&&roomFirst==1&&roomDeck==other&&networkPage==other/6,"guest, opener and LAN deck retained");
+            Verify(!roomHost&&roomDeck==other&&networkPage==other/6,"guest and LAN deck retained");
             Verify(profile.familiar==companion&&profile.skin==skin&&manualIP==""&&inviteField=="","independent choices and fresh address after wardrobe");
             Verify(profile.home==stock&&profile.preferVerified==prefer,"offline choices untouched");
             Snap("room-appearance");
             yield return Press("Tạo phòng");
-            Verify(roomFirst==1,"host still knows who starts");
-            yield return Press("Ngẫu nhiên");
             yield return Press(FullArtLabel);
             Verify(roomDeck==initial,"independent full-art pick");
             yield return Press(StockLabel);
@@ -637,7 +653,6 @@ namespace MemeDuel
                 yield return Press(InternetTab);
                 Verify(onlineRoom&&inviteField.Length==0,"switch networks without credentials");
                 if(host){
-                    yield return Press("Bạn");
                     yield return Press(InternetCopy.Create);
                     yield return NetworkWait(()=>roomInvite!=null,"Internet listen");
                     Verify(roomIP==OnlineTunnel.Loopback&&OnlineTunnel.Parse(roomInvite,out _,out _)&&
@@ -667,7 +682,6 @@ namespace MemeDuel
             }else if(host){
                 enterIP=true;manualIP="127.0.0.1";
                 yield return Drawn;Snap("host");
-                yield return Press("Bạn");
                 yield return Press("TẠO PHÒNG LAN");
                 yield return NetworkWait(()=>roomInvite!=null,"listen");
                 yield return CheckInvitationLifetime();
@@ -743,7 +757,8 @@ namespace MemeDuel
                     if(!external)yield return CheckFirstRoomRecovery();
                 }finally{holdRoomInbox=false;}
             }
-            yield return NetworkWait(()=>NetworkMatch,"seats",internet?100:40);
+            yield return RoomToss(host,host,external,internet?100:40);
+            yield return NetworkWait(()=>NetworkMatch,"seats");
             if(internet){
                 Verify(tunnel!=null&&onlineReady&&onlineInvite==null&&onlineRoom,"online connection active");
                 Debug.Log("Internet beta connection active");
@@ -878,6 +893,7 @@ namespace MemeDuel
                     yield return NetworkWait(()=>theirReady||roomRound==2,"opponent vote arrived");
                     Verify(roomRound==1&&!myReady&&theirReady&&orderSent&&!CanPickAgain,"do not acknowledge the wrong vote");
                 }
+                yield return RoomToss(host,!host,false,40);
                 yield return NetworkWait(()=>roomRound==2,"rematch");
                 if(dealing)EndDeal();
                 Verify(match.first==(host?1:0)&&Board.rev==0&&roomDeck==nextPick,"swap and use submitted deck");

@@ -232,16 +232,8 @@ namespace MemeDuel
                 enterIP=!enterIP;AcceptRoomAddress();
             }
             Right(R(1040,392,480,40),enterIP?"Dùng địa chỉ của chính máy này":"Chọn Wi-Fi hoặc Ethernet đang kết nối",15,Pale,Face.Plain,13);
-            SelectFirstPlayer();
             if(Button(R(784,608,736,64),"TẠO PHÒNG LAN",Mint,CanHostHere,22,true)){
                 GUI.FocusControl(null);AcceptRoomAddress();OpenRoom(true,Address,null);
-            }
-        }
-        void SelectFirstPlayer()
-        {
-            Text(R(784,464,736,40),"Người đi trước",19,Ivory,Face.Bold);
-            for(int i=0;i<3;i++){
-                if(Tab(R(784+i*248,512,240,48),i==0?"Bạn":i==1?"Người kia":"Ngẫu nhiên",roomFirst==i))roomFirst=i;
             }
         }
         string RoomField(Rect r,string value,string name,string prompt,int max)

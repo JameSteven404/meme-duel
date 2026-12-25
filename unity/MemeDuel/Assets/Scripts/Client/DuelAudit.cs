@@ -248,7 +248,7 @@ namespace MemeDuel
                 int free=Math.Max(0,run-8);
                 profile.home=story?db.Preset("meo"):free%decks;
                 profile.away=(free*11+5+free/decks)%decks;
-                profile.first=story?0:(free/decks+free)%2;
+                opener=story?0:(free/decks+free)%2;
                 profile.difficulty=story?1:new[]{3,1,2}[free/decks%3];
                 profile.reduced=run%5==1;
                 profile.neon=true;profile.skin=run%DuelStage.FieldCount;profile.familiar=run%DuelFamiliar.Count;profile.custom=null;

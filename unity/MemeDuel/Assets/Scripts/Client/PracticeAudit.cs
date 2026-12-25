@@ -10,7 +10,7 @@ namespace MemeDuel
         IEnumerator PracticeTest()
         {
             profile.reduced=true;profile.away=1;profile.custom=null;
-            profile.first=0;seedForTest=981;
+            opener=0;seedForTest=981;
             foreach(int target in new[]{0,-1}){
                 StartGame(target,true);EndDeal();stage.CancelScene();
                 Answer(Engine.Hint());FinishMoveSave();SaveGame();Home();
@@ -19,7 +19,7 @@ namespace MemeDuel
             var chapter=File.ReadAllText(Journal.PathOf("chapter"));
             int count=0,reloads=0;
             for(int n=0;n<db.decks.Length;n++){
-                profile.home=n;profile.first=1;profile.difficulty=n%3+1;
+                profile.home=n;opener=1;profile.difficulty=n%3+1;
                 GoSetup();
                 yield return Drawn;yield return Drawn;
                 if(n==6)Snap("setup");

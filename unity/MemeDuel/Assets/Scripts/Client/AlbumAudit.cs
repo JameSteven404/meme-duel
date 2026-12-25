@@ -208,7 +208,7 @@ namespace MemeDuel
 
         IEnumerator AlbumTest()
         {
-            profile.home=db.Preset("meo");profile.first=0;seedForTest=981;
+            profile.home=db.Preset("meo");opener=0;seedForTest=981;
             StartGame(-1,true);EndDeal();Answer(Engine.Hint());FinishMoveSave();Home();
             var file=Journal.PathOf("table");
             string checkpoint=File.ReadAllText(file);

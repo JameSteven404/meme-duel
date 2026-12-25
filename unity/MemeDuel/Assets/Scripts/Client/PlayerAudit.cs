@@ -113,6 +113,7 @@ namespace MemeDuel
             if(scenario=="languages"){yield return LanguageTest();yield break;}
             if(scenario=="rarity"){yield return RarityTest();yield break;}
             if(scenario=="clock"){yield return ClockTest();yield break;}
+            if(scenario=="toss"){yield return TossTest();yield break;}
             if(scenario=="foils"){yield return FoilReel(false);yield break;}
             if(scenario=="academy"){yield return AcademyTest();yield break;}
             if(scenario=="practice"){yield return PracticeTest();yield break;}

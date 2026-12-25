@@ -73,11 +73,17 @@ namespace MemeDuel
                 var p=list[i];
                 if(p.act=="slot")continue;
                 if(!p.Card)keys.Add(i);
-                else if(ByEffect||sheet&&!p.OnTable)faces.Add(i);
+                else if(ByEffect||sheet&&!p.OnTable){
+                    // Only turning a card up is offered last, so a quick answer does not waste its effect.
+                    if(OnlyFlips(i))faces.Add(i);else faces.Insert(faces.FindLastIndex(f=>!OnlyFlips(f))+1,i);
+                }
                 else if(p.Where==Zone.Hand)HandPicks=true;
                 else TablePicks|=p.side==0;
             }
         }
+        bool SameCard(Pick a,Pick b)=>a.act==b.act&&a.id==b.id&&a.side==b.side&&a.zone==b.zone&&a.slot==b.slot;
+        // A Set Continuous Trap can be turned up alone, or with one of its effects in the same link.
+        bool OnlyFlips(int n)=>Picks[n].act=="activate"&&Picks[n].text.Length==0&&Array.Exists(Picks,p=>p.text.Length>0&&SameCard(p,Picks[n]));
         bool Faced{get{PrepareAsk();return faces.Count>0;}}
         // Long words need their own rows. Two short answers stand on the strip.
         bool Worded=>Asks&&packet.view.ask.kind=="option";
@@ -194,8 +200,9 @@ namespace MemeDuel
                 case "link":return "Link";
                 case "attack":return p.Card?"Tấn công":"Đánh trực tiếp";
                 case "activate":
+                    if(OnlyFlips(n))return "Chỉ lật lá";
                     int all=0,mine=0;
-                    for(int i=0;i<Picks.Length;i++)if(Picks[i].act=="activate"&&Picks[i].id==p.id&&Picks[i].zone==p.zone&&Picks[i].slot==p.slot){all++;if(i<=n)mine++;}
+                    for(int i=0;i<Picks.Length;i++)if(SameCard(Picks[i],p)&&!OnlyFlips(i)){all++;if(i<=n)mine++;}
                     return all>1?"Hiệu ứng "+mine:NewPacket.Way(p.id) switch{"effect"=>"Kích hoạt hiệu ứng","trap"=>"Kích hoạt bẫy",_=>"Kích hoạt phép"};
                 case "pass":return kind=="respond"?"Không đáp trả":kind=="replay"?"Thôi đánh":"Bỏ qua";
                 case "done":return "Xong";
@@ -299,7 +306,7 @@ namespace MemeDuel
             if(room<150)Text(R(576,812,112,56),db.Name(chosen.id),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);
             else{
                 Text(R(at,710,room,28),db.Name(chosen.id),19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
-                SummaryText(R(at,740,room,64),chosen.text.Length>0?DuelLanguage.Sentence(chosen.text,chosen.words):place,16,C(0xd3dbf5),align:TextAnchor.UpperLeft);
+                SummaryText(R(at,740,room,64),chosen.text.Length>0?DuelLanguage.Sentence(chosen.text,chosen.words):OnlyFlips(faces[reply])?"Lật lá này lên mà chưa dùng hiệu ứng nào.":place,16,C(0xd3dbf5),align:TextAnchor.UpperLeft);
             }
             float wide=(224-8*Math.Max(0,keys.Count-1))/Math.Max(1,keys.Count);
             for(int k=0;k<keys.Count;k++)if(AskKey(R(696+k*(wide+8),812,wide,56),keys[k]))return true;

@@ -244,13 +244,14 @@ namespace MemeDuel
             // Respect the saved lists even if the player has since changed a preset
             // or deleted a local deck from the collection. A rematch gets a fresh draw.
             var last=match.tape;
-            var initial=new Tape{version=last.version,first=last.first,decks=last.decks,
+            int turn=shuffle?opener:last.first;
+            var initial=new Tape{version=last.version,first=turn,decks=last.decks,
                 seed=shuffle?(uint)(DateTime.UtcNow.Ticks^(DateTime.UtcNow.Ticks>>32)):last.seed,
                 data=last.data,decoy=last.decoy,picks=Array.Empty<int>()};
             try{
                 var first=Engine.Resume(initial);
                 match=new MatchFile{episode=match.episode,answer=match.answer,practice=match.practice,
-                    home=match.home,away=match.away,level=match.level,mine=match.mine,rival=match.rival,first=match.first,
+                    home=match.home,away=match.away,level=match.level,mine=match.mine,rival=match.rival,first=turn,
                     nearBoard=match.nearBoard,farBoard=match.farBoard};
                 OpenMatch(first,false);
                 SaveGame();

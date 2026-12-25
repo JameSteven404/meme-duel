@@ -56,11 +56,12 @@ namespace MemeDuel
                     }
                 }catch(Exception){Tell(OldSave);}
             }
+            if(chapter<0&&!replace){OpenToss(()=>StartGame(-1,true));return;}
             var ep=chapter<0?null:season.episodes[chapter];
             int home=profile.home,away=ep!=null?db.Preset(ep.away):profile.away;
             uint seed=ep!=null?(uint)ep.seed:(uint)(DateTime.UtcNow.Ticks^(DateTime.UtcNow.Ticks>>32));
             if(ep==null&&isAudit&&seedForTest.HasValue)seed=seedForTest.Value;
-            int first=ep!=null?0:profile.first==2?(int)(seed%2):profile.first;
+            int first=ep!=null?0:opener;
             var built=profile.custom;
             if(chapter<0&&curatedMatch){
                 home=db.decks.Length+pickHome;

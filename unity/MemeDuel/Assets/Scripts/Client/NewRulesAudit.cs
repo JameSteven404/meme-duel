@@ -42,7 +42,7 @@ namespace MemeDuel
             filmed.Clear();shownRev=null;int statusShots=0;
             profile.reduced=false;profile.shortEffects=false;profile.custom=null;profile.difficulty=1;
             for(int run=0;run<4*runs;run++){
-                profile.home=run%db.decks.Length;profile.away=(run*5+3)%db.decks.Length;profile.first=run%2;
+                profile.home=run%db.decks.Length;profile.away=(run*5+3)%db.decks.Length;opener=run%2;
                 seedForTest=(uint)(70211+run*7919);
                 StartGame(-1,true);EndDeal();
                 Verify(page==Place.Arena&&Board.sides[0].hand.Length>=5,"a match of the new core");

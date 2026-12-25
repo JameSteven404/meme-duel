@@ -77,7 +77,6 @@ namespace MemeDuel
         {
             Text(R(784,232,736,48),InternetTab,24,Mint,Face.Bold);
             Para(R(784,296,736,120),InternetCopy.Host,20,Ivory,Face.Plain,16);
-            SelectFirstPlayer();
             if(Button(R(784,608,736,64),InternetCopy.Create,Mint,true,22,true)){
                 GUI.FocusControl(null);OpenRoom(true,OnlineTunnel.Loopback,null);
             }

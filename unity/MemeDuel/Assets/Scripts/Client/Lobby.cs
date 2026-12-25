@@ -181,12 +181,10 @@ namespace MemeDuel
             Para(R(x,440,w,88),custom?"Mở kho bài để tiếp tục đổi lá.":selectedPlan.backup,17,Pale,Face.Plain,14);
             Text(R(left,568,right-left,48),DuelLanguage.DeckName(own.name)+"    /    "+DuelLanguage.DeckName(db.PlayDeck(away).name),28,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,15,true);
             const float third=224;
-            Text(R(left,632,136,48),"Đi trước",18,Pale,Face.Bold);
-            for(int n=0;n<3;n++)if(Tab(R(864+(third+8)*n,632,third,48),n==0?"Bạn":n==1?"Đối thủ":"Ngẫu nhiên",profile.first==n))profile.first=n;
-            Text(R(left,696,136,48),"Máy",18,Pale,Face.Bold);
-            if(Tab(R(864,696,third,48),"Tập sự",profile.difficulty==3))profile.difficulty=3;
-            if(Tab(R(864+third+8,696,third,48),"Chiến thuật",profile.difficulty==1))profile.difficulty=1;
-            if(Tab(R(864+2*(third+8),696,third,48),"Cao thủ",profile.difficulty==2))profile.difficulty=2;
+            Text(R(left,664,136,48),"Máy",18,Pale,Face.Bold);
+            if(Tab(R(864,664,third,48),"Tập sự",profile.difficulty==3))profile.difficulty=3;
+            if(Tab(R(864+third+8,664,third,48),"Chiến thuật",profile.difficulty==1))profile.difficulty=1;
+            if(Tab(R(864+2*(third+8),664,third,48),"Cao thủ",profile.difficulty==2))profile.difficulty=2;
             if(Button(R(left,Foot-64,240,64),"Linh thú  /  "+Names[profile.familiar],null,true,16)){
                 wardrobeFromSetup=true;Change(Place.Mascots);
             }

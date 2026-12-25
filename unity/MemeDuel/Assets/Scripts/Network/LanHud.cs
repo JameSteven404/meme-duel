@@ -6,7 +6,7 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        bool RoomInterrupted=>NetworkMatch&&LinkDown&&frames.Count==0&&!Board.Over;
+        bool RoomInterrupted=>frames.Count==0&&(page==Place.Toss?toss?.Online==true&&(lan==null||recovering):NetworkMatch&&LinkDown&&!Board.Over);
         int RejoinSeconds=>Mathf.Max(0,Mathf.CeilToInt(rejoinUntil-Time.realtimeSinceStartup));
         string RejoinLabel=>"ĐANG NỐI LẠI   ·   "+RejoinSeconds+" s";
         const string PendingResultWarning="Chưa có xác nhận từ máy đối thủ. Nếu bạn rời ngay, người kia có thể bỏ lỡ kết quả cuối ván.";

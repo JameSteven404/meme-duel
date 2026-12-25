@@ -10,7 +10,7 @@ namespace MemeDuel
     {
         LanTransport lan;
         readonly Queue<RoomEvent> frames=new Queue<RoomEvent>();
-        int roomRound,roomSeat,roomFirst=2,roomHomeSkin,roomAwaySkin,roomPing=-1;
+        int roomRound,roomSeat,roomHomeSkin,roomAwaySkin,roomPing=-1;
         string roomDeckLabels,roomDigest,roomCheck;
         int catchUpFrames;
         enum RoomOrder { None, Play, Surrender, Rematch }
@@ -67,7 +67,7 @@ namespace MemeDuel
             }
             try {
                 string deck=db.PlayDeck(roomDeck).id;
-                lan=host?LanTransport.Listen(address,port,deck,roomFirst,profile.skin,profile.familiar)
+                lan=host?LanTransport.Listen(address,port,deck,profile.skin,profile.familiar)
                         :LanTransport.Connect(invite,deck,profile.skin,profile.familiar);
             }
             catch(DllNotFoundException){RoomFailed("Thiếu thư viện LAN. Hãy giải nén toàn bộ gói Windows.");}
@@ -93,6 +93,7 @@ namespace MemeDuel
         void RoomFailed(string message)
         {
             if(!NetworkMatch&&frames.Count==0){
+                if(page==Place.Toss)Change(Place.Rooms);
                 if(page==Place.Rooms&&overlay==Overlay.LeaveRoom)ClosePopup();
                 StopRoom(!roomHost&&page==Place.Rooms);roomProblem=message;return;
             }
@@ -129,11 +130,13 @@ namespace MemeDuel
                             invitationUntil=Time.realtimeSinceStartupAsDouble+Math.Max(0,e.remainingMs)*.001;
                             if(onlineRoom)OnlineHosted();else roomInvite=e.invite;
                             break;
-                        case "state":
-                            if(e.seat!=roomSeat||e.round<1||e.packet?.state==null||frames.Count>=64)throw new InvalidDataException();
+                        case "toss":case "state":
+                            bool coinEvent=e.kind=="toss";
+                            if(e.seat!=roomSeat||e.round<1||frames.Count>=64||(coinEvent
+                                ?e.stage!="face"&&(e.stage!="order"||e.faces?.Length!=2||(uint)e.side>1||(uint)e.chooser>1||e.faces[e.chooser]!=e.side||e.faces[0]+e.faces[1]!=1)
+                                :e.packet?.state==null))throw new InvalidDataException();
                             if(e.round!=roomResult.round)roomResult=default;
-                            var raw=e.packet.state;
-                            if(raw.winner!=-2)roomResult=(e.round,e.packet.rev,raw.winner);
+                            if(!coinEvent&&e.packet.state.winner!=-2)roomResult=(e.round,e.packet.rev,e.packet.state.winner);
                             inviteField="";roomInvite=roomCode=roomIP=null;showCode=false;
                             // If the first ticket never reached the host, a retry joins
                             // a fresh room. Its first state legitimately has resumed=false.
@@ -169,10 +172,11 @@ namespace MemeDuel
                         default:throw new InvalidDataException();
                     }
                 }
-                if(frames.Count>0&&!dealing&&!stage.Busy&&overlay==Overlay.None){
+                if(frames.Count>0&&!dealing&&!stage.Busy&&overlay==Overlay.None&&!TossHolds(frames.Peek())){
                     bool catchUp=catchUpFrames>0;
                     if(catchUp)catchUpFrames--;
-                    ApplyFrame(frames.Dequeue(),catchUp);
+                    var frame=frames.Dequeue();
+                    if(frame.kind=="toss")ApplyToss(frame);else ApplyFrame(frame,catchUp);
                 }
                 if(lan!=null&&orderSent&&frames.Count==0&&Time.realtimeSinceStartup-pendingSince>4){
                     pendingSince=Time.realtimeSinceStartup;

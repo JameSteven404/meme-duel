@@ -199,7 +199,8 @@ namespace MemeDuel
             }
             if(Button(R(452,528,696,64),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23,true)){
                 if(story)BeginLines(episode,Board.winner==0?1:2);
-                else RestartMatch(!Training);
+                else if(Training)RestartMatch(false);
+                else if(RematchAllowed())OpenToss(()=>RestartMatch(true));
                 return;
             }
             if(Button(R(452,608,340,48),"Xem lại ván này")){LoadReplay(match);return;}

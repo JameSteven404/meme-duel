@@ -52,7 +52,7 @@ namespace MemeDuel
             Verify(isAudit&&scenario=="recovery"&&Journal.Root==Path.Combine(audit,"profile")&&
                 !Directory.Exists(Journal.Root),"recovery sandbox");
             profile.home=db.Preset("meo");profile.away=db.Preset("ai-hoi");
-            profile.first=0;seedForTest=981;
+            opener=0;seedForTest=981;
             Verify(SaveProfile()&&ReadProfile().custom==null&&!Journal.NeedsRecovery("player"),"empty inline deck");
             profile.custom=db.decks[profile.home].Copy();
             profile.custom.id="player";profile.custom.name="Bộ để dành";
@@ -179,7 +179,7 @@ namespace MemeDuel
             // No yield between the move and quit request. Either the first
             // move is on disk or the player must see an unsaved-game prompt.
             Home();profile.custom=null;profile.home=db.Preset("meo");
-            profile.away=db.Preset("ai-hoi");profile.first=0;seedForTest=981;
+            profile.away=db.Preset("ai-hoi");opener=0;seedForTest=981;
             StartGame(-1,true);EndDeal();
             Answer(Array.FindIndex(Picks,p=>p.act=="go"&&p.stage=="end"));
             Verify(moveSave!=null&&needsSave&&Board.rev==1,"turn change pending before immediate quit");

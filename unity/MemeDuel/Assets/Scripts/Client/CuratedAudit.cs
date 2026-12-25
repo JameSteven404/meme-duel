@@ -30,7 +30,7 @@ namespace MemeDuel
             var custom=profile.custom=db.decks[profile.home].Copy();
             custom.id="player";custom.name="Bộ đã chỉnh";
             profile.reduced=true;
-            profile.first=0;seedForTest=981;
+            opener=0;seedForTest=981;
             yield return Drawn;
             Verify(!OpenVerified,"custom deck takes priority");Snap("home");
             yield return Press(FullArtLabel);

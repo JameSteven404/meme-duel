@@ -7,7 +7,7 @@ namespace MemeDuel
     {
         IEnumerator ClockTest()
         {
-            profile.custom=null;profile.first=0;profile.difficulty=1;seedForTest=8101;replies=Replies.Never;
+            profile.custom=null;opener=0;profile.difficulty=1;seedForTest=8101;replies=Replies.Never;
             StartGame(-1,true);
             Verify(Timed&&match.clock[0]==FullClock&&match.clock[1]==FullClock,"both banks are full");
             for(int k=0;k<20;k++)yield return Drawn;

@@ -20,12 +20,11 @@ namespace MemeDuel
         [DllImport(Dll,CallingConvention=Abi)] static extern void lan_close(uint handle);
         [DllImport(Dll,CallingConvention=Abi)] internal static extern uint lan_running();
 
-        [Serializable] class Host
+        [Serializable] sealed class Host
         {
             public string op="host", ip, deck;
             public int port,skin,familiar;
         }
-        [Serializable] sealed class HostWithOrder : Host { public int first; }
         [Serializable] sealed class Join
         {
             public string op="join",invite,deck;
@@ -40,6 +39,10 @@ namespace MemeDuel
         [Serializable] internal sealed class Event
         {
             public string kind,error,invite,ip,code,home,away;
+            // The coin before each round: the step, the side of each seat, the side that landed up and the seat that chooses.
+            public string stage;
+            public int[] faces;
+            public int side,chooser;
             public int port,seat,round,serial,first,ms,seconds,remainingMs,rev,winner;
             // Milliseconds left for each seat, whose time runs, and how long the film before that may take.
             public int[] clock;
@@ -86,11 +89,9 @@ namespace MemeDuel
                 throw new InvalidDataException("Dữ liệu phòng không hợp lệ.");
             return Encoding.UTF8.GetBytes(text+'\0');
         }
-        public static LanTransport Listen(string ip,int port,string deck,int first,int skin,int familiar)
+        public static LanTransport Listen(string ip,int port,string deck,int skin,int familiar)
         {
-            Host config=first==2?new Host():new HostWithOrder{first=first};
-            config.ip=ip;config.port=port;config.deck=deck;config.skin=skin;config.familiar=familiar;
-            return new LanTransport(JsonUtility.ToJson(config));
+            return new LanTransport(JsonUtility.ToJson(new Host{ip=ip,port=port,deck=deck,skin=skin,familiar=familiar}));
         }
         public static LanTransport Connect(string invite,string deck,int skin,int familiar)
         {
@@ -118,6 +119,9 @@ namespace MemeDuel
         public bool Surrender(int round,int revision)=>
             Send("{\"op\":\"surrender\",\"round\":"+round+",\"rev\":"+revision+"}");
         public bool Rematch(int round,string deck)=>Send(JsonUtility.ToJson(new Again{round=round,deck=deck}));
+        public bool Face(int round,int face)=>Send("{\"op\":\"face\",\"round\":"+round+",\"face\":"+face+"}");
+        public bool Order(int round,bool first)=>
+            Send("{\"op\":\"order\",\"round\":"+round+",\"first\":"+(first?"true":"false")+"}");
         // The film of this packet is over, so the time of the one asked starts.
         public bool Seen(int round,int serial)=>
             Send("{\"op\":\"seen\",\"round\":"+round+",\"serial\":"+serial+"}");

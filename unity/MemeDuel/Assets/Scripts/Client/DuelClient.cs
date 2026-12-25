@@ -11,7 +11,7 @@ namespace MemeDuel
     // Account-free local profile. QA can substitute a private directory without touching a player's save.
     [Serializable] internal sealed class Profile
     {
-        public int home=6, away=0, familiar, skin, stand, ring, print, first=0, difficulty=1, unlocked, choiceFlags;
+        public int home=6, away=0, familiar, skin, stand, ring, print, difficulty=1, unlocked, choiceFlags;
         public bool reduced, shortEffects, muted, coach=true;
         public float music=.38f,effects=.68f;
         public int settingsVersion, windowWidth, fpsLimit, graphicsQuality=2, readerScale;
@@ -50,7 +50,7 @@ namespace MemeDuel
         // Seconds left for each player. Missing in a file saved before duels had a clock.
         public float[] clock;
     }
-    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field }
+    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field, Toss }
     internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status }
     [DefaultExecutionOrder(-500)]
     internal sealed partial class DuelClient:MonoBehaviour
@@ -114,7 +114,6 @@ namespace MemeDuel
                 profile.away=Mathf.Clamp(profile.away,0,db.decks.Length-1);
                 profile.familiar=DuelFamiliar.Safe(profile.familiar);
                 profile.shake=Mathf.Clamp(profile.shake,0,2);
-                profile.first=Mathf.Clamp(profile.first,0,2);
                 profile.difficulty=profile.difficulty==0?3:Mathf.Clamp(profile.difficulty,1,3);
                 profile.unlocked=Mathf.Clamp(profile.unlocked,0,7);
                 if(!Won(profile.badge-1))profile.badge=0;
@@ -199,6 +198,7 @@ namespace MemeDuel
             if(page==Place.ClipRoom&&next!=Place.ClipRoom)CloseClipRoom();
             if(next!=Place.Arena){fromClipRoom=studying=false;}
             if(next!=Place.Arena&&next!=Place.ClipRoom)clipFromLibrary=false;
+            if(next!=Place.Toss)toss=null;
             page=next;overlay=Overlay.None;returnTo=Overlay.None;transition=0;
             if(next==Place.Home)inShelf=false;
             if(next==Place.Home||next==Place.Chapters){freePending=Ongoing("table");storyPending=Ongoing("chapter");}
@@ -261,7 +261,8 @@ namespace MemeDuel
                         TrackLife();
                         if(dealing)TickDeal(dt);
                         else if(!paused&&!stage.Busy&&(!isAudit||scenario!="long"&&scenario!="recovery"&&scenario!="room"))Advance(dt*tempo);
-                    }else if(page==Place.Lines)TalkTick(dt);
+                    }else if(page==Place.Toss)TickToss(dt);
+                    else if(page==Place.Lines)TalkTick(dt);
                     else if(page==Place.Mascots&&spinPet&&!profile.reduced)stage.spin=Mathf.Repeat(stage.spin+dt*51,360);
                 }
                 TickClock(dt);
@@ -310,6 +311,7 @@ namespace MemeDuel
                 if(Input.GetKeyDown(KeyCode.Space)||Input.GetKeyDown(KeyCode.Return))TalkNext();
                 return;
             }
+            if(page==Place.Toss){if(Input.GetKeyDown(KeyCode.Space))SkipCoin();return;}
             if(page!=Place.Arena)return;
             if(Input.GetKeyDown(KeyCode.Space)){
                 if(dealing)EndDeal();
@@ -344,6 +346,7 @@ namespace MemeDuel
             else if(page==Place.Rooms&&(editInvite||showCode))ConcealRoomCodes();
             else if(page==Place.Rooms&&RoomLocked)Pop(Overlay.LeaveRoom);
             else if(RoomInterrupted){if(lan==null)Home();else Pop(Overlay.LeaveRoom);}
+            else if(page==Place.Toss){if(toss?.Online==true)Pop(Overlay.LeaveRoom);else if(match!=null)Home();else Change(Place.Setup);}
             else if(page==Place.Arena){
                 if(WithoutPanels)Overview(false);
                 else if(dealing)EndDeal();
@@ -413,10 +416,12 @@ namespace MemeDuel
                     case Place.Archive:Archive();break;
                     case Place.ClipRoom:ClipRoom();break;
                     case Place.Arena:Hud();break;
+                    case Place.Toss:CoinRoom();break;
                     case Place.Library:DrawLibrary();break;
                     case Place.Framing:DrawFraming();break;
                 }
                 G.Block=false;
+                if(page==Place.Toss&&!popup&&RoomInterrupted)BrokenLink();
                 if(pendingDrop!=null&&overlay==Overlay.None)DropMenu();
                 DrawReturningCard();
                 if(previous==Place.Arena&&page==Place.Arena&&NetworkMatch&&!popup){

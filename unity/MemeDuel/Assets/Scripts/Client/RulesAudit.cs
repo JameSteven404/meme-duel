@@ -237,7 +237,7 @@ namespace MemeDuel
         {
             string original=DuelLanguage.Code;
             int originalScale=profile.readerScale,resized=0;
-            G.Probe=noPointer;profile.first=0;seedForTest=70211;
+            G.Probe=noPointer;opener=0;seedForTest=70211;
             StartGame(-1,true);EndDeal();
             for(int i=0;i<600&&!(FreeTurn&&canPlay);i++)yield return Drawn;
             Verify(FreeTurn&&canPlay,"reader sample waits for the first move");

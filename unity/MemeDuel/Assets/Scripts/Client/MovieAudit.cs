@@ -106,7 +106,7 @@ namespace MemeDuel
         {
             string take=Option("-duelTake")??"demo";
             profile.shortEffects=profile.reduced=profile.muted=false;profile.coach=true;
-            profile.first=0;profile.home=db.Preset("meo");profile.away=db.Preset("ai-hoi");
+            opener=0;profile.home=db.Preset("meo");profile.away=db.Preset("ai-hoi");
             profile.difficulty=1;profile.familiar=0;profile.neon=take!="demo";profile.skin=0;Apply();
             audioBus.BeginCapture(movieRate);
             stage.PrintsOnly=true; // Never include private local files in a demo export.
