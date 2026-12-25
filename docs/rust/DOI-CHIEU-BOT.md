@@ -1,5 +1,7 @@
 # Đối chiếu 35 bộ và sáu mảnh Phong Ấn
 
+> **Số đo của luật cũ.** Lõi và các chương trình đo trong bài đã xoá ở bước 30. Muốn chạy lại thì dùng commit `451d2438`.
+
 Đo ngày 16/12/2026 trên nhánh `rust/arena`, sau khi tạm rút BR-12, BR-13, N4 và N22. Lõi Rust v2 giữ 929 mã chơi được. Bài đo dùng [35 bộ mẫu](../../arena/data/presets.json). [Bốn bộ đủ ảnh](BON-BO.md) có danh sách riêng.
 
 **Để xem ngay**, chạy lệnh sau ở gốc kho với Node.js 24. Mở `arena/out/guide/Can-bang.html` trên máy. Trang chạy ngoại tuyến, có tìm kiếm không dấu, đổi độ khó, so từng đối thủ và tải số liệu của riêng những hàng đang hiện.
@@ -22,7 +24,7 @@ Mỗi cột lấy số ván thắng tương ứng chia cho toàn bộ ván của
 | Cao thủ | 443184227 | 1 | 13.056 | 36,88% → 40,79% | 38,56% → 41,85% |
 | Tập sự | 543184227 | 1 | 13.056 | 42,33% → 44,19% | 42,81% → 44,70% |
 
-Ở mẫu mới, số ván thắng đủ sáu tăng từ 15.109 lên 16.867. Chênh lệch **+5,049 điểm phần trăm** có khoảng tin cậy xấp xỉ 95% từ +4,698 đến +5,401. Thắng chung tăng từ 17.025 lên 17.862, tức +2,404 điểm, khoảng +2,042 đến +2,766. [Mã đo](../../arena/core/examples/seal_match.rs) tính một chênh lệch ghép cặp cho mỗi lượt xào sau khi lấy trung bình hai thứ tự đi trước. Khoảng này chỉ mô tả độ biến thiên theo lượt xào với các bot và bộ bài đã chọn.
+Ở mẫu mới, số ván thắng đủ sáu tăng từ 15.109 lên 16.867. Chênh lệch **+5,049 điểm phần trăm** có khoảng tin cậy xấp xỉ 95% từ +4,698 đến +5,401. Thắng chung tăng từ 17.025 lên 17.862, tức +2,404 điểm, khoảng +2,042 đến +2,766. Mã đo tính một chênh lệch ghép cặp cho mỗi lượt xào sau khi lấy trung bình hai thứ tự đi trước. Khoảng này chỉ mô tả độ biến thiên theo lượt xào với các bot và bộ bài đã chọn.
 
 **Điểm cần thử với người chơi** là khác biệt giữa các đối thủ. Trong cùng 1.024 ván mỗi cặp ở mẫu mới, bản N15 chỉ thắng Ngọt 212 ván, trong đó 173 ván đủ sáu. Cũng bản này thắng Lật Kèo 789 ván, trong đó 761 ván đủ sáu. Nên thử cả hai cặp khi duyệt lá hỗ trợ mới. Việc cộng thêm sức mạnh đồng loạt có thể khiến cặp dễ càng chênh lệch.
 
@@ -42,7 +44,7 @@ Với **120 vòng ở mốc 2026121607**, mỗi bộ có 8.160 ván gặp 34 b�
 
 Khi gặp Chiến thuật, Cao thủ đạt **64,18%** điểm và Tập sự đạt **33,96%**. Mỗi hàng trong [bảng theo bộ](bot-bo-16-12.csv) so hai mức máy **khi cầm cùng bộ**. Ví dụ, Cao thủ cầm Phong Ấn đạt 52,51% khi đối đầu Chiến thuật. Khi hai bot đổi vai, Chiến thuật cầm Phong Ấn đạt 37,41%. Hai điểm thuộc hai ván khác nhau.
 
-[Chương trình đấu máy](../../arena/core/examples/bot_match.rs) ghép 595 cặp bộ, đổi bên đi trước, rồi cho hai bot đổi vai trong từng thứ tự. Một lịch 120 vòng chạy 285.600 lượt. Nếu hai bên cùng cấp, mỗi ván lặp ở hai góc nhìn, còn 142.800 ván riêng và điểm chung tất yếu là 50%. Trong [bảng tổng](bot-16-12.csv), `paired_w`, `paired_d` và `paired_l` đếm các cặp đổi vai theo tổng điểm trên hai ván. Một thắng, một thua được tính là cặp ngang. Lịch 24 vòng ở mốc 1926081703 là phép kiểm ngắn riêng.
+Chương trình đấu máy ghép 595 cặp bộ, đổi bên đi trước, rồi cho hai bot đổi vai trong từng thứ tự. Một lịch 120 vòng chạy 285.600 lượt. Nếu hai bên cùng cấp, mỗi ván lặp ở hai góc nhìn, còn 142.800 ván riêng và điểm chung tất yếu là 50%. Trong [bảng tổng](bot-16-12.csv), `paired_w`, `paired_d` và `paired_l` đếm các cặp đổi vai theo tổng điểm trên hai ván. Một thắng, một thua được tính là cặp ngang. Lịch 24 vòng ở mốc 1926081703 là phép kiểm ngắn riêng.
 
 ## Đo lại và kiểm dữ liệu
 

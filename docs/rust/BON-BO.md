@@ -1,5 +1,7 @@
 # Bốn bộ đủ ảnh để thử ngay
 
+> **Số đo của luật cũ.** Lõi và các chương trình đo trong bài đã xoá ở bước 30. Muốn chạy lại thì dùng commit `451d2438`.
+
 **Cập nhật ngày 17/12** · [So sánh 196.608 ván trước và sau lần chỉnh bot](BOT-17.md). Bảng bên dưới lưu mốc ban đầu.
 
 Mở **Đấu tự do → 4 bộ đủ ảnh**. Hồ sơ mới vào thẳng nhóm này, với Mèo Meme đấu Ai Hỏi. Bấm **Bộ của bạn** hoặc **Bộ của máy** để chọn bên, rồi bấm **Xem từng lá** để kiểm tra số bản. Tại sảnh LAN, chọn nhóm và bộ riêng cho máy mình.

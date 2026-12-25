@@ -1,5 +1,7 @@
 # Máy Tập sự và Cao thủ · 17/12/2026
 
+> **Số đo của luật cũ.** Lõi và các chương trình đo trong bài đã xoá ở bước 30. Muốn chạy lại thì dùng commit `451d2438`.
+
 ## Hai quyết định đã sửa
 
 - **Tập sự** ưu tiên gọi đặc biệt bằng Đuổi kịp khi chỉ đối phương có quái. Nếu gọi thường trước, máy tự làm mất điều kiện để dùng Đuổi kịp. Chẳng hạn, khi có AH-05 và AH-10 trên tay, máy có thể gọi AH-05, rút một lá và vẫn còn lượt gọi thường.
@@ -42,4 +44,4 @@ cargo run --locked --release -p meme-duel-core --example curated_pairs -- 832155
 cargo run --locked --release -p meme-duel-core --example curated_pairs -- 83215513 2048 2 2 2 > cao-thu.csv
 ```
 
-[Mốc cũ theo từng đối thủ](curated-pairs-tap-su.csv) · [Mã chọn nước và các thế kiểm thử](../../arena/core/src/bot.rs) · [Chương trình mô phỏng](../../arena/core/examples/curated_pairs.rs)
+[Mốc cũ theo từng đối thủ](curated-pairs-tap-su.csv) · Mã chọn nước và các thế kiểm thử · Chương trình mô phỏng
