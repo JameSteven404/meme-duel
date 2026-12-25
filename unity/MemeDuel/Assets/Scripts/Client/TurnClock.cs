@@ -19,9 +19,11 @@ namespace MemeDuel
         internal const string OutOfTime="Hết thời gian";
         int clockTurn;
         bool Timed=>Duelling&&match?.clock!=null&&(NetworkMatch||!Training&&!studying&&!profile.untimed);
-        // Films, the deal, a save in progress and the pause menu cost nobody anything.
+        // Films, the deal, a save in progress and the pause menu, with every panel opened from it, cost nobody anything.
+        // Behind a panel the machine does not move, so it does not pay.
         bool ClockRuns=>Timed&&!Board.Over&&!dealing&&!waitingForSeal&&!stage.Busy&&moveSave==null&&
-            overlay is not (Overlay.Pause or Overlay.Options or Overlay.Help or Overlay.ConfirmNew or Overlay.ConfirmQuit);
+            (overlay==Overlay.None||Board.actor==0&&returnTo!=Overlay.Pause&&
+            overlay is not (Overlay.Pause or Overlay.Options or Overlay.Language or Overlay.Help or Overlay.ConfirmNew or Overlay.ConfirmQuit));
         void WindClock()
         {
             clockTurn=Board.turn;
@@ -45,6 +47,20 @@ namespace MemeDuel
             if(NetworkMatch&&roomTicking==seat&&!Board.Over&&!recovering)left-=Mathf.Max(0,Time.realtimeSinceStartup-roomFrom);
             return Mathf.Max(0,left);
         }
+        // The host is out of reach, so nobody counts until its next packet.
+        void HoldRoomClock()
+        {
+            if(match?.clock==null)return;
+            match.clock=new[]{ClockLeft(0),ClockLeft(1)};
+            roomTicking=-1;roomSeen=true;
+        }
+        // Before the move that starts a turn is saved, so that quitting right after it loses nothing.
+        void CreditTurn()
+        {
+            if(!Timed||NetworkMatch||clockTurn==Board.turn)return;
+            clockTurn=Board.turn;
+            for(int k=0;k<2;k++)match.clock[k]=Mathf.Min(FullClock,match.clock[k]+(k==Board.active?OwnTurnGain:RivalTurnGain));
+        }
         void WarnLast(float before,float left)
         {
             if(left<LastSeconds&&Mathf.CeilToInt(left)<Mathf.CeilToInt(before))audioBus.Cue("tick");
@@ -59,10 +75,6 @@ namespace MemeDuel
                 }
                 if(roomTicking==0&&roomSeen){float now=ClockLeft(0);WarnLast(now+dt,now);}
                 return;
-            }
-            if(clockTurn!=Board.turn){
-                clockTurn=Board.turn;
-                for(int k=0;k<2;k++)match.clock[k]=Mathf.Min(FullClock,match.clock[k]+(k==Board.active?OwnTurnGain:RivalTurnGain));
             }
             int seat=Board.actor;
             if(!ClockRuns||(uint)seat>1)return;

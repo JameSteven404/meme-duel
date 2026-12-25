@@ -97,6 +97,7 @@ namespace MemeDuel
                 StopRoom(!roomHost&&page==Place.Rooms);roomProblem=message;return;
             }
             roomProblem=message;
+            HoldRoomClock();
             StopTunnel();
             lan?.Dispose();lan=null;
             recovering=false;ClearRoomOrder();
@@ -105,7 +106,7 @@ namespace MemeDuel
         }
         void BeginRoomRecovery(int remainingMs,int seconds)
         {
-            recovering=true;
+            HoldRoomClock();recovering=true;
             // Older libraries only supply the whole-second field.
             float left=remainingMs>0?remainingMs*.001f:seconds;
             rejoinUntil=Time.realtimeSinceStartup+Mathf.Clamp(left,0,45);

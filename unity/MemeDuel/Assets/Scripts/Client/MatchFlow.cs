@@ -224,6 +224,7 @@ namespace MemeDuel
             stage.Play(prev,Board,focus,isReview);
             GUIReset();
             Record(Board);
+            CreditTurn();
             if(!isReview&&!NetworkMatch)SaveMove();
             wait=isReview?.53f:Board.actor==1?.42f:.08f;
             if(Board.Over)wait=.34f;
