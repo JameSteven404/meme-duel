@@ -35,6 +35,7 @@ impl Match {
         let seen = |f: &Self| f.duel.view(0).events.len();
         let mut f = Self::open(Tape {
             moves: vec![],
+            late: false,
             ..tape.clone()
         })?;
         let (mut told, mut last) = (seen(&f), (0, 0));
@@ -91,6 +92,7 @@ impl Table {
         if step.is_some_and(|n| n > tape.moves.len()) {
             return Err("Bản ghi không có nước đó.".into());
         }
+        tape.late &= step.is_none_or(|n| n == tape.moves.len());
         tape.moves.truncate(step.unwrap_or(usize::MAX));
         Match::open(tape).map(Self::New)
     }
@@ -146,6 +148,11 @@ enum Request {
     Bot {
         rev: usize,
         level: u8,
+    },
+    /// Ghế `seat` đang phải trả lời mà hết giờ. Unity giữ đồng hồ.
+    Expire {
+        rev: usize,
+        seat: u8,
     },
     Save,
     Resume {
@@ -219,6 +226,13 @@ fn run(input: &str) -> Result<String, String> {
                 let (pick, _) = l.next().ok_or("Bài học đã xong.")?;
                 l.play(pick)?
             }
+        },
+        Request::Expire { rev, seat } => match lock.as_mut().ok_or(empty)? {
+            Table::New(f) => {
+                f.due(seat, rev)?;
+                f.duel.expire().map_err(|_| "Ván đã kết thúc.")?
+            }
+            Table::Study(_) => return Err("Bài học không tính giờ.".into()),
         },
         Request::Observe => {}
         Request::Save => {
@@ -298,6 +312,7 @@ mod tests {
             (&json!(3), &json!(0), &json!(0))
         );
         assert!(run(r#"{"op":"save"}"#).is_err());
+        assert!(run(r#"{"op":"expire","rev":0,"seat":0}"#).is_err());
         assert!(run(r#"{"op":"play","rev":0,"index":99}"#).is_err());
         let mut rivals = 0;
         while p["step"] != steps {
@@ -512,6 +527,56 @@ mod tests {
         deck.main[0] = gone.id.clone();
         let bad = run(&json!({"op":"validate","deck":deck}).to_string());
         assert!(bad.unwrap_err().contains(&gone.name));
+    }
+
+    #[test]
+    fn running_out_of_time_loses_and_replays_the_same() {
+        let _session = SESSION.lock().unwrap();
+        let ask =
+            |v: Value| -> Value { serde_json::from_str(&run(&v.to_string()).unwrap()).unwrap() };
+        let mut ended = [0; 2];
+        for seed in 0..12 {
+            let mut p = ask(
+                json!({"op":"start","home":"meo","away":"ai-hoi","first":seed % 2,"seed":seed}),
+            );
+            // Dừng ở những chỗ khác nhau, có cả giữa chuỗi và giữa lúc chọn dở.
+            for _ in 0..seed * 7 + 3 {
+                let n = ask(json!({"op":"hint"}))["hint"].clone();
+                let op = if p["state"]["actor"] == 0 {
+                    "play"
+                } else {
+                    "bot"
+                };
+                p = ask(json!({"op":op,"rev":p["rev"],"index":n,"level":1}));
+            }
+            let (rev, seat) = (&p["rev"], p["state"]["actor"].as_i64().unwrap());
+            for (r, s) in [(json!(9999), seat), (rev.clone(), 1 - seat)] {
+                assert!(run(&json!({"op":"expire","rev":r,"seat":s}).to_string()).is_err());
+            }
+            let running = ask(json!({"op":"save"}));
+            assert!(running.get("late").is_none());
+            let end = ask(json!({"op":"expire","rev":rev,"seat":seat}));
+            let s = &end["state"];
+            assert_eq!(
+                (&s["winner"], &s["reason"]),
+                (&json!(1 - seat), &json!("time"))
+            );
+            assert_eq!((&s["actor"], &s["actions"]), (&json!(-1), &json!([])));
+            assert_eq!(s["ask"]["kind"], "");
+            for same in ["sides", "events", "turn", "stage"] {
+                assert_eq!(s[same], p["state"][same], "{same}");
+            }
+            assert!(run(&json!({"op":"expire","rev":rev,"seat":seat}).to_string()).is_err());
+            assert!(run(&json!({"op":"play","rev":rev,"index":0}).to_string()).is_err());
+            let tape = ask(json!({"op":"save"}));
+            assert_eq!(ask(json!({"op":"resume","tape":tape})), end);
+            assert_eq!(ask(json!({"op":"review","tape":tape,"step":rev})), end);
+            let before = ask(json!({"op":"review","tape":tape,"step":1}));
+            assert_eq!(before["state"]["winner"], -2);
+            ask(json!({"op":"review","tape":tape,"step":0,"by":1}));
+            ended[seat as usize] += 1;
+        }
+        assert!(ended.iter().all(|n| *n > 1), "{ended:?}");
     }
 
     #[test]

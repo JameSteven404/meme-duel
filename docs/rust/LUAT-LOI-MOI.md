@@ -761,7 +761,7 @@ Chọn hai lá trong mười là hai câu hỏi. Lõi chỉ đưa lá còn dẫn
 
 - Khối trên nằm trong `state`, như gói hiện nay. `ask` chỉ đủ trường với ghế đang được hỏi. Ghế kia nhận `ask` với `kind: "wait"` và mọi trường khác để trống, `actions` rỗng: `respond` đổi thành `cost` cũng đủ nói ra là đối thủ có lá đáp.
 - Mọi trường đều phẳng vì `JsonUtility` của Unity không đọc được dữ liệu đa hình, từ điển hay `null`. Không hỏi thì `kind` là chuỗi rỗng.
-- `reason` là mã (`lp`, `deck`, `win_card`, `surrender`, `aborted`), không phải câu tiếng Việt. Hiện `arena/src/main.rs` và `LanMatch.cs` đang dò chữ.
+- `reason` là mã (`lp`, `deck`, `win_card`, `surrender`, `time`, `aborted`), không phải câu tiếng Việt. Hiện `arena/src/main.rs` và `LanMatch.cs` đang dò chữ.
 - `hint`: khi chơi với máy, tách thành lệnh riêng `{"op":"hint"}`, vì hiện mỗi gói tin đều trả giá một lần suy nghĩ của bot. Trong LAN, máy khách không có ván trong lõi để hỏi, nên gói phòng đấu vẫn mang `hint`, do bot tham lam tính từ góc nhìn của ghế đang được hỏi.
 - `source` và `via` bỏ hẳn, vì `actions[i].id` và `effect` đã đủ.
 - `events` thay `cues`. Với ghế không được hỏi: sự kiện của các bước **đã xong** gần nhất (`Duel.news`). Câu trả lời dở dang không làm `news` đổi, nên gói của ghế đó giữ nguyên từng byte. Với ghế đang được hỏi: thêm phần dở dang của bước đang chạy; khi bước xong, `shown` bỏ những sự kiện ghế đó đã xem để phim không chiếu hai lần. `Back` đưa `shown` về 0. Tất cả suy ra từ băng nên phòng đấu dựng lại vẫn ra cùng gói tin.

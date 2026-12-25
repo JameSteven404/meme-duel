@@ -54,6 +54,7 @@ Words: TP = turn player. NTP = the other player. EMZ = Extra Monster Zone. MMZ =
 - **WIN-10** [O] Paying LP needs LP greater than or equal to the cost. Paying exactly all LP is legal. [DB 17349](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17349&request_locale=ja)
 - **WIN-11** [D] After paying down to 0 the payer has 0 LP and loses at once (WIN-1 with WIN-3); the effect does not resolve. The database confirms the payment, not the sentence about losing. [DB 17349](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17349&request_locale=ja) [RB 32](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=19)
 - **WIN-12** [D] A player may surrender at any time. Engine action outside the rules; the result is a loss. [RB 32](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=19)
+- **WIN-13** [D] Master Duel clock, outside the rulebook. Each player starts with 300 seconds, gains 60 when their own turn begins and 30 when the opponent's turn begins, never above 300. Only the player who must answer spends time; animations do not count. At 0 that player loses. The engine never measures time: the caller keeps the clock and sends `expire`. No clock in lessons, practice or replays. [Update of 14 Feb 2023](https://ygorganization.com/master-duel-more-updates-for-february-14th) (a report of the in-game notice, not a Konami page)
 
 ## 3. Turn structure
 
