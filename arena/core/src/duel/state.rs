@@ -217,6 +217,7 @@ pub enum Fact {
         why: Why,
     },
     Activated {
+        effect: u8,
         link: u8,
     },
     Resolved {

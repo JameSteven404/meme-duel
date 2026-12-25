@@ -77,6 +77,9 @@ pub struct LinkView {
     #[serde(flatten)]
     pub card: CardView,
     pub effect: u8,
+    /// Lời của hiệu ứng đó, `words` như ở `ActView`.
+    pub text: String,
+    pub words: String,
     pub targets: Vec<CardView>,
     /// `waiting`, `done` hoặc `negated`.
     pub state: &'static str,
@@ -106,6 +109,11 @@ pub struct EventView {
     pub by: i8,
     pub why: String,
     pub n: i32,
+    /// Lời của hiệu ứng vừa kích hoạt. Sự kiện khác thì không gửi hai trường này.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub text: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub words: String,
 }
 #[derive(Clone, PartialEq, Debug, Serialize)]
 pub struct Counter {
@@ -401,12 +409,18 @@ impl Eye<'_> {
             Fact::Beat => ("beat", None, 0),
             Fact::Fight(_) => ("fight", None, 0),
             Fact::Lp { n, why, .. } => ("lp", Some(*why), *n),
-            Fact::Activated { link } => ("activated", None, i32::from(*link)),
+            Fact::Activated { link, .. } => ("activated", None, i32::from(*link)),
             Fact::Resolved { link, .. } => ("resolved", None, i32::from(*link)),
             Fact::Enter(_) => ("enter", None, 0),
             Fact::Shuffled(_) => ("shuffled", None, 0),
             Fact::Shown => ("shown", None, 0),
             Fact::Tossed(up) => ("tossed", None, i32::from(*up)),
+        };
+        let say = match (&n.fact, u16::try_from(id)) {
+            (Fact::Activated { effect, .. }, Ok(print)) => {
+                effect_text(&self.s.r.rows, print, *effect as usize)
+            }
+            _ => Say::Nil,
         };
         // Với sự kiện của một người chứ không của một lá, `side` là người đó.
         match n.fact {
@@ -428,6 +442,8 @@ impl Eye<'_> {
                 _ => why.map_or(String::new(), |w| word(&w)),
             },
             n: v,
+            text: say.text(),
+            words: say.words(),
         }
     }
 }
@@ -503,13 +519,16 @@ impl Duel {
                 .iter()
                 // Hết giờ thì chuỗi đang chờ không bao giờ giải quyết.
                 .filter(|_| self.late.is_none())
-                .map(|l| LinkView {
+                .map(|l| (l, effect_text(&s.r.rows, l.print, l.effect as usize)))
+                .map(|(l, say)| LinkView {
                     seat: l.seat,
                     card: CardView {
                         id: i32::from(l.print),
                         ..eye.obj(l.src)
                     },
                     effect: l.effect,
+                    text: say.text(),
+                    words: say.words(),
                     targets: l.targets.concat().into_iter().map(|o| eye.obj(o)).collect(),
                     state: match l {
                         l if l.no_act || l.no_fx => "negated",

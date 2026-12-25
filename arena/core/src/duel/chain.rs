@@ -785,6 +785,7 @@ impl State {
             None,
             Some(seat),
             Fact::Activated {
+                effect: k,
                 link: self.chain.len() as u8,
             },
         );

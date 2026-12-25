@@ -1,4 +1,5 @@
 //! Bước 16: ai thấy gì, câu mồi, bỏ câu vừa trả lời, băng ghi ván.
+use super::defects::{bench, made};
 use super::fuzz::{decks, luck};
 use super::play::*;
 use crate::duel::*;
@@ -461,6 +462,43 @@ fn the_packet_lists_effects_with_no_uses_left() {
     let seen = d.view(0).sides[0].spent.clone();
     for (x, y) in seen.iter().zip(want) {
         assert_eq!((x.text.clone(), x.words.clone()), y);
+    }
+}
+/// Mắt xích đang chờ và sự kiện kích hoạt đều mang đúng câu của nút đã bấm, cho cả hai ghế.
+#[test]
+fn an_activation_tells_both_seats_which_effect_it_was() {
+    let r = made(
+        r#"{"code":"TWO","name":"TWO","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"ignition","do":[{"gain":500}],"limit":{"copy":1}},{"kind":"ignition","do":[{"damage":300}],"limit":{"copy":1}}]}"#,
+    );
+    for k in 0..2 {
+        // Đối thủ có lá đáp được thì chuỗi còn chờ, không có thì gói tới tay đã giải xong.
+        for waits in [true, false] {
+            let mut s = bench(r, "V6", 3, 0);
+            s.unit(0, "TWO");
+            if waits {
+                s.set(1, "TD1");
+            }
+            let mut d = s.duel();
+            let all = d.view(0).actions;
+            let i = all
+                .iter()
+                .position(|a| a.act == "activate" && a.effect == k)
+                .unwrap();
+            let want = (all[i].text.clone(), all[i].words.clone());
+            d.play(i).unwrap();
+            for me in 0..2 {
+                let v = d.view(me);
+                assert_eq!(v.chain.len(), usize::from(waits));
+                for l in v.chain {
+                    assert_eq!((l.text, l.words), want);
+                }
+                let (used, rest): (Vec<_>, Vec<_>) =
+                    v.events.into_iter().partition(|e| e.kind == "activated");
+                let told: Vec<_> = used.into_iter().map(|e| (e.text, e.words)).collect();
+                assert_eq!(told, std::slice::from_ref(&want));
+                assert!(rest.iter().all(|e| e.text.is_empty() && e.words.is_empty()));
+            }
+        }
     }
 }
 /// Chế độ Auto bỏ qua câu hỏi lúc hết chặng, nên giao diện phải biết câu nào là câu đó.
