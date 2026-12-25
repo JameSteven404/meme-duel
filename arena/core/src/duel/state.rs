@@ -409,6 +409,8 @@ pub enum Reason {
     Deck,
     WinCard,
     Surrender,
+    /// Hết giờ khi đang phải trả lời.
+    Time,
     Aborted,
 }
 

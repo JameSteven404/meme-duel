@@ -33,6 +33,9 @@ pub struct Tape {
     #[serde(default)]
     pub decoy: bool,
     pub moves: Vec<u16>,
+    /// Sau nước cuối, người đang phải trả lời hết giờ.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub late: bool,
 }
 #[derive(Clone)]
 pub struct Duel {
@@ -53,6 +56,8 @@ pub struct Duel {
     pub(super) seen: [usize; 2],
     /// `past` dài bao nhiêu lúc có câu trả lời gần nhất.
     mark: usize,
+    /// Ghế đã hết giờ.
+    pub(super) late: Option<Seat>,
 }
 impl Duel {
     /// Bắt đầu từ một trạng thái bất kỳ.
@@ -71,6 +76,7 @@ impl Duel {
             past: vec![],
             seen: [0; 2],
             mark: 0,
+            late: None,
         };
         d.run();
         d
@@ -112,6 +118,9 @@ impl Duel {
             d.play(*m as usize)
                 .map_err(|_| format!("Bản ghi hỏng ở nước {}.", i + 1))?;
         }
+        if t.late {
+            d.expire().map_err(|_| "Bản ghi bị hỏng.")?;
+        }
         Ok(d)
     }
     pub fn tape(&self, decks: &[Deck; 2], seed: u64, first: Seat) -> Tape {
@@ -123,6 +132,7 @@ impl Duel {
             decks: decks.clone(),
             decoy: self.base.decoy,
             moves: self.moves.clone(),
+            late: self.late.is_some(),
         }
     }
     /// Sự kiện của các bước đã xong kể từ câu trả lời gần nhất.
@@ -148,6 +158,13 @@ impl Duel {
         self.idle = 0;
         self.mark = self.past.len();
         self.run();
+        Ok(())
+    }
+    /// Người đang phải trả lời hết giờ và thua ván. Lõi không đo giờ, bên gọi giữ đồng hồ.
+    pub fn expire(&mut self) -> Result<(), Refused> {
+        let seat = self.ask.take().ok_or(Refused::Over)?.seat;
+        self.late = Some(seat);
+        self.base.over = Some((1 - seat as i8, Reason::Time));
         Ok(())
     }
     /// Bỏ được khi trong bước này chưa có gì không thể rút lại: chưa tung xu, chưa lộ lá kín, ghế kia chưa trả lời.

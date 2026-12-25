@@ -49,6 +49,7 @@ impl Film {
             decks: self.decks.clone(),
             decoy: false,
             moves: self.picks.clone(),
+            late: false,
         }
     }
 }
@@ -536,6 +537,7 @@ fn check() {
             decks: [deck(&l.home), deck(&l.away)],
             decoy: false,
             moves: l.picks.clone(),
+            late: false,
         };
         shows(tape, l.step, &l.code);
     }

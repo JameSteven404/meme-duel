@@ -390,14 +390,16 @@ impl Duel {
     pub fn view(&self, me: Seat) -> View {
         let asked = self.ask.as_ref().filter(|p| p.seat == me);
         // Ghế không được hỏi chỉ thấy những gì đã xong, hoặc những gì chính nó đã thấy lúc trả lời.
-        let s = match (&asked, &self.mid[me as usize]) {
-            (Some(_), _) => &self.live,
-            (None, Some(m)) => m,
-            (None, None) => &self.base,
+        // Hết giờ giữa chừng thì mỗi ghế giữ nguyên bàn đang thấy.
+        let near = asked.is_some() || self.late == Some(me);
+        let s = match &self.mid[me as usize] {
+            _ if near => &self.live,
+            Some(m) => m,
+            None => &self.base,
         };
         let eye = Eye { s, me };
         let mut notes: Vec<&Note> = self.past.iter().skip(self.seen[me as usize]).collect();
-        if asked.is_some() {
+        if near {
             let skip = self.seen[me as usize].saturating_sub(self.past.len());
             notes.extend(self.live.log.iter().skip(skip));
         }
@@ -423,6 +425,7 @@ impl Duel {
                 Some(Reason::Deck) => "deck",
                 Some(Reason::WinCard) => "win_card",
                 Some(Reason::Surrender) => "surrender",
+                Some(Reason::Time) => "time",
                 Some(Reason::Aborted) => "aborted",
             },
             ask: match asked {
@@ -449,6 +452,8 @@ impl Duel {
             chain: s
                 .chain
                 .iter()
+                // Hết giờ thì chuỗi đang chờ không bao giờ giải quyết.
+                .filter(|_| self.late.is_none())
                 .map(|l| LinkView {
                     seat: l.seat,
                     card: CardView {
