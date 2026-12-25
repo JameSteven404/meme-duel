@@ -16,19 +16,27 @@ namespace MemeDuel
         }
         void OpenChain()
         {
-            chainPage=0;Pop(Overlay.Chain);
+            chainPage=(Board.chain.Length-1)/LinksPerPage;Pop(Overlay.Chain);
         }
+        const int StackLinks=5;
+        static Rect ChainStack(int count)=>R(1384,744-34-54*Mathf.Min(count,StackLinks),208,34+54*Mathf.Min(count,StackLinks));
+        // The open chain stands beside the table, link 1 on top, while someone thinks about a reply.
         void ChainCounter()
         {
-            int n=Board.chain.Length;
-            // One link is already on the table, and the reply panel has its own way into a longer chain.
-            if(Duelling&&(n==1||DrawerOpen&&!DrawerFolded))return;
-            var link=Board.chain[n-1];
-            var area=RecentArea;
-            Border(area,Panel,OwnerInk(link.side),9);
-            Text(R(area.x+11,area.y+1,area.width-50,21),DuelLanguage.Exact("Xem chuỗi")+"  #"+n,16,OwnerText(link.side),Face.Bold,TextAnchor.MiddleLeft,false,11,true);
-            SummaryText(R(area.x+11,area.y+21,area.width-46,25),db.Name(link.id),16,Ivory,Face.Bold,14);
-            Chevron(new Vector2(area.xMax-19,area.center.y),1,OwnerInk(link.side),6);
+            int n=Board.chain.Length,first=Mathf.Max(0,n-StackLinks);
+            var area=ChainStack(n);
+            Pane(area);
+            Text(R(area.x+10,area.y+1,area.width-20,32),DuelLanguage.Exact("Xem chuỗi")+(first>0?"  +"+first:""),16,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,11,true);
+            for(int i=first;i<n;i++){
+                var link=Board.chain[i];
+                float y=area.y+34+54*(i-first);
+                bool last=i==n-1;
+                Box(R(area.x+3,y,area.width-6,51),last?C(0x1b2853):Card,4);
+                Box(R(area.x+3,y,4,51),OwnerInk(link.side));
+                Mid(R(area.x+9,y,26,51),(i+1).ToString(),20,OwnerText(link.side),Face.Number,13);
+                prints.DrawFace(R(area.x+37,y+3,30.8f,45),link.id,3);
+                SummaryText(R(area.x+75,y+2,area.width-82,47),db.Name(link.id),16,Ivory,Face.Bold,12);
+            }
             if(Hit(area,"Xem chuỗi"))OpenChain();
         }
         // Right of the deck. It keeps its place over a chain, a strike and a summon.

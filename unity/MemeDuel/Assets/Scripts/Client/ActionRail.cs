@@ -100,7 +100,7 @@ namespace MemeDuel
         bool DrawerOpen=>canPlay&&Asks;
         bool DrawerFolded=>drawerFolded&&drawerBoard==Board&&!isHint&&WideAsk;
         Rect Drawer=>DrawerFolded?R(1208,812,160,48):AskArea;
-        static readonly Rect FoldTab=R(1108,638,52,32),ChainTab=R(956,638,144,32);
+        static readonly Rect FoldTab=R(1108,638,52,32);
         // The scene that ends in a question leaves the hand's place free for it.
         bool TrayNext=>stage.Busy&&human&&ChainOpen&&!(stage.Responding&&stage.BeatProgress<.5f);
         // The answered tray goes under the dark layer without the hand flashing up in its place.
@@ -144,17 +144,7 @@ namespace MemeDuel
             var fold=FoldTab;
             Pane(fold);VerticalPointer(fold.center.x,fold.center.y-2,true,Ivory,8,3);
             if(Hit(fold,"drawer/fold")){drawerFolded=true;drawerBoard=Board;GUIReset();return true;}
-            if(ChainDetailButton())return true;
             return AskSheet(tray);
-        }
-        static string ResolutionOrder(int count,bool compact=false)
-        {
-            if(count<=1)return "#1";
-            if(count==2)return "#2 → #1";
-            if(count==3)return "#3 → #2 → #1";
-            if(compact)return "#"+count+" → … → #1";
-            if(count==4)return "#4 → #3 → #2 → #1";
-            return "#"+count+" → #"+(count-1)+" → #"+(count-2)+" → "+(count==5?"#2":"…")+" → #1";
         }
         // On the free ground under the own companion, so it hides neither a candidate nor the companion.
         static readonly Rect RefusalArea=R(16,616,236,72);
@@ -176,15 +166,6 @@ namespace MemeDuel
             var r=RefusalArea;
             Border(r,Night,BrassLight,6,2);
             Text(Inset(r,7),Refused,16,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,11);
-        }
-        bool ChainDetailButton()
-        {
-            if(Board.chain.Length<2)return false;
-            var detail=ChainTab;
-            Pane(detail);
-            Text(R(detail.x+8,detail.y-1,detail.width-16,detail.height-2),DuelLanguage.Exact("Xem chuỗi")+" #"+Board.chain.Length,16,Ivory,Face.Bold,TextAnchor.MiddleCenter,false,11,true);
-            if(!Hit(detail,"Xem chuỗi"))return false;
-            OpenChain();return true;
         }
     }
 }

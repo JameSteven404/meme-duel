@@ -16,7 +16,7 @@ namespace MemeDuel
         static Color OwnerText(int owner)=>owner==0?Mint:RoseText;
         // The open chain and its result take turns on the free bricks right of the table.
         static readonly Rect RecentArea=R(1352,392,232,48);
-        static void VerticalPointer(float x,float y,bool down,Color color,float size,float weight)
+        internal static void VerticalPointer(float x,float y,bool down,Color color,float size,float weight)
         {
             float dy=(down?1:-1)*size*.63f;
             Line(x-size,y-dy*.4f,x,y+dy*.6f,color,weight);

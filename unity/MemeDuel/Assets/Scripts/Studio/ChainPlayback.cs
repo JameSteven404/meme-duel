@@ -54,8 +54,8 @@ namespace MemeDuel
         void ClearChainPlayback()
         {
             chainBeats.Clear();
-            Array.Clear(linkSize,0,linkSize.Length);
-            chainCursor=currentLink=paintedCount=0;
+            chainMid=float.NaN;chainRects.Clear();
+            chainCursor=currentLink=0;
             resultSound=wasReply=chainTableHeld=false;
         }
         void QueueLink(LinkPhase phase,int index,float length)
@@ -87,7 +87,7 @@ namespace MemeDuel
                 QueueLink(LinkPhase.Attach,i,full?(i<5?.95f:.71f):.46f);
             if(wasReply){
                 bool single=replies.Count==1;
-                QueueLink(LinkPhase.Seal,replies.Count-1,full?(single?.36f:.86f):.32f);
+                QueueLink(LinkPhase.Seal,replies.Count-1,full?(single?.2f:.5f):.2f);
                 for(int i=replies.Count-1;i>=0;i--){
                     var outcome=next.resolution[i].outcome;
                     bool explain=outcome=="negated"||outcome=="lost";

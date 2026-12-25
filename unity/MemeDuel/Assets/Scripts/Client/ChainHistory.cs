@@ -26,8 +26,6 @@ namespace MemeDuel
             var panel=R((1600-width)/2,(900-height)/2,width,height);
             Sheet(panel,title,titleWidth:width*.46f);
             if(overlay!=Overlay.Log||chainFocus<0)return;
-            if(count>1)Text(R(panel.center.x+56,panel.y+11,width/2-168,62),
-                "Mắt xích cuối được xử lý trước",17,Pale,Face.Plain,TextAnchor.MiddleRight,true,13);
 
             float left=panel.x+48,top=panel.y+145;
             float reasonWidth=causes?526:0,resultWidth=causes?268:338;
@@ -42,10 +40,8 @@ namespace MemeDuel
             chainHistoryPage=Scroll(R(left,top,width-96,rowsHeight),Mathf.Clamp(chainHistoryPage,0,pages-1),pages);
             for(int row=0;row<perPage;row++)
             {
-                // Resolution runs last to first, but the original link number
-                // remains the same on every page and in cross-references.
-                int number=count-chainHistoryPage*perPage-row;
-                if(number<=0)break;
+                int number=chainHistoryPage*perPage+row+1;
+                if(number>count)break;
                 var item=links[number-1];
                 float y=top+row*104;
                 var line=R(left,y,width-96,96);

@@ -87,7 +87,7 @@ namespace MemeDuel
             var at=new Vector2(box.x+step*(offset+.5f),box.y+40);
             return new CommandButton(CommandCell(at,step,box.yMax),PickLabel(action));
         }
-        bool InsideDrawer=>DrawerOpen&&(Drawer.Contains(Mouse)||!DrawerFolded&&WideAsk&&(FoldTab.Contains(Mouse)||Board.chain.Length>1&&ChainTab.Contains(Mouse)));
+        bool InsideDrawer=>DrawerOpen&&(Drawer.Contains(Mouse)||!DrawerFolded&&WideAsk&&FoldTab.Contains(Mouse));
 
         // The words often cross a lit slot, so they carry their own ground.
         static void Reason(Rect r,string words)
