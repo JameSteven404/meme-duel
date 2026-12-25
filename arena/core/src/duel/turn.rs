@@ -81,6 +81,17 @@ impl State {
         self.fresh.clear();
         self.pending.clear();
         let tp = self.active;
+        // Đòn bị chặn thì không tới lúc kết thúc: hết đòn là hết hạn.
+        let short = |u: &Until| *u == Until::DamageEnd;
+        if self.fight.is_none()
+            && (self.mods.iter().any(|m| short(&m.until))
+                || self.bars.iter().any(|b| short(&b.until))
+                || self.loans.iter().any(|l| short(&l.until)))
+        {
+            self.expire(Until::DamageEnd);
+            self.win = Win::Check;
+            return Ok(());
+        }
         if self.stage == Stage::BattleStep && self.replay()? {
             self.win = Win::Check;
             return Ok(());

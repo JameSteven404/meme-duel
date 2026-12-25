@@ -3,6 +3,7 @@ mod bots;
 mod chains;
 mod content;
 mod data;
+mod defects;
 mod extras;
 mod fuzz;
 mod hidden;
