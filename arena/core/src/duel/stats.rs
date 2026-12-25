@@ -519,7 +519,7 @@ impl State {
             let print = s.c(g.src).print;
             out.push(Mark {
                 id: if g.lasting { i32::from(print) } else { -1 },
-                text: give_text(&s.r.rows, print, g.give),
+                text: give_text(&s.r.rows, print, g.give, g.lasting),
             });
             None::<()>
         });

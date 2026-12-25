@@ -104,7 +104,7 @@ Rally	Mọi quái ngửa khác của bạn được +300 công.
 Squad	Được +300 công với mỗi quái ngửa khác của bạn.
 Viral	Nếu lá này phá một quái trong giao tranh: bạn có thể khiến lá này được +500 công.
 Guard	Buộc đối thủ phải đánh nó trước.
-Ward	Nếu lá này được gọi: bạn có thể khiến lá này thoát lần bị phá đầu tiên mỗi lượt.
+Ward	Nếu lá này được gọi: bạn có thể khiến lá này thoát lần bị phá kế tiếp.
 Ghost	Không bị đối thủ chọn làm mục tiêu.
 Leech	Nếu đối thủ chịu sát thương trong giao tranh do lá này: bạn có thể hồi 600 LP.
 Last	Nếu lá này bị phá: bạn có thể gây 700 sát thương.
@@ -142,7 +142,7 @@ Exile	Trả 800 LP; chọn 1 quái ngửa của đối thủ; loại bỏ mục 
 Boost	Chọn 1 quái ngửa của bạn; mục tiêu đó được +900 công tới cuối lượt này.
 Charge	Chọn 1 quái ngửa của bạn; mục tiêu đó được +450 công và được +450 thủ.
 Team	Mọi quái ngửa của bạn được +400 công tới cuối lượt này.
-Shell	Chọn 1 quái ngửa của bạn; mục tiêu đó thoát lần bị phá đầu tiên mỗi lượt.
+Shell	Chọn 1 quái ngửa của bạn; mục tiêu đó thoát lần bị phá kế tiếp.
 HealUp	Hồi 1400 LP.
 Ping	Gây 700 sát thương.
 Payback	Nếu bạn ít LP hơn đối thủ: gây 1000 sát thương.

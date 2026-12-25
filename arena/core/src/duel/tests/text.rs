@@ -53,6 +53,22 @@ fn a_shared_limit_is_told_once_for_the_group() {
         assert!(!one.contains("hiệu ứng trên"), "{one}");
     }
 }
+/// Lời in nói đúng việc lõi làm: lá chắn dùng một lần, và phí của trang bị.
+#[test]
+fn a_one_use_shield_and_an_equip_price_are_told() {
+    let rows = &pool().rules.rows;
+    let text = |code: &str| card_text(rows.iter().find(|r| r.code == code).unwrap(), rows);
+    assert!(
+        text("CW2").contains("thoát lần bị phá kế tiếp"),
+        "{}",
+        text("CW2")
+    );
+    assert!(
+        text("MX5").contains("Trả 600 LP để kích hoạt lá này."),
+        "{}",
+        text("MX5")
+    );
+}
 /// Nguyên liệu đứng riêng một dòng, như trên lá thật.
 #[test]
 fn materials_take_their_own_line() {
