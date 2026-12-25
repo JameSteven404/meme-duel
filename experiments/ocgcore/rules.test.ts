@@ -56,6 +56,16 @@ const pool: Record<string, [type: number, level: number, atk: number, def: numbe
     function(s,m) Duel.Overlay(s,m) end)`],
   LINK2: [LINK, 2, 1700, 0, `Rule.addTwoMaterialProcedure(c,Rule.link,function(m,s,p) return m:IsFaceup() and m:IsCanBeLinkMaterial(s,p) end,
     function(_,m) Duel.SendtoGrave(m,Rule.material|Rule.linkMaterial) end)`, 0x5],
+  V8: [N, 8, 3000, 2500], TOKEN: [0x4011, 1, 0, 0],
+  XYZ1: [XYZ, 1, 1000, 1000, `Rule.addTwoMaterialProcedure(c,Rule.xyz,function(m,s,p) return m:IsFaceup() and m:IsLevel(1) and m:IsCanBeXyzMaterial(s,p) end,
+    function(s,m) Duel.Overlay(s,m) end)`],
+  TOPLINK: [LINK, 3, 2300, 0, ' ', 0x80 | 0x5],
+  // "Nếu đối thủ có quái còn mình thì không: gọi đặc biệt lá này từ tay." Không mở chuỗi.
+  HANDSS: [E, 4, 1500, 1000, `fx(c,2,34,nil,{prop=0x40000,range=2,cond=function(e,h) if h==nil then return true end
+    local p=h:GetControler() return Duel.GetFieldGroupCount(p,4,0)==0 and Duel.GetFieldGroupCount(p,0,4)>0 end})`],
+  NOSPECIAL: [COUNTER, 0, 0, 0, fx(0x10, 1105, 'Duel.NegateSummon(eg) Duel.Destroy(eg,0x40)',
+    'cond=function() return Duel.GetCurrentChain()==0 end')],
+  UNLINK: [SPELL, 0, 0, 0, fx(0x10, 1002, 'Duel.Destroy(Duel.GetMatchingGroup(function(m) return m:IsType(0x4000000) end,tp,4,4,nil),0x40)')],
 };
 const helper = `
 function any() return true end
@@ -286,4 +296,40 @@ test('T108, T109, T110: quái Link vào EMZ hoặc ô được chỉ, quái Xyz 
   const picks: Want[] = ['0 special LINK2', '0 pick V4', '0 pick V4'];
   expect(play([...more, '0 extra LINK2'], picks).zones[0]).toEqual([0, 2]);
   expect(at([...more, '0 extra XYZ4'], 'XYZ4')).toEqual([0, 1, 2, 3, 4]);
+});
+// T099, T103 đến T106, T113 không so: ocgcore để script của từng lá tự lo nguyên liệu Dung hợp, Nghi thức, Synchro và Link.
+test('T097: cấp 5, 6 cần một lá hiến tế, cấp 7 trở lên cần hai', () => {
+  const start: Put[] = ['0 hand V6', '0 hand V8', '0 unit V4'];
+  expect(play(start, ['0 summon V6']).refused).toEqual([]);
+  expect(play(start, ['0 summon V8']).refused).toEqual(['0 summon V8']);
+  expect(play([...start, '0 unit V4'], ['0 summon V8']).units[0]).toBe(1);
+});
+test('T098: đủ năm quái vẫn hiến tế gọi được, vì lá hiến tế nhường ô', () => {
+  const r = play([...Array<Put>(5).fill('0 unit V4'), '0 hand V6'], ['0 summon V6']);
+  expect([r.refused, r.units[0], r.grave[0]]).toEqual([[], 5, 1]);
+});
+test('T100: Xyz không cần quái Link; nó vỡ thì nguyên liệu xuống mộ cùng', () => {
+  const r = play(['0 unit V4', '0 unit V4', '0 extra XYZ4', '1 set KILLOWN', '0 hand WIPE'], ['0 special XYZ4', '0 use WIPE']);
+  expect([r.zones[0], r.units[0], r.grave[0]]).toEqual([[0, 1, 2, 3, 4, 5, 6], 0, 4]);
+});
+test('T102: token không làm nguyên liệu Xyz được, làm nguyên liệu Link thì được', () => {
+  const start: Put[] = ['0 unit TOKEN', '0 unit TOKEN'];
+  expect(play([...start, '0 extra XYZ1'], ['0 special XYZ1']).refused).toEqual(['0 special XYZ1']);
+  expect(play([...start, '0 extra LINK2'], ['0 special LINK2']).refused).toEqual([]);
+});
+test('T107: tự gọi từ tay không mở chuỗi, vẫn bị vô hiệu được, vẫn còn lượt gọi thường', () => {
+  const start: Put[] = ['1 unit V4', '0 hand HANDSS', '0 hand V4', '0 hand BLANK', '1 set NOSPECIAL'];
+  const free = play(start, ['0 special HANDSS', '0 use BLANK', '0 summon V4 > BLANK']);
+  expect([free.chains, free.units[0], free.refused]).toEqual([['0BLANK'], 2, []]);
+  const stopped = play(start, ['0 special HANDSS', '1 use NOSPECIAL', '0 summon V4 > NOSPECIAL']);
+  expect([stopped.chains, stopped.units[0], stopped.refused]).toEqual([['1NOSPECIAL'], 1, []]);
+});
+test('T111: mũi tên của quái Link đối thủ mở ô cho mình', () => {
+  const r = play(['1 unit TOPLINK 6', '0 unit XYZ4 6', '0 unit V4 0', '0 unit V4 2', '0 extra LINK2'],
+    ['0 special LINK2', '0 pick V4', '0 pick V4']);
+  expect(r.zones[0]).toEqual([1]);
+});
+test('T112: quái Link rời sân thì quái ở ô được chỉ vẫn ở lại', () => {
+  const r = play(['0 unit LINK2 5', '0 unit XYZ4 0', '0 hand UNLINK'], ['0 use UNLINK']);
+  expect([r.units[0], r.grave[0]]).toEqual([1, 2]);
 });

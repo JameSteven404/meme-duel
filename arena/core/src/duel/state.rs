@@ -322,10 +322,9 @@ pub struct Try {
 pub struct Fight {
     pub from: Obj,
     pub to: Option<Obj>,
-    /// Lúc chọn mục tiêu: mọi quái đối thủ, mục tiêu hợp lệ, và có được đánh trực tiếp không (BAT-7, BAT-8).
+    /// Quái của bên thủ lúc chọn mục tiêu, và chúng đã đổi lần nào chưa (BAT-7).
     pub foes: Vec<Obj>,
-    pub aims: Vec<Obj>,
-    pub direct: bool,
+    pub moved: bool,
     /// Quái đánh đã bị đổi thế, bị úp hoặc đổi chủ. Quay lại như cũ cũng không cứu được đòn (BAT-12).
     pub over: bool,
 }
@@ -919,6 +918,13 @@ impl State {
     pub(super) fn shed(&mut self, o: Obj) {
         self.mods.retain(|m| m.to != o);
         self.counters.retain(|c| c.0 != o);
+        // Việc hẹn "tới End Phase" trên nó cũng hết (POS-8, POS-11).
+        for d in &mut self.due {
+            let Cx { it, targets, .. } = &mut d.cx;
+            for v in targets.iter_mut().chain([it]) {
+                v.retain(|x| *x != o);
+            }
+        }
     }
     pub(super) fn shuffle(&mut self, seat: Seat) {
         self.rng.shuffle(&mut self.p[seat as usize].deck);

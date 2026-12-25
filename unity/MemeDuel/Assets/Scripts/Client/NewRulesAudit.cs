@@ -9,6 +9,31 @@ namespace MemeDuel
     {
         // Whole matches of the new core, answered with real presses on the table, the hand and the tray.
         // Every kind of question is photographed the first time it comes in each shape.
+        // Two monsters that must be attacked: the one who defends says which of them it is.
+        IEnumerator DefenderChoice()
+        {
+            var deck=db.decks[db.Preset("meo")].Copy();
+            int at=0;
+            foreach(string code in new[]{"BD5","GI24","CP12","JJ1","TN13","VT20"})for(int n=0;n<3;n++)deck.main[at++]=code;
+            Tape tape=null;
+            for(int game=0;game<60&&tape==null;game++){
+                var p=Engine.Start(db,db.Preset("meo"),game%db.decks.Length,(uint)(9300+game),1,deck);
+                for(int n=0;n<320&&!p.state.Over;n++){
+                    if(p.state.actor==0&&p.state.active==1&&p.view.ask.kind=="victim"){tape=Engine.Recorded();break;}
+                    p=NextOf(p);
+                }
+            }
+            Verify(tape!=null,"a rival's attack on two monsters that must be attacked");
+            yield return InPosition(tape);
+            Verify(Asks&&Picks.Length>1&&Array.TrueForAll(Picks,p=>p.Card&&p.Where==Zone.Unit&&p.side==0),"the defender chooses among own monsters");
+            Verify(Question().StartsWith(DuelLanguage.Display("Chọn quái của bạn chịu đòn")),"the defender is asked in the right words "+Question());
+            for(int k=0;k<120&&!TraySettled;k++)yield return Drawn;
+            Snap("defender");
+            var chosen=Picks[Picks.Length-1];int rev=Board.rev;
+            yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,0,chosen.slot)).center,"the monster that takes the blow");
+            var told=Engine.Review(Engine.Recorded(),rev,1);
+            Verify(Board.rev>rev&&Array.Exists(told.view.events[told.told..],e=>e.kind=="attack"&&e.to.Card&&e.to.side==0&&e.to.slot==chosen.slot),"the blow goes to the chosen monster");
+        }
         IEnumerator NewRulesTest()
         {
             var seen=new Dictionary<string,int>();
@@ -133,6 +158,7 @@ namespace MemeDuel
                 Verify(filmed.Contains(kind)||runs<6,"never filmed: "+kind);
             foreach(string kind in new[]{"act","respond","target","slot"})
                 Verify(new List<string>(seen.Keys).Exists(s=>s.StartsWith(kind)),"never asked: "+kind);
+            yield return DefenderChoice();
         }
         // The finished match, walked from its first hand to its end and back.
         IEnumerator ReplayTest()

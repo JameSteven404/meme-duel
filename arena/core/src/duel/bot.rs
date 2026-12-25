@@ -167,10 +167,11 @@ impl Mind<'_> {
             .max()
             .unwrap_or(0)
     }
-    /// Kết quả khi quái của mình đánh vào `foe`, hoặc đánh thẳng.
+    /// Kết quả cho bên đánh khi quái `u` đánh vào `foe`, hoặc đánh thẳng.
     fn clash(&self, u: Uid, foe: Option<Uid>) -> i32 {
         let atk = self.s.stats(u).atk;
-        let lp = self.s.p[1 - self.me as usize].lp;
+        let own = self.s.c(u).ctrl as usize;
+        let lp = self.s.p[1 - own].lp;
         let Some(x) = foe else {
             return if atk >= lp { WIN } else { atk };
         };
@@ -189,13 +190,17 @@ impl Mind<'_> {
             n if n >= lp => WIN,
             0 if atk > 0 => self.worth(x) - self.worth(u),
             n if n > 0 => self.worth(x) + n / 2,
-            n if -n >= self.s.p[self.me as usize].lp => -WIN,
+            n if -n >= self.s.p[own].lp => -WIN,
             n => n / 2 - self.worth(u),
         }
     }
     fn best_clash(&self, u: Uid) -> i32 {
-        let (_, aims, direct) = self.s.aims(u);
+        let (aims, direct, forced) = self.s.aims(u);
         let foes = aims.iter().map(|x| self.clash(u, Some(x.uid)));
+        // Bên thủ chọn thì tính con khó đánh nhất.
+        if forced {
+            return foes.min().unwrap_or(0);
+        }
         foes.chain(direct.then(|| self.clash(u, None)))
             .max()
             .unwrap_or(0)
@@ -440,6 +445,8 @@ impl Mind<'_> {
             },
             Ask::Victim | Ask::Replay => match (o.act, p.source) {
                 (Act::Pass, _) | (_, None) => 0,
+                // Mình là bên thủ thì chọn con làm bên đánh thiệt nhất.
+                (_, Some(u)) if self.s.c(u).ctrl != self.me => -self.clash(u, o.card),
                 (_, Some(u)) => self.clash(u, o.card),
             },
             Ask::Cost | Ask::Discard | Ask::Tribute | Ask::Material => match o.card {

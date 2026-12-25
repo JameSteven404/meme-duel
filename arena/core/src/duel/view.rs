@@ -217,13 +217,14 @@ impl Eye<'_> {
     fn unit(&self, u: Uid) -> UnitView {
         let c = self.s.c(u);
         let id = self.id(u);
-        let (v, level) = (self.s.stats(u), self.s.level(u));
+        // Quái đã thua trận giữ con số lúc tính sát thương (DMG-17).
+        let v = self.s.look(u, true);
         let known = |n: i32| if id == HIDDEN { 0 } else { n };
         UnitView {
             id,
             atk: known(v.atk),
             def: known(v.def),
-            level: known(level),
+            level: known(v.level),
             guard: c.guard,
             hidden: !c.up,
             negated: c.up && self.s.negated(u),

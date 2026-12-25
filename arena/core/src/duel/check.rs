@@ -84,7 +84,17 @@ pub fn check(rows: &[Row]) -> Vec<String> {
             let mut say = |t: &str| say(format!("hiệu ứng {}: {t}", i + 1));
             kind(r, e, &mut say);
             steps(r, e, &mut say);
-            limits(e, i, &mut say);
+            limits(&r.fx, i, &mut say);
+            unbuilt(r, e, &mut say);
+        }
+        own_way(r, &mut say);
+        let alone = |e: &&Effect| {
+            e.kind == Kind::Activate
+                && matches!(e.limit, Some(Limit::Activate(_)))
+                && e.share.is_none()
+        };
+        if r.fx.iter().filter(alone).count() > 1 {
+            say("hai khối kích hoạt cùng giới hạn theo lá thì phải `share`".into())
         }
         for op in r.fx.iter().flat_map(|e| ops(&e.run)).flat_map(Op::deep) {
             if let Op::Token { card, .. } = op {
@@ -306,7 +316,8 @@ fn hidden(e: &Effect, all: &[&Op], say: &mut impl FnMut(&str)) {
     }
 }
 
-fn limits(e: &Effect, i: usize, say: &mut impl FnMut(&str)) {
+fn limits(fx: &[Effect], i: usize, say: &mut impl FnMut(&str)) {
+    let e = &fx[i];
     match e.limit {
         // shortcut: mỗi hiệu ứng chỉ có một bit "đã dùng" trên lá, đổi thành số đếm khi có lá cần 2 lần
         Some(Limit::Copy(n) | Limit::FaceUp(n)) if n != 1 => say("giới hạn này chỉ nhận 1"),
@@ -318,10 +329,279 @@ fn limits(e: &Effect, i: usize, say: &mut impl FnMut(&str)) {
     if e.share.is_some_and(|k| k as usize >= i) {
         say("`share` phải trỏ về hiệu ứng trước")
     }
+    // Lõi đếm riêng từng loại giới hạn, và lời in nói "mỗi lượt chỉ dùng 1 trong N hiệu ứng".
+    if let Some(first) = e.share.and_then(|k| fx[..i].get(k as usize)) {
+        let once = matches!(
+            e.limit,
+            Some(Limit::Copy(1) | Limit::Use(1) | Limit::Activate(1))
+        );
+        if !once || first.limit != e.limit || first.share.is_some() {
+            say("nhóm `share` phải cùng một giới hạn 1 lần mỗi lượt, và cùng trỏ về hiệu ứng đầu nhóm")
+        }
+    }
     // Trigger cần sự kiện mới và lá phép, bẫy tự tiêu, nên chỉ hai loại này tự lặp được.
     let repeats = matches!(e.kind, Kind::Ignition | Kind::Quick);
     let pays = e.cost.iter().any(|o| !matches!(o, Op::Reveal(_)));
     if repeats && e.limit.is_none() && !pays && !e.free {
         say("dùng được vô tận, thêm `limit`, phí, hoặc ghi `free` nếu cố ý")
+    }
+}
+
+fn own_way(r: &Row, say: &mut impl FnMut(String)) {
+    let Some(w) = &r.own_way else { return };
+    if r.ty.class() != Class::Monster || r.ty.extra() {
+        say("`own_way` chỉ dành cho quái Main Deck".into())
+    }
+    let field = |f: &Filter| f.at.is_empty() || f.at.contains(&Zone::Monster);
+    if w.cost
+        .iter()
+        .flat_map(Op::sels)
+        .any(|s| matches!(s, Sel::Pick(Pick { of, .. }) | Sel::All(of) if field(of)))
+    {
+        say("chưa xây: trả phí `own_way` bằng quái trên sân".into())
+    }
+}
+
+/// Những dòng đọc được mà lõi chưa chơi đúng, hoặc lời in chưa nói đúng. Cần tới thì xây luật rồi bỏ dòng chặn ở đây.
+fn unbuilt(r: &Row, e: &Effect, say: &mut impl FnMut(&str)) {
+    let run: Vec<&Op> = ops(&e.run).flat_map(Op::deep).collect();
+    let all: Vec<&Op> = e.cost.iter().chain(run.iter().copied()).collect();
+    let uses = |s: Sel| all.iter().flat_map(|o| o.sels()).any(|x| *x == s);
+    let still = e.kind == Kind::Static;
+
+    if e.cost.iter().filter(|o| matches!(o, Op::Pay(_))).count() > 1 {
+        say("hai lần trả LP trong một phí: gộp thành một")
+    }
+
+    // Con số
+    let picks = |n: &&Num| matches!(n, Num::Among { among: s, .. } | Num::Atk { atk_of: s, .. } | Num::Def { def_of: s } if matches!(**s, Sel::Pick(_)));
+    if all.iter().any(|o| o.nums().iter().any(picks)) {
+        say("chưa xây: con số tính từ một lá phải chọn")
+    }
+    let json = serde_json::to_value(e).expect("dữ liệu thuần");
+    each(&json, &mut |key, v| {
+        let n = |v: &serde_json::Value| v.as_i64();
+        let small = match key {
+            "draw" | "mill" | "damage" | "gain" | "pay" => [Some(v), v.get("n"), v.get("per")]
+                .into_iter()
+                .flatten()
+                .any(|v| n(v).is_some_and(|n| n < 1)),
+            "n" => n(v) == Some(0),
+            "detach" | "more_summon" => n(v).is_some_and(|n| n < 1),
+            "attacks" | "original_times" => n(v).is_some_and(|n| n < 2),
+            _ => false,
+        };
+        if small {
+            say(&format!("`{key}` quá nhỏ: {v}"))
+        }
+        if matches!(key, "atk" | "level") && v.get(0).and_then(n) > v.get(1).and_then(n) {
+            say(&format!("khoảng `{key}` ngược: {v}"))
+        }
+    });
+
+    // Chọn lá
+    if e.target.iter().any(|p| p.random || p.by != Side::Mine) {
+        say("chưa xây: mục tiêu ngẫu nhiên hoặc do đối thủ chọn")
+    }
+    let event =
+        e.kind == Kind::Flip || e.on.as_ref().is_some_and(|on| !matches!(on, On::Phase(..)));
+    let mut rest = json.clone();
+    let mut aimed = false;
+    if let Some(t) = rest.as_object_mut().and_then(|o| o.remove("target")) {
+        each(&t, &mut |k, v| aimed |= k == "cause" && v == true);
+    }
+    each(&rest, &mut |k, v| {
+        if k == "cause" && v == true {
+            say("chưa xây: `cause` trong mô tả lá chỉ dùng được ở mục tiêu")
+        }
+    });
+    if (aimed || uses(Sel::Cause)) && !event {
+        say("`cause` cần `on` là một sự kiện")
+    }
+    let pair = matches!(
+        e.on,
+        Some(
+            On::Used(_)
+                | On::AttackDeclared(_)
+                | On::Aimed(_)
+                | On::Fight(..)
+                | On::BeatInBattle(_)
+                | On::Destroyed(_)
+                | On::ToGrave(_)
+                | On::Left(_)
+                | On::Banished(_)
+        )
+    );
+    if uses(Sel::Partner) && !pair {
+        say("`partner` cần `on` là sự kiện có hai lá")
+    }
+    let mut lost = false;
+    let costs: Vec<Item> = e.cost.iter().cloned().map(Item::Op).collect();
+    follows(&costs, false, &mut lost);
+    follows(&e.run, false, &mut lost);
+    if lost {
+        say("`it` cần một bước trước đó làm việc với lá")
+    }
+
+    // Từng lệnh
+    for o in &all {
+        match o {
+            Op::Counter {
+                on: Sel::Pick(_),
+                n,
+                ..
+            } if *n < 0 => say("chưa xây: gỡ dấu trên một lá phải chọn"),
+            Op::Summon {
+                pose: Some(Pose::Down | Pose::Swap),
+                ..
+            } => say("chưa xây: gọi đặc biệt ở thế úp"),
+            Op::Fuse { with, .. } | Op::RiteSummon { with, .. } if with.side != Side::Mine => {
+                say("nguyên liệu phải ghi `side` là `mine`")
+            }
+            Op::Lock {
+                no: No::Activate(f),
+                ..
+            } if f.at.is_empty() => say("cấm kích hoạt phải ghi `at`"),
+            Op::Give { to, .. } if still && !matches!(to, Sel::This | Sel::Host | Sel::All(_)) => {
+                say("hiệu ứng duy trì chỉ ban cho `this`, `host` hoặc `all`")
+            }
+            _ => {}
+        }
+    }
+    if run.iter().filter(|o| matches!(o, Op::Choose(_))).count() > 1 {
+        say("chưa xây: hai lần chọn một trong một hiệu ứng")
+    }
+    let fight = matches!(
+        e.on,
+        Some(On::AttackDeclared(_) | On::Aimed(_) | On::Fight(..) | On::BeatInBattle(_))
+    );
+    let mut short = false;
+    each(&json, &mut |k, v| {
+        short |= k == "until" && v == "damage_end"
+    });
+    if short && !fight && e.damage_step != Some(true) {
+        say("`damage_end` chỉ dùng cho hiệu ứng lúc đang đánh")
+    }
+
+    // Chỗ đứng và lúc kích hoạt
+    if e.from
+        .iter()
+        .any(|z| matches!(z, Zone::Deck | Zone::Extra | Zone::Under | Zone::Void))
+    {
+        say("chưa xây: hiệu ứng dùng từ bộ bài, bộ phụ hay nguyên liệu")
+    }
+    if still && !e.from.is_empty() && ops(&e.run).any(|o| *o != Op::Win) {
+        say("chưa xây: hiệu ứng duy trì ngoài sân")
+    }
+    if e.must && e.kind == Kind::Trigger && e.from.contains(&Zone::Hand) {
+        say("chưa xây: trigger bắt buộc trên tay")
+    }
+    if e.kind == Kind::Flip && !e.from.is_empty() || e.when && e.on.is_none() {
+        say("`flip` không có `from`, và `when` cần `on`")
+    }
+    if let Some(w) = e.on.as_ref().and_then(unheard) {
+        say(&format!("chưa xây: `{w}` ở loại sự kiện này"))
+    }
+
+    // Hai khối có lời in riêng thì không được giấu điều kiện hay giới hạn.
+    let gear = r.ty == Type::Equip && e.run == [Item::Op(Op::Equip(Sel::Target))];
+    if e.kind == Kind::Activate
+        && (gear || e.run.is_empty())
+        && (e.limit.is_some()
+            || e.share.is_some()
+            || !e.cond.is_empty()
+            || e.on.is_some()
+            || e.no_reply
+            || e.damage_step.is_some())
+    {
+        say("chưa in được giới hạn hay điều kiện của khối kích hoạt này")
+    }
+}
+/// Bộ lọc mà sự kiện này không xét hoặc không in ra.
+fn unheard(on: &On) -> Option<&'static str> {
+    // Được dùng: how, from, why, by.
+    let (w, [how, from, why, by]) = match on {
+        On::Summoned(w) => (w, [true, true, false, true]),
+        On::Used(w) => (w, [true; 4]),
+        On::ToGrave(w) | On::Destroyed(w) | On::Banished(w) => (w, [false, true, true, true]),
+        On::Left(w) => (w, [false, false, true, true]),
+        On::Flipped(w) => (w, [false, false, false, true]),
+        On::Damaged(_, w) => (w, [false, false, true, false]),
+        On::Summoning(w) if w.this || w.host => return Some("this"),
+        On::Summoning(w) => (w, [true, false, false, true]),
+        On::AttackDeclared(w) | On::Aimed(w) | On::Fight(_, w) | On::BeatInBattle(w) => {
+            (w, [false; 4])
+        }
+        On::Phase(..) | On::Activated(_) => return None,
+    };
+    [
+        ("how", !how && !w.how.is_empty()),
+        ("from", !from && !w.from.is_empty()),
+        ("why", !why && !w.why.is_empty()),
+        ("by", !by && w.by != Side::Both),
+        ("of", (w.this || w.host) && w.of.is_some()),
+    ]
+    .into_iter()
+    .find_map(|(name, bad)| bad.then_some(name))
+}
+/// `it` có đi sau một bước làm việc với lá không. Trả về: sau dãy này đã có `it` chưa.
+fn follows(run: &[Item], mut has: bool, lost: &mut bool) -> bool {
+    for o in ops(run) {
+        *lost |= !has && o.sels().iter().any(|s| **s == Sel::It);
+        has = match o {
+            // Rút bài không đặt `it`: để sau nó thì người đọc tưởng là lá vừa rút.
+            Op::Draw(_) => false,
+            Op::Pay(_)
+            | Op::Damage(_)
+            | Op::Gain(_)
+            | Op::Negate(_)
+            | Op::Lock { .. }
+            | Op::Equip(_)
+            | Op::Attach(_)
+            | Op::Counter { .. }
+            | Op::MoreSummon(_)
+            | Op::EndBattle
+            | Op::Win => has,
+            // Nhánh nào cũng phải đặt thì mới chắc có.
+            Op::If { .. } | Op::Later { .. } => {
+                o.inner().iter().all(|r| follows(r, has, lost)) && has
+            }
+            Op::Coin { .. } | Op::Choose(_) => {
+                let ends: Vec<bool> = o.inner().iter().map(|r| follows(r, has, lost)).collect();
+                ends.iter().all(|x| *x)
+            }
+            Op::Mill(_)
+            | Op::Destroy(_)
+            | Op::Banish(_)
+            | Op::Send(_)
+            | Op::Discard(_)
+            | Op::Tribute(_)
+            | Op::Detach(_)
+            | Op::ToHand(_)
+            | Op::ToDeck(_)
+            | Op::ToField(_)
+            | Op::Reveal(_)
+            | Op::Summon { .. }
+            | Op::Fuse { .. }
+            | Op::RiteSummon { .. }
+            | Op::Token { .. }
+            | Op::Give { .. }
+            | Op::Turn { .. }
+            | Op::Control { .. } => true,
+        };
+    }
+    has
+}
+/// Mọi cặp tên và giá trị trong một cây JSON.
+fn each(v: &serde_json::Value, found: &mut impl FnMut(&str, &serde_json::Value)) {
+    match v {
+        serde_json::Value::Object(m) => {
+            for (k, v) in m {
+                found(k, v);
+                each(v, found)
+            }
+        }
+        serde_json::Value::Array(a) => a.iter().for_each(|v| each(v, found)),
+        _ => {}
     }
 }

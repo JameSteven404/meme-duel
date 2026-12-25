@@ -76,9 +76,13 @@ fn a_hand_trigger_cannot_answer_a_counter_trap() {
     d.use_(n);
     assert!(!d.may_use(h), "SS-2");
 }
+/// Bị cấm đánh ở Battle Step thì đòn dừng; đã vào Damage Step thì vẫn tính sát thương (DMG-12, DB 8033).
 #[test]
 fn an_attacker_that_may_not_attack_stops() {
-    for at in [Stage::BattleStep, Stage::DmgStart] {
+    for (at, end) in [
+        (Stage::BattleStep, (Zone::Monster, 8000)),
+        (Stage::DmgStart, (Zone::Grave, 7500)),
+    ] {
         let mut s = table();
         let (a, v) = (s.unit(0, "V4"), s.unit(1, "V3"));
         let f = s.set(
@@ -97,7 +101,7 @@ fn an_attacker_that_may_not_attack_stops() {
         }
         d.use_(f).calm();
         assert!(d.idle() && !d.can(Act::Attack, a), "{at:?}");
-        assert_eq!((d.zone(v), d.lp(1)), (Zone::Monster, 8000), "{at:?}");
+        assert_eq!((d.zone(v), d.lp(1)), end, "{at:?}");
     }
 }
 /// Phim cần biết vì sao một mắt xích không chạy.

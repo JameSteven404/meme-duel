@@ -136,7 +136,8 @@ impl State {
         place
             && side(f.side, s.ctrl, me)
             && f.class.is_none_or(|k| k == class)
-            && (f.types.is_empty() || f.types.contains(&row.ty))
+            // Token là Quái thường (TOK-1).
+            && (f.types.is_empty() || f.types.contains(&row.ty) || row.ty == Type::Token && f.types.contains(&Type::Normal))
             && f.theme.as_ref().is_none_or(|t| *t == row.theme)
             && f.card.as_ref().is_none_or(|k| *k == row.code)
             && f.except.as_ref().is_none_or(|k| *k != row.code)
@@ -313,6 +314,8 @@ impl State {
     pub(super) fn working(&self, u: Uid) -> bool {
         let c = self.c(u);
         c.up && on_field(c.zone)
+            // Quái đang lật để gọi thì chưa gọi xong, chưa có hiệu lực (FLIP-5).
+            && self.summon.as_ref().is_none_or(|t| t.card.uid != u)
             && !self.chain.iter().any(|l| {
                 // Lượt kích hoạt bị vô hiệu thì lá này không bao giờ có hiệu lực (NEG-1).
                 (!l.done || l.no_act)
@@ -363,7 +366,8 @@ impl State {
             .collect();
         let mut all: Vec<(Uid, &'static Effect)> = vec![];
         for u in self.everyone() {
-            if self.r.lasting(self.c(u).print) && self.working(u) {
+            // Quái đã thua trận thì hiệu ứng duy trì của nó tắt ngay (DMG-19).
+            if self.r.lasting(self.c(u).print) && self.working(u) && self.c(u).marked.is_none() {
                 all.extend(
                     self.row(u)
                         .fx
@@ -519,7 +523,7 @@ impl State {
             let print = s.c(g.src).print;
             out.push(Mark {
                 id: if g.lasting { i32::from(print) } else { -1 },
-                text: give_text(&s.r.rows, print, g.give),
+                text: give_text(&s.r.rows, print, g.give, g.lasting),
             });
             None::<()>
         });
@@ -620,7 +624,14 @@ impl State {
         } else {
             vec![self.mod_num(give, to.uid, cx)]
         };
-        let own = cx.src.uid == to.uid && self.row(to.uid).ty.class() == Class::Monster;
+        // Hiệu ứng đổi được cả quái khác thì phần nó tự cho mình cũng ở lại khi nó bị vô hiệu (NEG-14).
+        let alone = |e: &Effect| {
+            let wide = |o: &Op| matches!(o, Op::Give { to, .. } if *to != Sel::This);
+            !ops(&e.run).flat_map(Op::deep).any(wide)
+        };
+        let own = cx.src.uid == to.uid
+            && self.row(to.uid).ty.class() == Class::Monster
+            && cx.fx.is_none_or(alone);
         for give in list {
             let kills: fn(&Give) -> bool = match give {
                 Give::AtkIs(_) => |g| matches!(g, Give::Atk(_) | Give::AtkIs(_)),

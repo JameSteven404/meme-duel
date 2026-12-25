@@ -10,6 +10,7 @@ export type Prompt = { player: Player } & (
   | { kind: 'battle'; attack: (Choice & { direct: boolean })[]; main2: boolean; end: boolean }
   | { kind: 'chain'; activate: Choice[]; forced: boolean }
   | { kind: 'card'; cards: Choice[]; min: number; max: number; cancelable: boolean }
+  | { kind: 'one'; cards: Choice[]; done: boolean }
   | { kind: 'place'; places: Place[]; count: number }
   | { kind: 'position'; options: number }
   | { kind: 'yesNo'; code?: number }
@@ -18,7 +19,7 @@ export type Prompt = { player: Player } & (
 
 export interface CoreEvent { kind: number; data: Uint8Array }
 export const message = {
-  retry: 1, win: 5, battle: 10, idle: 11, effectYesNo: 12, yesNo: 13, card: 15, chain: 16, tribute: 20, sortChain: 21,
+  retry: 1, win: 5, battle: 10, idle: 11, effectYesNo: 12, yesNo: 13, card: 15, chain: 16, tribute: 20, sortChain: 21, oneByOne: 26,
   place: 18, position: 19, disableField: 24, turn: 40, phase: 41, summoned: 61, specialSummoned: 63,
   chaining: 70, draw: 90, damage: 91, attack: 110, attackDisabled: 112,
 } as const;
@@ -126,6 +127,13 @@ export function decodePrompt({ kind, data }: CoreEvent): Prompt {
       const max = reader.u32();
       const cards = reader.list(11, () => { const c = choice(); reader.skip(1); return c; });
       return { kind: 'card', player, cards, min, max, cancelable };
+    }
+    // Chọn từng lá một, ví dụ hiến tế khi sân đã đầy.
+    case message.oneByOne: {
+      const done = !!reader.u8();
+      reader.skip(9); // cancelable, min, max
+      const cards = reader.list(14, () => { const c = choice(); reader.skip(4); return c; });
+      return { kind: 'one', player, cards, done };
     }
     case message.sortChain: return { kind: 'sort', player };
     case message.place:

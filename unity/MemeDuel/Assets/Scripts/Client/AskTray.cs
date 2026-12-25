@@ -230,7 +230,7 @@ namespace MemeDuel
                 case "material":words="Chọn nguyên liệu";break;
                 case "slot":words="Chọn một ô sáng";break;
                 case "stance":words="Chọn tư thế";break;
-                case "victim":words="Chọn nơi đánh vào";break;
+                case "victim":words=Board.active==0?"Chọn nơi đánh vào":"Chọn quái của bạn chịu đòn";break;
                 case "replay":words="Sân đã đổi. Đánh lại vào đâu?";break;
                 case "discard":words="Bỏ bớt lá trên tay";name="";break;
                 case "option":words="Chọn một tác dụng";break;

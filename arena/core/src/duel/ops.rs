@@ -87,6 +87,31 @@ impl State {
         }
         any.unwrap_or(true)
     }
+    /// Có lá rút sau "rồi" hay "nếu làm được" thì bộ bài phải đủ cho mọi lá rút chắc chắn, kể cả lá lấy ra trước đó (WIN-6).
+    pub(super) fn can_draw(&self, run: &[Item], cx: &Cx) -> bool {
+        let mut need = [0; 2];
+        let (mut late, mut asked) = (false, false);
+        for i in run {
+            match i {
+                Item::Join(j) => late |= matches!(j, Join::Then | Join::IfSo),
+                Item::Op(Op::Draw(d)) => {
+                    asked |= late;
+                    let n = self.dose(d, cx.seat, cx);
+                    need = [need[0] + n[0], need[1] + n[1]];
+                }
+                Item::Op(
+                    Op::ToHand(Sel::Pick(p))
+                    | Op::Summon {
+                        what: Sel::Pick(p), ..
+                    },
+                ) if p.of.at == [Zone::Deck] && p.of.side == Side::Mine && !p.up_to => {
+                    need[cx.seat as usize] += i32::from(p.n);
+                }
+                Item::Op(_) => {}
+            }
+        }
+        !asked || (0..2).all(|i| self.p[i].deck.len() >= need[i] as usize)
+    }
     pub(super) fn can_op(&self, o: &Op, cx: &Cx, cost: bool) -> bool {
         let seat = cx.seat;
         let w = For {
@@ -116,7 +141,12 @@ impl State {
                 .all(f, seat, Some(cx.src.uid))
                 .into_iter()
                 .any(|u| free(&u) && self.apt(w, u)),
-            Sel::This => self.apt(w, cx.src.uid),
+            Sel::This => self.here(cx.src) && self.apt(w, cx.src.uid),
+            // Lúc kích hoạt chưa chọn mục tiêu. Lúc giải thì mục tiêu phải còn đó (TRG-22).
+            Sel::Target | Sel::Second if cx.why != Why::Cost => self
+                .named(s, cx, true)
+                .iter()
+                .any(|o| self.here(*o) && self.apt(w, o.uid)),
             _ => true,
         };
         match o {
@@ -181,7 +211,9 @@ impl State {
     pub(super) fn select(&mut self, cx: &Cx, s: &Sel, op: &Op, cost: bool) -> Go<Vec<Obj>> {
         let Sel::Pick(p) = s else {
             let mut v = self.named(s, cx, true);
-            v.retain(|o| self.here(*o));
+            // Quái đã định bị phá bởi chiến đấu thì không về tay hay bộ bài được nữa (DMG-10).
+            let back = matches!(op, Op::ToHand(_) | Op::ToDeck(_));
+            v.retain(|o| self.here(*o) && !(back && self.c(o.uid).marked.is_some()));
             if matches!(s, Sel::All(_)) {
                 v.retain(|o| {
                     self.apt(
@@ -361,10 +393,24 @@ impl State {
                 // Bị vô hiệu kích hoạt thì lá phép không còn được coi là đang ở trên sân: không gì bảo vệ được (NEG-2).
                 let void = *s == Sel::Answered
                     && cx.answered.is_some_and(|i| {
-                        self.chain[i].no_act
-                            && self.row(self.chain[i].src.uid).ty.class() != Class::Monster
+                        let l = &self.chain[i];
+                        // Lá đã ngửa sẵn thì vẫn là lá trên sân.
+                        l.no_act && self.row(l.src.uid).fx[l.effect as usize].kind == Kind::Activate
                     });
-                let v = self.select(cx, s, op, cost)?;
+                let mut v = self.select(cx, s, op, cost)?;
+                if let Some(i) = cx.answered.filter(|_| *s == Sel::Answered) {
+                    // Đã rời chỗ kích hoạt để trả phí thì không bị phá nữa (NEG-4).
+                    let l = &self.chain[i];
+                    let whole = self.row(l.src.uid).fx[l.effect as usize].kind == Kind::Activate;
+                    let stays = |z: Zone| {
+                        if whole {
+                            on_field(z)
+                        } else {
+                            z == l.from && z != Zone::Grave
+                        }
+                    };
+                    v.retain(|o| stays(self.c(o.uid).zone));
+                }
                 let safe: Vec<Obj> = v
                     .into_iter()
                     .filter(|o| void || !self.spared(o.uid, By::Effect))
@@ -425,6 +471,10 @@ impl State {
                 let v = self.select(cx, s, op, cost)?;
                 cx.it.clear();
                 for o in v {
+                    // Token rời sân là mất hẳn (TOK-2).
+                    if self.row(o.uid).ty == Type::Token {
+                        continue;
+                    }
                     let c = *self.c(o.uid);
                     let Some(slot) = self.gaps(c.owner, Zone::Monster).first().copied() else {
                         continue;
@@ -498,7 +548,11 @@ impl State {
                 Some(t) => t.negated = true,
                 None => return Ok(false),
             },
-            Op::Negate(What::Attack) => return Ok(self.fight.take().is_some()),
+            // Quái đánh đã đổi thế hay rời sân thì đòn đã hết, không còn gì để vô hiệu (BAT-12, BAT-16).
+            Op::Negate(What::Attack) => {
+                let f = self.fight.take();
+                return Ok(f.is_some_and(|f| !f.over && self.here(f.from)));
+            }
             Op::Negate(w) => {
                 let Some(i) = cx.answered.filter(|i| !self.chain[*i].done) else {
                     return Ok(false);
@@ -611,7 +665,9 @@ impl State {
                 return Ok(!v.is_empty());
             }
             Op::Counter { on, name, n } => {
-                let v = self.select(cx, on, op, cost)?;
+                let mut v = self.select(cx, on, op, cost)?;
+                // Lá úp không mang dấu (CNT-2).
+                v.retain(|o| *n < 0 || self.c(o.uid).up);
                 for o in &v {
                     let i = self
                         .counters
@@ -626,11 +682,16 @@ impl State {
                 self.counters.retain(|c| c.2 > 0);
                 return Ok(!v.is_empty());
             }
-            Op::MoreSummon(n) => self.p[me as usize].normal += n,
+            Op::MoreSummon(n) => {
+                let left = &mut self.p[me as usize].normal;
+                *left = left.saturating_add(*n);
+            }
             Op::EndBattle => {
                 if self.stage.phase() != PhaseIs::Battle {
                     return Ok(false);
                 }
+                // Quái đã thua trận vẫn xuống Mộ, không nằm lại chờ trận sau.
+                self.bury();
                 self.fight = None;
                 self.stage = Stage::BattleEnd;
             }

@@ -7,6 +7,7 @@ use std::ffi::{c_char, CStr, CString};
 use std::sync::Mutex;
 
 static MATCH: Mutex<Option<Table>> = Mutex::new(None);
+const BROKEN: &str = "Lỗi lõi trận đấu. Có thể tải lại bản lưu.";
 
 /// Ván đang mở. Hai lõi sống chung tới khi mọi màn hình chuyển sang luật mới (bước 30).
 #[allow(clippy::large_enum_variant)] // Chỉ có một ván.
@@ -58,8 +59,16 @@ impl Match {
         Ok(if by > 0 { (step, told) } else { last })
     }
     fn answer(&mut self, index: usize) -> Result<(), String> {
-        let done = self.duel.play(index);
-        done.map_err(|_| "Lựa chọn không hợp lệ.".into())
+        let before = self.duel.moves.len();
+        let play = std::panic::AssertUnwindSafe(|| self.duel.play(index));
+        if let Ok(done) = std::panic::catch_unwind(play) {
+            return done.map_err(|_| "Lựa chọn không hợp lệ.".into());
+        }
+        // Lõi hỏng giữa chừng: dựng lại ván ngay trước nước đó, để chơi tiếp và lưu được.
+        let mut tape = self.tape();
+        tape.moves.truncate(before);
+        *self = Self::open(tape)?;
+        Err(BROKEN.into())
     }
 }
 /// Đọc băng của lõi mới. Băng nằm trên máy người chơi, sửa được, nên bộ bài phải đúng luật.
@@ -332,7 +341,7 @@ pub unsafe extern "C" fn md_request(ptr: *const c_char) -> *mut c_char {
             .map_err(|e| e.to_string())?;
         run(input)
     })
-    .unwrap_or_else(|_| Err("Lỗi lõi trận đấu. Có thể tải lại bản lưu.".into()));
+    .unwrap_or_else(|_| Err(BROKEN.into()));
     let body = result.unwrap_or_else(|e| serde_json::json!({"error":e}).to_string());
     CString::new(body).map_or(std::ptr::null_mut(), CString::into_raw)
 }
@@ -478,6 +487,24 @@ mod tests {
                 row.code
             );
         }
+    }
+    #[test]
+    fn a_crash_in_the_core_undoes_only_that_answer() {
+        let deck = pool().decks[0].clone();
+        let mut f = Match::start([deck.clone(), deck], 7, 0, false).unwrap();
+        for _ in 0..12 {
+            let pick = choose(&f.duel, 0).unwrap();
+            f.answer(pick).unwrap();
+        }
+        let (tape, view) = (json!(f.tape()), json!(f.duel.view(0)));
+        // Một lựa chọn mà lõi không hề đưa ra: tới lúc đọc thì hỏng.
+        let ask = f.duel.ask.as_mut().unwrap();
+        ask.opts.push(ask.opts[0]);
+        let ghost = ask.opts.len() - 1;
+        assert_eq!(f.answer(ghost), Err(BROKEN.to_string()));
+        assert_eq!((json!(f.tape()), json!(f.duel.view(0))), (tape, view));
+        let pick = choose(&f.duel, 0).unwrap();
+        f.answer(pick).unwrap();
     }
     #[test]
     fn a_whole_match_by_the_new_rules() {

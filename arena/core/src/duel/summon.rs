@@ -325,7 +325,11 @@ impl State {
         self.split();
         let came = self.c(u).zone;
         let proper = !matches!(how, How::Normal | How::Tribute | How::Flip);
-        if how != How::Flip {
+        if how == How::Flip {
+            // Nó bị vô hiệu với tư cách quái ngửa trên sân (NEG-11).
+            let c = self.m(u);
+            (c.up, c.guard) = (true, false);
+        } else {
             self.mv(u, Zone::Void, 0, Why::Rule);
         }
         self.summon = Some(Try {
@@ -352,23 +356,24 @@ impl State {
                 self.mv(u, Zone::Grave, 0, Why::Rule);
             }
         } else if t.how == How::Flip {
+            self.actor = Some(t.seat);
             let c = self.m(u);
             (c.up, c.guard) = (true, false);
             self.settle();
             self.emit(Some(t.card), Fact::Flipped);
             self.emit(Some(t.card), Fact::Summoned(How::Flip));
         } else {
+            // Gọi thường không qua chuỗi vẫn là "do người đó gọi".
+            self.actor = Some(t.seat);
             self.arrive(u, t.seat, (t.slot, t.guard), t.how, t.proper, t.came);
         }
-        self.used(
-            &t.paid,
-            u,
-            if t.how == How::Tribute {
-                Why::Tribute
-            } else {
-                Why::Material
-            },
-        );
+        // Lượt gọi bị vô hiệu thì nguyên liệu không tính là đã làm nguyên liệu, còn hiến tế thì vẫn tính (NEG-9).
+        if t.how == How::Tribute {
+            self.used(&t.paid, u, Why::Tribute);
+        } else if !t.negated {
+            self.used(&t.paid, u, Why::Material);
+        }
+        self.actor = None;
     }
     fn used(&mut self, paid: &[Obj], boss: Uid, why: Why) {
         let boss = Some(self.obj(boss));

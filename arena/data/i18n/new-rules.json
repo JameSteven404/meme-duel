@@ -429,6 +429,19 @@
    "Angriffsziel wählen",
    "Scegli chi attaccare"
   ],
+  "ask.victim.own": [
+   "Chọn quái của bạn chịu đòn",
+   "Choose which of your monsters is attacked",
+   "攻撃を受ける自分のモンスターを選ぶ",
+   "공격받을 내 몬스터 선택",
+   "选择己方承受攻击的怪兽",
+   "選擇己方承受攻擊的怪獸",
+   "Elige cuál de tus monstruos recibe el ataque",
+   "Escolha qual dos seus monstros recebe o ataque",
+   "Choisissez lequel de vos monstres subit l’attaque",
+   "Wähle, welches deiner Monster angegriffen wird",
+   "Scegli quale dei tuoi mostri subisce l’attacco"
+  ],
   "ask.replay": [
    "Sân đã đổi. Đánh lại vào đâu?",
    "The field changed. Attack again where?",

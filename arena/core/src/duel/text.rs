@@ -57,9 +57,10 @@ pub fn effect_text(rows: &[Row], print: Print, k: usize) -> String {
     line(&Vi { rows, this }.effect(&this.fx[k].clone()))
 }
 /// Điều một lá đang chịu, để hiện ở bảng trạng thái sân.
-pub(super) fn give_text(rows: &[Row], print: Print, g: &Give) -> String {
+/// `still`: do hiệu ứng duy trì ban, không phải từ hiệu ứng đã giải.
+pub(super) fn give_text(rows: &[Row], print: Print, g: &Give, still: bool) -> String {
     let this = &rows[print as usize];
-    capital(&Vi { rows, this }.give(g))
+    capital(&Vi { rows, this }.give(g, still))
 }
 /// Điều một người đang không được làm.
 pub(super) fn ban_text(rows: &[Row], print: Print, no: &No) -> String {
@@ -168,7 +169,7 @@ impl Vi<'_> {
                     to: Sel::This,
                     give,
                     ..
-                } if lead.is_empty() => self.gives(give),
+                } if lead.is_empty() => self.gives(give, true),
                 o => lead.clone() + &self.op(o, e),
             })
             .collect()
@@ -178,18 +179,11 @@ impl Vi<'_> {
             && e.kind == Kind::Activate
             && e.run == [Item::Op(Op::Equip(Sel::Target))]
         {
-            return e
-                .target
-                .iter()
-                .map(|t| format!("chỉ trang bị cho {}", self.what(&t.of, false)))
-                .collect();
+            let only = |t: &Pick| format!("chỉ trang bị cho {}", self.what(&t.of, false));
+            return e.target.iter().map(only).chain(self.price(e)).collect();
         }
         if e.run.is_empty() {
-            return if e.cost.is_empty() {
-                vec![]
-            } else {
-                vec![format!("{} để kích hoạt lá này", self.list(&e.cost))]
-            };
+            return self.price(e).into_iter().collect();
         }
         let mut marks = vec![];
         if e.kind == Kind::Quick {
@@ -304,6 +298,10 @@ impl Vi<'_> {
         }
         out
     }
+    /// Phí của khối kích hoạt không in việc làm nào.
+    fn price(&self, e: &Effect) -> Option<String> {
+        (!e.cost.is_empty()).then(|| format!("{} để kích hoạt lá này", self.list(&e.cost)))
+    }
     /// Cỡ nhóm hiệu ứng dùng chung giới hạn với `e`, và `e` có đứng cuối nhóm không.
     fn shared(&self, e: &Effect) -> (usize, bool) {
         let fx = &self.this.fx;
@@ -411,7 +409,12 @@ impl Vi<'_> {
             Op::Negate(What::Summon) => "vô hiệu lượt gọi đó".into(),
             Op::Negate(What::Attack) => "chặn đòn đánh đó".into(),
             Op::Give { to, give, until } => {
-                format!("{} {}{}", s(to), self.gives(give), until.map_or("", till))
+                format!(
+                    "{} {}{}",
+                    s(to),
+                    self.gives(give, until.is_none()),
+                    until.map_or("", till)
+                )
             }
             Op::Lock {
                 who: Side::Both,
@@ -503,13 +506,13 @@ impl Vi<'_> {
             n => format!("được +{}", self.amount(n, stat, &e)),
         }
     }
-    fn gives(&self, give: &[Give]) -> String {
+    fn gives(&self, give: &[Give], still: bool) -> String {
         give.iter()
-            .map(|g| self.give(g))
+            .map(|g| self.give(g, still))
             .collect::<Vec<_>>()
             .join(" và ")
     }
-    fn give(&self, g: &Give) -> String {
+    fn give(&self, g: &Give, still: bool) -> String {
         let is = |n: &Num, stat: &str| match n {
             Num::N(n) => format!("có {stat} thành {n}"),
             n => format!("có {}", self.amount(n, stat, &none())),
@@ -529,11 +532,17 @@ impl Vi<'_> {
             Give::NoDestroy(By::Effect) => "không bị hiệu ứng phá".into(),
             Give::NoDestroy(By::Any) => "không bị phá".into(),
             Give::Shield(by) => format!(
-                "thoát lần bị {} đầu tiên mỗi lượt",
+                "thoát lần bị {} {}",
                 match by {
                     By::Battle => "phá trong giao tranh",
                     By::Effect => "hiệu ứng phá",
                     By::Any => "phá",
+                },
+                // Từ hiệu ứng đã giải thì dùng một lần là hết.
+                if still {
+                    "đầu tiên mỗi lượt"
+                } else {
+                    "kế tiếp"
                 }
             ),
             Give::Untargetable => "không bị đối thủ chọn làm mục tiêu".into(),

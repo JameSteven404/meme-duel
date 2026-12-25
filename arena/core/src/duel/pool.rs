@@ -52,6 +52,14 @@ impl Pool {
         let rows = |ids: &[String]| ids.iter().map(code).collect::<Result<Vec<_>, String>>();
         let (main, extra) = (rows(&d.main)?, rows(&d.extra)?);
         legal_deck(&main, &extra)?;
+        // Số bản riêng của từng lá (SET-3).
+        for r in main.iter().chain(&extra) {
+            let n = main.iter().chain(&extra).filter(|x| x.name == r.name);
+            let limit = book.code(&r.code).map_or(3, |i| crate::card(i).limit);
+            if n.count() > limit {
+                return Err(format!("\"{}\" chỉ dùng tối đa {limit} bản.", r.name));
+            }
+        }
         let codes = |v: Vec<&Row>| v.into_iter().map(|r| r.code.clone()).collect();
         Ok(Deck {
             id: d.id.clone(),

@@ -319,6 +319,194 @@ fn every_rule_refuses_its_bad_row() {
     );
 }
 
+/// Dòng đọc được mà lõi chưa chơi đúng, hoặc lời in chưa nói đúng, thì không được vào kho.
+#[test]
+fn unbuilt_rules_are_refused() {
+    let act = |rest: &str| spell("spell", &format!(r#"{{"kind":"activate",{rest}}}"#));
+    let ignite = |rest: &str| {
+        monster(&format!(
+            r#"{{"kind":"ignition","limit":{{"copy":1}},{rest}}}"#
+        ))
+    };
+    let on = |on: &str, rest: &str| monster(&format!(r#"{{"kind":"trigger","on":{on},{rest}}}"#));
+    let own = |rest: &str| {
+        row(
+            "A",
+            &format!(r#""type":"effect","level":4,"own_way":{rest}"#),
+        )
+    };
+    let hurt = r#""do":[{"damage":100}]"#;
+    let cases = [
+        (
+            act(r#""do":[{"damage":{"atk_of":{"pick":{"of":{}}}}}]"#),
+            "con số tính từ một lá phải chọn",
+        ),
+        (
+            ignite(
+                r#""cost":[{"counter":{"on":{"pick":{"of":{}}},"name":"x","n":-1}}],"do":[{"draw":1}]"#,
+            ),
+            "gỡ dấu trên một lá phải chọn",
+        ),
+        (
+            ignite(r#""cost":[{"pay":-1000}],"do":[{"draw":1}]"#),
+            "`pay` quá nhỏ",
+        ),
+        (
+            act(r#""do":[{"destroy":{"pick":{"n":0,"of":{}}}}]"#),
+            "`n` quá nhỏ",
+        ),
+        (act(r#""do":[{"more_summon":0}]"#), "`more_summon` quá nhỏ"),
+        (
+            monster(r#"{"kind":"static","do":[{"give":{"to":"this","give":[{"attacks":1}]}}]}"#),
+            "`attacks` quá nhỏ",
+        ),
+        (
+            act(r#""target":[{"of":{"atk":[2000,0]}}],"do":[{"destroy":"target"}]"#),
+            "khoảng `atk` ngược",
+        ),
+        (
+            act(r#""target":[{"of":{},"random":true}],"do":[{"destroy":"target"}]"#),
+            "mục tiêu ngẫu nhiên",
+        ),
+        (
+            on(
+                r#"{"attack_declared":{"of":{"side":"theirs"}}}"#,
+                r#""do":[{"destroy":{"pick":{"of":{"cause":true}}}}]"#,
+            ),
+            "chỉ dùng được ở mục tiêu",
+        ),
+        (ignite(r#""do":[{"destroy":"cause"}]"#), "`cause` cần `on`"),
+        (
+            on(
+                r#"{"summoned":{"this":true}}"#,
+                r#""do":[{"destroy":"partner"}]"#,
+            ),
+            "`partner` cần `on`",
+        ),
+        (act(r#""do":[{"destroy":"it"}]"#), "`it` cần một bước trước"),
+        (
+            act(r#""do":[{"mill":1},"then",{"draw":1},"then",{"discard":"it"}]"#),
+            "`it` cần một bước trước",
+        ),
+        (
+            act(
+                r#""do":[{"coin":{"heads":[{"mill":1}],"tails":[{"draw":1}]}},"then",{"banish":"it"}]"#,
+            ),
+            "`it` cần một bước trước",
+        ),
+        (
+            act(
+                r#""do":[{"summon":{"what":{"pick":{"of":{"side":"mine","at":["hand"]}}},"pose":"down"}}]"#,
+            ),
+            "gọi đặc biệt ở thế úp",
+        ),
+        (
+            act(r#""do":[{"fuse":{"of":{},"with":{"at":["hand","monster"]}}}]"#),
+            "nguyên liệu phải ghi `side`",
+        ),
+        (
+            act(
+                r#""do":[{"lock":{"who":"theirs","no":{"activate":{"class":"monster"}},"until":"turn_end"}}]"#,
+            ),
+            "cấm kích hoạt phải ghi `at`",
+        ),
+        (
+            monster(
+                r#"{"kind":"static","do":[{"give":{"to":{"pick":{"of":{}}},"give":["pierce"]}}]}"#,
+            ),
+            "duy trì chỉ ban cho",
+        ),
+        (
+            act(
+                r#""do":[{"choose":[[{"draw":1}],[{"gain":100}]]},"then",{"choose":[[{"damage":100}],[{"mill":1}]]}]"#,
+            ),
+            "hai lần chọn một",
+        ),
+        (
+            ignite(r#""do":[{"give":{"to":"this","give":[{"atk":1000}],"until":"damage_end"}}]"#),
+            "`damage_end` chỉ dùng",
+        ),
+        (
+            monster(r#"{"kind":"ignition","from":["deck"],"limit":{"use":1},"do":[{"draw":1}]}"#),
+            "dùng từ bộ bài",
+        ),
+        (
+            monster(
+                r#"{"kind":"static","from":["grave"],"do":[{"give":{"to":{"all":{"side":"mine"}},"give":[{"atk":500}]}}]}"#,
+            ),
+            "duy trì ngoài sân",
+        ),
+        (
+            monster(
+                r#"{"kind":"trigger","from":["hand"],"must":true,"on":{"summoned":{}},"do":[{"damage":100}]}"#,
+            ),
+            "bắt buộc trên tay",
+        ),
+        (
+            monster(r#"{"kind":"flip","from":["hand"],"do":[{"draw":1}]}"#),
+            "`flip` không có `from`",
+        ),
+        (
+            on(r#"{"left":{"this":true,"from":["monster"]}}"#, hurt),
+            "chưa xây: `from`",
+        ),
+        (
+            on(r#"{"attack_declared":{"by":"theirs"}}"#, hurt),
+            "chưa xây: `by`",
+        ),
+        (
+            on(r#"{"summoned":{"why":["effect"]}}"#, hurt),
+            "chưa xây: `why`",
+        ),
+        (
+            on(r#"{"flipped":{"how":["flip"]}}"#, hurt),
+            "chưa xây: `how`",
+        ),
+        (
+            spell(
+                "continuous",
+                r#"{"kind":"activate","do":[],"limit":{"activate":1}}"#,
+            ),
+            "chưa in được giới hạn",
+        ),
+        (
+            own(r#"{"cost":[{"tribute":{"pick":{"of":{"side":"mine"}}}}]}"#),
+            "bằng quái trên sân",
+        ),
+        (
+            spell("spell", r#"{"kind":"activate","do":[{"gain":123}]}"#)
+                .replace(r#""type""#, r#""own_way":{},"type""#),
+            "chỉ dành cho quái Main Deck",
+        ),
+        (
+            monster(
+                r#"{"kind":"ignition","do":[{"draw":1}],"limit":{"use":1}},{"kind":"ignition","do":[{"gain":100}],"limit":{"copy":1},"share":0}"#,
+            ),
+            "nhóm `share`",
+        ),
+        (
+            monster(
+                r#"{"kind":"ignition","do":[{"draw":1}],"limit":{"use":2}},{"kind":"ignition","do":[{"gain":100}],"limit":{"use":2},"share":0}"#,
+            ),
+            "nhóm `share`",
+        ),
+        (
+            spell(
+                "spell",
+                r#"{"kind":"activate","do":[{"draw":1}],"limit":{"activate":1}},{"kind":"activate","do":[{"gain":500}],"limit":{"activate":1}}"#,
+            ),
+            "hai khối kích hoạt",
+        ),
+    ];
+    for (text, want) in &cases {
+        let bad = read(text).expect_err(&format!("lọt: {want}\n    {text}"));
+        assert!(
+            bad.iter().any(|b| b.contains(want)),
+            "cần \"{want}\", được {bad:?}"
+        );
+    }
+}
+
 /// Những dòng nhìn giống dòng sai nhưng hợp lệ: bộ kiểm không được quá tay.
 #[test]
 fn near_misses_are_accepted() {
