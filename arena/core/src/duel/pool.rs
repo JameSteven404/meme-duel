@@ -35,8 +35,12 @@ impl Pool {
     pub fn deck(&self, d: &Deck) -> Result<Deck, String> {
         let book = crate::catalog();
         let code = |id: &String| {
-            let old = book.id(id).map(|i| &crate::card(i).code);
-            let code = old.unwrap_or(id);
+            let old = book.id(id).or_else(|| book.code(id)).map(crate::card);
+            if let Some(c) = old.filter(|c| c.held) {
+                let wait = "đang chờ xác nhận meme. Hãy đổi lá này.";
+                return Err(format!("{} {wait}", c.code));
+            }
+            let code = old.map_or(id, |c| &c.code);
             match self.rules.find(code) {
                 Some(p) => Ok(&self.rules.rows[p as usize]),
                 None => Err(match book.id(id) {

@@ -221,8 +221,14 @@ struct Clip {
 
 #[test]
 fn public_turns_track_real_responses_and_an_end_is_final() {
-    let clips: Clips = serde_json::from_str(include_str!("../../data/tutorials.json")).unwrap();
-    let demo: Clips = serde_json::from_str(include_str!("../../data/showcase.json")).unwrap();
+    let clips: Clips = serde_json::from_str(include_str!(
+        "../../../scripts/arena/fixtures/old-tutorials.json"
+    ))
+    .unwrap();
+    let demo: Clips = serde_json::from_str(include_str!(
+        "../../../scripts/arena/fixtures/old-showcase.json"
+    ))
+    .unwrap();
     let mut room = Room::default();
     let mut reactions = 0;
     let mut finished = 0;

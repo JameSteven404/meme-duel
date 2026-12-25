@@ -44,7 +44,7 @@ Para estas pruebas basta con la versión estable de Rust y Cargo.
 
 ```sh
 cargo test --locked -p meme-duel-core
-cargo run --locked --release -p meme-duel-core --example album_lines -- --check
+cargo run --locked --release -p meme-duel-core --example samples -- --check
 ```
 
 ## Compila el juego para Windows

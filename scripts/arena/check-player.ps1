@@ -11,7 +11,7 @@ param(
     [switch] $StoneField,
     [switch] $NeonField,
     [ValidateRange(1,65535)][int] $Port,
-    [ValidateSet('demo','chapter','effects','sample','lab','impact','festival','foils','controls','chain','response','companions','ornaments','table','cat')][string] $Take='demo',
+    [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments')][string] $Take='demo',
     [ValidateRange(1,6)][int] $Rounds = 1,
     [ValidateSet('','play','late','early','edge','absent')][string] $ExpectFilm='',
     [ValidateSet('24','30','60','30000/1001','24000/1001','25','50','120','variable','variable-b')][string] $ClipRate='30',
@@ -62,8 +62,6 @@ if ($FullArt) {
 }
 $duo=$Scenario -eq 'lan' -and !$ExternalInviteFile
 if ($OnlineBeta) { $flags+=@('-duelOnline','beta') }
-# Rooms always play the new rules. The flag gives the cards their new texts, until step 30 of LUAT-LOI-MOI.md.
-if ($Scenario -eq 'lan') { $flags+='-newRules' }
 if ($duo) {
     $guestFolder=Join-Path $folder 'guest'
     [void][IO.Directory]::CreateDirectory($guestFolder)
@@ -83,10 +81,7 @@ if ($Scenario -eq 'room') { $flags+=@('-duelPort',$Port) }
 if ($Scenario -eq 'movie') { $flags+=@('-duelTake',$Take) }
 if ($Scenario -eq 'preview') { $flags+='-tablePreview' }
 if ($Scenario -in 'impact','festival' -or ($Scenario -eq 'movie' -and $Take -in 'impact','festival','effects','companions')) {
-    $dll=Join-Path (Split-Path $Player -Parent) 'MemeDuel_Data\Plugins\x86_64\meme_duel_core.dll'
-    & python -X utf8 -B (Join-Path $PSScriptRoot 'impact-cases.py') --dll $dll
-    if ($LASTEXITCODE -ne 0) {throw 'Could not verify impact cases'}
-    $probes=Join-Path $root 'arena\out\guide\cases.json'
+    $probes=Join-Path $PSScriptRoot 'fixtures\impact-cases.json'
     $flags+=@('-duelProbes',('"{0}"' -f $probes))
 }
 if ($Scenario -eq 'clip') { $flags+=@('-duelClipSpeed',$ClipSpeed) }
@@ -135,10 +130,8 @@ if ($Scenario -in 'clip','clipaudio') {
         if ($LASTEXITCODE -ne 0) {throw 'Could not add calibration audio.'}
     }
 }
-if ($Scenario -in 'tactics','chain' -or ($Scenario -eq 'movie' -and $Take -eq 'chain')) {
-    $cases=Join-Path $PSScriptRoot 'fixtures'
-    $flags+=@('-duelCases',('"{0}"' -f $cases))
-}
+# Matches of the old rules that several checks still replay.
+$flags+=@('-duelCases',('"{0}"' -f (Join-Path $PSScriptRoot 'fixtures')))
 # The desktop player persists even -popupwindow coordinates in its own Unity key.
 # Serialize this short-lived test surface and restore the game's previous screen
 # values only if our exact offscreen sentinel owns both X and Y at exit.

@@ -74,7 +74,7 @@ namespace MemeDuel
         // The rival opens. The recording starts at the player's first decision.
         int FirstChoice(string home,string away,uint seed)
         {
-            var g=Engine.Start(db,db.Preset(home),db.Preset(away),seed,1,null);
+            var g=Engine.Start(db,db.Preset(home),db.Preset(away),seed,1,null,false);
             int n=0;
             while(n==0||g.state.actor!=0){g=g.state.actor==0?Engine.Play(n,g.hint):Engine.Bot(n,1);n++;}
             return n;
@@ -90,7 +90,7 @@ namespace MemeDuel
             string home=null,away=null;uint seed=0;int from=-1,at=-1;
             for(uint game=0;game<400&&at<0;game++){
                 home=db.decks[(int)(game%db.decks.Length)].name;away=db.decks[(int)((game*7+3)%db.decks.Length)].name;seed=9100+game;from=-1;
-                var p=Engine.Start(db,db.Preset(home),db.Preset(away),seed,1,null);
+                var p=Engine.Start(db,db.Preset(home),db.Preset(away),seed,1,null,false);
                 for(int n=0;n<160&&!p.state.Over;n++){
                     var b=p.state;
                     if(b.actor==0)from=n;

@@ -16,7 +16,7 @@ struct Samples {
 }
 
 fn sample(name: &str) -> Sample {
-    let data = include_str!("../../../arena/data/showcase.json");
+    let data = include_str!("../../../scripts/arena/fixtures/old-showcase.json");
     serde_json::from_str::<Samples>(data)
         .unwrap()
         .clips

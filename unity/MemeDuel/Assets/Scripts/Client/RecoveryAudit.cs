@@ -7,58 +7,6 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        void PreviousDraws()
-        {
-            void Check(Moment line,int chapter,string file,ulong prior)
-            {
-                var saved=new MatchFile{episode=chapter,practice=chapter<0?line.key:null,
-                    tape=new Tape{decks=line.tape.decks,seed=prior,version=line.tape.version,moves=Array.Empty<Move>()}};
-                Verify(CompatibleSlot(file,saved)&&!CompatibleSlot("table",saved),"retain opening "+line.key);
-                Verify(Engine.Review(saved.tape,0).state.rev==0,"review previous draw "+line.key);
-                saved.tape.seed=ulong.MaxValue;
-                Verify(!CompatibleSlot(file,saved),"reject unknown seed "+line.key);
-            }
-            foreach(var entry in previousChapters){
-                var line=tutorials.clips[entry.episode];
-                Verify(line.tape.seed!=entry.seed,"current and previous differ "+line.key);
-                Check(line,entry.episode,"chapter",entry.seed);
-                var next=(entry.episode+1)%tutorials.clips.Length;
-                var other=new MatchFile{episode=next,tape=new Tape{decks=tutorials.clips[next].tape.decks,
-                    seed=entry.seed,version=line.tape.version,moves=Array.Empty<Move>()}};
-                Verify(!CompatibleSlot("chapter",other),"reject another chapter's seed "+line.key);
-            }
-            foreach(var entry in previousDrills){
-                int n=db.Preset(entry.key);
-                Verify(practice.clips[n].key==entry.key,"previous deck exists");
-                Check(practice.clips[n],-1,PracticeFile(n),entry.seed);
-            }
-            Debug.Log("Previous draws • "+previousChapters.Count+" chapter seeds • "+previousDrills.Count+" drills");
-        }
-
-        void CheckRetiredRematch(string table,string fresh)
-        {
-            foreach(string code in new[]{"BR-12","BR-13","N4","N22"}){
-                for(int seat=0;seat<2;seat++){
-                    var saved=JsonUtility.FromJson<MatchFile>(fresh);
-                    saved.tape.decks[seat].main[16]=db.cards[db.Id(code)].original.id;
-                    Journal.Store("table",saved);
-                    string before=File.ReadAllText(table);
-                    LoadGame("table");
-                    Verify(page==Place.Arena&&Board.rev==0&&!isReview&&
-                        match.tape.decks[seat].main[16]==saved.tape.decks[seat].main[16],"resume previous "+code);
-                    var keep=match;
-                    string tape=Engine.Save();
-                    foreach(bool shuffle in new[]{false,true}){
-                        toastEnd=0;
-                        RestartMatch(shuffle);
-                        Verify(match==keep&&HasToast&&toastOnResult&&toast.Contains(code)&&Engine.Save()==tape&&
-                            File.ReadAllText(table)==before,"no new deal with "+code+" in seat "+seat);
-                    }
-                    Home();
-                }
-            }
-        }
-
         // A second window writes its own copy of the profile between two saves here.
         void TwoWindows()
         {
@@ -103,7 +51,6 @@ namespace MemeDuel
             // Only create scratch files in a brand-new profile below an explicit test run.
             Verify(isAudit&&scenario=="recovery"&&Journal.Root==Path.Combine(audit,"profile")&&
                 !Directory.Exists(Journal.Root),"recovery sandbox");
-            PreviousDraws();
             profile.home=db.Preset("meo");profile.away=db.Preset("ai-hoi");
             profile.first=0;seedForTest=981;
             Verify(SaveProfile()&&ReadProfile().custom==null&&!Journal.NeedsRecovery("player"),"empty inline deck");
@@ -135,7 +82,7 @@ namespace MemeDuel
             var oldAttributes=File.GetAttributes(table);
             File.SetAttributes(table,oldAttributes|FileAttributes.ReadOnly);
             try{
-                Hint();Do(picked);
+                Answer(Engine.Hint());
                 Verify(moveSave!=null&&needsSave,"move waits for storage");
                 for(int i=0;i<600&&moveSave!=null;i++)yield return Drawn;
                 Verify(moveSave==null&&Board.rev==1&&needsSave&&saveIssue!=null&&File.ReadAllText(table)==first,"read-only save does not lose data");
@@ -169,7 +116,7 @@ namespace MemeDuel
             File.WriteAllText(table,JsonUtility.ToJson(wrong));
             Verify(ReadMatch("table",out var valid)?.episode== -1&&valid.rev==0&&Journal.NeedsRecovery("table"),"wrong mode uses legal backup");
             Home();
-            var chapter=tutorials.clips[0].tape;
+            var chapter=OldClips("old-tutorials").clips[0].tape;
             match=new MatchFile{episode=0,mine=0,rival=1,level=0,home=chapter.decks[0].name,away=chapter.decks[1].name,
                 first=0,answer=2,tape=chapter};
             episode=0;
@@ -234,46 +181,43 @@ namespace MemeDuel
             Home();profile.custom=null;profile.home=db.Preset("meo");
             profile.away=db.Preset("ai-hoi");profile.first=0;seedForTest=981;
             StartGame(-1,true);EndDeal();
-            Do(Verb("end"));
-            Verify(Board.actor==1&&moveSave!=null&&needsSave&&Board.rev==1,"opponent turn pending before immediate quit");
+            Answer(Array.FindIndex(Picks,p=>p.act=="go"&&p.stage=="end"));
+            Verify(moveSave!=null&&needsSave&&Board.rev==1,"turn change pending before immediate quit");
             stage.CancelScene();wait=0;
             Advance(.1f);
             Verify(Board.rev==1,"bot waits for first commit");
             Verify(ReadyToQuit()&&moveSave==null&&!needsSave,"quit drains pending move");
             var onDisk=ReadMatch("table",out var finalMove);
-            Verify(onDisk.tape.moves.Length==1&&finalMove.rev==1&&
-                JsonUtility.FromJson<MatchFile>(File.ReadAllText(table+".bak")).tape.moves.Length==0,
+            Verify(onDisk.tape.picks.Length==1&&finalMove.rev==1&&
+                JsonUtility.FromJson<MatchFile>(File.ReadAllText(table+".bak")).tape.picks.Length==0,
                 "quit has one current turn and its predecessor");
             // Check that a normal move can complete while a menu is open.
-            RestartMatch(false);EndDeal();Hint();
+            RestartMatch(false);EndDeal();
             var clock=System.Diagnostics.Stopwatch.StartNew();
-            Do(picked);
+            Answer(Engine.Hint());
             double queued=clock.Elapsed.TotalMilliseconds;
             Pop(Overlay.Pause);
             int framesWaiting=0;
             while(moveSave!=null&&framesWaiting<600){framesWaiting++;yield return Drawn;}
             double elapsed=clock.Elapsed.TotalMilliseconds;
             Verify(!needsSave&&moveSave==null&&saveIssue==null&&overlay==Overlay.Pause&&
-                Journal.Read<MatchFile>("table").tape.moves.Length==1,"save completes under pause");
+                Journal.Read<MatchFile>("table").tape.picks.Length==1,"save completes under pause");
             Debug.Log(FormattableString.Invariant($"Pause save • submit {queued:0.0} ms • observed {elapsed:0.0} ms • {framesWaiting} frames"));
             ClosePopup();Home();
             // Two successive player choices on the same frame must never
             // discard an input or reverse the order of the two commits.
-            int lesson=Array.FindIndex(practice.clips,c=>c.hints.Length>=3);
-            Verify(lesson>=0,"lesson for two consecutive actions");
-            StartPractice(lesson);EndDeal();
-            Hint();Do(picked);stage.CancelScene();
+            StartPractice(0);EndDeal();
+            Answer(Engine.Hint());stage.CancelScene();
             Verify(canPlay&&Board.rev==1&&moveSave!=null,"second choice on same frame");
-            Hint();Do(picked);
+            Answer(Engine.Hint());
             Verify(Board.rev==2&&moveSave!=null,"rapid choice accepted");
             string slot=ActiveFile;
             FinishMoveSave();
-            Verify(!needsSave&&saveIssue==null&&Journal.Read<MatchFile>(slot).tape.moves.Length==2&&
-                JsonUtility.FromJson<MatchFile>(File.ReadAllText(Journal.PathOf(slot)+".bak")).tape.moves.Length==1,
+            Verify(!needsSave&&saveIssue==null&&Journal.Read<MatchFile>(slot).tape.picks.Length==2&&
+                JsonUtility.FromJson<MatchFile>(File.ReadAllText(Journal.PathOf(slot)+".bak")).tape.picks.Length==1,
                 "rapid actions commit in order");
             Home();
-            CheckRetiredRematch(table,first);
-            Debug.Log("Recovery PASS • profile, slots, retry, backup, corrupt data, nested pause, progress, photo repair, unsaved edits and retired cards in either seat");
+            Debug.Log("Recovery PASS • profile, slots, retry, backup, corrupt data, nested pause, progress, photo repair and unsaved edits");
         }
     }
 }

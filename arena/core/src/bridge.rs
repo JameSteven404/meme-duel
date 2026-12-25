@@ -62,20 +62,25 @@ impl Match {
         done.map_err(|_| "Lựa chọn không hợp lệ.".into())
     }
 }
+/// Đọc băng của lõi mới. Băng nằm trên máy người chơi, sửa được, nên bộ bài phải đúng luật.
+/// Album bên Unity ghi bộ bài bằng mã bền của thư viện, ở đây đổi sang mã lá.
+fn film(tape: Value) -> Result<Tape, String> {
+    let mut tape: Tape =
+        serde_json::from_value(tape).map_err(|_| "Bản ghi bị hỏng.".to_string())?;
+    for d in &mut tape.decks {
+        *d = pool().deck(d)?;
+    }
+    Ok(tape)
+}
 impl Table {
     /// Băng của lõi nào thì mở bằng lõi đó, chỉ chơi `step` nước đầu nếu có.
     fn open(tape: Value, step: Option<usize>) -> Result<Self, String> {
         if tape["version"] == TAPE {
-            let mut tape: Tape =
-                serde_json::from_value(tape).map_err(|_| "Bản ghi bị hỏng.".to_string())?;
+            let mut tape = film(tape)?;
             if step.is_some_and(|n| n > tape.moves.len()) {
                 return Err("Bản ghi không có nước đó.".into());
             }
             tape.moves.truncate(step.unwrap_or(usize::MAX));
-            // Băng nằm trên máy người chơi, sửa được, nên bộ bài trong đó cũng phải đúng luật.
-            for d in &tape.decks {
-                pool().deck(d)?;
-            }
             return Match::open(tape).map(Self::New);
         }
         if tape["version"]
@@ -334,9 +339,7 @@ fn run(input: &str) -> Result<String, String> {
         Request::Lesson { index, step } => *lock = Some(Table::Study(Lesson::open(index, step)?)),
         Request::Resume { tape } => *lock = Some(Table::open(tape, None)?),
         Request::Review { tape, step, by } if by != 0 && tape["version"] == TAPE => {
-            let whole: Tape =
-                serde_json::from_value(tape.clone()).map_err(|_| "Bản ghi bị hỏng.".to_string())?;
-            let (step, told) = Match::walk(&whole, step, by)?;
+            let (step, told) = Match::walk(&film(tape.clone())?, step, by)?;
             let mut packet: Value =
                 serde_json::from_str(&Table::open(tape, Some(step))?.packet()?).expect("gói");
             packet["told"] = told.into();
@@ -547,6 +550,15 @@ mod tests {
         }
         assert!(moves > 20);
         assert_eq!(ask(json!({"op":"observe"})), p);
+        // Album bên Unity ghi bộ bài bằng mã bền của thư viện, không phải mã lá.
+        let mut album = ask(json!({"op":"save"}));
+        for d in album["decks"].as_array_mut().unwrap() {
+            let ready = catalog().ready.iter().find(|r| d["id"] == *r.id);
+            *d = json!(ready.unwrap());
+        }
+        let last = json!({"op":"review","tape":album,"step":moves});
+        assert_eq!(ask(last)["state"]["events"], p["state"]["events"]);
+        ask(json!({"op":"review","tape":album,"step":0,"by":1}));
         // Xem lại: tới thì dừng ở mỗi chỗ có chuyện mới, lùi thì về đúng những chỗ đó.
         let tape = ask(json!({"op":"save"}));
         let walk =
@@ -608,84 +620,6 @@ mod tests {
                 ["phase"]
                 .is_string()
         );
-    }
-
-    /// Each guide must still win with the moves the current engine offers the
-    /// human, and the moves the actual story bot chooses on its own.
-    #[test]
-    fn chapter_guides_win_through_the_live_client_protocol() {
-        #[derive(Deserialize)]
-        struct Guide {
-            key: String,
-            label: String,
-            tip: String,
-            level: u8,
-            step: usize,
-            tape: Replay,
-        }
-        #[derive(Deserialize)]
-        struct Guides {
-            clips: Vec<Guide>,
-        }
-        let _session = SESSION.lock().unwrap();
-        let guides: Guides =
-            serde_json::from_str(include_str!("../../data/tutorials.json")).unwrap();
-        assert_eq!(guides.clips.len(), 8);
-        for (n, guide) in guides.clips.into_iter().enumerate() {
-            let tape = &guide.tape;
-            let level = guide.level;
-            assert_eq!(guide.key, format!("chapter{}", n + 1));
-            assert!(!guide.label.is_empty() && (100..=130).contains(&guide.tip.chars().count()));
-            assert_eq!((guide.step, tape.first, level), (0, 0, u8::from(n >= 2)));
-            let away = &tape.decks[1].id;
-            assert_eq!(catalog().preset("meo"), Some(&tape.decks[0]));
-            assert_eq!(catalog().preset(away), Some(&tape.decks[1]));
-            let mut live = run(
-                &json!({"op":"start","home":"meo","away":away,"first":0,"seed":tape.seed})
-                    .to_string(),
-            )
-            .unwrap();
-            for (rev, m) in tape.moves.iter().enumerate() {
-                let p: serde_json::Value = serde_json::from_str(&live).unwrap();
-                let b = &p["state"];
-                assert_eq!(b["rev"], rev);
-                assert_eq!(b["winner"], -2);
-                let actions = b["actions"].as_array().unwrap();
-                assert_eq!(actions.len(), p["source"].as_array().unwrap().len());
-                assert_eq!(actions.len(), p["via"].as_array().unwrap().len());
-                if !b["chain"].as_array().unwrap().is_empty() {
-                    let snap = run(r#"{"op":"save"}"#).unwrap();
-                    assert_eq!(
-                        run(&format!(r#"{{"op":"resume","tape":{snap}}}"#)).unwrap(),
-                        live
-                    );
-                }
-                let next = if b["actor"] == 0 {
-                    let action = serde_json::to_value(m).unwrap();
-                    let index = actions
-                        .iter()
-                        .position(|x| *x == action)
-                        .unwrap_or_else(|| panic!("{} missing move {rev}", guide.key));
-                    assert!(p["hint"].as_u64().unwrap() < actions.len() as u64);
-                    json!({"op":"play","rev":rev,"index":index})
-                } else {
-                    assert!(actions.is_empty() && p["hint"] == -1);
-                    json!({"op":"bot","rev":rev,"level":level})
-                };
-                live = run(&next.to_string()).unwrap();
-            }
-            let end: serde_json::Value = serde_json::from_str(&live).unwrap();
-            assert_eq!(end["state"]["winner"], 0, "{}", guide.key);
-            let saved = run(r#"{"op":"save"}"#).unwrap();
-            assert_eq!(
-                serde_json::from_str::<Replay>(&saved).unwrap(),
-                *tape,
-                "{} drift",
-                guide.key
-            );
-            let review = json!({"op":"review","tape":tape,"step":tape.moves.len()});
-            assert_eq!(run(&review.to_string()).unwrap(), live);
-        }
     }
 
     #[test]

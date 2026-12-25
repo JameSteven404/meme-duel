@@ -31,10 +31,10 @@ namespace MemeDuel
         {
             if(freePending){LoadGame("table");return;}
             if(Journal.Has("table"))return;
-            var demo=Array.Find(reel.clips,t=>t.key=="duo")??Array.Find(tutorials.clips,t=>t.key=="duo");
+            var demo=Array.Find(reel.clips,t=>t.key=="duo");
             if(demo?.tape==null)return;
             var tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(demo.tape));
-            tape.moves=Array.Empty<Move>();
+            tape.moves=Array.Empty<Move>();tape.picks=Array.Empty<int>();tape.first=0;
             var start=Engine.Resume(tape);
             episode=-1;
             match=new MatchFile{episode=-1,first=tape.first,mine=0,rival=1,level=1,
@@ -71,7 +71,7 @@ namespace MemeDuel
             // the player's current deck. This is labelled on the campaign screen.
             if(chapter==0){home=db.Preset("meo");built=null;}
             try{
-                var started=Engine.Start(db,home,away,seed,first,built,Engine.NewRules&&ep==null);
+                var started=Engine.Start(db,home,away,seed,first,built);
                 match=new MatchFile {
                     episode=episode,answer=chapter<0?0:answer,first=first,mine=profile.familiar,rival=RivalPet(profile.familiar,chapter<0?away:chapter),
                     level=ep!=null&&chapter<2?0:profile.difficulty,
@@ -79,7 +79,7 @@ namespace MemeDuel
                 };
                 OpenMatch(started,false);
                 SaveGame();
-                if(chapter==0&&profile.coach)Hint(true);
+                if(chapter==0&&profile.coach)Hint();
                 BeginDeal();
                 audioBus.Cue("start");
             }catch(Exception e){Tell(e.Message);}
@@ -88,7 +88,7 @@ namespace MemeDuel
         {
             FinishMoveSave();
             needsSave=false;ClearSaveIssue();
-            trainingNotice=null;isReview=playback;showResult=savedAtEnd=replayFrozen=recordedAtEnd=false;rate=1;lastShotTurn=-1;
+            trainingNotice=null;coached=null;isReview=playback;showResult=savedAtEnd=replayFrozen=recordedAtEnd=false;rate=1;lastShotTurn=-1;
             packet=initial;raisedIndex=-1;stepLog=0;taken.Clear();replies=Replies.Auto;ForgetScenes();
             stage.CancelScene();
             Change(Place.Arena);
@@ -98,7 +98,7 @@ namespace MemeDuel
             if(Board.rev==0)QueueSeal();else waitingForSeal=false;
             wait=initial.state.actor==1?.87f:.24f;
             BeginHistory(Board);
-            if(episode==0 && profile.coach && !playback && Board.rev==0 && match.tape!=null)Hint(true);
+            if(episode==0 && profile.coach && !playback && Board.rev==0 && match.tape!=null)Hint();
         }
         void LoadGame(string file)
         {
@@ -109,7 +109,6 @@ namespace MemeDuel
                 if(next.state.Over){LoadReplay(saved);return;}
                 match=saved;episode=match.episode;queuedAnswer=match.answer;
                 OpenMatch(next,false);
-                if(Training&&Lesson()!=null)Hint();
                 Tell("Đã trở lại lượt "+Board.turn+".");arenaNotice=true;
             }catch(Exception e){Tell("Không mở được bản lưu. "+e.Message);}
         }
@@ -124,7 +123,7 @@ namespace MemeDuel
             playingReplay=true;
             OpenMatch(head,true);
         }
-        bool NextScene=>runAt>=0&&runAt+1<clipOrder.Length;
+        bool NextScene=>runAt>=0&&runAt+1<clipTitles.Length;
         void PlayClip(int index,bool continuous=false)
         {
             if(index==reel.clips.Length){
@@ -134,7 +133,7 @@ namespace MemeDuel
             var clip=reel.clips[index];
             var initial=Engine.Review(clip.tape,clip.step);
             archivePick=index;
-            runAt=continuous?Array.IndexOf(clipOrder,index):-1;
+            runAt=continuous?index:-1;
             match=new MatchFile{tape=clip.tape,mine=profile.familiar,rival=RivalPet(profile.familiar,1),
                 home=clip.tape.decks[0].name,away=clip.tape.decks[1].name};
             endStep=clip.tape.Length;
@@ -145,8 +144,7 @@ namespace MemeDuel
         }
         void ExitReview()
         {
-            var next=ChainStudyActive?chainStudyFrom:FromAlbum?Place.Library:Place.Archive;
-            chainStudy=null;
+            var next=FromAlbum?Place.Library:Place.Archive;
             playingReplay=false;isReview=false;runAt=exampleId=-1;
             stage.CancelScene();match=null;
             if(fromClipRoom)OpenClipRoom();else Change(next);
@@ -154,11 +152,6 @@ namespace MemeDuel
         void Step(int delta,bool keepGoing=false)
         {
             if(!isReview)return;
-            if(ChainStudyActive){
-                int choice=chainStudy.prefix.moves.Length;
-                if(delta>0&&Board.rev>=endStep)return;
-                if(delta<=0){endStep=choice;match.tape=chainStudy.prefix;}
-            }
             replayFrozen=false;
             if(!keepGoing)playingReplay=false;
             int mark=Mathf.Clamp(Board.rev+delta,clipStart,endStep);
@@ -249,12 +242,7 @@ namespace MemeDuel
             FinishMoveSave();
             var move=Board.actions[n];
             try{
-                var lesson=Training?Lesson():null;
-                int step=Board.rev;
-                var next=Engine.Play(step,n);
-                RecordPractice(lesson,move,step);
-                Observe(next,move);
-                if(lesson!=null&&Lesson()!=null)Hint();
+                Observe(Engine.Play(Board.rev,n),move);
             }
             catch(InvalidOperationException e){Tell(e.Message);GUIReset();}
         }
@@ -262,6 +250,7 @@ namespace MemeDuel
         {
             if(wait>0){wait-=dt;return;}
             if(moveSave!=null||StudyAdvance())return;
+            Coach();
             if(Training&&trainingNotice!=null){
                 if(saveIssue==null){Tell(trainingNotice,4.2f);arenaNotice=true;}
                 trainingNotice=null;
@@ -270,7 +259,7 @@ namespace MemeDuel
                 if(Board.rev>=endStep){
                     if(NextScene&&playingReplay){
                         float speed=rate;
-                        PlayClip(clipOrder[runAt+1],true);
+                        PlayClip(runAt+1,true);
                         rate=speed;
                     }else playingReplay=false;
                     return;

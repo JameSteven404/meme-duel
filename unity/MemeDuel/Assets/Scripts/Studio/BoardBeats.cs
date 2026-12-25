@@ -120,7 +120,7 @@ namespace MemeDuel
         {
             if(!reduced){
                 if(Shot.kind=="attack")Duration=Direct?(full?(deadly?1.91f:1.54f):.79f):full?(deadly?1.53f:1.12f):.63f;
-                else if(turnBanner)Duration=full?1.24f:.49f;
+                else if(turnBanner&&!dramatic)Duration=Mathf.Max(Duration,full?1.24f:.49f);
                 else if(phaseBanner&&!dramatic)Duration=Mathf.Max(Duration,full?.78f:.28f);
                 else if(replyLength>0&&!wasReply)Duration=.10f;
                 else if(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")Duration=full?.92f:.43f;
@@ -150,7 +150,7 @@ namespace MemeDuel
         }
         // Winning on the initial draw has no preceding command, including in LAN.
         // Use the adjudicated finish reason, never the number of cards in a hand.
-        public static bool Sealed(Board b)=>b!=null&&b.Over&&(uint)b.winner<2&&b.reason=="Đủ 6 mảnh Phong Ấn";
+        public static bool Sealed(Board b)=>b!=null&&b.Over&&(uint)b.winner<2&&b.reason is "Đủ 5 mảnh Phong Ấn" or "Đủ 6 mảnh Phong Ấn";
         public static string VictoryLabel(Board b)=>Sealed(b)?"Vũ Công Người Brazil   /   "+b.reason:b.reason;
         public void PlaySeal(Board b)
         {

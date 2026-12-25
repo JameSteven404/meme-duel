@@ -24,7 +24,6 @@ namespace MemeDuel
         bool showAllPrints;
         Overlay inspectParent;
         Zone pileZone;
-        string reasonHint;
         bool isHint;
         static Zone Source(Move m)
         {
@@ -78,55 +77,18 @@ namespace MemeDuel
             EndDragPayment();
             choosingTarget=paymentCommand=false;targetPage=0;
             selectedZone=Zone.None;selectedId=-2;selectedSide=0;selectedIndex=-1;
-            methods.Clear();moveGroup=paymentIndex=0;picked=-1;isHint=false;reasonHint=null;phaseMenu=null;
+            methods.Clear();moveGroup=paymentIndex=0;picked=-1;isHint=false;phaseMenu=null;
             inspectParent=Overlay.None;logPage=0;
         }
-        // Match the full, confirmed history. Immediately return to the ordinary public
-        // strategy assistant after a different starter, play, reply or opponent choice.
-        Moment Lesson()
-        {
-            if(!human||match==null)return null;
-            if(!Training&&(episode<0||tutorials?.clips==null||episode>=tutorials.clips.Length))return null;
-            var actual=match.tape;
-            if(actual?.moves==null)return null;
-            var lesson=Training?FindDrill(practice.clips[db.Preset(match.practice)],actual.seed):tutorials.clips[episode];
-            var expected=lesson?.tape;
-            if(expected?.moves==null||(!Training&&match.level!=lesson.level)||
-                Board.rev>=expected.moves.Length||actual.moves.Length!=Board.rev||
-                actual.version!=expected.version||expected.first!=actual.first||expected.seed!=actual.seed)return null;
-            for(int j=0;j<2;j++){
-                var a=actual.decks[j];var b=expected.decks[j];
-                if(a.id!=b.id||a.main.Length!=b.main.Length||a.extra.Length!=b.extra.Length)return null;
-                for(int k=0;k<a.main.Length;k++)if(a.main[k]!=b.main[k])return null;
-                for(int k=0;k<a.extra.Length;k++)if(a.extra[k]!=b.extra[k])return null;
-            }
-            for(int i=0;i<Board.rev;i++)if(!expected.moves[i].Equals(actual.moves[i]))return null;
-            return lesson;
-        }
-        void Hint(bool tutorial=false)
+        void Hint()
         {
             if(Fresh){if(human)Suggest();return;}
             if(!human||packet.hint<0)return;
-            var lesson=Lesson();
-            int n=lesson==null?packet.hint:Array.IndexOf(Board.actions,lesson.tape.moves[Board.rev]);
-            if(n<0)n=packet.hint;
-            if(tutorial && lesson==null){
-                int id=db.Id("MM-01");
-                for(int k=0;k<Board.actions.Length;k++){
-                    var a=Board.actions[k];
-                    if(a.verb=="summon"&&packet.source[k]==id&&!a.guard&&a.to==2){n=k;break;}
-                }
-            }
-            var act=Board.actions[n];
+            var act=Board.actions[packet.hint];
             var z=Source(act);
-            if(z==Zone.None){GUIReset();picked=n;}
-            else Select(z,0,act.from,n);
+            if(z==Zone.None){GUIReset();picked=packet.hint;}
+            else Select(z,0,act.from,packet.hint);
             isHint=true;
-            if(lesson!=null){
-                var tip=lesson.hints!=null&&Board.rev<lesson.hints.Length?lesson.hints[Board.rev]:null;
-                reasonHint=string.IsNullOrWhiteSpace(tip)?lesson.tip:tip;
-            }
-            else if(tutorial)reasonHint="Gọi Mèo “Hả?” ở ô sáng để kéo đồng đội từ tay rồi ghép Đồng bộ.";
         }
         void Select(Zone z,int side,int index,int specific=-1)
         {
@@ -175,7 +137,7 @@ namespace MemeDuel
         void SetMethod(int index,int preference=-1)
         {
             moveGroup=index;choosingTarget=false;targetPage=0;
-            if(preference<0){isHint=false;reasonHint=null;}
+            if(preference<0)isHint=false;
             var m=methods[moveGroup];
             if(m.payment.Count==0){
                 var map=new Dictionary<(ulong,int,int,int,bool),List<int>>();
@@ -203,7 +165,7 @@ namespace MemeDuel
         List<int> Targets()=>methods[moveGroup].payment[paymentIndex];
         void ChangeTarget(int action)
         {
-            if(picked!=action){isHint=false;reasonHint=null;}
+            if(picked!=action)isHint=false;
             picked=action;
         }
         int PaymentTarget(int i,int preference=-1)

@@ -72,13 +72,13 @@ namespace MemeDuel
             {
                 match=new MatchFile{tape=tape,home=tape.decks[0].name,away=tape.decks[1].name,
                     mine=saved.mine,rival=saved.rival};
-                probeName=title;clipStart=0;endStep=tape.moves.Length;
+                probeName=title;clipStart=0;endStep=tape.Length;
                 packet=Engine.Review(tape,rev);
                 stage.State(Board);
             }
             try{
                 playingReplay=profile.reduced=stage.reduced=false;
-                var chapter=tutorials.clips[0];
+                var chapter=OldClips("old-tutorials").clips[0];
                 Preview(chapter.tape,17,chapter.label);
                 yield return Frames(3);
                 // N in defence, R in attack, SR Link on the opposite side, UR Synchro.
@@ -95,30 +95,12 @@ namespace MemeDuel
                     Snap("finish-"+card+"-close");
                     ClosePopup();
                 }
-
-                var album=new AlbumExamples(db);
-                foreach(var code in new[]{"Q1","PK14"}){
-                    int id=db.Id(code),grade=code=="Q1"?2:1;
-                    var tape=album.Example(id,out int step);
-                    Preview(tape,step,db.Name(id));
-                    yield return Frames(3);
-                    // The owner knows the id even while the table must show a plain back.
-                    var set=stage.Find(Zone.Back,0,tape.moves[step].from);
-                    CheckFinish(set,id,grade,true);
-                    Snap("finish-"+code+"-set");
-                    Preview(tape,step+1,db.Name(id));
-                    yield return Frames(3);
-                    Verify(Array.Exists(Board.cues,c=>c.side==0&&c.id==id&&c.kind=="trap"),"trap revealed "+code);
-                    Verify(!set.occupied&&!set.face.enabled,"no residual face "+code);
-                    CheckFinish(stage.Find(Zone.Grave,0),id,grade);
-                    Snap("finish-"+code+"-revealed");
-                }
             }finally{
                 packet=previous;match=saved;probeName=label;wait=duration;clipStart=start;endStep=end;
                 playingReplay=play;profile.reduced=reduce;stage.reduced=quiet;
                 stage.State(Board);
             }
-            Debug.Log("FINISH • N R SR UR • hidden and revealed");
+            Debug.Log("FINISH • N R SR UR");
         }
     }
 }

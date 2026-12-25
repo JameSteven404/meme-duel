@@ -219,7 +219,7 @@ namespace MemeDuel
                 roomHomeSkin=mine?e.homeSkin:e.awaySkin;
                 roomAwaySkin=mine?e.awaySkin:e.homeSkin;
                 roomDeck=mine?home:away;
-                currentRoomRecipe=db.RoomDeck(roomDeck);
+                currentRoomRecipe=db.PlayDeck(roomDeck);
                 roomDeckLabels=RoomDeckLabels(mine,home,away);
                 roomInvite=roomIP=roomCode=null;inviteField="";roomPort=0;
                 episode=-1;playingReplay=false;runAt=exampleId=-1;toastEnd=0;

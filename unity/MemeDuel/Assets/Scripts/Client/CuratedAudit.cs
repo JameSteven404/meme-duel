@@ -65,8 +65,8 @@ namespace MemeDuel
             yield return Press("Chi tiết chủ lực");Snap("seal");
             Verify(overlay==Overlay.Inspect&&inspectId==db.Id("X1"),"seal cover");
             yield return Press("Gốc meme");Snap("origin-seal");
-            yield return Press("Mảnh X6");
-            Verify(detailPiece==db.Id("X6")&&inspectId==db.Id("X1")&&seeSource,"sixth fragment");
+            yield return Press("Mảnh X5");
+            Verify(detailPiece==db.Id("X5")&&inspectId==db.Id("X1")&&seeSource,"last fragment");
             yield return Press("Mảnh X1");
             Verify(seeSource&&db.Evidence(inspectId).meme=="Ricardo Milos"&&db.Evidence(inspectId).Page.EndsWith("#X1"),"original meme");
             yield return Press("Về chi tiết lá");
@@ -85,8 +85,8 @@ namespace MemeDuel
             yield return Press("VÀO TRẬN");
             Verify(page==Place.Arena&&match.tape.decks[0].id=="verified-phong-an"&&
                 match.tape.decks[1].id=="verified-dau-do"&&ActiveFile=="table","verified start");
-            EndDeal();Snap("match");Hint();Do(picked);
-            Verify(match.tape.moves.Length==1,"one legal play");
+            EndDeal();Snap("match");Answer(Engine.Hint());
+            Verify(Board.rev>0&&match.tape.Length==Board.rev,"one legal play");
             Home();yield return Drawn;
             var restored=ReadProfile();
             Verify(restored.custom?.name==custom.name&&profile.custom==custom,"preserve edited deck");
@@ -130,7 +130,8 @@ namespace MemeDuel
             PlayClip(0);playingReplay=false;
             var replay=match;
             OpenPile(0,Zone.Extra);yield return Drawn;
-            string missingName=db.Name(db.Id("BR-E6"));
+            int unproven=db.Id(Array.Find(replay.tape.decks[0].extra,c=>!prints.Matched(db.Id(c))));
+            string missingName=db.Name(unproven);
             bool Listed()=>controls.Exists(control=>control.label==missingName);
             Verify(!showAllPrints&&!Listed(),"initial extra deck sample");
             Snap("shelf-extra");
@@ -139,7 +140,7 @@ namespace MemeDuel
             Snap("shelf-stock");
             yield return Press(missingName);
             yield return Press("Gốc meme");
-            Verify(seeSource&&inspectId==db.Id("BR-E6"),"source disclosure");
+            Verify(seeSource&&inspectId==unproven,"source disclosure");
             yield return Press("Về chi tiết lá");
             yield return Press("Quay lại");
             Verify(overlay==Overlay.Pile&&Listed(),"preserve source filter after inspection");

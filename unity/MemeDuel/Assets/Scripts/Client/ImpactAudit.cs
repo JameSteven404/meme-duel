@@ -50,10 +50,7 @@ namespace MemeDuel
                 yield break;
             }
             profile.neon=true;profile.skin=0;profile.familiar=3;
-            yield return ShootClip(11);
-            yield return ShootClip(0);
-            yield return ShootClip(12);
-            yield return ShootClip(13);
+            foreach(string key in new[]{"fusion","duel","direct"})yield return ShootClip(Array.FindIndex(reel.clips,k=>k.key==key));
             profile.familiar=0;
             yield return RecordProbe("hit-heavy","Mướp đỡ đòn · 3.200 công");
             profile.familiar=2;

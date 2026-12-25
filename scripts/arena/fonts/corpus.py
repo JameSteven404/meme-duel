@@ -34,7 +34,7 @@ def inventory():
         raise ValueError("Unity scripts missing")
     files.extend(DATA / name for name in (
         "source.json", "art-inbox.json", "print-aliases.json",
-        "academy.json", "practice.json", "showcase.json", "tutorials.json",
+        "academy.json", "practice.json", "showcase.json",
         "presets.json", "rules.tsv", "strategy.tsv", "tags.json",
     ))
     for path in files:

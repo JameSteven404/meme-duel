@@ -55,7 +55,7 @@ Execute os testes pertinentes na raiz do repositório. Para trabalhar nas regras
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Os testes dos dados compartilhados e da versão web requerem Node.js 24 ou superior. Para os testes de imagens, `ffmpeg` e `ffprobe` também precisam estar no PATH.

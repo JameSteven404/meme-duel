@@ -198,20 +198,13 @@ namespace MemeDuel
         }
 
         int clipPage;
-        const int RecordingShelf=3;
-        // IDs are stable in replays, display order groups summons, portraits and combat.
-        static readonly int[] clipOrder={0,1,2,3,4,5,18, 9,10,11,15,16,17, 6,7,12,13,8,14};
-        static readonly int[] clipStartAt={0,7,13,19};
+        const int RecordingShelf=2;
+        // The clips stand in the order that samples.rs writes them: summons, then combat. The last one has its own frame.
+        static readonly int[] clipStartAt={0,7,13};
         int runAt=-1;
         static readonly string[] clipTitles={
-            "Dung hợp","Đồng bộ","Xyz","Nghi lễ","Link","Con lắc","Bốn mắt xích","Phản đòn từ tay","Phá Phong Ấn",
-            "Cú đáp hạng nặng","Treo mình trên mép","Mèo gật gù","Đối đầu","Đánh trực tiếp","Đòn quyết định",
-            "Mắt rưng rưng","Doge và Cheems","Buông tay","Hiến tế"
-        };
-        static readonly string[] clipCovers={
-            "BR-E4","MM-E1","CE1-SV-E1","PK5","AH-E2","DD3","BR-17","LK-02","X1",
-            "MM-E4","MM-E2","CE1-MM-E1","MM-03","CE1-MM-E1","LC1",
-            "TG-E3","Q16","DD23","BR-02"
+            "Dung hợp","Đồng bộ","Xyz","Nghi lễ","Link","Quái lớn","Hai quái một lúc",
+            "Chuỗi dài","Bẫy đúng lúc","Đối đầu","Đánh trực tiếp","Đòn quyết định","Lội ngược dòng"
         };
         void ArchiveArt(float x,float y,string code,Color tint)
         {
@@ -227,41 +220,39 @@ namespace MemeDuel
             Header("SÂN KHẤU TRIỆU HỒI");
             if(Button(R(976,32,256,48),stage.Selection==null?"Clip X1 của bạn":"Căn lại clip X1",null,true,17,true)){OpenClipRoom();return;}
             if(Tab(R(48,136,240,48),"Triệu hồi",clipPage==0))clipPage=0;
-            if(Tab(R(296,136,240,48),"Khoảnh khắc meme",clipPage==1))clipPage=1;
-            if(Tab(R(544,136,304,48),"Giao tranh và đáp trả",clipPage==2))clipPage=2;
-            if(Tab(R(856,136,240,48),"Ván đã chơi",clipPage==RecordingShelf)){clipPage=RecordingShelf;RefreshRecordings();}
+            if(Tab(R(296,136,304,48),"Giao tranh và đáp trả",clipPage==1))clipPage=1;
+            if(Tab(R(608,136,240,48),"Ván đã chơi",clipPage==RecordingShelf)){clipPage=RecordingShelf;RefreshRecordings();}
             if(clipPage==RecordingShelf){Right(R(1112,136,440,48),"Lưu trên máy này",17,Pale);Recordings();return;}
-            if(Button(R(1112,136,440,48),"Phát liên tục  ·  "+reel.clips.Length+" cảnh",Sun,true,18,true)){PlayClip(clipOrder[0],true);return;}
+            if(Button(R(1112,136,440,48),"Phát liên tục  ·  "+clipTitles.Length+" cảnh",Sun,true,18,true)){PlayClip(0,true);return;}
             const float wide=(1504-2*16)/3f;
             int first=clipStartAt[clipPage],end=clipStartAt[clipPage+1];
-            for(int k=first;k<end;k++){
-                int i=clipOrder[k];
+            for(int i=first;i<end;i++){
                 var e=reel.clips[i];
-                int j=k-first;
+                int j=i-first;
                 float x=Edge+(j%3)*(wide+16),y=200+j/3*184;
                 var rect=R(x,y,wide,168);
-                var color=i<6?StylesColor[i]:i==18?StylesColor[6]:i==6||i==12?Rose:i==7||i==13?Sky:i==8||i==14?Sun:Mint;
+                var color=i<5?StylesColor[i]:i%3==0?Rose:i%3==1?Sky:Sun;
                 bool hot=Hot(rect);
                 Border(rect,hot?Lit:Panel,hot?color:Thin,6,2);
-                ArchiveArt(x,y,clipCovers[i],color);
-                Text(R(x+168,y+24,232,32),(k+1).ToString("00"),25,color,Face.Number);
+                ArchiveArt(x,y,e.codes[0],color);
+                Text(R(x+168,y+24,232,32),(i+1).ToString("00"),25,color,Face.Number);
                 Text(R(x+168,y+60,wide-184,48),clipTitles[i],26,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,17);
                 Text(R(x+168,y+112,wide-184,32),e.label,16,Pale,Face.Bold,TextAnchor.MiddleLeft,false,12);
                 Chevron(new Vector2(x+wide-32,y+40),1,color);
                 if(Hit(rect,clipTitles[i])){PlayClip(i);return;}
             }
-            bool combat=clipPage==2;
+            bool combat=clipPage==1;
             if(clipPage==0){
                 var feature=R(Edge+wide+16,568,wide*2+16,168);
                 bool active=Hot(feature);
                 Border(feature,active?C(0x353050):C(0x201e3b),active?Sun:C(0x756441),14,2);
                 ArchiveArt(feature.x,feature.y,"X1",Sun);
                 float at=feature.x+168;
-                Text(R(at,592,472,32),"X1 – X6    /    ĐỦ SÁU MẢNH",17,Sun,Face.Bold);
+                Text(R(at,592,472,32),"X1 – X5    /    ĐỦ NĂM MẢNH",17,Sun,Face.Bold);
                 Text(R(at,628,472,48),"Vũ Công Người Brazil",29,Ivory,Face.Smash);
                 Text(R(at,676,480,48),profile.reduced?"Đang giảm chuyển động. Clip X1 sẽ không phát.":
-                    stage.ClipUnavailable?"Clip X1 không khả dụng. Dùng sáu lá trong kho.":
-                    stage.Selection==null?"Thắng ngay khi đủ sáu mảnh trên tay và ngửa trên sân.":"Đã chọn clip X1 trên máy cho lần chơi này.",
+                    stage.ClipUnavailable?"Clip X1 không khả dụng. Dùng năm lá trong kho.":
+                    stage.Selection==null?"Thắng ngay khi đủ năm mảnh trên tay.":"Đã chọn clip X1 trên máy cho lần chơi này.",
                     16,Pale,Face.Bold,TextAnchor.MiddleLeft,true,13);
                 var call=R(1256,628,272,48);
                 Border(call,active?C(0x2b3769):C(0x1b2447),active?Ivory:Thin,4,2);
@@ -270,26 +261,18 @@ namespace MemeDuel
                 if(Hit(feature,"Xem Phá Phong Ấn")){TrySealReplay();return;}
             }else{
                 Border(R(48,568,1504,168),Panel,Thin,13);
-                ArchiveArt(48,568,combat?"LK-02":"MM-E1",Mint);
-                Text(R(216,592,combat?600:832,48),combat?"Ai đáp trả sau sẽ xử lý trước":"Xem thêm trong mục Triệu hồi",25,Mint,Face.Smash);
-                Text(R(216,648,combat?600:808,56),combat?"Thử cả hai cách đáp trả cùng một lần gọi quái.":
-                    "Khi bạn thay ảnh, game sẽ dùng toàn bộ mặt lá đã chỉnh.",17,Pale,Face.Bold,TextAnchor.MiddleLeft,true,14);
-            }
-            if(combat){
-                if(Button(R(832,628,224,48),"Thử đáp trả",Mint,true,18)){StartChainStudy();return;}
+                ArchiveArt(48,568,"LK-02",Mint);
+                Text(R(216,592,600,48),"Ai đáp trả sau sẽ xử lý trước",25,Mint,Face.Smash);
+                Text(R(216,648,600,56),"Bài học về chuỗi cho bạn tự đáp trả ngay trên bàn đấu.",17,Pale,Face.Bold,TextAnchor.MiddleLeft,true,14);
+                if(Button(R(832,628,224,48),"Tập đáp trả",Mint,true,18)){
+                    LoadStudyBook();ChooseLesson(Array.FindIndex(book.lessons,l=>l.key=="chain"));Change(Place.Academy);return;
+                }
                 if(Button(R(1072,628,200,48),"Xem luật")){Pop(Overlay.Help);return;}
                 if(Button(R(1288,628,240,48),"Đấu tự do")){GoSetup(OpenVerified);return;}
-            }else if(clipPage==1){
-                if(Button(R(1072,628,200,48),"Hoàng Thượng")){PlayClip(1);return;}
-                if(Button(R(1288,628,240,48),"The Cat King")){PlayClip(10);return;}
             }
-            Text(R(Edge,768,712,40),clipPage==0?"7 cách triệu hồi":clipPage==1?prints.ClipCount+" lá có tranh chuyển động riêng":"Phát lại từ nước đi thật trong ván đấu",22,Mint,Face.Smash);
+            Text(R(Edge,768,712,40),combat?"Phát lại từ nước đi thật trong ván đấu":"Các cách triệu hồi",22,Mint,Face.Smash);
             Text(R(Edge,808,784,40),"Dùng phím mũi tên để xem từng nước. Phím cách để tạm dừng, Esc để bỏ qua.",17,Pale);
-            if(Button(R(848,Foot-64,288,64),clipPage==1?"Mở kho tranh 2D":"Xem kho bài")){
-                bool animated=clipPage==1;OpenLibrary(false);
-                if(animated)libraryRoom.AnimatedArt();
-                return;
-            }
+            if(Button(R(848,Foot-64,288,64),"Xem kho bài")){OpenLibrary(false);return;}
             if(Button(R(1152,Foot-64,400,64),"Xem ván gần nhất",null,Journal.Has("last"),21,true))PlayClip(reel.clips.Length);
         }
     }

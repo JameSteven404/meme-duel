@@ -46,7 +46,7 @@ Windows 실행 파일과 같은 폴더에 있는 **Doi-chieu-meme.html**을 열�
 
 ```sh
 cargo test --locked -p meme-duel-core
-cargo run --locked --release -p meme-duel-core --example album_lines -- --check
+cargo run --locked --release -p meme-duel-core --example samples -- --check
 ```
 
 ## Windows판 빌드하기

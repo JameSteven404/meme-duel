@@ -55,7 +55,7 @@
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 공유 데이터와 웹 검사는 Node.js 24 이상을 사용합니다. 이미지를 검사하려면 PATH에 `ffmpeg`, `ffprobe` 두 도구도 등록해야 합니다.

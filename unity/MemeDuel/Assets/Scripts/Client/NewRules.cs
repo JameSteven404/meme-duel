@@ -130,7 +130,7 @@ namespace MemeDuel
                     "draw"=>"draw","standby"=>"standby","main1"=>"main","main2"=>"encore","hand_limit"=>"discard",
                     "end" or "turn_end"=>"end",_=>"battle"},
                 reason=v.reason switch{
-                    "lp"=>"LP về 0","deck"=>"Hết bài để rút","win_card"=>"Thắng bằng hiệu ứng của lá","surrender"=>"Xin thua",
+                    "lp"=>"LP về 0","deck"=>"Hết bài để rút","win_card"=>"Đủ 5 mảnh Phong Ấn","surrender"=>"Xin thua",
                     "aborted"=>"Ván bị dừng",_=>""},
                 sides=new[]{Table(v.sides[0],false,pool),Table(v.sides[1],true,pool)},
                 chain=Array.ConvertAll(v.chain,l=>new ChainLink{side=l.seat,id=l.id,from=l.slot,to=-1,target=-1,verb=Way(l.id)}),
@@ -186,8 +186,6 @@ namespace MemeDuel
 
     internal static partial class Engine
     {
-        // Opens free matches with the new core. shortcut: a launch flag, until step 30 makes it the only core.
-        public static bool NewRules;
         static Library library;
         static int[] pool;
         static string[] kinds;

@@ -7,24 +7,12 @@ using static MemeDuel.Swatch;
 namespace MemeDuel
 {
     // A lesson fixes the opening draw. The player still submits an ordinary legal action
-    // on every step. Only a matching prefix can unlock the progress mark for a deck.
+    // on every step. Putting the goal on the field in the first turn unlocks the mark of that deck.
     internal sealed partial class DuelClient
     {
         bool Training=>!isReview&&episode<0&&!string.IsNullOrEmpty(match?.practice);
         int trainingPick;
         bool resumeTraining,olderTraining;
-        Highlights archivedPractice;
-        // The new lesson list is the only one offered to new players. Pull old
-        // instructions into memory only when resuming an older draw.
-        Moment FindDrill(Moment current,ulong seed)
-        {
-            if(current.tape.seed==seed)return current;
-            if(archivedPractice==null)
-                archivedPractice=JsonUtility.FromJson<Highlights>(Resources.Load<TextAsset>("GameArt/practice-archive").text);
-            foreach(var past in archivedPractice.clips)
-                if(past.key==current.key&&past.tape.seed==seed)return past;
-            return null;
-        }
         int[] practiceMatches;
         int trainingArt;
         int nextMatchedPractice;
@@ -41,8 +29,8 @@ namespace MemeDuel
             var done=new List<string>();
             for(int i=0;i<db.decks.Length;i++){
                 var line=practice.clips[i];
-                if(line.key!=db.decks[i].id||line.tape.version!=db.version||line.tape.first!=0||
-                    line.tape.decks[0].id!=line.key||line.hints.Length!=line.tape.moves.Length||
+                if(line.key!=db.decks[i].id||line.tape.version!=Tape.Current||line.tape.first!=0||
+                    line.tape.decks[0].id!=line.key||db.Id(line.goal)<0||
                     line.codes.Length<1||line.codes.Length>7||line.shown==null||line.shown.Length<line.codes.Length||
                     Array.Exists(line.shown,c=>db.Id(c)<0)||Array.Exists(line.codes,c=>Array.IndexOf(line.shown,c)<0))
                     throw new InvalidOperationException("Lỗi bài tập "+db.decks[i].name);
@@ -87,8 +75,8 @@ namespace MemeDuel
             var line=practice.clips[trainingPick];var t=line.tape;
             Sheet(R(176,40,1248,808),"TẬP MỞ MÀN    /    "+t.decks[0].name);
             Text(R(224,152,848,64),line.label,37,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,20);
-            Right(R(1064,152,312,64),(Learned(trainingPick)?"Đã tập    /    ":"")+t.moves.Length+" bước",21,Mint,Face.Bold);
-            Para(R(224,224,1144,72),line.tip,21,Pale,Face.Plain,16);
+            Right(R(1064,152,312,64),(Learned(trainingPick)?"Đã tập    /    ":"")+"Lượt đầu",21,Mint,Face.Bold);
+            Para(R(224,224,1144,72),GoalText(line),21,Pale,Face.Plain,16);
             float spacing=Mathf.Min(205,1158f/line.codes.Length);
             float width=Mathf.Min(166,spacing-14), height=width*Prints.FaceH/Prints.FaceW;
             for(int i=0;i<line.codes.Length;i++){
@@ -119,6 +107,7 @@ namespace MemeDuel
                 else StartPractice(trainingPick);
             }
         }
+        string GoalText(Moment line)=>"Đưa "+db.Name(db.Id(line.goal))+" ra sân ngay lượt đầu.";
 
         void StartPractice(int index)
         {
@@ -135,25 +124,31 @@ namespace MemeDuel
                 SaveProfile();
                 OpenMatch(head,false);
                 SaveGame();
-                if(Lesson()!=null)Hint();
                 BeginDeal();audioBus.Cue("start");
             }catch(Exception e){Tell("Không mở được bài tập. "+e.Message);}
         }
 
-        void RecordPractice(Moment line, Move move, int step)
+        Board coached;
+        // Between two films: hint every answer of the opening, and notice when the goal stands on the field.
+        void Coach()
         {
-            if(line==null)return;
-            if(!line.tape.moves[step].Equals(move)){
-                trainingNotice="Bạn đã đổi nước. Nhấn H để xem gợi ý theo thế trận mới.";
-                return;
+            if(!Training||!Fresh||match.openingCompleted||!canPlay||Carrying||coached==Board)return;
+            var line=practice.clips[db.Preset(match.practice)];
+            if(match.tape.seed!=line.tape.seed)return;
+            if(Board.turn>1){
+                // Say it once, in the match where the opening was missed.
+                if(coached!=null)trainingNotice="Qua lượt mở màn mà lá chính chưa ra sân. Mở Tạm dừng để đấu lại từ đầu.";
+                coached=null;return;
             }
-            if(step+1!=line.tape.moves.Length)return;
+            coached=Board;
+            int goal=db.Id(line.goal);
+            if(!Array.Exists(Board.sides[0].units,u=>u.id==goal&&!u.hidden)){Suggest();return;}
             match.openingCompleted=true;
             if(Array.IndexOf(profile.learned,line.key)<0){
-                var ids=new List<string>(profile.learned){line.key};
-                profile.learned=ids.ToArray();SaveProfile();
+                profile.learned=new List<string>(profile.learned){line.key}.ToArray();SaveProfile();
             }
-            trainingNotice="Đã tập xong "+line.label+". Bạn có thể đánh tiếp với máy.";
+            SaveGame();
+            trainingNotice="Đã tập xong bộ "+db.PlayDeck(db.Preset(line.key)).name+". Bạn có thể đánh tiếp với máy.";
         }
     }
 }

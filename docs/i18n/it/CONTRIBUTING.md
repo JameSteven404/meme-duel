@@ -55,7 +55,7 @@ Esegui le verifiche pertinenti dalla radice del repository. Per lavorare sulle r
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 I controlli sui dati condivisi e sulla versione web richiedono Node.js 24 o successivo. Per i test sulle immagini servono anche `ffmpeg` e `ffprobe` nel PATH.

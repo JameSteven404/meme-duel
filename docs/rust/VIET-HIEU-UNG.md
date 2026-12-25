@@ -24,9 +24,9 @@ Lấy **mã lá** làm điểm bắt đầu. Tìm `AH-02` trong [rules.tsv](../.
 
 ## Hai băng mẫu chạy được
 
-**Gọi Đồng bộ** · [Băng synchro](../../arena/data/showcase.json) dùng Mèo Meme gặp Ai Hỏi, seed 1488. MM-01 `Reveal + Pair` cấp 2 là Tuner. Gọi thường ở ô 1, xem hàng sau và rút 1 lá. `Pair` gọi MM-03 cấp 4 vào ô 0 ở thế thủ và bỏ qua `Highroll`. Còn 33 lá trong bộ chính. Nước `Fuse` dùng mặt nạ 3, tức hai ô 0 và 1, để gọi MM-E1 cấp 6. Sự kiện `extra` ghi đúng hai nguyên liệu ở `paid`.
+**Gọi Đồng bộ** · [Băng synchro](../../scripts/arena/fixtures/old-showcase.json) dùng Mèo Meme gặp Ai Hỏi, seed 1488. MM-01 `Reveal + Pair` cấp 2 là Tuner. Gọi thường ở ô 1, xem hàng sau và rút 1 lá. `Pair` gọi MM-03 cấp 4 vào ô 0 ở thế thủ và bỏ qua `Highroll`. Còn 33 lá trong bộ chính. Nước `Fuse` dùng mặt nạ 3, tức hai ô 0 và 1, để gọi MM-E1 cấp 6. Sự kiện `extra` ghi đúng hai nguyên liệu ở `paid`.
 
-**Đáp trả** · Trong **Xem triệu hồi → Bốn mắt xích**, [ván mẫu `chain`](../../arena/data/showcase.json) dùng Brainrot gặp Ai Hỏi với mã xáo 2178. Ở bước 15, ghế 0 còn 5.800 LP, ghế 1 còn 8.000 LP.
+**Đáp trả** · Trong **Xem triệu hồi → Bốn mắt xích**, [ván mẫu `chain`](../../scripts/arena/fixtures/old-showcase.json) dùng Brainrot gặp Ai Hỏi với mã xáo 2178. Ở bước 15, ghế 0 còn 5.800 LP, ghế 1 còn 8.000 LP.
 
 | Bước trước lệnh | Ghế | Nước đi |
 | ---: | ---: | --- |

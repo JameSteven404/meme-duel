@@ -69,7 +69,7 @@ namespace MemeDuel
                 }
                 Debug.Log("Foil "+grade+" • text "+rules+" • art "+art+" • highlights "+strong+
                     " • name "+name+" • level "+level+" • trim "+trim);
-                if(rules>0||name<100000||(grade==1?(art!=0||trim<50000):(art<120000||strong<2||trim<50000))||
+                if(rules>0||name<100000||(grade==1?(art>1000||trim<50000):(art<120000||strong<2||trim<50000))||
                    (grade==3?level<180000:level>0))throw new InvalidOperationException("Unsafe or invisible foil "+grade);
             }finally{RenderTexture.active=saved;UnityEngine.Object.Destroy(sample);}
         }

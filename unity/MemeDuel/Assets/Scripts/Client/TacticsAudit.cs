@@ -10,9 +10,11 @@ namespace MemeDuel
     {
         // Recreate a response window from legal moves. Even the two stress cases
         // with custom decks are ordinary tapes that Rust validates on resume.
+        // shortcut: these audits replay matches of the old core, until step 30 of LUAT-LOI-MOI.md deletes it with them.
+        Highlights OldClips(string file)=>JsonUtility.FromJson<Highlights>(File.ReadAllText(Path.Combine(Option("-duelCases"),file+".json")));
         IEnumerator Scenario(string home,string away,uint seed,int first,int turn,int level=1)
         {
-            var initial=Engine.Start(db,db.Preset(home),db.Preset(away),seed,first,null);
+            var initial=Engine.Start(db,db.Preset(home),db.Preset(away),seed,first,null,false);
             for(int i=0;i<turn;i++){
                 Verify(initial.state.rev==i&&!initial.state.Over,"scenario prefix "+i);
                 initial=initial.state.actor==0?Engine.Play(i,initial.hint):Engine.Bot(i,level);
@@ -67,7 +69,7 @@ namespace MemeDuel
         IEnumerator OpenTwoTributes()
         {
             yield return DragSetup("silverback",2);
-            var pair=Array.Find(reel.clips,c=>c.key=="silverback").tape.moves[2];
+            var pair=Array.Find(OldClips("old-showcase").clips,c=>c.key=="silverback").tape.moves[2];
             yield return ClickHand(pair.from+1);
             int action=Array.IndexOf(Board.actions,pair);
             Verify(action>=0&&pair.material==10,"two-tribute summon offered");
@@ -78,7 +80,7 @@ namespace MemeDuel
         {
             // The Hoyo opener first banishes from the grave, then sacrifices
             // exactly one of three named monsters while keeping the other two.
-            var opening=practice.clips[db.Preset("hoyo")].tape;
+            var opening=OldClips("old-practice").clips[db.Preset("hoyo")].tape;
             var tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(opening));
             Array.Resize(ref tape.moves,4);
             yield return InPosition(tape,1);
@@ -182,45 +184,6 @@ namespace MemeDuel
             try{yield return HitPoint(at,"double click");}
             finally{probeRepeat=false;}
         }
-        IEnumerator PaidReplyTest()
-        {
-            var guide=JsonUtility.FromJson<ChainStudy>(Resources.Load<TextAsset>("GameArt/chain-study").text);
-            var tape=guide.prefix;
-            yield return InPosition(tape,1);
-            var pass=controls.Find(c=>c.label=="Không đáp trả").rect;
-            yield return Press("Xem chuỗi");
-            var back=controls.Find(c=>c.label=="Về bàn đấu").rect;
-            var shared=back.center;
-            Verify(Board.chain.Length==3&&!back.Overlaps(pass),
-                "closing a three-link chain cannot land on the pass button");
-            yield return HitPoint(shared,"Về bàn đấu");
-            yield return RepeatedClick(shared);
-            Verify(overlay==Overlay.None&&Board.rev==tape.moves.Length&&Board.chain.Length==3&&
-                Array.Exists(Board.actions,a=>a.Equals(guide.counter)),"closing the chain twice cannot decline a reply");
-            int start=guide.start+1;
-            var deny=tape.moves[start];
-            Array.Resize(ref tape.moves,start);
-            yield return InPosition(tape,1);
-            int choice=activations.FindIndex(c=>Board.actions[c.action].Equals(deny));
-            Verify(ChainOpen&&choice>=0&&Board.sides[0].lp==8000,"Y U NO is available before replying");
-            string key="ready/"+choice;
-            var position=Control(key);
-            if(activations.Count>1)yield return Press(key);
-            int action=activations[choice].action;
-            Verify(reply==choice&&CommandPrice(action)=="Trả 600 LP"&&Board.sides[0].lp==8000,
-                "the price is visible before confirming Y U NO");
-            probeRepeat=true;
-            yield return DragEvent(CardPointer.Press,position);
-            probeRepeat=false;
-            Verify(carry==null&&reply==choice&&Board.rev==start&&Board.sides[0].lp==8000,
-                "the repeated click cannot spend LP");
-            G.Probe=noPointer;
-            yield return Drawn;
-            Snap("reply-price");
-            yield return Answer();
-            Verify(Board.rev==start+1&&match.tape.moves[start].Equals(deny)&&Board.sides[0].lp==7400,
-                "an explicit reply spends exactly 600 LP once");
-        }
         bool PassInTray=>controls.Exists(c=>c.label=="Không đáp trả"&&
             Drawer.Contains(c.rect.min)&&Drawer.Contains(c.rect.max));
         IEnumerator PeekLink(int number)
@@ -232,7 +195,7 @@ namespace MemeDuel
         }
         IEnumerator DirectTargetTest()
         {
-            var demo=Array.Find(reel.clips,c=>c.key=="direct");
+            var demo=Array.Find(OldClips("old-showcase").clips,c=>c.key=="direct");
             var tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(demo.tape));
             int n=demo.step;
             var hit=tape.moves[n];
@@ -370,7 +333,7 @@ namespace MemeDuel
                 if(Array.Exists(db.decks[i].main,code=>db.cards[db.Id(code)].skill==skill))strike.Add(i);
             for(int game=0;game<24+strike.Count*4;game++){
                 int away=game<24?(game*7+3)%db.decks.Length:strike[game%strike.Count];
-                var p=Engine.Start(db,game%db.decks.Length,away,(uint)(9100+game),game%2,null);
+                var p=Engine.Start(db,game%db.decks.Length,away,(uint)(9100+game),game%2,null,false);
                 for(int n=0;n<260&&!p.state.Over;n++){
                     var b=p.state;
                     if(b.actor==0){
@@ -411,10 +374,10 @@ namespace MemeDuel
             PassPromises();
             profile.reduced=false;profile.coach=true;
             yield return Scenario("meo","ai-hoi",105,0,0);
-            Hint(true);yield return Drawn;
-            Verify(isHint&&reasonHint!=null&&selectedId==db.Id("MM-01"),"coaching");
+            Hint();yield return Drawn;
+            Verify(isHint&&selectedId==db.Id("MM-01"),"coaching");
             yield return NextMethod();
-            Verify(!isHint&&reasonHint==null&&Board.actions[picked].guard,"stale advice removed");
+            Verify(!isHint&&Board.actions[picked].guard,"stale advice removed");
 
             yield return Scenario("cs","one-piece",11170,1,4);
             yield return ClickHand(5);
@@ -594,7 +557,6 @@ namespace MemeDuel
             yield return Answer();
             Verify(Board.rev==15,"commit reply");
 
-            yield return PaidReplyTest();
             yield return DirectTargetTest();
             yield return Fixture("direct");
             Verify(OpeningAction().Contains("trực tiếp"),"direct attack");

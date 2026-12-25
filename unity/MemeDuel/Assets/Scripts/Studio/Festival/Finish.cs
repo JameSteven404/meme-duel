@@ -10,6 +10,8 @@ namespace MemeDuel
         static readonly string[] marks={"X1","X2","X3","X4","X5","X6"};
         static readonly int[] gems={0xffec54,0x39ffb7,0x42caff,0xff8753,0xff548d,0xffcd21};
         readonly int[] sealIds=new int[6];
+        // Matches of the old rules needed a sixth piece.
+        int Pieces=>goalView.reason=="Đủ 6 mảnh Phong Ấn"?6:5;
         Material festival;
         SealSource selection;
         public SealSource Selection
@@ -68,7 +70,7 @@ namespace MemeDuel
             }
             Shock(t-8,Shake*1.26f,Vector3.forward);
         }
-        // The reveal is a property of the adjudicated win. Draw the same six
+        // The reveal is a property of the adjudicated win. Draw the same
         // public designs as the album. Never disclose hand order, hidden slots
         // or any of the winner's other cards, even during remote replays.
         void SealCards(float t,float fade,Color theme)
@@ -77,15 +79,15 @@ namespace MemeDuel
             float gather=Ease(2.02f,2.435f,t);
             float heading=(1-Ease(1.61f,1.95f,t))*fade;
             Mid(R(276,71,1048,50),"PHONG ẤN     /     "+(goalView.winner==0?"BÊN BẠN":"ĐỐI THỦ"),21,Alpha(theme,heading));
-            Mid(R(190,116,1220,89),"SÁU MẢNH HỢP NHẤT",62,Alpha(Ivory,heading),Face.Smash);
+            Mid(R(190,116,1220,89),Pieces==6?"SÁU MẢNH HỢP NHẤT":"NĂM MẢNH HỢP NHẤT",62,Alpha(Ivory,heading),Face.Smash);
             VisibleSeals=0;
-            for(int i=0;i<6;i++){
+            for(int i=0;i<Pieces;i++){
                 float age=t-i*.20f;
                 if(age<0)break;
-                float x=i-2.5f;
+                float x=i-.5f*(Pieces-1);
                 float toss=EaseOut(age/.47f);
                 float side=i%2==0?-1:1;
-                float orbit=Tau/6*(i-2.3f)+t*.52f+1.42f*gather;
+                float orbit=Tau/Pieces*(i-2.3f)+t*.52f+1.42f*gather;
                 var at=Vector2.Lerp(new Vector2(800+x*273,447+side*789),new Vector2(800+x*229,415+8*x*x),toss);
                 var flower=origin+new Vector2(Cos(orbit)*395,Sin(orbit)*252);
                 at=Vector2.Lerp(at,flower,curl);
@@ -101,7 +103,7 @@ namespace MemeDuel
                 Border(label,Alpha(Ink,tag),Alpha(C(gems[i]),tag),7);
                 Mid(label,marks[i],23,Alpha(C(gems[i]),tag),Face.Bold);
             }
-            Mid(R(326,739,948,51),"Đủ 6 mảnh khác nhau trên tay và trên sân ngửa",21,Alpha(Paper,heading));
+            Mid(R(326,739,948,51),Pieces==6?"Đủ 6 mảnh khác nhau trên tay và trên sân ngửa":"Đủ 5 mảnh khác nhau trên tay",21,Alpha(Paper,heading));
         }
         void SealName(float t,float fade)
         {
@@ -118,7 +120,7 @@ namespace MemeDuel
             Mid(Central(low+new Vector2(6,8),652,119),"NGƯỜI BRAZIL",82,Alpha(Ink,a),Face.Smash);
             Mid(Central(top,610,115),"VŨ CÔNG",95,Alpha(Ivory,a),Face.Smash);
             Mid(Central(low,652,119),"NGƯỜI BRAZIL",82,Alpha(Sun,a),Face.Smash);
-            for(int i=0;i<6;i++)Box(R(at.x-244+82*i,at.y+110,70,7),Alpha(C(gems[i]),a));
+            for(int i=0;i<Pieces;i++)Box(R(at.x-41*Pieces+2+82*i,at.y+110,70,7),Alpha(C(gems[i]),a));
             GUI.matrix=m;
         }
         // Only the rectangular prints move. If a local clip exists, fit the
@@ -138,9 +140,9 @@ namespace MemeDuel
             var film=footage?.Frame(t-clipStart,sound?.ReplaySpeed??1);
             if(!film||film.width<1||film.height<1)insert=0;
             float move=Ease(3.0f,3.57f,t)*(1-Ease(6.25f,7.25f,t));
-            for(int i=1;i<6;i++){
-                float u=i-3, beat=Throb(t,3.05f+.6f*i,3.24f+.6f*i,3.61f+.6f*i);
-                float angle=-1.5f+(i-1)*Tau/5+.236f*t;
+            for(int i=1;i<Pieces;i++){
+                float u=i-.5f*Pieces, beat=Throb(t,3.05f+.6f*i,3.24f+.6f*i,3.61f+.6f*i);
+                float angle=-1.5f+(i-1)*Tau/(Pieces-1)+.236f*t;
                 var side=focus+new Vector2(Cos(angle)*311,Sin(angle)*282)*assemble;
                 var row=new Vector2(383+111*u,650+6*u*u-beat*24);
                 var at=Vector2.Lerp(side,row,move);
@@ -197,7 +199,7 @@ namespace MemeDuel
             string verdict=goalView.winner==0?"BẠN THẮNG":"ĐỐI THỦ THẮNG";
             Mid(Central(at+Vector2.up*7,1238,164),verdict,109,Alpha(Ink,finish),Face.Smash,67);
             Mid(Central(at,1238,164),verdict,109,Alpha(Ivory,finish),Face.Smash,67);
-            Mid(Central(at+Vector2.up*116,973,61),"ĐỦ 6 MẢNH PHONG ẤN",29,Alpha(theme,finish),Face.Bold);
+            Mid(Central(at+Vector2.up*116,973,61),Pieces==6?"ĐỦ 6 MẢNH PHONG ẤN":"ĐỦ 5 MẢNH PHONG ẤN",29,Alpha(theme,finish),Face.Bold);
         }
     }
 }

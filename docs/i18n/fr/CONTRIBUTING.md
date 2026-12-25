@@ -55,7 +55,7 @@ Lancez les vérifications pertinentes depuis la racine du dépôt. Pour travaill
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Les vérifications des données partagées et de la version web nécessitent Node.js 24 ou une version ultérieure. Pour les tests d’images, `ffmpeg` et `ffprobe` doivent également être accessibles via `PATH`.

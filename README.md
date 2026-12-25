@@ -57,7 +57,7 @@ Chỉ cần Rust ổn định và Cargo. Lệnh này dùng bộ dữ liệu tron
 
 ```sh
 cargo test --locked -p meme-duel-core
-cargo run --locked --release -p meme-duel-core --example album_lines -- --check
+cargo run --locked --release -p meme-duel-core --example samples -- --check
 ```
 
 ## Dựng bản Windows
@@ -79,7 +79,7 @@ Nếu Unity nằm ngoài thư mục Hub mặc định, truyền `-Unity 'đườ
 |---|---|
 | Lượt, chi phí, chuỗi, kết quả và thông tin ẩn | [Luật Rust](arena/core/src/) · [Các hiệu ứng](arena/core/src/skills.rs) · [Góc nhìn](arena/core/src/view.rs) |
 | Loại, vai trò, chỉ số và bộ mẫu | [Quy tắc từng mã](arena/data/rules.tsv) · [Bộ mẫu](arena/data/presets.json) · [Lối chơi](arena/data/strategy.tsv) |
-| Đối thủ và hướng dẫn | [Máy chọn nước](docs/rust/BOT.md) · [Gợi ý tám tập](docs/rust/GOI-Y-CHUONG.md) |
+| Đối thủ và hướng dẫn | [Máy chọn nước](docs/rust/BOT.md) |
 | Giao diện, chuyển động và âm thanh | [Unity](unity/MemeDuel/Assets/Scripts/) · [Nguồn Blender](arena/blender/) · [Nhận diện](arena/brand/) |
 | Bản Windows, đồng bộ và tốc độ | [Kiểm thử](docs/rust/QA.md) · [Đo kho](docs/rust/HIEU-NANG-KHO.md) · [Công cụ](docs/rust/REFRAME-TOI-UU.md) · [Chơi khác mạng](docs/rust/CHOI-VOI-BAN.md) |
 | Ảnh, mẫu in và ghi công | [Kiểm nguồn](scripts/images/README.md) · [Khung lá](arena/print/) · [Ghi công](docs/rust/credit/Ghi-cong.md) |

@@ -130,7 +130,6 @@ namespace MemeDuel
         {
             int go=NextPhase(),end=Verb("end");
             bool both=go>=0&&end>=0;
-            if(PhaseHint&&!string.IsNullOrEmpty(reasonHint))Reason(R(both?781:798,606,540,50),reasonHint);
             int rows=go>=0?CaptionLines(VerbLabel(go),134):1;
             if(end>=0)rows=Math.Max(rows,CaptionLines(VerbLabel(end),134));
             if(go>=0&&PhaseWay(new Vector2(both?971:1068,512),go,rows)){phaseMenu=null;Do(go);return;}
@@ -269,9 +268,9 @@ namespace MemeDuel
             int shown=At(card.zone,0,card.index);
             if(shown<0)return false;
             // A reply that aims by itself says at whom. Otherwise the card's own words follow its name.
-            string why=advised&&!string.IsNullOrEmpty(reasonHint)?reasonHint:CommandNote(card.action);
+            string why=CommandNote(card.action);
             bool aims=why.StartsWith("→",StringComparison.Ordinal);
-            if(!aims&&!advised)why=db.cards[shown].text;
+            if(!aims)why=db.cards[shown].text;
             // The words stand right of the faces, or under them when the row is full.
             float at=several?576+76*Math.Min(row,activations.Count-first)+8:696,room=1144-at;
             if(room<150)Text(R(576,812,104,56),db.Name(shown),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);

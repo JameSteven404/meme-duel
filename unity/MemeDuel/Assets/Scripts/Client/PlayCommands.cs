@@ -277,9 +277,6 @@ namespace MemeDuel
             if(box.x==ListLeft){CommandList(box,FirstCommand,count,reveal);return;}
             bool paged=!CardHint&&methods.Count>CommandsPerPage;
             float step=(box.width-(paged?52:0))/count;
-            if(CardHint&&!string.IsNullOrEmpty(reasonHint)){
-                Reason(ReasonArea(box),reasonHint);
-            }
             if(paged){
                 int pages=(methods.Count+CommandsPerPage-1)/CommandsPerPage,current=FirstCommand/CommandsPerPage;
                 var more=R(box.xMax-46,box.y+17,46,46);

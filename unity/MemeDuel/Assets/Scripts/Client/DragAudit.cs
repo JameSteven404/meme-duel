@@ -17,7 +17,7 @@ namespace MemeDuel
         }
         IEnumerator DragSetup(string key,int rev)
         {
-            var original=Array.Find(reel.clips,t=>t.key==key)??Array.Find(tutorials.clips,t=>t.key==key);
+            var original=Array.Find(OldClips("old-showcase").clips,t=>t.key==key)??Array.Find(OldClips("old-tutorials").clips,t=>t.key==key);
             var copy=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(original.tape));
             Array.Resize(ref copy.moves,rev);
             Probe=noPointer;
@@ -225,7 +225,6 @@ namespace MemeDuel
             yield return DragEvent(CardPointer.Release,dst);
             Verify(Board.rev==21&&stage.Direct&&stage.Striking,"hit companion by gesture");
             yield return SpellDropTest();
-            yield return ConfirmOwnCardTest();
             yield return Scenario("brainrot","ai-hoi",2466,1,5);
             Verify(Board.sides[0].hand[1]==db.Id("BR-15"),"second card is the fusion spell");
             for(int extra=5;extra<=6;extra++){
@@ -264,29 +263,6 @@ namespace MemeDuel
                 Verify(!stage.HasPreview(shared)&&pendingDrop==null&&Board.rev==5,"no cost for a shared slot preview");
             }
             Debug.Log("Drag checks • click, release, cancel, guard, summon, special, payment, spell, attack, direct, guided");
-        }
-        IEnumerator ConfirmOwnCardTest()
-        {
-            var cases=new AlbumExamples(db);
-            foreach(var code in new[]{"CS12","MN10"}){
-                var tape=cases.Example(db.Id(code),out int step);
-                var move=tape.moves[step];
-                Array.Resize(ref tape.moves,step);
-                yield return InPosition(tape,1);
-                int action=Array.IndexOf(Board.actions,move);
-                Verify(action>=0&&(Aim(action)==Target.Hand||DestroysAlly(action)),"own card at risk "+code);
-                var from=CardPoint(move.from);
-                var to=DropBounds(action).center;
-                yield return ShowDrag(from,to);
-                Verify(Offered("cast")==action&&Board.rev==step,"dropping alone cannot spend "+code);
-                Snap("confirm-"+code);
-                yield return DragEvent(CardPointer.Cancel,to);
-                Probe=noPointer;yield return Drawn;
-                Verify(pendingDrop==null&&Board.rev==step,"cancel with no payment "+code);
-                yield return ShowDrag(from,to);
-                yield return ConfirmDrop("cast");
-                Verify(Board.rev==step+1&&match.tape.moves[step].Equals(move),"only the confirmed target "+code);
-            }
         }
         IEnumerator SpellDropTest()
         {

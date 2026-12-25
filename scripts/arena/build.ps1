@@ -79,9 +79,8 @@ try {
     if (!$SkipRust) {
         cargo build --workspace --locked --release
         Assert-DuelSuccess 'Rust'
-        # A retired print may still appear in the lead-in to someone else's example.
-        cargo run --release --locked -p meme-duel-core --example album_lines -- --check
-        Assert-DuelSuccess 'Album (regenerate with cargo run --release --locked -p meme-duel-core --example album_lines)'
+        cargo run --release --locked -p meme-duel-core --example samples -- --check
+        Assert-DuelSuccess 'Sample duels (regenerate with cargo run --release --locked -p meme-duel-core --example samples)'
     }
     $lab=Join-Path $target 'release\meme-lab.exe'
     Copy-DuelFile (Join-Path $target 'release\meme_duel_core.dll') (Join-Path $plugin 'meme_duel_core.dll')
@@ -106,12 +105,9 @@ try {
     Assert-DuelSuccess 'Foil masks'
     node scripts/arena/languages.mjs --unity
     Assert-DuelSuccess 'Game languages'
-    Copy-DuelFile (Join-Path $root 'arena\data\practice-archive.json') (Join-Path $art 'practice-archive.json')
     Copy-DuelFile (Join-Path $root 'arena\data\practice.json') (Join-Path $art 'practice.json')
     Copy-DuelFile (Join-Path $root 'arena\data\album-lines.json') (Join-Path $art 'album-lines.json')
     Copy-DuelFile (Join-Path $root 'arena\data\search.txt') (Join-Path $art 'search.txt')
-    Copy-DuelFile (Join-Path $root 'arena\data\chain-study.json') (Join-Path $art 'chain-study.json')
-    Copy-DuelFile (Join-Path $root 'arena\data\tutorials.json') (Join-Path $art 'tutorials.json')
     Copy-DuelFile (Join-Path $root 'arena\data\showcase.json') (Join-Path $art 'showcase.json')
     foreach ($item in (Get-ChildItem -File -Path 'arena\assets\*.png','arena\assets\fonts\*.ttf')) {
         Copy-DuelFile $item.FullName (Join-Path $art $item.Name)

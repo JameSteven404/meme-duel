@@ -55,7 +55,7 @@ Führe die passenden Prüfungen im Stammverzeichnis des Repositorys aus. Für di
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Für die Prüfung der gemeinsamen Daten und der Webversion brauchst du Node.js ab Version 24. Für die Bildtests müssen außerdem `ffmpeg` und `ffprobe` über `PATH` erreichbar sein.

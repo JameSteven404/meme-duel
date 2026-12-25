@@ -48,7 +48,7 @@ Khi thử mục **Hướng dẫn chơi** với người mới, hãy phân biệt
 | Triều Đình | Mèo Thỉnh Kinh (PT4) là Tuner cấp 3. Ghép với Usagi (CW4) cấp 3 cũng gọi được MM-E1. |
 | Hội Anh Em | AE-10 và AE-05 đều cấp 3. Để gọi AE-E2 bằng Xyz, chồng hai quái cùng cấp thành quái hạng 3. |
 
-**Thử sang ván thật.** Trong bài Mèo Meme, MM-01 là lá thứ ba trên tay. Ở [chương 1](GOI-Y-CHUONG.md), đó là lá thứ sáu. Hãy để người chơi tự tìm theo tên. Sau khi gọi MM-E1, bài tập dùng Mèo Chất Lỏng, còn chương 1 dùng Hộp Các-tông cấp khiên. Mời họ giải thích lựa chọn tiếp theo bằng những lá đang có rồi thử đấu tự do với máy **Tập sự**.
+**Thử sang ván thật.** Trong bài Mèo Meme, MM-01 là lá thứ ba trên tay. Ở chương 1, đó là lá thứ sáu. Hãy để người chơi tự tìm theo tên. Sau khi gọi MM-E1, bài tập dùng Mèo Chất Lỏng, còn chương 1 dùng Hộp Các-tông cấp khiên. Mời họ giải thích lựa chọn tiếp theo bằng những lá đang có rồi thử đấu tự do với máy **Tập sự**.
 
 ## Hai lĩnh vực có thể học theo
 

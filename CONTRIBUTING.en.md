@@ -71,7 +71,7 @@ Run the relevant checks from the repository root. Stable Rust and Cargo are enou
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Shared data and web checks use Node.js 24 or newer. The image tests also require `ffmpeg` and `ffprobe` on PATH.

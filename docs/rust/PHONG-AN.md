@@ -77,4 +77,4 @@ cargo run --locked --release -p meme-duel-core --example seal_match -- 192 73386
 cargo run --locked --release -p meme-duel-core --example seal_match -- 192 733869299 3 1 3 --novice-set
 ```
 
-Các [kiểm thử Rust](../../arena/core/src/tests.rs) bao gồm trường hợp thắng từ lần rút mở màn ở cả hai ghế, đủ sáu trước khi giảm tay, bẫy bị chặn hoặc kích hoạt thành công, cạn bộ ở lần rút thứ hai và Fainting Goats bị phá giúp thắng trong lượt đối thủ. Bản ghi vẫn dùng `RULESET = 2`. [Chương 8](GOI-Y-CHUONG.md) giữ seed 543 và đổi đoạn cuối để khớp lựa chọn của máy với bộ mẫu mới.
+Các [kiểm thử Rust](../../arena/core/src/tests.rs) bao gồm trường hợp thắng từ lần rút mở màn ở cả hai ghế, đủ sáu trước khi giảm tay, bẫy bị chặn hoặc kích hoạt thành công, cạn bộ ở lần rút thứ hai và Fainting Goats bị phá giúp thắng trong lượt đối thủ. Bản ghi vẫn dùng `RULESET = 2`.

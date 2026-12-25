@@ -84,9 +84,9 @@ namespace MemeDuel
             if(v==null||v!=clipDraft)return;
             bool busy=picking||v.Probing;
             bool loaded=v.Ready,playing=v.Playing;
-            string state=stage.ClipUnavailable?"Clip không khả dụng · Dùng sáu lá":
+            string state=stage.ClipUnavailable?"Clip không khả dụng · Dùng năm lá":
                 stage.Selection!=null?"Đã chọn mốc "+ClockLabel(stage.Selection.Cue()/1000.0):
-                stage.PrintsOnly?"Đang dùng sáu lá":"Chỉ trên máy này";
+                stage.PrintsOnly?"Đang dùng năm lá":"Chỉ trên máy này";
             Right(R(784,32,432,48),state,17,stage.ClipUnavailable?Sun:Mint);
             var canvas=ClipCanvas;
             Border(canvas,C(0x060d24),Thin,13);
@@ -97,9 +97,9 @@ namespace MemeDuel
                 if(!busy&&v.Stable&&Hit(canvas,"Phát hoặc dừng",true))v.Toggle();
             }else{
                 bool privateArt=false;
-                for(int i=0;i<6;i++){
+                for(int i=0;i<5;i++){
                     int id=MemeSource.FragmentId(db,i);
-                    float u=i-2.5f;
+                    float u=i-2;
                     var rect=R(533+134*u-83,224+u*u*10,166,267);
                     var save=GUI.matrix;
                     G.Rotate(7*u,rect.center);
@@ -108,22 +108,22 @@ namespace MemeDuel
                     privateArt|=prints.PrivateArt(id);
                     GUI.matrix=save;
                 }
-                Mid(R(104,560,864,56),busy?"Đang mở clip…":"Sáu mảnh của Kẻ Nhảy Múa",29,Ivory,Face.Smash);
+                Mid(R(104,560,864,56),busy?"Đang mở clip…":"Năm mảnh của Kẻ Nhảy Múa",29,Ivory,Face.Smash);
                 Mid(R(96,608,880,40),privateArt?"Có ảnh riêng. Vào Gốc meme để xem bản đi kèm.":"Chọn MP4 để xem và căn nhịp cú đánh.",19,privateArt?Sun:Pale);
             }
             if(loaded)ClipRuler(v,busy);
             else{
                 Border(R(48,704,968,144),Panel,Thin,12);
                 Text(R(80,728,904,40),"Cảnh Phá Phong Ấn",25,Sun,Face.Smash);
-                Para(R(80,776,872,64),"Sáu lá tụ lại trước. Khi có clip, đoạn phim xuất hiện ở giữa, rồi đến đòn kết thúc ở giây thứ 8. Bạn có thể thử ngay với sáu lá trong kho.",17,Pale,Face.Bold);
+                Para(R(80,776,872,64),"Năm lá tụ lại trước. Khi có clip, đoạn phim xuất hiện ở giữa, rồi đến đòn kết thúc ở giây thứ 8. Bạn có thể thử ngay với năm lá trong kho.",17,Pale,Face.Bold);
             }
             Border(R(1040,144,512,704),Panel,Thin,14);
             Racing(1075,177,15,Sun);
-            Text(R(1120,160,392,48),"PHONG ẤN    /    X1 – X6",16,Sun,Face.Bold);
+            Text(R(1120,160,392,48),"PHONG ẤN    /    X1 – X5",16,Sun,Face.Bold);
             Text(R(1072,208,456,56),"Vũ Công Người Brazil",30,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,20);
             Para(R(1072,272,440,72),loaded?
                 "Dừng đúng lúc ra đòn. Dùng hai phím mũi tên để chỉnh từng khung hình.":
-                "Chọn clip gốc có đúng nhân vật trên lá X1. Sáu ảnh bài vẫn được giữ nguyên.",18,Pale,Face.Plain,16);
+                "Chọn clip gốc có đúng nhân vật trên lá X1. Năm ảnh bài vẫn được giữ nguyên.",18,Pale,Face.Plain,16);
             if(Button(R(1072,352,208,48),loaded?"Đổi MP4":"Chọn MP4",loaded?(Color?)null:Mint,!busy,19)){
                 v.Pause();StartCoroutine(PickClip());
             }
@@ -143,7 +143,7 @@ namespace MemeDuel
                 Para(R(1072,544,448,56),info,17,early?Sun:Pale,Face.Plain,15);
             }else{
                 Text(R(1072,496,448,32),"Bạn có thể thử với bản in",19,Ivory,Face.Bold);
-                Para(R(1072,536,448,64),"Bỏ qua bước chọn clip để xem cả sáu mảnh trong một ván đã đấu.",17,Pale);
+                Para(R(1072,536,448,64),"Bỏ qua bước chọn clip để xem cả năm mảnh trong một ván đã đấu.",17,Pale);
             }
             if(stage.Selection!=null&&!loaded&&!busy){
                 string reopen=stage.ClipUnavailable?"Thử lại clip đã chọn":"Mở lại clip đang dùng";
@@ -157,7 +157,7 @@ namespace MemeDuel
                 if(profile.reduced){Pop(Overlay.Options);return;}
                 TrySealReplay();return;
             }
-            if(Button(R(1072,688,448,48),loaded||stage.Selection!=null?"Chỉ dùng sáu lá":clipFromLibrary?"Về gốc meme":"Về sân khấu",null,!busy,16)){
+            if(Button(R(1072,688,448,48),loaded||stage.Selection!=null?"Chỉ dùng năm lá":clipFromLibrary?"Về gốc meme":"Về sân khấu",null,!busy,16)){
                 if(loaded||stage.Selection!=null){
                     stage.Selection=null;stage.PrintsOnly=true;
                     CloseClipRoom();OpenClipRoom();

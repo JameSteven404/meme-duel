@@ -115,22 +115,24 @@ export function convert(r){
 const gone=new Set(source.cards.filter(c=>c.scale>0||c.code==='X6').map(c=>c.id));
 const rows=old.filter(r=>!gone.has(r.id)).map(convert);
 const fusers=new Set(rows.filter(r=>JSON.stringify(r.fx??[]).includes('"fuse"')).map(r=>r.code));
-/** Bộ dựng sẵn: bỏ lá Pendulum, bù bằng lá cùng hệ rồi tới lá trung lập cho đủ 40. */
-function deck(d){
+const review=JSON.parse(read('data/meme-review.json'));
+const clear=c=>review[c.code]?.status==='confirmed'&&review[c.code].art==='match';
+/** Bộ dựng sẵn: bỏ lá Pendulum, bù bằng lá cùng hệ rồi tới lá trung lập cho đủ 40. Bộ "đủ ảnh" chỉ bù bằng lá đã khớp ảnh. */
+function deck(d,fits=()=>true){
   const main=d.main.filter(id=>!gone.has(id));
   // Không có phép Dung hợp thì quái Dung hợp nằm chết trong bộ phụ.
   const fuses=main.some(id=>fusers.has(cards.get(id).code));
   const extra=d.extra.filter(id=>!gone.has(id)&&(fuses||cards.get(id).style!=='fusion'));
   const count=id=>main.filter(x=>x===id).length;
   const family=cards.get(main[0]).family;
-  const own=source.cards.filter(c=>rows.some(r=>r.code===c.code)&&!['fusion','synchro','xyz','link','ritual'].includes(c.style)&&(c.kind!=='monster'||rows.find(r=>r.code===c.code).level<=4));
+  const own=source.cards.filter(c=>fits(c)&&rows.some(r=>r.code===c.code)&&!['fusion','synchro','xyz','link','ritual'].includes(c.style)&&(c.kind!=='monster'||rows.find(r=>r.code===c.code).level<=4));
   const spare=[...own.filter(c=>c.family===family),...own.filter(c=>c.family==='trung-lap')];
   for(const c of spare)while(main.length<40&&count(c.id)<Math.min(3,c.limit))main.push(c.id);
   return {id:d.id,name:d.name,main:main.map(id=>cards.get(id).code),extra:extra.map(id=>cards.get(id).code)};
 }
 const known=JSON.parse(read('data/presets.json')).decks;
 const best=JSON.parse(read('data/curated.json')).map(x=>x.deck);
-const decks=[...known,...best].map(deck);
+const decks=[...known.map(d=>deck(d)),...best.map(d=>deck(d,clear))];
 const files={'data/effects.jsonl':rows.map(r=>JSON.stringify(r)).join('\n')+'\n','data/decks.json':JSON.stringify(decks).replaceAll('},{','},\n{')+'\n'};
 if(process.argv.includes('--check')){
   for(const [p,text] of Object.entries(files))if(!existsSync(at(p))||read(p).replaceAll('\r\n','\n')!==text){console.error(`Error: ${p} đã cũ, chạy node scripts/arena/effects.mjs`);process.exitCode=1;}

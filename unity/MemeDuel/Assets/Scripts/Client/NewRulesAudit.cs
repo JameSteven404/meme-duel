@@ -11,7 +11,6 @@ namespace MemeDuel
         // Every kind of question is photographed the first time it comes in each shape.
         IEnumerator NewRulesTest()
         {
-            Engine.NewRules=true;
             var seen=new Dictionary<string,int>();
             var pressed=new Dictionary<string,int>();
             int matches=0,answers=0,undone=0,runs=int.TryParse(Option("-rounds"),out int asked)?Mathf.Max(1,asked):1;

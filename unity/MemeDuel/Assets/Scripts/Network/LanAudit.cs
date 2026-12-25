@@ -595,10 +595,7 @@ namespace MemeDuel
             profile.neon=false;profile.skin=profile.familiar=0;
             profile.shortEffects=true;profile.reduced=true;
             // A real local game and its replay must survive hosting and joining.
-            // shortcut: matches by the new rules are not saved until step 28, so this one is by the old ones.
-            bool fresh=Engine.NewRules;Engine.NewRules=false;
-            seedForTest=3419;StartGame(-1,true);EndDeal();Hint();Do(picked);Home();
-            Engine.NewRules=fresh;
+            seedForTest=3419;StartGame(-1,true);EndDeal();Answer(Engine.Hint());FinishMoveSave();Home();
             var file=Journal.PathOf("table");
             string saved=File.ReadAllText(file),live=Engine.Save();
             yield return Drawn;
@@ -626,7 +623,7 @@ namespace MemeDuel
                 yield return Press(FullArtLabel);
                 yield return Press("Chọn "+(host?"Phong Ấn":"Đấu Đồ"));
                 yield return Press("Xem từng lá");
-                Verify(overlay==Overlay.Roster&&roster==db.RoomDeck(roomDeck),"room roster");
+                Verify(overlay==Overlay.Roster&&roster==db.PlayDeck(roomDeck),"room roster");
                 Snap("lineup");yield return Press("Quay lại");
                 yield return Press(StockLabel);
                 Verify(roomDeck==profile.home,"stock choice survived");
@@ -765,7 +762,7 @@ namespace MemeDuel
                 CheckFirstRoomHistory();
                 Pop(Overlay.Pause);yield return Drawn;
                 yield return Press("Xem bộ của bạn");
-                Verify(overlay==Overlay.Roster&&roster==db.RoomDeck(openedWith)&&members.Count>0,"local starting list for this seat");
+                Verify(overlay==Overlay.Roster&&roster==db.PlayDeck(openedWith)&&members.Count>0,"local starting list for this seat");
                 Snap("room-starting-list");
                 yield return Press("Quay lại");
                 Verify(overlay==Overlay.Pause,"return from starting list to room");
@@ -855,7 +852,7 @@ namespace MemeDuel
                 // In the curated run both seats stay with reviewed artwork.
                 if(!full&&!host)yield return Press("Sang "+FullArtLabel);
                 int nextPick=roomDeck;
-                Verify(StartingList==db.RoomDeck(openedWith),"changing a vote keeps the finished round deck");
+                Verify(StartingList==db.PlayDeck(openedWith),"changing a vote keeps the finished round deck");
                 Verify(db.IsCurated(nextPick)==(full||!host),"rematch group before voting");
                 // Host votes first. The guest votes without reading that vote,
                 // then receives the opponent's ready frame ahead of its own.
@@ -882,7 +879,7 @@ namespace MemeDuel
                 yield return NetworkWait(()=>roomRound==2,"rematch");
                 if(dealing)EndDeal();
                 Verify(match.first==(host?1:0)&&Board.rev==0&&roomDeck==nextPick,"swap and use submitted deck");
-                Verify(StartingList==db.RoomDeck(nextPick),"starting list follows the new round");
+                Verify(StartingList==db.PlayDeck(nextPick),"starting list follows the new round");
                 Verify(!orderSent&&!ResultKnown&&!ReceiptMissing,"clear previous outcome");
                 Verify(ExpectedStyles(),"rematch keeps both fields and companions");
                 yield return NetworkWait(()=>!dealing&&!stage.Busy,"ready after deal");

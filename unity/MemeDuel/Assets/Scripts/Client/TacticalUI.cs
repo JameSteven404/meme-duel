@@ -49,14 +49,13 @@ namespace MemeDuel
         // Right of the deck. It keeps its place over a chain, a strike and a summon.
         static readonly Rect ReplayBar=R(1376,764,208,120);
         bool ReplayDone=>Board.rev>=endStep&&!stage.Busy&&!waitingForSeal;
-        bool StudyChoice=>ChainStudyActive&&Board.rev>=chainStudy.prefix.moves.Length&&!stage.Busy;
         // The words about a replay stand on the free ground left of the table, above the companion.
         // Above the own companion's head, as wide as the card reader.
         static readonly Rect ReplaySide=R(16,88,228,308);
         bool ReplayWon=>ReplayDone&&Board.Over;
-        bool ReplayNote=>FromAlbum||StudyChoice||ReplayWon;
-        string ReplayName=>(runAt>=0?runAt+1+" / "+clipOrder.Length+"  •  ":"")+DuelLanguage.Display(
-            ChainStudyActive?"Cùng tình huống, hai kết quả":FromAlbum?db.Name(exampleId):archivePick<reel.clips.Length?reel.clips[archivePick].label:probeName??"Ván gần nhất");
+        bool ReplayNote=>FromAlbum||ReplayWon;
+        string ReplayName=>(runAt>=0?runAt+1+" / "+clipTitles.Length+"  •  ":"")+DuelLanguage.Display(
+            FromAlbum?db.Name(exampleId):archivePick<reel.clips.Length?reel.clips[archivePick].label:probeName??"Ván gần nhất");
         bool ReplayKey(Rect r,string key,Color tone,bool words=false)
         {
             Place(r,key);
@@ -93,7 +92,7 @@ namespace MemeDuel
             y+=56;
             Mid(R(r.x+8,y,56,44),(Board.rev-clipStart)+" / "+(endStep-clipStart),20,Pale,Face.Count,12);
             // The last key does what Esc does.
-            string leave=scene?"Bỏ qua   [Esc]":ChainStudyActive?"Quay lại":FromAlbum?"Về chi tiết lá":fromClipRoom?"Căn lại clip X1":"Khoảnh khắc khác";
+            string leave=scene?"Bỏ qua   [Esc]":FromAlbum?"Về chi tiết lá":fromClipRoom?"Căn lại clip X1":"Khoảnh khắc khác";
             if(!ReplayKey(R(r.x+72,y,128,44),leave,scene?Ivory:Thin,true))return;
             if(scene){stage.CancelScene();replayFrozen=false;}else ExitReview();
         }
@@ -106,8 +105,7 @@ namespace MemeDuel
             var shown=Board;
             Transport();
             if(!isReview||Board!=shown)return;
-            if(StudyChoice)ChainStudyControls();
-            else if(FromAlbum)ExamplePanel();
+            if(FromAlbum)ExamplePanel();
             else if(ReplayWon){
                 var r=R(ReplaySide.x,ReplaySide.y,ReplaySide.width,144);
                 Border(r,Panel,Sun,6,2);

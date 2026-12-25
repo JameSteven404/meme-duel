@@ -1582,7 +1582,7 @@ namespace MemeDuel
                 Box(R(707, 85, 2, 739), Rail);
                 var evidence = db.Evidence(displayed);
                 if (openSeal != null && evidence.SealPiece &&
-                    Button(R(392, 776, 265, 48), "Xem sáu lá và clip X1", Sun, true, 17, true))
+                    Button(R(392, 776, 265, 48), "Xem năm lá và clip X1", Sun, true, 17, true))
                 {
                     openSeal();
                     return;

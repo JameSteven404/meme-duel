@@ -54,7 +54,7 @@ namespace MemeDuel
                 if(raisedIndex>=0)Block=true;
                 Zones();
                 if(Board!=snapshot)return;
-                if(!isReview||ChainStudyActive)DrawThreat();
+                if(!isReview)DrawThreat();
                 Block=was||covered;
                 Hands(raisedIndex);
                 if(Board!=snapshot)return;
@@ -82,7 +82,7 @@ namespace MemeDuel
                 ActionMenu();
                 if(Board!=snapshot||page!=Place.Arena)return;
             }
-            if((!isReview||ChainStudyActive)&&Board.chain.Length>0)ChainCounter();
+            if(!isReview&&Board.chain.Length>0)ChainCounter();
             if(!isReview)FieldDuringDuel(was||covered);
             if(!was&&!covered&&overlay==Overlay.None&&!isReview&&hasChoice&&Inside&&!Consumed&&
                Event.current.type==EventType.MouseDown&&Event.current.button==0){

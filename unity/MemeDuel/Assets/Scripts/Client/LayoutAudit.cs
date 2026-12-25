@@ -104,7 +104,7 @@ namespace MemeDuel
                 Change(Place.Archive);yield return Laid("theatre-"+clipPage);
             }
             clipPage=0;
-            OpenAcademy();yield return Laid("academy");
+            LoadStudyBook();Change(Place.Academy);yield return Laid("academy");
             if(studying){LeaveStudy(false);yield return Laid("academy-list");}
             Change(Place.Chapters);yield return Laid("story");
             Pop(Overlay.Souvenirs);yield return Laid("souvenirs");ClosePopup();
@@ -125,7 +125,7 @@ namespace MemeDuel
             if(DuelLanguage.Native){profile.neon=true;yield return Replays("neon-replay");}
             profile.neon=neon;
         }
-        // The replay room: at rest, over a scene, won, with an example and through the chain study.
+        // The replay room: at rest, over a scene, won, with an example and over a chain.
         IEnumerator Replays(string name)
         {
             Home();PlayClip(0);ToggleReview();yield return Laid(name);
@@ -137,17 +137,15 @@ namespace MemeDuel
                 Verify(stage.Spotlight,"a summon scene in the replay room");
                 replayFrozen=true;yield return Laid(name+"-summon");
             }
-            ExitReview();Home();PlayClip(14);Step(endStep-Board.rev);stage.CancelScene();
+            ExitReview();Home();PlayClip(Array.FindIndex(reel.clips,k=>k.key=="final"));Step(endStep-Board.rev);stage.CancelScene();
             Verify(ReplayWon,"a won clip");yield return Laid(name+"-won");
             ExitReview();Home();OpenLibrary(false);yield return Drawn;
             ShowExample(db.Id("PK14"));playingReplay=false;yield return Laid(name+"-example");
-            ExitReview();Home();StartChainStudy();
+            ExitReview();Home();PlayClip(Array.FindIndex(reel.clips,k=>k.key=="chain"));
             for(int k=0;k<1800&&!stage.Responding;k++)yield return Drawn;
             Verify(stage.Responding,"a chain in the replay room");
             replayFrozen=true;yield return Laid(name+"-chain");
             replayFrozen=false;stage.CancelScene();
-            Step(chainStudy.prefix.moves.Length-Board.rev);stage.CancelScene();yield return Laid(name+"-choice");
-            TryReply(true);stage.CancelScene();yield return Laid(name+"-answer");
             ExitReview();Home();
         }
     }

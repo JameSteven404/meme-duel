@@ -112,7 +112,7 @@ if(step==='stage'){
     'MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll','MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll',
     'Bo-bai.html','Choi-ngay.html','Can-bo-sung-anh.csv','Can-bo-sung-anh.html','Danh-sach-anh.csv',
     'Doi-chieu-meme.html','Gom-anh.html','Nguon-anh.html','Phong-ban.html','Thu-muc-anh.zip',
-    'LUAT.md','CHOI-NGAY.md','GOI-Y-CHUONG.md',
+    'LUAT.md','CHOI-NGAY.md',
     ...['Apache-2.0.txt','barlowcondensed-OFL.txt','bevietnampro-OFL.txt','CJK-OFL.txt','GFDL-1.2.txt','LICENSE.txt'].map(f=>'Licenses/'+f),
     ...['BarlowCondensed-BlackItalic.ttf','barlowcondensed-OFL.txt','BeVietnamPro-ExtraBold.ttf',
       'BeVietnamPro-Medium.ttf','bevietnampro-OFL.txt','mark.png','meme-duel.svg'].map(f=>'cards/'+f),

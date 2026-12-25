@@ -46,7 +46,7 @@ Windows 版の実行ファイルと同じフォルダーにある **Doi-chieu-me
 
 ```sh
 cargo test --locked -p meme-duel-core
-cargo run --locked --release -p meme-duel-core --example album_lines -- --check
+cargo run --locked --release -p meme-duel-core --example samples -- --check
 ```
 
 ## Windows 版をビルドする

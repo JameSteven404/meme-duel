@@ -195,8 +195,8 @@ namespace MemeDuel
             framer.BuiltIn(false);SaveFraming();
             // Imported files have no inherited verification, even if the
             // player selected the same bytes as a shipped photo.
-            int local=db.Id("MM-01");
-            int lesson=Array.FindIndex(practice.clips,p=>Array.IndexOf(p.shown,"MM-01")>=0);
+            const int lesson=0;
+            int local=db.Id(practice.clips[lesson].goal);
             PickTraining(lesson);
             int beforeCopy=practiceMatches[lesson];
             Verify(prints.Matched(local)&&beforeCopy>0,"source matches before import");
@@ -233,7 +233,7 @@ namespace MemeDuel
             yield return Press("Mảnh X2");
             Verify(libraryRoom.HasSource(piece)&&libraryRoom.Showing(first),"reference navigation preserves the edit target");
             Snap("reference-x2");
-            yield return Press("Xem sáu lá và clip X1");
+            yield return Press("Xem năm lá và clip X1");
             yield return WaitForOriginalPieces();Snap("private-clip-room");
             yield return Press("Về gốc meme");
             Verify(libraryRoom.HasSource(piece)&&prints.PrivateArt(piece),"return to X2 without changing it");

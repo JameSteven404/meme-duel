@@ -166,3 +166,14 @@ fn write_every_text() {
     std::fs::create_dir_all(out).unwrap();
     std::fs::write(format!("{out}/loi-in.txt"), lines.collect::<String>()).unwrap();
 }
+
+/// Lá đang cất (chưa có ảnh xác nhận) thì bộ tự xếp không dùng được, và lời báo chỉ đúng lá đó.
+#[test]
+fn a_shelved_card_is_refused_by_code() {
+    for held in ["N4", "N22", "BR-12", "BR-13"] {
+        let mut d = pool().decks[0].clone();
+        assert!(pool().deck(&d).is_ok());
+        d.main[0] = held.into();
+        assert!(pool().deck(&d).unwrap_err().starts_with(held));
+    }
+}

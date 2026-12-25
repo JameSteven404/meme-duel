@@ -82,7 +82,7 @@ namespace MemeDuel
                     ClosePopup();
                 }
                 profile.shortEffects=false;profile.reduced=false;
-                for(int i=0;i<6;i++){
+                for(int i=0;i<5;i++){
                     PlayClip(i);
                     bool gate=false,reveal=false;
                     for(int n=0;n<1200&&!reveal;n++){
@@ -118,9 +118,6 @@ namespace MemeDuel
                         told=DuelLanguage.Display(verb+card.former);
                         Verify(told.EndsWith(card.Name,StringComparison.Ordinal),code+" event "+told);
                     }
-                    // This lesson line has no type name in Vietnamese. The other languages name it.
-                    string lesson=DuelLanguage.Exact("Ghép hai quái cấp 3 thành Hoàng Thượng ở giữa.");
-                    Verify(DuelLanguage.Native||lesson.IndexOf(DuelLanguage.Exact("Đồng bộ"),StringComparison.OrdinalIgnoreCase)>=0,code+" lesson "+lesson);
                     // The print is Vietnamese. The other languages write their own words over its labels.
                     var written=new HashSet<string>(StringComparer.Ordinal);
                     G.Drawn=(source,rendered,area,style)=>{written.Add(rendered);CollectOldNames(source,rendered,area,style);};

@@ -49,14 +49,14 @@ Ví dụ [MM-01](../arena/data/rules.tsv) là mã in trên thẻ. **meo-ha** là
 | Biểu trưng, huy hiệu và phông chữ | [brand.mjs](../scripts/arena/brand.mjs) · [souvenirs.mjs](../scripts/arena/souvenirs.mjs) · [Phông chữ và giấy phép](../arena/assets/fonts/) | Xem [bộ nhận diện](../arena/brand/) và [tài sản dùng trong game](../arena/assets/). |
 | Ảnh cộng đồng gửi theo số | [Danh sách nhận](../arena/data/art-inbox.json) · [Trang gom ảnh](../scripts/arena/inbox/) | [Nhận tệp](../scripts/arena/ingest.py) · [Quy trình duyệt ảnh](../scripts/images/README.md). Giữ riêng ảnh gửi đến trong lúc chờ duyệt. |
 
-**Cốt truyện và ván mẫu** có hai phần riêng. Lời thoại ở [story.mjs](../scripts/arena/story.mjs) sinh [Season.json](../unity/MemeDuel/Assets/Resources/Season.json). Các nước đi và lời gợi ý của từng tập ở [tutorials.json](../arena/data/tutorials.json), kiểm lại bằng [check-story.py](../scripts/arena/check-story.py). Xem [gợi ý từng chương](rust/GOI-Y-CHUONG.md).
+**Cốt truyện và ván mẫu** có hai phần riêng. Lời thoại ở [story.mjs](../scripts/arena/story.mjs) sinh [Season.json](../unity/MemeDuel/Assets/Resources/Season.json). Gợi ý trong ván do [máy chơi](../arena/core/src/duel/) nghĩ theo thế trận. Ba tệp ván mẫu dưới đây do [samples.rs](../arena/core/examples/samples.rs) tự chơi rồi lọc ra; hiệu ứng lá hay bộ dựng sẵn đổi thì chạy lại, đừng sửa tay.
 
 | Mục trong game | Nguồn dựng | Dữ liệu để phát lại |
 |---|---|---|
 | [Hướng dẫn chơi](rust/HUONG-DAN-CHOI.md) | [15 bài và 50 bước](../arena/data/academy.json) · [Điều khiển](../unity/MemeDuel/Assets/Scripts/Client/Academy.cs) | [Danh sách](../unity/MemeDuel/Assets/Scripts/Client/StudyMenu.cs) · [Chạy bài học](../arena/core/src/duel/lesson.rs) · [Kiểm luật](../arena/core/src/duel/tests/lessons.rs) |
-| Học cách đánh | [practice.py](../scripts/arena/practice.py) | [practice.json](../arena/data/practice.json) · [Bài cũ cho ván đã lưu](../arena/data/practice-archive.json) |
-| Xem triệu hồi | [showcase.py](../scripts/arena/showcase.py) | [showcase.json](../arena/data/showcase.json) |
-| Xem trên sân | [album_lines.rs](../arena/core/examples/album_lines.rs) | [album-lines.json](../arena/data/album-lines.json) |
+| Học cách đánh | [samples.rs](../arena/core/examples/samples.rs) | [practice.json](../arena/data/practice.json) |
+| Xem triệu hồi | [samples.rs](../arena/core/examples/samples.rs) | [showcase.json](../arena/data/showcase.json) |
+| Xem trên sân | [samples.rs](../arena/core/examples/samples.rs) | [album-lines.json](../arena/data/album-lines.json) |
 
 ## Studio và web
 

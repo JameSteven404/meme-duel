@@ -82,8 +82,7 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --release --locked --workspace
 cargo test --release --locked -p meme-duel-lan --example lan_peer
 cargo test --release --locked -p meme-duel-lan --test receipt unread_result_keeps_the_full_rejoin_window -- --ignored --exact
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
-python -B -X utf8 scripts/arena/check-saves.py
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Phép thử chờ nối lại mất hơn 45 giây. Bộ mặc định bỏ qua phép thử này. Trong phần kiểm trò chơi, chạy cả hai bên đi trước, kiểm ván đầu hàng, lệnh trùng và phản ứng từ tay. Đừng kết luận rằng cả hai tay bài giống nhau từ việc mã bàn khớp.

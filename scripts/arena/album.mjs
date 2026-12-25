@@ -54,7 +54,7 @@ for(const row of [...lib.plans,...lib.curated.map(c=>c.plan)])
 // The new names go first. "Net speed" and "prop spell" contain an old word.
 lib.aliases=['gif|Meme GIF|gif','still|Meme tĩnh|still meme'].concat(search,read('arena/data/search.txt').trim().split(/\r?\n/)).map(line=>line.split('|'));
 lib.pictures=pictures(lib.cards,assets);
-lib.drills=Object.fromEntries(JSON.parse(read('arena/data/practice.json')).clips.map(({key,label,tip,codes})=>[key,{label:renamed(label),tip:renamed(tip),codes}]));
+lib.drills=Object.fromEntries(JSON.parse(read('arena/data/practice.json')).clips.map(({key,label,codes})=>[key,{label:renamed(label),tip:`Đưa ${renamed(label)} ra sân ngay lượt đầu.`,codes}]));
 for(const c of lib.cards){
   const name=c.original.code+'.jpg';
   const from=join(assets,'Print',name);
@@ -68,10 +68,8 @@ for(const name of ['mark.png','meme-duel.svg'])copyFileSync(join(source,'Brand',
 for(const name of ['Apache-2.0.txt','GFDL-1.2.txt'])copyFileSync(join(root,'docs/rust/credit',name),join(out,'Licenses',name));
 if(player) {
   // Keep the teaching material offline. Links to source code are for contributors.
-  const rules=read('docs/rust/LUAT.md').replace('[quy ước riêng](REFRAME-CARDS.md)','quy ước riêng');
-  const hints=read('docs/rust/GOI-Y-CHUONG.md').replace(/## Kiểm tra bản ghi[\s\S]*?(?=^## )/m,'');
+  const rules=read('docs/rust/LUAT.md').replace(/ Bản chi tiết từng điều.*/,'');
   writeFileSync(join(out,'LUAT.md'),rules);
-  writeFileSync(join(out,'GOI-Y-CHUONG.md'),hints);
 }
 const css=read('arena/print/guide.css');
 const data=JSON.stringify(lib).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');

@@ -71,7 +71,7 @@ Chạy các lệnh liên quan ở thư mục gốc. Rust ổn định và Cargo 
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Dữ liệu dùng chung và giao diện web cần Node.js 24 trở lên. Kiểm thử ảnh dùng thêm `ffmpeg` và `ffprobe` trong PATH.

@@ -65,14 +65,9 @@ namespace MemeDuel
         // practice still store positions in the original ordered list.
         public int PlayCount=>decks.Length+curated.Length;
         public bool IsCurated(int index)=>index>=decks.Length&&index<PlayCount;
-        public Deck PlayDeck(int index)
-        {
-            var old=IsCurated(index)?curated[index-decks.Length].deck:decks[index];
-            return Engine.NewRules?Fresh(old):old;
-        }
-        // A room always plays the new rules, and some decks hold other cards there.
-        public Deck RoomDeck(int index)=>Fresh(IsCurated(index)?curated[index-decks.Length].deck:decks[index]);
-        Deck Fresh(Deck old)=>Array.Find(ready,d=>d.id==old.id)??throw new InvalidOperationException("Thiếu bộ "+old.name+" cho luật mới.");
+        public Deck PlayDeck(int index)=>IsCurated(index)?curated[index-decks.Length].deck:decks[index];
+        // Some decks hold other cards by the new rules.
+        Deck Ready(Deck old)=>Array.Find(ready,d=>d.id==old.id)??throw new InvalidOperationException("Thiếu bộ "+old.name+" cho luật mới.");
         public Plan PlayPlan(int index)=>IsCurated(index)?curated[index-decks.Length].plan:plans[index];
         public int PlayIndex(string id)
         {
@@ -90,6 +85,8 @@ namespace MemeDuel
         {
             ids=new Dictionary<string,int>(StringComparer.Ordinal);
             if(curated==null||curated.Length==0)throw new InvalidOperationException("Thiếu bộ chọn lọc. Hãy kiểm tra bản cài đặt.");
+            decks=Array.ConvertAll(decks,Ready);
+            foreach(var row in curated)row.deck=Ready(row.deck);
             Playable=0;
             for (int n=0;n<cards.Length;n++) {
                 if(!cards[n].original.held)Playable++;
@@ -110,6 +107,7 @@ namespace MemeDuel
     }
     [Serializable] internal sealed class Tape
     {
+        public const int Current=3;
         public int version, first;
         public ulong seed;
         public Deck[] decks;
@@ -118,11 +116,11 @@ namespace MemeDuel
         public string data;
         public bool decoy;
         public int[] picks;
-        public bool Fresh=>version>=3;
+        public bool Fresh=>version>=Current;
         // Below zero when the file has no answers at all.
         public int Length=>(Fresh?picks?.Length:moves?.Length)??-1;
     }
-    [Serializable] internal sealed class Moment { public string key,label,tip; public string[] hints,codes,shown; public int step,level; public Tape tape; }
+    [Serializable] internal sealed class Moment { public string key,label,goal; public string[] codes,shown; public int step; public Tape tape; }
     [Serializable] internal sealed class Highlights { public Moment[] clips; }
     [Serializable] internal sealed class Episode
     {
@@ -220,9 +218,9 @@ namespace MemeDuel
             }
             return db;
         }
-        public static void Validate(Deck deck,bool? fresh=null) =>
-            Send("{\"op\":\"validate\",\"deck\":"+JsonUtility.ToJson(deck)+(fresh??NewRules?",\"rules\":3}":"}"));
-        public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom, bool fresh=false)
+        public static void Validate(Deck deck,bool fresh=true) =>
+            Send("{\"op\":\"validate\",\"deck\":"+JsonUtility.ToJson(deck)+(fresh?",\"rules\":3}":"}"));
+        public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom, bool fresh=true)
         {
             var payload="{\"op\":\"start\",\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
                 "\",\"seed\":"+seed+",\"first\":"+first;

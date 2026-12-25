@@ -180,7 +180,7 @@ namespace MemeDuel
             Back();yield return Drawn;
             Verify(page==Place.Archive&&stage.Selection==retained&&clipDraft==null,"cancel must preserve applied timing");
             yield return Press("Căn lại clip X1");yield return WaitForFrame("restored",actual);
-            yield return Press("Chỉ dùng sáu lá");
+            yield return Press("Chỉ dùng năm lá");
             Verify(page==Place.ClipRoom&&stage.Selection==null&&stage.PrintsOnly&&clipDraft.Source==null,"disable clip");
             yield return Press("Về sân khấu");
             Verify(page==Place.Archive&&clipDraft==null,"leave panel");
@@ -204,7 +204,7 @@ namespace MemeDuel
             stage.Selection=old;
             yield return Press("Xem Phá Phong Ấn");
             for(int i=0;i<1000&&!(stage.SealShown&&stage.OutroTime>1.4f);i++)yield return Drawn;
-            Verify(stage.ClipUnavailable&&stage.Selection==old&&stage.SealShown&&!stage.SealHasFilm&&stage.VisibleSeals==0x3f,
+            Verify(stage.ClipUnavailable&&stage.Selection==old&&stage.SealShown&&!stage.SealHasFilm&&stage.VisibleSeals==0x1f,
                 "stale selection must show all six original prints");
             Snap("clip-stale-cards");
             ExitReview();
@@ -220,7 +220,7 @@ namespace MemeDuel
             yield return Press("Thử lại clip đã chọn");
             yield return WaitForFrame("same file restored",.5);
             Verify(!stage.ClipUnavailable&&stage.Selection==old,"same bytes recover marker");
-            yield return Press("Chỉ dùng sáu lá");
+            yield return Press("Chỉ dùng năm lá");
             Back();yield return Drawn;
             Debug.Log("Clip PASS • "+clicks+" clicks • local replay, stale marker, restore, cancel and exit");
         }

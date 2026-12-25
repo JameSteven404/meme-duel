@@ -55,7 +55,7 @@
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 共用資料與網頁版的檢查需要 Node.js 24 以上版本。測試圖片時，PATH 中還需要有 `ffmpeg` 和 `ffprobe`。

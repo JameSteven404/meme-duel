@@ -16,7 +16,7 @@ namespace MemeDuel
             // A card thrown away or given up without a scene of its own, which no replay of the archive has.
             var plain=new Moment();
             for(uint seed=1;plain.tape==null&&seed<9;seed++){
-                var before=Engine.Start(db,db.Preset("ai-hoi"),db.Preset("toang"),seed,1,null);
+                var before=Engine.Start(db,db.Preset("ai-hoi"),db.Preset("toang"),seed,1,null,false);
                 for(int i=0;i<160&&!before.state.Over;i++){
                     var after=before.state.actor==0?Engine.Play(i,before.hint):Engine.Bot(i,1);
                     if(!Array.Exists(after.state.cues,e=>e.kind is "break" or "spell" or "trap" or "cancel" or "offer" or "extra")&&

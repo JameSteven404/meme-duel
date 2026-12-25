@@ -56,7 +56,7 @@ namespace MemeDuel
         DuelAudio audioBus;
         DuelStage stage;
         Season season;
-        Highlights reel,tutorials,practice;
+        Highlights reel,practice;
         Profile profile;
         Place page;
         Overlay overlay;
@@ -97,7 +97,6 @@ namespace MemeDuel
                 // In QA this nests under the test directory instead of touching a real profile.
                 bool preview=Array.IndexOf(args,"-tablePreview")>=0;
                 if(preview)Journal.Root=Path.Combine(Journal.Root,"TablePreview");
-                Engine.NewRules=Array.IndexOf(args,"-newRules")>=0;
                 db=Engine.Load();
                 profile=ReadProfile();
                 committed=Copy(profile);
@@ -117,7 +116,6 @@ namespace MemeDuel
                 if(!Won(profile.badge-1))profile.badge=0;
                 season=JsonUtility.FromJson<Season>(Resources.Load<TextAsset>("Season").text);
                 reel=JsonUtility.FromJson<Highlights>(Resources.Load<TextAsset>("GameArt/showcase").text);
-                tutorials=JsonUtility.FromJson<Highlights>(Resources.Load<TextAsset>("GameArt/tutorials").text);
                 ReadPractice();
                 RecoverProgress();
                 prints=new Prints(db);
@@ -195,11 +193,11 @@ namespace MemeDuel
             EndDeal();
             if(page==Place.Arena&&next!=Place.Arena&&arenaNotice)toastEnd=0;
             if(page==Place.ClipRoom&&next!=Place.ClipRoom)CloseClipRoom();
-            if(next!=Place.Arena){fromClipRoom=studying=false;chainStudy=null;}
+            if(next!=Place.Arena){fromClipRoom=studying=false;}
             if(next!=Place.Arena&&next!=Place.ClipRoom)clipFromLibrary=false;
             page=next;overlay=Overlay.None;returnTo=Overlay.None;transition=0;
             // Lessons and rooms always play the new rules.
-            Engine.Words(next==Place.Arena?Fresh:Engine.NewRules||next==Place.Academy||next==Place.Rooms);
+            Engine.Words(next!=Place.Arena||Fresh);
             if(next==Place.Home)inShelf=false;
             if(next==Place.Home||next==Place.Chapters){freePending=Ongoing("table");storyPending=Ongoing("chapter");}
             GUIReset();

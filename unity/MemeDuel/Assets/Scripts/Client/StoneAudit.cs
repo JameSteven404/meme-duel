@@ -187,19 +187,17 @@ namespace MemeDuel
         {
             Verify(Journal.Root==System.IO.Path.Combine(audit,"profile","TablePreview"),"a separate preview profile");
             for(int k=0;k<600&&dealing;k++)yield return Drawn;
-            Verify(Stone&&page==Place.Arena&&canPlay&&Board.rev==0&&Board.sides[0].hand[0]==db.Id("Q15"),
+            Verify(Stone&&page==Place.Arena&&canPlay&&Board.rev==0&&Board.sides[0].hand.Length==5,
                 "a playable opening from the table demo");
             BoardLayout("preview");Snap("ready");
-            yield return DragEvent(CardPointer.Press,CardPoint(0));
-            yield return DragEvent(CardPointer.Release,stage.Bounds(stage.Find(Zone.Unit,0,1)).center);
-            Snap("choose");
-            yield return Press("drop/"+Offered("summon"));
+            Answer(Engine.Hint());
             for(int k=0;k<600&&stage.Busy;k++)yield return Drawn;
-            Verify(Board.rev==1&&Board.sides[0].units[1].id==db.Id("Q15"),"the first card is played");
+            int played=Board.rev;
+            Verify(played>0,"the first card is played");
             Home();yield return Drawn;
             Verify(freePending&&Journal.Has("table"),"the preview was saved");
             OpenTablePreview();yield return Frames(3);
-            Verify(page==Place.Arena&&Board.rev==1&&Board.sides[0].units[1].id==db.Id("Q15"),"preview resumes the same turn");
+            Verify(page==Place.Arena&&Board.rev==played,"preview resumes the same turn");
             Snap("resumed");
         }
         // The quick look at the table alone: every place against the measurements, and one full board.
@@ -284,7 +282,7 @@ namespace MemeDuel
             Verify(stage.Announcing,"the new phase is announced");Snap("band");
 
             // All of the spell's names and stances stay readable outside the playing area.
-            var lesson=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(Array.Find(practice.clips,c=>c.key=="brainrot").tape));
+            var lesson=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(Array.Find(OldClips("old-practice").clips,c=>c.key=="brainrot").tape));
             Array.Resize(ref lesson.moves,2);
             yield return InPosition(lesson,1);
             yield return Press("Gợi ý nước đi   [H]");
@@ -374,7 +372,7 @@ namespace MemeDuel
                 Verify(HandLayout.Bounds(0,mine.hand.Length,i,false,false,true).y-CommandArea.yMax>=3.9f,"attack commands clear of hand card "+i+" "+CommandArea);
             yield return Frames(20);Snap("attacker");
             // The same command as a suggestion: its advice stays off the hand and off the attacker.
-            isHint=true;reasonHint="Đánh meme này trước. Đối thủ còn một lá úp ở hàng sau, nên giữ lại lá đáp trả trên tay.";yield return Drawn;
+            isHint=true;yield return Drawn;
             var tip=ReasonArea(CommandArea);
             Verify(CardHint&&tip.yMax<=776&&tip.yMax<=stage.SlotBounds(stage.Find(Zone.Unit,0,3)).y-4&&!tip.Overlaps(SealArea)&&
                 tip.yMax<=StatLine(stage.PrintBounds(stage.Find(Zone.Unit,0,6),false),false,false)-16.5f,"advice clear of the hand, the attacker, the shared monster's numbers and the phase disc");

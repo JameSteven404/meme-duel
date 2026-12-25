@@ -107,9 +107,11 @@ namespace MemeDuel
                 yield return Drawn;
                 log.End("archive_open");
                 yield return TimedIdle(log,"archive_idle",1);
-                yield return TimedReplay(log,2,"summon_ce1_sv_e1","CE1-SV-E1");
-                yield return TimedReplay(log,9,"summon_mm_e4","MM-E4");
-                yield return TimedReplay(log,12,"attack",null);
+                foreach(string key in new[]{"synchro","xyz"}){
+                    int at=Array.FindIndex(reel.clips,k=>k.key==key);
+                    yield return TimedReplay(log,at,"summon_"+key,reel.clips[at].codes[0]);
+                }
+                yield return TimedReplay(log,Array.FindIndex(reel.clips,k=>k.key=="duel"),"attack",null);
 
                 log.Begin();
                 ExitReview();
@@ -234,8 +236,8 @@ namespace MemeDuel
             if(nextRule!=0)throw new InvalidOperationException("Expected a cold index");
             query="Kẻ Nhảy Múa";
             Filter();
-            if(results.Count!=6)throw new InvalidOperationException("First alias search "+results.Count);
-            for(int i=1;i<=6;i++)if(results[i-1]!=db.Id("X"+i))throw new InvalidOperationException("Expected piece X"+i);
+            if(results.Count!=5)throw new InvalidOperationException("First alias search "+results.Count);
+            for(int i=1;i<=5;i++)if(results[i-1]!=db.Id("X"+i))throw new InvalidOperationException("Expected piece X"+i);
         }
 
         internal void CheckColdSearch()

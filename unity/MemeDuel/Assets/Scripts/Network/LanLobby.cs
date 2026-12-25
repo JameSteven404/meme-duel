@@ -160,7 +160,7 @@ namespace MemeDuel
             bool locked=RoomLocked;
             Border(R(48,136,680,664),Panel,Thin,18);
             var plan=db.PlayPlan(roomDeck);
-            var shown=db.RoomDeck(roomDeck);
+            var shown=db.PlayDeck(roomDeck);
             int id=CoverCard(roomDeck,shown);
             var card=R(80,168,144,144*Prints.FaceH/(float)Prints.FaceW);
             prints.DrawFace(card,id,8);
