@@ -508,6 +508,23 @@ impl Op {
             _ => vec![],
         }
     }
+    /// Mọi con số trong lệnh này, không tính các bước bên trong.
+    pub fn nums(&self) -> Vec<&Num> {
+        match self {
+            Op::Draw(d) | Op::Mill(d) | Op::Damage(d) | Op::Gain(d) => match d {
+                Dose::Usual(n) | Dose::To { n, .. } => vec![n],
+            },
+            Op::Pay(n) => vec![n],
+            Op::Give { give, .. } => give
+                .iter()
+                .filter_map(|g| match g {
+                    Give::Atk(n) | Give::Def(n) | Give::AtkIs(n) | Give::DefIs(n) => Some(n),
+                    _ => None,
+                })
+                .collect(),
+            _ => vec![],
+        }
+    }
     /// Mọi chỗ lệnh này nhắc tới lá bài, kể cả trong con số. Không có nhánh `_`: thêm lệnh mới mà quên thì không biên dịch.
     pub fn sels(&self) -> Vec<&Sel> {
         fn num(n: &Num) -> Option<&Sel> {
@@ -519,10 +536,9 @@ impl Op {
             }
         }
         match self {
-            Op::Draw(d) | Op::Mill(d) | Op::Damage(d) | Op::Gain(d) => match d {
-                Dose::Usual(n) | Dose::To { n, .. } => num(n).into_iter().collect(),
-            },
-            Op::Pay(n) => num(n).into_iter().collect(),
+            Op::Draw(_) | Op::Mill(_) | Op::Damage(_) | Op::Gain(_) | Op::Pay(_) => {
+                self.nums().into_iter().filter_map(num).collect()
+            }
             Op::Destroy(s)
             | Op::Banish(s)
             | Op::Send(s)
@@ -538,13 +554,9 @@ impl Op {
             | Op::Turn { what: s, .. }
             | Op::Control { what: s, .. }
             | Op::Counter { on: s, .. } => vec![s],
-            Op::Give { to, give, .. } => {
-                let nums = give.iter().filter_map(|g| match g {
-                    Give::Atk(n) | Give::Def(n) | Give::AtkIs(n) | Give::DefIs(n) => num(n),
-                    _ => None,
-                });
-                std::iter::once(to).chain(nums).collect()
-            }
+            Op::Give { to, .. } => std::iter::once(to)
+                .chain(self.nums().into_iter().filter_map(num))
+                .collect(),
             Op::Detach(_)
             | Op::Fuse { .. }
             | Op::RiteSummon { .. }
