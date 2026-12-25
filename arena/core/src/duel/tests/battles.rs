@@ -224,7 +224,7 @@ fn t090_both_sides_in_one_chain() {
         .news()
         .iter()
         .filter_map(|e| {
-            if let Fact::Activated { link } = e.fact {
+            if let Fact::Activated { link, .. } = e.fact {
                 Some((link, e.card.unwrap().uid))
             } else {
                 None

@@ -120,7 +120,7 @@ fn t070_t145_a_lasting_negation() {
     assert!(
         d.news()
             .iter()
-            .any(|e| e.fact == Fact::Activated { link: 1 }),
+            .any(|e| e.fact == Fact::Activated { effect: 0, link: 1 }),
         "vẫn phải kích hoạt, chỉ là không ra gì"
     );
 }
