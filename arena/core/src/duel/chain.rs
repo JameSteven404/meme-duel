@@ -632,9 +632,9 @@ impl State {
         }
         out
     }
-    /// Trigger sinh ra sau lần gom gần nhất thì đợi hết chuỗi (SS-5).
+    /// Trigger sinh ra sau lần gom gần nhất thì đợi hết chuỗi (SS-5). Nằm dưới quái Xyz thì không có hiệu ứng nào (SUM-52).
     fn ready(&self, p: &Pending) -> bool {
-        p.batch <= self.offered && self.here(p.src)
+        p.batch <= self.offered && self.here(p.src) && self.c(p.src.uid).zone != Zone::Under
     }
 
     // ---- kích hoạt ----
