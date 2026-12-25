@@ -151,7 +151,7 @@ namespace MemeDuel
             }
             if(!HasToast){
                 if(HasInviteFeedback)DrawInviteFeedback(R(432,ToastTop,736,40));
-                else Mid(R(48,808,1504,40),"Mỗi người chọn bộ bài, linh thú và nửa sân riêng. Bạn có thể đổi bộ khi tái đấu.",16,Pale);
+                else Mid(R(48,808,1504,40),"Mỗi người chọn bộ bài và linh thú riêng. Bạn có thể đổi bộ khi tái đấu.",16,Pale);
             }
         }
 
@@ -175,8 +175,8 @@ namespace MemeDuel
             if(locked){
                 Text(R(80,464,616,40),"LỐI CHƠI",18,Sun,Face.Smash);
                 Para(R(80,512,616,128),plan.backup,20,Ivory,Face.Plain,16);
-                Text(R(80,672,616,96),RoomStarting?"Bộ bài và nửa sân đã được chọn. Bạn có thể đổi bộ khi tái đấu.":
-                    "Bộ bài và nửa sân đã được chọn. Hủy chờ để thay đổi.",18,Pale,Face.Plain,TextAnchor.MiddleLeft,true);
+                Text(R(80,672,616,96),RoomStarting?"Bộ bài và linh thú đã được chọn. Bạn có thể đổi bộ khi tái đấu.":
+                    "Bộ bài và linh thú đã được chọn. Hủy chờ để thay đổi.",18,Pale,Face.Plain,TextAnchor.MiddleLeft,true);
                 return;
             }
             bool filtered=db.IsCurated(roomDeck);

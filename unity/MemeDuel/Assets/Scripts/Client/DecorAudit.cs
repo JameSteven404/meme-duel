@@ -21,6 +21,12 @@ namespace MemeDuel
             foreach(Color c in px){var l=c.linear;sum+=.2126f*l.r+.7152f*l.g+.0722f*l.b;}
             return sum/px.Length;
         }
+        static float Chroma(Color32[] px)
+        {
+            float sum=0;
+            foreach(var c in px)sum+=Mathf.Max(c.r,Mathf.Max(c.g,c.b))-Mathf.Min(c.r,Mathf.Min(c.g,c.b));
+            return sum/px.Length/255;
+        }
         static float Apart(Color32[] a,Color32[] b)
         {
             float sum=0;
@@ -56,6 +62,8 @@ namespace MemeDuel
                         float slab=Luminance(mine),ground=Luminance(PartOf(new Rect(open.x-30,open.y-14,60,28))),contrast=(slab+.05f)/(ground+.05f);
                         Debug.Log($"Contrast {StoneArt.Name(i)}: place {slab:F3}, ground {ground:F3}, {contrast:F2} to 1");
                         Verify(contrast>=2,"places read on "+StoneArt.Name(i)+" "+contrast);
+                        // The colour of the default table is in its wall. The places stay quiet, so cards and lit places stand out.
+                        if(i==0)Verify(Chroma(mine)<.32f,"quiet places on the default table "+Chroma(mine));
                     }
                     near[i]??=mine;far[j]??=theirs;
                     Verify(Apart(mine,near[i])<1&&Apart(theirs,far[j])<1,"one half leaves the other alone "+i+j);

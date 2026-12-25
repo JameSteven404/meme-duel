@@ -78,10 +78,7 @@ namespace MemeDuel
             string lesson=profile.lastLesson;var done=profile.lessonsDone;
             profile.lastLesson=null;profile.lessonsDone=null;freePending=storyPending=false;yield return Laid("home-first");
             profile.lastLesson=lesson??"first";profile.lessonsDone=done;freePending=storyPending=true;yield return Laid("home");
-            yield return Press("Trang trí sân");yield return Frames(3);
-            Verify(page==Place.Field,"the field room opens from the home screen");
-            yield return Press("Quay lại");yield return Frames(3);
-            Verify(page==Place.Home,"the field room returns to the home screen");
+            Verify(DuelStage.AllDecor||!controls.Exists(c=>c.label=="Trang trí sân"),"one default field, so no room to choose one");
             Pop(Overlay.ConfirmQuit);yield return Laid("quit");ClosePopup();
             GoSetup();yield return Laid("setup");
             settingsAway=true;yield return Laid("setup-rival");
@@ -122,7 +119,7 @@ namespace MemeDuel
             profile.reduced=false;
             bool neon=profile.neon;
             profile.neon=false;yield return Replays("replay");
-            if(DuelLanguage.Native){profile.neon=true;yield return Replays("neon-replay");}
+            if(DuelStage.AllDecor&&DuelLanguage.Native){profile.neon=true;yield return Replays("neon-replay");}
             profile.neon=neon;
         }
         // The replay room: at rest, over a scene, won, with an example and over a chain.

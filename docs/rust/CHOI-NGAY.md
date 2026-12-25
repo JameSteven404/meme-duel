@@ -59,11 +59,10 @@ Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả** hoặ
 Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy, bạn cũng có thể vào **Tạm dừng → Cài đặt**.
 
 - Trong **Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Hàng **Giới hạn giờ với máy** tắt hoặc bật đồng hồ khi đấu với máy. Bạn cũng có thể bật **Gợi ý trên bàn**, chỉnh **Rung bàn** hoặc chọn **Chuyển động → Giảm** để tắt rung và rút gọn hoạt ảnh.
-- Vào **Linh thú → Bộ sân** để thử Turbo, Lân, Mực hoặc Luna. **Dùng trọn bộ** lưu linh thú và sân đi kèm. **CHỌN** kèm tên chỉ đổi linh thú. Bạn cũng có thể chọn một trong bốn bạn ở **Ban đầu**. Trong **Xem gần**, kéo để xoay, bấm **Góc trên sân** để nhìn từ cao và **Thử bệ** để xem bệ phản ứng. Muốn đổi riêng bệ, vào **Trang trí sân → Bệ linh thú**.
-- Vào **Trang trí sân** ở sảnh. Thẻ **Sân** có Sân meme và bốn sân đá, thẻ **Bệ linh thú** và **Mộ và vùng loại** đổi riêng từng món, thẻ **Sân in** có **Toàn cầu**, **Phố đèn lồng**, **Vịnh san hô** và **Trạm quỹ đạo**. Kiểu mộ chỉ hiện trên Sân meme và bốn sân đá, **Sân in** giữ mộ riêng của nó. Bấm món nào là lưu món đó ngay, và chỉ đổi nửa sân của bạn. Hàng **Sân đối thủ** ở trên chỉ để xem thử hai sân đặt cạnh nhau. Khi vào trận, nửa sân của bạn dùng kiểu bạn đã chọn. Đấu qua mạng, hai người nên cùng dùng thẻ **Sân** hoặc cùng dùng **Sân in**. Nếu khác loại, mỗi máy vẽ nửa bên kia bằng bộ sân của mình.
-- **Sân meme** là sân mặc định. Mộ là con Popcat: lá xuống mộ thì mèo há miệng nuốt từng lá rồi ngậm lại, rê chuột vào mèo để thấy lá trên cùng, bấm vào mèo để mở danh sách.
-- Riêng **Sân in** có vật trang trí để nghịch. Chọn **Phố đèn lồng**, bấm mái hiên góc dưới bên phải rồi chọn **Xem gần**. Kéo chuột để xoay, bấm **Phát lại** để xem ba đèn lồng đung đưa. Dùng **←** và **→** để đổi món, **Home** để về góc mặc định và **Esc** để trở về sân.
-- Khi đấu trên **Sân in**, bấm trực tiếp vào vật trang trí khi rảnh tay. Trên mọi sân, bạn có thể bấm vào linh thú. Nếu bảng thông tin che mất một góc, bấm nút **Tạm dừng** ở góc trên bên trái rồi chọn **Góc toàn sân**. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
+- Vào **Linh thú** để đổi bạn đồng hành: bốn bạn ở **Ban đầu**, và Turbo, Lân, Mực, Luna ở **Bốn bạn khác**. Bấm **CHỌN** kèm tên để dùng. Trong **Xem gần**, kéo để xoay, bấm **Góc trên sân** để nhìn từ cao và **Thử bệ** để xem bệ phản ứng.
+- Mọi trận dùng chung **Sân meme**. Các sân, bệ và kiểu mộ khác đang cất đi, sẽ trở lại khi bộ mặc định hoàn chỉnh. Hồ sơ cũ đã chọn sân khác vẫn mở được và hiện Sân meme.
+- Mộ là con Popcat: lá xuống mộ thì mèo há miệng nuốt từng lá rồi ngậm lại, rê chuột vào mèo để thấy lá trên cùng, bấm vào mèo để mở danh sách.
+- Trên sân, bạn có thể bấm vào linh thú. Nếu bảng thông tin che mất một góc, bấm nút **Tạm dừng** ở góc trên bên trái rồi chọn **Góc toàn sân**. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
 - **Âm thanh** có thanh riêng cho âm lượng tổng, nhạc và hiệu ứng. Bấm **Lật bài** để nghe thử.
 - **Hiển thị** cho phép chỉnh kích thước cửa sổ, chất lượng đồ họa và giới hạn FPS. Nhấn **F11** để đổi chế độ toàn màn hình.
 
@@ -80,7 +79,7 @@ Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy,
 
 ## Đấu với bạn
 
-1. Hai máy Windows giải nén cùng bản, dùng chung mạng riêng. Mỗi người vào **Linh thú** để chọn bạn đồng hành và nửa sân, sau đó vào **Đấu với bạn** chọn bộ. So tám ký tự sau chữ **BẢN** trên hai máy. Để xem đủ ảnh, cả hai cùng dùng nhóm 4 bộ.
+1. Hai máy Windows giải nén cùng bản, dùng chung mạng riêng. Mỗi người vào **Linh thú** để chọn bạn đồng hành, sau đó vào **Đấu với bạn** chọn bộ. So tám ký tự sau chữ **BẢN** trên hai máy. Để xem đủ ảnh, cả hai cùng dùng nhóm 4 bộ.
 2. Chủ phòng chọn **Tạo phòng**, chọn đúng Wi-Fi hoặc Ethernet rồi bấm **Tạo phòng LAN**. Sao chép lời mời và gửi riêng cho bạn.
 3. Khách chọn **Vào phòng**, dán nguyên dòng bằng **Ctrl+V**. Giữ máy chủ mở suốt ván. Nếu muốn đối chiếu sau khi nối lại, chờ bàn cập nhật rồi cùng mở **Phòng LAN**, so số ván, nước và mã bàn. Nếu mất kết nối, xem mục **Đấu LAN trên hai máy** trong **Choi-ngay.html**. Không cần mở cổng ra Internet.
 

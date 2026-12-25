@@ -1,4 +1,4 @@
-"""Meme: an indigo candy table that floats in a rainbow dawn. Table and ground are made here,
+"""Meme: a calm indigo table inside a rainbow wall, afloat in a violet dusk. Table and ground are made here,
 toys and stickers belong in surroundings()."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,11 +14,6 @@ def mixed(row, t):
     """A colour of the rainbow row at t (0..1), in linear light."""
     t = min(max(t, 0), 1) * (len(row) - 1); i = min(int(t), len(row) - 2); a, b = rgb(row[i]), rgb(row[i + 1])
     return tuple(p + (q - p) * (t - i) for p, q in zip(a, b))
-def shown(c): return .2126 * c[0] ** (1 / 2.2) + .7152 * c[1] ** (1 / 2.2) + .0722 * c[2] ** (1 / 2.2)
-def tint(c, light):
-    """c at one brightness on screen, so that no column looks heavier than another. Washed with white only as far as it must be: white that is darkened again looks like beige."""
-    pale = next((k / 50 for k in range(50) if shown([p + (1 - p) * k / 50 for p in c[:3]]) >= light), 1); c = [p + (1 - p) * pale for p in c[:3]]; k = min(1, light / shown(c)) ** 2.2
-    return tuple(p * k for p in c) + (1,)
 
 # Candy blocks ------------------------------------------------------------------------------
 def candy(name, sheen=.16, glint=.3, dirt=.45, rough=.24):
@@ -108,7 +103,7 @@ def dawn(px):
         for q, wide in ((u, 4.2 / d), (v, 9.5 / (d + .55) ** 2)):
             off = np.abs((q + .5) % 1 - .5) / wide; g = np.maximum(g, np.exp(-(off / .013) ** 2) + .28 * np.exp(-off / .05))
         c = add_(g * .62 * soft(d, .5, 1.6) * (1 - soft(np.hypot(X - a[0] - 1.4 * np.sign(a[0]), Y - a[1] + .9 * way), 1.2, b)), colour)
-    grey = c @ np.array((.2126, .7152, .0722), np.float32)[:, None]; c = np.clip(grey + (c - grey) * 1.3, 0, 1)      # the lights above wash it out
+    grey = c @ np.array((.2126, .7152, .0722), np.float32)[:, None]; c = np.clip(grey + (c - grey) * 1.2, 0, 1) * .20 + np.array(rgb(0x1d1440)[:3], np.float32) * .6      # dusk: the toys and the wall are the bright things
     for x, y, r in SPARKLES:                                                                 # the glow around each star
         d = np.hypot(X - x, Y - y) / r; c = add_(.55 * np.exp(-(d * 1.5) ** 2) + .25 * np.exp(-d), WHITE)
     return c
@@ -128,9 +123,9 @@ def ground():
         x, y = (g.math('ABSOLUTE', at.outputs[k], 0) for k in (0, 1))
         for q, lines in ((x, [k * COLUMN / 2 for k in range(8)]), (y, (0, .935, 1.805, 2.675, 3.44, 4.2))):   # along the gaps and through the middles of the places
             for v in lines: near = g.math('MINIMUM', near, g.math('ABSOLUTE', g.math('SUBTRACT', q, v), 0))
-        c = g.mix(g.ramp(g.noise(.35, 2, .5), .35, .65), rgb(0x46349f), rgb(0x5639a9))
-        c = g.mix(g.ramp(near, .10, .0, (0, .16)), c, rgb(0x8a7bff)); c = g.mix(g.ramp(near, .016, .009, (0, .42)), c, rgb(0x9fa4ff))
-        c = g.mix(g.ramp(g.corner(.25), .95, .3, (0, .5)), c, rgb(0x2a1a6c))
+        c = g.mix(g.ramp(g.noise(.35, 2, .5), .35, .65), rgb(0x211b47), rgb(0x272052))
+        c = g.mix(g.ramp(near, .10, .0, (0, .05)), c, rgb(0x6f66b8)); c = g.mix(g.ramp(near, .016, .009, (0, .12)), c, rgb(0x7d78c0))
+        c = g.mix(g.ramp(g.corner(.25), .95, .3, (0, .5)), c, rgb(0x15102f))
         g.put(b.inputs['Base Color'], c); b.inputs['Coat Weight'].default_value = .3; b.inputs['Coat Roughness'].default_value = .1
     v, f = prism(box(0, 0, 2 * WALL_IN + .3, 2 * END_IN + .3), -1, FLOOR); pierce(add('Soil', v, f, material('Night', night, rough=.35), both=False))
     light = material('Morning', morning, rough=.2)
@@ -149,7 +144,7 @@ def glitter():
     star.done('Bricks', plain('Star', WHITE, .3, glow=1.1))
     bits = {c: Heap() for c in (MAGENTA, YELLOW, MINT, CYAN, WHITE, ORANGE)}; n = 0; v, f = prism(box(0, 0, 1, 1), 0, .22, .06)
     knots = [(u(-12, 12), u(-6.8, 7.8)) for _ in range(90)]                                       # it lies in drifts, not evenly
-    while n < 420:
+    while n < 140:
         kx, ky = random.choice(knots); x, y = random.gauss(kx, .5), random.gauss(ky, .5); q = random.choice((.05, .06, .08, .08, .11, .15))
         if not outside(x, y, .12) or abs(y) < .3 or not onscreen(x, y, 200) or any(math.hypot(x - a, y - b) < c for a, b, c in SPARKLES) or any(max(abs(x - a), abs(y - b)) < .45 for a, b, _, _ in STEPS) or any(math.hypot(x - a, y - b) < w * .55 for _, a, b, w, _ in STICKERS): continue
         bits[random.choice(list(bits))].lay(v, f, x, y, FLOOR + .004, u(-.5, .5), (u(-.12, .12), u(-.12, .12)), q); n += 1
@@ -168,24 +163,16 @@ def steps(mat):
 # Table -------------------------------------------------------------------------------------
 def table():
     sweet = candy('Candy'); calm = candy('Pastel', sheen=.10, glint=.10, dirt=.35)
-    PASTEL = (0xb06cff, 0xff5fae, 0xff8f5a, 0xffdc66, 0x4fe6a4, 0x4cc4ff, 0x9a7cff)                  # from the left field place over five columns to the right one
-    DEEP = (0x8a4cff, 0xff2f92, 0xff4030, 0xff7c10, 0x0cc494, 0x1e90ff, 0x7a58ff)                    # the plates under them: a dark lemon would be olive, so it is orange
-    hue = lambda row, x: mixed(row, (x / COLUMN + 3) / 6); sunny = lambda x: max(0, 1 - abs(x) / COLUMN)
     tiles(calm, calm, shape=lambda kind, x, y, w, d: box(x, y, w, d)); wall(sweet, wobble=0, step=False); plinths(sweet)
-    blocks('Plate', lambda x, y: tint(hue(DEEP, x), .445 + .065 * max(sunny(x), sunny(x - COLUMN))), .13, .022)
-    blocks('Slab', lambda x, y: tint(hue(PASTEL, x), .81 + .01 * sunny(x)), .09, .022, ((.080, -.016, -.55, .014), (.106, .016, 0, .014), (.30, 0, .4, 0), (.33, 0, 0, 0)))
+    blocks('Plate', lambda x, y: rgb(0x2f2a5c), .13, .022)                                      # one quiet tone for every place: the cards and the lit places carry the colour
+    blocks('Slab', lambda x, y: rgb(0x544d94), .09, .022, ((.080, -.016, -.55, .014), (.106, .016, 0, .014), (.30, 0, .10, 0), (.33, 0, 0, 0)))
     def around(x, y):                                                                           # once through the rainbow on each side of the seam
         return mixed(CANDY, math.atan2(y / END_OUT, x / WALL_OUT) % math.pi / math.pi)
     blocks('Wall', around, .06, .04, ((.05, -.035, -.8, .03), (.09, .035, .18, .03), (.15, .02, .75, .025)))
-    blocks('Plinth', lambda x, y: tint(rgb(0x7a4dff if x * y > 0 else 0xff4fb0), .50), .14, .05, ((.10, -.03, -.8, .025), (.14, .03, .15, .025)))
+    blocks('Plinth', lambda x, y: rgb(0x4b4585), .14, .05, ((.10, -.03, -.8, .025), (.14, .03, .15, .025)))
     def light(tree, b):
-        g = Graph(tree); at = g.node('ShaderNodeSeparateXYZ'); g.put(at.inputs[0], g.place)
-        r = g.node('ShaderNodeValToRGB'); n = len(CANDY); g.put(r.inputs[0], g.math('FRACT', g.plus(g.mul(at.outputs[0], 1 / 12.5), .5), 0))
-        for k in range(n + 1):
-            e = r.color_ramp.elements[k] if k < 2 else r.color_ramp.elements.new(1); e.position = k / n; e.color = rgb(CANDY[k % n])
-        c = g.mix(g.ramp(g.math('ABSOLUTE', at.outputs[1], 0), .035, .0, (0, .6)), r.outputs[0], (1, 1, 1, 1))
-        g.put(b.inputs['Base Color'], c); g.put(b.inputs['Emission Color'], c); b.inputs['Emission Strength'].default_value = .9
-    seam(material('Light bar', light, rough=.2), .12)
+        b.inputs['Base Color'].default_value = b.inputs['Emission Color'].default_value = rgb(0x8f86d8); b.inputs['Emission Strength'].default_value = .35
+    seam(material('Light bar', light, rough=.2), .07)
     if final: return
     pits(sweet, sweet, plain('Dark', 0x0a0420, 1)); old = set(bpy.data.objects)    # previews only: rings and stands are pictures of their own
     import memestand; memestand.keycap()
@@ -215,7 +202,7 @@ TOYS = [
     ('cloud', -4.9, -6.4, .62, 0, .2), ('cloud', 1.3, 6.4, .8, 0, .2),
 ]
 STICKERS = [('st_dots', -6.70, 1.86, .70, 0), ('st_fire', 6.72, -.62, .50, 8), ('st_bolt', -8.42, -.66, .45, 10), ('st_plus1', 8.65, .60, .75, 10), ('st_omg', 7.06, -3.98, 1.46, 4), ('st_burst', 8.94, 3.0, 1.25, 0),
-            ('st_100', -3.95, -5.24, .72, 0), ('st_404', .3, -6.3, 1.7, 5), ('st_lol', 3.4, 5.2, .95, 3), ('st_gg', -2.4, -6.5, 1.4, 8), ('st_burst2', -12.3, 6.3, 2.2, 0)]
+            ('st_lol', 3.4, 5.2, .95, 3), ('st_burst2', -12.3, 6.3, 2.2, 0)]
 
 def clear(o):
     """What a toy hides or crosses that it must not, seen from the camera: rings, stands and the other half are separate pictures."""

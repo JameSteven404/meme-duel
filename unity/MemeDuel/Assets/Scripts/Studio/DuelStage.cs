@@ -251,6 +251,7 @@ namespace MemeDuel
             if(otherSkin<0)otherSkin=skin;
             // Across the network someone may play on a table this printed field does not have.
             if(!Stone){skin=SafePrint(skin);otherSkin=SafePrint(otherSkin);}
+            else{skin=StoneArt.Shown(skin);otherSkin=StoneArt.Shown(otherSkin);}
             reduced=reduce;
             if(cove){
                 coveLight.SetFloat("_LanternNear",skin);

@@ -31,14 +31,14 @@ def face(open_, n=460):
     """Height, colour and wetness of the face over a square, with the mouth open that far. The jaw drops and the cheeks stretch."""
     a = np.linspace(-HEAD / 2, HEAD / 2, n); x, y = np.meshgrid(a, a); m = np.abs(x); o = open_
     # Outline: a wide round head, a jaw that drops, two ears.
-    jaw = .045 * o
+    jaw = .085 * o
     d = np.hypot(x / 1.12, (y - .0) / np.where(y < 0, 1.03 + jaw * 1.6, .90)) - .60
     d = meet(d, np.hypot((m - .33) / 1.05, (y + .14 + jaw * .6) / 1.0) - .34, .12)      # cheeks
     for s in (1, -1): d = meet(d, corner3(x * s, y, [(.17, .44), (.62, .14), (.60, .69)], .045), .08)
     inside = d < 0; e = np.clip(-d, 0, None)
     z = .42 * np.sqrt(1 - (1 - np.clip(e / .52, 0, 1)) ** 2)                               # blown up like a cushion
     ear = step(.52, .66, y + (m - .45) * .3) * (m > .12); z *= 1 - .45 * ear
-    cx, cy = MOUTH; cy -= .035 * o
+    cx, cy = MOUTH; cy -= .055 * o
     # Muzzle: two cushions, the chin below, the bridge of the nose, brows and eye sockets.
     puff = hump(m, y, .125 + .06 * o, -.135 + .05 * o, .15, .125); z += .125 * puff
     z += .06 * hump(x, y, 0, -.36 - .13 * o, .17, .10) + .055 * hump(x, y, 0, .10, .10, .22)
@@ -71,22 +71,28 @@ def face(open_, n=460):
     ny = .015 + .05 * o; nose = corner3(m, y - ny, [(-.10, .028), (0, -.036), (.058, .028)], .016); q = step(.006, -.006, nose)
     fur = mix(fur, q, 0xef7f92); z += .035 * step(.02, -.03, nose); wet = np.maximum(wet, .7 * q)
     fur = mix(fur, step(.013, .008, np.hypot(m - .030, y - ny + .004)) , 0x7a2c3c)
-    # Mouth: closed it is a line under the nose, open a round hole with a tongue. The meme has no teeth to speak of.
+    # Mouth: closed it is a line under the nose, open a cat's own mouth: a dark throat, a tongue on the jaw and two fangs.
     if o < .02:
         w = [(0, -.02), (0, -.12)] + [(.09 - .09 * math.cos(q), -.12 - .062 * math.sin(q)) for q in [i * 2.75 / 14 for i in range(1, 15)]]
         g = line(m, y, w); fur = mix(fur, step(.0125, .0070, g), 0x3a1a22); z -= .045 * step(.03, .0, g)
     else:
-        rx, ry = .115 + .185 * o, .045 + .262 * o
-        r = np.hypot((x - cx) / rx, (y - cy) / ry); out = (r - 1) * min(rx, ry)
-        z += .050 * np.exp(-((out - .035) / .035) ** 2) * (r > 1) + .05 * np.exp(-(out / .035) ** 2) * (r <= 1)
-        fur = mix(fur, step(.028, .012, out) * (out > -.02), 0xd9798a); wet = np.maximum(wet, step(.02, .0, out))
+        rx, ry = .115 + .145 * o, .045 + .255 * o
+        u, v = (x - cx) / (rx * (1 + .14 * np.clip((cy - y) / ry, -1, 1))), (y - cy) / ry      # wider at the jaw
+        v = v + .18 * np.exp(-((np.abs(u) - .50) / .26) ** 2) * step(0, .5, v)                  # both halves of the upper lip hang down
+        r = np.hypot(u, v); out = (r - 1) * min(rx, ry)
+        z += .035 * np.exp(-((out - .030) / .030) ** 2) * (r > 1) + .03 * np.exp(-(out / .030) ** 2) * (r <= 1)
+        fur = mix(fur, step(.015, .006, out) * (out > -.02), 0x4a2029); wet = np.maximum(wet, step(.012, .0, out))
         inner = r < 1; k = np.clip(1 - r, 0, 1)
-        deep = -.56 * step(0, .60, k) * (.35 + .65 * o)
-        tongue = hump(x, y, 0, cy - ry * .52, rx * .66, ry * .50, 3.4) * step(.03, .20, k); deep += .36 * o * tongue
+        deep = -.56 * step(0, .45, k) * (.35 + .65 * o)
+        tongue = step(1.0, .82, np.hypot(x / (rx * .70), (y - cy + ry * .66) / (ry * .62))) * step(.05, .14, k); deep += .40 * o * tongue
+        c = mix(np.zeros_like(fur) + np.array(rgb(0x9c3347)[:3]), step(.03, .24, k), 0x34091a); c = mix(c, step(.22, .50, k), 0x100308)
+        c = mix(c, tongue, 0xf08498); c = mix(c, tongue * step(-.10, .22, (y - cy) / ry + .25), 0xb04a62)      # darker towards the throat
+        c = mix(c, .5 * tongue * step(.014, .004, np.abs(x)) * step(cy + .02, cy - ry * .25, y), 0xb84a62)
+        for top, side, wide, long in ((1, .47, .058, .46), (-1, .40, .036, .20)):               # upper fangs, and two small ones below
+            root = cy + top * ry * (.80 if top > 0 else .90); t = np.clip((root - y) * top / (ry * long), -1, 1)
+            fang = step(.006, -.004, np.abs(m - rx * side) - wide * (.35 + .65 * o) * np.sqrt(np.clip(1 - t, 0, 1))) * (t > -.6) * (t < 1) * inner
+            c = mix(c, fang, 0xfffaf0); deep = deep * (1 - fang) - .03 * fang
         z = np.where(inner, z + deep, z)
-        c = mix(np.zeros_like(fur) + np.array(rgb(0xe0566f)[:3]), step(.05, .42, k), 0x4a0d1c); c = mix(c, step(.30, .62, k), 0x1c050c)
-        c = mix(c, tongue * 1.25, 0xff8a9c); c = mix(c, .55 * tongue * step(.012, .004, np.abs(x)), 0xb84a62)
-        for sx in (1, -1): c = mix(c, step(.030, .018, np.hypot((x - sx * rx * .46) / .8, (y - cy - ry * .80) / 1.25)), 0xfffaf0)     # two small fangs
         fur = np.where(inner[..., None], c, fur); wet = np.where(inner, 1 + step(0, .12, k), wet)          # over 1: inside
     # Points next to the outline are pulled onto it, and the next ones tuck in under it, down to the bed.
     rims = [inside]

@@ -191,21 +191,23 @@ namespace MemeDuel
             if(recording)Mark("Hai người chọn hai nửa sân");
             yield return Demonstrate("Linh thú");
             yield return Observe("wardrobe",24);
-            yield return Demonstrate("Xem thử sân");
-            CheckSlotGeometry();
-            Verify(stage.FieldSkin(0)==0&&stage.FieldSkin(1)==1,"independent previews");
-            yield return Observe("field-01",44);
-            yield return TrialStyle(StoneArt.Name(1),true);
-            Verify(nearStyle==1&&farStyle==1&&profile.skin==1&&ReadProfile().skin==1,"a choice counts at once");
-            yield return Observe("field-11",37);
-            yield return TrialStyle(StoneArt.Name(0),false);
-            Verify(nearStyle==1&&farStyle==0&&stage.FieldSkin(1)==0,"reverse mixed fields");
-            yield return Observe("field-10",44);
-            yield return TrialStyle(StoneArt.Name(0),true);
-            Verify(nearStyle==0&&farStyle==0,"one table for both");
-            yield return Observe("field-00",35);
-            yield return Demonstrate("Quay lại");
-            Verify(page==Place.Mascots&&profile.skin==0,"back to the wardrobe");
+            if(DuelStage.AllDecor){
+                yield return Demonstrate("Xem thử sân");
+                CheckSlotGeometry();
+                Verify(stage.FieldSkin(0)==0&&stage.FieldSkin(1)==1,"independent previews");
+                yield return Observe("field-01",44);
+                yield return TrialStyle(StoneArt.Name(1),true);
+                Verify(nearStyle==1&&farStyle==1&&profile.skin==1&&ReadProfile().skin==1,"a choice counts at once");
+                yield return Observe("field-11",37);
+                yield return TrialStyle(StoneArt.Name(0),false);
+                Verify(nearStyle==1&&farStyle==0&&stage.FieldSkin(1)==0,"reverse mixed fields");
+                yield return Observe("field-10",44);
+                yield return TrialStyle(StoneArt.Name(0),true);
+                Verify(nearStyle==0&&farStyle==0,"one table for both");
+                yield return Observe("field-00",35);
+                yield return Demonstrate("Quay lại");
+                Verify(page==Place.Mascots&&profile.skin==0,"back to the wardrobe");
+            }
             Home();yield return Drawn;
             if(recording)Mark("Thả vào ô rồi chọn cách ra bài");
             yield return OpeningHand();

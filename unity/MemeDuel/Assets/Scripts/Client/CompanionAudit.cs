@@ -34,7 +34,8 @@ namespace MemeDuel
         void ConfirmSeat(int side,int style,int id)
         {
             // The rival's stand follows their field. One's own is a separate choice.
-            Verify(stage.PodiumStyle(side)==(side==0?profile.stand:Stone?style:DuelStage.DockOf(style))&&stage.FieldSkin(side)==style&&stage.pets[side].Model==id,
+            if(Stone)style=StoneArt.Shown(style);
+            Verify(stage.PodiumStyle(side)==(side==0?StoneArt.Shown(profile.stand):Stone?style:DuelStage.DockOf(style))&&stage.FieldSkin(side)==style&&stage.pets[side].Model==id,
                 "stand and field "+side+" / "+style+" / "+id);
         }
         IEnumerator CompanionTest()

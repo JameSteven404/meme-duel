@@ -96,8 +96,8 @@ namespace MemeDuel
             Verify(roomRound==e.round&&roomSerial==e.serial&&Board.rev==e.packet.rev&&
                 (!settled||roomCheck.EndsWith(PublicPosition.Short(digest),StringComparison.Ordinal)),
                 "room comparison refers to the displayed frame");
-            Verify(stage.FieldSkin(0)==(e.seat==0?e.homeSkin:e.awaySkin)&&
-                stage.FieldSkin(1)==(e.seat==0?e.awaySkin:e.homeSkin),"LAN halves follow each seat, including on reconnect");
+            Verify(stage.FieldSkin(0)==StoneArt.Shown(e.seat==0?e.homeSkin:e.awaySkin)&&
+                stage.FieldSkin(1)==StoneArt.Shown(e.seat==0?e.awaySkin:e.homeSkin),"LAN halves follow each seat, including on reconnect");
             Verify(companions[0]==(e.seat==0?e.homeFamiliar:e.awayFamiliar)&&
                 companions[1]==(e.seat==0?e.awayFamiliar:e.homeFamiliar),"LAN companions follow each seat, including on reconnect");
             ConfirmSeat(0,e.seat==0?e.homeSkin:e.awaySkin,e.seat==0?e.homeFamiliar:e.awayFamiliar);
@@ -498,11 +498,12 @@ namespace MemeDuel
             Verify(page==Place.Home&&inviteField==""&&invitePreview==null&&roomProblem==null,
                 "second Escape returns home and forgets the invite");
             yield return Press("Linh thú");
-            if(companion>=4)yield return Press("Bộ sân");
+            if(companion>=4)yield return Press(DuelStage.AllDecor?"Bộ sân":"Bốn bạn khác");
             yield return Press(DuelStage.Names[companion]);
             yield return Press("CHỌN "+DuelStage.Names[companion].ToUpperInvariant());
             Verify(profile.familiar==companion&&profile.skin==0,"a companion leaves the selected half intact");
-            yield return Press(StoneArt.Name(skin));
+            // Skins put away are still sent, and both screens draw the default one for them.
+            profile.skin=skin;Verify(SaveProfile(),"a saved skin");
             Back();yield return Drawn;
             yield return Press("ĐẤU VỚI BẠN");
             Verify(!roomHost&&roomDeck==other&&networkPage==other/6,"guest and LAN deck retained");
@@ -606,7 +607,7 @@ namespace MemeDuel
             // from the wardrobe before joining. Keep the Linux example on its original IDs.
             int ownSkin=external?1:host?3:2,otherSkin=external?1:host?2:3;
             int ownPet=external?3:host?6:7,otherPet=external?2:host?7:6;
-            bool ExpectedStyles()=>Stone&&!stage.Cutting&&stage.FieldSkin(0)==ownSkin&&stage.FieldSkin(1)==otherSkin&&
+            bool ExpectedStyles()=>Stone&&!stage.Cutting&&stage.FieldSkin(0)==StoneArt.Shown(ownSkin)&&stage.FieldSkin(1)==StoneArt.Shown(otherSkin)&&
                 companions[0]==ownPet&&companions[1]==otherPet;
             profile.neon=false;profile.skin=profile.familiar=0;
             profile.shortEffects=true;profile.reduced=true;

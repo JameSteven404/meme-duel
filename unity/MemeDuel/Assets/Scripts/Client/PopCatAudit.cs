@@ -10,6 +10,11 @@ namespace MemeDuel
         IEnumerator PopCatTest()
         {
             profile.neon=false;profile.skin=profile.stand=profile.ring=0;profile.reduced=profile.shortEffects=false;profile.shake=0;
+            // A new table on a slow computer: the cat has no time to say hello, and is simply shut.
+            UseField(false);UseField(true);stage.live=false;Apply();
+            for(int n=0;n<300&&!(stage.FaceShown(0)&&stage.FaceShown(1));n++)yield return Drawn;
+            Verify(stage.FaceShown(0)&&stage.FaceShown(1)&&stage.Gape(0)==0,"a new cat shows one face");
+            stage.live=true;
             int fed=0;
             foreach(var (was,now,kept) in new[]{(new[]{1,2,3},new[]{1,3,9},2),(new[]{1,2},new[]{1,2,7,8},2),(new[]{4,4,5},new[]{4,5},2),(new int[0],new[]{6},0),(new[]{1,2},new int[0],0)})
                 Verify(DuelStage.Kept(was,now)==kept,"a card that comes while another leaves is seen "+kept);

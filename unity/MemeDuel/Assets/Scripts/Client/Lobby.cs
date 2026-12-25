@@ -57,7 +57,7 @@ namespace MemeDuel
         void Landing()
         {
             PrepareLabels();
-            bool lantern=profile.neon&&profile.skin==1;
+            bool lantern=Printed&&profile.skin==1;
             Picture(R(0,0,1600,900),Tile(lantern?"menu":"global-menu"));
             if(lantern)Box(R(0,0,626,900),C(0x07132b,.56f));
             const float x=Edge,w=496,half=(w-8)/2;
@@ -83,10 +83,13 @@ namespace MemeDuel
                 else GoSetup(OpenVerified);
                 return;
             }
-            string[] rooms={"Kho bài","Linh thú","Trang trí sân","Xem triệu hồi","Ván đã chơi","Danh sách tập",
+            string[] rooms={"Kho bài","Linh thú",DuelStage.AllDecor?"Trang trí sân":null,"Xem triệu hồi","Ván đã chơi","Danh sách tập",
                 freePending?"Chọn trận mới":OpenVerified?StockLabel:FullArtLabel,"Tra cứu luật"};
-            for(int i=0;i<rooms.Length;i++){
-                if(!Tab(R(x+(half+8)*(i%2),664+48*(i/2),half,40),rooms[i],false))continue;
+            for(int i=0,k=-1;i<rooms.Length;i++){
+                if(rooms[i]==null)continue;
+                k++;
+                bool alone=i==rooms.Length-1&&k%2==0;
+                if(!Tab(R(x+(half+8)*(k%2),664+48*(k/2),alone?w:half,40),rooms[i],false))continue;
                 if(i==0)OpenLibrary(false);
                 else if(i==1){wardrobeFromSetup=false;Change(Place.Mascots);}
                 else if(i==2){stage.studioIndex=profile.familiar;TryField();}

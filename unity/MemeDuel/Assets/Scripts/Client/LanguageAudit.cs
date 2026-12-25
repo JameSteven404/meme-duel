@@ -109,17 +109,19 @@ namespace MemeDuel
                     yield return Press("Đã xong");
                     context="dress";
                     yield return Press("Linh thú");
-                    yield return Press("Xem thử sân");
-                    foreach(string category in decorNames){
-                        yield return Press(category);
-                        yield return TrialStyle(Stone?StoneArt.Name(3):FieldName(3),false);
-                        yield return Frames(5);Snap("fields-"+decor+"-"+code,true);
+                    if(DuelStage.AllDecor){
+                        yield return Press("Xem thử sân");
+                        foreach(string category in decorNames){
+                            yield return Press(category);
+                            yield return TrialStyle(Stone?StoneArt.Name(3):FieldName(3),false);
+                            yield return Frames(5);Snap("fields-"+decor+"-"+code,true);
+                        }
+                        context="diorama";
+                        yield return Press("Xem gần");
+                        yield return Frames(2);Snap("diorama-"+code,true);
+                        yield return Press("Trở về sân");
+                        yield return Press("Quay lại");
                     }
-                    context="diorama";
-                    yield return Press("Xem gần");
-                    yield return Frames(2);Snap("diorama-"+code,true);
-                    yield return Press("Trở về sân");
-                    yield return Press("Quay lại");
                     Home();yield return Drawn;
                     context="academy";
                     yield return Press("HƯỚNG DẪN CHƠI");

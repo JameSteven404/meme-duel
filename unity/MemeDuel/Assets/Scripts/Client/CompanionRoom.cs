@@ -105,7 +105,7 @@ namespace MemeDuel
             if(Tab(R(48,136,160,48),"Ban đầu",!pack)&&pack){
                 TryMate(profile.familiar<DuelFamiliar.Originals?profile.familiar:0);return;
             }
-            if(Tab(R(216,136,160,48),"Bộ sân",pack)&&!pack){
+            if(Tab(R(216,136,160,48),AllDecor?"Bộ sân":"Bốn bạn khác",pack)&&!pack){
                 TryMate(profile.familiar>=DuelFamiliar.Originals?profile.familiar:PackPet(DuelStage.SafePrint(profile.skin)));return;
             }
             if(!stage.Outfit&&Button(R(1304,136,248,48),single?"Về danh sách":"Xem gần",null,true,17,true)){
@@ -119,11 +119,11 @@ namespace MemeDuel
                 Text(R(1240,265,288,63),Names[which].ToUpperInvariant(),39,badge,Face.Smash,TextAnchor.MiddleLeft,false,22);
                 Text(R(1240,335,288,85),PetNotes[which],18,Ivory,Face.Plain,TextAnchor.UpperLeft,true,13);
                 Box(R(1240,425,288,2),Thin);
-                if(pack){
+                if(pack&&AllDecor){
                     if(Tab(R(1240,440,140,40),"Theo bộ",!stage.FieldStand))stage.MatchStand(false);
                     if(Tab(R(1388,440,140,40),"Bệ của bạn",stage.FieldStand))stage.MatchStand(true);
                 }else Text(R(1240,440,288,40),"Bệ trưng bày",17,Pale,Face.Bold);
-                Text(R(1240,492,288,36),pack&&!stage.FieldStand?FieldName(which-DuelFamiliar.Originals):OwnField,20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
+                Text(R(1240,492,288,36),pack&&AllDecor&&!stage.FieldStand?FieldName(which-DuelFamiliar.Originals):OwnField,20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
                 Text(R(1240,529,288,35),StandName(style),17,Pale,Face.Plain,TextAnchor.MiddleLeft,false,13);
                 if(Button(R(1240,586,288,48),"Thử bệ",null,true,17))TryStand(which);
                 if(Button(R(48,576,328,48),stage.MateElevation<34?"Góc trên sân":"Góc mặc định",null,true,16)){
@@ -148,7 +148,7 @@ namespace MemeDuel
                 string label=Names[i]+(i==profile.familiar?"   • Đang dùng":"");
                 if(Tab(chip,label,which==i)){TryMate(i);return;}
                 if(!single&&!stage.Outfit)
-                    Mid(R(x-158,656,316,31),pack?FieldName(i-DuelFamiliar.Originals):StandName(style),15,
+                    Mid(R(x-158,656,316,31),pack&&AllDecor?FieldName(i-DuelFamiliar.Originals):StandName(style),15,
                         which==i?Pet(i):Pale,Face.Bold,12);
             }
             Box(R(48,696,1504,2),Thin);
@@ -158,20 +158,22 @@ namespace MemeDuel
                 if(Arrow(R(328,712,48,56),1))petCue=(petCue+1)%Motions.Length;
             }else Mid(R(48,712,328,56),"TRANG PHỤC 3D",19,Pale);
             if(Button(R(392,712,176,56),spinPet?"Dừng xoay":"Xoay 360°",null,!profile.reduced))spinPet=!spinPet;
-            if(pack){
+            if(pack&&AllDecor){
                 int ownStyle=which-DuelFamiliar.Originals;
                 bool equipped=profile.familiar==which&&profile.neon&&profile.skin==ownStyle&&profile.stand==DuelStage.DockOf(ownStyle);
                 string setName=Names[which]+"   ·   "+DuelLanguage.Display(FieldName(ownStyle));
                 if(MateAction(R(584,712,448,56),equipped?"Đang dùng trọn bộ":"Dùng trọn bộ",setName,Sun,equipped)){
                     Equip(which,true);return;
                 }
-            }else if(Button(R(584,712,448,56),stage.Outfit?"Bốn linh thú":"Xem trang phục 3D")){
+            }else if(!pack&&Button(R(584,712,448,56),stage.Outfit?"Bốn linh thú":"Xem trang phục 3D")){
                 mateHeld=spinPet=false;stage.ShowOutfit(!stage.Outfit);
             }
             bool chosen=which==profile.familiar;
-            string sole=chosen?DuelLanguage.Display(OwnField)+"   ·   "+DuelLanguage.Display(StandName(profile.stand)):"Dùng riêng linh thú";
+            string sole=chosen?DuelLanguage.Display(OwnField)+"   ·   "+DuelLanguage.Display(StandName(StoneArt.Shown(profile.stand))):"Dùng riêng linh thú";
             if(MateAction(R(1048,712,504,56),chosen?"ĐANG ĐỒNG HÀNH":"CHỌN "+Names[which].ToUpperInvariant(),sole,Mint,chosen))
                 Equip(which,false);
+            if(Button(R(1264,792,288,56),"Đấu tự do",null,true,18,true)){GoSetup(wardrobeFromSetup?curatedMatch:OpenVerified);return;}
+            if(!AllDecor)return;
             Text(R(48,792,176,56),"NỬA SÂN BẠN",17,Pale,Face.Bold,TextAnchor.MiddleLeft,false,12);
             for(int i=0;i<=StoneArt.Count;i++){
                 bool printed=i==StoneArt.Count;
@@ -181,8 +183,7 @@ namespace MemeDuel
                     SaveProfile();
                 }
             }
-            if(Button(R(984,792,264,56),"Xem thử sân",Sky,true,18)){TryField();return;}
-            if(Button(R(1264,792,288,56),"Đấu tự do",null,true,18,true))GoSetup(wardrobeFromSetup?curatedMatch:OpenVerified);
+            if(Button(R(984,792,264,56),"Xem thử sân",Sky,true,18))TryField();
         }
     }
 }

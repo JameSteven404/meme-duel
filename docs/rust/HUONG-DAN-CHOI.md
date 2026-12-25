@@ -70,15 +70,13 @@ Ví dụ, nếu Hoàng Thượng có 2.600 Gắt thay vì 2.300, hãy tìm dòng
 
 Trong **Cài đặt → Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Bạn cũng có thể giảm chuyển động hoặc tắt riêng rung bàn. Mục **Âm thanh** chỉnh âm lượng tổng, nhạc và hiệu ứng. Mục **Hiển thị** chỉnh độ phân giải cửa sổ, chất lượng đồ họa và giới hạn FPS.
 
-Vào **Linh thú → Bộ sân** để thử Turbo, Lân, Mực hoặc Luna. **Dùng trọn bộ** lưu linh thú và sân đi kèm. **CHỌN** kèm tên chỉ đổi linh thú. Bạn cũng có thể chọn một trong bốn bạn ở **Ban đầu**. Trong **Xem gần**, kéo để xoay, bấm **Góc trên sân** để nhìn từ cao và **Thử bệ** để xem bệ phản ứng. Muốn đổi riêng bệ, vào **Trang trí sân → Bệ linh thú**.
+Vào **Linh thú** để đổi bạn đồng hành: bốn bạn ở **Ban đầu**, và Turbo, Lân, Mực, Luna ở **Bốn bạn khác**. Bấm **CHỌN** kèm tên để dùng. Trong **Xem gần**, kéo để xoay, bấm **Góc trên sân** để nhìn từ cao và **Thử bệ** để xem bệ phản ứng.
 
-Vào **Trang trí sân** ở sảnh. Thẻ **Sân** có Sân meme và bốn sân đá, thẻ **Bệ linh thú** và **Mộ và vùng loại** đổi riêng từng món, thẻ **Sân in** có **Toàn cầu**, **Phố đèn lồng**, **Vịnh san hô** và **Trạm quỹ đạo**. Kiểu mộ chỉ hiện trên Sân meme và bốn sân đá, **Sân in** giữ mộ riêng của nó. Bấm món nào là lưu món đó ngay, và chỉ đổi nửa sân của bạn. Hàng **Sân đối thủ** ở trên chỉ để xem thử hai sân đặt cạnh nhau. Khi vào trận, nửa sân của bạn dùng kiểu bạn đã chọn. Đấu qua mạng, hai người nên cùng dùng thẻ **Sân** hoặc cùng dùng **Sân in**. Nếu khác loại, mỗi máy vẽ nửa bên kia bằng bộ sân của mình.
+Mọi trận dùng chung **Sân meme**. Các sân, bệ và kiểu mộ khác đang cất đi, sẽ trở lại khi bộ mặc định hoàn chỉnh. Hồ sơ cũ đã chọn sân khác vẫn mở được và hiện Sân meme.
 
-**Sân meme** là sân mặc định. Mộ là con Popcat: lá xuống mộ thì mèo há miệng nuốt từng lá rồi ngậm lại, rê chuột vào mèo để thấy lá trên cùng, bấm vào mèo để mở danh sách.
+Mộ là con Popcat: lá xuống mộ thì mèo há miệng nuốt từng lá rồi ngậm lại, rê chuột vào mèo để thấy lá trên cùng, bấm vào mèo để mở danh sách.
 
-Riêng **Sân in** có vật trang trí để nghịch. Chọn **Phố đèn lồng**, bấm mái hiên góc dưới bên phải rồi chọn **Xem gần**. Kéo chuột để xoay, bấm **Phát lại** để xem ba đèn lồng đung đưa. Dùng **←** và **→** để đổi món, **Home** để về góc mặc định và **Esc** để trở về sân.
-
-Khi đấu trên **Sân in**, bấm trực tiếp vào vật trang trí khi rảnh tay. Trên mọi sân, bạn có thể bấm vào linh thú. Nếu bảng thông tin che mất một góc, bấm nút **Tạm dừng** ở góc trên bên trái rồi chọn **Góc toàn sân**. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
+Trên sân, bạn có thể bấm vào linh thú. Nếu bảng thông tin che mất một góc, bấm nút **Tạm dừng** ở góc trên bên trái rồi chọn **Góc toàn sân**. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
 
 ## Chọn bài theo điều muốn học
 

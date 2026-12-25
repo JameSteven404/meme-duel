@@ -126,7 +126,7 @@ namespace MemeDuel
                 G.Touch=()=>audioBus.Cue("tap");
                 if(Array.IndexOf(args,"-neonField")>=0)profile.neon=true;
                 if(preview||Array.IndexOf(args,"-stoneField")>=0)profile.neon=false;
-                DuelStage.Stone=!profile.neon;
+                DuelStage.Stone=!Printed;
                 stage=new DuelStage(transform,db,prints){sound=audioBus,HandPrint=HandPrint,live=true};
                 chaptersPick=profile.unlocked;
                 Apply();
@@ -163,7 +163,7 @@ namespace MemeDuel
         }
         void Apply()
         {
-            if(page==Place.Arena||page==Place.Mascots)UseField(!profile.neon);
+            if(page==Place.Arena||page==Place.Mascots)UseField(!Printed);
             ApplyAudioSettings();
             bool inMatch=page==Place.Arena&&match!=null;
             companions[0]=inMatch?DuelFamiliar.Safe(match.mine):profile.familiar;
@@ -187,7 +187,7 @@ namespace MemeDuel
                     match.farBoard=farField+1;
                 }
             }
-            stage.stand=profile.stand;stage.ring=profile.ring;
+            stage.stand=StoneArt.Shown(profile.stand);stage.ring=StoneArt.Shown(profile.ring);
             stage.Dress(myField,companions[0],companions[1],profile.reduced,farField);
         }
         void Change(Place next)
@@ -207,7 +207,7 @@ namespace MemeDuel
             mateHeld=mateDragged=spinPet=false;
             if(next==Place.Mascots)stage.studioIndex=profile.familiar;
             if(next==Place.Lines)stage.studioIndex=0;
-            if(onField||next==Place.Mascots)UseField(!profile.neon);
+            if(onField||next==Place.Mascots)UseField(!Printed);
             stage.SetMode(onField,next==Place.Mascots||next==Place.Lines);
             audioBus.EndProps();
             audioBus.SetBattle(onField);

@@ -42,7 +42,9 @@ namespace MemeDuel
         public int Falling(int seat)=>mouths[seat]==null?0:Array.FindAll(mouths[seat].card,c=>c&&c.enabled).Length;
         // The waiting card goes first and at once: another one in its place, or none, would look like a swap.
         public bool Handed(int seat)=>!Waiting(seat).HasValue||Falling(seat)==1&&mouths[seat].bites[0].id==Waiting(seat).Value;
-        public bool FaceShown(int seat)=>mouths[seat]!=null&&mouths[seat].shown>=0&&mouths[seat].face[mouths[seat].shown].enabled;
+        // Exactly one of the four, and the right one. More at once look like rings around the mouth.
+        public bool FaceShown(int seat)=>mouths[seat]!=null&&mouths[seat].shown>=0&&mouths[seat].face[mouths[seat].shown].enabled&&
+            Array.FindAll(mouths[seat].face,f=>f&&f.enabled).Length==1;
         // How many cards at the start of the pile lay there before. One may leave from the middle while another comes.
         internal static int Kept(int[] was,int[] now)
         {
@@ -55,9 +57,9 @@ namespace MemeDuel
         {
             var m=mouths[seat]??=new Mouth();
             for(int k=0;k<Faces;k++){
+                if(!m.face[k]&&now.faces!=null)m.face[k]=Bind(Node("Cat "+seat+" "+k,dressing),null,table[seat].sharedMaterial);
                 if(m.face[k])m.face[k].enabled=false;
                 if(now.faces==null)continue;
-                if(!m.face[k])m.face[k]=Bind(Node("Cat "+seat+" "+k,dressing),null,table[seat].sharedMaterial);
                 m.face[k].GetComponent<MeshFilter>().sharedMesh=now.faces[k].mesh;
                 Tint(m.face[k],Color.white,now.faces[k].print);
             }

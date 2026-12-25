@@ -10,7 +10,8 @@ namespace MemeDuel
         bool fieldFromHome;
         static string FieldName(int id)=>DuelStage.FieldName(id);
         bool TableChosen(int id)=>!profile.neon&&profile.skin==id;
-        string OwnField=>profile.neon?FieldName(profile.skin):StoneArt.Name(profile.skin);
+        bool Printed=>DuelStage.AllDecor&&profile.neon;
+        string OwnField=>Printed?FieldName(profile.skin):StoneArt.Name(StoneArt.Shown(profile.skin));
         // The printed field to go back to from the stone.
         int LastPrinted=>profile.neon?profile.skin:profile.print;
         void ChooseField(int id,bool printed)

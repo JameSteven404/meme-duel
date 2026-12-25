@@ -138,8 +138,6 @@ namespace MemeDuel
             StartGame(0,true);EndDeal();
             yield return Drawn;yield return Drawn;Snap("tutorial");
             GUIReset();yield return Drawn;yield return Drawn;Snap("board");
-            profile.neon=true;profile.skin=1;Apply();yield return Drawn;yield return Drawn;Snap("old");
-            profile.neon=true;profile.skin=0;Apply();
             Hint();yield return Drawn;Answer(Engine.Hint());
             for(int k=0;k<150 && (waiting||!human);k++)yield return Drawn;
             yield return Drawn;Snap("two");OpenPile(0,Zone.Extra);yield return Drawn;yield return Drawn;Snap("pile");

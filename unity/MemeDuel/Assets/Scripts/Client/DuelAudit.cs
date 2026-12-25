@@ -96,13 +96,12 @@ namespace MemeDuel
             yield return Press("Thử Yuzu");
             yield return Press("CHỌN YUZU");
             Verify(profile.familiar==2,"use companion");
-            yield return Press(decorNames[DuelStage.Prints2D]);
             yield return Press("Đấu tự do");
             Verify(curatedMatch,"wardrobe keeps the new player default");
             yield return Press(StockLabel);
             yield return Press("Bộ của máy");yield return Press("deck 0");
             yield return Press("Bộ của bạn");yield return Press("deck 6");
-            yield return Press("Tập sự");yield return Press("Bạn");
+            yield return Press("Tập sự");
             Verify(profile.difficulty==3&&profile.away==0&&profile.home==6,"setup");
             Snap("easy");
             seedForTest=105;
@@ -112,7 +111,7 @@ namespace MemeDuel
             if(dealing){Snap("deal");yield return Press("Bỏ qua   [Space]");}
             yield return WaitForHuman();
             yield return Press("Tạm dừng");yield return Press("Cài đặt");
-            yield return Press(StoneArt.Name(0));yield return Press("Đã xong");
+            yield return Press("Đã xong");
             yield return Press("TIẾP TỤC");
             Verify(overlay==Overlay.None&&profile.skin==0,"pause and settings");
             yield return Press("Bộ phụ");Snap("extra");yield return Press("Quay lại");
