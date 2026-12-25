@@ -3,9 +3,22 @@ use super::data::*;
 use super::state::*;
 use super::stats::side;
 
-/// Việc hiệu ứng chắc chắn sẽ làm khi giải (NEG-12). Lựa chọn lúc giải thì không tính.
+/// Việc mà lá "khi một hiệu ứng làm X" nghe được (NEG-12). Rút, tìm, gọi thì phần có thể xảy ra cũng tính.
+/// Phá, trục xuất, gây sát thương, vô hiệu thì phải chắc chắn làm.
 pub fn does(e: &Effect) -> Vec<Does> {
-    acts(e, &e.run)
+    let maybe = |d: &Does| {
+        matches!(
+            d,
+            Does::Draw | Does::Search | Does::Summon | Does::GraveSummon
+        )
+    };
+    let mut out = acts(e, &e.run);
+    for op in ops(&e.run).flat_map(Op::deep) {
+        for run in op.inner() {
+            out.extend(acts(e, run).into_iter().filter(maybe));
+        }
+    }
+    out
 }
 fn acts(e: &Effect, run: &[Item]) -> Vec<Does> {
     let mut out = vec![];
@@ -334,7 +347,7 @@ impl State {
             ..cx.clone()
         };
         // Hiệu ứng bắt buộc vẫn kích dù biết trước là không làm được, như rút khi hết bộ bài (TRG-1).
-        self.enough_targets(e, &cx) && (e.must || self.can_items(&e.run, &cx))
+        e.must || self.enough_targets(e, &cx) && self.can_items(&e.run, &cx)
     }
     fn payable(&self, cx: &Cx, cost: &[Op]) -> bool {
         let mut gone = vec![];
@@ -634,7 +647,13 @@ impl State {
         }
         cx.src = self.obj(u);
         let mut targets = [vec![], vec![]];
-        for i in 0..e.target.len() {
+        // Hiệu ứng bắt buộc không có mục tiêu vẫn lên chuỗi, rồi không làm gì (TGT-3).
+        let groups = if self.enough_targets(e, &cx) {
+            e.target.len()
+        } else {
+            0
+        };
+        for i in 0..groups {
             let p = &e.target[i];
             let taken: Vec<Uid> = targets.concat().iter().map(|o: &Obj| o.uid).collect();
             let offer = |s: &Self, got: &[Uid]| {
@@ -982,7 +1001,8 @@ impl State {
         if self.summon.is_some() {
             self.land();
         }
-        if self.stage == Stage::HandLimit {
+        // Lúc tính sát thương cũng chỉ có đúng một chuỗi (DMG-7).
+        if matches!(self.stage, Stage::HandLimit | Stage::DmgCalc) {
             self.leave();
         } else {
             self.win = Win::Check;
