@@ -57,6 +57,7 @@ export function basicAnswer(prompt: Prompt): Uint8Array {
       return selectPlaces(...prompt.places.slice(0, prompt.count));
     case 'card':
       return selectCards(...Array.from({ length: prompt.min }, (_, index) => index));
+    case 'one': return prompt.done ? integers(-1) : integers(1, 0);
     case 'yesNo': return integers(1);
     case 'sort': return Uint8Array.of(0xff);
     case 'idle':
