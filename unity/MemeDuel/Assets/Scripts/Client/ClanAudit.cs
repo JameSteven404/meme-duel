@@ -217,7 +217,8 @@ namespace MemeDuel
             List<(int,Rect)> Shown(bool table)
             {
                 var list=new List<(int,Rect)>();
-                if(!table)for(int i=0;i<mine.hand.Length;i++){var p=HandPrint(Board,0,i).Value;list.Add((mine.hand[i],Core(p.at,p.size)));}
+                // The light around each card breathes over the edges of the two beside it.
+                if(!table)for(int i=0;i<mine.hand.Length;i++){var p=HandPrint(Board,0,i).Value;list.Add((mine.hand[i],Core(p.at-new Vector2(p.size.x*.075f,0),new Vector2(p.size.x*.6f,p.size.y))));}
                 else for(int i=0;i<units.Length;i++){var r=stage.PrintBounds(stage.Find(Zone.Unit,0,i),false);list.Add((units[i],Core(r.center,r.size)));}
                 return list;
             }

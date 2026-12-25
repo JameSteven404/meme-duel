@@ -104,11 +104,11 @@ namespace MemeDuel
         bool ShowKeys=>profile.coach&&canPlay&&!Carrying&&pendingDrop==null&&!hasChoice&&
             !PhaseMenu&&!ChainOpen&&Board.sides[0].hand.Length<=9;
         static Rect HandTab(Rect face)=>R(face.center.x-14,face.y-15,28,16);
-        static void HandKey(Rect face,int index)
+        void HandKey(Rect face,int index)
         {
             var tag=HandTab(face);
             Box(Inset(tag,-1.6f),Ink,4);
-            Box(tag,Mint,3);
+            Box(tag,PlayTone(Zone.Hand,index),3);
             Mid(tag,(index+1).ToString(),16,Ink,Face.Count);
         }
         // The small raised edge belongs to the card, too. The resting tab can be

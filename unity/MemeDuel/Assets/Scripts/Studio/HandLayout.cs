@@ -4,7 +4,8 @@ namespace MemeDuel
 {
     // Use the same anchors for the deal, hand, hit tests, flight and replay.
     // The hand is the nearest thing to the player, so its cards are the largest. They
-    // start under the back row and run off the canvas. A raised card shows all of itself.
+    // start under the back row and run off the canvas. A raised card grows, so that its picture and
+    // numbers read without the large view, and shows all of itself.
     internal static class HandLayout
     {
         // The fan is the original's: the pitch never shrinks before the row leaves
@@ -15,7 +16,7 @@ namespace MemeDuel
         public static float Width(int side)=>side==0?133:109.5f;
         public static float Height(int side)=>Width(side)*Prints.FaceH/Prints.FaceW;
         public static float Top(bool replay)=>758;
-        public static float Lift(bool reduced)=>96;
+        public const float RaisedWidth=172,RaisedTop=896-RaisedWidth*Prints.FaceH/Prints.FaceW;
         public static Vector2 Center(int side,int count,int index,bool replay)
         {
             float f=index-(count-1)*.5f,x=Spacing(side,count)*f,drop=x*x/(2*Curve)+Mathf.Clamp(count-5,0,2)*4.5f;
@@ -29,10 +30,10 @@ namespace MemeDuel
         public static Rect Bounds(int side,int count,int index,bool replay,bool raised=false,bool reduced=false)
         {
             var v=Center(side,count,index,replay);
-            float w=raised&&side==0&&!reduced?132:Width(side);
+            float w=raised&&side==0?RaisedWidth:Width(side);
             float h=w*Prints.FaceH/Prints.FaceW;
             // A raised card shows whole wherever it lies in the fan.
-            float y=raised&&side==0?Top(replay)-Lift(reduced):v.y-Height(side)*.5f-(raised?Lift(reduced):0);
+            float y=raised&&side==0?RaisedTop:v.y-Height(side)*.5f;
             return new Rect(v.x-w*.5f,y,w,h);
         }
     }

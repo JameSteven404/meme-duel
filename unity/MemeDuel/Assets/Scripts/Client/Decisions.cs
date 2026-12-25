@@ -39,6 +39,16 @@ namespace MemeDuel
             return -1;
         }
         bool Usable(Zone z,int index)=>FreeTurn&&FirstPick(z,0,z==Zone.Extra||z==Zone.Grave||z==Zone.Out?-1:index)>=0;
+        // Two kinds of light: one for a card with an effect to use now, one for a card that can only be played.
+        bool Activates(Zone z,int index)
+        {
+            if(!FreeTurn)return false;
+            int at=z==Zone.Extra||z==Zone.Grave||z==Zone.Out?-1:index;
+            for(int i=0;i<Picks.Length;i++)if(Picks[i].act=="activate"&&Offers(i,z,0,at))return true;
+            return false;
+        }
+        Color PlayTone(Zone z,int index)=>Activates(z,index)?EffectLight:Mint;
+        float RimPulse=>profile.reduced?.95f:.82f+.18f*Mathf.Sin(uiTime*3.4f);
         void GUIReset()
         {
             pendingDrop=null;stage?.ClearPreview();

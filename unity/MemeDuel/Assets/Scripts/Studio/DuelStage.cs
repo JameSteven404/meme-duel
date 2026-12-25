@@ -14,7 +14,7 @@ namespace MemeDuel
         public Transform rim;
         public Renderer pad,face,shadow;
         public Renderer[] stack;
-        public bool occupied,guard,concealed,glowing,pointed;
+        public bool occupied,guard,concealed,glowing,pointed,effect;
         // On the stone: a soft light around the place, and a tint inside it.
         public Renderer halo,fill;
         public int look=-9;
@@ -24,7 +24,7 @@ namespace MemeDuel
     {
         public static Color C(int rgb,float a=1) => new Color(((rgb>>16)&255)/255f,((rgb>>8)&255)/255f,(rgb&255)/255f,a);
         public static Color Alpha(Color c,float a) { c.a=a;return c; }
-        public static readonly Color Ink=C(0x070f2b),Ivory=C(0xfff9ea),Mint=C(0x54ffbd),Rose=C(0xff3978),
+        public static readonly Color Ink=C(0x070f2b),Ivory=C(0xfff9ea),Mint=C(0x54ffbd),EffectLight=C(0xffd21f),Rose=C(0xff3978),
             Sun=C(0xffe339),Blue=C(0x3757ff),Pale=C(0xbbcaed),Steel=C(0x536588),Sky=C(0x68dbff),
             Paper=C(0xf5f6ff),Violet=C(0xc696ff),Night=C(0x0c1639),Fade=C(0x08102c,.92f);
         public static Color Team(int n) => n==0 ? Mint : Rose;
@@ -209,16 +209,17 @@ namespace MemeDuel
             if(Stone)Settle(s);
             Light(s,false,false);
         }
-        public void Light(Station s,bool glowing,bool pointed)
+        // The light of a card with an effect to use differs from the one of a card that only moves.
+        public void Light(Station s,bool glowing,bool pointed,bool effect=false)
         {
             int faceSkin=s.zone==Zone.Unit&&s.index>=5?0:fieldSkin[s.side];
-            int mark=(glowing?2:0)+(pointed?1:0)+s.side*4+(s.occupied?8:0)+faceSkin*16;
+            int mark=(glowing?2:0)+(pointed?1:0)+s.side*4+(s.occupied?8:0)+faceSkin*16+(effect?1<<12:0);
             if(s.look==mark)return;
-            s.look=mark;s.glowing=glowing;s.pointed=pointed;
+            s.look=mark;s.glowing=glowing;s.pointed=pointed;s.effect=effect;
             if(Stone){LightStone(s,glowing,pointed);return;}
             Color tone=s.zone==Zone.Unit && s.index>=5?Swatch.Sky:Swatch.Team(s.side);
             Color idle=Swatch.C(faceSkin switch{1=>0xe1bf7a,2=>0x8ee7d5,3=>0xd4b3fa,_=>0x8ca1cc});
-            Color led=pointed?Swatch.Sun:glowing?Swatch.Mint:Color.Lerp(Swatch.Night,Color.Lerp(idle,tone,.27f),s.occupied?.85f:.63f);
+            Color led=pointed?Swatch.Sun:glowing?effect?Swatch.EffectLight:Swatch.Mint:Color.Lerp(Swatch.Night,Color.Lerp(idle,tone,.27f),s.occupied?.85f:.63f);
             Beam(s.rim,led);
             var quiet=faceSkin switch{
                 1=>Swatch.C(0x1d1723,.50f),2=>Swatch.C(0x052539,.42f),3=>Swatch.C(0x1b1244,.44f),
@@ -267,7 +268,7 @@ namespace MemeDuel
                 refresh|=SeatMate(0,mine);
                 refresh|=SeatMate(1,rival);
             }
-            foreach(var s in slots)Light(s,s.glowing,s.pointed);
+            foreach(var s in slots)Light(s,s.glowing,s.pointed,s.effect);
             if(IsStudio)RefreshWardrobe();
             else if(refresh)BindPropShadow();
         }

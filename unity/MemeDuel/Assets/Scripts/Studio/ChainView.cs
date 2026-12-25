@@ -67,13 +67,13 @@ namespace MemeDuel
 
             int n=VisibleLinks,count=Mathf.Min(WindowLinks,n);
             int start=Mathf.Clamp(currentLink-2,0,n-count);
-            float mid=start+(count-1)*.5f,ease=1-Mathf.Exp(-Mathf.Clamp(clock-chainClock,0,.05f)*16);
+            float mid=start+(count-1)*.5f,dt=Mathf.Clamp(clock-chainClock,0,.05f);
             bool fresh=float.IsNaN(chainMid);
             chainClock=clock;
-            chainMid=fresh?mid:Mathf.Lerp(chainMid,mid,ease);
+            chainMid=fresh?mid:Mathf.Lerp(chainMid,mid,1-Mathf.Exp(-dt*16));
             for(int j=0;j<linkFocus.Length;j++){
                 float to=j==currentLink?1:0;
-                linkFocus[j]=fresh||to>0&&Attaching?to:Mathf.Lerp(linkFocus[j],to,ease);
+                linkFocus[j]=fresh||to>0&&Attaching?to:Mathf.MoveTowards(linkFocus[j],to,dt*4);
             }
             chainRects.Clear();
             int source=ResultSource-1;
@@ -126,7 +126,7 @@ namespace MemeDuel
         }
         void DrawLinkCard(int index,float t,float alpha)
         {
-            float focus=index<linkFocus.Length?linkFocus[index]:index==currentLink?1:0;
+            float focus=index<linkFocus.Length?Ease(0,1,linkFocus[index]):index==currentLink?1:0;
             float shown=Mathf.Max(focus,RowAlpha(index));
             if(shown<=.001f)return;
             var link=replies[index];

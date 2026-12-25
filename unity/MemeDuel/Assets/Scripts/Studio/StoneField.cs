@@ -123,10 +123,12 @@ namespace MemeDuel
             if(!glowing&&!pointed)return;
             // Hovering an inert card does not make it look playable. A destination
             // changes from jade to amber as the pointer actually crosses its rim.
-            var accent=glowing?pointed?C(0xffc333):C(0x08b786):C(0xffedbd);
+            // A usable card shines more than an empty place, in the colour of what it can do.
+            bool card=glowing&&s.occupied;
+            var accent=glowing?pointed||s.effect?EffectLight:card?Mint:C(0x08b786):C(0xffedbd);
             Tint(s.fill,Alpha(accent,pointed?.36f:.18f));
-            Tint(s.halo,Alpha(accent,pointed?.84f:.52f));
-            Tint(s.pad,glowing?pointed?C(0xffd142):C(0x1adfa1):Color.white);
+            Tint(s.halo,Alpha(accent,pointed||card?.95f:.52f));
+            Tint(s.pad,glowing?pointed||s.effect?EffectLight:card?Mint:C(0x1adfa1):Color.white);
         }
         // The companion's face for its player's plate, photographed once on its own podium.
         readonly Texture2D[,] badges=new Texture2D[2,DuelFamiliar.Count];
