@@ -1,6 +1,6 @@
 //! Single-session UTF-8 ABI. Unity owns neither the cards nor the rules.
 //! Every successful input returns the new observation for seat zero.
-use super::duel::{choose, pool, printed, Lesson, Match, Tape, BOOK, TAPE};
+use super::duel::{choose, pool, printed, slots, Lesson, Match, Tape, BOOK, PHRASES, TAPE};
 use super::*;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -119,6 +119,8 @@ impl Table {
 #[serde(tag = "op", rename_all = "lowercase")]
 enum Request {
     Library,
+    /// Mọi cụm từ của lời in, để bảng dịch kiểm đủ khoá và đủ chỗ trống.
+    Phrases,
     /// Kho lá của luật mới, đúng thứ tự mà số lá trong gói trỏ tới.
     Pool,
     Validate {
@@ -174,6 +176,10 @@ fn run(input: &str) -> Result<String, String> {
     let req: Request = serde_json::from_str(input).map_err(|e| e.to_string())?;
     if let Request::Library = req {
         return serde_json::to_string(catalog()).map_err(|e| e.to_string());
+    }
+    if let Request::Phrases = req {
+        let one = |(k, vi): &(&str, &str)| json!({"k": k, "vi": vi, "slots": slots(vi)});
+        return Ok(Value::from_iter(PHRASES.iter().map(one)).to_string());
     }
     if let Request::Pool = req {
         let rows = &pool().rules.rows;
@@ -352,6 +358,13 @@ mod tests {
             let told = !c["text"].as_str().unwrap().is_empty();
             assert!(told || row.fx.is_empty(), "{}", row.code);
         }
+    }
+    #[test]
+    fn the_phrase_table_is_served_whole() {
+        let p: Value = serde_json::from_str(&run(r#"{"op":"phrases"}"#).unwrap()).unwrap();
+        assert_eq!(p.as_array().unwrap().len(), PHRASES.len());
+        let one = json!({"k": "draw_you", "vi": "rút {0}", "slots": 1});
+        assert!(p.as_array().unwrap().contains(&one));
     }
     /// Kho cũ ghi 156 lá khác loại và 182 lá khác công. Unity phải hiện đúng lá mà lõi đang chơi.
     #[test]

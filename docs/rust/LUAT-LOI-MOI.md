@@ -961,7 +961,7 @@ Không câu nào chặn bước 1 đến 17. Nếu chủ dự án không nói g�
 | 8 | Phép và bẫy dùng xong rời sân sau mắt xích của nó hay sau cả chuỗi? | Sau cả chuỗi. Đã đối chiếu ocgcore, khớp |
 | 9 | Mắt xích không làm gì có làm lỡ thời điểm của sự kiện ở mắt xích trước không? | Có, đọc theo TRG-6. Đã đối chiếu ocgcore, khớp |
 | 10 | Các điểm chưa có nguồn: WIN-7, WIN-11, SS-8, DMG-7, DMG-18, INFO-8 | Theo cột "What to build" ở mục 19 của `LUAT-DAC-TA.md` |
-| 11 | Mười bản dịch? | Để sau, đúng quyết định hiện có. Khi dịch thì dịch bảng cụm từ, không dịch từng lá |
+| 11 | Mười bản dịch? | Dịch bảng cụm từ, không dịch từng lá. Lõi đưa bảng ra bằng `{"op":"phrases"}` và ghi `words` cạnh mỗi `text`; định dạng ở `duel/phrase.rs` |
 | 12 | Đấu ba ván có Side Deck, khán giả? | Không làm trong đợt này. Giới hạn thời gian đã làm ngày 25/12/2026 (WIN-13) |
 | 13 | Bot Cao thủ có được biết đối thủ mang những lá nào (không biết lá nào ở đâu) không? | Có, như người đã quen bộ của đối thủ. Nếu không muốn, `imagine` bốc lá từ bộ dựng sẵn cùng chủ đề |
 
