@@ -10,7 +10,7 @@ Phiên bản này chỉ đổi lá thứ 38 trong bộ chính Phong Ấn, từ C
 
 ## Cách đọc số liệu
 
-[Chương trình đo](../../arena/src/main.rs) chạy [35 bộ mẫu](../../arena/data/presets.json) với [luật v2](../../arena/core/src/catalog.rs) và `decide` ở [cấp 1](../../arena/core/src/bot.rs). Bản đầu nằm tại `arena/out/baseline`, trước khi chỉnh bộ, luật, cách máy chọn nước và cách đếm. Hai cột v2 giữ số liệu từ `arena/out/v2-tune` và `arena/out/v2-verify`. Hai cột v2.1 dùng cùng lịch với v2 và cùng cách đo, xuất riêng bằng các lệnh cuối trang.
+[Chương trình đo](../../arena/src/main.rs) chạy [35 bộ mẫu](../../arena/data/presets.json) với [luật v2](../../arena/core/src/catalog.rs) và `decide` ở cấp 1. Bản đầu nằm tại `arena/out/baseline`, trước khi chỉnh bộ, luật, cách máy chọn nước và cách đếm. Hai cột v2 giữ số liệu từ `arena/out/v2-tune` và `arena/out/v2-verify`. Hai cột v2.1 dùng cùng lịch với v2 và cùng cách đo, xuất riêng bằng các lệnh cuối trang.
 
 | Phép đo | Bản đầu | Chỉnh v2 | Kiểm v2 | Chỉnh v2.1 | Kiểm v2.1 |
 |---|---:|---:|---:|---:|---:|
@@ -54,8 +54,8 @@ Bài tập mở màn do [samples.rs](../../arena/core/examples/samples.rs) tự 
 
 ### Những tương tác cần kiểm riêng ở v2
 
-- **PK14 và PK13.** Bấm B Huỷ Tiến Hoá chặn phép Nghi lễ lúc đối phương kích hoạt phép. Nếu chặn thành công, phép xuống mộ, quái và vật hiến vẫn ở chỗ cũ. Trong giải, Pokémon có thể gặp Nghi lễ của Toang. Để thử PK14 chặn chính Tiến Hoá, xem `press_b_cancels_pokemon_evolution_at_the_spell_window_only` trong [kiểm thử Rust](../../arena/core/src/tests.rs).
-- **PN25 và Q6.** Khi Chống Rickroll ngửa, đối thủ bị khóa Rickroll kể cả từ tay. Có thể bật Chống Rickroll khi không có mục tiêu, nhưng chỉ rút nếu phá được lá. Cả hai mã chỉ nằm trong Lật Kèo. Giải loại trừ hai bên cầm cùng bộ, nên hai ca `rickroll_ward_*` trong [kiểm thử Rust](../../arena/core/src/tests.rs) là nơi xác nhận tương tác.
+- **PK14 và PK13.** Bấm B Huỷ Tiến Hoá chặn phép Nghi lễ lúc đối phương kích hoạt phép. Nếu chặn thành công, phép xuống mộ, quái và vật hiến vẫn ở chỗ cũ. Trong giải, Pokémon có thể gặp Nghi lễ của Toang. Để thử PK14 chặn chính Tiến Hoá, xem `press_b_cancels_pokemon_evolution_at_the_spell_window_only` trong kiểm thử Rust.
+- **PN25 và Q6.** Khi Chống Rickroll ngửa, đối thủ bị khóa Rickroll kể cả từ tay. Có thể bật Chống Rickroll khi không có mục tiêu, nhưng chỉ rút nếu phá được lá. Cả hai mã chỉ nằm trong Lật Kèo. Giải loại trừ hai bên cầm cùng bộ, nên hai ca `rickroll_ward_*` trong kiểm thử Rust là nơi xác nhận tương tác.
 - **So cùng lịch v1 và v2.** Trong `arena/out/balance-verify/games.csv` và `arena/out/v2-verify/games.csv`, 47/28.560 ván đổi bên thắng. Lật Kèo có mặt ở 46 ván trong số đó, thắng thêm 8 và mất 38, từ 48,96% xuống 47,12%. Ván còn lại là Toang gặp Pokémon. Cần tách riêng từng thay đổi luật nếu muốn xác định nguyên nhân.
 
 ## Kết quả từng bộ
@@ -122,9 +122,9 @@ Năm mã có dưới 50 lần được chọn trong tập kiểm là CKG-E2 (9),
 
 ## Chạy lại
 
-> Các lệnh dưới đây chỉ chạy đúng trên commit `7735cbfc` trở về trước. Từ bước 29, Lab đo bằng luật mới và ghi cột khác; `balance.mjs` sẽ bị xoá ở bước 30.
+> Các lệnh dưới đây chỉ chạy đúng trên commit `7735cbfc` trở về trước. Từ bước 29, Lab đo bằng luật mới và ghi cột khác; `balance.mjs` đã xoá ở bước 30.
 
-Đoạn PowerShell này tạo thư mục mới trong `arena/out` để giữ riêng kết quả từng lần, sau đó [đối chiếu với dữ liệu hiện tại](../../scripts/arena/balance.mjs). Để xem lại kết quả cũ cần dùng đúng dữ liệu tương ứng với phiên bản đó.
+Đoạn PowerShell này tạo thư mục mới trong `arena/out` để giữ riêng kết quả từng lần, sau đó đối chiếu với dữ liệu hiện tại. Để xem lại kết quả cũ cần dùng đúng dữ liệu tương ứng với phiên bản đó.
 
 ```powershell
 $run = Join-Path "arena/out" ("v2.1-" + [guid]::NewGuid().ToString("N"))

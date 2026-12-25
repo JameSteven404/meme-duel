@@ -43,9 +43,9 @@
 
 | 분야 | 먼저 볼 곳과 확인 사항 |
 |---|---|
-| 효과, 종류, 비용 | [카드별 설정](../../../arena/data/rules.tsv), [스킬](../../../arena/core/src/skills.rs), [효과 처리](../../../arena/core/src/resolve.rs)를 확인하세요. 허용되는 행동, 거부되는 행동, 상대 행동에 대한 대응을 모두 테스트합니다. |
+| 효과, 종류, 비용 | [카드별 설정](../../../arena/data/rules.tsv), [스킬](../../../arena/data/effects.jsonl), [효과 처리](../../../arena/core/src/duel/ops.rs)를 확인하세요. 허용되는 행동, 거부되는 행동, 상대 행동에 대한 대응을 모두 테스트합니다. |
 | 기본 덱과 AI | [덱](../../../arena/data/presets.json), [전략](../../../arena/data/strategy.tsv), [AI 설계](../../../docs/rust/BOT.md)를 확인하세요. 상대 덱과 난수 시드, 선후공 순서를 동일하게 맞춰 비교합니다. |
-| 대전, 저장, 네트워크 | [플레이어별 공개 범위](../../../arena/core/src/view.rs), [대전방 구조](../../../arena/room/README.md)를 확인하세요. 같은 시드와 입력으로 같은 결과를 재현할 수 있게 합니다. AI와 원격 플레이어 모두 자기 패의 내용만 볼 수 있어야 합니다. |
+| 대전, 저장, 네트워크 | [플레이어별 공개 범위](../../../arena/core/src/duel/view.rs), [대전방 구조](../../../arena/room/README.md)를 확인하세요. 같은 시드와 입력으로 같은 결과를 재현할 수 있게 합니다. AI와 원격 플레이어 모두 자기 패의 내용만 볼 수 있어야 합니다. |
 | 화면과 연출 | [클라이언트](../../../unity/MemeDuel/Assets/Scripts/Client/), [2D 일러스트](../../../unity/MemeDuel/Assets/Scripts/Illustrations/)를 확인하세요. 작은 창, 동작 줄이기, 음소거 상태에서 테스트합니다. 스크린샷에서는 개인 정보를 지워 주세요. |
 | 웹 | [소스 코드](../../../src/)와 [테스트](../../../tests/)를 참고하세요. TypeScript의 strict 모드를 사용합니다. `src/engine/`의 규칙은 DOM, 네트워크, `Math.random`에 의존하지 않도록 합니다. |
 

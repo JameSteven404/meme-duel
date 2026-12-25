@@ -43,9 +43,9 @@ Erstelle deinen Branch auf Grundlage des neuesten Stands von `main` und wähle f
 
 | Bereich | Hier geht’s los |
 |---|---|
-| Effekte, Kartentypen und Kosten | [Zuordnung der Effekte](../../../arena/data/rules.tsv), [Fähigkeiten](../../../arena/core/src/skills.rs), [Auflösung](../../../arena/core/src/resolve.rs). Teste zulässige und abgelehnte Aktionen sowie mögliche Reaktionen. |
+| Effekte, Kartentypen und Kosten | [Zuordnung der Effekte](../../../arena/data/rules.tsv), [Fähigkeiten](../../../arena/data/effects.jsonl), [Auflösung](../../../arena/core/src/duel/ops.rs). Teste zulässige und abgelehnte Aktionen sowie mögliche Reaktionen. |
 | Vorgefertigte Decks und Bots | [Decks](../../../arena/data/presets.json), [Strategien](../../../arena/data/strategy.tsv), [Funktionsweise der Bots](../../../docs/rust/BOT.md). Verwende für Vergleiche dieselben Gegner, Seeds und Startreihenfolgen. |
-| Partien, Spielstände und Netzwerk | [Individuelle Spielansichten](../../../arena/core/src/view.rs), [Raummodell](../../../arena/room/README.md). Halte die Regeln deterministisch. Bots und über das Netzwerk verbundene Spieler dürfen jeweils nur die eigene Hand sehen. |
+| Partien, Spielstände und Netzwerk | [Individuelle Spielansichten](../../../arena/core/src/duel/view.rs), [Raummodell](../../../arena/room/README.md). Halte die Regeln deterministisch. Bots und über das Netzwerk verbundene Spieler dürfen jeweils nur die eigene Hand sehen. |
 | Darstellung | [Spielclient](../../../unity/MemeDuel/Assets/Scripts/Client/), [2D-Illustrationen](../../../unity/MemeDuel/Assets/Scripts/Illustrations/). Teste kleine Fenster, reduzierte Bewegung und stummgeschalteten Ton. Entferne personenbezogene Daten aus Bildschirmfotos. |
 | Web | [Quellcode](../../../src/), [Tests](../../../tests/). Nutze den strikten Modus von TypeScript. Die Regeln in `src/engine/` müssen unabhängig von DOM, Netzwerk und `Math.random` bleiben. |
 

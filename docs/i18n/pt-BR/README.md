@@ -64,7 +64,7 @@ Se o Unity estiver instalado fora do local padrão, passe o argumento `-Unity 'p
 
 | Área | Por onde começar |
 |---|---|
-| Jogadas permitidas, efeitos, privacidade e IA | [Núcleo em Rust](../../../arena/core/src/) · [Efeitos](../../../arena/core/src/skills.rs) · [Informações visíveis para cada jogador](../../../arena/core/src/view.rs) · [IA](../../../docs/rust/BOT.md) |
+| Jogadas permitidas, efeitos, privacidade e IA | [Núcleo em Rust](../../../arena/core/src/) · [Efeitos](../../../arena/data/effects.jsonl) · [Informações visíveis para cada jogador](../../../arena/core/src/duel/view.rs) · [IA](../../../docs/rust/BOT.md) |
 | Dados das cartas, montagem de baralhos e balanceamento | [Atribuições](../../../arena/data/rules.tsv) · [Baralhos](../../../arena/data/presets.json) · [Estratégias](../../../arena/data/strategy.tsv) · [Medições de referência](../../../docs/rust/CAN-BANG.md) |
 | Cliente do jogo | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [Identidade visual](../../../arena/brand/) |
 | Desempenho e LAN | [Medições](../../../docs/rust/HIEU-NANG-KHO.md) · [Ferramentas](../../../docs/rust/REFRAME-TOI-UU.md) · [LAN](../../../docs/rust/LAN.md) · [Salas pela internet](../../../docs/rust/CHOI-VOI-BAN.md) |

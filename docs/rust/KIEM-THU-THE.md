@@ -23,19 +23,7 @@ Hai yêu cầu dưới đây dành cho [bộ thử Rust](../../studio/sim/README
 
 Đọc `base`, `card.text` và `decks` để đối chiếu bản gốc, lời in (dòng đầu là nguyên liệu nếu có) và số bản bị thay. Nếu `ok` sai, sửa trường báo lỗi. `suggested` là gợi ý cần xem lại. Nếu `locked` có nội dung, gửi tình huống bằng chữ. Hiện năm mã chỉ cho xem: năm mảnh Phong Ấn X1–X5. Lá bộ phụ giữ phương thức gọi, cấp hoặc hạng, số nguyên liệu và mũi tên.
 
-### Ba tình huống kiểm luật với MM-E1
-
-> **Chưa viết lại cho luật mới.** Phần này dùng lõi cũ và các tệp đã xoá khỏi `studio/sim/tests`. Lệnh và ví dụ hiện hành nằm ở [studio/sim/README.md](../../studio/sim/README.md).
-
-Dùng **bản gốc**, Mèo Meme gặp Ai Hỏi. `rev` là số lệnh đã xử lý trước nước đang xét. Ván đầu dùng đúng hai lệnh trong băng mẫu. Hai ván sau chọn nước gợi ý của bot 1 ở cả hai ghế.
-
-| Seed hệ 16 và bên đi trước | Kết quả cần thấy |
-| --- | --- |
-| `0000000000000069` · Mèo | [Băng synchro](../../scripts/arena/fixtures/old-showcase.json) gọi thường **MM-01**. Tuner cấp 2 này kéo **MM-03** cấp 4 ra thủ, không tung xúc xắc. Ghép đúng hai quái thành MM-E1 cấp 6. Kiểm `paid` có đủ hai nguyên liệu. |
-| `0000000000000104` · Mèo | Lượt 3, `rev 25` ghép **CE1-MM4** và **MM-01**. Ở `rev 26`, **AH-13** trả 600 LP chặn lần gọi và gây thêm 300 nhờ đồng đội. MM-E1 cùng hai nguyên liệu nằm trong mộ. LP Mèo và Ai Hỏi lần lượt từ 7.300 và 8.000 xuống 7.000 và 7.400. |
-| `000000000000006b` · Ai Hỏi | Lượt 10, `rev 65` gọi MM-E1 thành công. Ở `rev 67` quái tấn công, `rev 68` **AH-11** chặn đòn rồi rút bài. MM-E1 vẫn trên sân. |
-
-Để xem tóm tắt hai ván cuối, thay `seed` trong ví dụ vòng 2, đặt `pairs` bằng 1 và bỏ `draft`. Đọc `before.examples` theo `first` bằng 0 cho Mèo hoặc 1 cho Ai Hỏi. Phép thử hiện hành của Studio:
+Phép thử của Studio:
 
 ```powershell
 cargo test --locked --manifest-path studio/sim/Cargo.toml --test contract
@@ -127,5 +115,5 @@ for (const {id:home} of p.decks) {
 
 1. Nếu cần cơ chế mới, [viết kiểm thử luật](VIET-HIEU-UNG.md) trên nhánh riêng cho cả nước hợp lệ, bị cấm, bị chặn, mất đích, trả phí, bài trùng, vòng lặp và hai góc nhìn khi phát lại. Tách giới hạn số bản trong bộ khỏi giới hạn dùng mỗi lượt.
 2. Khi có bản tích hợp, chạy [lịch cân bằng toàn kho](CAN-BANG.md) ở cả bản gốc và bản sửa. Lịch hiện tại dùng 23.800 ván để chỉnh và 28.560 ván để kiểm. Giữ tập kiểm riêng. Studio thay một bên, còn thay đổi chính thức ảnh hưởng cả hai bên nếu cùng mang lá. Không gộp số từ hai phép đo.
-3. So lượt đi trước, từng cặp bộ lệch nhất, ván thắng quá sớm, ván dài, đường ghép và khả năng dùng các lá còn lại. [Trình kiểm](../../scripts/arena/balance.mjs) đối chiếu dữ liệu, công thức, lịch và kết quả. Khoảng 40–60% trong báo cáo v2.1 là số tham khảo. Trong `meme-lab balance`, `played` tính cả úp quái bằng `Summon`. Studio tính riêng việc úp quái trong `sets`.
+3. So lượt đi trước, từng cặp bộ lệch nhất, ván thắng quá sớm, ván dài, đường ghép và khả năng dùng các lá còn lại. Trình kiểm đối chiếu dữ liệu, công thức, lịch và kết quả. Khoảng 40–60% trong báo cáo v2.1 là số tham khảo. Trong `meme-lab balance`, `played` tính cả úp quái bằng `Summon`. Studio tính riêng việc úp quái trong `sets`.
 4. Ghi vào [phiếu thay đổi](../../.github/pull_request_template.md) phần đã kiểm, điều chưa mô phỏng, cách khôi phục, tác động đến mã lá và bản lưu cũ. Người bảo trì có thể nhận, đề nghị sửa hoặc giữ ý tưởng ở dạng đề xuất. Kho chính vẫn có 933 mã trong toàn bộ ví dụ trên.

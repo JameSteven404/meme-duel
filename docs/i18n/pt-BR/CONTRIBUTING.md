@@ -43,9 +43,9 @@ Crie uma branch a partir da versão mais recente da `main` e selecione a `main` 
 
 | Área | Por onde começar |
 |---|---|
-| Efeitos, tipos e custos | [Atribuições](../../../arena/data/rules.tsv), [habilidades](../../../arena/core/src/skills.rs), [resolução](../../../arena/core/src/resolve.rs). Teste jogadas permitidas, jogadas rejeitadas e respostas. |
+| Efeitos, tipos e custos | [Atribuições](../../../arena/data/rules.tsv), [habilidades](../../../arena/data/effects.jsonl), [resolução](../../../arena/core/src/duel/ops.rs). Teste jogadas permitidas, jogadas rejeitadas e respostas. |
 | Baralhos predefinidos e bots | [Baralhos](../../../arena/data/presets.json), [estratégia](../../../arena/data/strategy.tsv), [lógica dos bots](../../../docs/rust/BOT.md). Use os mesmos adversários e as mesmas sementes. Mantenha a ordem de início de cada partida. |
-| Partidas, salvamento e rede | [Informações visíveis para cada jogador](../../../arena/core/src/view.rs), [modelo de sala](../../../arena/room/README.md). Mantenha as regras determinísticas. Cada bot e cada jogador remoto só pode ver a própria mão. |
+| Partidas, salvamento e rede | [Informações visíveis para cada jogador](../../../arena/core/src/duel/view.rs), [modelo de sala](../../../arena/room/README.md). Mantenha as regras determinísticas. Cada bot e cada jogador remoto só pode ver a própria mão. |
 | Apresentação | [Cliente](../../../unity/MemeDuel/Assets/Scripts/Client/), [ilustrações em 2D](../../../unity/MemeDuel/Assets/Scripts/Illustrations/). Teste em janelas pequenas, com movimento reduzido e com o som desligado. Remova dados pessoais das capturas de tela. |
 | Web | [Código-fonte](../../../src/), [testes](../../../tests/). Use TypeScript em modo estrito. Mantenha as regras de `src/engine/` independentes do DOM, da rede e de `Math.random`. |
 

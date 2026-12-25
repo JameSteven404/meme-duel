@@ -43,9 +43,9 @@
 
 | 分野 | 参照先と確認事項 |
 |---|---|
-| 効果、種類、コスト | [カード別の設定](../../../arena/data/rules.tsv)、[スキル](../../../arena/core/src/skills.rs)、[効果処理](../../../arena/core/src/resolve.rs)を参照。実行できる手、拒否される手、相手の行動への応答をテストします。 |
+| 効果、種類、コスト | [カード別の設定](../../../arena/data/rules.tsv)、[スキル](../../../arena/data/effects.jsonl)、[効果処理](../../../arena/core/src/duel/ops.rs)を参照。実行できる手、拒否される手、相手の行動への応答をテストします。 |
 | 構築済みデッキと AI | [デッキ](../../../arena/data/presets.json)、[戦略](../../../arena/data/strategy.tsv)、[AI の設計](../../../docs/rust/BOT.md)を参照。対戦相手、乱数シード、先攻と後攻をそろえて比較します。 |
-| 対戦、セーブ、通信 | [プレイヤー別の公開範囲](../../../arena/core/src/view.rs)、[ルームの仕組み](../../../arena/room/README.md)を参照。同じシードと操作から同じ結果を再現できるようにします。AI も通信相手も、手札の内容を確認できるのは自分の分だけです。 |
+| 対戦、セーブ、通信 | [プレイヤー別の公開範囲](../../../arena/core/src/duel/view.rs)、[ルームの仕組み](../../../arena/room/README.md)を参照。同じシードと操作から同じ結果を再現できるようにします。AI も通信相手も、手札の内容を確認できるのは自分の分だけです。 |
 | 表示と演出 | [クライアント](../../../unity/MemeDuel/Assets/Scripts/Client/)、[2D イラスト](../../../unity/MemeDuel/Assets/Scripts/Illustrations/)を参照。小さなウィンドウ、モーション軽減、ミュートの各条件で確認します。スクリーンショットから個人情報を取り除いてください。 |
 | Web | [ソース](../../../src/)、[テスト](../../../tests/)を参照。TypeScript の strict モードを使い、`src/engine/` のルールを DOM、通信、`Math.random` から独立させます。 |
 

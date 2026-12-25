@@ -70,7 +70,7 @@ Pour distribuer une version de test, exécutez `.\scripts\arena\build.ps1 -Relea
 
 | Domaine | Points d’entrée |
 |---|---|
-| Actions autorisées, effets, informations cachées et IA | [Moteur Rust](../../../arena/core/src/) · [Effets](../../../arena/core/src/skills.rs) · [Vue propre à chaque joueur](../../../arena/core/src/view.rs) · [IA](../../../docs/rust/BOT.md) |
+| Actions autorisées, effets, informations cachées et IA | [Moteur Rust](../../../arena/core/src/) · [Effets](../../../arena/data/effects.jsonl) · [Vue propre à chaque joueur](../../../arena/core/src/duel/view.rs) · [IA](../../../docs/rust/BOT.md) |
 | Données des cartes, construction des decks et équilibrage | [Attribution des effets](../../../arena/data/rules.tsv) · [Decks](../../../arena/data/presets.json) · [Stratégies](../../../arena/data/strategy.tsv) · [Mesures de référence](../../../docs/rust/CAN-BANG.md) |
 | Client de jeu | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [Identité visuelle](../../../arena/brand/) |
 | Performances et jeu en réseau | [Mesures](../../../docs/rust/HIEU-NANG-KHO.md) · [Outils](../../../docs/rust/REFRAME-TOI-UU.md) · [Réseau local](../../../docs/rust/LAN.md) · [Salons en ligne](../../../docs/rust/CHOI-VOI-BAN.md) |

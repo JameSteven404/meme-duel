@@ -68,7 +68,7 @@ Unity を標準以外の場所にインストールした場合は `-Unity 'path
 
 | 分野 | 主な参照先 |
 |---|---|
-| 実行可能な操作、効果、非公開情報、AI | [Rust のコア](../../../arena/core/src/) · [効果](../../../arena/core/src/skills.rs) · [プレイヤー別の公開範囲](../../../arena/core/src/view.rs) · [AI](../../../docs/rust/BOT.md) |
+| 実行可能な操作、効果、非公開情報、AI | [Rust のコア](../../../arena/core/src/) · [効果](../../../arena/data/effects.jsonl) · [プレイヤー別の公開範囲](../../../arena/core/src/duel/view.rs) · [AI](../../../docs/rust/BOT.md) |
 | カードデータ、デッキ設計、バランス | [カード別の設定](../../../arena/data/rules.tsv) · [デッキ](../../../arena/data/presets.json) · [戦略](../../../arena/data/strategy.tsv) · [比較基準](../../../docs/rust/CAN-BANG.md) |
 | ゲームクライアント | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [ビジュアルデザイン](../../../arena/brand/) |
 | パフォーマンスと LAN | [計測結果](../../../docs/rust/HIEU-NANG-KHO.md) · [ツール](../../../docs/rust/REFRAME-TOI-UU.md) · [LAN](../../../docs/rust/LAN.md) · [インターネット対戦ルーム](../../../docs/rust/CHOI-VOI-BAN.md) |

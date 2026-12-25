@@ -43,9 +43,9 @@ Crea un ramo a partire dalla versione più recente di `main` e scegli `main` com
 
 | Area | Da dove cominciare |
 |---|---|
-| Effetti, tipi e costi | [Assegnazioni](../../../arena/data/rules.tsv), [abilità](../../../arena/core/src/skills.rs), [risoluzione](../../../arena/core/src/resolve.rs). Verifica le mosse consentite, quelle rifiutate e quelle giocate in risposta. |
+| Effetti, tipi e costi | [Assegnazioni](../../../arena/data/rules.tsv), [abilità](../../../arena/data/effects.jsonl), [risoluzione](../../../arena/core/src/duel/ops.rs). Verifica le mosse consentite, quelle rifiutate e quelle giocate in risposta. |
 | Mazzi predefiniti e bot | [Mazzi](../../../arena/data/presets.json), [strategia](../../../arena/data/strategy.tsv), [logica dei bot](../../../docs/rust/BOT.md). Riutilizza gli stessi avversari e gli stessi seed. Mantieni lo stesso ordine di gioco in ogni partita. |
-| Partite, salvataggi e rete | [Informazioni visibili a ciascun giocatore](../../../arena/core/src/view.rs), [modello della stanza](../../../arena/room/README.md). Mantieni le regole deterministiche. Ogni bot e ogni giocatore remoto può vedere soltanto la propria mano. |
+| Partite, salvataggi e rete | [Informazioni visibili a ciascun giocatore](../../../arena/core/src/duel/view.rs), [modello della stanza](../../../arena/room/README.md). Mantieni le regole deterministiche. Ogni bot e ogni giocatore remoto può vedere soltanto la propria mano. |
 | Presentazione | [Client](../../../unity/MemeDuel/Assets/Scripts/Client/), [illustrazioni 2D](../../../unity/MemeDuel/Assets/Scripts/Illustrations/). Prova il gioco in finestre piccole, con le animazioni ridotte e con l'audio disattivato. Rimuovi i dati personali dalle schermate. |
 | Web | [Sorgenti](../../../src/), [test](../../../tests/). Usa TypeScript in modalità rigorosa. Mantieni le regole di `src/engine/` indipendenti dal DOM, dalla rete e da `Math.random`. |
 

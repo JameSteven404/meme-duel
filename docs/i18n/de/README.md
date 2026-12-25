@@ -70,7 +70,7 @@ Um eine Testversion weiterzugeben, führe `.\scripts\arena\build.ps1 -ReleaseZip
 
 | Bereich | Einstiegspunkte |
 |---|---|
-| Zulässige Aktionen, Effekte, verdeckte Informationen und KI | [Rust-Kern](../../../arena/core/src/) · [Effekte](../../../arena/core/src/skills.rs) · [Individuelle Spielansichten](../../../arena/core/src/view.rs) · [KI](../../../docs/rust/BOT.md) |
+| Zulässige Aktionen, Effekte, verdeckte Informationen und KI | [Rust-Kern](../../../arena/core/src/) · [Effekte](../../../arena/data/effects.jsonl) · [Individuelle Spielansichten](../../../arena/core/src/duel/view.rs) · [KI](../../../docs/rust/BOT.md) |
 | Kartendaten, Deckaufbau und Spielbalance | [Zuordnung der Effekte](../../../arena/data/rules.tsv) · [Decks](../../../arena/data/presets.json) · [Strategien](../../../arena/data/strategy.tsv) · [Vergleichswerte](../../../docs/rust/CAN-BANG.md) |
 | Spielclient | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [Visuelles Erscheinungsbild](../../../arena/brand/) |
 | Leistung und Netzwerk | [Messungen](../../../docs/rust/HIEU-NANG-KHO.md) · [Werkzeuge](../../../docs/rust/REFRAME-TOI-UU.md) · [LAN](../../../docs/rust/LAN.md) · [Spielräume im Internet](../../../docs/rust/CHOI-VOI-BAN.md) |

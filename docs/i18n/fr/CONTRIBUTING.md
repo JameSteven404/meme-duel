@@ -43,9 +43,9 @@ Créez une branche à partir de la dernière version de `main` et choisissez `ma
 
 | Domaine | Par où commencer |
 |---|---|
-| Effets, types et coûts | [Attribution des effets](../../../arena/data/rules.tsv), [capacités](../../../arena/core/src/skills.rs), [résolution](../../../arena/core/src/resolve.rs). Testez les actions autorisées, celles qui doivent être refusées et les réponses possibles. |
+| Effets, types et coûts | [Attribution des effets](../../../arena/data/rules.tsv), [capacités](../../../arena/data/effects.jsonl), [résolution](../../../arena/core/src/duel/ops.rs). Testez les actions autorisées, celles qui doivent être refusées et les réponses possibles. |
 | Decks de départ et IA | [Decks](../../../arena/data/presets.json), [stratégies](../../../arena/data/strategy.tsv), [conception de l’IA](../../../docs/rust/BOT.md). Gardez les mêmes adversaires, les mêmes seeds et le même ordre de jeu pour les comparaisons. |
-| Parties, sauvegardes et réseau | [Vue propre à chaque joueur](../../../arena/core/src/view.rs), [modèle de salon](../../../arena/room/README.md). Les règles doivent rester déterministes. Chaque joueur à distance et chaque IA ne doivent avoir accès qu’à leur propre main. |
+| Parties, sauvegardes et réseau | [Vue propre à chaque joueur](../../../arena/core/src/duel/view.rs), [modèle de salon](../../../arena/room/README.md). Les règles doivent rester déterministes. Chaque joueur à distance et chaque IA ne doivent avoir accès qu’à leur propre main. |
 | Présentation | [Client](../../../unity/MemeDuel/Assets/Scripts/Client/), [illustrations 2D](../../../unity/MemeDuel/Assets/Scripts/Illustrations/). Testez le jeu dans une petite fenêtre, avec les animations réduites et avec le son coupé. Retirez les données personnelles des captures d’écran. |
 | Web | [Sources](../../../src/), [tests](../../../tests/). Utilisez TypeScript en mode strict. Les règles de `src/engine/` doivent rester indépendantes du DOM, du réseau et de `Math.random`. |
 

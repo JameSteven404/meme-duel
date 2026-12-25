@@ -72,7 +72,7 @@ Pass `-Unity 'path-to-Unity.exe'` for a nonstandard installation. `-StageOnly` p
 
 | Area | Entry points |
 |---|---|
-| Legal actions, effects, privacy and AI | [Rust core](arena/core/src/) · [Effects](arena/core/src/skills.rs) · [Private views](arena/core/src/view.rs) · [AI](docs/rust/BOT.md) |
+| Legal actions, effects, privacy and AI | [Rust core](arena/core/src/) · [Effects](arena/data/effects.jsonl) · [Private views](arena/core/src/duel/view.rs) · [AI](docs/rust/BOT.md) |
 | Card data, deck design and balance | [Assignments](arena/data/rules.tsv) · [Decks](arena/data/presets.json) · [Strategies](arena/data/strategy.tsv) · [Benchmark](docs/rust/CAN-BANG.md) |
 | Game client | [Unity](unity/MemeDuel/Assets/Scripts/) · [Blender](arena/blender/) · [Visual identity](arena/brand/) |
 | Performance and LAN | [Measurements](docs/rust/HIEU-NANG-KHO.md) · [Tools](docs/rust/REFRAME-TOI-UU.md) · [LAN](docs/rust/LAN.md) · [Internet rooms](docs/rust/CHOI-VOI-BAN.md) |

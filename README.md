@@ -77,7 +77,7 @@ Nếu Unity nằm ngoài thư mục Hub mặc định, truyền `-Unity 'đườ
 
 | Thành phần | Nơi bắt đầu |
 |---|---|
-| Lượt, chi phí, chuỗi, kết quả và thông tin ẩn | [Luật Rust](arena/core/src/) · [Các hiệu ứng](arena/core/src/skills.rs) · [Góc nhìn](arena/core/src/view.rs) |
+| Lượt, chi phí, chuỗi, kết quả và thông tin ẩn | [Luật Rust](arena/core/src/) · [Các hiệu ứng](arena/data/effects.jsonl) · [Góc nhìn](arena/core/src/duel/view.rs) |
 | Loại, vai trò, chỉ số và bộ mẫu | [Quy tắc từng mã](arena/data/rules.tsv) · [Bộ mẫu](arena/data/presets.json) · [Lối chơi](arena/data/strategy.tsv) |
 | Đối thủ và hướng dẫn | [Máy chọn nước](docs/rust/BOT.md) |
 | Giao diện, chuyển động và âm thanh | [Unity](unity/MemeDuel/Assets/Scripts/) · [Nguồn Blender](arena/blender/) · [Nhận diện](arena/brand/) |

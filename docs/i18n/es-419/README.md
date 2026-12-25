@@ -64,7 +64,7 @@ Si instalaste Unity en otra ubicación, usa `-Unity 'path-to-Unity.exe'`. La opc
 
 | Área | Por dónde empezar |
 |---|---|
-| Jugadas válidas, efectos, privacidad e IA | [Núcleo en Rust](../../../arena/core/src/) · [Efectos](../../../arena/core/src/skills.rs) · [Información visible para cada jugador](../../../arena/core/src/view.rs) · [IA](../../../docs/rust/BOT.md) |
+| Jugadas válidas, efectos, privacidad e IA | [Núcleo en Rust](../../../arena/core/src/) · [Efectos](../../../arena/data/effects.jsonl) · [Información visible para cada jugador](../../../arena/core/src/duel/view.rs) · [IA](../../../docs/rust/BOT.md) |
 | Datos de las cartas, diseño de mazos y equilibrio | [Asignaciones](../../../arena/data/rules.tsv) · [Mazos](../../../arena/data/presets.json) · [Estrategias](../../../arena/data/strategy.tsv) · [Mediciones de referencia](../../../docs/rust/CAN-BANG.md) |
 | Cliente del juego | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [Identidad visual](../../../arena/brand/) |
 | Rendimiento y LAN | [Mediciones](../../../docs/rust/HIEU-NANG-KHO.md) · [Herramientas](../../../docs/rust/REFRAME-TOI-UU.md) · [LAN](../../../docs/rust/LAN.md) · [Salas por Internet](../../../docs/rust/CHOI-VOI-BAN.md) |

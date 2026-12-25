@@ -2,6 +2,7 @@
 //! Every successful input returns the new observation for seat zero.
 use super::duel::{choose, pool, printed, Lesson, Match, Tape, BOOK, TAPE};
 use super::*;
+use serde::Deserialize;
 use serde_json::{json, Value};
 use std::ffi::{c_char, CStr, CString};
 use std::sync::Mutex;
@@ -9,10 +10,9 @@ use std::sync::Mutex;
 static MATCH: Mutex<Option<Table>> = Mutex::new(None);
 const BROKEN: &str = "Lỗi lõi trận đấu. Có thể tải lại bản lưu.";
 
-/// Ván đang mở. Hai lõi sống chung tới khi mọi màn hình chuyển sang luật mới (bước 30).
+/// Ván đang mở.
 #[allow(clippy::large_enum_variant)] // Chỉ có một ván.
 enum Table {
-    Old(Game),
     New(Match),
     /// Bài của Học viện, chỉ nhận đúng nước của bài.
     Study(Lesson),
@@ -82,51 +82,36 @@ fn film(tape: Value) -> Result<Tape, String> {
     Ok(tape)
 }
 impl Table {
-    /// Băng của lõi nào thì mở bằng lõi đó, chỉ chơi `step` nước đầu nếu có.
+    /// Mở băng, chỉ chơi `step` nước đầu nếu có. Băng của luật cũ bị từ chối, tệp của người chơi còn nguyên.
     fn open(tape: Value, step: Option<usize>) -> Result<Self, String> {
-        if tape["version"] == TAPE {
-            let mut tape = film(tape)?;
-            if step.is_some_and(|n| n > tape.moves.len()) {
-                return Err("Bản ghi không có nước đó.".into());
-            }
-            tape.moves.truncate(step.unwrap_or(usize::MAX));
-            return Match::open(tape).map(Self::New);
-        }
-        if tape["version"]
-            .as_u64()
-            .is_some_and(|v| v >= u64::from(NEW))
-        {
+        if tape["version"].is_u64() && tape["version"] != TAPE {
             return Err("Bản ghi thuộc phiên bản khác.".into());
         }
-        let tape: Replay =
-            serde_json::from_value(tape).map_err(|_| "Bản ghi bị hỏng.".to_string())?;
-        match step {
-            Some(n) => Game::replay_to(&tape, n),
-            None => Game::replay(&tape),
+        let mut tape = film(tape)?;
+        if step.is_some_and(|n| n > tape.moves.len()) {
+            return Err("Bản ghi không có nước đó.".into());
         }
-        .map(Self::Old)
+        tape.moves.truncate(step.unwrap_or(usize::MAX));
+        Match::open(tape).map(Self::New)
     }
     fn packet(&self) -> Result<String, String> {
         match self {
-            Self::Old(g) => packet(g),
             Self::New(f) => Ok({
                 // `rev` tăng theo mọi câu trả lời, nên một lệnh gửi lặp không chạy hai lần.
                 let rev = f.duel.moves.len();
-                json!({"rules": NEW, "rev": rev, "state": f.duel.view(0)})
+                json!({"rules": TAPE, "rev": rev, "state": f.duel.view(0)})
             }
             .to_string()),
             Self::Study(l) => Ok({
                 let (hint, auto) = l.next().map_or((-1, false), |(n, auto)| (n as i32, auto));
                 let rev = l.game.duel.moves.len();
                 let state = l.game.duel.view(0);
-                json!({"rules": NEW, "rev": rev, "hint": hint, "auto": auto, "step": l.step(), "state": state})
+                json!({"rules": TAPE, "rev": rev, "hint": hint, "auto": auto, "step": l.step(), "state": state})
             }
             .to_string()),
         }
     }
 }
-/// Giá trị của `rules` để mở ván theo luật mới. Để trống là luật cũ.
-const NEW: u8 = 3;
 
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "lowercase")]
@@ -136,17 +121,13 @@ enum Request {
     Pool,
     Validate {
         deck: Deck,
-        #[serde(default)]
-        rules: u8,
     },
     Start {
         home: String,
         away: String,
         seed: u64,
-        first: Seat,
+        first: u8,
         custom: Option<Deck>,
-        #[serde(default)]
-        rules: u8,
     },
     /// Các bài của Học viện, nguyên văn `academy.json`.
     Book,
@@ -156,7 +137,7 @@ enum Request {
         step: usize,
     },
     Observe,
-    /// Nước bot sẽ đi nếu ngồi ghế của bạn. Ở luật cũ con số này nằm sẵn trong gói.
+    /// Nước bot sẽ đi nếu ngồi ghế của bạn.
     Hint,
     Play {
         rev: usize,
@@ -179,26 +160,6 @@ enum Request {
     },
 }
 
-#[derive(Serialize)]
-struct Packet {
-    state: View,
-    hint: i32,
-    source: Vec<i32>,
-    via: Vec<i32>,
-}
-fn packet(g: &Game) -> Result<String, String> {
-    let state = g.view(0);
-    let hint = decide(&state).map_or(-1, |i| i as i32);
-    let source = state.actions.iter().map(|&a| state.source(a)).collect();
-    let via = state.actions.iter().map(|&a| state.via_id(a)).collect();
-    serde_json::to_string(&Packet {
-        state,
-        hint,
-        source,
-        via,
-    })
-    .map_err(|e| e.to_string())
-}
 fn run(input: &str) -> Result<String, String> {
     if input.len() > 4 * 1024 * 1024 {
         return Err("Bản ghi quá lớn.".into());
@@ -215,12 +176,8 @@ fn run(input: &str) -> Result<String, String> {
     if let Request::Book = req {
         return Ok(BOOK.into());
     }
-    if let Request::Validate { deck, rules } = req {
-        if rules == NEW {
-            pool().deck(&deck)?;
-            return Ok("{}".into());
-        }
-        catalog().validate(&deck)?;
+    if let Request::Validate { deck } = req {
+        pool().deck(&deck)?;
         return Ok("{}".into());
     }
     let mut lock = MATCH.lock().unwrap_or_else(|e| e.into_inner());
@@ -232,7 +189,6 @@ fn run(input: &str) -> Result<String, String> {
             seed,
             first,
             custom,
-            rules: NEW,
         } => {
             let ready = |id: &str| pool().decks.iter().find(|d| d.id == id).cloned();
             let own = match custom {
@@ -240,33 +196,9 @@ fn run(input: &str) -> Result<String, String> {
                 None => ready(&home).ok_or("Bộ của bạn không hợp lệ.")?,
             };
             let bot = ready(&away).ok_or("Thiếu bộ của máy.")?;
-            *lock = Some(Table::New(Match::start(
-                [own, bot],
-                seed,
-                u8::try_from(first).unwrap_or(u8::MAX),
-                false,
-            )?));
-        }
-        Request::Start {
-            home,
-            away,
-            seed,
-            first,
-            custom,
-            ..
-        } => {
-            let own = custom
-                .or_else(|| catalog().preset(&home).cloned())
-                .ok_or("Bộ của bạn không hợp lệ.")?;
-            let bot = catalog()
-                .preset(&away)
-                .cloned()
-                .ok_or("Thiếu bộ của máy.")?;
-            *lock = Some(Table::Old(Game::start([own, bot], seed, first)?));
+            *lock = Some(Table::New(Match::start([own, bot], seed, first, false)?));
         }
         Request::Play { rev, index } => match lock.as_mut().ok_or(empty)? {
-            Table::Old(g) if g.actor() != 0 => return Err("Đang chờ đối thủ.".into()),
-            Table::Old(g) => g.select(rev, index)?,
             Table::New(f) => {
                 f.due(0, rev)?;
                 f.answer(index)?
@@ -277,10 +209,6 @@ fn run(input: &str) -> Result<String, String> {
             }
         },
         Request::Bot { rev, level } => match lock.as_mut().ok_or(empty)? {
-            Table::Old(g) if g.actor() != 1 || g.revision() != rev => {
-                return Err("Lượt của máy đã thay đổi.".into());
-            }
-            Table::Old(g) => g.bot(level)?,
             Table::New(f) => {
                 f.due(1, rev)?;
                 let pick = choose(&f.duel, level).ok_or("Ván đã kết thúc.")?;
@@ -295,7 +223,6 @@ fn run(input: &str) -> Result<String, String> {
         Request::Observe => {}
         Request::Save => {
             return match lock.as_ref().ok_or(empty)? {
-                Table::Old(g) => serde_json::to_string(g.tape()),
                 Table::New(f) => serde_json::to_string(&f.tape()),
                 Table::Study(_) => return Err("Bài học không ghi lại được.".into()),
             }
@@ -303,7 +230,6 @@ fn run(input: &str) -> Result<String, String> {
         }
         Request::Hint => {
             let hint = match lock.as_ref().ok_or(empty)? {
-                Table::Old(g) => decide(&g.view(0)),
                 Table::New(f) if f.duel.ask.as_ref().is_some_and(|p| p.seat == 0) => {
                     choose(&f.duel, 1)
                 }
@@ -314,7 +240,7 @@ fn run(input: &str) -> Result<String, String> {
         }
         Request::Lesson { index, step } => *lock = Some(Table::Study(Lesson::open(index, step)?)),
         Request::Resume { tape } => *lock = Some(Table::open(tape, None)?),
-        Request::Review { tape, step, by } if by != 0 && tape["version"] == TAPE => {
+        Request::Review { tape, step, by } if by != 0 => {
             let (step, told) = Match::walk(&film(tape.clone())?, step, by)?;
             let mut packet: Value =
                 serde_json::from_str(&Table::open(tape, Some(step))?.packet()?).expect("gói");
@@ -388,32 +314,11 @@ mod tests {
         assert!(run(r#"{"op":"lesson","index":99,"step":0}"#).is_err());
     }
     #[test]
-    fn client_cannot_skip_or_repeat_turns() {
-        let _session = SESSION.lock().unwrap();
-        assert!(run("{}").is_err());
-        let input = r#"{"op":"start","home":"meo","away":"ai-hoi","first":0,"seed":81}"#;
-        let result = run(input).unwrap();
-        assert!(result.contains("Lượt mở màn"));
-        assert!(run(r#"{"op":"bot","level":1,"rev":0}"#).is_err());
-        let m = r#"{"op":"play","rev":0,"index":0}"#;
-        run(m).unwrap();
-        assert!(run(m).is_err());
-        let saved = run(r#"{"op":"save"}"#).unwrap();
-        let view = run(r#"{"op":"observe"}"#).unwrap();
-        assert_eq!(
-            run(&format!(r#"{{"op":"review","step":0,"tape":{saved}}}"#)).unwrap(),
-            result
-        );
-        assert_eq!(run(r#"{"op":"observe"}"#).unwrap(), view);
-        assert_eq!(
-            run(&format!(r#"{{"op":"resume","tape":{saved}}}"#)).unwrap(),
-            view
-        );
+    fn the_c_interface_returns_the_library() {
         let request = CString::new(r#"{"op":"library"}"#).unwrap();
         unsafe {
             let p = md_request(request.as_ptr());
-            let s = CStr::from_ptr(p).to_str().unwrap();
-            assert!(s.contains("Mèo"));
+            assert!(CStr::from_ptr(p).to_str().unwrap().contains("Mèo"));
             md_release(p);
         }
     }
@@ -513,8 +418,7 @@ mod tests {
             let s = run(&v.to_string()).unwrap_or_else(|e| panic!("{e}: {v}"));
             serde_json::from_str::<Value>(&s).unwrap()
         };
-        let begin =
-            json!({"op":"start","rules":3,"home":"meo","away":"ai-hoi","first":0,"seed":81});
+        let begin = json!({"op":"start","home":"meo","away":"ai-hoi","first":0,"seed":81});
         let mut p = ask(begin.clone());
         assert_eq!(p["rules"], 3);
         let first = p.clone();
@@ -587,14 +491,14 @@ mod tests {
         };
         let short = spoil(&|t| drop(t["decks"][0]["main"].as_array_mut().unwrap().split_off(3)));
         assert!(short.contains("Main Deck"), "{short}");
-        assert_eq!(
-            spoil(&|t| t["version"] = json!(4)),
-            "Bản ghi thuộc phiên bản khác."
-        );
+        for old in [1, 2, 4] {
+            let why = spoil(&|t| t["version"] = json!(old));
+            assert_eq!(why, "Bản ghi thuộc phiên bản khác.");
+        }
         assert_eq!(spoil(&|t| t["moves"] = json!("x")), "Bản ghi bị hỏng.");
         // Bộ tự xếp ghi bằng mã bền; lá chưa có ở luật mới thì từ chối bằng tên lá.
         let mut deck = catalog().preset("meo").unwrap().clone();
-        let gone = catalog().cards.iter().find(|c| c.scale > 0).unwrap();
+        let gone = catalog().cards.iter().find(|c| c.text.is_empty()).unwrap();
         let known = |id: &String| {
             pool()
                 .rules
@@ -603,60 +507,65 @@ mod tests {
         };
         deck.main.retain(known);
         deck.extra.retain(known);
-        let short = run(&json!({"op":"validate","rules":3,"deck":deck}).to_string());
+        let short = run(&json!({"op":"validate","deck":deck}).to_string());
         assert_eq!(short.is_ok(), deck.main.len() >= 40);
         deck.main[0] = gone.id.clone();
-        let bad = run(&json!({"op":"validate","rules":3,"deck":deck}).to_string());
+        let bad = run(&json!({"op":"validate","deck":deck}).to_string());
         assert!(bad.unwrap_err().contains(&gone.name));
-        // Ván cũ vẫn mở bằng luật cũ.
-        assert!(
-            ask(json!({"op":"start","home":"meo","away":"ai-hoi","first":0,"seed":81}))["state"]
-                ["phase"]
-                .is_string()
-        );
     }
 
     #[test]
     fn malformed_inputs_leave_the_current_match_untouched() {
         let _session = SESSION.lock().unwrap();
-        let mut deck = catalog().preset("meo").unwrap().clone();
+        let mut deck = catalog()
+            .ready
+            .iter()
+            .find(|d| d.id == "meo")
+            .unwrap()
+            .clone();
         deck.name = "Bộ Mèo 😸 / \"Thử nghiệm\"".into();
         deck.id = "custom-01".into();
         deck.main.reverse();
-        deck.extra.reverse();
-        let begin = json!({"op":"start","home":"meo","away":"ai-hoi","first":1,"seed":u64::MAX,"custom":deck});
-        run(&begin.to_string()).unwrap();
-        let live = run(r#"{"op":"bot","rev":0,"level":0}"#).unwrap();
-        let saved = run(r#"{"op":"save"}"#).unwrap();
-        let replay: Replay = serde_json::from_str(&saved).unwrap();
-        assert_eq!(replay.decks[0], deck);
-        assert_eq!(replay.seed, u64::MAX);
+        let begin = json!({"op":"start","home":"meo","away":"ai-hoi","first":0,"seed":u64::MAX,"custom":deck});
+        let mut p: Value = serde_json::from_str(&run(&begin.to_string()).unwrap()).unwrap();
+        while p["rev"] != 6 {
+            let op = if p["state"]["actor"] == 0 {
+                "play"
+            } else {
+                "bot"
+            };
+            let next = json!({"op":op,"rev":p["rev"],"index":0,"level":0});
+            p = serde_json::from_str(&run(&next.to_string()).unwrap()).unwrap();
+        }
+        let live = run(r#"{"op":"observe"}"#).unwrap();
+        let saved: Value = serde_json::from_str(&run(r#"{"op":"save"}"#).unwrap()).unwrap();
+        assert_eq!(
+            (&saved["decks"][0]["name"], &saved["seed"]),
+            (&json!(deck.name), &json!(u64::MAX))
+        );
+        let edit = |key: &str, value: Value| {
+            let mut t = saved.clone();
+            t[key] = value;
+            t
+        };
         let mut bad = begin.clone();
         bad["custom"]["main"][0] = json!("");
-        let mut forged = replay.clone();
-        forged.moves[0].side = 2;
-        let mut overlong = replay.clone();
-        overlong
-            .moves
-            .resize(Replay::MAX_MOVES + 1, replay.moves[0]);
         for input in [
             bad,
-            json!({"op":"play","rev":0,"index":0}),
-            json!({"op":"play","rev":1,"index":usize::MAX}),
-            json!({"op":"bot","rev":1,"level":256}),
-            json!({"op":"resume","tape":forged}),
-            json!({"op":"review","tape":replay,"step":2}),
-            json!({"op":"review","tape":overlong,"step":0}),
-            json!({"op":"resume","tape":overlong}),
+            json!({"op":"start","home":"meo","away":"ai-hoi","first":2,"seed":1}),
+            json!({"op":"play","rev":5,"index":0}),
+            json!({"op":"play","rev":6,"index":usize::MAX}),
+            json!({"op":"bot","rev":6,"level":256}),
+            json!({"op":"resume","tape":edit("first", json!(2))}),
+            json!({"op":"resume","tape":edit("moves", json!([60000]))}),
+            json!({"op":"resume","tape":edit("moves", json!(vec![0; 70_000]))}),
+            json!({"op":"review","tape":saved,"step":7}),
         ] {
-            assert!(run(&input.to_string()).is_err());
+            assert!(run(&input.to_string()).is_err(), "{input}");
             assert_eq!(run(r#"{"op":"observe"}"#).unwrap(), live);
-            assert_eq!(run(r#"{"op":"save"}"#).unwrap(), saved);
         }
-        assert_eq!(
-            run(&json!({"op":"resume","tape":replay}).to_string()).unwrap(),
-            live
-        );
+        let again = json!({"op":"resume","tape":saved});
+        assert_eq!(run(&again.to_string()).unwrap(), live);
         assert!(run(&" ".repeat(4 * 1024 * 1024 + 1)).is_err());
         let invalid = [0xffu8, 0u8];
         unsafe {

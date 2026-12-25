@@ -37,32 +37,13 @@ fn main() -> Result<()> {
 }
 mod art;
 
-/// Danh mục cho bộ in lá và các trang tra cứu: chữ, loại và chỉ số theo luật mới.
+/// Danh mục cho bộ in lá và các trang tra cứu. Lá chưa có luật mới thì cất lại, giữ tên và tranh.
 fn library() -> Result<serde_json::Value> {
     let mut book = serde_json::to_value(catalog())?;
-    let rows = &duel::pool().rules.rows;
-    // Lá chưa có luật mới thì cất lại, giữ tên và tranh.
     for (at, card) in catalog().cards.iter().enumerate() {
         if !card.held && !catalog().prints.contains(&at) {
             book["cards"][at]["original"]["held"] = true.into();
         }
-    }
-    for (row, &at) in rows.iter().zip(&catalog().prints) {
-        let serde_json::Value::Object(face) = serde_json::to_value(duel::printed(row, rows))?
-        else {
-            return Err("Mặt lá không phải đối tượng.".into());
-        };
-        let card = &mut book["cards"][at];
-        for (key, value) in face {
-            let home = match key.as_str() {
-                "code" => continue,
-                "name" | "arrows" => &mut card["original"][key],
-                _ => &mut card[key],
-            };
-            *home = value;
-        }
-        card["recipe"] = "".into();
-        card["title"] = card["theme"].clone();
     }
     Ok(book)
 }

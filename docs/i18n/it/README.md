@@ -64,7 +64,7 @@ Se hai installato Unity in un percorso diverso da quello predefinito, usa `-Unit
 
 | Area | Da dove cominciare |
 |---|---|
-| Mosse consentite, effetti, riservatezza e IA | [Motore in Rust](../../../arena/core/src/) · [Effetti](../../../arena/core/src/skills.rs) · [Informazioni visibili a ciascun giocatore](../../../arena/core/src/view.rs) · [IA](../../../docs/rust/BOT.md) |
+| Mosse consentite, effetti, riservatezza e IA | [Motore in Rust](../../../arena/core/src/) · [Effetti](../../../arena/data/effects.jsonl) · [Informazioni visibili a ciascun giocatore](../../../arena/core/src/duel/view.rs) · [IA](../../../docs/rust/BOT.md) |
 | Dati delle carte, composizione dei mazzi e bilanciamento | [Assegnazioni](../../../arena/data/rules.tsv) · [Mazzi](../../../arena/data/presets.json) · [Strategie](../../../arena/data/strategy.tsv) · [Misurazioni di riferimento](../../../docs/rust/CAN-BANG.md) |
 | Client di gioco | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [Identità visiva](../../../arena/brand/) |
 | Prestazioni e LAN | [Misurazioni](../../../docs/rust/HIEU-NANG-KHO.md) · [Strumenti](../../../docs/rust/REFRAME-TOI-UU.md) · [LAN](../../../docs/rust/LAN.md) · [Stanze via Internet](../../../docs/rust/CHOI-VOI-BAN.md) |

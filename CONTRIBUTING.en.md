@@ -59,9 +59,9 @@ Create a branch from the latest `main` and target `main` in your pull request. T
 
 | Area | Start here |
 |---|---|
-| Effects, types, costs | [Assignments](arena/data/rules.tsv), [skills](arena/core/src/skills.rs), [resolution](arena/core/src/resolve.rs). Cover legal, rejected and responding actions. |
+| Effects, types, costs | [Assignments](arena/data/rules.tsv), [skills](arena/data/effects.jsonl), [resolution](arena/core/src/duel/ops.rs). Cover legal, rejected and responding actions. |
 | Presets and bots | [Decks](arena/data/presets.json), [strategy](arena/data/strategy.tsv), [bot design](docs/rust/BOT.md). Reuse opponents, seeds and starting orders. |
-| Matches, saves, networking | [Private views](arena/core/src/view.rs), [room model](arena/room/README.md). Keep rules deterministic. Each bot and remote player may see only their own hand. |
+| Matches, saves, networking | [Private views](arena/core/src/duel/view.rs), [room model](arena/room/README.md). Keep rules deterministic. Each bot and remote player may see only their own hand. |
 | Presentation | [Client](unity/MemeDuel/Assets/Scripts/Client/), [2D art](unity/MemeDuel/Assets/Scripts/Illustrations/). Check small windows, reduced motion and mute. Remove personal data from screenshots. |
 | Web | [Sources](src/), [tests](tests/). Use strict TypeScript. Keep the rules in `src/engine/` independent of the DOM, networking and `Math.random`. |
 

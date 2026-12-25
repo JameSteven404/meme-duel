@@ -43,9 +43,9 @@
 
 | 領域 | 參考資料與檢查重點 |
 |---|---|
-| 效果、種類和代價 | 參閱[卡片設定](../../../arena/data/rules.tsv)、[技能](../../../arena/core/src/skills.rs)與[效果處理](../../../arena/core/src/resolve.rs)。測試合法的行動、應被拒絕的行動，以及回應對手的行動。 |
+| 效果、種類和代價 | 參閱[卡片設定](../../../arena/data/rules.tsv)、[技能](../../../arena/data/effects.jsonl)與[效果處理](../../../arena/core/src/duel/ops.rs)。測試合法的行動、應被拒絕的行動，以及回應對手的行動。 |
 | 預組牌組和 AI | 參閱[牌組](../../../arena/data/presets.json)、[策略](../../../arena/data/strategy.tsv)與[對戰 AI 設計](../../../docs/rust/BOT.md)。比較時使用相同的對手、亂數種子及先後攻順序。 |
-| 對戰、存檔與連線 | 參閱[各玩家可見的資訊](../../../arena/core/src/view.rs)與[房間模型](../../../arena/room/README.md)。確保相同的種子和操作會產生相同的結果。AI 和遠端玩家都只能看見自己的手牌內容。 |
+| 對戰、存檔與連線 | 參閱[各玩家可見的資訊](../../../arena/core/src/duel/view.rs)與[房間模型](../../../arena/room/README.md)。確保相同的種子和操作會產生相同的結果。AI 和遠端玩家都只能看見自己的手牌內容。 |
 | 畫面與演出 | 參閱[用戶端](../../../unity/MemeDuel/Assets/Scripts/Client/)和[2D 插畫](../../../unity/MemeDuel/Assets/Scripts/Illustrations/)。測試小視窗、減少動態效果與靜音設定。分享螢幕截圖前請先移除個人資料。 |
 | 網頁版 | 參閱[原始碼](../../../src/)與[測試](../../../tests/)。使用 TypeScript 嚴格模式，確保 `src/engine/` 內的規則不依賴 DOM、網路或 `Math.random`。 |
 

@@ -162,13 +162,7 @@ namespace MemeDuel
             return side;
         }
     }
-    [Serializable] internal sealed class PoolCard
-    {
-        public string code,text,kind,style,theme,role,title;
-        public int speed,level,scale,atk,def;
-        public bool tuner,extra;
-        public string[] arrows;
-    }
+    [Serializable] internal sealed class PoolCard { public string code; }
     // The tape as the new core reads and writes it.
     [Serializable] internal sealed class NewTape
     {
@@ -186,29 +180,13 @@ namespace MemeDuel
     {
         static Library library;
         static int[] pool;
-        static string[] kinds;
         // What the core plays a card as.
-        public static string Kind(int id){Pool();return kinds[id];}
-        // The pool has its own order. Some of its cards have another type, level, strength or text
-        // than the library gives, and the pool is what a duel plays.
-        internal static int[] Pool()
-        {
-            if(pool!=null)return pool;
-            var cards=JsonUtility.FromJson<Pool>(Send("{\"op\":\"pool\"}")).cards;
-            var map=new int[cards.Length];
-            kinds=Array.ConvertAll(library.cards,c=>c.kind);
-            for(int n=0;n<map.Length;n++){
-                map[n]=library.Id(cards[n].code);
-                if(map[n]<0)throw new InvalidOperationException("Thư viện thiếu lá "+cards[n].code+".");
-                var now=cards[n];var card=library.cards[map[n]];
-                kinds[map[n]]=now.kind;
-                card.theme=now.theme;card.role=now.role;card.title=now.title??now.theme;
-                card.text=now.text;card.kind=now.kind;card.style=now.style;card.speed=now.speed;card.level=now.level;
-                card.scale=now.scale;card.atk=now.atk;card.def=now.def;card.tuner=now.tuner;card.extra=now.extra;
-                card.original.arrows=now.arrows;
-            }
-            return pool=map;
-        }
+        public static string Kind(int id)=>library.cards[id].kind;
+        // The place in the library of each card of the pool, which has its own order.
+        internal static int[] Pool()=>pool??=Array.ConvertAll(JsonUtility.FromJson<Pool>(Send("{\"op\":\"pool\"}")).cards,c=>{
+            int id=library.Id(c.code);
+            return id>=0?id:throw new InvalidOperationException("Thư viện thiếu lá "+c.code+".");
+        });
         static Packet Read(string text)=>JsonUtility.FromJson<NewPacket>(text).Read(Pool());
         static string Wire(Tape t)=>JsonUtility.ToJson(new NewTape{
             version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,moves=t.picks});

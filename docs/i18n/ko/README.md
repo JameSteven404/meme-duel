@@ -68,7 +68,7 @@ Unity를 기본 경로 외의 위치에 설치했다면 `-Unity 'path-to-Unity.e
 
 | 분야 | 먼저 볼 곳 |
 |---|---|
-| 가능한 행동, 효과, 비공개 정보, AI | [Rust 코어](../../../arena/core/src/) · [효과](../../../arena/core/src/skills.rs) · [플레이어별 공개 범위](../../../arena/core/src/view.rs) · [AI](../../../docs/rust/BOT.md) |
+| 가능한 행동, 효과, 비공개 정보, AI | [Rust 코어](../../../arena/core/src/) · [효과](../../../arena/data/effects.jsonl) · [플레이어별 공개 범위](../../../arena/core/src/duel/view.rs) · [AI](../../../docs/rust/BOT.md) |
 | 카드 데이터, 덱 설계, 밸런스 | [카드별 설정](../../../arena/data/rules.tsv) · [덱](../../../arena/data/presets.json) · [전략](../../../arena/data/strategy.tsv) · [비교 기준](../../../docs/rust/CAN-BANG.md) |
 | 게임 클라이언트 | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [시각 디자인](../../../arena/brand/) |
 | 성능과 LAN | [측정 결과](../../../docs/rust/HIEU-NANG-KHO.md) · [도구](../../../docs/rust/REFRAME-TOI-UU.md) · [LAN](../../../docs/rust/LAN.md) · [인터넷 대전방](../../../docs/rust/CHOI-VOI-BAN.md) |

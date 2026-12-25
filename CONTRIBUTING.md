@@ -59,9 +59,9 @@ Tạo nhánh từ bản `main` mới nhất và chọn `main` làm nhánh đích
 
 | Muốn sửa | Đọc và kiểm tra |
 |---|---|
-| Hiệu ứng, loại và chi phí | [Gán hiệu ứng](arena/data/rules.tsv), [kỹ năng](arena/core/src/skills.rs), [phân giải](arena/core/src/resolve.rs). Kiểm tra cả nước hợp lệ, nước bị cấm và nước phản ứng. |
+| Hiệu ứng, loại và chi phí | [Gán hiệu ứng](arena/data/rules.tsv), [kỹ năng](arena/data/effects.jsonl), [phân giải](arena/core/src/duel/ops.rs). Kiểm tra cả nước hợp lệ, nước bị cấm và nước phản ứng. |
 | Bộ mẫu và bot | [Bộ mẫu](arena/data/presets.json), [chiến thuật](arena/data/strategy.tsv), [bot](docs/rust/BOT.md). So với cùng bộ, thứ tự và seed. |
-| Trận đấu, lưu ván và mạng | [Góc nhìn](arena/core/src/view.rs), [phòng hai người](arena/room/README.md). Lõi Rust chỉ nhận quyết định hợp lệ, phát lại được từ seed. Không cho bot hay máy khách đọc tay đối thủ. |
+| Trận đấu, lưu ván và mạng | [Góc nhìn](arena/core/src/duel/view.rs), [phòng hai người](arena/room/README.md). Lõi Rust chỉ nhận quyết định hợp lệ, phát lại được từ seed. Không cho bot hay máy khách đọc tay đối thủ. |
 | Hiển thị, âm thanh và chuyển động | [Client](unity/MemeDuel/Assets/Scripts/Client/), [tranh](unity/MemeDuel/Assets/Scripts/Illustrations/). Kiểm tra cửa sổ nhỏ, giảm chuyển động và tắt tiếng. Kèm ảnh so sánh không chứa dữ liệu cá nhân. |
 | Web | [Mã nguồn](src/), [kiểm thử](tests/). TypeScript strict. Luật thuần trong `src/engine/` không phụ thuộc DOM, mạng hay `Math.random`. |
 

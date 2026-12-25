@@ -68,7 +68,7 @@ npx playwright install chromium
 
 | 領域 | 參考資料 |
 |---|---|
-| 可執行的行動、卡片效果、隱藏資訊與 AI | [Rust 核心](../../../arena/core/src/) · [效果](../../../arena/core/src/skills.rs) · [各玩家可見的資訊](../../../arena/core/src/view.rs) · [AI](../../../docs/rust/BOT.md) |
+| 可執行的行動、卡片效果、隱藏資訊與 AI | [Rust 核心](../../../arena/core/src/) · [效果](../../../arena/data/effects.jsonl) · [各玩家可見的資訊](../../../arena/core/src/duel/view.rs) · [AI](../../../docs/rust/BOT.md) |
 | 卡片資料、牌組設計與平衡 | [卡片設定](../../../arena/data/rules.tsv) · [牌組](../../../arena/data/presets.json) · [策略](../../../arena/data/strategy.tsv) · [基準測試](../../../docs/rust/CAN-BANG.md) |
 | 遊戲用戶端 | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [視覺識別](../../../arena/brand/) |
 | 效能與區域網路 | [實測結果](../../../docs/rust/HIEU-NANG-KHO.md) · [工具](../../../docs/rust/REFRAME-TOI-UU.md) · [區域網路對戰](../../../docs/rust/LAN.md) · [網際網路對戰房間](../../../docs/rust/CHOI-VOI-BAN.md) |

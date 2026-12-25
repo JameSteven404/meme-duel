@@ -20,7 +20,7 @@ namespace MemeDuel
     [Serializable] internal sealed class Entry
     {
         public PrintInfo original;
-        public string skill, family_name, kind, aim, style, route, theme, role, title, text;
+        public string family_name, kind, style, theme, role, title, text;
         public int atk, def, level, speed, scale;
         public bool extra, tuner;
         public string[] labels;

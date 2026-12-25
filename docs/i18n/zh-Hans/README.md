@@ -68,7 +68,7 @@ npx playwright install chromium
 
 | 模块 | 参考入口 |
 |---|---|
-| 合法操作、卡牌效果、隐藏信息与 AI | [Rust 核心](../../../arena/core/src/) · [效果](../../../arena/core/src/skills.rs) · [各玩家可见的信息](../../../arena/core/src/view.rs) · [AI](../../../docs/rust/BOT.md) |
+| 合法操作、卡牌效果、隐藏信息与 AI | [Rust 核心](../../../arena/core/src/) · [效果](../../../arena/data/effects.jsonl) · [各玩家可见的信息](../../../arena/core/src/duel/view.rs) · [AI](../../../docs/rust/BOT.md) |
 | 卡牌数据、卡组设计与平衡 | [卡牌配置](../../../arena/data/rules.tsv) · [卡组](../../../arena/data/presets.json) · [策略](../../../arena/data/strategy.tsv) · [基准测试](../../../docs/rust/CAN-BANG.md) |
 | 游戏客户端 | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [视觉识别设计](../../../arena/brand/) |
 | 性能与局域网 | [实测结果](../../../docs/rust/HIEU-NANG-KHO.md) · [工具](../../../docs/rust/REFRAME-TOI-UU.md) · [局域网对战](../../../docs/rust/LAN.md) · [互联网房间](../../../docs/rust/CHOI-VOI-BAN.md) |

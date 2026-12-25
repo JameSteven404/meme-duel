@@ -1,23 +1,15 @@
-//! The public card IDs and deck limits remain compatible with the web catalog.
+//! Danh mục lá: tên, tranh, nhãn, bộ mẫu. Loại, chỉ số và chữ lấy từ kho luật (`duel::pool`).
 //! Rules are assigned by code, never by localized title or incidental JSON ordering.
-use crate::{Aim, Kind, Route, Skill};
+use crate::duel::{pool, printed};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
 
-#[cfg(feature = "studio")]
-#[path = "studio.rs"]
-pub mod studio;
-
 pub type Id = usize;
-pub type Seat = usize;
-pub const MAIN: usize = 5;
-pub const SLOTS: usize = MAIN + 2;
-pub const LIFE: i32 = 8000;
+/// Số phiên bản của danh mục.
 pub const RULESET: u32 = 2;
-pub const MAX_TURNS: u32 = 60;
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Original {
     pub id: String,
     pub code: String,
@@ -26,7 +18,7 @@ pub struct Original {
     pub held: bool,
     pub name: String,
     pub family: String,
-    pub kind: Kind,
+    pub kind: String,
     pub art: Option<String>,
     pub rarity: String,
     pub style: String,
@@ -47,25 +39,22 @@ pub struct Original {
 #[derive(Clone, Debug, Serialize)]
 pub struct Card {
     pub original: Original,
-    pub skill: Skill,
     pub family_name: String,
     pub labels: Vec<String>,
-    pub kind: Kind,
-    pub extra: bool,
+    pub kind: String,
+    pub style: String,
+    pub theme: String,
+    /// Trống ở lá chưa có luật mới.
+    pub role: &'static str,
+    pub title: String,
+    pub text: String,
+    pub speed: i32,
+    pub level: i32,
     pub atk: i32,
     pub def: i32,
-    pub aim: Aim,
-    pub level: i32,
-    pub style: String,
-    pub route: Route,
-    pub theme: String,
-    pub role: &'static str,
-    pub speed: i32,
-    pub tuner: bool,
     pub scale: i32,
-    pub recipe: String,
-    pub title: &'static str,
-    pub text: String,
+    pub tuner: bool,
+    pub extra: bool,
 }
 
 impl std::ops::Deref for Card {
@@ -187,44 +176,24 @@ impl Catalog {
             if row.len() != 10 {
                 return Err(format!("Sai dòng {line}"));
             }
-            let skill = Skill::parse(row[1]).ok_or_else(|| format!("Hiệu ứng lạ ở {}", row[0]))?;
-            let route = Route::parse(row[2]).ok_or_else(|| format!("Nhánh lạ ở {}", row[0]))?;
-            let level: i32 = row[5]
-                .parse()
-                .map_err(|_| format!("Cấp sai ở {}", row[0]))?;
-            let atk: i32 = row[8]
-                .parse()
-                .map_err(|_| format!("Công sai ở {}", row[0]))?;
-            let def: i32 = row[9]
-                .parse()
-                .map_err(|_| format!("Thủ sai ở {}", row[0]))?;
-            if table
-                .insert(
-                    row[0],
-                    (
-                        skill, route, row[3], row[4], level, row[6], row[7], atk, def,
-                    ),
-                )
-                .is_some()
-            {
-                return Err(format!("Trùng luật {}", row[0]));
+            if table.insert(row[0], row).is_some() {
+                return Err(format!("Trùng luật {line}"));
             }
         }
         let group_labels: HashMap<String, String> =
             serde_json::from_str(include_str!("../../data/tags.json"))
                 .map_err(|e| e.to_string())?;
+        let new = pool();
         let mut cards = Vec::new();
         let mut ids = HashMap::new();
         let mut codes = HashMap::new();
-        for c in web.cards {
+        for mut c in web.cards {
             let idx = cards.len();
-            let Some((skill, route, style, theme, level, id, name, atk, def)) =
-                table.remove(c.code.as_str())
-            else {
+            let Some(row) = table.remove(c.code.as_str()) else {
                 return Err(format!("Thiếu luật {}", c.code));
             };
-            if c.id != id
-                || name != c.name
+            if c.id != row[6]
+                || c.name != row[7]
                 || c.id.is_empty()
                 || ids.insert(c.id.clone(), idx).is_some()
                 || codes.insert(c.code.clone(), idx).is_some()
@@ -236,46 +205,6 @@ impl Catalog {
                 .get(&c.family)
                 .ok_or_else(|| format!("Hệ lạ {}", c.family))?
                 .clone();
-            let extra = matches!(c.style.as_str(), "fusion" | "link" | "synchro" | "xyz");
-            let kind = skill.kind();
-            if extra && kind != Kind::Monster {
-                return Err(format!("Bộ phụ chỉ chứa quái, xem {}", c.code));
-            }
-            let valid = match kind {
-                Kind::Monster => {
-                    matches!(
-                        style,
-                        "normal" | "effect" | "ritual" | "fusion" | "link" | "synchro" | "xyz"
-                    ) && level > 0
-                }
-                Kind::Spell => {
-                    matches!(
-                        style,
-                        "normal" | "continuous" | "field" | "quickplay" | "equip" | "ritual"
-                    ) && level == 0
-                }
-                Kind::Trap => matches!(style, "normal" | "continuous" | "counter") && level == 0,
-            };
-            if !valid
-                || extra != matches!(style, "link" | "fusion" | "synchro" | "xyz")
-                || (style == "equip" && skill.aim() != Aim::Friend)
-            {
-                return Err(format!("Loại sai ở {}", c.code));
-            }
-            let monster = kind == Kind::Monster;
-            if atk < 0 || def < 0 || (!monster && (atk != 0 || def != 0)) {
-                return Err(format!("Chỉ số không hợp lệ ở {}", c.code));
-            }
-            let speed = if style == "counter" {
-                3
-            } else if kind == Kind::Trap || style == "quickplay" {
-                2
-            } else {
-                1
-            };
-            let tuner = monster && c.tuner;
-            let scale = if monster { c.scale } else { 0 };
-            let role = role(skill, route, level, extra);
             let labels = c
                 .tags
                 .iter()
@@ -287,30 +216,39 @@ impl Catalog {
                         .ok_or_else(|| format!("Thiếu nhãn {tag} ở {}", c.code))
                 })
                 .collect::<Result<Vec<_>, _>>()?;
-            let mut next = Card {
-                original: c,
-                labels,
-                aim: skill.aim(),
-                skill,
-                route,
-                family_name,
-                kind,
-                extra,
-                atk,
-                def,
-                level,
-                scale,
-                tuner,
-                style: style.into(),
-                theme: theme.into(),
-                speed,
-                role,
-                title: skill.label(),
-                text: String::new(),
-                recipe: String::new(),
+            // Lá chưa có luật mới chỉ còn tên, tranh và khung lá.
+            let number = |i: usize| {
+                let n = row[i].parse::<i32>();
+                n.map_err(|_| format!("Chỉ số sai ở {}", c.code))
             };
-            next.recipe = next.recipe_text();
-            next.text = next.rules_text();
+            let mut next = Card {
+                kind: c.kind.clone(),
+                style: row[3].into(),
+                theme: row[4].into(),
+                role: "",
+                title: String::new(),
+                text: String::new(),
+                speed: 1,
+                level: number(5)?,
+                atk: number(8)?,
+                def: number(9)?,
+                scale: c.scale,
+                tuner: c.tuner,
+                extra: matches!(row[3], "fusion" | "link" | "synchro" | "xyz"),
+                family_name,
+                labels,
+                original: Original::default(),
+            };
+            if let Some(p) = new.rules.find(&c.code) {
+                let face = printed(&new.rules.rows[p as usize], &new.rules.rows);
+                (c.name, c.arrows) = (face.name, face.arrows);
+                (next.kind, next.style) = (face.kind.into(), face.style.into());
+                (next.role, next.title, next.text) = (face.role, face.theme.clone(), face.text);
+                (next.speed, next.level, next.scale) = (face.speed, face.level, 0);
+                (next.atk, next.def) = (face.atk, face.def);
+                (next.theme, next.tuner, next.extra) = (face.theme, face.tuner, face.extra);
+            }
+            next.original = c;
             cards.push(next);
         }
         if !table.is_empty() {
@@ -320,16 +258,12 @@ impl Catalog {
         if plans.len() != web.decks.len() {
             return Err("Số chiến thuật không khớp số bộ mẫu.".into());
         }
-        let new = crate::duel::pool();
         let known = |code: &String| {
             let at = codes.get(code).copied();
             at.ok_or_else(|| format!("Danh mục thiếu lá {code}."))
         };
         let prints = new.rules.rows.iter().map(|r| known(&r.code));
         let prints = prints.collect::<Result<Vec<Id>, _>>()?;
-        for (row, &at) in new.rules.rows.iter().zip(&prints) {
-            cards[at].original.name.clone_from(&row.name);
-        }
         let stable = |codes: &[String]| {
             let ids = codes.iter().map(|c| Ok(cards[known(c)?].id.clone()));
             ids.collect::<Result<Vec<_>, String>>()
@@ -395,21 +329,6 @@ impl Catalog {
             .or_else(|| self.aliases.get(id).and_then(|key| self.ids.get(key)))
             .copied()
     }
-    /// Old web exports gave the all-katakana title JJ14 an empty slug.
-    /// Only an imported, versioned replay may recover that exceptional key.
-    /// Store canonical IDs so a later save is readable without the aliases.
-    pub(super) fn prepare_deck(&self, deck: &mut Deck, saved: bool) -> Result<(), String> {
-        if deck.has_valid_size() {
-            for key in deck.main.iter_mut().chain(&mut deck.extra) {
-                if (saved || !key.is_empty()) && !self.ids.contains_key(key) {
-                    if let Some(current) = self.aliases.get(key) {
-                        key.clone_from(current)
-                    }
-                }
-            }
-        }
-        self.validate_for(deck, saved)
-    }
     pub fn code(&self, code: &str) -> Option<Id> {
         self.codes.get(code).copied()
     }
@@ -422,9 +341,6 @@ impl Catalog {
         self.playable_decks().find(|d| d.id == id)
     }
     pub fn validate(&self, deck: &Deck) -> Result<(), String> {
-        self.validate_for(deck, false)
-    }
-    fn validate_for(&self, deck: &Deck, saved: bool) -> Result<(), String> {
         if !deck.has_valid_size() {
             return Err("Cần đúng 40 lá chính và tối đa 15 lá phụ.".into());
         }
@@ -437,7 +353,7 @@ impl Catalog {
                 }
                 let i = self.id(key).ok_or_else(|| format!("Không có lá {key}."))?;
                 let c = &self.cards[i];
-                if c.held && !saved {
+                if c.held {
                     return Err(format!(
                         "{} đang chờ xác nhận meme. Hãy đổi lá này.",
                         c.code
@@ -446,7 +362,7 @@ impl Catalog {
                 if c.extra != extra {
                     return Err(format!("{} đặt sai bộ.", c.name));
                 }
-                if !extra && c.kind == Kind::Monster {
+                if !extra && c.kind == "monster" {
                     monsters += 1
                 }
                 let n = count.entry(i).or_insert(0);
@@ -473,234 +389,7 @@ pub fn catalog() -> &'static Catalog {
     })
 }
 pub fn card(i: Id) -> &'static Card {
-    #[cfg(feature = "studio")]
-    if let Some(print) = studio::print(i) {
-        return print;
-    }
     &catalog().cards[i]
-}
-
-fn role(skill: Skill, route: Route, level: i32, extra: bool) -> &'static str {
-    use Skill::*;
-    if skill == Archive {
-        return "Thắng đặc biệt";
-    }
-    if extra || skill == Rite || skill == Merge || level >= 7 {
-        return "Chủ lực";
-    }
-    if route == Route::Pair
-        || matches!(
-            skill,
-            Scout
-                | Recruit
-                | Swarm
-                | Signal
-                | Collect
-                | Gather
-                | Filter
-                | Reload
-                | Draw
-                | RevealAll
-        )
-    {
-        return "Mở đường";
-    }
-    if matches!(
-        route,
-        Route::Chase | Route::Relay | Route::Returnee | Route::BoostHost | Route::Memo
-    ) {
-        return "Nối chuỗi";
-    }
-    if skill.kind() == Kind::Trap
-        || matches!(
-            skill,
-            Pop | Drain
-                | Pivot
-                | Swerve
-                | Mute
-                | Chill
-                | Clean
-                | Block
-                | Jam
-                | Erase
-                | Return
-                | Swap
-                | Eclipse
-                | Exile
-                | Crash
-                | Weak
-                | Quiet
-        )
-    {
-        return "Can thiệp";
-    }
-    if matches!(
-        skill,
-        Heal | HealUp
-            | Ward
-            | Shell
-            | Guard
-            | Ghost
-            | Wind
-            | Thorns
-            | Repost
-            | Legacy
-            | Backup
-            | Replay
-            | Recover
-            | Raise
-            | Cache
-            | Phoenix
-    ) {
-        return "Bảo toàn";
-    }
-    if matches!(
-        skill,
-        Team | Boost | Charge | Rally | Hype | Pact | Squad | Fresh | Plain | Highroll | Gamble
-    ) {
-        return "Hỗ trợ";
-    }
-    "Dứt điểm"
-}
-impl Card {
-    pub fn related(&self, other: &Card) -> bool {
-        self.theme == other.theme
-            || self.family == other.family && self.family != "trung-lap"
-            || self
-                .tags
-                .iter()
-                .any(|tag| tag != "trung-lap" && other.tags.contains(tag))
-    }
-    pub fn is_monster(&self) -> bool {
-        self.kind == Kind::Monster
-    }
-    pub fn is_main_unit(&self) -> bool {
-        self.is_monster() && !self.extra && self.style != "ritual"
-    }
-    pub fn tributes(&self) -> usize {
-        match self.level {
-            1..=4 => 0,
-            5..=6 => 1,
-            _ => 2,
-        }
-    }
-    pub fn is_link(&self) -> bool {
-        self.style == "link"
-    }
-    pub fn has_level(&self) -> bool {
-        self.is_monster() && !matches!(self.style.as_str(), "link" | "xyz")
-    }
-    pub fn reacts_to_attack(&self) -> bool {
-        self.style == "quickplay" && self.kind == Kind::Spell
-    }
-    pub fn supply(&self) -> bool {
-        self.kind != Kind::Monster
-            && matches!(self.style.as_str(), "field" | "continuous" | "equip")
-    }
-    pub fn fusion_count(&self) -> usize {
-        match self.code.as_str() {
-            "BR-E4" => 4,
-            "CK-E4" | "CK-E2" | "VC-E3" | "BR-E3" => 3,
-            _ => 2,
-        }
-    }
-    pub fn recipe_text(&self) -> String {
-        let mut recipe = match self.style.as_str() {
-            "link" => {
-                let amount = match (self.level, self.materials) {
-                    (1, _) => "1 quái ngửa cùng chủ đề".into(),
-                    (3, 2) => "3 quái ngửa hoặc Link 2 ngửa và 1 quái ngửa".into(),
-                    (level, min) if level as usize == min => format!("{min} quái ngửa"),
-                    (level, min) => format!("Từ {min} quái ngửa, tổng đúng {level}. Link tính 1 hoặc đúng mức"),
-                };
-                format!("Link {} • {amount}. Ô chung hoặc ô Link của bạn chỉ. Đồng đội được chỉ tới +300 công.", self.level)
-            }
-            "xyz" => format!(
-                "Xyz • Chồng {} quái ngửa cấp {}. Pha chính của bạn, tháo 1 nguyên liệu để +500 công đến hết lượt. 1 lần/lượt.",
-                self.materials, self.level,
-            ),
-            "synchro" => format!(
-                "Đồng bộ • Quái ngửa có cấp, gồm đúng 1 Tuner và ít nhất 1 quái khác. Tổng cấp đúng {}.",
-                self.level,
-            ),
-            "fusion" => format!(
-                concat!("Dung hợp • {} quái ngửa trên sân, ít nhất 1 cùng chủ đề với lá này. ",
-                        "Phép Dung hợp cho dùng cả quái trên tay."),
-                self.fusion_count(),
-            ),
-            "ritual" if self.kind == Kind::Monster => match self.code.as_str() {
-                "PK5" => "Tiến Hoá (PK13) gọi từ tay. Hiến tế 1 Magikarp từ tay hoặc sân.".into(),
-                "PK16" => "Tiến Hoá (PK13) gọi từ tay. Hiến tế 1 Eevee hoặc Ditto từ tay hoặc sân theo luật Meme Duel.".into(),
-                _ => format!(
-                    "Lễ cúng deadline • Từ {} cấp ở tay/sân, không hiến tế thừa quái.",
-                    self.level,
-                ),
-            },
-            _ if self.is_monster() && self.tributes() > 0 => {
-                format!("Gọi thường hoặc úp • Hiến tế {} quái.", self.tributes())
-            }
-            _ => String::new(),
-        };
-        if self.scale > 0 {
-            if !recipe.is_empty() {
-                recipe.push(' ')
-            }
-            recipe.push_str(&format!("Đặt làm thang {} ở một đầu hàng sau.", self.scale));
-            if !self.extra && self.tributes() == 0 {
-                recipe.push_str(" Chỉ gọi cấp giữa hai thang.");
-            }
-        }
-        recipe
-    }
-    fn rules_text(&self) -> String {
-        let mut parts = vec![];
-        let body = match self.code.as_str() {
-            "PK14" => "Chặn phép Nghi lễ hoặc chặn 1 lần gọi đặc biệt trực tiếp của địch. Đưa lá bị chặn xuống mộ.",
-            "PN25" => "Nếu địch có lá hàng sau hoặc phép sân, phá 1 lá đó rồi rút 1. Khi lá này ngửa, địch không được dùng Rickroll (Q6).",
-            "TG-13" => "Gọi quái Nghi lễ Toang từ tay. Hiến tế quái có cấp từ tay hoặc sân, tổng từ cấp quái được gọi trở lên. Không hiến tế thừa quái.",
-            "PK13" => "Gọi từ tay Gyarados (PK5) hoặc Charizard (PK16). Hiến tế từ tay hoặc sân 1 Magikarp cho Gyarados, hoặc 1 Eevee hay Ditto cho Charizard.",
-            "TL-03" => "Lấy lên tay quái cấp 4 trở xuống đầu tiên trong bộ chính. Nếu không có, rút 1 lá.",
-            "PK16" => "Khi là quái ngửa duy nhất của bạn, lá này +500 công. Mỗi lần đánh, tung xu. Nếu sấp, ngừng đòn đánh và chuyển sang thủ.",
-            _ => self.skill.text(),
-        };
-        parts.push(body);
-        // Swarm and Pair can both fire on one card. Print their common rule once.
-        let pair = self.route == Route::Pair;
-        let swarm = self.skill == Skill::Swarm;
-        if pair && swarm {
-            parts.push("Gọi thường hay tự lật, còn ô thì gọi từ tay quái đầu tiên cùng chủ đề khác mã cấp 1–4.")
-        } else if pair {
-            parts.push(self.route.text())
-        }
-        if pair || swarm {
-            parts.push("Quái kèm vào thủ, bỏ hiệu ứng vào sân.");
-        }
-        if self.reacts_to_attack() {
-            parts.push(if self.aim == Aim::Friend {
-                "Úp qua lượt, dùng khi nó bị đánh."
-            } else {
-                "Úp qua lượt, dùng khi nó đánh."
-            });
-        }
-        if self.kind == Kind::Spell {
-            parts.push("Mỗi mã 1 lần/lượt.")
-        }
-        if self.route == Route::Cross && self.is_link() {
-            parts.push("Có đồng đội ngửa khác hệ cùng chủ đề, lá này +500 công.")
-        } else if self.route != Route::Base && !pair {
-            parts.push(self.route.text())
-        }
-        if self.style == "field" {
-            parts.push("Khi còn trên sân, quái ngửa cùng chủ đề của bạn +300 công.")
-        }
-        if self.style == "continuous" {
-            parts.push("Khi lá này còn ngửa, quái ngửa cùng chủ đề của bạn +250 thủ.")
-        }
-        if self.style == "equip" {
-            parts.push("Trang bị cho quái đó, nó +350 công khi còn trang bị.")
-        }
-        parts.join(" ")
-    }
 }
 
 #[cfg(test)]
