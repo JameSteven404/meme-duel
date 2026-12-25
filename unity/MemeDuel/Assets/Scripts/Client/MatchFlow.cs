@@ -89,7 +89,7 @@ namespace MemeDuel
             FinishMoveSave();
             needsSave=false;ClearSaveIssue();
             trainingNotice=null;coached=null;isReview=playback;showResult=savedAtEnd=replayFrozen=recordedAtEnd=false;rate=1;
-            packet=initial;raisedIndex=-1;stepLog=0;taken.Clear();replies=Replies.Auto;plan=null;ForgetScenes();
+            packet=initial;raisedIndex=-1;stepLog=0;taken.Clear();replies=Replies.Auto;plan=null;WindClock();ForgetScenes();
             stage.CancelScene();
             Change(Place.Arena);
             Apply();
@@ -187,8 +187,9 @@ namespace MemeDuel
         }
         void Record(Board state)
         {
-            if(NetworkMatch&&RoomSurrender(state)&&(uint)state.winner<2)
-                AddHistory("Xin thua ván này.",1-state.winner);
+            bool late=state.Over&&state.reason==OutOfTime;
+            if((late||NetworkMatch&&RoomStopped(state))&&(uint)state.winner<2)
+                AddHistory(late?OutOfTime:"Xin thua ván này.",1-state.winner);
             // A final discard and the next draw share a Rust packet. Replay,
             // resume and live play must all show the discard on the old turn.
             int boundary=Array.FindIndex(state.cues,c=>c.kind=="turn");
@@ -214,8 +215,8 @@ namespace MemeDuel
             int told=eventsSeen;
             TellEvents();
             if(!film){
-                // Giving up adds no event. Whatever is told now got lost with the connection, and still belongs in the log.
-                if(NetworkMatch&&RoomSurrender(Board)&&told>=eventsSeen){Board.resolution=Array.Empty<ResolvedLink>();Board.cues=Array.Empty<Cue>();}
+                // Giving up or running out of time adds no event. Whatever is told now got lost with the connection, and still belongs in the log.
+                if(NetworkMatch&&RoomStopped(Board)&&told>=eventsSeen){Board.resolution=Array.Empty<ResolvedLink>();Board.cues=Array.Empty<Cue>();}
                 stage.CancelScene();stage.ResetCompanions();stage.State(Board);GUIReset();Record(Board);wait=.18f;
                 return;
             }

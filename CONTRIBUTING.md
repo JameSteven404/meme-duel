@@ -30,7 +30,7 @@ Dùng [Meme Duel Studio](studio/README.md) độc lập để thử thay chỉ s
 
 ### Bắt đầu bằng một meme đã có thật
 
-Trước khi tạo thẻ, tìm cả tên từng dùng lẫn tên quốc tế. Chẳng hạn **Kẻ Nhảy Múa** trả về sáu mảnh, còn **Ricardo Milos** có thêm US18. Khi đề xuất đổi tên, giữ mã, hình và ván cũ. Đưa tên cũ vào [danh sách tra cứu](arena/data/print-aliases.json) và bổ sung phép thử tìm có dấu, không dấu và theo từng mã. Một cách gọi khác của cùng câu đùa có thể chỉ cần thêm tên tra cứu.
+Trước khi tạo thẻ, tìm cả tên từng dùng lẫn tên quốc tế. Chẳng hạn **Kẻ Nhảy Múa** trả về năm mảnh, còn **Ricardo Milos** có thêm US18. Khi đề xuất đổi tên, giữ mã, hình và ván cũ. Đưa tên cũ vào [danh sách tra cứu](arena/data/print-aliases.json) và bổ sung phép thử tìm có dấu, không dấu và theo từng mã. Một cách gọi khác của cùng câu đùa có thể chỉ cần thêm tên tra cứu.
 
 Gắn một nguồn giúp nhận ra bản gốc và một lần cộng đồng dùng lại meme. Ghi mốc nếu đó là video. Nêu chi tiết cần nhìn thấy trên mặt in. Khi chưa có đúng ảnh, gửi nguồn hoặc quy tắc trước và để trống ô ảnh. [Cách gửi theo số](docs/rust/NHAN-ANH.md) cho phép chọn nhiều tệp một lần. Việc dán đường dẫn vào Studio hay lưu ZIP trên máy chưa gửi đề xuất cho ai.
 

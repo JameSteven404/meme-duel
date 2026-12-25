@@ -54,13 +54,36 @@ for(const file of files)if(file!=='common.json'&&file!=='unity-ui.json')load(fil
 load('common.json');
 if(files.includes('unity-ui.json'))load('unity-ui.json');
 
-// The lessons and the card effects have no translation yet: every language shows the Vietnamese text.
+// The card effects have no translation yet: every language shows the Vietnamese text.
 const lessons=read(join(data,'academy.json')).lessons;
 assert.equal(lessons.length,15);
 let steps=0;
+const told=(text,where)=>assert(text&&entries.has(text),where+' has no translation: '+text);
 for(const l of lessons){
-  for(const key of ['key','title','intro','summary'])assert(l[key],l.key+' / '+key);
-  for(const t of l.turns){steps++;assert(t.goal&&t.why&&t.picks.length,l.key+' / step');}
+  assert(l.key,'lesson key');
+  for(const key of ['title','intro','summary'])told(l[key],l.key+' / '+key);
+  for(const t of l.turns){steps++;assert(t.picks.length,l.key+' / step');told(t.goal,l.key+' / goal');told(t.why,l.key+' / why');}
+}
+// The four East Asian fonts hold only the characters the game used when they were built.
+function glyphs(name){
+  const d=readFileSync(join(root,'arena/assets/fonts',name)),held=new Set();
+  for(let i=0;i<d.readUInt16BE(4);i++){
+    if(d.toString('latin1',12+16*i,16+16*i)!=='cmap')continue;
+    const o=d.readUInt32BE(20+16*i);
+    for(let j=0;j<d.readUInt16BE(o+2);j++){
+      const s=o+d.readUInt32BE(o+8+8*j);
+      if(d.readUInt16BE(s)!==12)continue;
+      for(let k=0;k<d.readUInt32BE(s+12);k++)
+        for(let c=d.readUInt32BE(s+16+12*k);c<=d.readUInt32BE(s+20+12*k);c++)held.add(c);
+    }
+  }
+  assert(held.size,name+' has no character map');
+  return held;
+}
+for(const [code,font] of [['ja','JP'],['ko','KR'],['zh-Hans','SC'],['zh-Hant','TC']]){
+  const held=glyphs('MemeDuelSans'+font+'.ttf'),missing=new Set();
+  for(const row of entries.values())for(const c of row[locales.indexOf(code)])if(c>' '&&!held.has(c.codePointAt(0)))missing.add(c);
+  assert(!missing.size,code+' font lacks '+[...missing].join('')+'. Run scripts/arena/fonts/prepare.py');
 }
 if(args.includes('--unity')){
   mkdirSync(output,{recursive:true});

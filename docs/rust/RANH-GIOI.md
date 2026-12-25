@@ -80,7 +80,7 @@ Chỗ nối còn ba đường nữa:
 - `ask.kind`: `wait`, `act`, `respond`, `trigger`, `order`, `target`, `cost`, `tribute`, `material`, `slot`, `stance`, `victim`, `replay`, `discard`, `option`.
 - `zone`: `monster`, `support`, `ground`, `hand`, `grave`, `out`, `extra`, `deck`.
 - `stage`: `draw`, `standby`, `main1`, `main2`, `hand_limit`, `end`, `turn_end`; chữ khác được vẽ là giao tranh.
-- `reason`: `lp`, `deck`, `win_card`, `surrender`, `aborted`.
+- `reason`: `lp`, `deck`, `win_card`, `surrender`, `time`, `aborted`.
 - Sự kiện `kind`: `moved`, `summoned`, `used`, `set`, `flipped`, `turned`, `fight`, `lp`, `enter`, `tossed`, `activated`, `resolved`.
 - `style` của lá: `normal`, `effect`, `ritual`, `fusion`, `synchro`, `xyz`, `link`, `quickplay`, `continuous`, `equip`, `field`, `counter`.
 - Số đặc biệt: `id` -1 là lá úp, -2 là ô trống; `winner` -2 là đang đấu; `actor` -1 là không ai được hỏi.

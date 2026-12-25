@@ -12,13 +12,13 @@ Evoca Mèo “Hả?” per portare in campo Mèo Xoay Vòng Vòng. Usa entrambi 
 
 Estrai tutto il contenuto del file ZIP per Windows e avvia **MemeDuel.exe** dalla cartella estratta. In alto nel menu principale, scegli **VI · Tiếng Việt** e poi **Italiano**. Il gioco salva la tua scelta.
 
-**È la tua prima partita?** Nel menu principale della versione per Windows, scegli **COME GIOCARE**. Le [15 lezioni in 39 passaggi](../../../docs/rust/HUONG-DAN-CHOI.md) ti guidano attraverso i tre livelli **Basi**, **Combinazioni** e **Avanzato**. Se sbagli, puoi riprovare subito. Premi `H` per mostrare o nascondere i suggerimenti ed `Esc` per tornare all’elenco delle lezioni. Il gioco memorizza il passaggio in corso.
+**È la tua prima partita?** Nel menu principale della versione per Windows, scegli **COME GIOCARE**. Le [15 lezioni in 50 passaggi](../../../docs/rust/HUONG-DAN-CHOI.md) ti guidano attraverso i tre livelli **Basi**, **Combinazioni** e **Avanzato**. Se sbagli, puoi riprovare subito. Premi `H` per mostrare o nascondere i suggerimenti ed `Esc` per tornare all’elenco delle lezioni. Il gioco memorizza il passaggio in corso.
 
-Il ramo `main` include **929 carte giocabili**, 35 mazzi iniziali, [altri quattro mazzi con illustrazioni verificate disponibili in locale](../../../docs/rust/BON-BO.md), tre livelli di difficoltà dell'IA e otto episodi della modalità storia. Per ogni carta della collezione, anche per quelle ancora in attesa di un'immagine, è disponibile un replay che mostra una giocata valida. L'indice di consultazione conserva anche i codici di quattro carte ritirate dal gioco, per un totale di 933 voci.
+Il ramo `main` include **881 carte giocabili**, 35 mazzi iniziali, [altri quattro mazzi con illustrazioni verificate disponibili in locale](../../../docs/rust/BON-BO.md), tre livelli di difficoltà dell'IA e otto episodi della modalità storia. Nella collezione, 841 di queste carte hanno un replay che mostra una giocata valida, anche se l'immagine manca ancora. L'indice di consultazione conserva anche i nomi e le immagini di 52 carte attualmente fuori dal gioco, per un totale di 933 voci.
 
 Nella versione per Windows, apri **Kho bài → Phóng to → Xem trên sân** (Collezione → Ingrandisci → Vedi in campo) per guardare un replay. Cerca il nome originale del meme in **Kho bài → Gốc meme** (Collezione → Origine del meme) per scoprire perché è stato associato a quella carta. Seleziona **Đấu tự do → Học cách đánh** (Duello libero → Impara a giocare) per provare le mosse iniziali di un mazzo con una guida oppure **Chơi cốt truyện** (Gioca in modalità storia) per seguire la storia. Premi `H` per un suggerimento ed `Enter` per confermarlo.
 
-In **Xem triệu hồi** (Guarda le evocazioni) trovi 19 scene tratte da partite reali. Le evocazioni mostrano in 2D la carta o la sua illustrazione.
+In **Xem triệu hồi** (Guarda le evocazioni) trovi 14 scene tratte da partite reali. Le evocazioni mostrano in 2D la carta o la sua illustrazione.
 
 In [Compagni](../../../docs/rust/LINH-THU.md) puoi scegliere tra otto compagni in 3D. Trovi i primi quattro in **Originali** e gli altri quattro in **Set del terreno**. Scegli **Usa il set completo** oppure abbina liberamente compagno e terreno. Su ciascuna metà del terreno in 3D, il tema scelto determina quale delle quattro basi compare.
 
@@ -26,13 +26,13 @@ Gioca contro l'IA in locale oppure usa [Đấu với bạn](../../../docs/rust/L
 
 Nella cartella dell'eseguibile di Windows, apri **Doi-chieu-meme.html** per confrontare una carta con le [fonti del meme](../../../arena/data/meme-review.json). La pagina indica separatamente se è stata verificata l'identità del meme e quanto l'immagine gli corrisponde. Nel gioco per Windows, apri **Xem triệu hồi → Clip X1 của bạn** (Guarda le evocazioni → La tua clip di X1) per [vedere in anteprima il tuo MP4 di X1 e indicare il momento dell'impatto](../../../docs/rust/CLIP-X1.md) per la sessione in corso. Apri **Gom-anh.html** per organizzare le immagini sostitutive per numero o preparare un unico ZIP. Nessuna delle due pagine invia file a un server.
 
-Esegui `node scripts/arena/balance-book.mjs` e apri `arena/out/guide/Can-bang.html` per consultare il [confronto tra i 35 mazzi](../../../docs/rust/DOI-CHIEU-BOT.md). Puoi filtrare per avversario, confrontare i livelli dei bot o vedere come la sostituzione di una sola carta influisce sulla percentuale di vittorie ottenute riunendo i sei pezzi. Il visualizzatore funziona offline. Sia il visualizzatore sia le note sono in vietnamita.
+Esegui `node scripts/arena/balance-book.mjs` e apri `arena/out/guide/Can-bang.html` per consultare il [confronto tra i 35 mazzi](../../../docs/rust/DOI-CHIEU-BOT.md). Puoi filtrare per avversario, confrontare i livelli dei bot o vedere come la sostituzione di una sola carta influisce sulla percentuale di vittorie ottenute riunendo i cinque pezzi. Il visualizzatore funziona offline. Sia il visualizzatore sia le note sono in vietnamita.
 
-### Trova i sei pezzi originali
+### Trova i cinque pezzi
 
-Cerca **Kẻ Nhảy Múa** o **Vũ Công Người Brazil** per vedere le carte X1–X6 con i nomi attuali. Cercando **Ricardo Milos** troverai anche la carta Equipaggiamento US18. Per vincere con i sei pezzi, devi riunire i sei codici distinti da X1 a X6 tra le carte che hai in mano e quelle scoperte sul tuo terreno. Apri **Xem triệu hồi → Xem Phá Phong Ấn** (Guarda le evocazioni → Guarda la rottura del sigillo) per rivedere il finale con le sei carte nella loro veste grafica originale.
+Cerca **Kẻ Nhảy Múa** o **Vũ Công Người Brazil** per vedere le carte X1–X5 con i nomi attuali. Cercando **Ricardo Milos** troverai anche la carta Equipaggiamento US18. Vinci non appena hai in mano, nello stesso momento, tutti e cinque i codici da X1 a X5. Le carte sul terreno non contano. Apri **Xem triệu hồi → Xem Phá Phong Ấn** (Guarda le evocazioni → Guarda la rottura del sigillo) per rivedere il finale con le cinque carte.
 
-Il filtro **Đã khớp** (Corrispondenza verificata) include 701 carte attive con un meme verificato e un'immagine corrispondente. Altre 133 sono in attesa di un'immagine. La [guida all'invio delle immagini numerate](../../../docs/rust/NHAN-ANH.md) spiega come raccogliere i file originali e le note sulle fonti in un unico ZIP.
+Il filtro **Đã khớp** (Corrispondenza verificata) include 657 carte attive con un meme verificato e un'immagine corrispondente. Altre 130 sono in attesa di un'immagine. La [guida all'invio delle immagini numerate](../../../docs/rust/NHAN-ANH.md) spiega come raccogliere i file originali e le note sulle fonti in un unico ZIP.
 
 ## Presenta una proposta
 

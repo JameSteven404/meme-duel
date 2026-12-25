@@ -30,7 +30,7 @@ For card visuals, include the card ID, tilt angle and **Reduce motion** setting.
 
 ### Check the original meme first
 
-Search its earlier printed name and its common international name. **Kẻ Nhảy Múa** finds X1–X6. **Ricardo Milos** also finds US18. For a rename, keep the card ID, picture and replay compatibility. Include the original title in [search aliases](arena/data/print-aliases.json). Check accented and plain text queries as well as the individual codes.
+Search its earlier printed name and its common international name. **Kẻ Nhảy Múa** finds X1–X5. **Ricardo Milos** also finds US18. For a rename, keep the card ID, picture and replay compatibility. Include the original title in [search aliases](arena/data/print-aliases.json). Check accented and plain text queries as well as the individual codes.
 
 Include a source for the original and an example of community reuse. Mention the timestamp and the recognizable detail to preserve. Leave the art slot open while the right file is missing. You can collect several originals with [the numbered intake tool](docs/rust/NHAN-ANH.md). Local ZIP export and editing in Studio keep files on your computer.
 

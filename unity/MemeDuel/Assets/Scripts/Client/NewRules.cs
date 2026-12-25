@@ -129,7 +129,7 @@ namespace MemeDuel
                     "draw"=>"draw","standby"=>"standby","main1"=>"main","main2"=>"encore","hand_limit"=>"discard",
                     "end" or "turn_end"=>"end",_=>"battle"},
                 reason=v.reason switch{
-                    "lp"=>"LP về 0","deck"=>"Hết bài để rút","win_card"=>"Đủ 5 mảnh Phong Ấn","surrender"=>"Xin thua",
+                    "lp"=>"LP về 0","deck"=>"Hết bài để rút","win_card"=>"Đủ 5 mảnh Phong Ấn","surrender"=>"Xin thua","time"=>DuelClient.OutOfTime,
                     "aborted"=>"Ván bị dừng",_=>""},
                 sides=new[]{Table(v.sides[0],false,pool),Table(v.sides[1],true,pool)},
                 chain=Array.ConvertAll(v.chain,l=>new ChainLink{side=l.seat,id=l.id,from=l.slot,verb=Way(l.id)}),
@@ -170,7 +170,8 @@ namespace MemeDuel
         public string data;
         public ulong seed;
         public Deck[] decks;
-        public bool decoy;
+        // The one who had to answer after the last move ran out of time.
+        public bool decoy,late;
         public int[] moves;
     }
     [Serializable] internal sealed class Pool { public string effects; public PoolCard[] cards; }
@@ -189,11 +190,11 @@ namespace MemeDuel
         });
         static Packet Read(string text)=>JsonUtility.FromJson<NewPacket>(text).Read(Pool());
         static string Wire(Tape t)=>JsonUtility.ToJson(new NewTape{
-            version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,moves=t.picks});
+            version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,late=t.late,moves=t.picks});
         public static Tape Recorded()
         {
             var t=JsonUtility.FromJson<NewTape>(Save());
-            return new Tape{version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,picks=t.moves};
+            return new Tape{version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,late=t.late,picks=t.moves};
         }
         internal static string BookJson()=>Send("{\"op\":\"book\"}");
         public static Packet Lesson(int index,int step)=>Run("{\"op\":\"lesson\",\"index\":"+index+",\"step\":"+step+"}");

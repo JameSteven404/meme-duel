@@ -128,7 +128,6 @@ namespace MemeDuel
                     yield return Press("HƯỚNG DẪN CHƠI");
                     Verify(book.lessons.Length==15&&studying,"academy "+code);
                     yield return StudyReady();
-                    // Lessons are written for the new rules and only in Vietnamese so far.
                     Snap("lesson-"+code,true);
                     LeaveStudy(false);yield return Drawn;
                     Verify(page==Place.Academy,"lesson list "+code);

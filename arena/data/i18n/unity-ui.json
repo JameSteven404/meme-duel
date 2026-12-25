@@ -1898,32 +1898,6 @@
    "Ein",
    "On"
   ],
-  "player.145": [
-   "Nửa sân của bạn",
-   "Your half of the field",
-   "自分のフィールド",
-   "내 필드",
-   "己方场地",
-   "己方場地",
-   "Tu lado del campo",
-   "Seu lado do campo",
-   "Votre côté du terrain",
-   "Deine Feldhälfte",
-   "La tua metà campo"
-  ],
-  "player.146": [
-   "Đổi nửa sân trước khi mở phòng",
-   "Change your half before hosting",
-   "ルーム作成前に変更できます",
-   "방을 만들기 전에 변경하세요",
-   "请在创建房间前更换场地",
-   "請在建立房間前更換場地",
-   "Cambia tu lado antes de crear la sala",
-   "Mude seu lado antes de criar a sala",
-   "Changez de côté avant d’ouvrir le salon",
-   "Vor dem Erstellen des Raums die Feldhälfte wechseln",
-   "Cambia la tua metà campo prima di creare la stanza"
-  ],
   "player.147": [
    "Rung bàn",
    "Field shake",
@@ -2042,17 +2016,17 @@
    "Altre strategie"
   ],
   "player.156": [
-   "Mỗi bên có 8.000 LP và 5 lá trên tay. Bạn thắng khi LP của đối thủ về 0 hoặc khi họ phải rút mà bộ bài đã hết. Bộ Phong Ấn còn có cách thắng riêng.\n\nĐầu lượt của mình, bạn rút 1 lá. Riêng lượt đầu tiên của ván không rút và chưa được tấn công. Nút tròn bên phải bàn cho biết ai đang đi. Nút xanh dương có mũi tên chỉ xuống: lượt của bạn. Nút đỏ có mũi tên chỉ lên: lượt đối thủ.",
-   "Both players start with 8,000 LP and 5 cards. You win if your opponent’s LP reach 0 or they have to draw from an empty Deck. The Seal Deck has another way to win.\n\nDraw 1 card at the start of your turn. The very first turn of the duel has no draw and no attacks. The round button right of the table shows whose turn it is. Blue with a down arrow: your turn. Red with an up arrow: your opponent’s turn.",
-   "お互いに8,000 LP、手札5枚で開始。相手のLPを0にするか、相手がデッキ切れでドローできなくなれば勝ちです。「封印」デッキには特別な勝利条件もあります。\n\n自分のターンの初めに1枚ドローします。先攻の最初のターンはドローも攻撃もできません。場の右側の丸いボタンが青で下向きの矢印なら自分のターン、赤で上向きの矢印なら相手のターンです。",
-   "각자 8,000 LP와 패 5장으로 시작합니다. 상대 LP가 0이 되거나 상대가 카드를 뽑아야 할 때 덱이 비어 있으면 승리합니다. 봉인 덱에는 특별한 승리 조건도 있습니다.\n\n자기 턴이 시작되면 1장을 뽑습니다. 선공 첫 턴에는 카드를 뽑지 않고 공격도 할 수 없습니다. 필드 오른쪽의 둥근 버튼이 파란색이고 화살표가 아래를 향하면 내 턴, 빨간색이고 위를 향하면 상대 턴입니다.",
-   "双方各有8,000 LP和5张手牌。对手的LP降到0，或对手必须抽卡却无卡可抽时，你就获胜。封印卡组还有特殊的胜利条件。\n\n自己的回合开始时抽1张卡。先攻的第一个回合不抽卡，也不能攻击。看场地右侧的圆形按钮：蓝色、箭头向下是你的回合，红色、箭头向上是对手的回合。",
-   "雙方各有8,000 LP和5張手牌。對手的LP降到0，或對手必須抽牌卻無牌可抽時，你就獲勝。封印牌組還有特殊的勝利條件。\n\n自己的回合開始時抽1張牌。先攻的第一回合不抽牌，也不能攻擊。看場地右側的圓形按鈕：藍色、箭頭向下是你的回合，紅色、箭頭向上是對手的回合。",
-   "Cada jugador empieza con 8,000 LP y 5 cartas. Ganas si los LP del rival llegan a 0 o si debe robar con el Deck vacío. El Deck del Sello tiene otra forma de ganar.\n\nRoba 1 carta al inicio de tu turno. En el primer turno del duelo no se roba ni se ataca. El botón redondo a la derecha de la mesa indica de quién es el turno: azul con flecha hacia abajo, el tuyo; rojo con flecha hacia arriba, el del rival.",
-   "Cada jogador começa com 8.000 LP e 5 cartas. Você vence se os LP do oponente chegarem a 0 ou se ele precisar comprar uma carta com o Deck vazio. O Deck do Selo tem outra forma de vencer.\n\nCompre 1 carta no início do seu turno. No primeiro turno do duelo não há compra nem ataque. O botão redondo à direita da mesa mostra de quem é a vez: azul com seta para baixo, sua; vermelho com seta para cima, do oponente.",
-   "Chacun commence avec 8 000 LP et 5 cartes. Vous gagnez si l’adversaire tombe à 0 LP ou doit piocher dans un Deck vide. Le Deck du Sceau peut aussi gagner autrement.\n\nPiochez 1 carte en début de tour. Au tout premier tour du duel, ni pioche ni attaque. Le bouton rond à droite de la table indique à qui est le tour : bleu avec flèche vers le bas, à vous ; rouge avec flèche vers le haut, à l’adversaire.",
-   "Beide starten mit 8.000 LP und 5 Karten. Du gewinnst, wenn der Gegner 0 LP hat oder aus einem leeren Deck ziehen muss. Das Siegeldeck hat eine weitere Siegbedingung.\n\nZiehe zu Beginn deines Zuges 1 Karte. Im allerersten Zug des Duells wird weder gezogen noch angegriffen. Der runde Knopf rechts am Feld zeigt, wer am Zug ist: blau mit Pfeil nach unten bist du, rot mit Pfeil nach oben ist der Gegner.",
-   "Si parte con 8.000 LP e 5 carte a testa. Vinci se l’avversario scende a 0 LP o deve pescare dal Deck vuoto. Il Deck del Sigillo ha anche un altro modo per vincere.\n\nPesca 1 carta a inizio turno. Nel primo turno del duello non si pesca e non si attacca. Il pulsante rotondo a destra del campo mostra di chi è il turno: blu con freccia in giù, il tuo; rosso con freccia in su, quello dell’avversario."
+   "Mỗi bên có 8.000 LP và 5 lá trên tay. Bạn thắng khi LP của đối thủ về 0 hoặc khi họ phải rút mà bộ bài đã hết. Bộ Phong Ấn còn có cách thắng riêng.\n\nĐầu lượt của mình, bạn rút 1 lá. Riêng lượt đầu tiên của ván không rút và chưa được tấn công. Nút tròn bên phải bàn cho biết ai đang đi. Nút xanh dương có mũi tên chỉ xuống: lượt của bạn. Nút đỏ có mũi tên chỉ lên: lượt đối thủ.\n\nMỗi bên có 5 phút để nghĩ trong cả ván, chỉ trừ khi đang phải chọn. Đầu lượt mình được cộng 1 phút, đầu lượt đối thủ cộng 30 giây, tối đa 5 phút. Hết giờ là thua.",
+   "Both players start with 8,000 LP and 5 cards. You win if your opponent’s LP reach 0 or they have to draw from an empty Deck. The Seal Deck has another way to win.\n\nDraw 1 card at the start of your turn. The very first turn of the duel has no draw and no attacks. The round button right of the table shows whose turn it is. Blue with a down arrow: your turn. Red with an up arrow: your opponent’s turn.\n\nEach player has 5 minutes to think for the whole duel. Only the one who must choose spends time. You gain 1 minute when your turn starts and 30 seconds when your opponent’s does, up to 5 minutes. Run out and you lose.",
+   "お互いに8,000 LP、手札5枚で開始。相手のLPを0にするか、相手がデッキ切れでドローできなくなれば勝ちです。「封印」デッキには特別な勝利条件もあります。\n\n自分のターンの初めに1枚ドローします。先攻の最初のターンはドローも攻撃もできません。場の右側の丸いボタンが青で下向きの矢印なら自分のターン、赤で上向きの矢印なら相手のターンです。\n\n持ち時間はデュエル全体で5分。選択を求められている側だけが減ります。自分のターン開始時に1分、相手のターン開始時に30秒増え、上限は5分です。なくなると負けです。",
+   "각자 8,000 LP와 패 5장으로 시작합니다. 상대 LP가 0이 되거나 상대가 카드를 뽑아야 할 때 덱이 비어 있으면 승리합니다. 봉인 덱에는 특별한 승리 조건도 있습니다.\n\n자기 턴이 시작되면 1장을 뽑습니다. 선공 첫 턴에는 카드를 뽑지 않고 공격도 할 수 없습니다. 필드 오른쪽의 둥근 버튼이 파란색이고 화살표가 아래를 향하면 내 턴, 빨간색이고 위를 향하면 상대 턴입니다.\n\n생각할 시간은 듀얼 전체에서 각자 5분입니다. 선택해야 하는 쪽의 시간만 줄어듭니다. 내 턴이 시작되면 1분, 상대 턴이 시작되면 30초가 늘고 최대 5분입니다. 시간이 다 되면 패배합니다.",
+   "双方各有8,000 LP和5张手牌。对手的LP降到0，或对手必须抽卡却无卡可抽时，你就获胜。封印卡组还有特殊的胜利条件。\n\n自己的回合开始时抽1张卡。先攻的第一个回合不抽卡，也不能攻击。看场地右侧的圆形按钮：蓝色、箭头向下是你的回合，红色、箭头向上是对手的回合。\n\n每位玩家整场决斗有5分钟思考时间，只有需要作出选择的一方才会扣时。自己的回合开始时加1分钟，对手的回合开始时加30秒，上限5分钟。时间用尽即告负。",
+   "雙方各有8,000 LP和5張手牌。對手的LP降到0，或對手必須抽牌卻無牌可抽時，你就獲勝。封印牌組還有特殊的勝利條件。\n\n自己的回合開始時抽1張牌。先攻的第一回合不抽牌，也不能攻擊。看場地右側的圓形按鈕：藍色、箭頭向下是你的回合，紅色、箭頭向上是對手的回合。\n\n每位玩家整場決鬥有5分鐘思考時間，只有需要做出選擇的一方才會扣時。自己的回合開始時加1分鐘，對手的回合開始時加30秒，上限5分鐘。時間用盡即落敗。",
+   "Cada jugador empieza con 8,000 LP y 5 cartas. Ganas si los LP del rival llegan a 0 o si debe robar con el Deck vacío. El Deck del Sello tiene otra forma de ganar.\n\nRoba 1 carta al inicio de tu turno. En el primer turno del duelo no se roba ni se ataca. El botón redondo a la derecha de la mesa indica de quién es el turno: azul con flecha hacia abajo, el tuyo; rojo con flecha hacia arriba, el del rival.\n\nCada jugador tiene 5 minutos para pensar en todo el duelo. Solo gasta tiempo quien debe elegir. Ganas 1 minuto al empezar tu turno y 30 segundos al empezar el del rival, hasta 5 minutos. Si se acaba, pierdes.",
+   "Cada jogador começa com 8.000 LP e 5 cartas. Você vence se os LP do oponente chegarem a 0 ou se ele precisar comprar uma carta com o Deck vazio. O Deck do Selo tem outra forma de vencer.\n\nCompre 1 carta no início do seu turno. No primeiro turno do duelo não há compra nem ataque. O botão redondo à direita da mesa mostra de quem é a vez: azul com seta para baixo, sua; vermelho com seta para cima, do oponente.\n\nCada jogador tem 5 minutos para pensar no duelo inteiro. Só gasta tempo quem precisa escolher. Você ganha 1 minuto no início do seu turno e 30 segundos no do oponente, até 5 minutos. Se acabar, você perde.",
+   "Chacun commence avec 8 000 LP et 5 cartes. Vous gagnez si l’adversaire tombe à 0 LP ou doit piocher dans un Deck vide. Le Deck du Sceau peut aussi gagner autrement.\n\nPiochez 1 carte en début de tour. Au tout premier tour du duel, ni pioche ni attaque. Le bouton rond à droite de la table indique à qui est le tour : bleu avec flèche vers le bas, à vous ; rouge avec flèche vers le haut, à l’adversaire.\n\nChacun a 5 minutes de réflexion pour tout le duel. Seul celui qui doit choisir en dépense. Vous gagnez 1 minute au début de votre tour et 30 secondes au début du tour adverse, 5 minutes au plus. À zéro, vous perdez.",
+   "Beide starten mit 8.000 LP und 5 Karten. Du gewinnst, wenn der Gegner 0 LP hat oder aus einem leeren Deck ziehen muss. Das Siegeldeck hat eine weitere Siegbedingung.\n\nZiehe zu Beginn deines Zuges 1 Karte. Im allerersten Zug des Duells wird weder gezogen noch angegriffen. Der runde Knopf rechts am Feld zeigt, wer am Zug ist: blau mit Pfeil nach unten bist du, rot mit Pfeil nach oben ist der Gegner.\n\nJeder hat 5 Minuten Bedenkzeit für das ganze Duell. Zeit verliert nur, wer gerade wählen muss. Zu Beginn deines Zuges bekommst du 1 Minute, zu Beginn des gegnerischen 30 Sekunden, höchstens 5 Minuten. Bei null verlierst du.",
+   "Si parte con 8.000 LP e 5 carte a testa. Vinci se l’avversario scende a 0 LP o deve pescare dal Deck vuoto. Il Deck del Sigillo ha anche un altro modo per vincere.\n\nPesca 1 carta a inizio turno. Nel primo turno del duello non si pesca e non si attacca. Il pulsante rotondo a destra del campo mostra di chi è il turno: blu con freccia in giù, il tuo; rosso con freccia in su, quello dell’avversario.\n\nOgnuno ha 5 minuti per pensare in tutto il duello. Consuma tempo solo chi deve scegliere. Guadagni 1 minuto all’inizio del tuo turno e 30 secondi all’inizio di quello avversario, fino a 5 minuti. A zero, perdi."
   ],
   "player.157": [
    "Kéo lá tới ô muốn đặt rồi thả. Chọn gọi, úp hoặc kích hoạt trong các lệnh hiện ra. Nhấn Esc để hủy. Bạn cũng có thể bấm lá rồi bấm lệnh để tự xếp, hoặc kéo thẳng nút lệnh tới ô muốn đặt.\n\nQuái ở hàng trước, phép và bẫy ở hàng sau. Thường bạn cần hiến tế 1 quái để gọi quái cấp 5–6 và 2 quái để gọi quái từ cấp 7 trở lên. Bẫy chưa dùng được trong lượt vừa úp.",
@@ -2081,17 +2055,17 @@
    "Dal turno 2, clicca sul pulsante rotondo a destra del campo e scegli «Inizia la battaglia». Con lo stesso pulsante finisci il turno. Clicca su un mostro in attacco, scegli «Attacca» e clicca sul nemico. O trascina il mostro sul bersaglio. Se il rivale non ha mostri, trascinalo sul suo Compagno per un attacco diretto.\n\nATK a sinistra, DEF a destra. Se entrambi sono in attacco, confronta gli ATK. Se il bersaglio è orizzontale, confronta il tuo ATK con la sua DEF. Poi puoi scegliere «Fase Principale 2»."
   ],
   "player.159": [
-   "Lá có viền sáng xanh là lá dùng được ngay. Bấm trực tiếp vào lá, rồi chọn lệnh. Khi được hỏi, bạn có thể chọn “Không đáp trả” để bỏ qua.\n\nKhi bạn đáp trả trong lượt đối thủ, họ vẫn giữ lượt. Bạn trả phí trước và không được hoàn phí nếu hiệu ứng bị chặn. Chuỗi được xử lý từ mắt xích cuối về đầu.",
-   "Cards with a green glow can be used now. Click the card itself, then choose a command. To skip a response, choose “Pass”.\n\nIf you respond on your opponent’s turn, it’s still their turn. Pay costs up front. You won’t get a refund if the effect is blocked. The Chain resolves from the last link to the first.",
-   "緑に光るカードは今すぐ使えます。カードを直接クリックしてからコマンドを選びます。見送る場合は「応じない」を選びます。\n\n相手のターンに応じても、相手のターンのままです。コストは先に支払い、効果を無効にされても戻りません。チェーンは最後の効果から逆順に処理します。",
-   "초록색으로 빛나는 카드는 지금 쓸 수 있습니다. 카드를 직접 클릭한 뒤 명령을 고르세요. 건너뛰려면 ‘대응 안 함’을 선택하세요.\n\n상대 턴에 대응해도 여전히 상대 턴입니다. 비용은 먼저 지불하며 효과가 무효가 되어도 돌려받지 못합니다. 체인은 마지막에 발동한 효과부터 역순으로 처리합니다.",
-   "发绿光的卡现在就能使用。直接点击卡牌，再选择指令。想跳过时，选择“不回应”。\n\n在对手的回合中回应后，仍是对手的回合。费用要先支付，即使效果被无效也不会退还。连锁从最后一环开始，按相反顺序处理。",
-   "發綠光的牌現在就能使用。直接點選卡牌，再選擇指令。想略過時，選擇「不回應」。\n\n在對手的回合中回應後，仍是對手的回合。代價要先支付，即使效果被無效也不會退還。連鎖從最後一環開始，依相反順序處理。",
-   "Las cartas con brillo verde se pueden usar ya. Haz clic en la carta y luego elige una orden. Para no responder, elige «Pasar».\n\nSi respondes en el turno del rival, sigue siendo su turno. Los costos se pagan antes y no se devuelven si se niega el efecto. La Cadena se resuelve del último eslabón al primero.",
-   "Cartas com brilho verde podem ser usadas agora. Clique na própria carta e selecione um comando. Para não responder, escolha “Passar”.\n\nSe responder no turno do oponente, a vez continua sendo dele. O custo é pago antes e não é devolvido se o efeito for negado. A Corrente é resolvida do último elo ao primeiro.",
-   "Les cartes entourées de vert sont utilisables tout de suite. Cliquez sur la carte, puis choisissez une commande. Pour ne pas répondre, choisissez « Passer ».\n\nRépondre pendant le tour adverse ne change pas le joueur actif. Les coûts sont payés d’avance et non remboursés si l’effet est annulé. La Chaîne se résout du dernier maillon au premier.",
-   "Grün leuchtende Karten kannst du sofort nutzen. Klicke direkt auf die Karte. Wähle dann einen Befehl. Mit „Passen“ verzichtest du auf eine Reaktion.\n\nReagierst du im gegnerischen Zug, bleibt der Gegner am Zug. Kosten zahlst du im Voraus. Sie werden bei annulliertem Effekt nicht erstattet. Die Kette wird vom letzten Glied zum ersten aufgelöst.",
-   "Le carte con un alone verde si possono usare subito. Clicca sulla carta stessa, poi scegli un comando. Se non vuoi rispondere, scegli «Passa».\n\nSe rispondi nel turno dell’avversario, resta il suo turno. Paghi il costo in anticipo e non ti viene restituito se l’effetto è annullato. La Catena si risolve dall’ultimo anello al primo."
+   "Lá có viền vàng có hiệu ứng dùng được ngay. Viền xanh là lá gọi, úp hoặc đánh được. Bấm vào lá rồi chọn lệnh. Khi được hỏi, bạn có thể chọn “Không đáp trả” để bỏ qua.\n\nKhi bạn đáp trả trong lượt đối thủ, họ vẫn giữ lượt. Bạn trả phí trước và không được hoàn phí nếu hiệu ứng bị chặn. Chuỗi được xử lý từ mắt xích cuối về đầu.",
+   "A gold glow means an effect you can use now. A green glow means you can summon, set or attack. Click the card, then choose a command. To skip a response, choose “Pass”.\n\nIf you respond on your opponent’s turn, it’s still their turn. Pay costs up front. You won’t get a refund if the effect is blocked. The Chain resolves from the last link to the first.",
+   "金に光るカードは今すぐ効果を使えます。緑に光るカードは召喚、セット、攻撃ができます。カードをクリックしてからコマンドを選びます。見送る場合は「応じない」を選びます。\n\n相手のターンに応じても、相手のターンのままです。コストは先に支払い、効果を無効にされても戻りません。チェーンは最後の効果から逆順に処理します。",
+   "금색으로 빛나면 지금 효과를 쓸 수 있고, 초록색으로 빛나면 소환, 세트, 공격을 할 수 있습니다. 카드를 클릭한 뒤 명령을 고르세요. 건너뛰려면 ‘대응 안 함’을 선택하세요.\n\n상대 턴에 대응해도 여전히 상대 턴입니다. 비용은 먼저 지불하며 효과가 무효가 되어도 돌려받지 못합니다. 체인은 마지막에 발동한 효과부터 역순으로 처리합니다.",
+   "发金光的卡现在就能使用效果。发绿光的卡可以召唤、盖放或攻击。点击卡牌，再选择指令。想跳过时，选择“不回应”。\n\n在对手的回合中回应后，仍是对手的回合。费用要先支付，即使效果被无效也不会退还。连锁从最后一环开始，按相反顺序处理。",
+   "發金光的牌現在就能使用效果。發綠光的牌可以召喚、覆蓋或攻擊。點選卡牌，再選擇指令。想略過時，選擇「不回應」。\n\n在對手的回合中回應後，仍是對手的回合。代價要先支付，即使效果被無效也不會退還。連鎖從最後一環開始，依相反順序處理。",
+   "El brillo dorado indica un efecto que puedes usar ya. El verde, que puedes invocar, colocar o atacar. Haz clic en la carta y elige una orden. Para no responder, elige «Pasar».\n\nSi respondes en el turno del rival, sigue siendo su turno. Los costos se pagan antes y no se devuelven si se niega el efecto. La Cadena se resuelve del último eslabón al primero.",
+   "Brilho dourado: há um efeito para usar agora. Brilho verde: dá para invocar, baixar ou atacar. Clique na carta e selecione um comando. Para não responder, escolha “Passar”.\n\nSe responder no turno do oponente, a vez continua sendo dele. O custo é pago antes e não é devolvido se o efeito for negado. A Corrente é resolvida do último elo ao primeiro.",
+   "Un contour doré signale un effet utilisable tout de suite. Un contour vert : vous pouvez invoquer, poser ou attaquer. Cliquez sur la carte, puis choisissez une commande. Pour ne pas répondre, choisissez « Passer ».\n\nRépondre pendant le tour adverse ne change pas le joueur actif. Les coûts sont payés d’avance et non remboursés si l’effet est annulé. La Chaîne se résout du dernier maillon au premier.",
+   "Goldenes Leuchten: Der Effekt ist jetzt nutzbar. Grünes Leuchten: Du kannst beschwören, setzen oder angreifen. Klicke auf die Karte und wähle einen Befehl. Mit „Passen“ verzichtest du auf eine Reaktion.\n\nReagierst du im gegnerischen Zug, bleibt der Gegner am Zug. Kosten zahlst du im Voraus. Sie werden bei annulliertem Effekt nicht erstattet. Die Kette wird vom letzten Glied zum ersten aufgelöst.",
+   "Alone dorato: puoi usare subito un effetto. Alone verde: puoi evocare, posizionare o attaccare. Clicca sulla carta, poi scegli un comando. Se non vuoi rispondere, scegli «Passa».\n\nSe rispondi nel turno dell’avversario, resta il suo turno. Paghi il costo in anticipo e non ti viene restituito se l’effetto è annullato. La Catena si risolve dall’ultimo anello al primo."
   ],
   "player.160": [
    "Mở Bộ phụ, chọn lá sáng rồi duyệt từng nhóm nguyên liệu. Đồng bộ cần đúng một Tuner và tổng cấp khớp. Xyz thường chồng quái cùng cấp. Link vào ô chung hoặc ô có mũi tên trỏ tới.\n\nDung hợp có thể dùng quái ngửa hoặc dùng cả tay qua phép Dung hợp. Xem Điều kiện trong phần chi tiết của từng lá.",

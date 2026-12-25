@@ -14,7 +14,7 @@ Une réplique, un contre-exemple à une règle ou une carte entièrement nouvell
 
 ### Vérifier d’abord le mème d’origine
 
-Recherchez l’ancien nom imprimé sur la carte ainsi que le nom courant du mème à l’international. **Kẻ Nhảy Múa** permet de retrouver X1–X6. Avec **Ricardo Milos**, les résultats incluent aussi US18. Si vous renommez une carte, conservez son identifiant et son image, et vérifiez que les anciennes parties peuvent toujours être rejouées. Ajoutez le titre d’origine aux [alias de recherche](../../../arena/data/print-aliases.json). Testez la recherche avec et sans accents, puis avec chaque code.
+Recherchez l’ancien nom imprimé sur la carte ainsi que le nom courant du mème à l’international. **Kẻ Nhảy Múa** permet de retrouver X1–X5. Avec **Ricardo Milos**, les résultats incluent aussi US18. Si vous renommez une carte, conservez son identifiant et son image, et vérifiez que les anciennes parties peuvent toujours être rejouées. Ajoutez le titre d’origine aux [alias de recherche](../../../arena/data/print-aliases.json). Testez la recherche avec et sans accents, puis avec chaque code.
 
 Joignez une source pour l’original et un exemple de reprise par la communauté. Pour une vidéo, indiquez le repère temporel. Précisez quel détail permet de reconnaître le mème et doit rester visible. Tant que vous n’avez pas le bon fichier, laissez l’emplacement de l’illustration vide. L’[outil de collecte par numéro](../../../docs/rust/NHAN-ANH.md) permet de regrouper plusieurs originaux. L’export du ZIP et les modifications effectuées dans Studio laissent les fichiers sur votre ordinateur.
 

@@ -108,7 +108,7 @@ namespace MemeDuel
             bool localDecision=!over&&b.actor==e.seat;
             Verify((Board.actions.Length>0)==localDecision&&human==(localDecision&&RoomInput),
                 "LAN only the decision seat receives controls");
-            if(RoomSurrender(Board))
+            if(RoomStopped(Board))
                 Verify((Board.resolution?.Length??0)==0&&Board.chain.Length==0,
                     "LAN surrender cannot replay the last resolved chain");
             if(!over){
@@ -758,6 +758,8 @@ namespace MemeDuel
             if(!external)Verify(match.first==(host?0:1),"initial order");
             Verify(openedWith==roomDeck,"accepted deck choice");
             Snap("dealt");
+            Verify(Timed&&ClockLeft(0) is >200 and <=FullClock&&ClockLeft(1) is >200 and <=FullClock&&roomTicking==Board.active,
+                "the room clock "+(match.clock==null?"is missing":ClockLeft(0)+" / "+ClockLeft(1)+" for "+roomTicking));
             if(!external&&!Board.Over){
                 CheckFirstRoomHistory();
                 Pop(Overlay.Pause);yield return Drawn;

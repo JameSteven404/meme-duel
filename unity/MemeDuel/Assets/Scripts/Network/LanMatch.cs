@@ -143,6 +143,7 @@ namespace MemeDuel
                                 if(e.round==roomRound)catchUpFrames=frames.Count;
                                 recovering=false;ClearRoomOrder();
                             }
+                            e.arrived=Time.realtimeSinceStartup;
                             frames.Enqueue(e);
                             break;
                         case "resultAck":
@@ -181,7 +182,8 @@ namespace MemeDuel
                 if(isAudit)throw;
             }
         }
-        static bool RoomSurrender(Board view)=>view.Over&&view.reason=="Xin thua";
+        // The duel stopped between two moves, so its last packet tells nothing new about the table.
+        static bool RoomStopped(Board view)=>view.Over&&(view.reason=="Xin thua"||view.reason==OutOfTime);
         void ConfirmRoomFrame(RoomEvent e,string digest)
         {
             // Packets queued behind a menu or animation must not advance the
@@ -235,6 +237,7 @@ namespace MemeDuel
                 ConfirmRoomFrame(e,digest);
                 if(view.Over)QueueSeal();
                 if(e.serial==0)BeginDeal();
+                SetRoomClock(e);
                 audioBus.Cue("start");
                 return;
             }
@@ -242,11 +245,12 @@ namespace MemeDuel
             // The same number again only carries a vote, or answers a request to sync.
             if(e.serial!=roomSerial){
                 roomSerial=e.serial;
-                bool film=!catchUp&&!RoomSurrender(view);
+                bool film=!catchUp&&!RoomStopped(view);
                 if(view.rev!=Board.rev)Answered(sentChoice,next,film);
                 else Observe(next,film);
                 if(!film&&view.Over)QueueSeal();
             }
+            SetRoomClock(e);
             ConfirmRoomFrame(e,digest);
             // The pass the game gives by itself goes out again by itself.
             if(advice==ChooseAgain&&SkippedReply>=0)advice=null;

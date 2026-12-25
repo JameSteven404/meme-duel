@@ -27,6 +27,8 @@ namespace MemeDuel
                 if(studying)return packet.auto?packet.hint:-1;
                 if(replies==Replies.Always||keepAsk==Board)return -1;
                 if(FreeTurn)return Picks.Length==1&&Picks[0].act=="go"?0:-1;
+                // A trigger that everyone saw is asked about even when it cannot be used.
+                if(packet.view.ask.kind=="trigger")return Picks.Length==1&&Picks[0].act=="pass"?0:-1;
                 if(packet.view.ask.kind!="respond")return -1;
                 bool empty=!Array.Exists(Picks,p=>p.act=="activate");
                 return empty||replies==Replies.Never||packet.view.ask.closing?Array.FindIndex(Picks,p=>p.act=="pass"):-1;

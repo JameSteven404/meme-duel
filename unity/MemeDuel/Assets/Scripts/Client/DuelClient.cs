@@ -33,6 +33,8 @@ namespace MemeDuel
         public bool neon;
         // True keeps every card on its print. Absent in a profile saved before the clips existed.
         public bool stillCards;
+        // True plays against the bot without a clock.
+        public bool untimed;
     }
     [Serializable] internal sealed class MatchFile
     {
@@ -45,6 +47,8 @@ namespace MemeDuel
         public long closedUtc;
         public int outcome,turns;
         public Tape tape;
+        // Seconds left for each player. Missing in a file saved before duels had a clock.
+        public float[] clock;
     }
     internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field }
     internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status }
@@ -260,6 +264,7 @@ namespace MemeDuel
                     }else if(page==Place.Lines)TalkTick(dt);
                     else if(page==Place.Mascots&&spinPet&&!profile.reduced)stage.spin=Mathf.Repeat(stage.spin+dt*51,360);
                 }
+                TickClock(dt);
                 audioBus.SetPlayback(page==Place.Arena&&(overlay!=Overlay.None||isReview&&replayFrozen),
                     page==Place.Arena&&isReview?rate:1,stage.OutroTime);
                 stage.MixClip(page==Place.Arena&&!(isReview&&replayFrozen)?LocalClipVolume:0);

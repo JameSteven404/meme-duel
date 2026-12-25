@@ -14,7 +14,7 @@ Con [Meme Duel Studio](../../../studio/README.en.md) puedes modificar una planti
 
 ### Verifica primero el meme original
 
-Busca tanto el nombre que figuraba en las primeras versiones de la carta como el nombre más conocido del meme a nivel internacional. **Kẻ Nhảy Múa** encuentra las cartas X1–X6. **Ricardo Milos** también encuentra US18. Si propones un cambio de nombre, conserva el identificador, la imagen y la compatibilidad con las repeticiones. Agrega el título original a los [alias de búsqueda](../../../arena/data/print-aliases.json). Prueba las búsquedas con y sin signos diacríticos y por el código de cada carta.
+Busca tanto el nombre que figuraba en las primeras versiones de la carta como el nombre más conocido del meme a nivel internacional. **Kẻ Nhảy Múa** encuentra las cartas X1–X5. **Ricardo Milos** también encuentra US18. Si propones un cambio de nombre, conserva el identificador, la imagen y la compatibilidad con las repeticiones. Agrega el título original a los [alias de búsqueda](../../../arena/data/print-aliases.json). Prueba las búsquedas con y sin signos diacríticos y por el código de cada carta.
 
 Incluye una fuente del meme original y un ejemplo de cómo lo ha reutilizado la comunidad. Si es un video, indica el minuto y el segundo. Señala el detalle que permite reconocer el meme y que debe conservarse. Deja vacío el espacio de la ilustración hasta que esté disponible el archivo correcto. Puedes reunir varios originales con la [herramienta para enviar imágenes numeradas](../../../docs/rust/NHAN-ANH.md). Tanto al exportar el ZIP localmente como al editar en Studio, los archivos permanecen en tu computadora.
 

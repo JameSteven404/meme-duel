@@ -13,6 +13,19 @@
   "it"
  ],
  "messages": {
+  "clock": [
+   "Giới hạn giờ với máy",
+   "Time limit vs. bot",
+   "CPU戦の制限時間",
+   "AI 대전 시간 제한",
+   "人机对战限时",
+   "人機對戰限時",
+   "Tiempo límite contra la IA",
+   "Limite de tempo contra a IA",
+   "Temps limité contre l’IA",
+   "Zeitlimit gegen die KI",
+   "Limite di tempo contro l’IA"
+  ],
   "display": [
    "Hiển thị",
    "Display",

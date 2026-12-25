@@ -55,7 +55,7 @@ namespace MemeDuel
             Verify(right-left>=1050&&bottom-top>=860,where+": the table fills the screen "+(right-left)+" x "+(bottom-top));
             Verify(near.width>=90&&near.height>=130&&far.width>=74&&far.height>=91,where+": cards large enough "+near.size+" "+far.size);
             var taken=new List<(string name,Rect r)>{("own LP",LifeFrame(0)),("rival LP",LifeFrame(1)),("own face",LifeBadge(0)),("rival face",LifeBadge(1))};
-            taken.AddRange(new[]{("seal",SealArea),("recent",RecentArea),("notice",ToastArea),("menu",Gear),("turn",TurnStripArea),("reader",ReaderFrame)});
+            taken.AddRange(new[]{("seal",SealArea),("recent",RecentArea),("clock",ClockArea(0)),("rival clock",ClockArea(1)),("chain",ChainStack(StackLinks)),("notice",ToastArea),("menu",Gear),("turn",TurnStripArea),("reader",ReaderFrame)});
             if(studying)taken.Add(("lesson",StudyArea));
             if(isReview)taken.AddRange(new[]{("replay words",ReplaySide),("replay bar",ReplayBar),("journal",controls.Find(c=>c.label=="Nhật ký").rect)});
             else if(Duelling)taken.AddRange(new[]{("tools",ToolRow),("reason",RefusalArea)});

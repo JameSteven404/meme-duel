@@ -14,7 +14,7 @@ Com o [Meme Duel Studio](../../../studio/README.en.md), você pode editar um mod
 
 ### Confira primeiro o meme original
 
-Pesquise tanto o nome impresso nas versões anteriores da carta quanto o nome pelo qual o meme é conhecido internacionalmente. A busca por **Kẻ Nhảy Múa** encontra as cartas X1–X6. A busca por **Ricardo Milos** também inclui US18. Se propuser mudar o nome de uma carta, preserve o identificador, a imagem e a compatibilidade com os replays. Inclua o título original na [lista de nomes alternativos para busca](../../../arena/data/print-aliases.json). Teste a busca com e sem acentos e pelo código de cada carta.
+Pesquise tanto o nome impresso nas versões anteriores da carta quanto o nome pelo qual o meme é conhecido internacionalmente. A busca por **Kẻ Nhảy Múa** encontra as cartas X1–X5. A busca por **Ricardo Milos** também inclui US18. Se propuser mudar o nome de uma carta, preserve o identificador, a imagem e a compatibilidade com os replays. Inclua o título original na [lista de nomes alternativos para busca](../../../arena/data/print-aliases.json). Teste a busca com e sem acentos e pelo código de cada carta.
 
 Inclua uma fonte do meme original e um exemplo de como a comunidade voltou a usá-lo. Se for um vídeo, indique o minuto e o segundo. Descreva o detalhe que permite reconhecer o meme e que precisa ser preservado. Deixe o espaço da ilustração em branco até encontrar o arquivo correto. Você pode reunir vários originais com a [ferramenta de envio de imagens numeradas](../../../docs/rust/NHAN-ANH.md). Ao exportar o ZIP localmente ou editar no Studio, seus arquivos permanecem no seu computador.
 

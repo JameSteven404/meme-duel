@@ -590,6 +590,19 @@
    "LP auf 0 gesunken",
    "LP scesi a 0"
   ],
+  "reason.time": [
+   "Hết thời gian",
+   "Time ran out",
+   "時間切れ",
+   "시간 초과",
+   "时间用尽",
+   "時間用盡",
+   "Se acabó el tiempo",
+   "O tempo acabou",
+   "Temps écoulé",
+   "Zeit abgelaufen",
+   "Tempo scaduto"
+  ],
   "event.draw": [
    "Rút một lá",
    "Drew 1 card",

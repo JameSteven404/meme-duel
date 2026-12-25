@@ -10,7 +10,7 @@ namespace MemeDuel
     {
         int cardUnderPointer=-2;
         bool clickableBoard=>!stage.Spotlight&&!showResult;
-        static string Phase(string p)=>p=="battle"?"Giao tranh":p=="encore"?"Chính 2":p=="discard"?"Dọn tay":p=="end"?"Kết thúc":p=="draw"?"Rút bài":p=="standby"?"Chuẩn bị":"Chính 1";
+        static string Phase(string p)=>p=="battle"?"Giao tranh":p=="encore"?"Chính 2":p=="discard"?"Dọn tay":p=="end"?"Kết thúc":p=="draw"?"Rút bài":p=="standby"?"Chờ":"Chính 1";
         // Hands, points and buttons leave and return together with the dark layer of a scene.
         // The numbers on the table stay out: a chain still shows the board before its result.
         void FadingHud()
@@ -167,6 +167,7 @@ namespace MemeDuel
             var pointsRect=R(x+unit,y+19,w-unit,47);
             Text(pointsRect,points.ToString(),43,lit?Color.Lerp(Color.white,light,beat):Color.white,Face.Count,TextAnchor.MiddleRight,false,23);
             FanMeter(R(x,y+65,w,8),points,p.lp,team,lit?change:0,beat);
+            if(shown>=1)DrawClock(seat);
             var pet=stage.Badge(seat);
             if(pet)Picture(face,pet);
             else Picture(Inset(face,18),Tile("mark"));
@@ -208,7 +209,7 @@ namespace MemeDuel
         static Rect ToEdge(Rect r)=>R(r.x,r.y,r.width,Mathf.Max(r.height,900-r.y));
         int HoverHand()
         {
-            if(Block||!Inside||TrayOverHand||Mouse.y<HandLayout.Top(isReview)-HandLayout.Lift(profile.reduced)-6)return -1;
+            if(Block||!Inside||TrayOverHand||Mouse.y<HandLayout.RaisedTop-6)return -1;
             int n=Board.sides[0].hand.Length;
             float best=float.PositiveInfinity;
             int pick=-1;
@@ -276,13 +277,15 @@ namespace MemeDuel
                     G.Rotate(pose.angle,pose.at);
                     bool key=legal&&!isReview;
                     bool focus=strong||hover==i;
-                    Color trim=strong?FocusGold:focus?Ivory:Mint;
+                    // A usable card keeps its colour under the mouse. Only the ring gets wider.
+                    Color trim=strong?FocusGold:key?PlayTone(Zone.Hand,i):Ivory;
                     float rim=focus?leave:lit;
-                    if((key&&rim>0||aim)&&!isReview)CardGlow(seen,Alpha(trim,(strong?.95f:.7f)*rim),strong?1.3f:1);
+                    if((key&&rim>0||aim)&&!isReview)CardGlow(seen,Alpha(trim,(strong?.95f:RimPulse)*rim),strong?1.3f:1.5f);
                     else Box(R(seen.x-2,seen.y+1,seen.width+5,seen.height+4),C(0x03050a,.4f),8);
                     if(focus||key){
-                        Box(Inset(seen,focus?-4:-2),Alpha(Ink,rim),8);
-                        Box(Inset(seen,focus?-3.2f:-1.6f),Alpha(trim,rim),8);
+                        float ring=key||strong?focus?6:4:3;
+                        Box(Inset(seen,-ring-1.4f),Alpha(Ink,rim),9);
+                        Box(Inset(seen,-ring),Alpha(trim,rim),8);
                     }
                     prints.DrawFace(seen,hand[i],6);
                     if(cost)Tick(new Vector2(seen.x+15,seen.y+15));
@@ -335,7 +338,8 @@ namespace MemeDuel
                 bool can=guide>=0||spot||home&&Usable(s.zone,s.index);
                 bool over=!stage.PileMoving(s)&&Hot(hit);
                 bool chosen=selectedZone==s.zone&&selectedIndex==s.index&&selectedSide==s.side;
-                stage.Light(s,can,chosen||over||guide>=0&&picked==guide||home&&Answers(s.zone,s.index));
+                stage.Light(s,can,chosen||over||guide>=0&&picked==guide||home&&Answers(s.zone,s.index),
+                    home&&guide<0&&!spot&&Activates(s.zone,s.index));
                 if(stage.HasPreview(s))continue;
                 // The cat keeps its cards out of sight. They still count, and the pile still answers.
                 if(s.occupied&&!s.face.enabled&&!(s.zone==Zone.Grave&&stage.Swallows(s.side)))continue;

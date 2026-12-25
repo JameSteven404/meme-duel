@@ -41,6 +41,7 @@ def inventory():
     files.extend(REPO / "arena/core/src/duel" / name for name in ("text.rs", "face.rs"))
     for path in files:
         shared.update(read(path))
+    shared.discard(ord("␠"))  # Marks a space in the rules of SummonNames.cs. It is never drawn.
     # MemeSource.Draw shows the notes and names. Full URLs and individual
     # photographer credits live in the separately rendered HTML guide.
     for review in read_json(DATA / "meme-review.json").values():

@@ -218,11 +218,7 @@ namespace MemeDuel
             }else{
                 profile.reduced=defaults.reduced;profile.shortEffects=defaults.shortEffects;
                 profile.shake=defaults.shake;profile.coach=defaults.coach;profile.stillCards=defaults.stillCards;
-                profile.readerScale=defaults.readerScale;
-                if(!RoomLocked){
-                    ChooseField(defaults.skin,defaults.neon);
-                    profile.stand=defaults.stand;profile.ring=defaults.ring;
-                }
+                profile.readerScale=defaults.readerScale;profile.untimed=defaults.untimed;
                 Apply();
             }
             SaveProfile();
@@ -343,26 +339,18 @@ namespace MemeDuel
                     profile.shake=i;changed=true;
                 }
             }
-            changed|=Toggle(4,"Gợi ý trên bàn","Tắt","Bật",ref profile.coach);
-            area=SettingsRow(5,"Cỡ chữ hiệu ứng");
+            area=SettingsRow(4,"Giới hạn giờ với máy");
+            for(int i=0;i<2;i++){
+                if(SettingsChoice(area,i,2,i==0?"Tắt":"Bật",profile.untimed==(i==0))&&profile.untimed!=(i==0)){
+                    profile.untimed=i==0;changed=true;
+                }
+            }
+            changed|=Toggle(5,"Gợi ý trên bàn","Tắt","Bật",ref profile.coach);
+            area=SettingsRow(6,"Cỡ chữ hiệu ứng");
             bool readerChanged=false;
             for(int i=0;i<readerLabels.Length;i++){
                 if(SettingsChoice(area,i,readerLabels.Length,readerLabels[i],profile.readerScale==i,sampleSize:ReaderPointSize(i))&&profile.readerScale!=i){
                     profile.readerScale=i;readerChanged=true;
-                }
-            }
-            bool room=!RoomLocked&&CanDecorate;
-            area=SettingsRow(6,"Nửa sân của bạn",room?176:284);
-            if(RoomLocked)Mid(area,"Đổi nửa sân trước khi mở phòng",16,Pale,Face.Plain,13);
-            else{
-                // Everything else about the table is in its own room, never reached from a match.
-                if(room&&Button(R(528,area.y,104,48),"Trang trí",null,true,15)){TryField();return "";}
-                // The last choice is the printed field used before, so a match can go back to it.
-                for(int i=0;i<=StoneArt.Count;i++){
-                    bool printed=i==StoneArt.Count,used=printed?profile.neon:TableChosen(i);
-                    if(SettingsChoice(area,i,StoneArt.Count+1,printed?decorNames[DuelStage.Prints2D]:StoneArt.Name(i),used,size:14)&&!used){
-                        ChooseField(printed?LastPrinted:i,printed);changed=true;
-                    }
                 }
             }
             if(changed||readerChanged)SaveProfile();

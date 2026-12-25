@@ -25,13 +25,8 @@ namespace MemeDuel
         static readonly Vector2[] decorAims={new Vector2(0,67),new Vector2(0,67),new Vector2(0,67),new Vector2(0,60)};
         int decor;
         Place decorFrom;
-        bool decorFromSettings;
-        // Never away from a match, a deck being edited or an open room.
-        bool CanDecorate=>page==Place.Home||page==Place.Mascots||page==Place.Setup||page==Place.Chapters||page==Place.Academy;
         void TryField()
         {
-            decorFromSettings=overlay==Overlay.Options;
-            if(decorFromSettings&&!ClosePlayerSettings())return;
             decorFrom=page;
             trialPet=page==Place.Mascots?stage.studioIndex:profile.familiar;
             nearStyle=profile.skin;
@@ -82,8 +77,6 @@ namespace MemeDuel
             Change(decorFrom);
             if(decorFrom==Place.Mascots)stage.studioIndex=trialPet;
             Apply();
-            if(!decorFromSettings)return;
-            Pop(Overlay.Options);settingsTab=2;
         }
         void FarTabs()
         {

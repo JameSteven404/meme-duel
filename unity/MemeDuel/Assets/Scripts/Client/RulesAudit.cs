@@ -136,7 +136,9 @@ namespace MemeDuel
 
         IEnumerator RulesTest()
         {
-            int cards=new HashSet<string>(Array.ConvertAll(db.cards,c=>c.original.code)).Count;
+            // The shelved cards are only a name and a picture. A duel never shows them.
+            var read=Array.ConvertAll(Engine.Pool(),id=>db.cards[id]);
+            int cards=new HashSet<string>(Array.ConvertAll(read,c=>c.original.code)).Count;
             int locales=new HashSet<string>(DuelLanguage.Codes).Count;
             var fonts=new RulesFonts();
             var runs=Enumerable.Range(0,expectedReaderSizes.Length).Select(scale=>new RulesReport(scale,fonts)).ToArray();
@@ -144,18 +146,18 @@ namespace MemeDuel
             try{
                 foreach(string locale in DuelLanguage.Codes){
                     if(!DuelLanguage.Select(locale)){
-                        foreach(var run in runs)foreach(var card in db.cards)run.Missing(locale,card,"locale unavailable");
+                        foreach(var run in runs)foreach(var card in read)run.Missing(locale,card,"locale unavailable");
                         continue;
                     }
                     int next=0;
-                    while(next<db.cards.Length){
-                        int end=Math.Min(next+24,db.cards.Length);
+                    while(next<read.Length){
+                        int end=Math.Min(next+24,read.Length);
                         // First label of the repaint gives us initialized IMGUI fonts. Measure
                         // without drawing a second label or disturbing G.Text's shared content.
                         G.Drawn=(_,_,_,_)=>{
                             G.Drawn=null;
                             for(;next<end;next++)
-                                foreach(var run in runs)run.Check(reader,next,db.cards[next]);
+                                foreach(var run in runs)run.Check(reader,next,read[next]);
                         };
                         yield return Drawn;
                         Verify(next==end,"reader measurement did not run "+locale+" "+next);
@@ -166,7 +168,7 @@ namespace MemeDuel
                 RulesReport.Save(audit,runs,cards,locales);
                 DuelLanguage.Select(original);
             }
-            Verify(cards==933&&locales==11&&runs.All(r=>r.Count==cards*locales),$"reader coverage {cards} x {locales} x {runs.Length}");
+            Verify(cards==885&&locales==11&&runs.All(r=>r.Count==cards*locales),$"reader coverage {cards} x {locales} x {runs.Length}");
             yield return RulesExamples(fonts);
             Verify(runs.All(r=>r.Passed==r.Count),$"reader {runs.Sum(r=>r.Passed)}/{runs.Sum(r=>r.Count)} passed, see reader.tsv");
         }

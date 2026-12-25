@@ -41,6 +41,10 @@ namespace MemeDuel
         {
             public string kind,error,invite,ip,code,home,away;
             public int port,seat,round,serial,first,ms,seconds,remainingMs,rev,winner;
+            // Milliseconds left for each seat, whose time runs, and how long the film before that may take.
+            public int[] clock;
+            public int ticking=-1,grace;
+            [NonSerialized] public float arrived;
             public int homeSkin,awaySkin,homeFamiliar,awayFamiliar;
             public bool resumed,fatal,homeReady,awayReady;
             public NewPacket packet;
@@ -114,6 +118,9 @@ namespace MemeDuel
         public bool Surrender(int round,int revision)=>
             Send("{\"op\":\"surrender\",\"round\":"+round+",\"rev\":"+revision+"}");
         public bool Rematch(int round,string deck)=>Send(JsonUtility.ToJson(new Again{round=round,deck=deck}));
+        // The film of this packet is over, so the time of the one asked starts.
+        public bool Seen(int round,int serial)=>
+            Send("{\"op\":\"seen\",\"round\":"+round+",\"serial\":"+serial+"}");
         public bool Sync()=>Send("{\"op\":\"sync\"}");
         internal bool SimulateDrop()=>Send("{\"op\":\"drop\"}");
         public void Dispose()

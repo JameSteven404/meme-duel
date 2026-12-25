@@ -116,6 +116,8 @@ namespace MemeDuel
         // The number of each answer, and a mark of the cards the match was played with.
         public string data;
         public bool decoy;
+        // Whoever had to answer after the last of them ran out of time.
+        public bool late;
         public int[] picks;
         // Below zero when there is nothing to play: no answers, or a file of the rules before these.
         public int Length=>version==Current&&picks!=null?picks.Length:-1;

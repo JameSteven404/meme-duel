@@ -72,9 +72,9 @@ namespace MemeDuel
         }
         // The seat that is choosing sees a cost or a pick before the other one does. In between the
         // two players look at different tables, so there is no code to compare until the choice is made.
-        // Giving up may freeze them like that, so it keeps the last code.
+        // Giving up or running out of time may freeze them like that, so it keeps the last code.
         public static bool Settled(LanTransport.Event frame)=>
-            frame.packet.state.reason!="surrender"&&
+            frame.packet.state.reason is not ("surrender" or "time")&&
             frame.packet.state.ask.kind is ("" or "wait" or "act" or "respond" or "trigger" or "victim");
         public static string Digest(LanTransport.Event frame)
         {

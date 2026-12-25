@@ -64,7 +64,7 @@ Hai phiên Unity đều phải ghi nhận đã kết nối qua Internet Beta và
 | Phần vừa sửa | Kiểm tra nhanh | Kiểm tra trước khi giao |
 | --- | --- | --- |
 | Tên, ảnh hoặc ghi công | Tìm mã, tên cũ có dấu và không dấu, tên meme quốc tế. Đối chiếu hồ sơ gốc. | `node --test scripts/arena/review.test.mjs`, `node scripts/arena/sources.mjs --check`, `node scripts/arena/check-guide.mjs` và cảnh `framing` |
-| Lệnh, bộ, luật thắng | `cargo test --locked -p meme-duel-core` | Kiểm toàn workspace, phát lại các ván cũ, chạy `album`, `practice` và `long` |
+| Lệnh, bộ, luật thắng | `cargo test --locked -p meme-duel-core` | Kiểm toàn workspace, phát lại các ván cũ, chạy `album`, `practice`, `clock` và `long` |
 | Bộ mẫu và độ khó | `node --test scripts/arena/balance-book.test.mjs` | Cảnh `newrules` và `long`, rồi ghi riêng các bộ có thay đổi |
 | Studio | `node studio/test/packet.mjs` | [Dựng hai gói](../../studio/README.md), thử nhập, xuất và mô phỏng trên Chromium, Firefox, WebKit |
 | Ảnh chờ và gói đóng góp | `python -B -X utf8 scripts/arena/inbox/test_ingest.py` | `node scripts/arena/inbox/test.mjs --timing` gồm thử mã thời gian với FFmpeg |
@@ -98,7 +98,7 @@ Expand-Archive -LiteralPath 'arena\out\Meme-Duel-Windows.zip' -DestinationPath $
 $player = (Resolve-Path (Join-Path $folder 'MemeDuel.exe')).Path
 node scripts/arena/check-guide.mjs $folder
 node scripts/arena/check-prints.mjs --assets (Join-Path $folder 'MemeDuel_Data\StreamingAssets')
-foreach ($case in 'firstopen','curated','all','drag','chain','languages','click','framing','practice','recovery','album','impact','festival','lan') {
+foreach ($case in 'firstopen','curated','all','drag','chain','clock','languages','click','framing','practice','recovery','album','impact','festival','lan') {
     .\scripts\arena\check-player.ps1 -Player $player -Scenario $case -Label "$batch-$case" -Timeout 600
 }
 .\scripts\arena\check-player.ps1 -Player $player -Scenario lan -FullArt -Label "$batch-full"

@@ -22,11 +22,11 @@ You can [test a LAN match on two PCs](docs/rust/QA.md#thử-trên-hai-máy-riên
 
 **On Windows**, download the Meme-Duel-Windows-x64 ZIP from the latest release. Select **Extract All** and wait until extraction finishes. Run **MemeDuel.exe** beside **UnityPlayer.dll**. If Windows reports a missing DLL, [check the extracted folder](docs/rust/CHOI-NGAY.md#khi-windows-báo-thiếu-unityplayerdll). You can play without installing Rust or Unity. Both players need the same version for LAN.
 
-**New to Meme Duel?** In the main menu, choose **VI · Tiếng Việt → English** and then **HOW TO PLAY**. Work through [15 lessons and 39 practice steps](docs/rust/HUONG-DAN-CHOI.md) across three levels, from Basics to Combos and Advanced. If you make a mistake, try the step again. Press `H` to toggle hints or `Esc` to return to the lesson list. The game remembers your current step.
+**New to Meme Duel?** In the main menu, choose **VI · Tiếng Việt → English** and then **HOW TO PLAY**. Work through [15 lessons and 50 practice steps](docs/rust/HUONG-DAN-CHOI.md) across three levels, from Basics to Combos and Advanced. If you make a mistake, try the step again. Press `H` to toggle hints or `Esc` to return to the lesson list. The game remembers your current step.
 
-The `main` branch includes **929 playable cards**, 35 starter decks, [four additional decks with verified local artwork](docs/rust/BON-BO.md), three AI difficulties and eight story episodes. The collection has one legal replay for every card, including entries awaiting art. The reference index keeps four retired codes alongside the active set, for a total of 933 records. In the Windows game, open **Kho bài → Phóng to → Xem trên sân** to watch one. Search by original meme name in **Kho bài → Gốc meme** to see why a match was made. Use **Đấu tự do → Học cách đánh** for a guided deck opening or **Chơi cốt truyện** for story mode. Press `H` for a hint and `Enter` to confirm it.
+The `main` branch includes **881 playable cards**, 35 starter decks, [four additional decks with verified local artwork](docs/rust/BON-BO.md), three AI difficulties and eight story episodes. The collection has a legal replay for 841 of them, including entries awaiting art. The reference index also keeps the names and pictures of 52 cards that are out of play, for a total of 933 records. In the Windows game, open **Kho bài → Phóng to → Xem trên sân** to watch one. Search by original meme name in **Kho bài → Gốc meme** to see why a match was made. Use **Đấu tự do → Học cách đánh** for a guided deck opening or **Chơi cốt truyện** for story mode. Press `H` for a hint and `Enter` to confirm it.
 
-**Xem triệu hồi** shows 19 scenes from real matches. Summons show the card itself or its artwork in 2D.
+**Xem triệu hồi** shows 14 scenes from real matches. Summons show the card itself or its artwork in 2D.
 
 In **version 0.2.0**, open [Companions](docs/rust/LINH-THU.md) to choose one of eight 3D companions. **Originals** lists the first four. **Field sets** adds one for each of the four themes. Select **Equip full set** or pair any companion with any field. Each half of the 3D board uses one of four stands to match that side’s theme.
 
@@ -34,13 +34,13 @@ Try a local AI match or use [Đấu với bạn](docs/rust/LAN.md) on a private 
 
 Open **Doi-chieu-meme.html** next to the Windows player to compare a card with its [meme references](arena/data/meme-review.json). The page tracks the identity of the meme and the quality of the picture match separately. Use **Xem triệu hồi → Clip X1 của bạn** in the Windows player to [preview and cue your own X1 MP4](docs/rust/CLIP-X1.md) for one session. Open **Gom-anh.html** for numbered replacements or to prepare one ZIP. Neither page submits files to a server.
 
-Run `node scripts/arena/balance-book.mjs` and open `arena/out/guide/Can-bang.html` for the [35-deck comparison](docs/rust/DOI-CHIEU-BOT.md). Filter by opponent, compare bot levels or inspect how a one-card swap affects the six-piece win rate. The offline viewer and notes are in Vietnamese.
+Run `node scripts/arena/balance-book.mjs` and open `arena/out/guide/Can-bang.html` for the [35-deck comparison](docs/rust/DOI-CHIEU-BOT.md). Filter by opponent, compare bot levels or inspect how a one-card swap affects the five-piece win rate. The offline viewer and notes are in Vietnamese.
 
-### Find the original six pieces
+### Find the five pieces
 
-Search **Kẻ Nhảy Múa** or **Vũ Công Người Brazil** to see X1–X6 under their current names. **Ricardo Milos** also finds the equipment card US18. Only distinct X1–X6 codes in your hand and face up on your field count towards the win. Open **Xem triệu hồi → Xem Phá Phong Ấn** to review the ending with all six original prints.
+Search **Kẻ Nhảy Múa** or **Vũ Công Người Brazil** to see X1–X5 under their current names. **Ricardo Milos** also finds the equipment card US18. You win as soon as all five codes X1–X5 are in your hand together. Cards on the field do not count. Open **Xem triệu hồi → Xem Phá Phong Ấn** to review the ending with all five cards.
 
-The **Đã khớp** filter includes 701 active cards with a verified meme and a matching image. Another 133 need an image. The [numbered intake guide](docs/rust/NHAN-ANH.md) explains how to group originals and source notes into a single ZIP.
+The **Đã khớp** filter includes 657 active cards with a verified meme and a matching image. Another 130 need an image. The [numbered intake guide](docs/rust/NHAN-ANH.md) explains how to group originals and source notes into a single ZIP.
 
 ## Make a proposal
 
