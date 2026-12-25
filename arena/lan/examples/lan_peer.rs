@@ -104,7 +104,7 @@ fn at_rest(e: &Value) -> bool {
     let state = &e["packet"]["state"];
     match state["ask"]["kind"].as_str() {
         Some("act" | "respond" | "trigger" | "victim") => true,
-        Some("") => state["reason"] != "surrender",
+        Some("") => state["reason"] != "surrender" && state["reason"] != "time",
         _ => false,
     }
 }

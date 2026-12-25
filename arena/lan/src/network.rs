@@ -158,8 +158,12 @@ fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style, first: u8) ->
         }
         let table = duel.as_mut().ok_or(Fault::Internal)?;
         ui.online();
+        if resuming {
+            table.wake()?;
+        }
         let result = play::publish(ui, &mut w, table, resuming)
             .and_then(|_| play::run(ui, &mut w, Some((&listener, table))));
+        table.hold(Instant::now());
         match result {
             Err(Fault::Offline | Fault::Timeout) => until = reconnect(ui)?,
             other => return other,

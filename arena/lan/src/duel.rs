@@ -1,5 +1,6 @@
 //! Host-only state. The room replay and the other seat's observation never enter
 //! a message. Surrender is a room result, not a made-up move in the rules engine.
+use super::clock::{Clock, BANK, FILM};
 use super::protocol::{preset, random, Command, Fault, Result, ResultAck, Style};
 use super::wire::STATE_LIMIT;
 use meme_duel_core::duel::{AskView, TAPE as RULES};
@@ -7,6 +8,7 @@ use meme_duel_room::Room;
 use serde::de::IgnoredAny;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, value::RawValue, Value};
+use std::time::Instant;
 
 #[derive(Deserialize)]
 struct Snapshot {
@@ -61,6 +63,11 @@ struct State<'a> {
     away_skin: u32,
     home_familiar: u32,
     away_familiar: u32,
+    /// Giờ còn lại của hai ghế, tính bằng mili giây, lúc gói được gửi.
+    clock: [u32; 2],
+    /// Ghế đang phải trả lời, -1 khi hết ván. Giờ của ghế đó chỉ trừ sau `grace` mili giây.
+    ticking: i32,
+    grace: u32,
     #[serde(borrow)]
     packet: &'a RawValue,
 }
@@ -138,6 +145,12 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
         || !(-1..=1).contains(&b.actor)
         || !(-2..=1).contains(&b.winner)
         || (b.actor == -1) != over
+        || event.ticking != b.actor
+        || event
+            .clock
+            .iter()
+            .any(|ms| u128::from(*ms) > BANK.as_millis())
+        || u128::from(event.grace) > FILM.as_millis()
         || (count > 0) != mine
         || (b.ask.kind != if over { "" } else { "wait" }) != mine
         || (if mine {
@@ -176,6 +189,19 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
     }))
 }
 
+#[derive(Deserialize)]
+struct Head {
+    rev: u32,
+    state: Table,
+}
+#[derive(Deserialize)]
+struct Table {
+    turn: u32,
+    active: usize,
+    actor: i32,
+    events: Vec<IgnoredAny>,
+}
+
 pub(crate) struct Duel {
     room: Room,
     current: Snapshot,
@@ -190,6 +216,7 @@ pub(crate) struct Duel {
     styles: [Style; 2],
     ready: [Option<String>; 2],
     acknowledged: bool,
+    clock: Clock,
 }
 
 #[cfg(test)]
@@ -274,7 +301,7 @@ impl Duel {
                 "first":first,"seed":format!("{seed:016x}")
             }),
         )?;
-        Ok(Self {
+        let mut table = Self {
             room,
             current,
             round,
@@ -286,7 +313,10 @@ impl Duel {
             styles,
             ready: [None, None],
             acknowledged: false,
-        })
+            clock: Clock::new(),
+        };
+        table.wake()?;
+        Ok(table)
     }
     /// Khách đã đọc kết quả thật của hiệp này, kể cả hoà. Mỗi hiệp báo một lần, theo số câu của chủ phòng.
     pub(crate) fn acknowledge(&mut self, ack: ResultAck) -> Result<Option<ResultAck>> {
@@ -303,6 +333,7 @@ impl Duel {
         }))
     }
     pub(crate) fn event(&self, seat: usize, resumed: bool) -> Result<Vec<u8>> {
+        let now = Instant::now();
         serde_json::to_vec(&State {
             kind: "state",
             seat,
@@ -318,6 +349,9 @@ impl Duel {
             home_familiar: self.styles[0].familiar,
             away_familiar: self.styles[1].familiar,
             resumed,
+            clock: self.clock.left(now).map(|d| d.as_millis() as u32),
+            ticking: self.clock.due().map_or(-1, |(seat, _)| seat as i32),
+            grace: self.clock.grace(now).as_millis() as u32,
             packet: &self.current.packets[seat],
         })
         .map_err(|_| Fault::Internal)
@@ -329,20 +363,55 @@ impl Duel {
         std::mem::replace(&mut self.told[seat], now) != now
     }
     fn show(&mut self, next: Snapshot) -> Result<()> {
-        #[derive(Deserialize)]
-        struct Head {
-            rev: u32,
-        }
         for seat in 0..2 {
-            let packet = next.packets[seat].get();
-            if packet != self.current.packets[seat].get() {
+            if next.packets[seat].get() != self.current.packets[seat].get() {
                 self.serials[seat] += 1;
             }
-            let head: Head = serde_json::from_str(packet).map_err(|_| Fault::Internal)?;
-            self.revs[seat] = head.rev;
         }
         self.current = next;
+        let heads = self.heads()?;
+        self.revs = heads.each_ref().map(|h| h.rev);
+        let now = Instant::now();
+        self.clock.stop(now);
+        // Ghế đang bị hỏi thấy bàn mới nhất, ghế kia có thể còn ở lượt trước.
+        let [a, b] = heads.map(|h| h.state);
+        let last = if a.turn > b.turn { &a } else { &b };
+        self.clock.turn(last.turn, last.active);
+        for (seat, board) in [&a, &b].into_iter().enumerate() {
+            if board.actor == seat as i32 {
+                self.clock.ask(seat, board.events.len(), now);
+            }
+        }
         Ok(())
+    }
+    fn heads(&self) -> Result<[Head; 2]> {
+        let [a, b] = &self.current.packets;
+        let read = |p: &RawValue| serde_json::from_str(p.get()).map_err(|_| Fault::Internal);
+        Ok([read(a)?, read(b)?])
+    }
+    /// Đầu hiệp và sau khi nối lại: màn hình phải dựng cả bàn, nên chờ phim lâu nhất có thể.
+    pub(crate) fn wake(&mut self) -> Result<()> {
+        if let Ok(seat) = usize::try_from(self.heads()?[0].state.actor) {
+            self.clock.ask(seat, usize::MAX, Instant::now());
+        }
+        Ok(())
+    }
+    #[cfg(test)]
+    pub(crate) fn leave(&mut self, seat: usize, left: std::time::Duration) {
+        self.clock.ask(seat, 0, Instant::now() + left - BANK);
+    }
+    /// Mất kết nối từ lúc `since`: đồng hồ dừng tới khi nối lại.
+    // shortcut: rút mạng nhiều lần thì câu được giờ; cần giới hạn số lần nối lại nếu có đấu xếp hạng.
+    pub(crate) fn hold(&mut self, since: Instant) {
+        self.clock.stop(since);
+    }
+    pub(crate) fn due(&self) -> Option<Instant> {
+        self.clock.due().map(|(_, at)| at)
+    }
+    /// Ghế đang phải trả lời đã hết giờ.
+    pub(crate) fn expire(&mut self) -> Result<()> {
+        let (seat, _) = self.clock.due().ok_or(Fault::Over)?;
+        self.finish(1 - seat, "time")
     }
     fn check(&self, seat: usize, round: u32, rev: u32) -> Result<()> {
         if round != self.round {
@@ -356,13 +425,13 @@ impl Duel {
         }
         Ok(())
     }
-    /// Xin thua không phải một câu trả lời, nên không vào băng. Sự kiện giữ nguyên để phim không chiếu lại.
-    fn finish(&mut self, winner: usize) -> Result<()> {
+    /// Xin thua hay hết giờ không phải một câu trả lời, nên không vào băng. Sự kiện giữ nguyên để phim không chiếu lại.
+    fn finish(&mut self, winner: usize, reason: &str) -> Result<()> {
         let packets = self.current.packets.each_ref().map(|packet| {
             let mut value: Value = serde_json::from_str(packet.get()).ok()?;
             let state = &mut value["state"];
             state["winner"] = json!(winner);
-            state["reason"] = json!("surrender");
+            state["reason"] = json!(reason);
             state["actor"] = json!(-1);
             state["ask"] = json!(AskView::default());
             state["actions"] = json!([]);
@@ -393,7 +462,7 @@ impl Duel {
             }
             Command::Surrender { round, rev } => {
                 self.check(seat, round, rev)?;
-                self.finish(1 - seat)?;
+                self.finish(1 - seat, "surrender")?;
             }
             Command::Rematch { round, deck } => {
                 if round != self.round {
@@ -415,6 +484,12 @@ impl Duel {
                     *self = Self::begin(decks, 1 - self.first, next, self.styles)?;
                 } else {
                     self.ready[seat] = Some(deck);
+                }
+            }
+            // Báo muộn cho gói cũ thì bỏ qua, không phải lỗi của người chơi.
+            Command::Seen { round, serial } => {
+                if (round, serial) == (self.round, self.serials[seat]) {
+                    self.clock.seen(seat, Instant::now());
                 }
             }
             Command::Sync {} => (),

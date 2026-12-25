@@ -162,6 +162,16 @@ fn wait_idle() {
     assert_eq!(lan_running(), 0);
 }
 
+/// Gói gửi lại phải y như cũ, trừ đồng hồ vì nó vẫn chạy.
+fn untimed(mut states: [Value; 2]) -> [Value; 2] {
+    for s in &mut states {
+        for key in ["clock", "grace"] {
+            assert!(s.as_object_mut().unwrap().remove(key).is_some());
+        }
+    }
+    states
+}
+
 fn reconnect(clients: [&Client; 2], who: usize, round: u32, revs: [u32; 2], previous: &[Value; 2]) {
     clients[who].send(json!({"op":"drop"}));
     for client in clients {
@@ -258,11 +268,20 @@ fn lifecycle_and_real_duel() {
     home.err("index", false);
     home.send(json!({"op":"rematch","round":1,"deck":"meo"}));
     home.err("playing", false);
+    for state in &intro {
+        assert_eq!(
+            (&state["ticking"], &state["clock"]),
+            (&json!(0), &json!([300000, 300000]))
+        );
+        assert!(state["grace"].as_u64().unwrap() > 20_000);
+    }
+    home.send(json!({"op":"seen","round":1,"serial":0}));
     for client in clients {
         client.send(json!({"op":"sync"}));
     }
     let same = paired(&home, &away, 1, [0, 0], false);
-    assert!(same == intro);
+    assert_eq!(same[0]["grace"], 0);
+    assert!(untimed(same) == untimed(intro.clone()));
     let play = json!({"op":"play","round":1,"rev":0,"index":intro[0]["packet"]["hint"]});
     home.send(play.clone());
     home.send(play.clone());
@@ -286,7 +305,7 @@ fn lifecycle_and_real_duel() {
         client.send(json!({"op":"sync"}));
     }
     let recovered = paired(&home, &away, 1, revs, false);
-    assert!(recovered == after);
+    assert!(untimed(recovered) == untimed(after.clone()));
     away.send(json!({"op":"surrender","round":1,"rev":1}));
     away.err("rev", false);
     away.send(json!({"op":"surrender","round":1,"rev":0}));

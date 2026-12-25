@@ -309,3 +309,70 @@ fn a_match_that_ends_inside_a_chain_still_reaches_the_guest() {
     assert_ne!(end["packet"]["state"]["chain"], json!([]));
     assert!(verify(&end).unwrap().is_some());
 }
+
+#[test]
+fn running_out_of_time_loses_the_round_and_a_rematch_starts_a_fresh_clock() {
+    let ago = |n: u64| Instant::now() - std::time::Duration::from_secs(n);
+    let mut table = seeded("meo", "ai-hoi", 3);
+    let start = seen(&table, 1);
+    assert_eq!(start["clock"], json!([300_000, 300_000]));
+    assert!(start["ticking"] == 0 && start["grace"].as_u64().unwrap() > 25_000);
+    // Báo chiếu xong bằng số cũ hay từ ghế không được hỏi thì đồng hồ vẫn chờ.
+    let done = |serial| Command::Seen { round: 1, serial };
+    table.apply(0, done(9)).unwrap();
+    table.apply(1, done(0)).unwrap();
+    assert!(seen(&table, 0)["grace"].as_u64().unwrap() > 25_000);
+    table.apply(0, done(0)).unwrap();
+    assert_eq!(seen(&table, 0)["grace"], 0);
+    assert!(
+        !table.news(0) || !table.news(0),
+        "đồng hồ không sinh gói riêng"
+    );
+    // Chơi tới lượt sau: giờ đã tiêu được hồi lại một phần.
+    while seen(&table, 0)["packet"]["state"]["turn"] == 1 {
+        let seat = due(&table).unwrap();
+        table.clock.ask(seat, 0, ago(20));
+        answer(&mut table, seat);
+    }
+    assert!(verify(&seen(&table, 1)).is_ok());
+    let seat = due(&table).unwrap();
+    let old = seen(&table, seat);
+    table.clock.ask(seat, 0, ago(400));
+    assert!(table.due().unwrap() < Instant::now());
+    table.expire().unwrap();
+    let end = seen(&table, 1);
+    let state = &end["packet"]["state"];
+    assert_eq!(
+        (&state["winner"], &state["reason"]),
+        (&json!(1 - seat), &json!("time"))
+    );
+    assert_eq!(
+        (&end["ticking"], &end["clock"][seat]),
+        (&json!(-1), &json!(0))
+    );
+    assert_eq!(seen(&table, seat)["packet"]["rev"], old["packet"]["rev"]);
+    assert!(verify(&end).unwrap().is_some());
+    assert_eq!(table.expire(), Err(Fault::Over));
+    for seat in 0..2 {
+        let deck = "meo".into();
+        table
+            .apply(seat, Command::Rematch { round: 1, deck })
+            .unwrap();
+    }
+    assert_eq!(seen(&table, 1)["clock"], json!([300_000, 300_000]));
+}
+
+#[test]
+fn a_lost_link_stops_the_clock() {
+    let ago = |n: u64| Instant::now() - std::time::Duration::from_secs(n);
+    let mut table = open("meo", "ai-hoi", 0);
+    table.clock.ask(0, 0, ago(100));
+    table.hold(ago(40));
+    table.hold(Instant::now());
+    assert_eq!(table.due(), None);
+    let left = table.clock.left(Instant::now())[0].as_secs();
+    assert!((239..=240).contains(&left), "{left}");
+    table.wake().unwrap();
+    let back = seen(&table, 0);
+    assert!(back["ticking"] == 0 && back["grace"].as_u64().unwrap() > 25_000);
+}
