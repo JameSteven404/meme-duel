@@ -1,0 +1,4270 @@
+{
+ "note": "Ba khung đề xuất độc lập cho 58 meme mới của đợt 1 (theo hệ, theo chỗ trống của kho, theo câu đùa). Bản nháp để chọn, chưa phải lá trong kho.",
+ "lenses": [
+  {
+   "lens": "theme",
+   "cards": [
+    {
+     "id": "all-your-base",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 3,
+     "atk": 2400,
+     "def": 0,
+     "modular": true,
+     "route": "Gọi Link bằng 2 hoặc 3 quái có hiệu ứng bất kỳ, nên bộ nào cũng lên được. Mũi tên: dưới trái, dưới, dưới phải.",
+     "joke": "Câu dịch sai huyền thoại 'All your base are belong to us': căn cứ của đối thủ chính là hàng phép bẫy, và giờ nó thuộc về ta.",
+     "hook": "Mỗi lượt 1 lần, khi được gọi Link: chọn tối đa 2 lá ở vùng phép bẫy của đối thủ, trả chúng lên tay. Khi lá này phá quái trong giao tranh: chọn 1 lá phép bẫy của đối thủ, phá nó.",
+     "ops": [
+      "needs 2-3 of {effect:true}",
+      "arrows bottom_left bottom bottom_right",
+      "trigger on summoned this how link",
+      "target n 2 up_to {theirs, at support ground}",
+      "to_hand target",
+      "limit use 1",
+      "trigger on beat_in_battle this",
+      "target {theirs, at support ground}",
+      "destroy target"
+     ],
+     "role": "Lá dọn hàng sau nằm ở bộ phụ, bộ nào cũng với tới, kể cả các bộ IP chưa có quái bộ phụ. Modular."
+    },
+    {
+     "id": "always-has-been",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Lật Kèo",
+     "level": 2,
+     "atk": 500,
+     "def": 900,
+     "modular": true,
+     "route": "Gọi thường hoặc úp như quái cấp 2; mạnh nhất khi úp chờ bị đánh hoặc tự lật ở lượt sau.",
+     "joke": "Phi hành gia vừa nhận ra sự thật thì người phía sau đã giơ súng: 'Luôn luôn là vậy.'",
+     "hook": "Lật: chọn 1 quái trên sân của đối thủ, phá nó.",
+     "ops": [
+      "kind flip",
+      "target {theirs, at monster}",
+      "destroy target"
+     ],
+     "role": "Thêm quái chính và hiệu ứng lật đầu tiên của kho cho Lật Kèo (hệ chỉ có 5 quái chính và 1 lệnh phá). Modular nhưng hợp nhất với bộ hay úp bài."
+    },
+    {
+     "id": "among-us",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Lật Kèo",
+     "level": 7,
+     "atk": 2000,
+     "def": 2000,
+     "modular": false,
+     "route": "Tự gọi đặc biệt từ tay khi bạn không điều khiển quái nào và mộ bạn có từ 2 lá bẫy; Lật Kèo với 13 lá bẫy đạt điều kiện rất sớm. Vẫn gọi thường được bằng 2 hiến tế.",
+     "joke": "Kẻ giả mạo lẫn vào phi hành đoàn, đợi lúc vắng người là ra tay; càng đông đồng đội thì càng khó bị chỉ mặt.",
+     "hook": "Khi bạn điều khiển quái khác, lá này không bị chọn để đánh. Mỗi lượt 1 lần, đầu bước sát thương khi lá này giao tranh với quái đối thủ: phá quái đó.",
+     "ops": [
+      "own_way if none{mine, at monster} + have{mine, at grave, class trap, min 2}",
+      "static if have{mine, at monster, other} give this hidden",
+      "trigger on fight start this",
+      "destroy partner",
+      "limit copy 1"
+     ],
+     "role": "Boss thân chính cho Lật Kèo, hệ thiếu quái chính và thiếu lệnh phá. Gần như parasitic: cần mộ đầy bẫy, hợp cả lá bẫy 'Kẻ Giả Mạo Chui Ống Thông Gió' có sẵn."
+    },
+    {
+     "id": "bac-bling",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Lướt Reels",
+     "modular": false,
+     "route": "Phép thường, kích hoạt khi bạn đang điều khiển quái Lướt Reels; mỗi lượt chỉ 1 lá.",
+     "joke": "MV 'Bắc Bling' mời cả nước về Bắc Ninh chơi; lá bài mời thêm một quái Tuner ra sân góp vui.",
+     "hook": "Nếu bạn điều khiển quái Lướt Reels: gọi đặc biệt 1 quái Tuner Lướt Reels từ bộ bài. Mỗi lượt chỉ kích hoạt 1 lá này.",
+     "ops": [
+      "activate",
+      "if have{mine, at monster, theme Lướt Reels, face up}",
+      "summon pick{mine, at deck, class monster, theme Lướt Reels, tuner true}",
+      "limit activate 1"
+     ],
+     "role": "Lá nối đà Synchro cho Lướt Reels, hệ nhận 3 boss Synchro mới mà chỉ có 4 Tuner và 4 lệnh tìm bài. Parasitic. Lá người thật: hiệu ứng là lời mời vui, không giễu ai."
+    },
+    {
+     "id": "bien-co-dam-gio",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Hội Anh Em",
+     "modular": false,
+     "route": "Phép thường, cần 2 quái Hội Anh Em ngửa trên sân của bạn.",
+     "joke": "Đám giỗ đang vui thì 'biến căng': cả họ đứng dậy, một lá bên kia phải rời bàn.",
+     "hook": "Nếu bạn điều khiển từ 2 quái Hội Anh Em: chọn 1 lá trên sân của đối thủ, phá nó.",
+     "ops": [
+      "activate",
+      "if have{mine, at monster, theme Hội Anh Em, face up, min 2}",
+      "target {theirs, at monster support ground}",
+      "destroy target"
+     ],
+     "role": "Lá phá cho Hội Anh Em, hệ hiện chỉ có 2 lá loại bài. Parasitic. Lá người thật: diễn lại cảnh cả nhà xúm lại, không chế giễu diễn viên."
+    },
+    {
+     "id": "big-floppa",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 8,
+     "atk": 2800,
+     "def": 2400,
+     "modular": false,
+     "route": "Tự gọi đặc biệt từ tay bằng cách loại bỏ 2 quái Mèo Meme trong mộ của bạn, hoặc gọi thường bằng 2 hiến tế.",
+     "joke": "Big Floppa to xác nằm chắn cửa: mèo con trong nhà cứ yên tâm, ai động vào là nó lừ mắt.",
+     "hook": "Quái Mèo Meme khác của bạn không bị đối thủ chọn làm mục tiêu. Mỗi lượt 1 lần, khi một quái Mèo Meme khác của bạn bị chọn để đánh: vô hiệu đòn đánh đó.",
+     "ops": [
+      "own_way cost banish pick{n 2, mine, at grave, class monster, theme Mèo Meme}",
+      "static give all{mine, at monster, theme Mèo Meme, face up, other} untargetable",
+      "trigger on aimed of{mine, theme Mèo Meme, other}",
+      "negate attack",
+      "limit copy 1"
+     ],
+     "role": "Lá bảo vệ đàn cho Mèo Meme và boss thân chính đầu tiên trên cấp 5 của hệ. Parasitic."
+    },
+    {
+     "id": "blinking-guy",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Ai Hỏi",
+     "level": 7,
+     "atk": 2400,
+     "def": 2000,
+     "modular": false,
+     "route": "Vào sân từ tay ngay trong lượt đối thủ bằng hiệu ứng của chính nó, phí là bỏ 1 lá Ai Hỏi khác trên tay. Cũng gọi thường được bằng 2 hiến tế.",
+     "joke": "Đối thủ vừa tuyên bố một điều khó tin, anh chớp mắt hai lần: 'Khoan, cái gì cơ?'",
+     "hook": "(Nhanh, từ tay) Mỗi lượt 1 lần, khi đối thủ kích hoạt hiệu ứng quái: bỏ 1 lá Ai Hỏi khác trên tay xuống mộ; gọi đặc biệt lá này, nếu làm được thì vô hiệu hiệu ứng đó.",
+     "ops": [
+      "quick from hand",
+      "on activated {theirs, class monster}",
+      "cost discard pick{mine, at hand, theme Ai Hỏi, other}",
+      "summon this",
+      "if_so",
+      "negate effect",
+      "limit use 1"
+     ],
+     "role": "Lá chặn hiệu ứng quái từ tay cho Ai Hỏi; lá từ tay sẵn có của hệ (Seen không rep) chỉ chặn phép bẫy. Parasitic. Lá người thật: diễn đúng khoảnh khắc ngỡ ngàng, không giễu người trong ảnh."
+    },
+    {
+     "id": "blue-screen",
+     "type": "synchro",
+     "tier": "sieu boss",
+     "theme": "Toang",
+     "level": 9,
+     "atk": 2900,
+     "def": 2500,
+     "modular": false,
+     "route": "Synchro cấp 9: 1 Tuner + quái Toang không phải Tuner, ví dụ Chằm Zn (cấp 3) + Thứ Hai (cấp 4) + Cứu (cấp 2). Lấp đúng ô Synchro cấp 9 hệ còn trống.",
+     "joke": "Máy gặp sự cố và cần khởi động lại: cả sân tắt phụt, ai nấy ôm bài về tay làm lại từ đầu.",
+     "hook": "Mỗi lượt 1 lần, khi được gọi Synchro: bạn có thể trả mọi quái khác trên sân lên tay; lá này không tấn công được trong lượt đó. Nếu đối thủ điều khiển nhiều quái hơn bạn, lá này tăng 500 công.",
+     "ops": [
+      "needs 1 tuner + 1-5 non-tuner theme Toang",
+      "trigger on summoned this how synchro",
+      "to_hand all{both, at monster, other}",
+      "and",
+      "give this no_attack until turn_end",
+      "limit use 1",
+      "static if compare{more theirs monster, than mine monster} give this atk 500"
+     ],
+     "role": "Nút làm lại bàn cho Toang, hệ sống nhờ lật thế khi bị dẫn. Parasitic, là 1 trong 3 siêu boss của đợt."
+    },
+    {
+     "id": "bongo-cat",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 4,
+     "atk": 2300,
+     "def": 1800,
+     "modular": false,
+     "route": "Xyz hạng 4 bằng 2 quái cấp 4; Mèo Meme có 9 quái cấp 4, nhiều lá tự gọi được như Mèo Xoay Vòng Vòng, Mèo Bị Quát. Đây là Xyz đầu tiên của hệ.",
+     "joke": "Bongo Cat gõ trống hai tay liên hồi, cả đàn mèo đánh theo nhịp.",
+     "hook": "Mỗi lượt 1 lần, tháo 1 nguyên liệu: chọn 1 quái Mèo Meme của bạn, lượt này nó đánh được 2 lần. Mỗi khi một quái Mèo Meme của bạn tuyên bố tấn công: quái đó tăng 300 công tới hết lượt.",
+     "ops": [
+      "needs 2 of level 4",
+      "ignition",
+      "cost detach 1",
+      "target {mine, at monster, theme Mèo Meme, face up}",
+      "give target attacks 2 until turn_end",
+      "limit copy 1",
+      "trigger on attack_declared of{mine, theme Mèo Meme}",
+      "give cause atk 300 until turn_end"
+     ],
+     "role": "Lá kết liễu cho bầy mèo nhỏ và lối dùng quái cấp 4 không cần Tuner. Parasitic."
+    },
+    {
+     "id": "ca-map-cap",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2500,
+     "def": 2000,
+     "modular": false,
+     "route": "Synchro cấp 7: 1 Tuner + quái Toang không phải Tuner, ví dụ Chằm Zn (cấp 3) + Chết chùm (cấp 4). Lấp ô Synchro cấp 7 hệ còn trống.",
+     "joke": "Cá mập lại cắn cáp: đối thủ đang tải bài thì đứt mạng; cá bơi đi rồi thì cả hai mới có mạng lại.",
+     "hook": "(Nhanh) Mỗi lượt 1 lần, khi đối thủ kích hoạt lá hoặc hiệu ứng để rút bài hay thêm lá từ bộ bài lên tay: vô hiệu kích hoạt đó. Khi lá này rời sân: mỗi người rút 1 lá.",
+     "ops": [
+      "needs 1 tuner + 1-5 non-tuner theme Toang",
+      "quick",
+      "on activated {theirs, does search draw}",
+      "negate activation",
+      "limit copy 1",
+      "trigger on left this",
+      "draw {n 1, who both}"
+     ],
+     "role": "Lá vô hiệu đầu tiên của Toang nằm trên quái (hệ chỉ có 1 bẫy chặn phép); chỉ chặn tìm và rút bài nên không khoá cứng trận. Parasitic."
+    },
+    {
+     "id": "capybara",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Hội Anh Em",
+     "level": 7,
+     "atk": 2000,
+     "def": 2800,
+     "modular": false,
+     "route": "Tự gọi đặc biệt từ tay khi bạn điều khiển từ 2 quái Hội Anh Em ngửa; hệ có 17 quái cấp 3-4 và nhiều lá tự gọi nên rất dễ đạt.",
+     "joke": "Capybara ngâm suối nước nóng, mặt không cảm xúc; ngồi cạnh nó thì ai cũng bình an.",
+     "hook": "Quái Hội Anh Em khác của bạn không bị phá trong giao tranh. Trong End Phase của bạn: hồi 300 LP cho mỗi quái bạn điều khiển.",
+     "ops": [
+      "own_way if have{mine, at monster, theme Hội Anh Em, face up, min 2}",
+      "static give all{mine, at monster, theme Hội Anh Em, face up, other} no_destroy battle",
+      "trigger on phase end mine must",
+      "gain per 300 each{mine, at monster, face up}"
+     ],
+     "role": "Lá bảo vệ mà Hội Anh Em chưa có, giữ bầy quái nhỏ sống tới lúc lên Xyz hoặc Link. Parasitic."
+    },
+    {
+     "id": "cho-dui",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Hội Anh Em",
+     "level": 3,
+     "atk": 1000,
+     "def": 1500,
+     "modular": true,
+     "route": "Quái cấp 3 gọi thường; thường nằm trên tay để bỏ ra chặn đòn.",
+     "joke": "Chú chó có họ tên đầy đủ như người: Nguyễn Văn Dúi. Đã có tên có tuổi thì phải giữ nhà cho anh em.",
+     "hook": "(Nhanh, từ tay) Mỗi lượt 1 lần, khi quái đối thủ tuyên bố tấn công: bỏ lá này xuống mộ; vô hiệu đòn đánh đó. Nếu bạn điều khiển quái Hội Anh Em, rút 1 lá.",
+     "ops": [
+      "quick from hand",
+      "on attack_declared of{theirs}",
+      "cost discard this",
+      "negate attack",
+      "also",
+      "if have{mine, theme Hội Anh Em, face up} run draw 1",
+      "limit use 1"
+     ],
+     "role": "Lá chặn từ tay đầu tiên của Hội Anh Em. Phần chặn dùng được ở mọi bộ, phần rút bài chỉ dành cho hệ."
+    },
+    {
+     "id": "crab-rave",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Hội Anh Em",
+     "level": 3,
+     "atk": 1800,
+     "def": 0,
+     "modular": false,
+     "route": "Gọi Link bằng 2 hoặc 3 quái Hội Anh Em, ví dụ Apes Together Strong, Tẻn tẻn, Cheems đều tự gọi được. Mũi tên: trái, dưới, phải; đây là Link đầu tiên của hệ.",
+     "joke": "Cua nhảy tưng bừng mỗi khi có thứ gì đó 'đã ra đi': quái đối thủ càng rụng, vũ hội càng to.",
+     "hook": "Mỗi khi một quái của đối thủ rời sân: mọi quái của bạn tăng 300 công tới hết lượt. Lá này tăng 200 công cho mỗi quái trong mộ của đối thủ.",
+     "ops": [
+      "needs 2-3 of theme Hội Anh Em",
+      "arrows left bottom right",
+      "trigger on left of{theirs, at monster}",
+      "give all{mine, at monster, face up} atk 300 until turn_end",
+      "static give this atk per 200 each{theirs, at grave, class monster}"
+     ],
+     "role": "Lá thưởng cho lối đánh đông quái: dùng 3 quái nhỏ thay vì 2 quái cấp 4, khác hẳn dàn Xyz sẵn có. Parasitic."
+    },
+    {
+     "id": "dancing-baby",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 7,
+     "atk": 2400,
+     "def": 2000,
+     "modular": true,
+     "route": "Gọi thường bằng 2 hiến tế, hoặc để nó xuống mộ rồi tự gọi lại bằng cách loại bỏ 2 quái khác trong mộ của bạn. Bộ nào có mộ đầy quái đều dùng được.",
+     "joke": "Meme đầu tiên của Internet, dựng 3D từ năm 1996: tưởng đã chìm vào quên lãng, vài năm lại trồi lên nhảy tiếp.",
+     "hook": "Mỗi lượt 1 lần, nếu lá này ở trong mộ: loại bỏ 2 quái khác trong mộ của bạn; gọi đặc biệt lá này. Khi được gọi đặc biệt từ mộ: đổi thế mọi quái ngửa của đối thủ.",
+     "ops": [
+      "ignition from grave",
+      "cost banish pick{n 2, mine, at grave, class monster, other}",
+      "summon this",
+      "limit use 1",
+      "trigger on summoned this from grave",
+      "turn all{theirs, at monster, face up} to swap"
+     ],
+     "role": "Boss quay lại từ mộ cho các bộ không có bộ phụ (Liên Minh, Genshin, Naruto...). Modular."
+    },
+    {
+     "id": "dat-boi",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 7,
+     "atk": 1900,
+     "def": 1900,
+     "modular": true,
+     "route": "Synchro cấp 7 bằng đúng 1 Tuner + 1 quái không phải Tuner (xe chỉ có một bánh), ví dụ Tuner cấp 3 + quái cấp 4. F1, HoYoverse, Brainrot mỗi hệ có sẵn 1 Tuner đều lên được.",
+     "joke": "'Here come dat boi!' Ếch đạp xe một bánh lách qua mọi hàng thủ, tới nơi chỉ kịp nghe 'o shit waddup'.",
+     "hook": "Lá này đánh trực tiếp được. Mỗi lượt 1 lần, khi lá này gây sát thương giao tranh cho đối thủ: rút 1 lá.",
+     "ops": [
+      "needs 1 tuner + exactly 1 non-tuner",
+      "static give this direct",
+      "trigger on damaged theirs watch{this, why battle}",
+      "draw 1",
+      "limit use 1"
+     ],
+     "role": "Synchro dùng chung cho các hệ chỉ có 1 Tuner và chưa có bộ phụ. Modular; công thấp để không lấn boss của từng hệ."
+    },
+    {
+     "id": "distracted-boyfriend",
+     "type": "trap",
+     "tier": "-",
+     "theme": "Lật Kèo",
+     "modular": true,
+     "route": "Bẫy thường: úp rồi kích hoạt, hoặc kích hoạt thẳng từ tay khi bạn không điều khiển quái nào, đúng lối chơi của Lật Kèo.",
+     "joke": "Đang đi với chủ mà ngoái nhìn bên kia: quái của đối thủ mất tập trung, bỏ sang phe bạn một lúc.",
+     "hook": "Chọn 1 quái ngửa của đối thủ: chiếm quyền điều khiển nó tới End Phase. Nếu bạn không điều khiển quái nào, kích hoạt được lá này từ tay.",
+     "ops": [
+      "activate",
+      "target {theirs, at monster, face up}",
+      "control target until end_phase",
+      "second activate block from hand if none{mine, at monster}"
+     ],
+     "role": "Lá loại bài tạm thời cho Lật Kèo: cướp quái đang đánh hoặc mượn làm nguyên liệu. Dùng được ở bộ khác nhưng điều khoản từ tay chỉ hợp bộ ít quái. Lá người thật: chỉ diễn lại cái ngoái nhìn."
+    },
+    {
+     "id": "do-mixi",
+     "type": "link",
+     "tier": "sieu boss",
+     "theme": "Bộ Tộc Mixi",
+     "level": 4,
+     "atk": 3000,
+     "def": 0,
+     "modular": false,
+     "route": "Gọi Link bằng 2 tới 4 quái Bộ Tộc Mixi, ví dụ Buổi Live 24 Giờ (Link-3) + 1 quái, hoặc Hí Anh Em, Hẹn Mai Live (Link-2) + 2 quái. Mũi tên: trái, phải, dưới trái, dưới phải.",
+     "joke": "Tộc trưởng lên sóng: anh em trong tộc kéo về đông đủ, còn ai nói leo thì 'tưởng thế là kinh à'.",
+     "hook": "Mỗi lượt 1 lần, khi được gọi Link: chọn 1 quái Bộ Tộc Mixi có công từ 1800 trở xuống trong mộ của bạn, gọi đặc biệt nó. (Nhanh) Mỗi lượt 1 lần, khi đối thủ kích hoạt lá hoặc hiệu ứng: bỏ 1 lá trên tay xuống mộ; vô hiệu kích hoạt đó.",
+     "ops": [
+      "needs 2-4 of theme Bộ Tộc Mixi",
+      "arrows left right bottom_left bottom_right",
+      "trigger on summoned this how link",
+      "target {mine, at grave, class monster, theme Bộ Tộc Mixi, atk 0-1800}",
+      "summon target",
+      "limit use 1",
+      "quick",
+      "on activated {theirs}",
+      "cost discard pick{mine, at hand}",
+      "negate activation",
+      "limit copy 1"
+     ],
+     "role": "Đỉnh của Bộ Tộc Mixi (hệ mới có Link-3 2500 công và 2 lệnh vô hiệu), biến lợi thế rút bài của hệ thành phí vô hiệu. Parasitic, siêu boss. Lá người thật: tôn vinh vai tộc trưởng."
+    },
+    {
+     "id": "doge",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Hội Anh Em",
+     "level": 4,
+     "atk": 2400,
+     "def": 2000,
+     "modular": false,
+     "route": "Xyz hạng 4 bằng 2 quái cấp 4, ví dụ Swole Doge + Anh em ơi; hệ có 11 quái cấp 4.",
+     "joke": "Doge nhìn nghiêng và nghĩ bằng chữ Comic Sans: 'such draw, much attack, very heal, wow'.",
+     "hook": "Mỗi lượt 1 lần, tháo 1 nguyên liệu, chọn một: rút 1 lá; hoặc mọi quái Hội Anh Em của bạn tăng 400 công tới hết lượt; hoặc hồi 1000 LP.",
+     "ops": [
+      "needs 2 of level 4",
+      "ignition",
+      "cost detach 1",
+      "choose [[draw 1],[give all{mine, at monster, theme Hội Anh Em, face up} atk 400 until turn_end],[gain 1000]]",
+      "limit copy 1"
+     ],
+     "role": "Xyz đầu tiên của hệ có dùng nguyên liệu: một lá đa năng thay cho các Xyz chỉ cộng chỉ số. Nửa parasitic: lựa chọn tăng công chỉ dành cho Hội Anh Em."
+    },
+    {
+     "id": "dr-livesey",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Hội Anh Em",
+     "level": 7,
+     "atk": 2600,
+     "def": 1800,
+     "modular": true,
+     "route": "Tự gọi đặc biệt từ tay khi bạn điều khiển quái Xyz, ví dụ đi cạnh Đi Bão AFF Cup 2018 hay Doge. Bộ Xyz nào cũng dùng được.",
+     "joke": "Bác sĩ Livesey sải bước cùng hai người bạn, cười ha hả; bẫy gì trên đường cũng không làm ông chậm lại.",
+     "hook": "Khi lá này tuyên bố tấn công: đối thủ không được kích hoạt lá bẫy tới hết bước sát thương. Lá này xuyên thủ.",
+     "ops": [
+      "own_way if have{mine, at monster, types xyz, face up}",
+      "trigger on attack_declared this",
+      "lock {who theirs, no activate{class trap, at support}, until damage_end}",
+      "static give this pierce"
+     ],
+     "role": "Quái đánh xuyên bẫy cho các bộ Xyz; Hội Anh Em vốn không có cách vượt hàng sau. Modular trong nhóm bộ Xyz."
+    },
+    {
+     "id": "drake-hotline",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Cà Khịa",
+     "modular": true,
+     "route": "Phép nhanh, cần mỗi bên có 1 quái ngửa.",
+     "joke": "Drake xua tay chê bên này, gật gù khen bên kia.",
+     "hook": "Chọn 1 quái ngửa của bạn và 1 quái ngửa của đối thủ: tới hết lượt, quái của bạn tăng 700 công, quái của đối thủ giảm 700 công.",
+     "ops": [
+      "activate",
+      "target {mine, at monster, face up}",
+      "second {theirs, at monster, face up}",
+      "give target atk 700 until turn_end",
+      "and",
+      "give second atk -700 until turn_end"
+     ],
+     "role": "Lá lật giao tranh 1400 điểm cho Cà Khịa, giúp quái nhỏ của hệ thắng trận để các lá đốt máu theo sau. Modular. Lá người thật: chỉ dùng hai cử chỉ chê và khen."
+    },
+    {
+     "id": "dramatic-chipmunk",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Lật Kèo",
+     "level": 7,
+     "atk": 2400,
+     "def": 2600,
+     "modular": true,
+     "route": "Tự gọi đặc biệt từ tay khi LP của bạn thấp hơn đối thủ; cũng gọi thường được bằng 2 hiến tế.",
+     "joke": "Sóc đang quay lưng bỗng ngoái phắt lại, nhạc dồn 'tèn tén ten': cục diện đảo chiều trong 5 giây.",
+     "hook": "Mỗi lượt 1 lần: úp lá này xuống. Lật: tới hết lượt, mọi quái ngửa của đối thủ bị đổi công với thủ.",
+     "ops": [
+      "own_way if lp_behind",
+      "ignition",
+      "turn this to down",
+      "limit copy 1",
+      "kind flip",
+      "give all{theirs, at monster, face up} swapped until turn_end"
+     ],
+     "role": "Boss thân chính và vòng úp-lật đầu tiên của kho, đúng chữ 'lật' của Lật Kèo. Modular: bộ nào đang bị dẫn điểm cũng gọi được."
+    },
+    {
+     "id": "expanding-brain",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Sinh Viên",
+     "modular": true,
+     "route": "Phép nhanh, dùng lên 1 quái ngửa của bạn ngay trước khi gọi Synchro hoặc Xyz.",
+     "joke": "Não càng sáng thì ý tưởng càng lạ: mỗi nấc khai sáng là một cấp mới.",
+     "hook": "Chọn 1 quái ngửa của bạn, chọn một: tới hết lượt nó tăng 1 cấp và 300 công; hoặc tăng 2 cấp và 600 công; hoặc tăng 3 cấp và 900 công.",
+     "ops": [
+      "activate",
+      "target {mine, at monster, face up}",
+      "choose [[give target level 1 + atk 300],[give target level 2 + atk 600],[give target level 3 + atk 900]]",
+      "until turn_end"
+     ],
+     "role": "Lá chỉnh cấp đầu tiên của kho: giúp Sinh Viên (toàn quái cấp 1-4) lên Xyz hạng 4 và giúp mọi bộ Synchro ra đúng cấp. Modular."
+    },
+    {
+     "id": "flappy-bird",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 4,
+     "atk": 2000,
+     "def": 1000,
+     "modular": false,
+     "route": "Xyz hạng 4 bằng 2 quái Toang cấp 4, ví dụ Tôi ổn :) + Chết chùm (cả hai tự gọi được). Đây là Xyz đầu tiên của Toang, không cần Tuner.",
+     "joke": "Chạm một cái là bay, chạm lệch một li là đâm ống; tức mấy cũng bấm chơi lại.",
+     "hook": "Khi lá này tuyên bố tấn công: tung đồng xu, ngửa thì nó tăng 1000 công tới hết lượt, sấp thì phá lá này. Mỗi lượt 1 lần, khi lá này bị phá: tới End Phase, gọi đặc biệt nó từ mộ.",
+     "ops": [
+      "needs 2 of level 4 theme Toang",
+      "trigger on attack_declared this must",
+      "coin heads[give this atk 1000 until turn_end] tails[destroy this]",
+      "trigger on destroyed this",
+      "later at end run[summon this]",
+      "limit use 1"
+     ],
+     "role": "Thân lì quay lại mỗi lượt cho Toang và lối lên boss bằng 2 quái cấp 4 khi tay không có Tuner. Parasitic."
+    },
+    {
+     "id": "futurama-fry",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Ai Hỏi",
+     "level": 4,
+     "atk": 2300,
+     "def": 2000,
+     "modular": false,
+     "route": "Xyz hạng 4 bằng 2 quái Ai Hỏi cấp 4; hệ có 11 quái cấp 4 (Unsettled Tom, Cạn lời tự gọi được) mà chưa có Xyz nào.",
+     "joke": "Fry nheo mắt: 'Không chắc đó là bẫy, hay chỉ là lá úp cho có.'",
+     "hook": "Mỗi lượt 1 lần, tháo 1 nguyên liệu: lật xem mọi lá úp ở vùng phép bẫy của đối thủ, sau đó phá 1 lá bẫy ở đó. Nếu đối thủ không có lá úp nào ở vùng phép bẫy, lá này tăng 500 công.",
+     "ops": [
+      "needs 2 of level 4 theme Ai Hỏi",
+      "ignition",
+      "cost detach 1",
+      "reveal all{theirs, at support, face down}",
+      "then",
+      "destroy pick{theirs, at support, class trap}",
+      "limit copy 1",
+      "static if none{theirs, at support, face down} give this atk 500"
+     ],
+     "role": "Lá soi và phá hàng sau cho Ai Hỏi, hệ hiện chỉ có 1 lệnh phá. Parasitic."
+    },
+    {
+     "id": "gangnam-style",
+     "type": "synchro",
+     "tier": "sieu boss",
+     "theme": "Lướt Reels",
+     "level": 10,
+     "atk": 3200,
+     "def": 2800,
+     "modular": false,
+     "route": "Synchro cấp 10: 1 Tuner + quái Lướt Reels không phải Tuner, ví dụ Never Gonna Give You Up (cấp 2) + 2 quái cấp 4 của hệ.",
+     "joke": "Video đầu tiên chạm mốc một tỷ lượt xem: nhạc nổi lên là cả sân nhảy điệu ngựa phi.",
+     "hook": "Mỗi lượt 1 lần, khi được gọi Synchro: gọi đặc biệt tối đa 2 quái Lướt Reels cấp 4 trở xuống từ mộ của bạn ở thế thủ. Quái Lướt Reels của bạn xuyên thủ.",
+     "ops": [
+      "needs 1 tuner + 1-5 non-tuner theme Lướt Reels",
+      "trigger on summoned this how synchro",
+      "summon pick{n 2, up_to, mine, at grave, class monster, theme Lướt Reels, level 1-4} pose defense",
+      "limit use 1",
+      "static give all{mine, at monster, theme Lướt Reels, face up} pierce"
+     ],
+     "role": "Đỉnh Synchro của Lướt Reels: kéo nguyên liệu về để lên tiếp, xuyên thủ hợp lối đốt máu của hệ. Parasitic, siêu boss. Lá người thật: tôn vinh điệu nhảy."
+    },
+    {
+     "id": "ghen-co-vy",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 4,
+     "atk": 2200,
+     "def": 2400,
+     "modular": false,
+     "route": "Xyz hạng 4 bằng 2 quái Lướt Reels cấp 4; hệ có 4 lá, ví dụ Nhà Ráng Tạo Nội Dung + GigaChad (Reels).",
+     "joke": "Vũ điệu rửa tay: sạch khuẩn thì hiệu ứng nào cũng không lây được, còn tụ tập đông quá thì mời về.",
+     "hook": "(Nhanh) Mỗi lượt 1 lần, tháo 1 nguyên liệu: tới hết lượt, quái của bạn không bị hiệu ứng phá. Khi được gọi Xyz, nếu đối thủ điều khiển nhiều quái hơn bạn: chọn 1 quái ngửa của đối thủ, trả nó lên tay.",
+     "ops": [
+      "needs 2 of level 4 theme Lướt Reels",
+      "quick",
+      "cost detach 1",
+      "give all{mine, at monster, face up} no_destroy effect until turn_end",
+      "limit copy 1",
+      "trigger on summoned this how xyz",
+      "if compare{more theirs monster, than mine monster}",
+      "target {theirs, at monster, face up}",
+      "to_hand target"
+     ],
+     "role": "Lá bảo vệ và lá trả bài đầu tiên của Lướt Reels (hệ chưa có lệnh phá, trả hay loại bỏ nào), đi đường Xyz thay vì Synchro. Parasitic. Lá người thật: đúng thông điệp phòng dịch của bài hát."
+    },
+    {
+     "id": "gopi",
+     "type": "trap",
+     "tier": "-",
+     "theme": "Cà Khịa",
+     "modular": true,
+     "route": "Bẫy thường, úp trước một lượt; mạnh nhất khi mở ngay đầu lượt đối thủ.",
+     "joke": "Một câu 'Im lặng đi Gopi' là cả nhà hết dám lên tiếng.",
+     "hook": "Tới hết lượt này, đối thủ không được kích hoạt hiệu ứng của quái trên sân. Nếu bạn điều khiển quái Cà Khịa, gây 300 sát thương.",
+     "ops": [
+      "activate",
+      "lock {who theirs, no activate{class monster, at monster}, until turn_end}",
+      "also",
+      "if have{mine, theme Cà Khịa, face up} run damage 300"
+     ],
+     "role": "Lá khoá miệng một lượt cho các bộ thiếu lệnh vô hiệu, không cần bắt đúng thời điểm. Modular, có thưởng nhỏ cho Cà Khịa. Lá người thật: chỉ mượn câu thoại, không giễu diễn viên."
+    },
+    {
+     "id": "grus-plan",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Cà Khịa",
+     "modular": false,
+     "route": "Phép thường; nguyên liệu lấy từ tay hoặc sân của bạn.",
+     "joke": "Kế hoạch của Gru: bước 1 gom nguyên liệu, bước 2 dung hợp, bước 3 tự lãnh hậu quả... khoan, sao lại có bước 3?",
+     "hook": "Gọi Fusion 1 quái Cà Khịa bằng nguyên liệu trên tay hoặc sân của bạn, nếu làm được thì rút 1 lá. Tới End Phase, bạn nhận 800 sát thương.",
+     "ops": [
+      "activate",
+      "fuse {of theme Cà Khịa, with {mine, at hand monster}}",
+      "if_so",
+      "draw 1",
+      "also",
+      "later at end run[damage {n 800, who mine}]"
+     ],
+     "role": "Phép dung hợp riêng đầu tiên của Cà Khịa (7 quái Fusion mà phải mượn Điệu Nhảy Hợp Thể), bù lá bằng máu. Parasitic."
+    },
+    {
+     "id": "inhaling-seagull",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Cà Khịa",
+     "level": 3,
+     "atk": 1200,
+     "def": 800,
+     "modular": true,
+     "route": "Quái cấp 3 gọi thường; cũng là nguyên liệu Fusion tiện tay của hệ.",
+     "joke": "Hải âu hít một hơi, hít thêm hơi nữa, rồi mới hét thẳng vào mặt.",
+     "hook": "Mỗi lượt 1 lần, khi lá này được gọi: tới End Phase, gây 800 sát thương cho đối thủ.",
+     "ops": [
+      "trigger on summoned this",
+      "later at end run[damage 800]",
+      "limit use 1"
+     ],
+     "role": "Quái nhỏ đốt máu trễ cho Cà Khịa: sát thương vẫn tới dù nó đã thành nguyên liệu. Modular."
+    },
+    {
+     "id": "instagram-egg",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Lướt Reels",
+     "level": 1,
+     "atk": 0,
+     "def": 2000,
+     "modular": true,
+     "route": "Quái cấp 1 gọi thường hoặc úp; là quái không phải Tuner cấp 1 đầu tiên của Lướt Reels để gọi Synchro đúng cấp.",
+     "joke": "Chỉ là một quả trứng, không làm gì cả, vậy mà phá kỷ lục lượt thích của cả thế giới.",
+     "hook": "Lá này thoát lần bị phá trong giao tranh đầu tiên mỗi lượt. Mỗi lượt 1 lần, khi lá này được dùng làm nguyên liệu Synchro: hồi 1000 LP.",
+     "ops": [
+      "static give this shield battle",
+      "trigger on used this why material how synchro",
+      "gain 1000",
+      "limit use 1"
+     ],
+     "role": "Thân chặn kiêm nguyên liệu lẻ cấp cho Synchro; Lướt Reels chỉ có 6 quái không phải Tuner. Modular."
+    },
+    {
+     "id": "is-this-a-pigeon",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Ai Hỏi",
+     "modular": true,
+     "route": "Phép nhanh, mỗi lượt chỉ kích hoạt 1 lá.",
+     "joke": "Chỉ vào con bướm rồi hỏi 'Đây là bồ câu à?': nhìn quái có hiệu ứng mà cứ tưởng quái thường.",
+     "hook": "Chọn 1 quái có hiệu ứng ngửa của đối thủ: nó bị vô hiệu hiệu ứng tới hết lượt. Nếu bạn điều khiển quái Ai Hỏi, rút 1 lá.",
+     "ops": [
+      "activate",
+      "target {theirs, at monster, face up, effect true}",
+      "give target negated until turn_end",
+      "also",
+      "if have{mine, theme Ai Hỏi, face up} run draw 1",
+      "limit activate 1"
+     ],
+     "role": "Lá tắt hiệu ứng của quái đã nằm trên sân, bù cho dàn bẫy phản đòn của Ai Hỏi vốn chỉ chặn lúc kích hoạt. Modular, có thưởng rút bài cho hệ."
+    },
+    {
+     "id": "john-cena",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Murica",
+     "level": 7,
+     "atk": 2600,
+     "def": 2200,
+     "modular": false,
+     "route": "Vào sân từ tay khi quái đối thủ tuyên bố tấn công lúc bạn không điều khiển quái nào và mộ bạn có quái Murica. Cũng gọi thường được bằng 2 hiến tế.",
+     "joke": "Trận đấu đang yên thì kèn nổi lên: 'And his name is John Cena!' Vào sân rồi thì 'You can't see me': không ai thấy anh để mà nhắm.",
+     "hook": "(Từ tay) Mỗi lượt 1 lần, khi quái đối thủ tuyên bố tấn công, nếu bạn không điều khiển quái nào và mộ bạn có quái Murica: vô hiệu đòn đánh đó, nếu làm được thì gọi đặc biệt lá này. Lá này không bị chọn để đánh và không bị đối thủ chọn làm mục tiêu.",
+     "ops": [
+      "trigger from hand",
+      "on attack_declared of{theirs}",
+      "if none{mine, at monster} + have{mine, at grave, class monster, theme Murica}",
+      "negate attack",
+      "if_so",
+      "summon this",
+      "limit use 1",
+      "static give this hidden + untargetable"
+     ],
+     "role": "Boss thân chính đầu tiên trên cấp 5 của Murica và lá cứu nguy khi sân trống. Parasitic; vì không bị chọn để đánh nên nó không chắn được đòn đánh trực tiếp, đó là điểm yếu có chủ ý. Lá người thật: diễn đúng hai câu cửa miệng."
+    },
+    {
+     "id": "keyboard-cat",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 8,
+     "atk": 2600,
+     "def": 2200,
+     "modular": false,
+     "route": "Synchro cấp 8: 1 Tuner + quái Mèo Meme không phải Tuner, ví dụ Mèo Thỉnh Kinh (Tuner cấp 3) + Hoàng Thượng Ngủ Trưa (cấp 5), hoặc Mèo Hoàng Hậu Quảng Trị (Tuner cấp 5) + 1 mèo cấp 3.",
+     "joke": "Ai diễn hỏng trên sân khấu thì Mèo Đánh Đàn dạo một khúc tiễn người đó vào cánh gà.",
+     "hook": "(Nhanh) Mỗi lượt 1 lần, khi đối thủ kích hoạt hiệu ứng quái: vô hiệu kích hoạt đó, nếu làm được thì xáo quái đó vào bộ bài.",
+     "ops": [
+      "needs 1 tuner + 1-5 non-tuner theme Mèo Meme",
+      "quick",
+      "on activated {theirs, class monster}",
+      "negate activation",
+      "if_so",
+      "to_deck answered",
+      "limit copy 1"
+     ],
+     "role": "Lá vô hiệu kích hoạt đầu tiên của Mèo Meme (hệ có 6 Synchro nhưng chỉ chặn được đòn đánh). Parasitic."
+    },
+    {
+     "id": "kirby-eating",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 4,
+     "atk": 1800,
+     "def": 2000,
+     "modular": true,
+     "route": "Xyz hạng 4 bằng 2 quái cấp 4 bất kỳ; cấp 4 là cấp đông nhất kho (176 lá) nên bộ nào cũng lên được.",
+     "joke": "Kirby há miệng hút sạch thứ trước mặt rồi mượn luôn sức của nó.",
+     "hook": "Mỗi lượt 1 lần, tháo 1 nguyên liệu: chọn 1 quái ngửa có công từ 2000 trở xuống của đối thủ, gắn nó làm nguyên liệu của lá này; nếu làm được thì lá này tăng công bằng nửa công của quái đó tới hết lượt.",
+     "ops": [
+      "needs 2 of level 4",
+      "ignition",
+      "cost detach 1",
+      "target {theirs, at monster, face up, atk 0-2000}",
+      "attach target",
+      "if_so",
+      "give this atk {atk_of target, half} until turn_end",
+      "limit copy 1"
+     ],
+     "role": "Lá loại bài không phá cho các bộ chưa có bộ phụ; chỉ nuốt được quái vừa và nhỏ. Modular."
+    },
+    {
+     "id": "labubu",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Đấu Đồ",
+     "level": 7,
+     "atk": 2400,
+     "def": 2000,
+     "modular": false,
+     "route": "Tự gọi đặc biệt từ tay bằng cách loại bỏ 2 lá Đấu Đồ trong mộ của bạn; hệ toàn phép bẫy nên mộ đầy rất nhanh.",
+     "joke": "Mở hộp mù Labubu: lúc trúng đúng con mình muốn, lúc ra con gì cũng phải nhận.",
+     "hook": "Mỗi lượt 1 lần, khi lá này được gọi: tung đồng xu, ngửa thì thêm 1 lá Đấu Đồ tuỳ chọn từ bộ bài lên tay, sấp thì thêm ngẫu nhiên 1 lá Đấu Đồ từ bộ bài lên tay.",
+     "ops": [
+      "own_way cost banish pick{n 2, mine, at grave, theme Đấu Đồ}",
+      "trigger on summoned this",
+      "coin heads[to_hand pick{mine, at deck, theme Đấu Đồ}] tails[to_hand pick{random, mine, at deck, theme Đấu Đồ}]",
+      "limit use 1"
+     ],
+     "role": "Quái bộ bài chính đầu tiên của Đấu Đồ (hệ hiện 0 quái chính): có thân trên sân để bật mọi dòng 'nếu bạn điều khiển lá Đấu Đồ', kèm tìm bài. Parasitic."
+    },
+    {
+     "id": "leeroy-jenkins",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Streamer",
+     "level": 4,
+     "atk": 2400,
+     "def": 1000,
+     "modular": false,
+     "route": "Xyz hạng 4 bằng 2 quái Streamer cấp 4; hệ có 6 lá, Lee Sin Solo Tryndamere và Pelu — Nhà Tiên Tri tự gọi được. Đây là Xyz đầu tiên của hệ.",
+     "joke": "Cả đội đang bàn chiến thuật thì anh hét 'LEEEROY JENKINS!' rồi lao vào một mình. Thua cũng không sao: 'ít ra tôi còn có gà'.",
+     "hook": "Khi được gọi Xyz: lá này tăng 1000 công tới hết lượt, các quái khác của bạn không tấn công được trong lượt đó. Khi lá này bị phá: hồi 1000 LP.",
+     "ops": [
+      "needs 2 of level 4 theme Streamer",
+      "trigger on summoned this how xyz must",
+      "give this atk 1000 until turn_end",
+      "and",
+      "give all{mine, at monster, face up, other} no_attack until turn_end",
+      "trigger on destroyed this",
+      "gain 1000"
+     ],
+     "role": "Boss thứ hai cho Streamer (hệ chỉ có 1 Fusion cấp 7), lên bằng 2 quái cấp 4 không cần phép dung hợp. Parasitic."
+    },
+    {
+     "id": "left-exit",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Lật Kèo",
+     "level": 3,
+     "atk": 1000,
+     "def": 1000,
+     "modular": false,
+     "route": "Quái cấp 3 gọi thường hoặc úp, để chờ bị đánh.",
+     "joke": "Đang chạy thẳng thì bẻ lái gấp vào lối ra: đòn đánh nhắm vào nó bỗng gặp một quái khác.",
+     "hook": "Mỗi lượt 1 lần, khi lá này bị chọn để đánh: trả lá này lên tay, nếu làm được thì gọi đặc biệt 1 quái Lật Kèo khác từ tay.",
+     "ops": [
+      "trigger on aimed this",
+      "to_hand this",
+      "if_so",
+      "summon pick{mine, at hand, class monster, theme Lật Kèo, except this card's code}",
+      "limit use 1"
+     ],
+     "role": "Quái chính mới cho Lật Kèo và đường đưa hai boss Kẻ Giả Mạo, Sóc Kịch Tính ra sân ngay trong lượt đối thủ. Parasitic."
+    },
+    {
+     "id": "math-lady",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Sinh Viên",
+     "level": 3,
+     "atk": 2300,
+     "def": 0,
+     "modular": false,
+     "route": "Gọi Link bằng 2 hoặc 3 quái Sinh Viên; hệ có 15 quái cấp 1-4, nhiều lá tự gọi được (Tân Sinh Viên, Sì Trét, Học Đến Khi Tan Đá). Mũi tên: dưới trái, dưới, dưới phải.",
+     "joke": "Công thức bay quanh đầu, quý cô nhẩm một hồi rồi chuyển vế: bên kia mất bao nhiêu, bên này được bấy nhiêu.",
+     "hook": "Mỗi lượt 1 lần: chọn 1 quái ngửa của đối thủ và 1 quái ngửa của bạn; tới hết lượt, quái của bạn tăng công bằng nửa công của quái kia, rồi quái kia bị giảm nửa công.",
+     "ops": [
+      "needs 2-3 of theme Sinh Viên",
+      "arrows bottom_left bottom bottom_right",
+      "ignition",
+      "target {theirs, at monster, face up}",
+      "second {mine, at monster, face up}",
+      "give second atk {atk_of target, half} until turn_end",
+      "and",
+      "give target atk_halved until turn_end",
+      "limit copy 1"
+     ],
+     "role": "Boss đầu tiên của Sinh Viên (bộ phụ của hệ cao nhất mới 1950 công), dùng chính bầy quái nhỏ làm nguyên liệu. Parasitic. Lá người thật: diễn cảnh tính nhẩm, không giễu diễn viên."
+    },
+    {
+     "id": "meo-hoang-hau",
+     "type": "effect",
+     "tier": "lon",
+     "theme": "Mèo Meme",
+     "level": 5,
+     "atk": 1800,
+     "def": 2000,
+     "modular": false,
+     "route": "Tự gọi đặc biệt từ tay khi bạn điều khiển quái Synchro Mèo Meme (ví dụ Hoàng Thượng), hoặc gọi thường bằng 1 hiến tế. Lá này là Tuner cấp 5.",
+     "joke": "Linh vật mèo Quảng Trị đẹp tới mức được gọi là hoa hậu; vào triều thì làm Hoàng Hậu, đứng cạnh Hoàng Thượng.",
+     "hook": "Lá này là Tuner. Khi lá này được dùng làm nguyên liệu Synchro: quái vừa gọi không bị hiệu ứng phá.",
+     "ops": [
+      "tuner true",
+      "own_way if have{mine, at monster, theme Mèo Meme, types synchro, face up}",
+      "trigger on used this why material how synchro",
+      "give partner no_destroy effect until forever"
+     ],
+     "role": "Tuner cấp cao đầu tiên của Mèo Meme: nối Hoàng Thượng (cấp 6) lên Synchro cấp 8-9 và cho boss lớp giáp chống phá. Parasitic."
+    },
+    {
+     "id": "meo-ten-cho",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Mèo Meme",
+     "level": 3,
+     "atk": 1200,
+     "def": 1000,
+     "modular": true,
+     "route": "Tự nhảy ra từ tay khi đối thủ gọi thường; không thì gọi thường như quái cấp 3.",
+     "joke": "Bên kia vừa gọi một con, bên này một chú mèo tên Chó lon ton chạy ra: gọi 'Chó ơi' mà ra mèo.",
+     "hook": "(Từ tay) Mỗi lượt 1 lần, khi đối thủ gọi thường 1 quái: gọi đặc biệt lá này ở thế thủ.",
+     "ops": [
+      "trigger from hand",
+      "on summoned of{theirs} how normal tribute",
+      "summon this pose defense",
+      "limit use 1"
+     ],
+     "role": "Thân miễn phí trong lượt đối thủ, để sang lượt mình có sẵn nguyên liệu Synchro, Link, Xyz cho 3 boss mèo mới. Modular."
+    },
+    {
+     "id": "moo-deng",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 7,
+     "atk": 2300,
+     "def": 2500,
+     "modular": true,
+     "route": "Tự gọi đặc biệt từ tay bằng cách trả 1 quái ngửa bạn điều khiển lên tay; quái được trả về gọi lại để dùng hiệu ứng 'khi được gọi' lần nữa.",
+     "joke": "Bé hà mã Moo Deng trơn như quả bóng nước: chạm vào là nó há miệng táp rồi nảy đi, kẻ chọc phải lùi về.",
+     "hook": "Mỗi lượt 1 lần, khi lá này bị chọn để đánh: trả quái tấn công lên tay.",
+     "ops": [
+      "own_way cost to_hand pick{mine, at monster, face up}",
+      "trigger on aimed this",
+      "to_hand partner",
+      "limit copy 1"
+     ],
+     "role": "Boss kiêm động cơ: trả quái nhỏ về tay để dùng lại hiệu ứng khi gọi (kho có 302 hiệu ứng loại này), đồng thời là lá trả bài cho Lướt Reels. Modular."
+    },
+    {
+     "id": "nailong",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Đấu Đồ",
+     "level": 7,
+     "atk": 2500,
+     "def": 2200,
+     "modular": false,
+     "route": "Tự gọi đặc biệt từ tay khi bạn điều khiển lá phép bẫy Đấu Đồ ngửa, ví dụ sân Nào, Cùng Làm Tổn Thương Nhau! (DD11) hoặc Nội Quyển (DD20).",
+     "joke": "Rồng sữa Nailong mặt ngơ ngơ, ngày nào cũng bị đem ra đấu ảnh; ảnh nào dùng rồi nó cũng lôi lại dùng tiếp.",
+     "hook": "Mỗi lượt 1 lần: chọn 1 lá phép hoặc bẫy Đấu Đồ trong mộ của bạn, thêm nó lên tay.",
+     "ops": [
+      "own_way if have{mine, at support ground, theme Đấu Đồ, face up}",
+      "ignition",
+      "target {mine, at grave, theme Đấu Đồ, types spell quick continuous equip field rite trap lasting counter}",
+      "to_hand target",
+      "limit copy 1"
+     ],
+     "role": "Quái chính thứ hai của Đấu Đồ và cách quay lại đầu tiên của hệ: tái dùng phép bẫy mỗi lượt. Parasitic; giằng co với Labubu vì cả hai cùng cần mộ."
+    },
+    {
+     "id": "nguoi-xanh",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 7,
+     "atk": 2500,
+     "def": 2000,
+     "modular": true,
+     "route": "Tự gọi đặc biệt từ tay bằng cách loại bỏ 3 lá phép trong mộ của bạn; dành cho bộ nhiều phép ít quái (Vocaloid, VTuber, Ngọt, CS, Bóng Đá Việt).",
+     "joke": "Xem được ba video là tới quảng cáo: người xanh nhảy ra lắc lư, không có nút bỏ qua.",
+     "hook": "(Nhanh) Mỗi lượt 1 lần: chọn 1 quái ngửa của đối thủ; tới hết lượt nó bị vô hiệu hiệu ứng và không tấn công được. Đối thủ không đáp lại được hiệu ứng này.",
+     "ops": [
+      "own_way cost banish pick{n 3, mine, at grave, class spell}",
+      "quick",
+      "target {theirs, at monster, face up}",
+      "give target negated + no_attack until turn_end",
+      "limit copy 1",
+      "no_reply true"
+     ],
+     "role": "Boss cho các bộ nặng phép vốn không có quái lớn. Modular theo điều kiện mộ, không theo hệ."
+    },
+    {
+     "id": "nihilist-penguin",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2300,
+     "def": 2000,
+     "modular": true,
+     "route": "Tự gọi đặc biệt từ tay khi đối thủ điều khiển nhiều quái hơn bạn, đúng thế bị dẫn mà Toang hay gặp.",
+     "joke": "Cả đàn ra biển kiếm ăn, riêng một con quay lưng lầm lũi đi về phía núi và không bao giờ trở lại.",
+     "hook": "Mỗi lượt 1 lần: loại bỏ lá này; chọn 1 lá trên sân của đối thủ, loại bỏ nó.",
+     "ops": [
+      "own_way if compare{more theirs monster, than mine monster}",
+      "ignition",
+      "cost banish this",
+      "target {theirs, at monster support ground}",
+      "banish target",
+      "limit copy 1"
+     ],
+     "role": "Lá đổi một lấy một bằng loại bỏ, thứ Toang chỉ có ở 1 phép. Modular: bộ nào đang bị dẫn quái cũng gọi được."
+    },
+    {
+     "id": "offline-dino",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2400,
+     "def": 2000,
+     "modular": true,
+     "route": "Tự gọi đặc biệt từ tay khi trên tay bạn không còn lá nào khác: hết bài cũng như mất mạng, và khủng long hiện ra.",
+     "joke": "Mất mạng thì chỉ còn chú khủng long của Chrome: nhảy qua xương rồng, chạy càng lâu điểm càng cao.",
+     "hook": "Lá này thoát lần bị phá đầu tiên mỗi lượt. Trong Standby Phase của bạn: lá này tăng 200 công.",
+     "ops": [
+      "own_way if none{mine, at hand, other}",
+      "static give this shield any",
+      "trigger on phase standby mine must",
+      "give this atk 200 until forever"
+     ],
+     "role": "Lá gượng dậy khi cạn tay cho Toang và mọi bộ xả bài nhanh. Modular."
+    },
+    {
+     "id": "pedro-raccoon",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 7,
+     "atk": 2500,
+     "def": 2000,
+     "modular": false,
+     "route": "Synchro cấp 7: 1 Tuner + quái Lướt Reels không phải Tuner, ví dụ Tuner cấp 3 của hệ (RL2) + 1 quái cấp 4 của hệ.",
+     "joke": "Pedro, Pedro, Pedro, Pe: gấu mèo xoay tít, thứ gì đứng gần cũng bị cuốn văng về chồng bài.",
+     "hook": "Mỗi lượt 1 lần, khi được gọi Synchro: chọn 1 lá trên sân của đối thủ, xáo nó vào bộ bài.",
+     "ops": [
+      "needs 1 tuner + 1-5 non-tuner theme Lướt Reels",
+      "trigger on summoned this how synchro",
+      "target {theirs, at monster support ground}",
+      "to_deck target",
+      "limit use 1"
+     ],
+     "role": "Lá loại bài chính của Lướt Reels, hệ hiện không có lệnh phá, trả hay loại bỏ nào. Parasitic."
+    },
+    {
+     "id": "popcat",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 3,
+     "atk": 2000,
+     "def": 0,
+     "modular": false,
+     "route": "Gọi Link bằng 2 hoặc 3 quái Mèo Meme, ví dụ Happy Happy Happy, Mèo Lịch Sự, Mèo Chất Lỏng đều tự gọi được. Mũi tên: trái, dưới, phải; đây là Link đầu tiên của hệ.",
+     "joke": "Mỗi cú bấm là một tiếng 'pop': Popcat há miệng, một lá bên kia biến mất.",
+     "hook": "Khi được gọi Link: đặt 3 dấu Pop lên lá này. Mỗi lượt 1 lần, gỡ 1 dấu Pop khỏi lá này: chọn 1 lá ngửa trên sân của đối thủ, phá nó.",
+     "ops": [
+      "needs 2-3 of theme Mèo Meme",
+      "arrows left bottom right",
+      "trigger on summoned this how link",
+      "counter {on this, name Pop, n 3}",
+      "ignition",
+      "cost counter {on this, name Pop, n -1}",
+      "target {theirs, at monster support ground, face up}",
+      "destroy target",
+      "limit copy 1"
+     ],
+     "role": "Lá phá lặp lại cho Mèo Meme (hệ hiện có đúng 1 lệnh phá), đổi 3 mèo nhỏ lấy 3 lần phá trong 3 lượt. Parasitic."
+    },
+    {
+     "id": "ppap",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 7,
+     "atk": 2000,
+     "def": 2000,
+     "modular": true,
+     "route": "Tự gọi đặc biệt từ tay khi bạn điều khiển từ 2 quái ngửa: có bút, có táo thì nghệ sĩ mới lên sân khấu.",
+     "joke": "'Tôi có cây bút, tôi có quả táo... Ừm! Bút táo.' Hai thứ chẳng liên quan cắm vào nhau thành một.",
+     "hook": "Mỗi lượt 1 lần: gọi Fusion 1 quái bằng nguyên liệu trên tay hoặc sân của bạn. Mỗi lượt 1 lần, khi bạn gọi Fusion 1 quái: rút 1 lá.",
+     "ops": [
+      "own_way if have{mine, at monster, face up, min 2}",
+      "ignition",
+      "fuse {of any, with {mine, at hand monster}}",
+      "limit copy 1",
+      "trigger on summoned of{mine, types fusion} how fusion",
+      "draw 1",
+      "limit use 1"
+     ],
+     "role": "Phép dung hợp biết đi cho 8 hệ có quái Fusion (Cà Khịa, Brainrot, Truyện Tranh Mạng, Streamer...); cả kho hiện chỉ có 2 phép dung hợp. Modular. Lá người thật: chính là động tác ghép bút với táo."
+    },
+    {
+     "id": "ran-quang-tri",
+     "type": "ritual",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 8,
+     "atk": 2800,
+     "def": 2500,
+     "modular": true,
+     "route": "Gọi Ritual từ tay bằng phép nghi lễ Táo Quân của đợt này, hiến tế quái trên tay hoặc sân đủ 8 cấp. Bộ nào mang Táo Quân cũng gọi được.",
+     "joke": "Linh vật rắn Tết Ất Tỵ của Quảng Trị mắt tròn xoe, ai nhìn cũng thấy vui; cúng Táo Quân xong là rắn ra chào năm mới.",
+     "hook": "Khi được gọi Ritual: hồi 2000 LP và rút 1 lá. Lá này không bị hiệu ứng phá.",
+     "ops": [
+      "ritual level 8",
+      "trigger on summoned this how ritual",
+      "gain 2000",
+      "also",
+      "draw 1",
+      "static give this no_destroy effect"
+     ],
+     "role": "Boss Ritual dùng chung, hoàn lại một phần bài đã bỏ ra cho nghi lễ. Modular, đi cặp với Táo Quân."
+    },
+    {
+     "id": "salt-bae",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Cà Khịa",
+     "level": 4,
+     "atk": 2400,
+     "def": 1800,
+     "modular": false,
+     "route": "Xyz hạng 4 bằng 2 quái Cà Khịa cấp 4; hệ có 7 lá, Ủa em? và Hóng drama tự gọi được. Đây là Xyz đầu tiên của hệ, không cần phép dung hợp.",
+     "joke": "Món đã xong, thánh nghiêng tay rắc thêm nhúm muối cho trọn vẹn: thua trận rồi còn bị rắc muối vào vết thương.",
+     "hook": "Khi lá này phá quái trong giao tranh: gây sát thương bằng nửa công của quái đó. Mỗi lượt 1 lần, tháo 1 nguyên liệu: chọn 1 quái ngửa của đối thủ, nó giảm 600 công và 600 thủ.",
+     "ops": [
+      "needs 2 of level 4 theme Cà Khịa",
+      "trigger on beat_in_battle this",
+      "damage {atk_of partner, half}",
+      "ignition",
+      "cost detach 1",
+      "target {theirs, at monster, face up}",
+      "give target atk -600 + def -600 until forever",
+      "limit copy 1"
+     ],
+     "role": "Boss đốt máu qua giao tranh cho Cà Khịa, đi đường 2 quái cấp 4 khi tay không có phép dung hợp. Parasitic. Lá người thật: tôn động tác rắc muối trứ danh."
+    },
+    {
+     "id": "see-tinh",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 6,
+     "atk": 2300,
+     "def": 1800,
+     "modular": false,
+     "route": "Synchro cấp 6: 1 Tuner + quái Lướt Reels không phải Tuner, ví dụ Never Gonna Give You Up (cấp 2) + 1 quái cấp 4 của hệ.",
+     "joke": "'Giây phút em gặp anh là em biết em see tình': quái bên kia vừa nhìn đã xiêu lòng, theo về phe bạn tới hết lượt.",
+     "hook": "Mỗi lượt 1 lần, khi được gọi Synchro: chọn 1 quái ngửa của đối thủ, chiếm quyền điều khiển nó tới End Phase.",
+     "ops": [
+      "needs 1 tuner + 1-5 non-tuner theme Lướt Reels",
+      "trigger on summoned this how synchro",
+      "target {theirs, at monster, face up}",
+      "control target until end_phase",
+      "limit use 1"
+     ],
+     "role": "Lá mượn quái cho Lướt Reels: quái mượn được dùng làm nguyên liệu Synchro tiếp theo. Parasitic. Lá người thật: đúng tinh thần say nắng của bài hát."
+    },
+    {
+     "id": "sieu-to",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Streamer",
+     "modular": false,
+     "route": "Phép nhanh, dùng lên 1 quái Streamer ngửa của bạn; mỗi lượt chỉ kích hoạt 1 lá.",
+     "joke": "Món gì vào tay bà cũng thành 'siêu to khổng lồ'.",
+     "hook": "Chọn 1 quái Streamer ngửa của bạn: tới hết lượt, nó có công gấp 2 lần công gốc.",
+     "ops": [
+      "activate",
+      "target {mine, at monster, theme Streamer, face up}",
+      "give target original_times 2 until turn_end",
+      "limit activate 1"
+     ],
+     "role": "Lá kết liễu cho Streamer, hệ toàn quái cấp 4 công 1300-1650. Parasitic. Lá người thật: câu cửa miệng vui, hiệu ứng đúng nghĩa đen."
+    },
+    {
+     "id": "skibidi-toilet",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Brainrot",
+     "level": 3,
+     "atk": 1000,
+     "def": 1000,
+     "modular": false,
+     "route": "Quái cấp 3 gọi thường để kéo phép dung hợp Bảy Câu Prompt về tay.",
+     "joke": "Cái đầu thò lên từ bồn cầu hát 'skibidi dop dop': dội đi rồi vẫn trồi lên lại.",
+     "hook": "Khi lá này được gọi thường: thêm 1 Bảy Câu Prompt từ bộ bài lên tay. Mỗi lượt 1 lần, khi lá này được dùng làm nguyên liệu Fusion: gọi đặc biệt nó từ mộ.",
+     "ops": [
+      "trigger on summoned this how normal",
+      "to_hand pick{mine, at deck, card BR-15}",
+      "trigger on used this why material how fusion",
+      "summon this",
+      "limit use 1"
+     ],
+     "role": "Lá tìm phép dung hợp và nguyên liệu không mất lá cho Brainrot (6 quái Fusion, 1 phép dung hợp, 5 lệnh tìm bài). Parasitic."
+    },
+    {
+     "id": "stand-banh-mi",
+     "type": "equip",
+     "tier": "-",
+     "theme": "JoJo",
+     "modular": false,
+     "route": "Phép trang bị, gắn lên 1 quái JoJo ngửa của bạn.",
+     "joke": "Ai cũng có Stand, riêng anh này gọi ra... xe bánh mì đứng sau lưng đỡ đòn.",
+     "hook": "Chỉ trang bị cho quái JoJo. Quái được trang bị tăng 600 công và thoát lần bị phá đầu tiên mỗi lượt.",
+     "ops": [
+      "activate",
+      "target {mine, at monster, theme JoJo, face up}",
+      "equip target",
+      "static give host atk 600 + shield any"
+     ],
+     "role": "Phép trang bị đầu tiên của JoJo, giữ quái chủ lực sống qua một lần phá mỗi lượt. Parasitic."
+    },
+    {
+     "id": "suez-ship",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 8,
+     "atk": 0,
+     "def": 3000,
+     "modular": true,
+     "route": "Tự gọi đặc biệt từ tay khi đối thủ điều khiển từ 3 quái: kênh càng đông tàu thì càng dễ kẹt. Nên đặt ở thế thủ.",
+     "joke": "Một con tàu nằm chắn ngang kênh đào, cả thế giới xếp hàng chờ; mỗi ngày kẹt là một ngày tốn tiền.",
+     "hook": "Lá này không tấn công được, không bị phá trong giao tranh, và buộc đối thủ phải đánh nó trước. Trong Standby Phase của bạn: bạn nhận 400 sát thương.",
+     "ops": [
+      "own_way if have{theirs, at monster, min 3}",
+      "static give this no_attack + no_destroy battle + lure",
+      "trigger on phase standby mine must",
+      "damage {n 400, who mine}"
+     ],
+     "role": "Tường chặn bầy quái cho các bộ phòng thủ và đốt máu (Cà Khịa, Lật Kèo, Ai Hỏi). Modular; tự trừ máu mỗi lượt để không thành khoá vĩnh viễn."
+    },
+    {
+     "id": "tao-quan",
+     "type": "rite",
+     "tier": "-",
+     "theme": "Trung lập",
+     "modular": true,
+     "route": "Phép nghi lễ: hiến tế quái trên tay hoặc sân có tổng cấp bằng hoặc hơn cấp quái Ritual trên tay.",
+     "joke": "Hai mươi ba tháng Chạp cúng tiễn Táo Quân về trời báo cáo; sớ đọc xong thì quái Ritual cũng về tới.",
+     "hook": "Gọi Ritual 1 quái Ritual từ tay bằng cách hiến tế quái trên tay hoặc sân của bạn. Mỗi lượt 1 lần, loại bỏ lá này khỏi mộ: thêm 1 quái Ritual từ bộ bài lên tay.",
+     "ops": [
+      "activate",
+      "rite_summon {of {mine, at hand}, with {mine, at hand monster}}",
+      "ignition from grave",
+      "cost banish this",
+      "to_hand pick{mine, at deck, types ritual}",
+      "limit use 1"
+     ],
+     "role": "Phép nghi lễ dùng chung đầu tiên: mở Rắn Quảng Trị và cho Toang, Pokémon (4 quái Ritual, 2 phép nghi lễ khoá hệ) thêm một đường gọi kèm tìm quái. Modular. Lá người thật: diễn cảnh chầu trời, không giễu nghệ sĩ."
+    },
+    {
+     "id": "two-buttons",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Sinh Viên",
+     "modular": false,
+     "route": "Phép nhanh, cần 1 quái Sinh Viên ngửa trên sân của bạn; mỗi lượt chỉ kích hoạt 1 lá.",
+     "joke": "Hai nút đều muốn bấm mà chỉ được chọn một, mồ hôi vã ra như lúc khoanh đáp án.",
+     "hook": "Nếu bạn điều khiển quái Sinh Viên, chọn một: trả 1 quái ngửa của đối thủ lên tay; hoặc trả 1 lá ở vùng phép bẫy của đối thủ lên tay.",
+     "ops": [
+      "activate",
+      "if have{mine, at monster, theme Sinh Viên, face up}",
+      "choose [[to_hand pick{theirs, at monster, face up}],[to_hand pick{theirs, at support ground}]]",
+      "limit activate 1"
+     ],
+     "role": "Lá loại bài đầu tiên của Sinh Viên (hệ chưa có lệnh phá hay trả bài nào), không chọn mục tiêu. Parasitic."
+    },
+    {
+     "id": "wojak",
+     "type": "fusion",
+     "tier": "boss",
+     "theme": "Truyện Tranh Mạng",
+     "level": 8,
+     "atk": 2500,
+     "def": 2500,
+     "modular": false,
+     "route": "Fusion bằng 1 quái Truyện Tranh Mạng + 2 quái bất kỳ, qua Điệu Nhảy Hợp Thể hoặc PPAP Bút Dứa Táo.",
+     "joke": "Wojak, nhân vật của nghìn mẩu truyện tranh mạng: mỗi lần mất đi thứ gì là mắt lại rưng rưng, và càng buồn thì càng lì.",
+     "hook": "Lá này tăng 200 công cho mỗi quái trong mộ của bạn. Mỗi lượt 1 lần, khi một quái khác của bạn bị phá: rút 1 lá.",
+     "ops": [
+      "needs 1 of theme Truyện Tranh Mạng + 2 of any",
+      "static give this atk per 200 each{mine, at grave, class monster}",
+      "trigger on destroyed of{mine, at monster, other}",
+      "draw 1",
+      "limit use 1"
+     ],
+     "role": "Boss thật sự đầu tiên của Truyện Tranh Mạng (Fusion mạnh nhất của hệ mới 2500 công). Parasitic."
+    }
+   ],
+   "themes": [
+    {
+     "name": "Trung lập",
+     "is_new": false,
+     "identity": "Lá dùng chung cho mọi bộ; mỗi boss đợt này mở bằng một đường gọi khác nhau (2 quái cấp 4, 1 Tuner + 1 quái, quái có hiệu ứng, mộ nhiều quái, mộ nhiều phép, nghi lễ, sân đối thủ đông) để các bộ không chọn giống nhau.",
+     "gets": [
+      "all-your-base",
+      "dancing-baby",
+      "dat-boi",
+      "kirby-eating",
+      "ppap",
+      "ran-quang-tri",
+      "suez-ship",
+      "nguoi-xanh",
+      "tao-quan"
+     ]
+    },
+    {
+     "name": "Mèo Meme",
+     "is_new": false,
+     "identity": "Bầy mèo nhỏ leo Synchro quanh triều đình Hoàng Thượng; đợt này thêm Link và Xyz đầu tiên, lá vô hiệu, lá phá lặp lại, lá bảo vệ và một Tuner cấp cao.",
+     "gets": [
+      "popcat",
+      "bongo-cat",
+      "keyboard-cat",
+      "big-floppa",
+      "meo-hoang-hau",
+      "meo-ten-cho"
+     ]
+    },
+    {
+     "name": "Hội Anh Em",
+     "is_new": false,
+     "identity": "Đông quái cấp 3-4 cộng công cho nhau rồi lên Xyz; đợt này thêm bảo vệ, lá phá, lá chặn từ tay và Link đầu tiên để thưởng cho sân đông.",
+     "gets": [
+      "doge",
+      "capybara",
+      "crab-rave",
+      "dr-livesey",
+      "cho-dui",
+      "bien-co-dam-gio"
+     ]
+    },
+    {
+     "name": "Lướt Reels",
+     "is_new": false,
+     "identity": "Tuner nhỏ leo Synchro và đốt máu; đợt này thêm đủ kiểu loại bài hệ chưa từng có (xáo về bộ bài, mượn quái, trả lên tay) cùng lá nối đà và quái lẻ cấp.",
+     "gets": [
+      "pedro-raccoon",
+      "see-tinh",
+      "ghen-co-vy",
+      "gangnam-style",
+      "moo-deng",
+      "bac-bling",
+      "instagram-egg"
+     ]
+    },
+    {
+     "name": "Toang",
+     "is_new": false,
+     "identity": "Quái chết thì sinh lợi, càng bị dẫn càng mạnh; đợt này lấp ô Synchro cấp 7 và 9, thêm Xyz đầu tiên và hai boss gượng dậy khi cạn tay hoặc thua quái.",
+     "gets": [
+      "blue-screen",
+      "ca-map-cap",
+      "flappy-bird",
+      "offline-dino",
+      "nihilist-penguin"
+     ]
+    },
+    {
+     "name": "Cà Khịa",
+     "is_new": false,
+     "identity": "Đốt máu và dung hợp; đợt này thêm phép dung hợp riêng, Xyz đầu tiên để khỏi lệ thuộc phép dung hợp, và các lá khích bác chỉ số, khoá miệng.",
+     "gets": [
+      "salt-bae",
+      "drake-hotline",
+      "inhaling-seagull",
+      "grus-plan",
+      "gopi"
+     ]
+    },
+    {
+     "name": "Lật Kèo",
+     "is_new": false,
+     "identity": "Bẫy kích hoạt từ tay khi sân trống và lật thế khi thua điểm; đợt này gần gấp đôi số quái chính (5 lên 9) và mở nhánh úp-lật.",
+     "gets": [
+      "among-us",
+      "dramatic-chipmunk",
+      "always-has-been",
+      "left-exit",
+      "distracted-boyfriend"
+     ]
+    },
+    {
+     "name": "Ai Hỏi",
+     "is_new": false,
+     "identity": "Phớt lờ và chặn nước đi của đối thủ rồi rút bài; đợt này thêm chặn hiệu ứng quái, Xyz đầu tiên và lá soi hàng sau.",
+     "gets": [
+      "blinking-guy",
+      "futurama-fry",
+      "is-this-a-pigeon"
+     ]
+    },
+    {
+     "name": "Sinh Viên",
+     "is_new": false,
+     "identity": "Nhiều quái nhỏ cấp 1-4 hỗ trợ nhau, hồi bài tốt nhưng chưa có boss; đợt này thêm boss Link-3, lá chỉnh cấp và lá trả bài.",
+     "gets": [
+      "math-lady",
+      "expanding-brain",
+      "two-buttons"
+     ]
+    },
+    {
+     "name": "Đấu Đồ",
+     "is_new": false,
+     "identity": "Hệ phép bẫy đấu ảnh, trước giờ không có quái bộ bài chính; đợt này thêm 2 boss tự gọi nhờ phép bẫy của hệ, lo tìm bài và tái dùng bài.",
+     "gets": [
+      "nailong",
+      "labubu"
+     ]
+    },
+    {
+     "name": "Streamer",
+     "is_new": false,
+     "identity": "Quái cấp 4 rút bài quanh các streamer; đợt này thêm Xyz đầu tiên và lá nhân đôi công để kết thúc trận.",
+     "gets": [
+      "leeroy-jenkins",
+      "sieu-to"
+     ]
+    },
+    {
+     "name": "Bộ Tộc Mixi",
+     "is_new": false,
+     "identity": "Rút nhiều bài quanh hình tượng tộc trưởng; đợt này thêm Link-4 biến bài trên tay thành lệnh vô hiệu.",
+     "gets": [
+      "do-mixi"
+     ]
+    },
+    {
+     "name": "Murica",
+     "is_new": false,
+     "identity": "Quái cấp 4 đánh thẳng với 2 Tuner; đợt này thêm boss vào sân từ tay khi bị đánh trực tiếp.",
+     "gets": [
+      "john-cena"
+     ]
+    },
+    {
+     "name": "JoJo",
+     "is_new": false,
+     "identity": "Quái cấp 4 và Link theo các câu thoại JoJo; đợt này thêm phép trang bị đầu tiên.",
+     "gets": [
+      "stand-banh-mi"
+     ]
+    },
+    {
+     "name": "Brainrot",
+     "is_new": false,
+     "identity": "Quái cấp 4 tự gọi rồi dung hợp; đợt này thêm quái nhỏ tìm phép dung hợp và làm nguyên liệu không mất lá.",
+     "gets": [
+      "skibidi-toilet"
+     ]
+    },
+    {
+     "name": "Truyện Tranh Mạng",
+     "is_new": false,
+     "identity": "Dung hợp bằng 1 quái của hệ + quái bất kỳ; đợt này thêm boss Fusion cấp 8 đầu tiên.",
+     "gets": [
+      "wojak"
+     ]
+    }
+   ],
+   "risks": [
+    "Không mở hệ mới: nhóm 'vũ điệu viral' hay 'viral Việt' đủ 6 lá nhưng gần như toàn boss, không có quái nhỏ nên vẫn phải sống nhờ hệ khác. Lướt Reels đang gánh nhóm này: tăng từ 24 lên 31 lá và nhận 5 boss; Toang nhận 5 boss; Mèo Meme lên 10 quái bộ phụ. Cần xem lại bộ mẫu để không hệ nào thành bộ toàn boss.",
+    "17 trong 38 boss nằm ở bộ bài chính (cấp 7-8, tự gọi bằng cách riêng): không cần nguyên liệu nhưng tranh chỗ trong 40 lá, riêng Trung lập nhận 5 boss kiểu này. Cần chơi thử xem bộ nào thật sự nhét vừa.",
+    "Nhiều lệnh và khoá được dùng lần đầu trong kho: control, counter, detach, attach, choose, later, tribute và to_hand làm phí, hiệu ứng lật (flip), trigger fight, left, phase end, các give hidden, direct, no_destroy, atk_halved, original_times, level, lock kiểu mới, bộ lọc does và cờ no_reply (hai thứ cuối hiện 0 lần dùng). Phép thử hiện có chưa phủ; nên viết phép thử cho từng lệnh trước khi thêm lá.",
+    "Ngữ nghĩa tôi chỉ đọc mã chứ chưa chạy: later chạy ở lần đầu tiên tới chặng đó, kể cả trong lượt đối thủ (Hải Âu, Kế Hoạch Của Gru, Flappy Bird); 'summon this' trong later sau khi lá bị phá; quái bị hiệu ứng úp có được lật gọi ngay trong lượt (vòng lặp Sóc Kịch Tính); atk_of đọc quái đã bị gắn làm nguyên liệu (Kirby) hay đã chết (Thánh Rắc Muối); lock activate với bộ lọc quái (Gopi); needs của Link, Xyz, Synchro có kèm hệ; give no_destroy cho cả nhóm.",
+    "Cân bằng cần soi kỹ: 4 lá vô hiệu mới (Độ Mixi, Mèo Đánh Đàn, Anh Chớp Mắt, Cá Mập Cắn Cáp); 3 lá mượn hoặc nuốt quái (See Tình, Bạn Trai Mất Tập Trung, Kirby) thành loại bài vĩnh viễn nếu đem quái mượn làm nguyên liệu; tường Tàu Kẹt Kênh Đào; khoá một lượt của Gopi; Màn Hình Xanh trả cả sân; Gangnam Style kéo 2 quái về; Kẻ Giả Mạo phá quái không cần tính sát thương; Wojak và Vũ Hội Cua cộng công không có trần; Bắc Bling gọi Tuner từ bộ bài.",
+    "16 lá người thật: hiệu ứng viết theo khoảnh khắc meme và tránh giễu, nhưng chủ dự án nên duyệt lại, nhất là Im Lặng Đi Gopi (câu thoại quát), Đám Giỗ Bên Cồn (cảnh cãi vã), Không Thể Thấy Ta (điểm yếu 'không ai thấy nên không chắn được đòn') và Thánh Rắc Muối (đốt máu).",
+    "Em Bé Nhảy 1996 là hình dựng 3D chứ không phải trẻ em thật và lá không giễu em bé, nhưng luật 'không dùng meme chế giễu trẻ em' cần chủ dự án xác nhận. Người Xanh, Labubu, Nailong, Kirby là hình ảnh thương hiệu: nên cân nhắc riêng.",
+    "Chỗ đặt hệ có thể gây tranh cãi: Wojak vào Truyện Tranh Mạng (hệ toàn truyện Việt; phương án khác là Toang cạnh Doomer hoặc Sinh Viên cạnh Big Brain Wojak), Leeroy Jenkins vào Streamer, Bác Sĩ Livesey vào Hội Anh Em, Flappy Bird và Chim Cánh Cụt Bỏ Đi vào Toang, Gangnam Style và Moo Deng vào Lướt Reels.",
+    "Tôi khoá nguyên liệu theo hệ cho nhiều Synchro, Xyz, Link để tránh mọi bộ dùng chung một boss; kho hiện để nguyên liệu Synchro và Xyz tự do nên hướng này cần được xác nhận. Lướt Reels chỉ có 6 quái không phải Tuner và 4 quái cấp 4, khoá hệ sẽ chật; nếu bỏ khoá thì các lá này thành modular và nguy cơ bộ nào cũng giống nhau tăng lên.",
+    "Vẫn còn chỗ chưa lấp: Murica chưa có lá loại bài, Streamer và Truyện Tranh Mạng mới thêm 1-2 lá, các hệ IP (Liên Minh, Genshin, Naruto, Ngọt, Project Sekai) chỉ hưởng lợi gián tiếp qua 9 lá Trung lập. 24 lá được đánh dấu modular, 34 lá parasitic.",
+    "Tên gần nhau dễ nhầm trong album: Kẻ Giả Mạo và Kẻ Giả Mạo Chui Ống Thông Gió, Độ Mixi và Độ Mixi Mặc Vest, Doge và Swole Doge, Wojak và Big Brain Wojak. Skibidi Toilet nhắc mã BR-15 có sẵn; không lá mới nào nhắc mã của lá mới khác, riêng Rẽ Gấp Lối Ra 12 cần mã của chính nó cho phần 'except'.",
+    "Kho hiện đã có 130 cặp trùng 'deed' từ trước nên cổng chống trùng đang không sạch; từng dòng mới phải được soi riêng. Tôi không dùng token vì kho chưa có dòng token và token không có ảnh.",
+    "Chưa làm: không chạy cargo hay mô phỏng (việc chỉ đọc), không sinh thử chữ trên lá để đo giới hạn 420 ký tự (ước lượng đều dưới 300), không xem nội dung GIF, không soi từng lá cũ để tìm hiệu ứng đơn lẻ giống nhau, và các con số công, thủ chỉ căn theo đường cong của kho chứ chưa qua chơi thử."
+   ]
+  },
+  {
+   "lens": "space",
+   "cards": [
+    {
+     "id": "all-your-base",
+     "type": "link",
+     "tier": "sieu boss",
+     "theme": "Trung lập",
+     "level": 4,
+     "atk": 2800,
+     "modular": true,
+     "route": "Link-4: 3 quái trở lên bất kỳ.",
+     "joke": "Câu phụ đề dịch lỗi 'All your base are belong to us': căn cứ của các người giờ thuộc về bọn ta.",
+     "hook": "Khi được gọi Link: giành quyền điều khiển mọi quái ngửa của đối thủ tới Chặng Cuối. Lượt này các quái đó không được tấn công và bạn không được gọi đặc biệt nữa.",
+     "ops": [
+      "needs n[3,4] of {}",
+      "arrows x4",
+      "trigger on summoned {this, how:[link]}",
+      "limit use 1",
+      "control {what: all{side theirs, at monster, face up}, until: end_phase}",
+      "also give {to: it, give:[no_attack], until: turn_end}",
+      "also lock {who: mine, no: special_summon{}, until: turn_end}"
+     ],
+     "role": "finisher"
+    },
+    {
+     "id": "among-us",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 7,
+     "atk": 2200,
+     "def": 2000,
+     "modular": true,
+     "route": "Không gọi thường hay úp được: hiến tế 1 quái ngửa của đối thủ để gọi đặc biệt từ tay, mỗi lượt 1 lá.",
+     "joke": "Kẻ giả mạo thế chỗ một thuyền viên rồi lẩn vào đám đông, cả tàu không ai chỉ mặt được.",
+     "hook": "Khi được gọi: đối thủ rút 1 lá (họ được họp khẩn). Lá này không thể bị chọn làm mục tiêu tấn công, nhưng cũng không cản được đòn đánh trực tiếp.",
+     "ops": [
+      "summon_once",
+      "own_way {only: true, cost:[tribute pick{of {side theirs, at monster, face up}}]}",
+      "trigger must on summoned {this}",
+      "draw {n 1, who theirs}",
+      "static give {to: this, give:[hidden]}"
+     ],
+     "role": "comeback"
+    },
+    {
+     "id": "big-floppa",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 8,
+     "atk": 2700,
+     "def": 2400,
+     "modular": false,
+     "route": "Synchro cấp 8: 1 Tuner Mèo Meme + 1 quái không phải Tuner trở lên (ví dụ Tuner cấp 3 CP17 hoặc PT4 + quái cấp 5 LC2 hoặc MM-12).",
+     "joke": "Big Floppa, chú linh miêu tai dài mặt lạnh như tiền: nó liếc một cái là cả phòng nằm im.",
+     "hook": "(Hiệu ứng nhanh, mỗi lượt 1 lần) Chọn 1 quái ngửa khác trên sân: úp nó xuống thế thủ.",
+     "ops": [
+      "needs 1 tuner {theme Mèo Meme} + n[1,4] non-tuner",
+      "quick (on field, both turns)",
+      "limit use 1",
+      "target {at monster, face up, other}",
+      "turn {what: target, to: down}"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "blinking-guy",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Lật Kèo",
+     "level": 4,
+     "atk": 2300,
+     "def": 2000,
+     "modular": true,
+     "route": "Xyz hạng 4: 2 quái cấp 4 bất kỳ.",
+     "joke": "Anh chàng chớp mắt ngỡ ngàng kiểu 'khoan, cái gì cơ?': chớp một cái, thứ vừa đứng đó biến mất rồi lại hiện ra.",
+     "hook": "(Hiệu ứng nhanh, mỗi lượt 1 lần) Tách 1 nguyên liệu, chọn 1 quái ngửa trên sân: loại nó khỏi cuộc chơi, tới Chặng Cuối của lượt này nó trở lại sân.",
+     "ops": [
+      "needs n[2,2] of {level [4,4]}",
+      "quick (on field, both turns)",
+      "cost detach 1",
+      "limit copy 1",
+      "target {at monster, face up}",
+      "banish target",
+      "then later {at: end, run:[to_field it]}"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "blue-screen",
+     "type": "effect",
+     "tier": "sieu boss",
+     "theme": "Toang",
+     "level": 10,
+     "atk": 2000,
+     "def": 3000,
+     "modular": true,
+     "route": "Không gọi thường hay úp được: khi đối thủ có nhiều lá trên sân hơn bạn, trả nửa điểm gốc để gọi đặc biệt từ tay, mỗi lượt 1 lá.",
+     "joke": "Màn hình xanh chết chóc: máy sập giữa chừng, thứ gì chưa lưu là mất sạch và ai cũng phải khởi động lại.",
+     "hook": "Khi được gọi từ tay: xáo mọi lá khác trên sân của cả hai bên về bộ bài. Lượt này bạn không được bước vào Chặng Chiến đấu.",
+     "ops": [
+      "summon_once",
+      "own_way {only: true, if:[compare {more: {side theirs, at [monster, support, ground]}, than: {side mine, at [monster, support, ground]}}], cost:[pay {half_lp: mine}]}",
+      "trigger must on summoned {this, from:[hand]}",
+      "to_deck all{at [monster, support, ground], other}",
+      "also lock {who: mine, no: enter_battle, until: turn_end}"
+     ],
+     "role": "comeback"
+    },
+    {
+     "id": "bongo-cat",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 7,
+     "atk": 2300,
+     "def": 2000,
+     "modular": false,
+     "route": "Synchro cấp 7: 1 Tuner Mèo Meme + 1 quái không phải Tuner trở lên (ví dụ Tuner cấp 3 CP17 hoặc PT4 + 1 quái cấp 4).",
+     "joke": "Bongo Cat gõ trống theo nhịp: gõ đủ hai nhịp là át luôn tiếng của bên kia.",
+     "hook": "Khi được gọi Synchro đặt 2 dấu Nhịp lên lá này, mỗi Chặng Chờ của bạn đặt thêm 1. (Hiệu ứng nhanh) Khi đối thủ kích hoạt lá hay hiệu ứng: bỏ 2 dấu Nhịp để vô hiệu việc kích hoạt và phá lá đó.",
+     "ops": [
+      "needs 1 tuner {theme Mèo Meme} + n[1,4] non-tuner",
+      "trigger must on summoned {this, how:[synchro]}",
+      "counter {on: this, name: Nhịp, n: 2}",
+      "trigger must on phase [standby, mine]",
+      "counter {on: this, name: Nhịp, n: 1}",
+      "quick on activated {side theirs}",
+      "cost counter {on: this, name: Nhịp, n: -2}",
+      "negate activation",
+      "if_so destroy answered"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "ca-map-cap",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2600,
+     "def": 1800,
+     "modular": true,
+     "route": "Gọi hiến tế bằng 2 quái; phần lớn thời gian được bỏ thẳng từ tay để phá bĩnh.",
+     "joke": "Cá mập cắn cáp quang biển: cả nước rớt mạng, không ai tải nổi thứ gì.",
+     "hook": "(Hiệu ứng nhanh, từ tay) Khi đối thủ kích hoạt hiệu ứng rút bài hoặc lấy lá từ bộ bài: bỏ lá này để vô hiệu hiệu ứng đó, và tới hết lượt đối thủ không được lấy lá từ bộ bài lên tay. Khi được gọi hiến tế: đối thủ không được lấy lá từ bộ bài lên tay tới hết lượt kế của họ.",
+     "ops": [
+      "quick from [hand]",
+      "on activated {side theirs, does:[search, draw]}",
+      "cost discard this",
+      "limit use 1",
+      "negate effect",
+      "also lock {who: theirs, no: search, until: turn_end}",
+      "trigger on summoned {this, how:[tribute]}",
+      "lock {who: theirs, no: search, until: their_turn_end}"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "capybara",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Hội Anh Em",
+     "level": 4,
+     "atk": 1000,
+     "def": 2600,
+     "modular": false,
+     "route": "Xyz hạng 4: 2 quái cấp 4 hệ Hội Anh Em (AE-01, AE-03, AE-09, Q15, Q17).",
+     "joke": "Capybara ngồi ngâm nước, bình thản với mọi loài: quanh nó chẳng ai nỡ gây sự.",
+     "hook": "Quái ngửa có ATK gốc từ 2000 trở lên của cả hai bên không được tấn công. Mỗi Chặng Chờ của bạn: tách 1 nguyên liệu, nếu không thì phá lá này.",
+     "ops": [
+      "needs n[2,2] of {theme Hội Anh Em, level [4,4]}",
+      "static give {to: all{at monster, face up, atk [2000, 9999]}, give:[no_attack]}",
+      "trigger must on phase [standby, mine]",
+      "choose [[detach 1], [destroy this]]"
+     ],
+     "role": "wall"
+    },
+    {
+     "id": "crab-rave",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Vũ Điệu",
+     "level": 4,
+     "atk": 2200,
+     "def": 1800,
+     "modular": true,
+     "route": "Xyz hạng 4: 2 quái cấp 4 bất kỳ.",
+     "joke": "Vũ hội cua: cứ có ai đó 'đi rồi' là cả đàn cua nhảy ăn mừng trên bãi biển.",
+     "hook": "Mỗi lượt 1 lần, tách 1 nguyên liệu, chọn 1 quái ngửa của đối thủ: trả nó về tay. Mỗi khi một quái của đối thủ rời sân: gây 400 sát thương, tối đa 2 lần mỗi lượt.",
+     "ops": [
+      "needs n[2,2] of {level [4,4]}",
+      "ignition",
+      "cost detach 1",
+      "limit copy 1",
+      "target {side theirs, at monster, face up}",
+      "to_hand target",
+      "trigger on left {of: {side theirs, class monster}, from:[monster]}",
+      "limit use 2",
+      "damage 400"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "dancing-baby",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Vũ Điệu",
+     "level": 7,
+     "atk": 2400,
+     "def": 2000,
+     "modular": true,
+     "route": "Gọi hiến tế bằng 2 quái; hoặc tự trở lại từ mộ bằng hiệu ứng của chính nó.",
+     "joke": "Em bé nhảy 1996, một trong những meme đầu tiên của Internet: cũ tới đâu cũng bật dậy nhảy lại.",
+     "hook": "Mỗi lượt 1 lần, khi lá này ở mộ: loại 2 quái khác trong mộ của bạn để gọi đặc biệt lá này. Mỗi lượt 1 lần: lá này giảm 3 cấp tới hết lượt (thành cấp 4, làm nguyên liệu Xyz).",
+     "ops": [
+      "ignition from [grave]",
+      "cost banish pick{n 2, of {side mine, at grave, class monster, other}}",
+      "limit use 1",
+      "summon {what: this}",
+      "ignition",
+      "limit copy 1",
+      "give {to: this, give:[level -3], until: turn_end}"
+     ],
+     "role": "engine"
+    },
+    {
+     "id": "dat-boi",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Lật Kèo",
+     "level": 7,
+     "atk": 2500,
+     "def": 2000,
+     "modular": true,
+     "route": "Gọi hiến tế bằng 2 quái; hoặc tự nhảy ra từ tay khi đối thủ tấn công lúc bạn không có quái nào.",
+     "joke": "'Here come dat boi': chú ếch đạp xe một bánh lướt qua, không ai kịp cản, chỉ kịp 'o shit waddup'.",
+     "hook": "(Từ tay) Khi quái đối thủ tuyên bố tấn công mà bạn không có quái nào: gọi đặc biệt lá này và vô hiệu đòn đó. Mỗi lượt 1 lần: lượt này lá này được đánh trực tiếp, ATK giảm một nửa.",
+     "ops": [
+      "trigger from [hand] when",
+      "on attack_declared {of: {side theirs}}",
+      "if [none {side mine, at [monster]}]",
+      "limit use 1",
+      "summon {what: this}",
+      "if_so negate attack",
+      "ignition",
+      "limit copy 1",
+      "give {to: this, give:[direct, atk_halved], until: turn_end}"
+     ],
+     "role": "comeback"
+    },
+    {
+     "id": "do-mixi",
+     "type": "link",
+     "tier": "sieu boss",
+     "theme": "Bộ Tộc Mixi",
+     "level": 4,
+     "atk": 2800,
+     "modular": false,
+     "route": "Link-4: 1 quái Bộ Tộc Mixi + 1 đến 3 quái bất kỳ.",
+     "joke": "Tộc trưởng Độ Mixi lên sóng là anh em Bộ Tộc kéo vào kín phòng.",
+     "hook": "Khi được gọi Link: gọi đặc biệt tối đa 2 quái Bộ Tộc Mixi cấp 4 trở xuống từ mộ của bạn ở thế thủ. (Hiệu ứng nhanh, mỗi lượt 1 lần) Trả 1000 điểm gốc, chọn 1 quái ngửa của đối thủ: loại nó khỏi cuộc chơi.",
+     "ops": [
+      "needs n[1,1] of {theme Bộ Tộc Mixi} + n[1,3] of {}",
+      "arrows x4",
+      "trigger on summoned {this, how:[link]}",
+      "limit use 1",
+      "summon {what: pick{n 2, up_to, of {side mine, at grave, types [normal, effect], theme Bộ Tộc Mixi, level [1,4]}}, pose: defense}",
+      "quick (on field, both turns)",
+      "limit copy 1",
+      "cost pay 1000",
+      "target {side theirs, at monster, face up}",
+      "banish target"
+     ],
+     "role": "engine"
+    },
+    {
+     "id": "doge",
+     "type": "fusion",
+     "tier": "sieu boss",
+     "theme": "Hội Anh Em",
+     "level": 10,
+     "atk": 3300,
+     "def": 2800,
+     "modular": false,
+     "route": "Fusion: 'Swole Doge' (Q15) + 'Cheems' (Q16), dung hợp bằng phép CP27 'Điệu Nhảy Hợp Thể' hoặc hiệu ứng của PPAP.",
+     "joke": "Doge nguyên bản 'much wow, such amaze': Swole Doge và Cheems gộp lại thành huyền thoại gốc.",
+     "hook": "Khi được gọi Fusion, chọn 1: rút 2 lá; hoặc phá 1 lá trên sân của đối thủ; hoặc hồi 2000 điểm gốc. Quái Hội Anh Em cấp 4 trở xuống của bạn không bị phá trong chiến đấu.",
+     "ops": [
+      "needs n[1,1] of {card Q15} + n[1,1] of {card Q16}",
+      "trigger on summoned {this, how:[fusion]}",
+      "limit use 1",
+      "choose [[draw 2], [destroy pick{of {side theirs, at [monster, support, ground]}}], [gain 2000]]",
+      "static give {to: all{side mine, at monster, face up, theme Hội Anh Em, types [normal, effect], level [1,4]}, give:[no_destroy battle]}"
+     ],
+     "role": "finisher"
+    },
+    {
+     "id": "dr-livesey",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 7,
+     "atk": 2600,
+     "def": 2000,
+     "modular": false,
+     "route": "Synchro cấp 7: 1 Tuner Lướt Reels + 1 quái không phải Tuner trở lên (ví dụ RL2 cấp 3 + 1 quái cấp 4).",
+     "joke": "Bác sĩ Livesey sải bước cười ha hả theo nhạc phonk: ông cứ đi thẳng tới, không gì chen ngang nổi.",
+     "hook": "Khi lá này tuyên bố tấn công: tới hết lượt đối thủ không được kích hoạt lá ở vùng phép, bẫy, và không ai đáp lại được hiệu ứng này. Khi lá này phá một quái trong chiến đấu: gây sát thương bằng nửa ATK của quái đó.",
+     "ops": [
+      "needs 1 tuner {theme Lướt Reels} + n[1,4] non-tuner",
+      "trigger must on attack_declared {this}",
+      "no_reply",
+      "lock {who: theirs, no: activate{at [support, ground]}, until: turn_end}",
+      "trigger on beat_in_battle {this}",
+      "damage {atk_of: partner, half: true}"
+     ],
+     "role": "finisher"
+    },
+    {
+     "id": "dramatic-chipmunk",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Lật Kèo",
+     "level": 7,
+     "atk": 2400,
+     "def": 2600,
+     "modular": true,
+     "route": "Bỏ 1 lá khác trên tay để gọi đặc biệt từ tay (mỗi lượt 1 lá), hoặc hiến tế 2 quái; sau đó tự úp xuống để chờ lật.",
+     "joke": "Sóc kịch tính quay phắt lại nhìn thẳng vào ống kính theo tiếng nhạc 'tèn tén ten': bí mật nào cũng lộ.",
+     "hook": "LẬT: xem toàn bộ tay đối thủ, chọn 1 lá ở đó xáo về bộ bài, rồi đối thủ rút 1 lá. Mỗi lượt 1 lần: úp lá này xuống thế thủ.",
+     "ops": [
+      "summon_once",
+      "own_way {cost:[discard pick{n 1, of {side mine, at hand, other}}]}",
+      "flip",
+      "reveal all{side theirs, at hand}",
+      "then to_deck pick{of {side theirs, at hand}}",
+      "if_so draw {n 1, who theirs}",
+      "ignition",
+      "limit copy 1",
+      "turn {what: this, to: down}"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "flappy-bird",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2300,
+     "def": 1500,
+     "modular": true,
+     "route": "Synchro cấp 7: 1 Tuner + 1 quái không phải Tuner trở lên (Toang có Tuner cấp 1 đến 3, ví dụ N15 hoặc TG-03 cấp 3 + 1 quái cấp 4).",
+     "joke": "Flappy Bird: đụng ống là chết liền, nhưng ai cũng bấm 'chơi lại' thêm ván nữa.",
+     "hook": "Khi lá này bị phá: ở Chặng Chờ kế tiếp, trả 500 điểm gốc để gọi đặc biệt nó trở lại từ mộ.",
+     "ops": [
+      "needs 1 tuner + n[1,4] non-tuner",
+      "trigger on destroyed {this}",
+      "limit use 1",
+      "later {at: standby, run:[pay 500, and, summon {what: this}]}"
+     ],
+     "role": "comeback"
+    },
+    {
+     "id": "futurama-fry",
+     "type": "fusion",
+     "tier": "boss",
+     "theme": "Ai Hỏi",
+     "level": 7,
+     "atk": 2500,
+     "def": 2000,
+     "modular": false,
+     "route": "Fusion: 1 quái Ai Hỏi + 1 quái bất kỳ, dung hợp bằng phép CP27 'Điệu Nhảy Hợp Thể' hoặc hiệu ứng của PPAP.",
+     "joke": "Fry nheo mắt nghi ngờ: 'không biết là nó mạnh thật, hay chỉ đang làm màu'.",
+     "hook": "(Hiệu ứng nhanh, mỗi lượt 1 lần) Chọn 1 quái ngửa của đối thủ rồi chọn 1: hiệu ứng của nó bị vô hiệu tới hết lượt; hoặc nó không được tấn công tới hết lượt.",
+     "ops": [
+      "needs n[1,1] of {theme Ai Hỏi} + n[1,1] of {}",
+      "quick (on field, both turns)",
+      "limit copy 1",
+      "target {side theirs, at monster, face up}",
+      "choose [[give {to: target, give:[negated], until: turn_end}], [give {to: target, give:[no_attack], until: turn_end}]]"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "gangnam-style",
+     "type": "xyz",
+     "tier": "sieu boss",
+     "theme": "Vũ Điệu",
+     "level": 4,
+     "atk": 3000,
+     "def": 2500,
+     "modular": true,
+     "route": "Xyz hạng 4: 3 quái cấp 4 bất kỳ.",
+     "joke": "Gangnam Style: nhạc lên là cả thế giới nhảy điệu cưỡi ngựa theo, không ai đứng yên được.",
+     "hook": "(Hiệu ứng nhanh, mỗi lượt 1 lần) Tách 1 nguyên liệu: đổi thế mọi quái ngửa của đối thủ. Quái Vũ Điệu của bạn gây sát thương xuyên thủ.",
+     "ops": [
+      "needs n[3,3] of {level [4,4]}",
+      "quick (on field, both turns)",
+      "cost detach 1",
+      "limit copy 1",
+      "turn {what: all{side theirs, at monster, face up}, to: swap}",
+      "static give {to: all{side mine, at monster, face up, theme Vũ Điệu}, give:[pierce]}"
+     ],
+     "role": "finisher"
+    },
+    {
+     "id": "ghen-co-vy",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Vũ Điệu",
+     "level": 3,
+     "atk": 2300,
+     "modular": true,
+     "route": "Link-3: 2 quái trở lên bất kỳ.",
+     "joke": "Bài 'Ghen Cô Vy' và vũ điệu rửa tay: ai cũng rửa sạch tay rồi mới làm gì thì làm.",
+     "hook": "Khi được gọi Link: mỗi người xáo cả tay mình về bộ bài rồi rút lại đúng số lá đó.",
+     "ops": [
+      "needs n[2,3] of {}",
+      "arrows x3",
+      "trigger on summoned {this, how:[link]}",
+      "limit use 1",
+      "to_deck all{side mine, at hand}",
+      "then draw {per 1, among: it}",
+      "then to_deck all{side theirs, at hand}",
+      "then draw {n: {per 1, among: it}, who: theirs}"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "john-cena",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Murica",
+     "level": 7,
+     "atk": 2600,
+     "def": 2200,
+     "modular": false,
+     "route": "Synchro cấp 7: 1 Tuner Murica + 1 quái không phải Tuner trở lên (ví dụ US2 'Tiếng Thét Đại Bàng Hói' cấp 3 + 1 quái cấp 4).",
+     "joke": "'You can't see me': bàn tay khua trước mặt của John Cena, đã không thấy thì chẳng ai nhắm trúng được.",
+     "hook": "Lá này không thể bị hiệu ứng chọn làm mục tiêu và không thể bị chọn làm mục tiêu tấn công. Nếu bạn không có quái nào khác, đối thủ vẫn đánh trực tiếp được.",
+     "ops": [
+      "needs 1 tuner {theme Murica} + n[1,4] non-tuner",
+      "static give {to: this, give:[untargetable, hidden]}"
+     ],
+     "role": "finisher"
+    },
+    {
+     "id": "keyboard-cat",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 7,
+     "atk": 2400,
+     "def": 2000,
+     "modular": true,
+     "route": "Gọi hiến tế bằng 2 quái; hoặc tự nhảy ra từ tay khi một quái của bạn bị phá.",
+     "joke": "Mèo đánh đàn 'play him off': có ai vừa thua sấp mặt là mèo lên đàn tiễn khỏi sân khấu.",
+     "hook": "(Từ tay) Khi một quái của bạn trên sân bị phá: gọi đặc biệt lá này. Khi được gọi từ tay, chọn 1 quái ngửa của đối thủ có ATK từ 2400 trở xuống: gửi nó vào mộ.",
+     "ops": [
+      "trigger from [hand] when",
+      "on destroyed {of: {side mine, class monster}, from:[monster]}",
+      "limit use 1",
+      "summon {what: this}",
+      "trigger on summoned {this, from:[hand]}",
+      "limit use 1",
+      "target {side theirs, at monster, face up, atk [0, 2400]}",
+      "send target"
+     ],
+     "role": "comeback"
+    },
+    {
+     "id": "kirby-eating",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 4,
+     "atk": 2000,
+     "def": 2000,
+     "modular": true,
+     "route": "Xyz hạng 4: 2 quái cấp 4 bất kỳ.",
+     "joke": "Kirby há miệng hút sạch mọi thứ trước mặt, to cỡ nào cũng trôi vào bụng.",
+     "hook": "Mỗi lượt 1 lần, tách 1 nguyên liệu, chọn 1 quái ngửa của đối thủ có ATK từ 2000 trở lên: nhét nó xuống dưới lá này làm nguyên liệu.",
+     "ops": [
+      "needs n[2,2] of {level [4,4]}",
+      "ignition",
+      "cost detach 1",
+      "limit use 1",
+      "target {side theirs, at monster, face up, atk [2000, 9999]}",
+      "attach target"
+     ],
+     "role": "comeback"
+    },
+    {
+     "id": "labubu",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 3,
+     "atk": 2200,
+     "modular": false,
+     "route": "Link-3: 1 quái Lướt Reels + 1 đến 2 quái bất kỳ.",
+     "joke": "Labubu và cơn sốt hộp mù: mở ra rồi mới biết mình trúng con nào.",
+     "hook": "Mỗi lượt 1 lần, trả 800 điểm gốc: gọi đặc biệt ngẫu nhiên 1 quái cấp 4 trở xuống từ bộ bài của bạn.",
+     "ops": [
+      "needs n[1,1] of {theme Lướt Reels} + n[1,2] of {}",
+      "arrows x3",
+      "ignition",
+      "cost pay 800",
+      "limit use 1",
+      "summon {what: pick{random, of {side mine, at deck, class monster, level [1,4]}}}"
+     ],
+     "role": "engine"
+    },
+    {
+     "id": "leeroy-jenkins",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2000,
+     "def": 1000,
+     "modular": true,
+     "route": "Khi đối thủ có từ 3 quái trở lên: gọi đặc biệt từ tay (mỗi lượt 1 lá); hoặc hiến tế 2 quái.",
+     "joke": "Cả đội đang bàn kế hoạch thì Leeroy hét tên mình rồi lao thẳng vào: cả đội nằm hết, còn anh thì 'ít ra tôi có gà'.",
+     "hook": "Khi lá này tuyên bố tấn công: phá mọi quái khác trên sân, của cả hai bên. Khi lá này bị phá: bạn hồi 1000 điểm gốc.",
+     "ops": [
+      "summon_once",
+      "own_way {if:[have {of: {side theirs, at monster}, min: 3}]}",
+      "trigger must on attack_declared {this}",
+      "destroy all{at monster, other}",
+      "trigger on destroyed {this}",
+      "gain 1000"
+     ],
+     "role": "comeback"
+    },
+    {
+     "id": "math-lady",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Sinh Viên",
+     "level": 3,
+     "atk": 2300,
+     "modular": false,
+     "route": "Link-3: 1 quái Sinh Viên + 1 đến 2 quái bất kỳ.",
+     "joke": "Quý cô nhẩm tính giữa những công thức bay quanh đầu: tính lại một lượt, con số trước mặt ra khác hẳn.",
+     "hook": "(Hiệu ứng nhanh, mỗi lượt 1 lần, dùng được trong Bước Sát thương) Chọn 1 quái ngửa trên sân rồi chọn 1: ATK của nó giảm một nửa tới hết lượt; hoặc ATK và DEF của nó đổi chỗ cho nhau tới hết lượt.",
+     "ops": [
+      "needs n[1,1] of {theme Sinh Viên} + n[1,2] of {}",
+      "arrows x3",
+      "quick (on field, both turns)",
+      "damage_step",
+      "limit copy 1",
+      "target {at monster, face up}",
+      "choose [[give {to: target, give:[atk_halved], until: turn_end}], [give {to: target, give:[swapped], until: turn_end}]]"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "moo-deng",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Cà Khịa",
+     "level": 4,
+     "atk": 1800,
+     "def": 2500,
+     "modular": true,
+     "route": "Xyz hạng 4: 2 quái cấp 4 bất kỳ (Cà Khịa có CK-01, CK-02, CK-04, CK-06, CK-08, CP13, Q9).",
+     "joke": "Bé hà mã lùn Moo Deng: ai cũng muốn chọc, chọc vào là bị cạp lại.",
+     "hook": "Đối thủ phải tấn công lá này khi tấn công được. Sau khi lá này chiến đấu với một quái: tách 1 nguyên liệu để trả quái đó về tay.",
+     "ops": [
+      "needs n[2,2] of {level [4,4]}",
+      "static give {to: this, give:[lure]}",
+      "trigger on fight [after, {this: true}]",
+      "cost detach 1",
+      "to_hand partner"
+     ],
+     "role": "wall"
+    },
+    {
+     "id": "nailong",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Đấu Đồ",
+     "level": 7,
+     "atk": 2400,
+     "def": 2200,
+     "modular": true,
+     "route": "Khi bạn có từ 2 lá ở vùng phép, bẫy: gọi đặc biệt từ tay; hoặc hiến tế 2 quái.",
+     "joke": "Nailong, chú khủng long vàng béo tròn: đã rước một con về là kiểu gì cũng có thêm con nữa đứng chung kệ.",
+     "hook": "Khi được gọi từ tay: gọi đặc biệt 1 'Nailong' khác từ bộ bài hoặc mộ của bạn; lượt này con đó không được tấn công.",
+     "ops": [
+      "own_way {if:[have {of: {side mine, at [support, ground]}, min: 2}]}",
+      "no summon_once (the second copy must be allowed)",
+      "trigger on summoned {this, from:[hand]}",
+      "limit use 1",
+      "summon {what: pick{of {side mine, at [deck, grave], card <this card's own code>}}}",
+      "if_so give {to: it, give:[no_attack], until: turn_end}"
+     ],
+     "role": "engine"
+    },
+    {
+     "id": "nguoi-xanh",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Vũ Điệu",
+     "level": 3,
+     "atk": 2100,
+     "modular": true,
+     "route": "Link-3: 2 quái trở lên bất kỳ.",
+     "joke": "Người xanh nhảy múa: đang căng thẳng mấy cũng bị cắt ngang bằng một đoạn người xanh quẩy tưng bừng.",
+     "hook": "(Hiệu ứng nhanh, trong Chặng Chiến đấu của đối thủ, không thể đáp lại) Trả lá này về Extra Deck: kết thúc Chặng Chiến đấu.",
+     "ops": [
+      "needs n[2,3] of {}",
+      "arrows x3",
+      "quick (on field)",
+      "no_reply",
+      "if [turn theirs, phase [battle]]",
+      "cost to_deck this",
+      "end_battle"
+     ],
+     "role": "wall"
+    },
+    {
+     "id": "nihilist-penguin",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Ai Hỏi",
+     "level": 7,
+     "atk": 2500,
+     "def": 2000,
+     "modular": true,
+     "route": "Khi bạn không có quái nào còn đối thủ có: gọi đặc biệt từ tay (mỗi lượt 1 lá); hoặc hiến tế 2 quái.",
+     "joke": "Chú chim cánh cụt lặng lẽ rời đàn, một mình đi thẳng về phía núi; ai hỏi cũng không trả lời.",
+     "hook": "(Hiệu ứng nhanh) Loại lá này khỏi cuộc chơi, chọn 1 quái ngửa của đối thủ: loại quái đó theo. Khi lá này bị loại: rút 1 lá.",
+     "ops": [
+      "summon_once",
+      "own_way {if:[none {side mine, at [monster]}, have {of: {side theirs, at [monster]}}]}",
+      "quick (on field, both turns)",
+      "cost banish this",
+      "target {side theirs, at monster, face up}",
+      "banish target",
+      "trigger from [out] on banished {this}",
+      "limit use 1",
+      "draw 1"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "offline-dino",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2500,
+     "def": 2000,
+     "modular": true,
+     "route": "Khi điểm gốc của bạn thấp hơn đối thủ: gọi đặc biệt từ tay (mỗi lượt 1 lá); hoặc hiến tế 2 quái.",
+     "joke": "Khủng long mất mạng của trình duyệt: rớt mạng rồi thì chẳng ai tải được gì, chỉ còn cách ngồi nhảy qua xương rồng.",
+     "hook": "Khi lá này ngửa trên sân, không ai được lấy lá từ bộ bài lên tay bằng hiệu ứng (rút bài vẫn được).",
+     "ops": [
+      "summon_once",
+      "own_way {if:[lp_behind]}",
+      "static lock {who: both, no: search}"
+     ],
+     "role": "wall"
+    },
+    {
+     "id": "pedro-raccoon",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Vũ Điệu",
+     "level": 4,
+     "atk": 2100,
+     "def": 1900,
+     "modular": true,
+     "route": "Xyz hạng 4: 2 quái cấp 4 bất kỳ.",
+     "joke": "Gấu mèo Pedro xoay vòng vòng theo nhạc 'Pedro, Pedro, Pedro-pe': cái gì dính vào cũng bị cuốn quay tít.",
+     "hook": "Mỗi lượt 1 lần, tách 1 nguyên liệu, chọn 1 lá trên sân của đối thủ: xáo nó về bộ bài.",
+     "ops": [
+      "needs n[2,2] of {level [4,4]}",
+      "ignition",
+      "cost detach 1",
+      "limit copy 1",
+      "target {side theirs, at [monster, support, ground]}",
+      "to_deck target"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "popcat",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 3,
+     "atk": 2300,
+     "modular": false,
+     "route": "Link-3: 1 quái Mèo Meme + 1 đến 2 quái bất kỳ.",
+     "joke": "Popcat há miệng 'pop pop pop': mỗi tiếng pop là một thứ gì đó vỡ.",
+     "hook": "Khi được gọi Link: phá tối đa 2 lá ở vùng phép, bẫy của đối thủ.",
+     "ops": [
+      "needs n[1,1] of {theme Mèo Meme} + n[1,2] of {}",
+      "arrows x3",
+      "trigger on summoned {this, how:[link]}",
+      "limit use 1",
+      "destroy pick{n 2, up_to, of {side theirs, at [support, ground]}}"
+     ],
+     "role": "finisher"
+    },
+    {
+     "id": "ppap",
+     "type": "fusion",
+     "tier": "boss",
+     "theme": "Vũ Điệu",
+     "level": 6,
+     "atk": 2200,
+     "def": 2000,
+     "modular": true,
+     "route": "Fusion: 2 quái bất kỳ, dung hợp bằng phép CP27 'Điệu Nhảy Hợp Thể'.",
+     "joke": "'I have a pen, I have an apple... Uh! Apple-pen': cứ có hai thứ trong tay là ghép được thành một.",
+     "hook": "Mỗi lượt 1 lần: gọi Fusion 1 quái từ Extra Deck, dùng quái trên tay hoặc trên sân của bạn làm nguyên liệu.",
+     "ops": [
+      "needs n[2,2] of {}",
+      "ignition",
+      "limit use 1",
+      "fuse {of: {}, with: {side mine, at [hand, monster]}}"
+     ],
+     "role": "engine"
+    },
+    {
+     "id": "ran-quang-tri",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 8,
+     "atk": 2500,
+     "def": 2800,
+     "modular": true,
+     "route": "Gọi hiến tế bằng 2 quái; hoặc hiến tế 'Mèo Hoàng Hậu Quảng Trị' của bạn để gọi đặc biệt từ tay (mỗi lượt 1 lá).",
+     "joke": "Linh vật rắn Quảng Trị năm Tỵ uy nghi tới mức cả nước khen, nhận bàn giao từ Mèo Hoàng Hậu năm Mão.",
+     "hook": "Quái khác của bạn không bị hiệu ứng phá. Khi được gọi: mỗi người rút 1 lá.",
+     "ops": [
+      "summon_once",
+      "own_way {cost:[tribute pick{of {side mine, at monster, card <code of meo-hoang-hau>}}]}",
+      "static give {to: all{side mine, at monster, face up, other}, give:[no_destroy effect]}",
+      "trigger on summoned {this}",
+      "limit use 1",
+      "draw {n 1, who both}"
+     ],
+     "role": "wall"
+    },
+    {
+     "id": "salt-bae",
+     "type": "fusion",
+     "tier": "boss",
+     "theme": "Cà Khịa",
+     "level": 8,
+     "atk": 2700,
+     "def": 2000,
+     "modular": false,
+     "route": "Fusion: 1 quái Cà Khịa + 1 quái bất kỳ, dung hợp bằng phép CP27 'Điệu Nhảy Hợp Thể' hoặc hiệu ứng của PPAP.",
+     "joke": "Thánh rắc muối: thái xong còn nghiêng tay rắc thêm một nhúm muối thật điệu nghệ.",
+     "hook": "Lá này gây sát thương xuyên thủ. Mỗi khi đối thủ nhận sát thương chiến đấu: rắc thêm 500 sát thương, tối đa 3 lần mỗi lượt.",
+     "ops": [
+      "needs n[1,1] of {theme Cà Khịa} + n[1,1] of {}",
+      "static give {to: this, give:[pierce]}",
+      "trigger on damaged [theirs, {why:[battle]}]",
+      "limit use 3",
+      "damage 500"
+     ],
+     "role": "finisher"
+    },
+    {
+     "id": "see-tinh",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Vũ Điệu",
+     "level": 4,
+     "atk": 2200,
+     "def": 2000,
+     "modular": true,
+     "route": "Xyz hạng 4: 2 quái cấp 4 bất kỳ.",
+     "joke": "'See Tình': giai điệu vừa cất lên là ai mới bước ra cũng xiêu lòng nhảy theo.",
+     "hook": "(Hiệu ứng nhanh, mỗi lượt 1 lần) Khi đối thủ gọi đặc biệt một quái: tách 1 nguyên liệu để giành quyền điều khiển quái đó tới Chặng Cuối.",
+     "ops": [
+      "needs n[2,2] of {level [4,4]}",
+      "quick when",
+      "on summoned {of: {side theirs}, how:[special, fusion, ritual, synchro, xyz, link]}",
+      "cost detach 1",
+      "limit copy 1",
+      "control {what: cause, until: end_phase}"
+     ],
+     "role": "disruption"
+    },
+    {
+     "id": "suez-ship",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 8,
+     "atk": 0,
+     "def": 3000,
+     "modular": true,
+     "route": "Gọi hiến tế bằng 2 quái.",
+     "joke": "Tàu Ever Given kẹt ngang kênh đào Suez: một con tàu nằm chắn là cả thế giới tắc hàng.",
+     "hook": "Khi lá này ngửa trên sân, không ai được gọi đặc biệt quái từ Extra Deck. Mỗi Chặng Chờ của bạn: trả 1000 điểm gốc, nếu không thì phá lá này.",
+     "ops": [
+      "static lock {who: both, no: special_summon{at [extra]}}",
+      "trigger must on phase [standby, mine]",
+      "choose [[pay 1000], [destroy this]]"
+     ],
+     "role": "wall"
+    },
+    {
+     "id": "wojak",
+     "type": "ritual",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2600,
+     "def": 2000,
+     "modular": false,
+     "route": "Nghi lễ: gọi bằng phép TG-13 'Lễ cúng deadline' (gọi được mọi quái Nghi lễ Toang trên tay).",
+     "joke": "Wojak 'that feel': gương mặt buồn của Internet, càng thua càng thấm và muốn ai cũng thấm cùng.",
+     "hook": "Khi được gọi Nghi lễ lúc điểm gốc của bạn thấp hơn đối thủ: bạn có thể trả nửa điểm gốc của mình để đối thủ mất nửa điểm gốc của họ. Khi điểm gốc của bạn thấp hơn đối thủ, lá này không bị phá trong chiến đấu.",
+     "ops": [
+      "type ritual, summoned by rite TG-13",
+      "trigger on summoned {this, how:[ritual]}",
+      "if [lp_behind]",
+      "cost pay {half_lp: mine}",
+      "limit use 1",
+      "damage {half_lp: theirs}",
+      "static if [lp_behind] give {to: this, give:[no_destroy battle]}"
+     ],
+     "role": "comeback"
+    },
+    {
+     "id": "always-has-been",
+     "type": "trap",
+     "tier": "-",
+     "theme": "Lật Kèo",
+     "modular": true,
+     "route": "Bẫy thường: úp trước, lật ở lượt của bất kỳ ai.",
+     "joke": "Hai phi hành gia nhìn về Trái Đất: 'Hoá ra toàn là quái thường à?' - 'Xưa nay vẫn vậy.'",
+     "hook": "Mọi quái ngửa trên sân bị vô hiệu hiệu ứng tới hết lượt này.",
+     "ops": [
+      "activate (trap)",
+      "give {to: all{at monster, face up}, give:[negated], until: turn_end}"
+     ],
+     "role": "board answer"
+    },
+    {
+     "id": "bac-bling",
+     "type": "field",
+     "tier": "-",
+     "theme": "Vũ Điệu",
+     "modular": true,
+     "route": "Phép sân: đặt vào ô sân và ở lại.",
+     "joke": "'Bắc Bling': lời mời về Bắc Ninh xem hội, khách nào về cũng được đón và kéo vào cuộc vui.",
+     "hook": "Mỗi lượt 1 lần, bỏ 1 lá trên tay, chọn 1 quái cấp 4 trong mộ của bạn: gọi đặc biệt nó ở thế thủ.",
+     "ops": [
+      "type field (activate as existing field spells do)",
+      "ignition",
+      "limit copy 1",
+      "cost discard pick{n 1, of {side mine, at hand}}",
+      "target {side mine, at grave, types [normal, effect], level [4,4]}",
+      "summon {what: target, pose: defense}"
+     ],
+     "role": "enabler"
+    },
+    {
+     "id": "bien-co-dam-gio",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Vũ Điệu",
+     "modular": true,
+     "route": "Phép thường, mỗi lượt kích hoạt 1 lá.",
+     "joke": "Đám giỗ bên cồn: họ hàng kéo về ngồi kín mâm, tàn tiệc là ai về nhà nấy.",
+     "hook": "Chọn tối đa 2 quái cấp 4 trở xuống trong mộ của bạn: gọi đặc biệt chúng ở thế thủ. Tới Chặng Cuối, loại chúng khỏi cuộc chơi nếu còn trên sân.",
+     "ops": [
+      "activate (spell)",
+      "limit activate 1",
+      "target {n 2, up_to, of {side mine, at grave, types [normal, effect], level [1,4]}}",
+      "summon {what: target, pose: defense}",
+      "then later {at: end, run:[banish it]}"
+     ],
+     "role": "enabler"
+    },
+    {
+     "id": "cho-dui",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Hội Anh Em",
+     "level": 2,
+     "atk": 600,
+     "def": 400,
+     "modular": true,
+     "route": "Gọi thường; hoặc bỏ từ tay để dùng hiệu ứng nhanh.",
+     "joke": "Dúi, chú chó có đủ họ tên như người: sai gì cũng tha về, kể cả đồ của nhà hàng xóm.",
+     "hook": "(Hiệu ứng nhanh, từ tay) Bỏ lá này, chọn 1 lá trong mộ của đối thủ: loại nó khỏi cuộc chơi. Khi được gọi thường: lấy 1 quái cấp 4 trở xuống khác từ mộ của bạn lên tay.",
+     "ops": [
+      "quick from [hand]",
+      "cost discard this",
+      "limit use 1",
+      "target {side theirs, at grave}",
+      "banish target",
+      "trigger on summoned {this, how:[normal]}",
+      "limit use 1",
+      "to_hand pick{of {side mine, at grave, types [normal, effect], level [1,4], other}}"
+     ],
+     "role": "hand trap"
+    },
+    {
+     "id": "distracted-boyfriend",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Lật Kèo",
+     "modular": true,
+     "route": "Phép thường, mỗi lượt kích hoạt 1 lá.",
+     "joke": "Anh bạn trai đang đi cùng người yêu mà ngoái nhìn theo người khác: thấy cái mới là quên luôn phe mình.",
+     "hook": "Trả 800 điểm gốc, chọn 1 quái ngửa của đối thủ: giành quyền điều khiển nó tới Chặng Cuối. Lượt này nó không được tấn công.",
+     "ops": [
+      "activate (spell)",
+      "cost pay 800",
+      "limit activate 1",
+      "target {side theirs, at monster, face up}",
+      "control {what: target, until: end_phase}",
+      "also give {to: target, give:[no_attack], until: turn_end}"
+     ],
+     "role": "board answer"
+    },
+    {
+     "id": "drake-hotline",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Cà Khịa",
+     "modular": true,
+     "route": "Phép nhanh: kích hoạt từ tay ở lượt mình, hoặc úp rồi dùng ở lượt đối thủ.",
+     "joke": "Drake giơ tay gạt cái này, rồi chỉ tay ưng cái kia.",
+     "hook": "Chọn 1 lá trong mộ của đối thủ và 1 quái trong mộ của bạn: xáo lá của đối thủ về bộ bài, lấy quái của bạn lên tay.",
+     "ops": [
+      "activate (quick spell)",
+      "limit activate 1",
+      "target {side theirs, at grave}",
+      "second {side mine, at grave, class monster}",
+      "to_deck target",
+      "also to_hand second"
+     ],
+     "role": "utility"
+    },
+    {
+     "id": "expanding-brain",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Trung lập",
+     "level": 1,
+     "atk": 200,
+     "def": 300,
+     "modular": true,
+     "route": "Gọi thường.",
+     "joke": "Não khai sáng: mỗi nấc là bộ não sáng rực thêm một bậc, dù ý tưởng thì càng lúc càng ngáo.",
+     "hook": "Quái Tuner. Mỗi lượt 1 lần, chọn 1: lá này tăng 1, 2 hoặc 3 cấp tới hết lượt.",
+     "ops": [
+      "tuner: true",
+      "ignition",
+      "limit copy 1",
+      "choose [[give {to: this, give:[level 1], until: turn_end}], [give {to: this, give:[level 2], until: turn_end}], [give {to: this, give:[level 3], until: turn_end}]]"
+     ],
+     "role": "enabler"
+    },
+    {
+     "id": "gopi",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Ai Hỏi",
+     "level": 2,
+     "atk": 500,
+     "def": 800,
+     "modular": true,
+     "route": "Gọi thường; hoặc bỏ từ tay để dùng hiệu ứng nhanh.",
+     "joke": "'Im lặng đi Gopi!': câu thoại lồng tiếng phim Ấn Độ được dân mạng mượn để ngắt lời ai đang nói dở.",
+     "hook": "(Hiệu ứng nhanh, từ tay) Khi đối thủ kích hoạt hiệu ứng quái: bỏ lá này để vô hiệu hiệu ứng đó. Quái đó không được tấn công tới hết lượt.",
+     "ops": [
+      "quick from [hand]",
+      "on activated {side theirs, class:[monster]}",
+      "cost discard this",
+      "limit use 1",
+      "negate effect",
+      "also give {to: answered, give:[no_attack], until: turn_end}"
+     ],
+     "role": "hand trap"
+    },
+    {
+     "id": "grus-plan",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Toang",
+     "modular": true,
+     "route": "Phép thường, mỗi lượt kích hoạt 1 lá.",
+     "joke": "Kế hoạch của Gru: ba bước đầu trơn tru, tới bảng cuối mới ngớ ra là mình tự hại mình.",
+     "hook": "Lấy 1 quái cấp 7 trở lên từ bộ bài lên tay. Tới Chặng Cuối của lượt này, bỏ 1 lá trên tay.",
+     "ops": [
+      "activate (spell)",
+      "limit activate 1",
+      "to_hand pick{of {side mine, at deck, class monster, level [7,12]}}",
+      "then later {at: end, run:[discard pick{of {side mine, at hand}}]}"
+     ],
+     "role": "tutor"
+    },
+    {
+     "id": "inhaling-seagull",
+     "type": "trap",
+     "tier": "-",
+     "theme": "Trung lập",
+     "modular": true,
+     "route": "Bẫy thường: úp trước, lật ở lượt của bất kỳ ai.",
+     "joke": "Hải âu hít một hơi thật sâu, thật sâu... rồi mới gào hết cỡ.",
+     "hook": "Tới Chặng Chờ kế tiếp: phá mọi lá ở vùng phép, bẫy của đối thủ.",
+     "ops": [
+      "activate (trap)",
+      "later {at: standby, run:[destroy all{side theirs, at [support, ground]}]}"
+     ],
+     "role": "board answer"
+    },
+    {
+     "id": "instagram-egg",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Lướt Reels",
+     "level": 1,
+     "atk": 0,
+     "def": 2000,
+     "modular": true,
+     "route": "Gọi thường hoặc úp.",
+     "joke": "Quả trứng kỷ lục: chỉ là một quả trứng nằm im mà gom like vượt mọi ngôi sao.",
+     "hook": "Mỗi Chặng Cuối của cả hai người: đặt 1 dấu Like lên lá này. Bỏ 2 dấu Like và hiến tế lá này: gọi đặc biệt 1 quái cấp 7 trở lên từ tay.",
+     "ops": [
+      "trigger must on phase [end, both]",
+      "counter {on: this, name: Like, n: 1}",
+      "ignition",
+      "cost counter {on: this, name: Like, n: -2}",
+      "cost tribute this",
+      "summon {what: pick{of {side mine, at hand, class monster, level [7,12]}}}"
+     ],
+     "role": "enabler"
+    },
+    {
+     "id": "is-this-a-pigeon",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Ai Hỏi",
+     "modular": true,
+     "route": "Phép nhanh: kích hoạt từ tay ở lượt mình, hoặc úp rồi dùng ở lượt đối thủ.",
+     "joke": "Chàng trai chỉ vào con bướm và hỏi 'Đây là bồ câu à?': nhìn một đằng, gọi tên một nẻo.",
+     "hook": "Chọn 1 quái ngửa trên sân: tăng hoặc giảm 1 cấp của nó tới hết lượt, rồi rút 1 lá.",
+     "ops": [
+      "activate (quick spell)",
+      "limit activate 1",
+      "target {at monster, face up, types [normal, effect, ritual, fusion, synchro]}",
+      "choose [[give {to: target, give:[level 1], until: turn_end}], [give {to: target, give:[level -1], until: turn_end}]]",
+      "then draw 1"
+     ],
+     "role": "enabler"
+    },
+    {
+     "id": "left-exit",
+     "type": "trap",
+     "tier": "-",
+     "theme": "Lật Kèo",
+     "modular": true,
+     "route": "Bẫy thường: lật khi quái đối thủ tuyên bố tấn công.",
+     "joke": "Chiếc xe đang chạy thẳng bỗng bẻ lái gắt vào lối ra số 12: đổi ý phút chót, cả hàng xe phía sau loạn theo.",
+     "hook": "Khi quái đối thủ tuyên bố tấn công: trả mọi quái ở thế công của đối thủ về tay.",
+     "ops": [
+      "activate (trap)",
+      "on attack_declared {of: {side theirs}}",
+      "to_hand all{side theirs, at monster, pose attack}"
+     ],
+     "role": "board answer"
+    },
+    {
+     "id": "meo-hoang-hau",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Mèo Meme",
+     "level": 4,
+     "atk": 1500,
+     "def": 1800,
+     "modular": false,
+     "route": "Gọi thường.",
+     "joke": "Linh vật mèo Quảng Trị năm Mão được phong 'hoa hậu mèo' vì dáng ngồi quá kiêu sa; hoàng hậu đi đâu cũng có mèo con theo hầu.",
+     "hook": "Khi lá này từ sân bị gửi vào mộ: gọi đặc biệt 1 quái Mèo Meme cấp 3 trở xuống từ bộ bài.",
+     "ops": [
+      "trigger on to_grave {this, from:[monster]}",
+      "limit use 1",
+      "summon {what: pick{of {side mine, at deck, class monster, theme Mèo Meme, level [1,3]}}}"
+     ],
+     "role": "enabler"
+    },
+    {
+     "id": "meo-ten-cho",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Mèo Meme",
+     "level": 2,
+     "atk": 500,
+     "def": 600,
+     "modular": true,
+     "route": "Gọi thường; hoặc tự nhảy ra từ tay khi đối thủ gọi quái.",
+     "joke": "Con mèo tên là Chó: cứ có ai gọi là nó tưởng gọi mình rồi chạy ra.",
+     "hook": "Quái Tuner. (Từ tay) Khi đối thủ gọi thường hoặc gọi đặc biệt một quái: gọi đặc biệt lá này ở thế thủ.",
+     "ops": [
+      "tuner: true",
+      "trigger from [hand] when",
+      "on summoned {of: {side theirs}, how:[normal, tribute, special, fusion, ritual, synchro, xyz, link]}",
+      "limit use 1",
+      "summon {what: this, pose: defense}"
+     ],
+     "role": "enabler"
+    },
+    {
+     "id": "sieu-to",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Streamer",
+     "modular": true,
+     "route": "Phép nhanh: kích hoạt từ tay ở lượt mình, hoặc úp rồi dùng ở lượt đối thủ; dùng được trong Bước Sát thương.",
+     "joke": "'Siêu to khổng lồ': món gì qua tay cũng thành cỡ đại, nhỏ mấy cũng hoá khổng lồ.",
+     "hook": "Chọn 1 quái cấp 4 trở xuống của bạn: ATK của nó thành gấp đôi ATK gốc tới hết lượt. Tới Chặng Cuối, phá nó.",
+     "ops": [
+      "activate (quick spell)",
+      "damage_step",
+      "target {side mine, at monster, face up, types [normal, effect], level [1,4]}",
+      "give {to: target, give:[original_times 2], until: turn_end}",
+      "then later {at: end, run:[destroy target]}"
+     ],
+     "role": "combat trick"
+    },
+    {
+     "id": "skibidi-toilet",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Brainrot",
+     "level": 4,
+     "atk": 1600,
+     "def": 1000,
+     "modular": true,
+     "route": "Gọi thường; hoặc tự ngoi lên khi bị lật từ bộ bài xuống mộ.",
+     "joke": "Skibidi Toilet: tưởng xả trôi rồi mà cái đầu vẫn ngoi lên khỏi bồn cầu hát tiếp.",
+     "hook": "Khi được gọi thường: gửi 3 lá trên cùng bộ bài của bạn vào mộ. Khi lá này bị gửi từ bộ bài vào mộ: gọi đặc biệt nó.",
+     "ops": [
+      "trigger on summoned {this, how:[normal]}",
+      "limit use 1",
+      "mill 3",
+      "trigger on to_grave {this, from:[deck]}",
+      "limit use 1",
+      "summon {what: this}"
+     ],
+     "role": "engine"
+    },
+    {
+     "id": "stand-banh-mi",
+     "type": "equip",
+     "tier": "-",
+     "theme": "JoJo",
+     "modular": true,
+     "route": "Phép trang bị: gắn lên 1 quái ngửa của bạn.",
+     "joke": "Ổ bánh mì lơ lửng sau lưng như một Stand trong JoJo: Stand tên Bánh Mì, đỡ đòn và tiếp sức cho chủ.",
+     "hook": "Quái được trang bị không bị phá trong chiến đấu. Sau mỗi lần quái đó chiến đấu: bạn hồi 500 điểm gốc.",
+     "ops": [
+      "type equip",
+      "activate target {side mine, at monster, face up}",
+      "equip target",
+      "static give {to: host, give:[no_destroy battle]}",
+      "trigger on fight [after, {host: true}]",
+      "gain 500"
+     ],
+     "role": "protection"
+    },
+    {
+     "id": "tao-quan",
+     "type": "effect",
+     "tier": "lon",
+     "theme": "Cà Khịa",
+     "level": 5,
+     "atk": 2100,
+     "def": 1500,
+     "modular": true,
+     "route": "Gọi hiến tế bằng 1 quái.",
+     "joke": "Táo Quân cuối năm lên chầu, tâu hết chuyện dưới trần rồi lại về trời.",
+     "hook": "Khi được gọi hiến tế: xem toàn bộ tay của đối thủ. Tới Chặng Cuối của bạn: xáo lá này về bộ bài, nếu làm được thì rút 2 lá.",
+     "ops": [
+      "trigger on summoned {this, how:[tribute]}",
+      "reveal all{side theirs, at hand}",
+      "trigger on phase [end, mine]",
+      "limit use 1",
+      "to_deck this",
+      "if_so draw 2"
+     ],
+     "role": "engine"
+    },
+    {
+     "id": "two-buttons",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Trung lập",
+     "modular": true,
+     "route": "Phép thường, mỗi lượt kích hoạt 1 lá.",
+     "joke": "Hai nút bấm đỏ chót và một người toát mồ hôi không biết bấm nút nào: bấm nút nào cũng mất một thứ.",
+     "hook": "Bạn chọn 1: đối thủ tự chọn 1 quái của họ gửi vào mộ; hoặc đối thủ tự chọn 1 lá trên tay của họ bỏ đi.",
+     "ops": [
+      "activate (spell)",
+      "limit activate 1",
+      "choose [[send pick{by: theirs, of {side theirs, at monster}}], [discard pick{by: theirs, of {side theirs, at hand}}]]"
+     ],
+     "role": "board answer"
+    }
+   ],
+   "themes": [
+    {
+     "name": "Vũ Điệu",
+     "is_new": true,
+     "identity": "Hệ toàn boss ở Extra Deck gọi bằng nguyên liệu tự do, 'nhảy' là dời lá chứ không phá: đổi thế, trả về tay hoặc bộ bài, mượn quyền điều khiển, xáo tay. Mượn quái nhỏ: hai quái cấp 4 bất kỳ, hợp nhất là Project Sekai (PJ3, PJ7, PJ12), Hội Anh Em (AE-01, AE-03, AE-09, Q17), Lướt Reels (RL6, RL24), cùng phép CP27 'Điệu Nhảy Hợp Thể' để gọi PPAP; thân riêng chỉ có Em Bé Nhảy 1996, Bắc Bling và Đám Giỗ Bên Cồn nhặt quái từ mộ.",
+     "gets": [
+      "crab-rave",
+      "dancing-baby",
+      "gangnam-style",
+      "ghen-co-vy",
+      "nguoi-xanh",
+      "pedro-raccoon",
+      "ppap",
+      "see-tinh",
+      "bac-bling",
+      "bien-co-dam-gio"
+     ]
+    },
+    {
+     "name": "Trung lập",
+     "is_new": false,
+     "identity": "Lá dùng chung cho mọi bộ bài; đợt này nhận các câu trả lời cho sân lớn không cần hệ (cướp sân, hiến tế quái đối thủ, nuốt boss, ép đối thủ tự chọn, dọn hàng sau có báo trước) và Tuner co giãn cấp.",
+     "gets": [
+      "all-your-base",
+      "among-us",
+      "kirby-eating",
+      "ran-quang-tri",
+      "expanding-brain",
+      "inhaling-seagull",
+      "two-buttons"
+     ]
+    },
+    {
+     "name": "Toang",
+     "is_new": false,
+     "identity": "Hệ 'mọi thứ đổ bể'; nhận hai floodgate công bằng (cấm Extra Deck có phí duy trì, cấm tìm lá cho cả hai bên), lá phá bĩnh từ tay, nút khởi động lại cả sân, các cú trả nửa điểm gốc và phép tìm boss.",
+     "gets": [
+      "blue-screen",
+      "ca-map-cap",
+      "flappy-bird",
+      "leeroy-jenkins",
+      "offline-dino",
+      "suez-ship",
+      "wojak",
+      "grus-plan"
+     ]
+    },
+    {
+     "name": "Mèo Meme",
+     "is_new": false,
+     "identity": "Hệ Synchro mèo; nhận Link đầu tiên, Synchro vô hiệu bằng dấu đếm, quái úp mặt đối thủ ở cả hai lượt, boss tự nhảy ra từ tay và hai quái nhỏ mở đường (thả Tuner từ bộ bài, Tuner theo chân đối thủ).",
+     "gets": [
+      "big-floppa",
+      "bongo-cat",
+      "keyboard-cat",
+      "popcat",
+      "meo-hoang-hau",
+      "meo-ten-cho"
+     ]
+    },
+    {
+     "name": "Lật Kèo",
+     "is_new": false,
+     "identity": "Hệ lật ngược thế trận; nhận quái LẬT thật sự đầu tiên của kho, Xyz 'chớp mắt' loại tạm, boss chặn đòn từ tay và ba lá gỡ sân (vô hiệu cả sân một lượt, mượn quái, đẩy đội hình tấn công về tay).",
+     "gets": [
+      "blinking-guy",
+      "dat-boi",
+      "dramatic-chipmunk",
+      "always-has-been",
+      "distracted-boyfriend",
+      "left-exit"
+     ]
+    },
+    {
+     "name": "Hội Anh Em",
+     "is_new": false,
+     "identity": "Hệ anh em Xyz; nhận Fusion có tên đầu tiên (Swole Doge + Cheems), bức tường hoà bình Capybara và lá chặn mộ từ tay.",
+     "gets": [
+      "capybara",
+      "doge",
+      "cho-dui"
+     ]
+    },
+    {
+     "name": "Ai Hỏi",
+     "is_new": false,
+     "identity": "Hệ hỏi vặn, chen ngang; nhận vô hiệu hiệu ứng quái (lá bỏ từ tay, Fusion chọn chế độ), boss đổi mạng bằng loại bỏ và phép chỉnh cấp.",
+     "gets": [
+      "futurama-fry",
+      "nihilist-penguin",
+      "gopi",
+      "is-this-a-pigeon"
+     ]
+    },
+    {
+     "name": "Cà Khịa",
+     "is_new": false,
+     "identity": "Hệ Fusion châm chọc; nhận Xyz đầu tiên (tường dụ đòn rồi trả quái về tay), Fusion đốt thêm theo sát thương chiến đấu, phép nhanh dọn mộ và quái hiến tế soi tay.",
+     "gets": [
+      "moo-deng",
+      "salt-bae",
+      "drake-hotline",
+      "tao-quan"
+     ]
+    },
+    {
+     "name": "Lướt Reels",
+     "is_new": false,
+     "identity": "Hệ Synchro lướt nhanh; nhận Synchro 7 khoá phép bẫy khi tấn công, Link hộp mù gọi quái ngẫu nhiên từ bộ bài và quả trứng ấp boss.",
+     "gets": [
+      "dr-livesey",
+      "labubu",
+      "instagram-egg"
+     ]
+    },
+    {
+     "name": "Bộ Tộc Mixi",
+     "is_new": false,
+     "identity": "Hệ bầy đàn quanh tộc trưởng; nhận Link-4 kéo anh em từ mộ về và loại quái ngay trong lượt đối thủ.",
+     "gets": [
+      "do-mixi"
+     ]
+    },
+    {
+     "name": "Murica",
+     "is_new": false,
+     "identity": "Hệ Synchro phô trương; nhận Synchro cấp 7 (cấp còn trống giữa 4 và 8) không thể bị chọn làm mục tiêu.",
+     "gets": [
+      "john-cena"
+     ]
+    },
+    {
+     "name": "Sinh Viên",
+     "is_new": false,
+     "identity": "Hệ học hành, tính toán; nhận Link-3 đầu tiên, bẻ chỉ số ngay trong Chặng Chiến đấu của cả hai lượt.",
+     "gets": [
+      "math-lady"
+     ]
+    },
+    {
+     "name": "Đấu Đồ",
+     "is_new": false,
+     "identity": "Hệ phép, bẫy và Link chưa có quái Main Deck; nhận quái Main Deck đầu tiên, gọi được khi có 2 lá hàng sau và kéo thêm bản thứ hai để đủ nguyên liệu cho Link-3 DD-E4.",
+     "gets": [
+      "nailong"
+     ]
+    },
+    {
+     "name": "Streamer",
+     "is_new": false,
+     "identity": "Hệ lên sóng; nhận phép nhanh nhân đôi ATK gốc cho quái nhỏ trong một lượt.",
+     "gets": [
+      "sieu-to"
+     ]
+    },
+    {
+     "name": "Brainrot",
+     "is_new": false,
+     "identity": "Hệ nhảm nhí dai dẳng; nhận quái tự lật bài xuống mộ và tự ngoi lên khi rơi từ bộ bài vào mộ.",
+     "gets": [
+      "skibidi-toilet"
+     ]
+    },
+    {
+     "name": "JoJo",
+     "is_new": false,
+     "identity": "Hệ Stand; nhận phép trang bị 'Stand' che chủ khỏi bị phá trong chiến đấu và hồi điểm gốc sau mỗi trận.",
+     "gets": [
+      "stand-banh-mi"
+     ]
+    }
+   ],
+   "risks": [
+    "Combo phá sân một phía: Rắn Quảng Trị che quái mình khỏi hiệu ứng phá, nên Leeroy Jenkins tấn công là chỉ sân đối thủ bị quét, lặp lại mỗi lượt. Nếu thấy quá tay, đổi Rắn sang che lá phép, bẫy hoặc chỉ che trong chiến đấu.",
+    "Leeroy Jenkins một mình đã phá cả sân rồi đánh lại trực tiếp 2000; bẫy chặn đòn không cứu được vì hiệu ứng nổ ngay lúc tuyên bố tấn công. Điều kiện 'đối thủ có từ 3 quái' là van an toàn duy nhất.",
+    "Floodgate chồng nhau thành khoá cứng: Tàu Kẹt Kênh Đào (cấm Extra Deck) + Khủng Long Mất Mạng và Cá Mập Cắn Cáp (cấm tìm lá) + Capybara (quái ATK gốc từ 2000 không được đánh). Tàu Kẹt nặng tay với 39 bộ bài mẫu sống bằng Extra Deck; Capybara đọc ATK in trên lá nên bộ bài quái nhỏ được buff biến nó thành khoá một phía.",
+    "Mượn quái rồi đem làm nguyên liệu hoặc vật hiến tế là gỡ vĩnh viễn: Bạn Trai Mất Tập Trung (cố ý), See Tình, Căn Cứ Đã Bị Chiếm (đã khoá gọi đặc biệt nhưng vẫn hiến tế để gọi thường được, và sân đối thủ trống cho 2800 đánh thẳng). Chưa rõ lệnh control với all xử lý thế nào khi thiếu ô trống.",
+    "Thân tự hồi và máy đẻ thân, đều đã gắn giới hạn mỗi lượt nhưng cần đo bằng trận thật: Flappy Bird (500 điểm gốc mỗi lần), Em Bé Nhảy 1996 (ăn 2 quái trong mộ; Skibidi Toilet và Đám Giỗ nuôi mộ), Mèo Hoàng Hậu thả Tuner từ bộ bài mỗi khi làm nguyên liệu Synchro hay Link, Labubu, Nailong kéo bản thứ hai, PPAP dung hợp không cần phép (nối với CP27 ra hai Fusion một lượt), Kirby tự bù nguyên liệu bằng quái vừa nuốt.",
+    "Lá mở khoá cho mọi bộ bài: Não Khai Sáng (Tuner cấp 1 tự lên cấp 2 đến 4) mở Synchro cấp 5 đến 10 ở mọi hệ; Kế Hoạch Của Gru tìm và Quả Trứng Kỷ Lục thả boss cấp 7 trở lên không cần hiến tế (không thả được lá own_way only như Kẻ Giả Mạo, Màn Hình Xanh).",
+    "Lệch cán cân với kho hiện có: Bác Sĩ Livesey vô hiệu cả lớp bẫy chặn đòn mà kho đang lạm dụng (hơn 75 lá) trong lượt của mình; Không Thể Thấy Ta chỉ gỡ được bằng hiệu ứng không chọn mục tiêu (đợt này có sẵn Hai Nút Bấm, Kẻ Giả Mạo, Rẽ Gấp Lối Ra 12, Leeroy, Màn Hình Xanh); Popcat và Hải Âu Hít Sâu phạt nặng các hệ sống bằng bẫy như Đấu Đồ, Lật Kèo.",
+    "Các cú lớn cần cân lại con số: Wojak chia đôi điểm gốc đối thủ (đã bó vào lúc mình đang thua điểm để khỏi thành mồi cho combo đốt máu); Màn Hình Xanh xáo cả sân; Moo Deng + Stand Bánh Mì thành tường dụ đòn không chết trong chiến đấu; Big Floppa úp lại Sóc Kịch Tính để soi tay mỗi vòng lượt; Ghen Cô Vy xáo lại tay đối thủ khi tay mình đã trống.",
+    "Hiệu ứng bắt buộc thêm mắt xích mỗi lượt, làm trận chậm: Quả Trứng Kỷ Lục (mọi Chặng Cuối), Bongo Cat, Capybara và Tàu Kẹt (Chặng Chờ). Thánh Rắc Muối chỉ nghe sát thương chiến đấu và có trần 3 lần, Vũ Hội Cua trần 2 lần, nên không tự lặp.",
+    "Đợt này cố ý tiêu vào vùng lệnh chưa lá thật nào dùng, mới chỉ có ở lá thử: control, attach, counter, later, choose, mill, send, discard trong do, detach, hiệu ứng LẬT, random, pick by theirs, up_to, half_lp, does, negate effect, no_reply, damage_step, own_way only, lock tĩnh, các give hidden, direct, atk_halved, original_times, no_destroy, level, các trigger to_grave, left, banished, fight. Tôi đọc mã chứ không chạy cargo hay phép thử nào; phép thử real_decks_play_to_the_end còn đòi mỗi hiệu ứng không tĩnh phải lên chuỗi ít nhất một lần, nên lá điều kiện hẹp (Wojak, Ếch Đi Xe Một Bánh, Mèo Đánh Đàn, See Tình, Tàu Kẹt) cần bộ bài mẫu và bot biết dùng.",
+    "Lời sinh tự động chưa được sinh hay đo độ dài: lời cho các lệnh chưa dùng (choose, original_times, by theirs, lock activate có bộ lọc) chưa kiểm. Lời own_way luôn ghi 'từ tay', nên tôi bỏ kiểu gọi Fusion bằng own_way cho Doge và PPAP; hai lá này cần phép CP27.",
+    "Chỗ ngữ nghĩa người viết dòng cần xác nhận: partner của beat_in_battle và fight; how special có gồm fusion, synchro, xyz, link hay không (tôi liệt kê đủ); bộ lọc level khớp cả hạng Xyz và chỉ số Link nên đã thêm types; turn to down lên quái Link; Rắn Quảng Trị trỏ tới mã của Mèo Hoàng Hậu Quảng Trị nên hai dòng phải vào cùng lúc; phép sân Bắc Bling viết theo mẫu phép sân sẵn có; tên mũi tên Link tôi chỉ ghi số lượng.",
+    "Cơ cấu đợt: 38 boss mà chỉ 8 quái nhỏ mới (7 con, 1 lớn), gần như mọi boss sống nhờ quái nhỏ sẵn có; Toang nhận 7 boss; hệ mới Vũ Điệu (10 lá) không có quái nhỏ riêng; cả 8 Xyz của đợt đều hạng 4 và phần lớn nguyên liệu tự do nên dễ thành 'đồ tốt cho mọi bộ bài' hơn là bản sắc hệ.",
+    "Lá người thật (16 lá): hiệu ứng chỉ diễn lại khoảnh khắc meme (chớp mắt, điệu nhảy, câu thoại, động tác rắc muối) và lời joke tránh bình phẩm con người, nhưng chủ dự án nên đọc lại trước khi vào game; riêng Siêu To Khổng Lồ có vế 'tới Chặng Cuối phá quái' chỉ để cân bằng, có thể đổi nếu thấy không hợp.",
+    "Cách tôi hiểu trường modular: true là lá chơi được ngoài hệ của nó (nguyên liệu hoặc điều kiện không đòi tên hệ).",
+    "Bỏ qua / chưa kiểm: không chạy checker nên 'không trùng hiệu ứng' mới dựa trên đo tần suất lệnh trong 885 lá, chưa so chuỗi JSON; ATK, DEF đặt bằng mắt theo kho.txt (Kẻ Giả Mạo, Leeroy, Màn Hình Xanh, Tàu Kẹt cố ý lệch đường cong; DEF 2000 của Quả Trứng và 3000 của Tàu Kẹt chưa so với trần DEF); Wojak là Ritual cấp 7 nên tôi xếp boss theo dòng 'Main Deck cấp 7-8 có cách gọi riêng'."
+   ]
+  },
+  {
+   "lens": "joke",
+   "cards": [
+    {
+     "id": "all-your-base",
+     "type": "link",
+     "tier": "sieu boss",
+     "theme": "Trung lập",
+     "level": 4,
+     "atk": 2500,
+     "def": 0,
+     "modular": true,
+     "route": "Gọi Link bằng 3 đến 4 quái bất kỳ, nên bộ nào bày được nhiều quái nhỏ cũng dùng được.",
+     "joke": "Câu thoại dịch sai huyền thoại của game Zero Wing: tên trùm CATS hiện lên tuyên bố toàn bộ căn cứ của các ngươi giờ thuộc về chúng ta.",
+     "hook": "Nếu được gọi Link: chiếm quyền điều khiển mọi quái ngửa của đối thủ tới pha Kết thúc, và lượt này bạn không được vào giao tranh. Quái chiếm được đem làm nguyên liệu hay hiến tế chứ không dùng để đánh.",
+     "ops": [
+      "type link, 4 arrows",
+      "needs [{n:[3,4], of:{}}]",
+      "kind trigger",
+      "on summoned {this, how:[link]}",
+      "control {what: all {side: theirs, face: up}, until: end_phase}",
+      "join also",
+      "lock {who: mine, no: enter_battle, until: turn_end}",
+      "limit use 1"
+     ],
+     "role": "Chủ lực lật thế cờ: biến sân đối thủ thành nguyên liệu của mình."
+    },
+    {
+     "id": "always-has-been",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Lật Kèo",
+     "modular": true,
+     "route": "Phép nhanh, kích hoạt từ tay hoặc úp sẵn để dùng trong lượt đối thủ.",
+     "joke": "Phi hành gia nhìn Trái Đất rồi sửng sốt hỏi 'Khoan, tất cả đều là một thứ à?', người phía sau chĩa súng đáp 'Luôn luôn là vậy'.",
+     "hook": "Chọn 1 quái ngửa trên sân; tới hết lượt, công của mọi quái ngửa trên sân bằng công của quái đó. Hoá ra tất cả đều như nhau, nên đánh nhau là cùng bị phá.",
+     "ops": [
+      "type quick",
+      "kind activate",
+      "target {face: up}",
+      "give {to: all {face: up}, give: [atk_is {atk_of: target}], until: turn_end}"
+     ],
+     "role": "Đáp trả trong giao tranh: kéo quái to xuống ngang quái nhỏ, hoặc ngược lại."
+    },
+    {
+     "id": "among-us",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 7,
+     "atk": 2500,
+     "def": 1000,
+     "modular": true,
+     "route": "Cách riêng: gọi đặc biệt từ tay nếu đối thủ điều khiển từ 2 quái trở lên (phải có đám đông để trà trộn); vẫn hiến tế 2 quái để gọi được.",
+     "joke": "Trong Among Us, một người trong phi hành đoàn là kẻ giả mạo: lén hạ từng người rồi chui ống thông gió trốn mất.",
+     "hook": "Mỗi lượt 1 lần: chọn 1 quái ngửa của đối thủ; phá nó, sau đó úp lá này xuống. Hạ xong là trốn, và lúc nằm úp với thủ thấp thì dễ bị loại.",
+     "ops": [
+      "type effect, level 7",
+      "own_way if have {of: {side: theirs}, min: 2}",
+      "kind ignition",
+      "target {side: theirs, face: up}",
+      "destroy target",
+      "join then",
+      "turn {what: this, to: down}",
+      "limit copy 1"
+     ],
+     "role": "Đáp trả kiêm chủ lực: gỡ quái mỗi lượt, đổi lại tự phơi lưng."
+    },
+    {
+     "id": "bac-bling",
+     "type": "field",
+     "tier": "-",
+     "theme": "Quê Mình",
+     "modular": true,
+     "route": "Phép sân, kích hoạt từ tay rồi nằm lại trên sân.",
+     "joke": "MV Bắc Bling của Hoà Minzy: mặc áo tứ thân, cầm nón quai thao mời cả nước về Bắc Ninh chơi.",
+     "hook": "Mỗi lượt 1 lần: gọi đặc biệt 1 quái cấp 4 trở xuống từ tay (mời anh về chơi). Mọi quái hệ Quê Mình của bạn được +300 công.",
+     "ops": [
+      "type field",
+      "kind activate, do []",
+      "kind ignition",
+      "summon {what: pick {of: {side: mine, at: [hand], class: monster, level: [1,4]}}}",
+      "limit copy 1",
+      "kind static",
+      "give {to: all {side: mine, theme: Quê Mình, face: up}, give: [atk 300]}"
+     ],
+     "role": "Mở đường: thêm quái ra sân để đủ lễ vật cho Nghi lễ."
+    },
+    {
+     "id": "bien-co-dam-gio",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Quê Mình",
+     "modular": false,
+     "route": "Phép thường, kích hoạt từ tay.",
+     "joke": "Tiểu phẩm miền Tây của Lê Tuấn Khang: cả nhà chở nhau qua cồn ăn đám giỗ. Tôi nắm ý chung của trào lưu, không chắc câu thoại gốc.",
+     "hook": "Hồi 300 LP cho mỗi quái trong mộ của bạn; mỗi lượt chỉ kích hoạt 1 lá. Giỗ là nhớ người đã khuất: mộ càng đông, cỗ càng to.",
+     "ops": [
+      "type spell",
+      "kind activate",
+      "gain {per: 300, each: {side: mine, at: [grave], class: monster}}",
+      "limit activate 1"
+     ],
+     "role": "Tiếp LP: nạp vốn cho các lá tiêu LP của hệ."
+    },
+    {
+     "id": "big-floppa",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 8,
+     "atk": 2800,
+     "def": 2300,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + 1 hay nhiều quái không phải Tuner, tổng cấp 8; Mèo Meme có sẵn nhiều Tuner cấp 1 đến 3.",
+     "joke": "Big Floppa là con linh miêu tai to được dân mạng tôn làm chúa tể; 'flop' là nằm bẹp xuống.",
+     "hook": "Mỗi lượt 1 lần: chọn 1 quái ngửa của đối thủ; úp nó xuống (bắt nằm bẹp). Lá này xuyên thủ.",
+     "ops": [
+      "type synchro, level 8",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind ignition",
+      "target {side: theirs, face: up}",
+      "turn {what: target, to: down}",
+      "limit copy 1",
+      "kind static",
+      "give {to: this, give: [pierce]}"
+     ],
+     "role": "Chủ lực: tự mở đường rồi đánh xuyên thủ."
+    },
+    {
+     "id": "blinking-guy",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Ai Hỏi",
+     "level": 3,
+     "atk": 2300,
+     "def": 0,
+     "modular": true,
+     "route": "Gọi Link bằng 2 đến 3 quái bất kỳ; Ai Hỏi vốn chơi Link với dàn quái cấp 4.",
+     "joke": "Ảnh động anh chàng chớp mắt hai lần vì không tin nổi điều vừa nghe: 'Khoan, cái gì cơ?'.",
+     "hook": "(Nhanh) Mỗi lượt 1 lần, khi đối thủ kích hoạt lá hoặc hiệu ứng: vô hiệu kích hoạt đó, nếu làm được thì trả lá đó về tay chủ. Đối thủ được nói lại, nhưng mất nhịp.",
+     "ops": [
+      "type link, 3 arrows",
+      "needs [{n:[2,3], of:{}}]",
+      "kind quick",
+      "on activated {side: theirs}",
+      "negate activation",
+      "join if_so",
+      "to_hand answered",
+      "limit copy 1"
+     ],
+     "role": "Đáp trả: chặn một nước đi mỗi lượt mà không phá lá."
+    },
+    {
+     "id": "blue-screen",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 8,
+     "atk": 0,
+     "def": 2600,
+     "modular": true,
+     "route": "Cách riêng: gọi đặc biệt từ tay nếu trên sân có tổng cộng từ 5 quái (máy quá tải); hoặc hiến tế 2 quái.",
+     "joke": "Màn hình xanh chết chóc của Windows: máy sập giữa chừng, mọi thứ chưa lưu mất sạch và phải khởi động lại.",
+     "hook": "Nếu lá này được gọi: trả mọi quái khác trên sân về tay chủ (bắt buộc). Cả hai khởi động lại từ đầu, quái Extra Deck coi như mất.",
+     "ops": [
+      "type effect, level 8, atk 0",
+      "own_way if have {of: {}, min: 5}",
+      "kind trigger, must",
+      "on summoned {this}",
+      "to_hand {all: {other: true}}"
+     ],
+     "role": "Lật thế cờ: nút đặt lại sân khi đang thua về số quái."
+    },
+    {
+     "id": "bongo-cat",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 6,
+     "atk": 2200,
+     "def": 1800,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 6 (ví dụ Tuner cấp 2 + quái cấp 4 của Mèo Meme).",
+     "joke": "Bongo Cat là chú mèo trắng vỗ hai tay lên trống bongo theo đúng nhịp mọi bản nhạc.",
+     "hook": "Mỗi lần có quái được gọi, bất kể của ai: gây 200 sát thương cho đối thủ (bắt buộc). Mỗi quái ra sân là một nhịp trống.",
+     "ops": [
+      "type synchro, level 6",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind trigger, must",
+      "on summoned {of: {}}",
+      "damage 200"
+     ],
+     "role": "Nối và bào LP: biến chuỗi gọi quái của chính bạn thành sát thương."
+    },
+    {
+     "id": "ca-map-cap",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2500,
+     "def": 2100,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 7; bộ Toang có 7 Tuner.",
+     "joke": "Ở Việt Nam hễ mạng chậm là 'cá mập cắn cáp': cáp quang biển AAG đứt, cả nước rớt mạng.",
+     "hook": "Nếu được gọi Đồng bộ: chọn 1 Phép hoặc Bẫy ngửa trên sân; phá nó (cắn đứt cáp). Chừng nào lá này còn trên sân, cả hai người không thể thêm lá từ bộ bài lên tay.",
+     "ops": [
+      "type synchro, level 7",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind trigger",
+      "on summoned {this, how:[synchro]}",
+      "target {at: [support, ground], face: up}",
+      "destroy target",
+      "kind static",
+      "lock {who: both, no: search}"
+     ],
+     "role": "Đáp trả kiểu khoá: cắt mọi lá tìm bài của cả hai bên."
+    },
+    {
+     "id": "capybara",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Hội Anh Em",
+     "level": 4,
+     "atk": 1500,
+     "def": 2600,
+     "modular": true,
+     "route": "Gọi Xyz bằng 2 quái cấp 4; bộ Hội Anh Em có 15 quái cấp 4.",
+     "joke": "Capybara ngâm suối nước nóng với quả cam trên đầu, bình thản trước mọi chuyện và làm bạn với mọi loài.",
+     "hook": "Buộc đối thủ phải đánh nó trước. Khi lá này bị chọn để đánh: tháo 1 nguyên liệu (thả một quả cam); vô hiệu đòn đánh đó, nếu làm được thì hồi 500 LP.",
+     "ops": [
+      "type xyz, rank 4",
+      "needs [{n:[2,2], of:{level:[4,4]}}]",
+      "kind static",
+      "give {to: this, give: [lure]}",
+      "kind trigger",
+      "on aimed {this}",
+      "cost detach 1",
+      "negate attack",
+      "join if_so",
+      "gain 500"
+     ],
+     "role": "Phòng thủ: hút và chặn hai đòn đánh, giữ sân cho anh em."
+    },
+    {
+     "id": "cho-dui",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Quê Mình",
+     "level": 3,
+     "atk": 1000,
+     "def": 1200,
+     "modular": true,
+     "route": "Gọi thường không cần hiến tế; sau đó làm lễ vật cho Táo Quân hoặc nguyên liệu Link, Xyz cấp 3.",
+     "joke": "Chú chó Nguyễn Văn Dúi ở Hà Giang nổi tiếng vì mặt tròn lông xám trông như con dúi, ai nhìn cũng thấy cưng.",
+     "hook": "Mỗi lượt 1 lần, khi lá này bị chọn để đánh: vô hiệu đòn đánh đó (nhìn mặt là không nỡ). Nếu lá này bị dùng làm nguyên liệu hoặc bị hiến tế: rút 1 lá.",
+     "ops": [
+      "type effect, level 3",
+      "kind trigger",
+      "on aimed {this}",
+      "negate attack",
+      "limit copy 1",
+      "kind trigger",
+      "on used {this, why: [material, tribute]}",
+      "draw 1",
+      "limit use 1"
+     ],
+     "role": "Mở đường kiêm lễ vật: câu được một lượt rồi đổi lấy 1 lá khi bị hiến."
+    },
+    {
+     "id": "crab-rave",
+     "type": "fusion",
+     "tier": "boss",
+     "theme": "Cà Khịa",
+     "level": 7,
+     "atk": 2400,
+     "def": 2000,
+     "modular": false,
+     "route": "Gọi Dung hợp: 1 quái Cà Khịa + 1 quái bất kỳ, bằng lá Điệu Nhảy Hợp Thể mà bộ Cà Khịa đang dùng.",
+     "joke": "Crab Rave: bầy cua nhảy trên bãi biển, luôn đi kèm dòng chữ '... đã ra đi' để ăn mừng khi ai đó hay cái gì đó biến mất.",
+     "hook": "Mỗi lần quái của đối thủ bị phá: gây 400 sát thương cho đối thủ và lá này được +200 công vĩnh viễn (bắt buộc). Có đứa ra đi là cua mở hội.",
+     "ops": [
+      "type fusion, level 7",
+      "needs [{n:[1,1], of:{theme: Cà Khịa}}, {n:[1,1], of:{}}]",
+      "kind trigger, must",
+      "on destroyed {of: {side: theirs}}",
+      "damage 400",
+      "join also",
+      "give {to: this, give: [atk 200], until: forever}"
+     ],
+     "role": "Chủ lực: thưởng cho mỗi lần hạ quái, hợp lối đốt LP của Cà Khịa."
+    },
+    {
+     "id": "dancing-baby",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 8,
+     "atk": 2000,
+     "def": 2000,
+     "modular": true,
+     "route": "Cách riêng: gọi đặc biệt từ tay nếu mộ của bạn có từ 5 quái; hoặc hiến tế 2 quái.",
+     "joke": "Em bé 3D nhảy cha-cha năm 1996 là một trong những video lan truyền đầu tiên của Internet, thời còn gửi nhau qua thư điện tử.",
+     "hook": "Lá này được +100 công cho mỗi quái trong mộ của bạn. Ông tổ của mọi meme: hậu bối nằm xuống càng nhiều thì càng mạnh.",
+     "ops": [
+      "type effect, level 8",
+      "own_way if have {of: {side: mine, at: [grave], class: monster}, min: 5}",
+      "kind static",
+      "give {to: this, give: [atk {per: 100, each: {side: mine, at: [grave], class: monster}}]}"
+     ],
+     "role": "Chủ lực cuối trận: ra sân miễn phí khi mộ đã đầy."
+    },
+    {
+     "id": "dat-boi",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 7,
+     "atk": 2500,
+     "def": 1000,
+     "modular": true,
+     "route": "Cách riêng: gọi đặc biệt từ tay nếu bạn không điều khiển quái nào; hoặc hiến tế 2 quái.",
+     "joke": "'Here come dat boi!': chú ếch đạp xe một bánh lăn vào khung hình, ai thấy cũng chào 'o shit waddup' rồi nó lăn đi mất.",
+     "hook": "Tới pha Kết thúc của bạn: trả lá này về tay (bắt buộc). Lượt sau sân trống thì nó lại lăn vào, nhưng lượt đối thủ bạn không có nó chắn.",
+     "ops": [
+      "type effect, level 7",
+      "own_way if none {side: mine}",
+      "kind trigger, must",
+      "on phase [end, mine]",
+      "to_hand this"
+     ],
+     "role": "Mở đường tấn công: quái to đến rồi đi mỗi lượt cho bộ ít quái."
+    },
+    {
+     "id": "distracted-boyfriend",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Trung lập",
+     "modular": true,
+     "route": "Phép thường, kích hoạt từ tay; phí là bỏ 1 lá trên tay.",
+     "joke": "Ảnh chàng trai đang đi với bạn gái mà ngoái nhìn cô gái khác: bỏ thứ đang có để chạy theo thứ mới.",
+     "hook": "Bỏ 1 lá trên tay (bỏ cái đang có); chọn 1 quái ngửa của đối thủ; chiếm quyền điều khiển nó tới pha Kết thúc. Mỗi lượt chỉ kích hoạt 1 lá.",
+     "ops": [
+      "type spell",
+      "kind activate",
+      "cost discard {pick: {of: {side: mine, at: [hand]}}}",
+      "target {side: theirs, face: up}",
+      "control {what: target, until: end_phase}",
+      "limit activate 1"
+     ],
+     "role": "Đáp trả: mượn quái mạnh nhất của đối thủ làm nguyên liệu hoặc để đánh."
+    },
+    {
+     "id": "do-mixi",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Bộ Tộc Mixi",
+     "level": 3,
+     "atk": 2400,
+     "def": 0,
+     "modular": false,
+     "route": "Gọi Link bằng 2 đến 3 quái, trong đó có ít nhất 1 quái Bộ Tộc Mixi; bộ Mixi có 10 quái cấp 4 để làm nguyên liệu.",
+     "joke": "Độ Mixi là tộc trưởng của Bộ Tộc Mixi: cứ ngồi vào ghế mở live là anh em kéo vào đông đủ.",
+     "hook": "Mỗi lượt 1 lần, nếu bạn gọi 1 quái Bộ Tộc Mixi khác: rút 1 lá. Quái Bộ Tộc Mixi khác của bạn không bị phá trong giao tranh lần đầu mỗi lượt (tộc trưởng gánh).",
+     "ops": [
+      "type link, 3 arrows",
+      "needs [{n:[1,1], of:{theme: Bộ Tộc Mixi}}, {n:[1,2], of:{}}]",
+      "kind trigger",
+      "on summoned {of: {side: mine, theme: Bộ Tộc Mixi, other: true}}",
+      "draw 1",
+      "limit copy 1",
+      "kind static",
+      "give {to: all {side: mine, theme: Bộ Tộc Mixi, face: up, other: true}, give: [shield battle]}"
+     ],
+     "role": "Chủ lực của hệ: vừa nối bài vừa che cho cả tộc."
+    },
+    {
+     "id": "doge",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Hội Anh Em",
+     "level": 4,
+     "atk": 2300,
+     "def": 1800,
+     "modular": true,
+     "route": "Gọi Xyz bằng 2 quái cấp 4; đứng chung đội với Cheems và Swole Doge của Hội Anh Em.",
+     "joke": "Doge là chó Shiba liếc mắt kèm chữ 'much wow', về sau thành linh vật của đồng Dogecoin lúc lên mặt trăng lúc cắm đầu.",
+     "hook": "Mỗi lượt 1 lần: tháo 1 nguyên liệu; tung đồng xu, ngửa thì tới hết lượt công của lá này gấp 2 lần công gốc (lên mặt trăng), sấp thì bị giảm nửa công.",
+     "ops": [
+      "type xyz, rank 4",
+      "needs [{n:[2,2], of:{level:[4,4]}}]",
+      "kind ignition",
+      "cost detach 1",
+      "coin {heads: [give {to: this, give: [original_times 2], until: turn_end}], tails: [give {to: this, give: [atk_halved], until: turn_end}]}",
+      "limit copy 1"
+     ],
+     "role": "Kết liễu kiểu may rủi: một lần tung trúng là đủ dứt điểm."
+    },
+    {
+     "id": "dr-livesey",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Hội Anh Em",
+     "level": 4,
+     "atk": 2400,
+     "def": 1600,
+     "modular": true,
+     "route": "Gọi Xyz bằng 2 quái cấp 4 của Hội Anh Em hay bất kỳ bộ nào.",
+     "joke": "Bác sĩ Livesey trong phim hoạt hình Đảo Giấu Vàng của Liên Xô: sải bước ngạo nghễ, cười ha hả đi xuyên qua mọi hiểm nguy.",
+     "hook": "Mỗi lượt 1 lần: tháo 1 nguyên liệu; lượt này lá này đánh trực tiếp được (bước thẳng qua hàng quái). Lần đầu mỗi lượt lá này không bị phá trong giao tranh.",
+     "ops": [
+      "type xyz, rank 4",
+      "needs [{n:[2,2], of:{level:[4,4]}}]",
+      "kind ignition",
+      "cost detach 1",
+      "give {to: this, give: [direct], until: turn_end}",
+      "limit copy 1",
+      "kind static",
+      "give {to: this, give: [shield battle]}"
+     ],
+     "role": "Kết liễu: hai lần đánh thẳng vào LP rồi hết nguyên liệu."
+    },
+    {
+     "id": "drake-hotline",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Cà Khịa",
+     "modular": true,
+     "route": "Phép nhanh, kích hoạt từ tay hoặc úp sẵn.",
+     "joke": "Mẫu ảnh Drake hai khung: trên giơ tay gạt đi thứ mình chê, dưới chỉ tay cười với thứ mình ưng.",
+     "hook": "Chọn 1 quái ngửa của đối thủ (chê) và 1 quái ngửa của bạn (khen); tới hết lượt, quái bị chê bị trừ 800 công, quái được khen được +800 công.",
+     "ops": [
+      "type quick",
+      "kind activate",
+      "target [{of: {side: theirs, face: up}}, {of: {side: mine, face: up}}]",
+      "give {to: target, give: [atk -800], until: turn_end}",
+      "join also",
+      "give {to: second, give: [atk 800], until: turn_end}"
+     ],
+     "role": "Đáp trả trong giao tranh: lệch 1600 công chỉ với một lá."
+    },
+    {
+     "id": "dramatic-chipmunk",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 7,
+     "atk": 2400,
+     "def": 2100,
+     "modular": true,
+     "route": "Tự nhảy ra bằng hiệu ứng từ tay khi bị đánh lúc sân trống; hoặc hiến tế 2 quái.",
+     "joke": "Clip 5 giây: con sóc quay phắt đầu nhìn thẳng vào máy quay, nhạc 'tèn tén ten' nổi lên và mọi thứ đứng hình.",
+     "hook": "(Từ tay) Khi quái của đối thủ tuyên bố tấn công mà bạn không điều khiển quái nào: vô hiệu đòn đánh đó, nếu làm được thì gọi đặc biệt lá này và kết thúc giao tranh. Mỗi lượt chỉ dùng 1 lần theo tên.",
+     "ops": [
+      "type effect, level 7",
+      "kind trigger, from [hand], when",
+      "on attack_declared {of: {side: theirs}}",
+      "if none {side: mine}",
+      "negate attack",
+      "join if_so",
+      "summon {what: this}",
+      "join also",
+      "end_battle",
+      "limit use 1"
+     ],
+     "role": "Phòng thủ từ tay: cứu một lượt bị đánh thẳng rồi để lại quái to."
+    },
+    {
+     "id": "expanding-brain",
+     "type": "equip",
+     "tier": "-",
+     "theme": "Sinh Viên",
+     "modular": true,
+     "route": "Phép trang bị, kích hoạt từ tay, gắn vào 1 quái ngửa của bạn.",
+     "joke": "Mẫu ảnh não khai sáng: mỗi khung bộ não sáng rực hơn một bậc, ý tưởng càng về sau càng 'cao siêu'.",
+     "hook": "Tới mỗi pha Chờ của bạn: quái được trang bị tăng 1 cấp và được +300 công vĩnh viễn (bắt buộc). Mỗi lượt sáng thêm một bậc.",
+     "ops": [
+      "type equip",
+      "kind activate",
+      "target {side: mine, face: up}",
+      "equip target",
+      "kind trigger, must",
+      "on phase [standby, mine]",
+      "give {to: host, give: [level 1, atk 300], until: forever}"
+     ],
+     "role": "Nuôi lớn dần; còn chỉnh cấp để gọi Đồng bộ hoặc Xyz."
+    },
+    {
+     "id": "flappy-bird",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Quê Mình",
+     "level": 7,
+     "atk": 2700,
+     "def": 0,
+     "modular": true,
+     "route": "Cách riêng: trả 800 LP để gọi đặc biệt từ tay (thêm một lượt chơi); hoặc hiến tế 2 quái.",
+     "joke": "Flappy Bird, game Việt của Nguyễn Hà Đông: chạm ống là chết ngay, tức điên nhưng vẫn bấm chơi lại.",
+     "hook": "Khi lá này tuyên bố tấn công: tung đồng xu, sấp thì phá lá này (đâm ống). Nếu lá này bị phá: trả nó về tay (chơi lại).",
+     "ops": [
+      "type effect, level 7, def 0",
+      "own_way cost pay 800",
+      "kind trigger, must",
+      "on attack_declared {this}",
+      "coin {heads: [], tails: [destroy this]}",
+      "kind trigger",
+      "on destroyed {this}",
+      "to_hand this"
+     ],
+     "role": "Chủ lực lì đòn: tiêu LP của hệ để ra sân hết lần này tới lần khác."
+    },
+    {
+     "id": "futurama-fry",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Ai Hỏi",
+     "level": 4,
+     "atk": 2200,
+     "def": 2000,
+     "modular": true,
+     "route": "Gọi Xyz bằng 2 quái cấp 4; bộ Ai Hỏi có 13 quái cấp 4.",
+     "joke": "Fry nheo mắt nghi ngờ: 'Không chắc là thế này... hay là thế kia'.",
+     "hook": "Mỗi lượt 1 lần: tháo 1 nguyên liệu; chọn 1 lá úp của đối thủ; tung đồng xu, ngửa thì phá nó, sấp thì chỉ lật cho cả hai xem. Không chắc là bẫy thật hay chỉ doạ.",
+     "ops": [
+      "type xyz, rank 4",
+      "needs [{n:[2,2], of:{level:[4,4]}}]",
+      "kind ignition",
+      "cost detach 1",
+      "target {side: theirs, at: [monster, support], face: down}",
+      "coin {heads: [destroy target], tails: [reveal target]}",
+      "limit copy 1"
+     ],
+     "role": "Đáp trả: dò và gỡ lá úp, kiểu gì cũng biết thêm thông tin."
+    },
+    {
+     "id": "gangnam-style",
+     "type": "xyz",
+     "tier": "sieu boss",
+     "theme": "Hội Anh Em",
+     "level": 4,
+     "atk": 2800,
+     "def": 2400,
+     "modular": true,
+     "route": "Gọi Xyz bằng 3 quái cấp 4, đúng lối bày nhiều quái cấp 4 của Hội Anh Em.",
+     "joke": "Gangnam Style của PSY: điệu nhảy cưỡi ngựa khiến cả thế giới nhảy theo, video đầu tiên chạm 1 tỉ lượt xem trên YouTube.",
+     "hook": "Mỗi lượt 1 lần: tháo 1 nguyên liệu; chuyển mọi quái ngửa của đối thủ sang thế thủ (ai cũng phải nhảy theo). Mọi quái của bạn xuyên thủ.",
+     "ops": [
+      "type xyz, rank 4, 3 materials",
+      "needs [{n:[3,3], of:{level:[4,4]}}]",
+      "kind ignition",
+      "cost detach 1",
+      "turn {what: all {side: theirs, face: up}, to: defense}",
+      "limit copy 1",
+      "kind static",
+      "give {to: all {side: mine, face: up}, give: [pierce]}"
+     ],
+     "role": "Kết liễu: ép thủ rồi cả đội phi ngựa xuyên qua."
+    },
+    {
+     "id": "ghen-co-vy",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 7,
+     "atk": 2400,
+     "def": 2200,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 7; bộ Lướt Reels có 10 Tuner.",
+     "joke": "Ghen Cô Vy và vũ điệu rửa tay của Quang Đăng: cả thế giới nhảy theo sáu bước rửa tay để đẩy lùi dịch.",
+     "hook": "Nếu được gọi Đồng bộ: mỗi người xáo cả tay mình vào bộ bài rồi rút lại đúng số lá đó (cả hai cùng rửa tay). Lần đầu mỗi lượt lá này không bị hiệu ứng phá.",
+     "ops": [
+      "type synchro, level 7",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind trigger",
+      "on summoned {this, how:[synchro]}",
+      "to_deck {all: {side: mine, at: [hand]}}",
+      "join then",
+      "draw {per: 1, among: it}",
+      "join also",
+      "to_deck {all: {side: theirs, at: [hand]}}",
+      "join then",
+      "draw {n: {per: 1, among: it}, who: theirs}",
+      "kind static",
+      "give {to: this, give: [shield effect]}"
+     ],
+     "role": "Nối: làm mới tay mình, đồng thời xáo trộn bàn tay đối thủ đã sắp sẵn."
+    },
+    {
+     "id": "gopi",
+     "type": "counter",
+     "tier": "-",
+     "theme": "Ai Hỏi",
+     "modular": true,
+     "route": "Bẫy phản đòn, phải úp trước một lượt.",
+     "joke": "'Im lặng đi Gopi!' là câu mẹ chồng Kokila quát con dâu trong phim Ấn Độ Âm mưu và tình yêu, dân mạng dùng để bảo ai đó ngừng nói.",
+     "hook": "Khi đối thủ kích hoạt hiệu ứng quái: vô hiệu kích hoạt đó, nếu làm được thì quái đó bị vô hiệu hiệu ứng cho tới khi rời sân. Bị quát một lần là im luôn.",
+     "ops": [
+      "type counter",
+      "kind activate",
+      "on activated {side: theirs, class: [monster]}",
+      "negate activation",
+      "join if_so",
+      "give {to: answered, give: [negated], until: forever}"
+     ],
+     "role": "Đáp trả: lá chặn kích hoạt hiệu ứng quái đầu tiên của kho."
+    },
+    {
+     "id": "grus-plan",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Toang",
+     "modular": true,
+     "route": "Phép thường, kích hoạt từ tay trong pha Chính.",
+     "joke": "Gru trình bày kế hoạch ba bước trên bảng, tới bước ba mới giật mình thấy nó phản lại chính mình.",
+     "hook": "Rút 2 lá và lượt này được gọi thường thêm 1 lần; tới pha Kết thúc, bỏ hết bài trên tay bạn. Hai bước đầu đúng ý, bước ba thì không.",
+     "ops": [
+      "type spell",
+      "kind activate",
+      "draw 2",
+      "join also",
+      "more_summon 1",
+      "join also",
+      "later {at: end, run: [discard {all: {side: mine, at: [hand]}}]}",
+      "limit activate 1"
+     ],
+     "role": "Mở đường: lượt bùng nổ, buộc phải xài hết bài ngay."
+    },
+    {
+     "id": "inhaling-seagull",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Cà Khịa",
+     "level": 3,
+     "atk": 1100,
+     "def": 900,
+     "modular": true,
+     "route": "Gọi thường không cần hiến tế.",
+     "joke": "Mẫu ảnh bốn khung: hải âu hít hơi mỗi lúc một sâu rồi ngửa cổ gào thật to.",
+     "hook": "Nếu lá này được gọi: tới pha Chờ kế tiếp, gây 800 sát thương cho đối thủ. Hít hơi lượt này, gào ở lượt sau.",
+     "ops": [
+      "type effect, level 3",
+      "kind trigger",
+      "on summoned {this}",
+      "later {at: standby, run: [damage 800]}"
+     ],
+     "role": "Bào LP: quái nhỏ đốt máu chậm, sau đó làm nguyên liệu Dung hợp hoặc Xyz."
+    },
+    {
+     "id": "instagram-egg",
+     "type": "normal",
+     "tier": "con",
+     "theme": "Lướt Reels",
+     "level": 1,
+     "atk": 0,
+     "def": 2100,
+     "modular": true,
+     "route": "Gọi thường hoặc úp, không cần hiến tế.",
+     "joke": "Bức ảnh một quả trứng trơn đăng lên Instagram chỉ để phá kỷ lục lượt thích, và nó phá thật.",
+     "hook": "Không có hiệu ứng: chỉ là một quả trứng, nhưng thủ 2100 là kỷ lục trong mọi quái cấp 4 trở xuống của kho.",
+     "ops": [
+      "type normal, level 1",
+      "atk 0, def 2100",
+      "không có fx"
+     ],
+     "role": "Phòng thủ và nguyên liệu: tường chắn rẻ, quái không phải Tuner cấp 1 để chỉnh cấp Đồng bộ."
+    },
+    {
+     "id": "is-this-a-pigeon",
+     "type": "trap",
+     "tier": "-",
+     "theme": "Ai Hỏi",
+     "modular": true,
+     "route": "Bẫy thường, úp trước một lượt.",
+     "joke": "Chàng người máy trong anime chỉ vào con bướm và hỏi rất nghiêm túc: 'Đây là bồ câu à?'.",
+     "hook": "Chọn 1 quái ngửa trên sân; tới hết lượt nó bị nhận nhầm thành bồ câu: công và thủ thành 300, bị vô hiệu hiệu ứng.",
+     "ops": [
+      "type trap",
+      "kind activate",
+      "target {face: up}",
+      "give {to: target, give: [atk_is 300, def_is 300, negated], until: turn_end}"
+     ],
+     "role": "Đáp trả: hạ một con trùm xuống mức quái nhỏ trong đúng một lượt."
+    },
+    {
+     "id": "john-cena",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Murica",
+     "level": 8,
+     "atk": 2800,
+     "def": 2400,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 8; bộ Murica có 6 Tuner.",
+     "joke": "John Cena vẫy tay trước mặt: 'You can't see me', và dân mạng đùa rằng anh vô hình thật.",
+     "hook": "Lá này không bị chọn để đánh và không bị đối thủ chọn làm mục tiêu. Vì không ai thấy nên nó cũng không cản được đòn đánh trực tiếp.",
+     "ops": [
+      "type synchro, level 8",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind static",
+      "give {to: this, give: [hidden, untargetable]}"
+     ],
+     "role": "Chủ lực khó gỡ, phải có quái khác đứng chắn."
+    },
+    {
+     "id": "keyboard-cat",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 7,
+     "atk": 2400,
+     "def": 2000,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 7.",
+     "joke": "Mèo mặc áo xanh đánh đàn organ, hay được ghép vào cuối video thất bại để 'đánh nhạc tiễn' người vừa hỏng việc.",
+     "hook": "Mỗi lượt 1 lần, nếu một quái khác bị phá (của ai cũng được): rút 1 lá. Có đứa rớt đài là mèo đánh nhạc tiễn.",
+     "ops": [
+      "type synchro, level 7",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind trigger",
+      "on destroyed {of: {other: true}}",
+      "draw 1",
+      "limit copy 1"
+     ],
+     "role": "Nối: cỗ máy rút bài đều tay."
+    },
+    {
+     "id": "kirby-eating",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 4,
+     "atk": 1500,
+     "def": 2000,
+     "modular": true,
+     "route": "Gọi Xyz bằng 2 quái cấp 4 của bất kỳ bộ nào.",
+     "joke": "Kirby há miệng hút kẻ địch vào bụng rồi dùng luôn sức mạnh của nó.",
+     "hook": "Nếu được gọi Xyz: chọn 1 quái ngửa của đối thủ; công của lá này thành bằng công của quái đó, sau đó gắn quái đó làm nguyên liệu của lá này. Mỗi lượt chỉ dùng 1 lần theo tên.",
+     "ops": [
+      "type xyz, rank 4",
+      "needs [{n:[2,2], of:{level:[4,4]}}]",
+      "kind trigger",
+      "on summoned {this, how:[xyz]}",
+      "target {side: theirs, face: up}",
+      "give {to: this, give: [atk_is {atk_of: target}], until: forever}",
+      "join then",
+      "attach target",
+      "limit use 1"
+     ],
+     "role": "Đáp trả: gỡ quái mạnh nhất mà không cần phá."
+    },
+    {
+     "id": "labubu",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 3,
+     "atk": 2300,
+     "def": 0,
+     "modular": true,
+     "route": "Gọi Link bằng 2 đến 3 quái bất kỳ.",
+     "joke": "Labubu là con thú bông răng nhọn bán theo hộp mù: xếp hàng mua, bóc ra mới biết trúng con nào.",
+     "hook": "Mỗi lượt 1 lần: bỏ 1 lá trên tay; gọi đặc biệt ngẫu nhiên 1 quái cấp 4 trở xuống từ bộ bài của bạn ở thế thủ (bóc hộp mù).",
+     "ops": [
+      "type link, 3 arrows",
+      "needs [{n:[2,3], of:{}}]",
+      "kind ignition",
+      "cost discard {pick: {of: {side: mine, at: [hand]}}}",
+      "summon {what: pick {random: true, of: {side: mine, at: [deck], class: monster, level: [1,4]}}, pose: defense}",
+      "limit copy 1"
+     ],
+     "role": "Nối: đổi bài thừa lấy quái ra sân."
+    },
+    {
+     "id": "leeroy-jenkins",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2800,
+     "def": 0,
+     "modular": true,
+     "route": "Cách riêng: gọi đặc biệt từ tay nếu bạn điều khiển từ 2 quái (cả đội đang bàn kế hoạch); hoặc hiến tế 2 quái.",
+     "joke": "Trong World of Warcraft, cả đội đang bàn kế thì Leeroy hét tên mình lao vào một mình, kéo cả đội chết theo rồi tỉnh bơ: 'Ít ra tao còn gà rán'.",
+     "hook": "Nếu lá này bị phá: phá mọi quái của bạn và hồi 1000 LP (bắt buộc). Công 2800 ra sân miễn phí, nhưng nó ngã là cả đội ngã theo, chỉ còn phần gà.",
+     "ops": [
+      "type effect, level 7, def 0",
+      "own_way if have {of: {side: mine}, min: 2}",
+      "kind trigger, must",
+      "on destroyed {this}",
+      "destroy {all: {side: mine}}",
+      "join also",
+      "gain 1000"
+     ],
+     "role": "Chủ lực liều: công to ra sớm, đổi lại rủi ro mất sạch sân."
+    },
+    {
+     "id": "left-exit",
+     "type": "quick",
+     "tier": "-",
+     "theme": "Lật Kèo",
+     "modular": true,
+     "route": "Phép nhanh, kích hoạt từ tay hoặc úp sẵn.",
+     "joke": "Mẫu ảnh chiếc xe đang chạy thẳng bỗng đánh lái cháy lốp vào lối ra số 12 ở giây cuối.",
+     "hook": "Chọn 1 quái ngửa của bạn; chọn một: đi thẳng thì nó được +800 công tới hết lượt, rẽ lối ra thì trả nó về tay.",
+     "ops": [
+      "type quick",
+      "kind activate",
+      "target {side: mine, face: up}",
+      "choose [[give {to: target, give: [atk 800], until: turn_end}], [to_hand target]]"
+     ],
+     "role": "Đáp trả: hoặc thắng giao tranh, hoặc né đòn và hiệu ứng."
+    },
+    {
+     "id": "math-lady",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Ai Hỏi",
+     "level": 3,
+     "atk": 2200,
+     "def": 0,
+     "modular": true,
+     "route": "Gọi Link bằng 2 đến 3 quái bất kỳ.",
+     "joke": "Ảnh động quý cô nhìn xa xăm giữa một rừng công thức toán bay quanh đầu, đang cố nhẩm cho ra một phép tính khó.",
+     "hook": "(Nhanh) Mỗi lượt 1 lần, kể cả trong lúc tính sát thương: chọn 1 quái ngửa trên sân; tới hết lượt nó bị đổi công với thủ. Tính lại thì con số khác hẳn.",
+     "ops": [
+      "type link, 3 arrows",
+      "needs [{n:[2,3], of:{}}]",
+      "kind quick, damage_step true",
+      "target {face: up}",
+      "give {to: target, give: [swapped], until: turn_end}",
+      "limit copy 1"
+     ],
+     "role": "Đáp trả: mẹo giao tranh dùng được mỗi lượt."
+    },
+    {
+     "id": "meo-hoang-hau",
+     "type": "ritual",
+     "tier": "lon",
+     "theme": "Quê Mình",
+     "level": 6,
+     "atk": 1500,
+     "def": 2600,
+     "modular": false,
+     "route": "Gọi Nghi lễ bằng Táo Quân: hiến tế quái trên tay hoặc trên sân có tổng cấp từ 6 (ví dụ hai quái cấp 3).",
+     "joke": "Linh vật mèo Tết Quý Mão 2023 của Quảng Trị đẹp tới mức dân mạng tôn là 'hoàng hậu' và khen như mưa.",
+     "hook": "Nếu lá này được gọi: hồi 400 LP cho mỗi quái trên sân (mỗi người khen một câu). Buộc đối thủ phải đánh nó trước vì ai cũng kéo tới xem.",
+     "ops": [
+      "type ritual, level 6",
+      "kind trigger",
+      "on summoned {this}",
+      "gain {per: 400, each: {}}",
+      "kind static",
+      "give {to: this, give: [lure]}"
+     ],
+     "role": "Phòng thủ kiêm tiếp LP: tường thủ 2600 hút đòn."
+    },
+    {
+     "id": "meo-ten-cho",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Mèo Meme",
+     "level": 3,
+     "atk": 300,
+     "def": 1700,
+     "modular": true,
+     "route": "Gọi thường không cần hiến tế; là quái không phải Tuner cấp 3 cho các lá Đồng bộ của Mèo Meme.",
+     "joke": "Chú mèo ở Hải Phòng tên là Chó, đội nón đeo kính ra chợ ngồi bán cá: 'quan trọng là thần thái'.",
+     "hook": "Lá này luôn bị đổi công với thủ (tên một đằng, thân một nẻo: in 300/1700 nhưng đánh như 1700/300). Không bị đối thủ chọn làm mục tiêu.",
+     "ops": [
+      "type effect, level 3",
+      "kind static",
+      "give {to: this, give: [swapped, untargetable]}"
+     ],
+     "role": "Quái nhỏ khó gỡ, nguyên liệu Đồng bộ."
+    },
+    {
+     "id": "moo-deng",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 6,
+     "atk": 2000,
+     "def": 2400,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 6; bộ nào có Tuner cũng gọi được.",
+     "joke": "Moo Deng, bé hà mã lùn ở Thái Lan: trơn tuột, hay há miệng táp người chăm sóc, tên nghĩa là 'heo nảy'.",
+     "hook": "Mỗi lượt 1 lần, khi lá này bị chọn để đánh: trả quái đang tấn công về tay chủ (táp một phát là nảy ra). Không bị đối thủ chọn làm mục tiêu.",
+     "ops": [
+      "type synchro, level 6",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind trigger",
+      "on aimed {this}",
+      "to_hand partner (quái đang tấn công; kiểm lại partner hay cause)",
+      "limit copy 1",
+      "kind static",
+      "give {to: this, give: [untargetable]}"
+     ],
+     "role": "Phòng thủ: đẩy lùi kẻ tấn công đầu tiên mỗi lượt."
+    },
+    {
+     "id": "nailong",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Đấu Đồ",
+     "level": 3,
+     "atk": 2000,
+     "def": 0,
+     "modular": true,
+     "route": "Gọi Link bằng 2 đến 3 quái bất kỳ; bộ Đấu Đồ vốn mượn quái cấp 2 đến 4 của hệ khác.",
+     "joke": "Nailong, chú rồng vàng mũm mĩm của hoạt hình Trung Quốc, tràn ngập các trận đấu ảnh với câu 'Tao mới là Nailong!'. Tôi chỉ nắm nét chính của trào lưu này.",
+     "hook": "(Nhanh) Mỗi lượt 1 lần: chọn 1 quái ngửa của đối thủ; tới hết lượt công của lá này bằng công của quái đó và lá này không bị phá trong giao tranh. Hai bên bằng nhau thì bản thật ở lại.",
+     "ops": [
+      "type link, 3 arrows",
+      "needs [{n:[2,3], of:{}}]",
+      "kind quick",
+      "target {side: theirs, face: up}",
+      "give {to: this, give: [atk_is {atk_of: target}, no_destroy battle], until: turn_end}",
+      "limit copy 1"
+     ],
+     "role": "Đáp trả: đấu tay đôi thắng mọi quái to."
+    },
+    {
+     "id": "nguoi-xanh",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 8,
+     "atk": 2600,
+     "def": 2000,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 8; đúng chất nhảy đồng đều của quảng cáo.",
+     "joke": "Quảng cáo Điện Máy Xanh với đám người xanh nhảy đồng đều: phát đi phát lại ở mọi nơi, không sao bỏ qua được.",
+     "hook": "Nếu lá này được gọi: gây 500 sát thương cho đối thủ (bắt buộc). (Từ mộ) Tới pha Chờ của bạn: gọi đặc biệt lá này, đối thủ không đáp lại được; cả ván 2 lần.",
+     "ops": [
+      "type synchro, level 8",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind trigger, must",
+      "on summoned {this}",
+      "damage 500",
+      "kind trigger, from [grave]",
+      "on phase [standby, mine]",
+      "summon {what: this}",
+      "limit duel 2",
+      "no_reply true"
+     ],
+     "role": "Chủ lực dai: bị phá vẫn quay lại và mỗi lần ra là đốt LP."
+    },
+    {
+     "id": "nihilist-penguin",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2600,
+     "def": 2100,
+     "modular": true,
+     "route": "Cách riêng: loại bỏ 2 quái trong mộ của bạn để gọi đặc biệt từ tay (bỏ lại bầy đàn); hoặc hiến tế 2 quái.",
+     "joke": "Cảnh phim tài liệu của Werner Herzog: một chú chim cánh cụt bỏ đàn, lầm lũi đi thẳng về phía dãy núi, chẳng thiết gì nữa.",
+     "hook": "(Nhanh) Khi đối thủ kích hoạt lá hoặc hiệu ứng: loại bỏ lá này; vô hiệu kích hoạt đó, nếu làm được thì phá lá đó. Nó bỏ đi là không quay lại.",
+     "ops": [
+      "type effect, level 7",
+      "own_way cost banish {pick: {n: 2, of: {side: mine, at: [grave], class: monster}}}",
+      "kind quick",
+      "on activated {side: theirs}",
+      "cost banish this",
+      "negate activation",
+      "join if_so",
+      "destroy answered",
+      "limit use 1"
+     ],
+     "role": "Đáp trả: quái to mang sẵn một lần chặn."
+    },
+    {
+     "id": "offline-dino",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Trung lập",
+     "level": 7,
+     "atk": 2500,
+     "def": 1500,
+     "modular": true,
+     "route": "Cách riêng: gọi đặc biệt từ tay nếu nó là lá duy nhất trên tay bạn (hết bài là mất mạng); hoặc hiến tế 2 quái.",
+     "joke": "Chú khủng long của Chrome chỉ hiện ra khi rớt mạng, để bạn nhảy qua xương rồng giết thời gian.",
+     "hook": "Chừng nào tay bạn không có lá nào: lá này được +500 công và không bị hiệu ứng phá. Càng mất mạng, khủng long chạy càng hăng.",
+     "ops": [
+      "type effect, level 7",
+      "own_way if none {side: mine, at: [hand], other: true}",
+      "kind static",
+      "if none {side: mine, at: [hand]}",
+      "give {to: this, give: [atk 500, no_destroy effect]}"
+     ],
+     "role": "Lật thế cờ khi cạn bài."
+    },
+    {
+     "id": "pedro-raccoon",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 6,
+     "atk": 2100,
+     "def": 1900,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 6.",
+     "joke": "Chú gấu mèo xoay tròn theo điệu 'Pedro, Pedro, Pedro' trên TikTok năm 2024.",
+     "hook": "Mỗi lượt 1 lần: đổi thế của mọi quái ngửa khác trên sân. Pedro xoay thì cả sân xoay theo: quái đang công thành thủ, đang thủ thành công.",
+     "ops": [
+      "type synchro, level 6",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind ignition",
+      "turn {what: all {face: up, other: true}, to: swap}",
+      "limit copy 1"
+     ],
+     "role": "Mở đường tấn công: lật thế cả sân đúng lúc."
+    },
+    {
+     "id": "popcat",
+     "type": "link",
+     "tier": "boss",
+     "theme": "Mèo Meme",
+     "level": 3,
+     "atk": 2200,
+     "def": 0,
+     "modular": true,
+     "route": "Gọi Link bằng 2 đến 3 quái bất kỳ; trang popcat.click vốn là một đường link.",
+     "joke": "Popcat: chú mèo há miệng kêu 'pop' mỗi lần bấm, cả thế giới từng đua nhau bấm trên popcat.click.",
+     "hook": "Mỗi lượt 1 lần: chọn 1 lá úp trên sân; phá nó. Bấm một cái, 'pop' một lá.",
+     "ops": [
+      "type link, 3 arrows",
+      "needs [{n:[2,3], of:{}}]",
+      "kind ignition",
+      "target {at: [monster, support], face: down}",
+      "destroy target",
+      "limit copy 1"
+     ],
+     "role": "Đáp trả: dọn bẫy úp trước khi tấn công."
+    },
+    {
+     "id": "ppap",
+     "type": "fusion",
+     "tier": "boss",
+     "theme": "Brainrot",
+     "level": 7,
+     "atk": 2300,
+     "def": 2100,
+     "modular": true,
+     "route": "Gọi Dung hợp bằng 2 quái cấp 4 trở xuống, dùng Bảy Câu Prompt của Brainrot hoặc Điệu Nhảy Hợp Thể.",
+     "joke": "PPAP của Pikotaro: 'Tôi có cây bút, tôi có quả táo, ựa! Bút táo', ghép hai món thành một rồi lại ghép tiếp.",
+     "hook": "Mỗi lượt 1 lần: gọi Dung hợp 1 quái, dùng nguyên liệu trên tay hoặc trên sân của bạn, không cần lá phép. Ghép xong lại ghép tiếp.",
+     "ops": [
+      "type fusion, level 7",
+      "needs [{n:[2,2], of:{level:[1,4]}}]",
+      "kind ignition",
+      "fuse {of: {}, with: {side: mine, at: [hand, monster]}}",
+      "limit copy 1"
+     ],
+     "role": "Nối: bàn đạp để leo lên quái Dung hợp lớn hơn."
+    },
+    {
+     "id": "ran-quang-tri",
+     "type": "ritual",
+     "tier": "boss",
+     "theme": "Quê Mình",
+     "level": 8,
+     "atk": 2800,
+     "def": 2400,
+     "modular": false,
+     "route": "Gọi Nghi lễ bằng Táo Quân: hiến tế quái trên tay hoặc trên sân có tổng cấp từ 8 (ví dụ hai quái cấp 4).",
+     "joke": "Linh vật rắn Tết Ất Tỵ 2025 được khen là đẹp và oai nhất cả nước. Ảnh nguồn là rắn ở Đà Nẵng (thấy Cầu Rồng), không phải Quảng Trị như tên lá.",
+     "hook": "Mỗi lượt 1 lần: trả 800 LP; chọn 1 quái ngửa của đối thủ; phá nó (rắn mổ). Không bị đối thủ chọn làm mục tiêu.",
+     "ops": [
+      "type ritual, level 8",
+      "kind ignition",
+      "cost pay 800",
+      "target {side: theirs, face: up}",
+      "destroy target",
+      "limit copy 1",
+      "kind static",
+      "give {to: this, give: [untargetable]}"
+     ],
+     "role": "Chủ lực của hệ: đổi LP lấy gỡ quái mỗi lượt."
+    },
+    {
+     "id": "salt-bae",
+     "type": "xyz",
+     "tier": "boss",
+     "theme": "Cà Khịa",
+     "level": 4,
+     "atk": 2300,
+     "def": 1900,
+     "modular": true,
+     "route": "Gọi Xyz bằng 2 quái cấp 4; bộ Cà Khịa có 12 quái cấp 4.",
+     "joke": "Salt Bae, đầu bếp rắc muối: co tay cho muối chảy dọc cẳng tay xuống miếng thịt như một màn trình diễn.",
+     "hook": "Mỗi lượt 1 lần: tháo 1 nguyên liệu; mọi quái ngửa của đối thủ bị trừ 400 công và thủ tới hết lượt (rắc đều tay). Mỗi lần đối thủ mất LP trong giao tranh: gây thêm 300 sát thương (bắt buộc).",
+     "ops": [
+      "type xyz, rank 4",
+      "needs [{n:[2,2], of:{level:[4,4]}}]",
+      "kind ignition",
+      "cost detach 1",
+      "give {to: all {side: theirs, face: up}, give: [atk -400, def -400], until: turn_end}",
+      "limit copy 1",
+      "kind trigger, must",
+      "on damaged [theirs, {why: [battle]}]",
+      "damage 300"
+     ],
+     "role": "Kết liễu: làm yếu cả sân rồi cộng thêm sát thương mỗi đòn."
+    },
+    {
+     "id": "see-tinh",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Lướt Reels",
+     "level": 7,
+     "atk": 2300,
+     "def": 2100,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 7.",
+     "joke": "See Tình của Hoàng Thuỳ Linh, điệu nhảy phủ sóng TikTok toàn cầu: 'Giây phút em gặp anh là em biết em see tình'.",
+     "hook": "Mỗi lượt 1 lần, khi đối thủ gọi 1 quái: chiếm quyền điều khiển quái đó tới pha Kết thúc. Vừa gặp đã say, quái ấy theo về bên bạn hết lượt.",
+     "ops": [
+      "type synchro, level 7",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind trigger, when",
+      "on summoned {of: {side: theirs}}",
+      "control {what: cause, until: end_phase}",
+      "limit copy 1"
+     ],
+     "role": "Đáp trả: lấy mất quái đầu tiên đối thủ gọi mỗi lượt."
+    },
+    {
+     "id": "sieu-to",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Quê Mình",
+     "modular": true,
+     "route": "Phép thường, kích hoạt từ tay trong pha Chính của bạn.",
+     "joke": "Bà Tân Vlog: món gì bà cũng làm 'siêu to khổng lồ' cho các cháu, như con cá mú trăm cân trong ảnh.",
+     "hook": "Chọn 1 quái ngửa cấp 4 trở xuống của bạn; tới hết lượt công của nó gấp 2 lần công gốc. Mỗi lượt chỉ kích hoạt 1 lá.",
+     "ops": [
+      "type spell",
+      "kind activate",
+      "target {side: mine, face: up, level: [1,4]}",
+      "give {to: target, give: [original_times 2], until: turn_end}",
+      "limit activate 1"
+     ],
+     "role": "Kết liễu: biến quái nhỏ thành đòn dứt điểm."
+    },
+    {
+     "id": "skibidi-toilet",
+     "type": "effect",
+     "tier": "con",
+     "theme": "Brainrot",
+     "level": 3,
+     "atk": 1100,
+     "def": 600,
+     "modular": true,
+     "route": "Gọi thường không cần hiến tế.",
+     "joke": "Skibidi Toilet: những cái đầu thò ra từ bồn cầu vừa hát vừa kéo cả đạo quân đi đánh nhau, biểu tượng brainrot của thế hệ Alpha.",
+     "hook": "Nếu lá này được gọi thường: gọi đặc biệt 1 'Skibidi Toilet' từ bộ bài của bạn ở thế thủ. Bồn cầu không bao giờ đi một mình.",
+     "ops": [
+      "type effect, level 3",
+      "kind trigger",
+      "on summoned {this, how: [normal]}",
+      "summon {what: pick {of: {side: mine, at: [deck], card: <mã của chính lá này>}}, pose: defense}"
+     ],
+     "role": "Mở đường: một lá ra hai quái, sẵn nguyên liệu cho Dung hợp, Link và Xyz cấp 3."
+    },
+    {
+     "id": "stand-banh-mi",
+     "type": "continuous",
+     "tier": "-",
+     "theme": "Quê Mình",
+     "modular": false,
+     "route": "Phép duy trì, kích hoạt từ tay rồi nằm lại trên sân.",
+     "joke": "Tôi không chắc lá này nói về meme nào: ảnh nguồn là bìa bài hát 'Stand Banh Mi' vẽ một xe bánh mì ven đường, nên tôi thiết kế theo hình ảnh xe bánh mì.",
+     "hook": "Tới mỗi pha Chờ của bạn: hồi 300 LP cho mỗi quái bạn điều khiển (bắt buộc). Sáng nào mỗi quái cũng có một ổ.",
+     "ops": [
+      "type continuous",
+      "kind activate, do []",
+      "kind trigger, must",
+      "on phase [standby, mine]",
+      "gain {per: 300, each: {side: mine}}"
+     ],
+     "role": "Tiếp LP đều mỗi lượt cho các lá tiêu LP."
+    },
+    {
+     "id": "suez-ship",
+     "type": "effect",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 8,
+     "atk": 0,
+     "def": 3000,
+     "modular": true,
+     "route": "Cách riêng: gọi đặc biệt từ tay nếu đối thủ điều khiển từ 3 quái (kênh đang đông tàu); hoặc hiến tế 2 quái.",
+     "joke": "Tàu Ever Given mắc kẹt chắn ngang kênh đào Suez năm 2021: cả thế giới đứng chờ, mỗi ngày thiệt hại hàng tỉ đô.",
+     "hook": "Chừng nào lá này còn trên sân, cả hai người không được tấn công. Tới mỗi pha Chờ của bạn, chọn một: trả 800 LP, hoặc phá lá này (bắt buộc).",
+     "ops": [
+      "type effect, level 8, atk 0",
+      "own_way if have {of: {side: theirs}, min: 3}",
+      "kind static",
+      "lock {who: both, no: attack}",
+      "kind trigger, must",
+      "on phase [standby, mine]",
+      "choose [[pay 800], [destroy this]]"
+     ],
+     "role": "Phòng thủ câu giờ: mua lượt bằng LP."
+    },
+    {
+     "id": "tao-quan",
+     "type": "rite",
+     "tier": "-",
+     "theme": "Quê Mình",
+     "modular": false,
+     "route": "Phép nghi lễ, kích hoạt từ tay khi có sẵn quái Nghi lễ Quê Mình trên tay và đủ lễ vật.",
+     "joke": "Táo Quân là chương trình đêm giao thừa: các Táo lên chầu Ngọc Hoàng báo cáo cuối năm trước khi đón Tết.",
+     "hook": "Gọi Nghi lễ 1 quái hệ Quê Mình trên tay, hiến tế quái trên tay hoặc trên sân có tổng cấp bằng hoặc hơn cấp của nó; sau đó rút 1 lá (dâng sớ xong được ban lộc).",
+     "ops": [
+      "type rite",
+      "kind activate",
+      "rite_summon {of: {side: mine, at: [hand], theme: Quê Mình}, with: {side: mine, at: [hand, monster]}}",
+      "join then",
+      "draw 1"
+     ],
+     "role": "Mở đường Nghi lễ: lá bắt buộc của hệ, tự bù 1 lá."
+    },
+    {
+     "id": "two-buttons",
+     "type": "spell",
+     "tier": "-",
+     "theme": "Trung lập",
+     "modular": true,
+     "route": "Phép thường, kích hoạt từ tay.",
+     "joke": "Mẫu ảnh anh chàng toát mồ hôi trước hai nút đỏ: nút nào cũng muốn mà chỉ được bấm một.",
+     "hook": "Chọn một: rút 2 lá rồi bỏ 1 lá trên tay; hoặc gây 800 sát thương cho đối thủ và hồi 800 LP. Mỗi lượt chỉ kích hoạt 1 lá.",
+     "ops": [
+      "type spell",
+      "kind activate",
+      "choose [[draw 2, then, discard {pick: {of: {side: mine, at: [hand]}}}], [damage 800, also, gain 800]]",
+      "limit activate 1"
+     ],
+     "role": "Tiện ích: lọc bài hoặc lệch 1600 LP tuỳ thế trận."
+    },
+    {
+     "id": "wojak",
+     "type": "synchro",
+     "tier": "boss",
+     "theme": "Toang",
+     "level": 7,
+     "atk": 2350,
+     "def": 2200,
+     "modular": true,
+     "route": "Gọi Đồng bộ: 1 Tuner + quái không phải Tuner, tổng cấp 7; Toang có sẵn hai Tuner cùng dòng họ là NPC và Doomer.",
+     "joke": "Wojak, gương mặt buồn vẽ bằng Paint: 'Tao hiểu cảm giác đó mà, bạn ơi', gốc của cả họ Doomer và NPC.",
+     "hook": "Mỗi lần bạn mất LP trong giao tranh: gây 500 sát thương cho đối thủ (bắt buộc). Bạn đau thì đối thủ cũng phải hiểu cảm giác đó.",
+     "ops": [
+      "type synchro, level 7",
+      "needs [{n:[1,1], of:{tuner:true}}, {n:[1,5], of:{tuner:false}}]",
+      "kind trigger, must",
+      "on damaged [mine, {why: [battle]}]",
+      "damage 500"
+     ],
+     "role": "Đáp trả thụ động: phạt đối thủ mỗi lần đánh trúng bạn."
+    }
+   ],
+   "themes": [
+    {
+     "name": "Quê Mình",
+     "is_new": true,
+     "identity": "Bày cỗ để hồi LP (Đám Giỗ Bên Cồn, Stand Bánh Mì, Mèo Hoàng Hậu) rồi tiêu LP đó cho trùm: Rắn trả 800 LP để phá quái, Flappy Bird trả 800 LP để ra sân, còn linh vật Tết được rước ra bằng Nghi lễ Táo Quân. Hệ chỉ có 1 quái nhỏ nên mượn quái cấp 3 đến 4 làm lễ vật: Trà xanh, Liêm, Like a Boss của Trung lập, và các quái bị hiến thì rút bài như Mèo Trọc Bingus, Just Do It!, Còn cái nịt.",
+     "gets": [
+      "tao-quan",
+      "ran-quang-tri",
+      "meo-hoang-hau",
+      "bac-bling",
+      "bien-co-dam-gio",
+      "stand-banh-mi",
+      "sieu-to",
+      "cho-dui",
+      "flappy-bird"
+     ]
+    },
+    {
+     "name": "Trung lập",
+     "is_new": false,
+     "identity": "Lá dùng chung, bộ nào cũng bỏ vào được. Đợt này nhận các meme kinh điển toàn cầu: trùm tự có cách ra sân hoặc dùng nguyên liệu bất kỳ, cùng hai phép theo mẫu lựa chọn.",
+     "gets": [
+      "all-your-base",
+      "among-us",
+      "dancing-baby",
+      "dat-boi",
+      "dramatic-chipmunk",
+      "kirby-eating",
+      "labubu",
+      "moo-deng",
+      "offline-dino",
+      "distracted-boyfriend",
+      "two-buttons"
+     ]
+    },
+    {
+     "name": "Toang",
+     "is_new": false,
+     "identity": "Hệ của thất bại và xui rủi, gọi Đồng bộ nhờ nhiều Tuner. Đợt này thêm nhóm sập máy, kẹt đường và tự phá kèo: lá nào cũng mạnh kèm một cái giá.",
+     "gets": [
+      "blue-screen",
+      "ca-map-cap",
+      "leeroy-jenkins",
+      "nihilist-penguin",
+      "suez-ship",
+      "wojak",
+      "grus-plan"
+     ]
+    },
+    {
+     "name": "Mèo Meme",
+     "is_new": false,
+     "identity": "Hệ mèo, gọi Đồng bộ bằng Tuner cấp thấp. Đợt này thêm ba trùm Đồng bộ, một Link dọn lá úp và một quái nhỏ cấp 3.",
+     "gets": [
+      "big-floppa",
+      "bongo-cat",
+      "keyboard-cat",
+      "popcat",
+      "meo-ten-cho"
+     ]
+    },
+    {
+     "name": "Lướt Reels",
+     "is_new": false,
+     "identity": "Hệ TikTok và Reels, gọi Đồng bộ và đốt LP. Đợt này nhận các điệu nhảy và quảng cáo viral làm trùm Đồng bộ (nhảy đồng đều), thêm quả trứng làm quái nhỏ.",
+     "gets": [
+      "ghen-co-vy",
+      "nguoi-xanh",
+      "pedro-raccoon",
+      "see-tinh",
+      "instagram-egg"
+     ]
+    },
+    {
+     "name": "Hội Anh Em",
+     "is_new": false,
+     "identity": "Hệ anh em tiệc tùng: bày quái cấp 4 để gọi Xyz và tăng công. Đợt này lần đầu có Xyz biết tháo nguyên liệu để dùng hiệu ứng.",
+     "gets": [
+      "capybara",
+      "doge",
+      "dr-livesey",
+      "gangnam-style"
+     ]
+    },
+    {
+     "name": "Ai Hỏi",
+     "is_new": false,
+     "identity": "Hệ im lặng và câu hỏi ngược: vô hiệu, khoá, chơi Link. Đợt này thêm ba trùm phản ứng (chớp mắt, nghi ngờ, tính lại) và hai bẫy.",
+     "gets": [
+      "blinking-guy",
+      "futurama-fry",
+      "math-lady",
+      "gopi",
+      "is-this-a-pigeon"
+     ]
+    },
+    {
+     "name": "Cà Khịa",
+     "is_new": false,
+     "identity": "Hệ chọc ngoáy: đốt LP và Dung hợp. Đợt này thêm hai trùm ăn mừng trên nỗi đau của đối thủ, một phép chê khen và một quái nhỏ đốt LP chậm.",
+     "gets": [
+      "crab-rave",
+      "salt-bae",
+      "drake-hotline",
+      "inhaling-seagull"
+     ]
+    },
+    {
+     "name": "Brainrot",
+     "is_new": false,
+     "identity": "Hệ vô tri: Dung hợp và may rủi. Đợt này thêm một trùm tự Dung hợp không cần phép và một quái nhỏ tự kéo bản sao làm nguyên liệu.",
+     "gets": [
+      "ppap",
+      "skibidi-toilet"
+     ]
+    },
+    {
+     "name": "Lật Kèo",
+     "is_new": false,
+     "identity": "Hệ đảo chiều thế trận bằng phép nhanh và bẫy. Đợt này thêm hai phép nhanh theo mẫu meme: san bằng công và rẽ gấp.",
+     "gets": [
+      "always-has-been",
+      "left-exit"
+     ]
+    },
+    {
+     "name": "Đấu Đồ",
+     "is_new": false,
+     "identity": "Hệ meme Trung Quốc kiểu đấu ảnh, chỉ có Phép, Bẫy và quái Extra Deck. Đợt này thêm một trùm Link để bộ có thêm quái chủ lực.",
+     "gets": [
+      "nailong"
+     ]
+    },
+    {
+     "name": "Bộ Tộc Mixi",
+     "is_new": false,
+     "identity": "Hệ của tộc trưởng Độ Mixi: rút bài và chơi Link. Đợt này thêm chính tộc trưởng làm trùm Link che cho cả tộc.",
+     "gets": [
+      "do-mixi"
+     ]
+    },
+    {
+     "name": "Murica",
+     "is_new": false,
+     "identity": "Hệ meme Mỹ, gọi Đồng bộ nhờ 6 Tuner. Đợt này thêm một trùm Đồng bộ vô hình.",
+     "gets": [
+      "john-cena"
+     ]
+    },
+    {
+     "name": "Sinh Viên",
+     "is_new": false,
+     "identity": "Hệ học hành thi cử. Đợt này thêm một phép trang bị lớn dần theo lượt.",
+     "gets": [
+      "expanding-brain"
+     ]
+    }
+   ],
+   "risks": [
+    "Ảnh lệch với tên lá (tôi đã mở ảnh trong E:\\MemeDuel\\assets\\memes để xem): ran-quang-tri là rắn Đà Nẵng trước Cầu Rồng, tiêu đề nguồn cũng ghi Đà Nẵng; stand-banh-mi là bìa một bài hát ít người biết, trông như ảnh AI, không phải meme; gopi là cảnh nhân vật bị trói và dán miệng chứ không phải khoảnh khắc 'Im lặng đi Gopi', dễ chạm luật không dùng hình nạn nhân. Nên đổi tên, tìm lại ảnh hoặc bỏ lá trước khi viết dòng dữ liệu.",
+    "Nhiều lệnh chưa có lá thật nào trong kho 885 lá dùng: control, choose, later, attach, detach, fuse trên quái, pick random, lock attack/search/enter_battle, give direct/hidden/no_destroy/original_times/atk_halved/def_is/level, trigger từ tay và từ mộ. Engine và fixture có đủ, nhưng bot và phép thử lá có sống không chưa từng gặp chúng trên lá thật.",
+    "Kho hiện rất hiền: không có xoá sân hàng loạt, không cướp quái, không lá nào chặn kích hoạt hiệu ứng quái. Các lá vượt mặt bằng: all-your-base, blue-screen, suez-ship, ca-map-cap, kirby-eating, see-tinh, distracted-boyfriend, blinking-guy, gopi. Con số tôi đặt chỉ là ước lượng, cần đấu thử và sẵn sàng thêm phí hoặc giới hạn.",
+    "Hệ mới Quê Mình chỉ có 1 quái nhỏ (cho-dui) và sống nhờ quái cấp 3 đến 4 của hệ khác; từ vựng không có điều kiện 'LP từ X trở lên' nên bản sắc LP chỉ thể hiện qua phí trả LP. Nếu chủ dự án không muốn hệ mới: meo-hoang-hau về Mèo Meme làm quái cấp 6 hiến 1, tao-quan và ran-quang-tri về Toang, các phép hồi LP và flappy-bird về Trung lập.",
+    "meo-hoang-hau đặt ở Quê Mình thay vì Mèo Meme vì ảnh là tượng linh vật đang được cẩu vào chỗ; đổi lại bộ Triều Đình của Mèo Meme mất một 'hoàng hậu' đúng chất.",
+    "Đợt này có 27 lá Extra Deck mới: Lướt Reels nhận 4 Đồng bộ, Mèo Meme 3 Đồng bộ và 1 Link, Hội Anh Em 4 Xyz, Ai Hỏi 2 Link và 1 Xyz. Bộ mẫu chỉ có 0 đến 10 ô Extra nên phải chọn lá nào vào bộ, và 11 trùm Đồng bộ đều dùng chung công thức Tuner + quái không phải Tuner.",
+    "Chi tiết người viết dòng dữ liệu cần kiểm: moo-deng dùng partner hay cause cho quái đang tấn công; control khi bên chiếm hết ô quái (engine lấy lần lượt tới khi hết ô); ghen-co-vy rút theo 'among it' cho từng bên; nguoi-xanh dùng trigger pha từ mộ, chưa có tiền lệ; suez-ship dùng pay bên trong choose; flappy-bird tự phá lúc đang tấn công rồi về tay; kirby-eating phải đặt atk_is trước khi attach.",
+    "Vòng lặp và nhịp chuỗi: bongo-cat tạo một mắt xích cho mỗi lần gọi quái; wojak và salt-bae đã lọc 'why battle' để không gọi nhau vô hạn nhưng cần phép thử; suez-ship ghép với bộ đốt LP có thể thành khoá trận; dat-boi và flappy-bird quay lại tay nhiều lần nên cần xem bot có biết dùng.",
+    "Trùng kỹ năng: cho-dui dùng lại kỹ năng 'bị hiến thì rút 1' đã có trên nhiều lá; tao-quan cùng khung với Tiến Hoá và Lễ cúng deadline, chỉ khác ở chỗ rút 1; sieu-to gần fixture XTWICE. Tôi chỉ so bằng grep trên effects.jsonl, chưa chạy bộ kiểm trùng JSON.",
+    "Lá người thật (16 lá): hiệu ứng đều diễn lại khoảnh khắc của meme, không chê người. Khi viết lời dẫn nên tránh chữ kiểu 'ngáo' hay 'lăng nhăng' cho math-lady, blinking-guy, distracted-boyfriend; do-mixi dùng hình tộc trưởng gánh cả tộc chứ không dùng ý 'không dám chơi' trong tiêu đề video nguồn. dancing-baby là em bé dựng 3D, không chế giễu, nhưng nên để chủ dự án xét theo luật về trẻ em.",
+    "Nhân vật có chủ: Kirby (Nintendo), Among Us, Labubu (Pop Mart), Nailong, Skibidi Toilet, Flappy Bird, Fry (Futurama). Kho đã có Pokémon và One Piece nên tôi theo lệ đó; quyền quyết thuộc chủ dự án.",
+    "Chỗ tôi không chắc về meme: stand-banh-mi (không biết meme gốc), bien-co-dam-gio (không chắc câu thoại gốc), nailong (chỉ nắm nét chính). Ba lá này nên có người rành xem lại trước khi chốt hiệu ứng.",
+    "Chưa làm và chưa kiểm: không chạy cargo, check.mjs hay bộ mô phỏng vì đây là việc chỉ đọc; độ dài chữ sinh ra chỉ ước lượng dưới 420 ký tự; chỉ số đặt theo đường cong trong kho.txt chứ chưa đấu thử; chưa viết dòng JSON thật cho lá nào, phần ops chỉ là gợi ý đúng từ vựng."
+   ]
+  }
+ ]
+}
