@@ -1,6 +1,8 @@
-//! Lời in tiếng Việt sinh từ dữ liệu. Mọi `match` đều đủ nhánh: thêm từ mới mà quên lời thì không biên dịch,
+//! Lời in sinh từ dữ liệu. Mọi `match` đều đủ nhánh: thêm từ mới mà quên lời thì không biên dịch,
 //! nên lời in và việc lá bài làm không lệch nhau được. Tên riêng của game (Fan, Gắt, Lì…) do giao diện đổi ở bước hiển thị.
 use super::data::*;
+use super::phrase::{chain, raw, say, Say, K};
+use Say::{Cap, Nil, Run};
 
 struct Vi<'a> {
     rows: &'a [Row],
@@ -8,13 +10,13 @@ struct Vi<'a> {
 }
 
 pub fn card_text(r: &Row, rows: &[Row]) -> String {
+    card_say(r, rows).text()
+}
+pub fn card_say(r: &Row, rows: &[Row]) -> Say {
     let vi = Vi { rows, this: r };
     let mut out = vec![];
     if r.summon_once {
-        out.push(format!(
-            "mỗi lượt chỉ gọi đặc biệt 1 lá {}",
-            vi.name(&r.code)
-        ))
+        out.push(say(K::summon_once, [vi.name(&r.code)]))
     }
     if let Some(w) = &r.own_way {
         out.extend(vi.own_way(w))
@@ -29,139 +31,122 @@ pub fn card_text(r: &Row, rows: &[Row]) -> String {
         // Khối kích hoạt thứ hai của cùng một lá là một cách dùng khác.
         if e.kind == Kind::Activate && !lines.is_empty() {
             if !first {
-                lines[0] = format!("hoặc {}", lines[0])
+                lines[0] = say(K::other_use, [lines[0].clone()])
             }
             first = false
         }
         out.extend(lines)
     }
     // Nguyên liệu đứng riêng dòng đầu, như trên lá thật.
-    let needs: Vec<_> = r.needs.iter().map(|p| vi.part(p)).collect();
-    match (needs.is_empty(), out.is_empty()) {
-        (true, _) => line(&out),
-        (_, true) => needs.join(" + "),
-        _ => needs.join(" + ") + "\n" + &line(&out),
+    let needs = chain(K::plus, r.needs.iter().map(|p| vi.part(p)));
+    match (needs.is_nil(), out.is_empty()) {
+        (true, _) => line(out),
+        (_, true) => needs,
+        _ => say(K::card, [needs, line(out)]),
     }
 }
 
-fn line(s: &[String]) -> String {
-    s.iter()
-        .map(|s| capital(s) + ".")
-        .collect::<Vec<_>>()
-        .join(" ")
+fn cap(s: Say) -> Say {
+    Cap(Box::new(s))
+}
+fn line(all: Vec<Say>) -> Say {
+    chain(K::next, all.into_iter().map(|s| say(K::sentence, [cap(s)])))
 }
 /// Lời của riêng một hiệu ứng, cho nút kích hoạt.
-pub fn effect_text(rows: &[Row], print: Print, k: usize) -> String {
+pub fn effect_text(rows: &[Row], print: Print, k: usize) -> Say {
     let this = &rows[print as usize];
     // Bản sao đứng ngoài nhóm: nút chỉ hiện một hiệu ứng nên nói giới hạn của riêng nó.
-    line(&Vi { rows, this }.effect(&this.fx[k].clone()))
+    line(Vi { rows, this }.effect(&this.fx[k].clone()))
 }
 /// Điều một lá đang chịu, để hiện ở bảng trạng thái sân.
 /// `still`: do hiệu ứng duy trì ban, không phải từ hiệu ứng đã giải.
-pub(super) fn give_text(rows: &[Row], print: Print, g: &Give, still: bool) -> String {
+pub(super) fn give_text(rows: &[Row], print: Print, g: &Give, still: bool) -> Say {
     let this = &rows[print as usize];
-    capital(&Vi { rows, this }.give(g, still))
+    cap(Vi { rows, this }.give(g, still))
 }
 /// Điều một người đang không được làm.
-pub(super) fn ban_text(rows: &[Row], print: Print, no: &No) -> String {
+pub(super) fn ban_text(rows: &[Row], print: Print, no: &No) -> Say {
     let this = &rows[print as usize];
-    capital(&format!("không được {}", Vi { rows, this }.ban(no)))
+    cap(say(K::not_allowed, [Vi { rows, this }.ban(no)]))
 }
 /// Lời của một nhánh trong hiệu ứng "chọn một trong các việc sau".
-pub fn choice_text(rows: &[Row], print: Print, k: usize, n: usize) -> String {
+pub fn choice_text(rows: &[Row], print: Print, k: usize, n: usize) -> Say {
     let this = &rows[print as usize];
     let e = &this.fx[k];
     let run = ops(&e.run).find_map(|o| match o {
         Op::Choose(all) => all.get(n),
         _ => None,
     });
-    run.map_or(String::new(), |r| line(&[Vi { rows, this }.run(r, e)]))
+    run.map_or(Nil, |r| line(vec![Vi { rows, this }.run(r, e)]))
 }
 
-/// Viết hoa chữ đầu câu, bỏ qua dấu ngoặc mở đầu.
-fn capital(s: &str) -> String {
-    let at = if s.starts_with('(') {
-        s.find(") ").map_or(0, |i| i + 2)
-    } else {
-        0
-    };
-    let (mark, rest) = s.split_at(at);
-    let mark = mark
-        .strip_prefix('(')
-        .map_or(String::new(), |m| "(".to_string() + &capital(m));
-    let mut c = rest.chars();
-    mark + &c.next().map_or(String::new(), |f| {
-        f.to_uppercase().collect::<String>() + c.as_str()
-    })
+fn or(all: impl IntoIterator<Item = Say>) -> Say {
+    chain(K::or, all)
 }
-fn join(words: Vec<String>) -> String {
-    words.join(" hoặc ")
+/// Bọc bằng một mẫu một chỗ, trống thì để trống.
+fn wrap(k: K, s: Say) -> Say {
+    if s.is_nil() {
+        Nil
+    } else {
+        say(k, [s])
+    }
+}
+/// Khoá theo phe: của bạn, của đối thủ, của cả hai.
+fn by(s: Side, [mine, theirs, both]: [K; 3]) -> K {
+    match s {
+        Side::Mine => mine,
+        Side::Theirs => theirs,
+        Side::Both => both,
+    }
+}
+/// Dạng đứng sau "bạn có thể": phải bắt đầu bằng một động từ.
+fn bare(s: &mut Say) {
+    if let Say::Of(k, kids) = s {
+        *k = match *k {
+            K::hit_you => K::hit_may,
+            K::ban_you => K::ban_may,
+            K::more_summon => K::more_summon_may,
+            K::win => K::win_may,
+            K::then | K::if_so | K::and | K::also => return bare(&mut kids[0]),
+            k => k,
+        }
+    }
 }
 
 impl Vi<'_> {
-    fn name(&self, code: &str) -> String {
-        format!(
-            "\"{}\"",
-            self.rows
-                .iter()
-                .find(|r| r.code == code)
-                .map_or(code, |r| &r.name)
-        )
+    fn name(&self, code: &str) -> Say {
+        let row = self.rows.iter().find(|r| r.code == code);
+        say(K::name, [raw(row.map_or(code, |r| &r.name))])
     }
-    fn monster(&self, f: &Filter) -> String {
-        self.noun(&Filter {
-            class: Some(Class::Monster),
-            ..f.clone()
-        })
-    }
-    fn part(&self, p: &Part) -> String {
+    fn part(&self, p: &Part) -> Say {
         let what = self.noun(&p.of);
         match p.n {
-            [a, b] if a == b => format!("{a} {what}"),
+            [a, b] if a == b => say(K::part_is, [raw(a), what]),
             // Bàn chỉ có chừng này chỗ, nên "tới 5" nghĩa là không có trần.
-            [a, b] if b >= 5 => format!("{a} {what} trở lên"),
-            [a, b] => format!("{a} tới {b} {what}"),
+            [a, b] if b >= 5 => say(K::part_up, [raw(a), what]),
+            [a, b] => say(K::part_to, [raw(a), raw(b), what]),
         }
     }
-    fn own_way(&self, w: &OwnWay) -> Vec<String> {
+    fn own_way(&self, w: &OwnWay) -> Vec<Say> {
         let mut out = vec![];
         if w.only {
-            out.push("không gọi thường hay úp được".to_string())
+            out.push(K::no_normal.into())
         }
-        let by = if w.cost.is_empty() {
-            String::new()
-        } else {
-            format!(" bằng cách {}", self.list(&w.cost))
-        };
-        let when = self.conds(&w.cond, false);
-        let lead = if when.is_empty() {
-            String::new()
-        } else {
-            format!("{when}: ")
-        };
-        out.push(format!(
-            "{lead}{}{by}",
-            if w.only {
-                "lần đầu phải gọi đặc biệt từ tay"
-            } else {
-                "bạn có thể gọi đặc biệt lá này từ tay"
-            }
-        ));
+        let cost = wrap(K::own_by, self.list(&w.cost));
+        let when = wrap(K::colon, self.conds(&w.cond, false));
+        let k = if w.only { K::own_only } else { K::own_may };
+        out.push(say(k, [when, cost]));
         out
     }
 
-    fn lasting(&self, e: &Effect) -> Vec<String> {
-        let when = self.conds(&e.cond, false);
+    fn lasting(&self, e: &Effect) -> Vec<Say> {
+        let when = wrap(K::colon, self.conds(&e.cond, false));
         let place = if e.from.contains(&Zone::Hand) {
-            "(từ tay) "
+            say(K::mark, [K::from_hand.into()])
         } else {
-            ""
+            Nil
         };
-        let lead = if when.is_empty() {
-            place.to_string()
-        } else {
-            format!("{place}{when}: ")
-        };
+        let alone = when.is_nil() && place.is_nil();
         ops(&e.run)
             .map(|o| match o {
                 // Lá nói về chính nó thì bỏ chủ ngữ: "Không bị hiệu ứng phá."
@@ -169,138 +154,107 @@ impl Vi<'_> {
                     to: Sel::This,
                     give,
                     ..
-                } if lead.is_empty() => self.gives(give, true),
-                o => lead.clone() + &self.op(o, e),
+                } if alone => self.gives(give, true),
+                o if alone => self.op(o, e),
+                o => Run(vec![place.clone(), when.clone(), self.op(o, e)]),
             })
             .collect()
     }
-    fn effect(&self, e: &Effect) -> Vec<String> {
+    fn effect(&self, e: &Effect) -> Vec<Say> {
         if self.this.ty == Type::Equip
             && e.kind == Kind::Activate
             && e.run == [Item::Op(Op::Equip(Sel::Target))]
         {
-            let only = |t: &Pick| format!("chỉ trang bị cho {}", self.what(&t.of, false));
+            let only = |t: &Pick| say(K::equip_only, [self.what(&t.of, false)]);
             return e.target.iter().map(only).chain(self.price(e)).collect();
         }
         if e.run.is_empty() {
             return self.price(e).into_iter().collect();
         }
-        let mut marks = vec![];
-        if e.kind == Kind::Quick {
-            marks.push("nhanh".to_string())
-        }
-        marks.extend(
-            e.from
-                .iter()
-                .filter(|z| !field(**z))
-                .map(|z| zone("từ", *z)),
-        );
-        let mark = if marks.is_empty() {
-            String::new()
-        } else {
-            format!("({}) ", marks.join(", "))
-        };
+        let quick = (e.kind == Kind::Quick).then(|| K::quick.into());
+        let from = e.from.iter().filter(|z| !field(**z)).map(|z| from(*z));
+        let mark = wrap(K::mark, chain(K::comma, quick.into_iter().chain(from)));
 
-        let mut head = vec![];
-        match e.limit {
-            Some(Limit::Copy(n)) => head.push(format!("mỗi lượt {n} lần")),
-            Some(Limit::FaceUp(n)) => head.push(format!("{n} lần khi lá này còn ngửa trên sân")),
-            Some(Limit::Use(_) | Limit::Activate(_) | Limit::Duel(_)) | None => {}
-        }
-        head.extend(e.on.as_ref().map(|on| self.on(on, e.when)));
+        let limit = match e.limit {
+            Some(Limit::Copy(n)) => Some(say(K::per_turn, [raw(n)])),
+            Some(Limit::FaceUp(n)) => Some(say(K::per_face, [raw(n)])),
+            Some(Limit::Use(_) | Limit::Activate(_) | Limit::Duel(_)) | None => None,
+        };
+        let on = e.on.as_ref().map(|on| self.on(on, e.when));
         let joined = matches!(&e.on, Some(on) if !matches!(on, On::Phase(..)));
         let when = self.conds(&e.cond, joined);
-        let mut lead = head.join(", ");
-        if !when.is_empty() {
-            if !lead.is_empty() {
-                lead += if when.starts_with("và ") { " " } else { ", " }
-            }
-            lead += &when
-        }
+        let mut lead = chain(K::comma, limit.into_iter().chain(on));
+        lead = match (lead.is_nil(), when.is_nil()) {
+            (_, true) => lead,
+            (true, _) => when,
+            _ if when.is(K::and_if) => say(K::space, [lead, when]),
+            _ => say(K::comma, [lead, when]),
+        };
         if e.kind == Kind::Flip {
-            lead = if lead.is_empty() {
-                "LẬT".into()
+            lead = if lead.is_nil() {
+                K::flip.into()
             } else {
-                format!("LẬT, {lead}")
+                say(K::flip_on, [lead])
             }
         }
-        if !lead.is_empty() {
-            lead += ": "
-        }
+        let lead = wrap(K::colon, lead);
 
-        let mut steps = vec![];
-        if !e.cost.is_empty() {
-            steps.push(self.list(&e.cost))
-        }
-        if !e.target.is_empty() {
-            steps.push(format!(
-                "chọn {}",
-                e.target
-                    .iter()
-                    .map(|t| self.pick(t, false))
-                    .collect::<Vec<_>>()
-                    .join(" và ")
-            ))
-        }
-        steps.push(self.run(&e.run, e));
+        let mut run = self.run(&e.run, e);
         let optional = matches!(e.kind, Kind::Trigger | Kind::Flip) && !e.must;
-        if optional && steps.len() == 1 {
-            // Sau "bạn có thể" phải là một động từ.
-            let act = steps[0].clone();
-            steps[0] = match e.run.first() {
+        if optional && e.cost.is_empty() && e.target.is_empty() {
+            match e.run.first() {
                 Some(Item::Op(
                     Op::Give { .. }
                     | Op::Lock {
                         who: Side::Theirs | Side::Both,
                         ..
                     },
-                )) => format!("khiến {act}"),
-                _ => act
-                    .strip_prefix("bạn ")
-                    .or(act.strip_prefix("được "))
-                    .unwrap_or(&act)
-                    .to_string(),
+                )) => run = say(K::cause_to, [run]),
+                _ => bare(&mut run),
             }
         }
-        let may = if optional { "bạn có thể " } else { "" };
-        let mut out = vec![format!("{mark}{lead}{may}{}", steps.join("; "))];
-        let me = self.name(&self.this.code);
+        let aim = chain(K::and, e.target.iter().map(|t| self.pick(t, false)));
+        let steps = [self.list(&e.cost), wrap(K::choose, aim), run];
+        let steps = chain(K::step, steps.into_iter().filter(|s| !s.is_nil()));
+        let steps = if optional {
+            say(K::may, [steps])
+        } else {
+            steps
+        };
+        let mut out = vec![if mark.is_nil() && lead.is_nil() {
+            steps
+        } else {
+            Run(vec![mark, lead, steps])
+        }];
+        let me = || self.name(&self.this.code);
         let (group, last) = self.shared(e);
         match e.limit {
             _ if group > 1 => {}
-            Some(Limit::Use(n)) => {
-                out.push(format!("chỉ dùng hiệu ứng này của {me} {n} lần mỗi lượt"))
-            }
-            Some(Limit::Activate(n)) => out.push(format!("mỗi lượt chỉ kích hoạt {n} lá {me}")),
-            Some(Limit::Duel(n)) => {
-                out.push(format!("chỉ dùng hiệu ứng này của {me} {n} lần mỗi ván"))
-            }
+            Some(Limit::Use(n)) => out.push(say(K::use_turn, [me(), raw(n)])),
+            Some(Limit::Activate(n)) => out.push(say(K::activate_turn, [raw(n), me()])),
+            Some(Limit::Duel(n)) => out.push(say(K::use_duel, [me(), raw(n)])),
             Some(Limit::Copy(_) | Limit::FaceUp(_)) | None => {}
         }
         if group > 1 && last {
-            let by_name = matches!(e.limit, Some(Limit::Use(_) | Limit::Activate(_)));
-            let whose = if by_name {
-                format!(" của {me}")
-            } else {
-                String::new()
+            let whose = match e.limit {
+                Some(Limit::Use(_) | Limit::Activate(_)) => say(K::one_of_name, [me()]),
+                _ => Nil,
             };
-            out.push(format!(
-                "mỗi lượt chỉ dùng 1 trong {group} hiệu ứng trên{whose}"
-            ))
+            out.push(say(K::one_of, [raw(group), whose]))
         }
         if e.no_reply {
-            out.push("đối thủ không được đáp lại".into())
+            out.push(K::no_reply.into())
         }
         match e.damage_step {
-            Some(true) => out.push("dùng được trong lúc tính sát thương".into()),
-            Some(false) => out.push("không dùng được trong lúc tính sát thương".into()),
+            Some(true) => out.push(K::in_damage.into()),
+            Some(false) => out.push(K::not_in_damage.into()),
             None => {}
         }
         out
     }
     /// Phí của khối kích hoạt không in việc làm nào.
-    fn price(&self, e: &Effect) -> Option<String> {
-        (!e.cost.is_empty()).then(|| format!("{} để kích hoạt lá này", self.list(&e.cost)))
+    fn price(&self, e: &Effect) -> Option<Say> {
+        (!e.cost.is_empty()).then(|| say(K::to_use, [self.list(&e.cost)]))
     }
     /// Cỡ nhóm hiệu ứng dùng chung giới hạn với `e`, và `e` có đứng cuối nhóm không.
     fn shared(&self, e: &Effect) -> (usize, bool) {
@@ -312,312 +266,271 @@ impl Vi<'_> {
         let all: Vec<_> = (0..fx.len()).filter(|&i| key(i) == key(at)).collect();
         (all.len(), all.last() == Some(&at))
     }
-    fn list(&self, ops: &[Op]) -> String {
+    fn list(&self, ops: &[Op]) -> Say {
         let e = none();
-        ops.iter()
-            .map(|o| self.op(o, &e))
-            .collect::<Vec<_>>()
-            .join(" và ")
+        chain(K::and, ops.iter().map(|o| self.op(o, &e)))
     }
-    fn run(&self, run: &[Item], e: &Effect) -> String {
-        if run.is_empty() {
-            return "không có gì".into();
+    fn run(&self, run: &[Item], e: &Effect) -> Say {
+        // Bộ kiểm bắt việc làm và từ nối xen kẽ nhau.
+        let (mut out, mut join) = (Nil, K::and);
+        for i in run {
+            match i {
+                Item::Join(Join::Then) => join = K::then,
+                Item::Join(Join::IfSo) => join = K::if_so,
+                Item::Join(Join::And) => join = K::and,
+                Item::Join(Join::Also) => join = K::also,
+                Item::Op(o) if out.is_nil() => out = self.op(o, e),
+                Item::Op(o) => out = say(join, [out, self.op(o, e)]),
+            }
         }
-        run.iter()
-            .map(|i| match i {
-                Item::Join(Join::Then) => ", rồi ".into(),
-                Item::Join(Join::IfSo) => ", nếu làm được thì ".into(),
-                Item::Join(Join::And) => " và ".into(),
-                Item::Join(Join::Also) => ", đồng thời ".into(),
-                Item::Op(o) => self.op(o, e),
-            })
-            .collect()
+        if out.is_nil() {
+            K::nothing.into()
+        } else {
+            out
+        }
     }
 
-    fn op(&self, o: &Op, e: &Effect) -> String {
+    fn op(&self, o: &Op, e: &Effect) -> Say {
         let s = |s: &Sel| self.sel(s, e);
         match o {
-            Op::Draw(d) => self.dose(d, Side::Mine, "rút", "lá", e),
-            Op::Mill(d) => self.dose(d, Side::Mine, "đưa", "lá trên cùng của bộ bài xuống mộ", e),
+            Op::Draw(d) => self.dose(
+                d,
+                [K::draw_you, K::draw_they, K::draw_both],
+                K::unit_card,
+                e,
+            ),
+            Op::Mill(d) => self.dose(
+                d,
+                [K::mill_you, K::mill_they, K::mill_both],
+                K::unit_mill,
+                e,
+            ),
+            Op::Gain(d) => self.dose(d, [K::gain_you, K::gain_they, K::gain_both], K::unit_lp, e),
             Op::Damage(d) => {
                 let (n, who) = split(d, Side::Theirs);
-                match who {
-                    Side::Theirs => format!("gây {}", self.amount(n, "sát thương", e)),
-                    Side::Mine => format!("bạn chịu {}", self.amount(n, "sát thương", e)),
-                    Side::Both => format!("cả hai chịu {}", self.amount(n, "sát thương", e)),
-                }
+                let k = by(who, [K::hit_you, K::hit_they, K::hit_both]);
+                say(k, [self.amount(n, K::unit_damage, e)])
             }
-            Op::Gain(d) => self.dose(d, Side::Mine, "hồi", "LP", e),
             Op::Pay(Num::Half {
                 half_lp: Side::Mine,
-            }) => "trả nửa LP".into(),
-            Op::Pay(n) => format!("trả {}", self.amount(n, "LP", e)),
-            Op::Destroy(x) => format!("phá {}", s(x)),
-            Op::Banish(x) => format!("loại bỏ {}", s(x)),
-            Op::Send(x) => format!("đưa {} xuống mộ", s(x)),
+            }) => K::pay_half.into(),
+            Op::Pay(n) => say(K::pay, [self.amount(n, K::unit_lp, e)]),
+            Op::Destroy(x) => say(K::destroy, [s(x)]),
+            Op::Banish(x) => say(K::banish, [s(x)]),
+            Op::Send(x) => say(K::send, [s(x)]),
             Op::Discard(x) => match x {
-                Sel::Pick(p) if p.by == Side::Both => {
-                    format!("mỗi người bỏ {}", self.pick(p, false))
+                Sel::Pick(p) if p.by == Side::Both => say(K::discard_each, [self.pick(p, false)]),
+                Sel::Pick(p) if p.by == Side::Theirs => {
+                    let mut what = self.pick(p, false);
+                    what.swap(K::of_they, &Nil);
+                    say(K::discard_they, [what])
                 }
-                Sel::Pick(p) if p.by == Side::Theirs => format!(
-                    "đối thủ bỏ {}",
-                    self.pick(p, false).replace(" của đối thủ", "")
-                ),
-                x => format!("bỏ {}", s(x)),
+                x => say(K::discard, [s(x)]),
             },
-            Op::Tribute(x) => format!("hiến tế {}", s(x)),
-            Op::Detach(n) => format!("tháo {n} nguyên liệu của lá này"),
+            Op::Tribute(x) => say(K::tribute, [s(x)]),
+            Op::Detach(n) => say(K::detach, [raw(n)]),
             Op::ToHand(x) => self.to_hand(x, e),
-            Op::ToDeck(x) => format!("xáo {} vào bộ bài", s(x)),
-            Op::ToField(x) => format!("đưa {} trở lại sân", s(x)),
-            Op::Reveal(x) => format!("lật cho cả hai xem {}", s(x)),
+            Op::ToDeck(x) => say(K::to_deck, [s(x)]),
+            Op::ToField(x) => say(K::to_field, [s(x)]),
+            Op::Reveal(x) => say(K::reveal, [s(x)]),
             Op::Summon { what, pose } => {
                 let what = match what {
                     Sel::Pick(p) => self.pick(p, true),
-                    Sel::All(f) => format!("mọi {}", self.what(f, true)),
+                    Sel::All(f) => say(K::all, [self.what(f, true)]),
                     x => s(x),
                 };
-                format!(
-                    "gọi đặc biệt {what}{}",
-                    pose.map_or(String::new(), |p| format!(" ở {}", stance(p)))
-                )
+                let pose = pose.map_or(Nil, |p| say(K::in_pose, [stance(p)]));
+                say(K::summon, [what, pose])
             }
-            Op::Fuse { of, with } => format!(
-                "gọi Dung hợp 1 {}, dùng nguyên liệu {}",
-                self.monster(of),
-                places(with)
+            Op::Fuse { of, with } => say(K::fuse, [self.noun(&monster(of)), places(with)]),
+            Op::RiteSummon { of, with, exact } => say(
+                if *exact { K::rite_exact } else { K::rite_over },
+                [self.what(&monster(of), false), places(with)],
             ),
-            Op::RiteSummon { of, with, exact } => format!(
-                "gọi Nghi lễ 1 {}, hiến tế quái {} có tổng cấp {} cấp của nó",
-                self.what(
-                    &Filter {
-                        class: Some(Class::Monster),
-                        ..of.clone()
-                    },
-                    false
-                ),
-                places(with),
-                if *exact {
-                    "đúng bằng"
-                } else {
-                    "bằng hoặc hơn"
-                }
-            ),
-            Op::Token { n, card } => format!("gọi đặc biệt {n} token {}", self.name(card)),
-            Op::Negate(What::Activation) => "vô hiệu kích hoạt đó".into(),
-            Op::Negate(What::Effect) => "vô hiệu hiệu ứng đó".into(),
-            Op::Negate(What::Summon) => "vô hiệu lượt gọi đó".into(),
-            Op::Negate(What::Attack) => "chặn đòn đánh đó".into(),
-            Op::Give { to, give, until } => {
-                format!(
-                    "{} {}{}",
+            Op::Token { n, card } => say(K::token, [raw(n), self.name(card)]),
+            Op::Negate(What::Activation) => K::negate_activation.into(),
+            Op::Negate(What::Effect) => K::negate_effect.into(),
+            Op::Negate(What::Summon) => K::negate_summon.into(),
+            Op::Negate(What::Attack) => K::negate_attack.into(),
+            Op::Give { to, give, until } => say(
+                K::give,
+                [
                     s(to),
                     self.gives(give, until.is_none()),
-                    until.map_or("", till)
-                )
-            }
+                    until.map_or(Nil, till),
+                ],
+            ),
             Op::Lock {
                 who: Side::Both,
                 no,
                 until: None,
-            } => format!("không ai được {}", self.ban(no)),
-            Op::Lock { who, no, until } => format!(
-                "{} không được {}{}",
-                match who {
-                    Side::Mine => "bạn",
-                    Side::Theirs => "đối thủ",
-                    Side::Both => "cả hai",
-                },
-                self.ban(no),
-                until.map_or("", till)
+            } => say(K::ban_none, [self.ban(no)]),
+            Op::Lock { who, no, until } => say(
+                by(*who, [K::ban_you, K::ban_they, K::ban_both]),
+                [self.ban(no), until.map_or(Nil, till)],
             ),
             Op::Turn { what, to } => match to {
-                Pose::Down => format!("úp {} xuống", s(what)),
-                Pose::Swap => format!("đổi thế của {}", s(what)),
-                Pose::Attack | Pose::Defense => {
-                    format!("chuyển {} sang {} ngửa", s(what), stance(*to))
-                }
+                Pose::Down => say(K::turn_down, [s(what)]),
+                Pose::Swap => say(K::turn_swap, [s(what)]),
+                Pose::Attack | Pose::Defense => say(K::turn_to, [s(what), stance(*to)]),
             },
-            Op::Control { what, until } => {
-                format!("chiếm quyền điều khiển {}{}", s(what), till(*until))
+            Op::Control { what, until } => say(K::control, [s(what), till(*until)]),
+            Op::Equip(x) => say(K::equip, [s(x)]),
+            Op::Attach(x) => say(K::attach, [s(x)]),
+            Op::Counter { on, name, n } => say(
+                if *n < 0 {
+                    K::counter_off
+                } else {
+                    K::counter_on
+                },
+                [raw(n.abs()), raw(name), s(on)],
+            ),
+            Op::MoreSummon(n) => say(K::more_summon, [raw(n)]),
+            Op::EndBattle => K::end_battle.into(),
+            Op::If { test, run } => say(K::if_then, [self.conds(test, false), self.run(run, e)]),
+            Op::Coin { heads, tails } => say(K::coin, [self.run(heads, e), self.run(tails, e)]),
+            Op::Choose(all) => {
+                let all = all.iter().map(|r| self.run(r, e));
+                say(K::choose_one, [chain(K::or_else, all)])
             }
-            Op::Equip(x) => format!("trang bị lá này cho {}", s(x)),
-            Op::Attach(x) => format!("gắn {} làm nguyên liệu của lá này", s(x)),
-            Op::Counter { on, name, n } if *n < 0 => format!("gỡ {} dấu {name} khỏi {}", -n, s(on)),
-            Op::Counter { on, name, n } => format!("đặt {n} dấu {name} lên {}", s(on)),
-            Op::MoreSummon(n) => format!("được gọi thường thêm {n} lần trong lượt này"),
-            Op::EndBattle => "kết thúc giao tranh".into(),
-            Op::If { test, run } => format!("{} thì {}", self.conds(test, false), self.run(run, e)),
-            Op::Coin { heads, tails } => format!(
-                "tung đồng xu, ngửa thì {}, sấp thì {}",
-                self.run(heads, e),
-                self.run(tails, e)
-            ),
-            Op::Choose(all) => format!(
-                "chọn một: {}",
-                all.iter()
-                    .map(|r| self.run(r, e))
-                    .collect::<Vec<_>>()
-                    .join("; hoặc ")
-            ),
-            Op::Later { at, run } => format!("tới {}, {}", phase(*at), self.run(run, e)),
-            Op::Win => "bạn thắng".into(),
+            Op::Later { at, run } => say(K::later, [phase(*at), self.run(run, e)]),
+            Op::Win => K::win.into(),
         }
     }
-    fn dose(&self, d: &Dose, usual: Side, verb: &str, unit: &str, e: &Effect) -> String {
-        let (n, who) = split(d, usual);
-        let who = match who {
-            Side::Mine => "",
-            Side::Theirs => "đối thủ ",
-            Side::Both => "cả hai ",
-        };
-        format!("{who}{verb} {}", self.amount(n, unit, e))
+    /// Khoá cho "bạn", "đối thủ" và "cả hai"; không nói ai thì là bạn.
+    fn dose(&self, d: &Dose, keys: [K; 3], unit: K, e: &Effect) -> Say {
+        let (n, who) = split(d, Side::Mine);
+        say(by(who, keys), [self.amount(n, unit, e)])
     }
-    fn amount(&self, n: &Num, unit: &str, e: &Effect) -> String {
+    fn amount(&self, n: &Num, unit: K, e: &Effect) -> Say {
+        let unit = unit.into();
         match n {
-            Num::N(n) => format!("{n} {unit}"),
-            Num::Per { per, each } => format!("{per} {unit} với mỗi {}", self.what(each, false)),
-            Num::Among { per, among } => format!("{per} {unit} với mỗi {}", self.sel(among, e)),
-            Num::Half { half_lp } => format!("{unit} bằng nửa LP{}", owner(*half_lp)),
-            Num::Atk { atk_of, half } => format!(
-                "{unit} bằng {}công của {}",
-                if *half { "nửa " } else { "" },
-                self.sel(atk_of, e)
+            Num::N(n) => say(K::amount, [raw(n), unit]),
+            Num::Per { per, each } => say(K::amount_per, [raw(per), unit, self.what(each, false)]),
+            Num::Among { per, among } => say(K::amount_per, [raw(per), unit, self.sel(among, e)]),
+            Num::Half { half_lp } => {
+                let k = [K::half_lp_you, K::half_lp_they, K::half_lp_both];
+                say(by(*half_lp, k), [unit])
+            }
+            Num::Atk { atk_of, half } => say(
+                if *half { K::as_half_atk } else { K::as_atk },
+                [unit, self.sel(atk_of, e)],
             ),
-            Num::Def { def_of } => format!("{unit} bằng thủ của {}", self.sel(def_of, e)),
+            Num::Def { def_of } => say(K::as_def, [unit, self.sel(def_of, e)]),
         }
     }
     /// "+700 công", "mất 100 công với mỗi…".
-    fn change(&self, n: &Num, stat: &str) -> String {
+    fn change(&self, n: &Num, stat: K) -> Say {
         let e = none();
         match n {
-            Num::N(n) if *n < 0 => format!("mất {} {stat}", -n),
-            Num::Per { per, each } if *per < 0 => format!(
-                "mất {}",
-                self.amount(
-                    &Num::Per {
-                        per: -per,
-                        each: each.clone()
-                    },
-                    stat,
-                    &e
+            Num::N(n) if *n < 0 => say(K::lose, [self.amount(&Num::N(-n), stat, &e)]),
+            Num::Per { per, each } if *per < 0 => {
+                let each = each.clone();
+                say(
+                    K::lose,
+                    [self.amount(&Num::Per { per: -per, each }, stat, &e)],
                 )
-            ),
-            n => format!("được +{}", self.amount(n, stat, &e)),
+            }
+            n => say(K::gain_stat, [self.amount(n, stat, &e)]),
         }
     }
-    fn gives(&self, give: &[Give], still: bool) -> String {
-        give.iter()
-            .map(|g| self.give(g, still))
-            .collect::<Vec<_>>()
-            .join(" và ")
+    fn gives(&self, give: &[Give], still: bool) -> Say {
+        chain(K::and, give.iter().map(|g| self.give(g, still)))
     }
-    fn give(&self, g: &Give, still: bool) -> String {
-        let is = |n: &Num, stat: &str| match n {
-            Num::N(n) => format!("có {stat} thành {n}"),
-            n => format!("có {}", self.amount(n, stat, &none())),
+    fn give(&self, g: &Give, still: bool) -> Say {
+        let is = |n: &Num, stat: K| match n {
+            Num::N(n) => say(K::stat_is, [stat.into(), raw(n)]),
+            n => say(K::stat_as, [self.amount(n, stat, &none())]),
         };
         match g {
-            Give::Atk(n) => self.change(n, "công"),
-            Give::Def(n) => self.change(n, "thủ"),
-            Give::AtkIs(n) => is(n, "công"),
-            Give::DefIs(n) => is(n, "thủ"),
-            Give::OriginalAtk(n) => format!("có công gốc thành {n}"),
-            Give::OriginalTimes(n) => format!("có công gấp {n} lần công gốc"),
-            Give::AtkHalved => "bị giảm nửa công".into(),
-            Give::Swapped => "bị đổi công với thủ".into(),
-            Give::Level(n) if *n < 0 => format!("giảm {} cấp", -n),
-            Give::Level(n) => format!("tăng {n} cấp"),
-            Give::NoDestroy(By::Battle) => "không bị phá trong giao tranh".into(),
-            Give::NoDestroy(By::Effect) => "không bị hiệu ứng phá".into(),
-            Give::NoDestroy(By::Any) => "không bị phá".into(),
-            Give::Shield(by) => format!(
-                "thoát lần bị {} {}",
-                match by {
-                    By::Battle => "phá trong giao tranh",
-                    By::Effect => "hiệu ứng phá",
-                    By::Any => "phá",
-                },
+            Give::Atk(n) => self.change(n, K::unit_atk),
+            Give::Def(n) => self.change(n, K::unit_def),
+            Give::AtkIs(n) => is(n, K::unit_atk),
+            Give::DefIs(n) => is(n, K::unit_def),
+            Give::OriginalAtk(n) => say(K::base_atk, [raw(n)]),
+            Give::OriginalTimes(n) => say(K::base_times, [raw(n)]),
+            Give::AtkHalved => K::atk_halved.into(),
+            Give::Swapped => K::swapped.into(),
+            Give::Level(n) if *n < 0 => say(K::level_down, [raw(-n)]),
+            Give::Level(n) => say(K::level_up, [raw(n)]),
+            Give::NoDestroy(By::Battle) => K::safe_battle.into(),
+            Give::NoDestroy(By::Effect) => K::safe_effect.into(),
+            Give::NoDestroy(By::Any) => K::safe_any.into(),
+            Give::Shield(by) => {
+                let how = match by {
+                    By::Battle => K::broken_battle,
+                    By::Effect => K::broken_effect,
+                    By::Any => K::broken_any,
+                };
                 // Từ hiệu ứng đã giải thì dùng một lần là hết.
-                if still {
-                    "đầu tiên mỗi lượt"
+                let which = if still {
+                    K::first_each_turn
                 } else {
-                    "kế tiếp"
-                }
-            ),
-            Give::Untargetable => "không bị đối thủ chọn làm mục tiêu".into(),
-            Give::Negated => "bị vô hiệu hiệu ứng".into(),
-            Give::Pierce => "xuyên thủ".into(),
-            Give::NoAttack => "không tấn công được".into(),
-            Give::Direct => "đánh trực tiếp được".into(),
-            Give::Attacks(n) => format!("đánh được {n} lần mỗi lượt"),
-            Give::Lure => "buộc đối thủ phải đánh nó trước".into(),
-            Give::Hidden => "không bị chọn để đánh".into(),
-        }
-    }
-    fn ban(&self, no: &No) -> String {
-        match no {
-            No::NormalSummon => "gọi thường".into(),
-            No::SpecialSummon(f) if *f == Filter::default() => "gọi đặc biệt".into(),
-            No::SpecialSummon(f) => {
-                let f = Filter {
-                    class: Some(Class::Monster),
-                    ..f.clone()
+                    K::next_time
                 };
-                let from = if f.at.is_empty() {
-                    String::new()
-                } else {
-                    format!(" {}", join(f.at.iter().map(|z| zone("từ", *z)).collect()))
-                };
-                format!("gọi đặc biệt {}{from}{}", self.noun(&f), self.except(&f))
+                say(K::shield, [how.into(), which.into()])
             }
-            No::Activate(f) => format!("kích hoạt {}", self.what(f, false)),
-            No::Attack => "tấn công".into(),
-            No::EnterBattle => "vào giao tranh".into(),
-            No::Search => "thêm lá từ bộ bài lên tay".into(),
+            Give::Untargetable => K::untargetable.into(),
+            Give::Negated => K::negated.into(),
+            Give::Pierce => K::pierce.into(),
+            Give::NoAttack => K::no_attack.into(),
+            Give::Direct => K::direct.into(),
+            Give::Attacks(n) => say(K::attacks, [raw(n)]),
+            Give::Lure => K::lure.into(),
+            Give::Hidden => K::hidden.into(),
         }
     }
-    fn to_hand(&self, x: &Sel, e: &Effect) -> String {
+    fn ban(&self, no: &No) -> Say {
+        match no {
+            No::NormalSummon => K::do_normal.into(),
+            No::SpecialSummon(f) if *f == Filter::default() => K::do_special.into(),
+            No::SpecialSummon(f) => {
+                let zones = wrap(K::gap, or(f.at.iter().map(|z| from(*z))));
+                let f = monster(f);
+                say(K::do_special_of, [self.noun(&f), zones, self.except(&f)])
+            }
+            No::Activate(f) => say(K::do_activate, [self.what(f, false)]),
+            No::Attack => K::do_attack.into(),
+            No::EnterBattle => K::do_battle.into(),
+            No::Search => K::do_search.into(),
+        }
+    }
+    fn to_hand(&self, x: &Sel, e: &Effect) -> Say {
         let home = |f: &Filter| f.at.is_empty() || f.at.iter().any(|z| field(*z));
+        // "Trừ lá…" đứng sau "lên tay", không đứng ngay sau danh từ.
+        let place = |f: &Filter| say(K::thing, [self.noun(f), whereabouts(f, true), Nil]);
         let (what, field, tail) = match x {
             Sel::Pick(p) => (
-                self.count(p) + &self.place_first(&p.of),
+                Run(vec![count(p), place(&p.of)]),
                 home(&p.of),
                 self.except(&p.of),
             ),
-            Sel::All(f) => (
-                "mọi ".to_string() + &self.place_first(f),
-                home(f),
-                self.except(f),
-            ),
+            Sel::All(f) => (say(K::all, [place(f)]), home(f), self.except(f)),
             x => {
                 let of = match x {
                     Sel::Target => e.target.first(),
                     Sel::Second => e.target.get(1),
                     _ => None,
                 };
-                (
-                    self.sel(x, e),
-                    of.map_or(!matches!(x, Sel::This), |p| home(&p.of)),
-                    String::new(),
-                )
+                let home = of.map_or(!matches!(x, Sel::This), |p| home(&p.of));
+                (self.sel(x, e), home, Nil)
             }
         };
-        format!(
-            "{} {what} lên tay{tail}",
-            if field { "trả" } else { "thêm" }
+        say(
+            if field { K::back_to_hand } else { K::to_hand },
+            [what, tail],
         )
     }
 
-    fn sel(&self, s: &Sel, e: &Effect) -> String {
+    fn sel(&self, s: &Sel, e: &Effect) -> Say {
         let many = |i: usize| e.target.get(i).is_some_and(|t| t.n > 1);
         match s {
-            Sel::Target if many(0) => "các mục tiêu đó".into(),
-            Sel::Target => "mục tiêu đó".into(),
-            Sel::Second if many(1) => "các mục tiêu thứ hai".into(),
-            Sel::Second => "mục tiêu thứ hai".into(),
-            Sel::This => "lá này".into(),
-            Sel::It => "lá đó".into(),
+            Sel::Target if many(0) => K::targets_it,
+            Sel::Target => K::target_it,
+            Sel::Second if many(1) => K::targets_second,
+            Sel::Second => K::target_second,
+            Sel::This => K::this_card,
+            Sel::It => K::that_card,
             Sel::Cause => match e.on {
                 Some(
                     On::Summoned(_)
@@ -626,41 +539,40 @@ impl Vi<'_> {
                     | On::Aimed(_)
                     | On::Fight(..)
                     | On::BeatInBattle(_),
-                ) => "quái đó",
-                _ => "lá đó",
-            }
-            .into(),
-            Sel::Partner if matches!(e.on, Some(On::Used(_))) => "quái vừa gọi".into(),
-            Sel::Partner => "quái giao tranh với nó".into(),
-            Sel::Answered if matches!(e.on, Some(On::Summoning(_))) => "quái đó".into(),
-            Sel::Answered => "lá đó".into(),
-            Sel::Host => "quái được trang bị".into(),
-            Sel::Paid => "lá đã trả phí".into(),
-            Sel::Pick(p) => self.pick(p, false),
+                ) => K::that_monster,
+                _ => K::that_card,
+            },
+            Sel::Partner if matches!(e.on, Some(On::Used(_))) => K::new_monster,
+            Sel::Partner => K::its_foe,
+            Sel::Answered if matches!(e.on, Some(On::Summoning(_))) => K::that_monster,
+            Sel::Answered => K::that_card,
+            Sel::Host => K::host,
+            Sel::Paid => K::paid_card,
+            Sel::Pick(p) => return self.pick(p, false),
             Sel::All(f) => {
-                format!("mọi {}", self.what(f, false)).replace("của bất kỳ ai", "của cả hai")
+                let mut what = self.what(f, false);
+                what.swap(K::of_any, &K::of_both.into());
+                return say(K::all, [what]);
             }
         }
+        .into()
     }
-    fn count(&self, p: &Pick) -> String {
-        format!("{}{} ", if p.up_to { "tối đa " } else { "" }, p.n)
-    }
-    fn pick(&self, p: &Pick, from: bool) -> String {
+    fn pick(&self, p: &Pick, from: bool) -> Say {
         let who = match p.by {
-            Side::Theirs => " do đối thủ chọn",
-            Side::Mine | Side::Both => "",
+            Side::Theirs => K::they_choose.into(),
+            Side::Mine | Side::Both => Nil,
         };
-        let luck = if p.random { " ngẫu nhiên" } else { "" };
+        let luck = if p.random { K::at_random.into() } else { Nil };
         let count = if p.of.cause && p.n == 1 {
-            String::new()
+            Nil
         } else {
-            self.count(p)
+            count(p)
         };
-        format!("{count}{}{luck}{who}", self.what(&p.of, from))
+        say(K::pick, [count, self.what(&p.of, from), luck, who])
     }
 
     /// Danh từ và tính chất, chưa nói ở đâu.
-    fn noun(&self, f: &Filter) -> String {
+    fn noun(&self, f: &Filter) -> Say {
         if let Some(c) = &f.card {
             return self.name(c);
         }
@@ -684,287 +596,195 @@ impl Vi<'_> {
             Type::Link,
             Type::Token,
         ];
-        let mut out = match f.class {
+        let kind = match f.class {
             _ if f.types.len() == 9 && !f.types.iter().any(|t| monsters.contains(t)) => {
-                "lá phép, bẫy".into()
+                K::spell_trap.into()
             }
-            _ if !f.types.is_empty() => {
-                join(f.types.iter().map(|t| kind(*t).to_string()).collect())
-            }
-            Some(Class::Monster) => "quái".into(),
-            Some(Class::Spell) => "lá phép".into(),
-            Some(Class::Trap) => "lá bẫy".into(),
-            None if support => "lá phép, bẫy".into(),
-            None if monster => "quái".into(),
-            None => "lá".to_string(),
+            _ if !f.types.is_empty() => or(f.types.iter().map(|t| kind(*t).into())),
+            Some(Class::Monster) => K::monster.into(),
+            Some(Class::Spell) => K::spell.into(),
+            Some(Class::Trap) => K::trap.into(),
+            None if support => K::spell_trap.into(),
+            None if monster => K::monster.into(),
+            None => K::card_any.into(),
         };
-        let mut add = |t: String| {
-            out.push(' ');
-            out += &t
+        let flag = |on: bool, k: K| if on { k.into() } else { Nil };
+        let either = |v: Option<bool>, yes: K, no: K| {
+            v.map_or(Nil, |v| if v { yes.into() } else { no.into() })
         };
-        if let Some(t) = &f.theme {
-            add(t.clone())
-        }
-        match f.tuner {
-            Some(true) => add("Tuner".into()),
-            Some(false) => add("không phải Tuner".into()),
-            None => {}
-        }
-        match f.effect {
-            Some(true) => add("có hiệu ứng".into()),
-            Some(false) => add("không có hiệu ứng".into()),
-            None => {}
-        }
-        match f.face {
-            Some(Face::Up) => add("ngửa".into()),
-            Some(Face::Down) => add("úp".into()),
-            None => {}
-        }
-        if let Some(p) = f.pose {
-            add(format!("ở {}", stance(p)))
-        }
-        if let Some([a, b]) = f.level {
-            add(range("cấp", a, b, 12))
-        }
-        if let Some([a, b]) = f.atk {
-            add(format!("có {}", range("công", a, b, 9999)))
-        }
-        // Đứng cuối: "quái khác cấp 4" đọc thành "quái không phải cấp 4".
-        if f.other {
-            add("khác".into())
-        }
-        if f.cause {
-            add("đó".into())
-        }
-        out
+        say(
+            K::noun,
+            [
+                kind,
+                f.theme.as_ref().map_or(Nil, |t| say(K::gap, [raw(t)])),
+                either(f.tuner, K::adj_tuner, K::adj_not_tuner),
+                either(f.effect, K::adj_effect, K::adj_no_effect),
+                either(f.face.map(|x| x == Face::Up), K::adj_up, K::adj_down),
+                f.pose.map_or(Nil, |p| say(K::in_pose, [stance(p)])),
+                f.level
+                    .map_or(Nil, |[a, b]| say(K::gap, [range(K::unit_level, a, b, 12)])),
+                f.atk.map_or(Nil, |[a, b]| {
+                    say(K::adj_having, [range(K::unit_atk, a, b, 9999)])
+                }),
+                // Đứng cuối: "quái khác cấp 4" đọc thành "quái không phải cấp 4".
+                flag(f.other, K::adj_other),
+                flag(f.cause, K::adj_that),
+            ],
+        )
     }
-    fn except(&self, f: &Filter) -> String {
+    fn except(&self, f: &Filter) -> Say {
         f.except
             .as_ref()
-            .map_or(String::new(), |c| format!(", trừ {}", self.name(c)))
+            .map_or(Nil, |c| say(K::except, [self.name(c)]))
     }
     /// `from`: "từ mộ của bạn" thay vì "trong mộ của bạn".
-    fn what(&self, f: &Filter, from: bool) -> String {
-        let place = if from {
-            self.place_first(f)
-        } else {
-            format!("{}{}", self.noun(f), whereabouts(f, false))
-        };
-        place + &self.except(f)
-    }
-    fn place_first(&self, f: &Filter) -> String {
-        format!("{}{}", self.noun(f), whereabouts(f, true))
+    fn what(&self, f: &Filter, from: bool) -> Say {
+        say(
+            K::thing,
+            [self.noun(f), whereabouts(f, from), self.except(f)],
+        )
     }
 
-    fn watch(&self, w: &Watch) -> String {
+    fn watch(&self, w: &Watch) -> Say {
         if w.this {
-            return "lá này".into();
+            return K::this_card.into();
         }
         if w.host {
-            return "quái được trang bị".into();
+            return K::host.into();
         }
-        w.of.as_ref().map_or("một quái".into(), |f| match f.side {
-            Side::Both if f.at.iter().all(|z| field(*z)) => {
-                format!("một {}{}", self.noun(f), self.except(f))
-            }
-            _ => format!("một {}", self.what(f, false)),
+        w.of.as_ref().map_or(K::a_monster.into(), |f| {
+            let what = match f.side {
+                Side::Both if f.at.iter().all(|z| field(*z)) => {
+                    say(K::thing, [self.noun(f), Nil, self.except(f)])
+                }
+                _ => self.what(f, false),
+            };
+            say(K::one, [what])
         })
     }
-    fn on(&self, on: &On, when: bool) -> String {
-        let lead = if when { "khi" } else { "nếu" };
-        let from = |w: &Watch| {
-            if w.from.is_empty() {
-                String::new()
-            } else {
-                format!(" {}", join(w.from.iter().map(|z| zone("từ", *z)).collect()))
-            }
+    fn on(&self, on: &On, when: bool) -> Say {
+        let watch = |w: &Watch| self.watch(w);
+        let from = |w: &Watch| wrap(K::gap, or(w.from.iter().map(|z| from(*z))));
+        let doer = |w: &Watch| match w.by {
+            Side::Mine => K::by_you.into(),
+            Side::Theirs => K::by_they.into(),
+            Side::Both => Nil,
         };
-        let by = |w: &Watch| match w.by {
-            Side::Mine => "bạn ",
-            Side::Theirs => "đối thủ ",
-            Side::Both => "",
-        };
+        let person = |s: Side| by(s, [K::you, K::they, K::someone]).into();
         let why = |w: &Watch| {
-            if w.why.is_empty() {
-                String::new()
-            } else {
-                format!(
-                    " {}",
-                    join(
-                        w.why
-                            .iter()
-                            .map(|v| match v {
-                                Via::Battle => "trong giao tranh",
-                                Via::Effect => "bởi hiệu ứng",
-                                Via::Cost => "để trả phí",
-                                Via::Tribute => "để hiến tế",
-                                Via::Material => "làm nguyên liệu",
-                            }
-                            .to_string())
-                            .collect()
-                    )
-                )
-            }
-        };
-        match on {
-            On::Summoned(w) => format!(
-                "{lead} {} được {}{}{}",
-                self.watch(w),
-                by(w),
-                summoned(&w.how),
-                from(w)
-            ),
-            On::Flipped(w) => format!("{lead} {} được {}lật ngửa", self.watch(w), by(w)),
-            On::ToGrave(w) => format!(
-                "{lead} {} bị {}đưa{} xuống mộ{}",
-                self.watch(w),
-                by(w),
-                from(w),
-                why(w)
-            ),
-            On::Destroyed(w) => format!(
-                "{lead} {} bị {}phá{}{}",
-                self.watch(w),
-                by(w),
-                from(w),
-                why(w)
-            ),
-            On::Left(w) => format!(
-                "{lead} {} rời sân{}{}",
-                self.watch(w),
-                if w.by == Side::Both {
-                    String::new()
-                } else {
-                    format!(" do {}", by(w).trim())
-                },
-                why(w)
-            ),
-            On::Banished(w) => format!(
-                "{lead} {} bị {}loại bỏ{}{}",
-                self.watch(w),
-                by(w),
-                from(w),
-                why(w)
-            ),
-            On::Used(w) => {
-                let as_what = join(
-                    [
-                        (Via::Material, "nguyên liệu"),
-                        (Via::Tribute, "vật hiến tế"),
-                    ]
-                    .iter()
-                    .filter(|(v, _)| w.why.is_empty() || w.why.contains(v))
-                    .map(|(_, t)| t.to_string())
-                    .collect(),
-                );
-                let goal = if w.how.is_empty() {
-                    String::new()
-                } else {
-                    format!(" để {}", summoned(&w.how))
-                };
-                format!(
-                    "{lead} {}{} được {}dùng làm {as_what}{goal}",
-                    self.watch(w),
-                    from(w).replace(" từ sân", " trên sân"),
-                    by(w)
-                )
-            }
-            On::AttackDeclared(w) => format!("{lead} {} tuyên bố tấn công", self.watch(w)),
-            On::Aimed(w) => format!("{lead} {} bị chọn để đánh", self.watch(w)),
-            On::Fight(at, w) => format!(
-                "{lead} {} giao tranh, {}",
-                self.watch(w),
-                match at {
-                    FightAt::Start => "lúc đòn đánh bắt đầu",
-                    FightAt::Before => "trước khi tính sát thương",
-                    FightAt::Calc => "đúng lúc tính sát thương",
-                    FightAt::After => "sau khi tính sát thương",
-                    FightAt::End => "lúc đòn đánh kết thúc",
+            let all = w.why.iter().map(|v| {
+                match v {
+                    Via::Battle => K::why_battle,
+                    Via::Effect => K::why_effect,
+                    Via::Cost => K::why_cost,
+                    Via::Tribute => K::why_tribute,
+                    Via::Material => K::why_material,
                 }
+                .into()
+            });
+            wrap(K::gap, or(all))
+        };
+        let event = match on {
+            On::Summoned(w) => say(
+                K::on_summoned,
+                [watch(w), doer(w), summoned(&w.how), from(w)],
             ),
-            On::BeatInBattle(w) => {
-                format!("{lead} {} phá một quái trong giao tranh", self.watch(w))
-            }
-            On::Damaged(side, w) => {
-                let who = match side {
-                    Side::Mine => "bạn",
-                    Side::Theirs => "đối thủ",
-                    Side::Both => "một người chơi",
+            On::Flipped(w) => say(K::on_flipped, [watch(w), doer(w)]),
+            On::ToGrave(w) => say(K::on_grave, [watch(w), doer(w), from(w), why(w)]),
+            On::Destroyed(w) => say(K::on_destroyed, [watch(w), doer(w), from(w), why(w)]),
+            On::Left(w) => {
+                let due = match w.by {
+                    Side::Mine => K::due_you.into(),
+                    Side::Theirs => K::due_they.into(),
+                    Side::Both => Nil,
                 };
-                let source = if w.this || w.host || w.of.is_some() {
-                    format!(" do {}", self.watch(w))
+                say(K::on_left, [watch(w), due, why(w)])
+            }
+            On::Banished(w) => say(K::on_banished, [watch(w), doer(w), from(w), why(w)]),
+            On::Used(w) => {
+                let roles = [
+                    (Via::Material, K::as_material),
+                    (Via::Tribute, K::as_tribute),
+                ];
+                let role = roles
+                    .into_iter()
+                    .filter(|(v, _)| w.why.is_empty() || w.why.contains(v))
+                    .map(|(_, k)| k.into());
+                let goal = if w.how.is_empty() {
+                    Nil
                 } else {
-                    String::new()
+                    say(K::used_to, [summoned(&w.how)])
                 };
-                format!("{lead} {who} chịu sát thương{}{source}", why(w))
+                let mut place = from(w);
+                place.swap(K::from_field, &K::at_field.into());
+                say(K::on_used, [watch(w), place, doer(w), or(role), goal])
             }
-            On::Phase(p, side) => format!("trong {}{}", phase(*p), owner(*side)),
+            On::AttackDeclared(w) => say(K::on_attack, [watch(w)]),
+            On::Aimed(w) => say(K::on_aimed, [watch(w)]),
+            On::Fight(at, w) => {
+                let at = match at {
+                    FightAt::Start => K::fight_start,
+                    FightAt::Before => K::fight_before,
+                    FightAt::Calc => K::fight_calc,
+                    FightAt::After => K::fight_after,
+                    FightAt::End => K::fight_end,
+                };
+                say(K::on_fight, [watch(w), at.into()])
+            }
+            On::BeatInBattle(w) => say(K::on_beat, [watch(w)]),
+            On::Damaged(side, w) => {
+                let source = if w.this || w.host || w.of.is_some() {
+                    say(K::due_to, [watch(w)])
+                } else {
+                    Nil
+                };
+                say(K::on_damaged, [person(*side), why(w), source])
+            }
+            // Ba việc dưới đây tự có lời mở đầu.
+            On::Phase(p, side) => return say(K::during_of, [phase(*p), owner(*side)]),
             On::Activated(w) => {
-                let who = match w.side {
-                    Side::Mine => "bạn",
-                    Side::Theirs => "đối thủ",
-                    Side::Both => "một người chơi",
-                };
-                let class = join(
-                    w.class
-                        .iter()
-                        .map(|c| {
-                            match c {
-                                Class::Monster => "hiệu ứng quái",
-                                Class::Spell => "phép",
-                                Class::Trap => "bẫy",
-                            }
-                            .to_string()
-                        })
-                        .collect(),
-                );
-                let does = join(
-                    w.does
-                        .iter()
-                        .map(|d| {
-                            match d {
-                                Does::Draw => "rút bài",
-                                Does::Search => "thêm lá từ bộ bài lên tay",
-                                Does::Summon => "gọi đặc biệt",
-                                Does::Destroy => "phá lá",
-                                Does::Banish => "loại bỏ lá",
-                                Does::Burn => "gây sát thương",
-                                Does::Negate => "vô hiệu",
-                                Does::GraveSummon => "gọi đặc biệt từ mộ",
-                            }
-                            .to_string()
-                        })
-                        .collect(),
-                );
-                let what = match (class.is_empty(), does.is_empty()) {
-                    (true, true) => "lá hoặc hiệu ứng".into(),
-                    (true, false) => format!("hiệu ứng có {does}"),
+                let class = or(w.class.iter().map(|c| {
+                    match c {
+                        Class::Monster => K::act_monster,
+                        Class::Spell => K::act_spell,
+                        Class::Trap => K::act_trap,
+                    }
+                    .into()
+                }));
+                let does = or(w.does.iter().map(|d| {
+                    match d {
+                        Does::Draw => K::does_draw,
+                        Does::Search => K::does_search,
+                        Does::Summon => K::does_summon,
+                        Does::Destroy => K::does_destroy,
+                        Does::Banish => K::does_banish,
+                        Does::Burn => K::does_burn,
+                        Does::Negate => K::does_negate,
+                        Does::GraveSummon => K::does_grave_summon,
+                    }
+                    .into()
+                }));
+                let what = match (class.is_nil(), does.is_nil()) {
+                    (true, true) => K::act_any.into(),
+                    (true, false) => say(K::act_with, [does]),
                     (false, true) => class,
-                    (false, false) => format!("{class} có {does}"),
+                    (false, false) => say(K::act_class_with, [class, does]),
                 };
-                format!("khi {who} kích hoạt {what}")
+                return say(K::on_activated, [person(w.side), what]);
             }
             On::Summoning(w) => {
-                let who = match w.by {
-                    Side::Mine => "bạn",
-                    Side::Theirs => "đối thủ",
-                    Side::Both => "một người chơi",
-                };
-                let how = if w.how.is_empty() {
-                    "gọi".into()
-                } else {
-                    summoned(&w.how)
-                };
-                format!(
-                    "khi {who} sắp {how} {}",
-                    w.of.as_ref().map_or("quái".into(), |f| self.what(f, false))
-                )
+                let what =
+                    w.of.as_ref()
+                        .map_or(K::monster.into(), |f| self.what(f, false));
+                return say(K::on_summoning, [person(w.by), summoned(&w.how), what]);
             }
-        }
+        };
+        say(if when { K::when } else { K::cond_if }, [event])
     }
     /// Lượt và pha đọc thẳng là "trong…", điều kiện khác cần "nếu", hoặc "và" khi đứng sau một sự kiện.
-    fn conds(&self, c: &[Cond], joined: bool) -> String {
-        let has = |f: &Filter, yes: &str| {
+    fn conds(&self, c: &[Cond], joined: bool) -> Say {
+        // "Bạn có" đã nói của ai rồi, nên bỏ "của bạn" ở phần nơi chốn.
+        let thing = |f: &Filter| {
             let bare = Filter {
                 side: if f.side == Side::Both {
                     Side::Both
@@ -973,63 +793,58 @@ impl Vi<'_> {
                 },
                 ..f.clone()
             };
-            let what = format!(
-                "{}{}{}",
-                self.noun(f),
-                whereabouts(&bare, false).replace(" của bạn", ""),
-                self.except(f)
-            );
-            format!(
-                "{}{yes} {what}",
-                match f.side {
-                    Side::Mine => "bạn ",
-                    Side::Theirs => "đối thủ ",
-                    Side::Both => "",
-                }
-            )
+            let mut place = whereabouts(&bare, false);
+            place.swap(K::of_you, &Nil);
+            say(K::thing, [self.noun(f), place, self.except(f)])
         };
         let (mut times, mut facts) = (vec![], vec![]);
         for c in c {
             match c {
-                Cond::Have { of, min: 1 } => facts.push(has(of, "có")),
-                Cond::Have { of, min } => facts.push(has(of, &format!("có từ {min}"))),
-                Cond::Compare { more, than } => facts.push(format!(
-                    "số {} nhiều hơn số {}",
-                    self.what(more, false),
-                    self.what(than, false)
+                Cond::Have { of, min: 1 } => {
+                    let k = by(of.side, [K::has_you, K::has_they, K::has_any]);
+                    facts.push(say(k, [thing(of)]))
+                }
+                Cond::Have { of, min } => {
+                    let k = by(of.side, [K::has_n_you, K::has_n_they, K::has_n_any]);
+                    facts.push(say(k, [raw(min), thing(of)]))
+                }
+                Cond::None(f) => {
+                    let k = by(f.side, [K::lacks_you, K::lacks_they, K::lacks_any]);
+                    facts.push(say(k, [thing(f)]))
+                }
+                Cond::Compare { more, than } => facts.push(say(
+                    K::more_than,
+                    [self.what(more, false), self.what(than, false)],
                 )),
-                Cond::None(f) => facts.push(has(f, "không có")),
-                Cond::Turn(s) => times.push(
-                    match s {
-                        Side::Mine => "trong lượt của bạn",
-                        Side::Theirs => "trong lượt của đối thủ",
-                        Side::Both => "trong lượt của bất kỳ ai",
-                    }
-                    .to_string(),
-                ),
-                Cond::Phase(p) => times.push(format!(
-                    "trong {}",
-                    join(p.iter().map(|p| phase(*p).to_string()).collect())
-                )),
-                Cond::LpAtMost(s, n) => facts.push(format!(
-                    "{} còn {n} LP trở xuống",
-                    match s {
-                        Side::Mine => "bạn",
-                        Side::Theirs => "đối thủ",
-                        Side::Both => "một người chơi",
-                    }
-                )),
-                Cond::LpBehind => facts.push("bạn ít LP hơn đối thủ".into()),
+                Cond::Turn(s) => {
+                    times.push(by(*s, [K::turn_you, K::turn_they, K::turn_any]).into())
+                }
+                Cond::Phase(p) => times.push(say(K::during, [or(p.iter().map(|p| phase(*p)))])),
+                Cond::LpAtMost(s, n) => {
+                    let k = by(*s, [K::lp_most_you, K::lp_most_they, K::lp_most_any]);
+                    facts.push(say(k, [raw(n)]))
+                }
+                Cond::LpBehind => facts.push(K::lp_behind.into()),
             }
         }
-        let facts = facts.join(" và ").replace(" và bạn có ", " và có ");
-        let times = times.join(", ");
-        match (times.is_empty(), facts.is_empty()) {
-            (true, true) => String::new(),
-            (true, false) if joined => format!("và {facts}"),
-            (true, false) => format!("nếu {facts}"),
+        // "Bạn có A và có B", không lặp lại "bạn".
+        for f in facts.iter_mut().skip(1) {
+            if let Say::Of(k, _) = f {
+                *k = match *k {
+                    K::has_you => K::has_any,
+                    K::has_n_you => K::has_n_any,
+                    k => k,
+                }
+            }
+        }
+        let facts = chain(K::and, facts);
+        let times = chain(K::comma, times);
+        match (times.is_nil(), facts.is_nil()) {
+            (true, true) => Nil,
+            (true, false) if joined => say(K::and_if, [facts]),
+            (true, false) => say(K::cond_if, [facts]),
             (false, true) => times,
-            (false, false) => format!("{times}, nếu {facts}"),
+            (false, false) => say(K::times_if, [times, facts]),
         }
     }
 }
@@ -1052,6 +867,15 @@ fn none() -> Effect {
         free: false,
     }
 }
+fn monster(f: &Filter) -> Filter {
+    Filter {
+        class: Some(Class::Monster),
+        ..f.clone()
+    }
+}
+fn count(p: &Pick) -> Say {
+    say(if p.up_to { K::count_upto } else { K::count }, [raw(p.n)])
+}
 fn split(d: &Dose, usual: Side) -> (&Num, Side) {
     match d {
         Dose::Usual(n) => (n, usual),
@@ -1061,147 +885,173 @@ fn split(d: &Dose, usual: Side) -> (&Num, Side) {
 fn field(z: Zone) -> bool {
     matches!(z, Zone::Monster | Zone::Support | Zone::Ground)
 }
-/// `lead` là "từ" hoặc rỗng: "từ tay", "trên tay".
-fn zone(lead: &str, z: Zone) -> String {
-    let (at, name) = match z {
-        Zone::Deck => ("trong", "bộ bài"),
-        Zone::Hand => ("trên", "tay"),
-        Zone::Monster | Zone::Support | Zone::Ground => ("trên", "sân"),
-        Zone::Grave => ("trong", "mộ"),
-        Zone::Out => ("trong", "khu loại"),
-        Zone::Extra => ("trong", "bộ phụ"),
-        Zone::Under => ("trong", "nguyên liệu"),
+/// "trên tay", "trong mộ".
+fn at(z: Zone) -> Say {
+    match z {
+        Zone::Deck => K::at_deck,
+        Zone::Hand => K::at_hand,
+        Zone::Monster | Zone::Support | Zone::Ground => K::at_field,
+        Zone::Grave => K::at_grave,
+        Zone::Out => K::at_out,
+        Zone::Extra => K::at_extra,
+        Zone::Under => K::at_under,
         // Quái đang chờ được gọi, chưa ở đâu cả. Không dữ liệu nào nhắc tới.
-        Zone::Void => ("ngoài", "sân"),
-    };
-    format!("{} {name}", if lead.is_empty() { at } else { lead })
-}
-fn places(f: &Filter) -> String {
-    let mut all: Vec<String> = f.at.iter().map(|z| zone("", *z)).collect();
-    if all.is_empty() {
-        all.push("trên sân".into())
+        Zone::Void => K::at_void,
     }
-    all.dedup();
-    join(all)
+    .into()
 }
-fn owner(s: Side) -> &'static str {
+/// "từ tay", "từ mộ".
+fn from(z: Zone) -> Say {
+    match z {
+        Zone::Deck => K::from_deck,
+        Zone::Hand => K::from_hand,
+        Zone::Monster | Zone::Support | Zone::Ground | Zone::Void => K::from_field,
+        Zone::Grave => K::from_grave,
+        Zone::Out => K::from_out,
+        Zone::Extra => K::from_extra,
+        Zone::Under => K::from_under,
+    }
+    .into()
+}
+/// Ba vùng trên sân đọc như nhau thì chỉ nói một lần.
+fn zones(all: &[Zone], say: fn(Zone) -> Say) -> Say {
+    let mut all: Vec<Say> = all.iter().map(|z| say(*z)).collect();
+    all.dedup();
+    or(all)
+}
+fn places(f: &Filter) -> Say {
+    if f.at.is_empty() {
+        K::at_field.into()
+    } else {
+        zones(&f.at, at)
+    }
+}
+fn owner(s: Side) -> Say {
     match s {
-        Side::Mine => " của bạn",
-        Side::Theirs => " của đối thủ",
-        Side::Both => "",
+        Side::Mine => K::of_you.into(),
+        Side::Theirs => K::of_they.into(),
+        Side::Both => Nil,
     }
 }
 /// " của đối thủ trên sân", " trong mộ của bạn", " trên tay".
-fn whereabouts(f: &Filter, from: bool) -> String {
-    let lead = if from { "từ" } else { "" };
-    let whose = owner(f.side);
+fn whereabouts(f: &Filter, away: bool) -> Say {
     if f.at.is_empty() || f.at.iter().all(|z| field(*z)) {
         // Vùng quái là chỗ mặc định: có chủ thì khỏi nói "trên sân".
         let shown = f.side == Side::Both || f.at.iter().any(|z| *z != Zone::Monster);
         return if f.cause {
-            String::new()
+            Nil
         } else {
-            format!("{whose}{}", if shown { " trên sân" } else { "" })
+            let place = if shown {
+                say(K::gap, [K::at_field.into()])
+            } else {
+                Nil
+            };
+            say(K::on_field, [owner(f.side), place])
         };
     }
-    let mut all: Vec<String> = f.at.iter().map(|z| zone(lead, *z)).collect();
-    all.dedup();
     let whose = match f.side {
-        Side::Both => " của bất kỳ ai",
+        Side::Both => K::of_any.into(),
         // Tay và bộ bài mà không nói của ai thì là của mình.
         Side::Mine
             if f.at
                 .iter()
                 .all(|z| matches!(z, Zone::Hand | Zone::Deck | Zone::Extra) || field(*z)) =>
         {
-            ""
+            Nil
         }
-        _ => whose,
+        s => owner(s),
     };
-    format!(" {}{whose}", join(all))
+    say(
+        K::place,
+        [zones(&f.at, if away { from } else { at }), whose],
+    )
 }
-fn range(what: &str, a: i32, b: i32, top: i32) -> String {
+fn range(what: K, a: i32, b: i32, top: i32) -> Say {
+    let what = what.into();
     if a == b {
-        format!("{what} {a}")
+        say(K::range_is, [what, raw(a)])
     } else if a <= 1 {
-        format!("{what} {b} trở xuống")
+        say(K::range_down, [what, raw(b)])
     } else if b >= top {
-        format!("{what} {a} trở lên")
+        say(K::range_up, [what, raw(a)])
     } else {
-        format!("{what} {a} tới {b}")
+        say(K::range_to, [what, raw(a), raw(b)])
     }
 }
-fn summoned(how: &[How]) -> String {
+fn summoned(how: &[How]) -> Say {
     if how.is_empty() {
-        return "gọi".into();
+        return K::how_any.into();
     }
     let both = how.contains(&How::Normal) && how.contains(&How::Tribute);
-    let mut all: Vec<String> = how
+    let mut all: Vec<Say> = how
         .iter()
         .map(|h| {
             match h {
-                How::Normal | How::Tribute if both => "gọi thường",
-                How::Normal => "gọi thường không hiến tế",
-                How::Tribute => "gọi hiến tế",
-                How::Flip => "gọi lật",
-                How::Special => "gọi đặc biệt",
-                How::Fusion => "gọi Dung hợp",
-                How::Ritual => "gọi Nghi lễ",
-                How::Synchro => "gọi Đồng bộ",
-                How::Xyz => "gọi Xyz",
-                How::Link => "gọi Link",
+                How::Normal | How::Tribute if both => K::how_normal,
+                How::Normal => K::how_no_tribute,
+                How::Tribute => K::how_tribute,
+                How::Flip => K::how_flip,
+                How::Special => K::how_special,
+                How::Fusion => K::how_fusion,
+                How::Ritual => K::how_ritual,
+                How::Synchro => K::how_synchro,
+                How::Xyz => K::how_xyz,
+                How::Link => K::how_link,
             }
-            .to_string()
+            .into()
         })
         .collect();
     all.dedup();
-    join(all)
+    or(all)
 }
-fn stance(p: Pose) -> &'static str {
+fn stance(p: Pose) -> Say {
     match p {
-        Pose::Attack => "thế công",
-        Pose::Defense => "thế thủ",
-        Pose::Down => "thế úp",
-        Pose::Swap => "thế ngược lại",
+        Pose::Attack => K::stance_attack,
+        Pose::Defense => K::stance_defense,
+        Pose::Down => K::stance_down,
+        Pose::Swap => K::stance_swap,
     }
+    .into()
 }
-fn till(u: Until) -> &'static str {
+fn till(u: Until) -> Say {
     match u {
-        Until::DamageEnd => " tới hết đòn đánh này",
-        Until::EndPhase => " tới pha Kết thúc",
-        Until::TurnEnd => " tới cuối lượt này",
-        Until::NextTurnEnd => " tới cuối lượt sau",
-        Until::TheirTurnEnd => " tới hết lượt kế tiếp của đối thủ",
-        Until::Forever => "",
+        Until::DamageEnd => K::till_damage,
+        Until::EndPhase => K::till_end_phase,
+        Until::TurnEnd => K::till_turn,
+        Until::NextTurnEnd => K::till_next_turn,
+        Until::TheirTurnEnd => K::till_their_turn,
+        Until::Forever => return Nil,
     }
+    .into()
 }
-fn phase(p: PhaseIs) -> &'static str {
+fn phase(p: PhaseIs) -> Say {
     match p {
-        PhaseIs::Draw => "pha Rút",
-        PhaseIs::Standby => "pha Chờ",
-        PhaseIs::Main => "pha Chính",
-        PhaseIs::Battle => "giao tranh",
-        PhaseIs::End => "pha Kết thúc",
+        PhaseIs::Draw => K::phase_draw,
+        PhaseIs::Standby => K::phase_standby,
+        PhaseIs::Main => K::phase_main,
+        PhaseIs::Battle => K::phase_battle,
+        PhaseIs::End => K::phase_end,
     }
+    .into()
 }
-fn kind(t: Type) -> &'static str {
+fn kind(t: Type) -> K {
     match t {
-        Type::Normal => "quái Thường",
-        Type::Effect => "quái Hiệu ứng",
-        Type::Ritual => "quái Nghi lễ",
-        Type::Fusion => "quái Dung hợp",
-        Type::Synchro => "quái Đồng bộ",
-        Type::Xyz => "quái Xyz",
-        Type::Link => "quái Link",
-        Type::Token => "token",
-        Type::Spell => "phép thường",
-        Type::Quick => "phép nhanh",
-        Type::Continuous => "phép liên tục",
-        Type::Equip => "phép trang bị",
-        Type::Field => "phép sân",
-        Type::Rite => "phép Nghi lễ",
-        Type::Trap => "bẫy thường",
-        Type::Lasting => "bẫy liên tục",
-        Type::Counter => "bẫy phản công",
+        Type::Normal => K::type_normal,
+        Type::Effect => K::type_effect,
+        Type::Ritual => K::type_ritual,
+        Type::Fusion => K::type_fusion,
+        Type::Synchro => K::type_synchro,
+        Type::Xyz => K::type_xyz,
+        Type::Link => K::type_link,
+        Type::Token => K::type_token,
+        Type::Spell => K::type_spell,
+        Type::Quick => K::type_quick,
+        Type::Continuous => K::type_continuous,
+        Type::Equip => K::type_equip,
+        Type::Field => K::type_field,
+        Type::Rite => K::type_rite,
+        Type::Trap => K::type_trap,
+        Type::Lasting => K::type_lasting,
+        Type::Counter => K::type_counter,
     }
 }

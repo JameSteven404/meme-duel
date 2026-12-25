@@ -453,3 +453,22 @@ fn a_public_trigger_stops_the_same_way_whatever_the_hand_holds() {
     // Đấu với máy thì không hỏi thừa.
     assert!(film("UP", false).1 && !film("V3", false).1);
 }
+
+/// Nguyên liệu đang nằm dưới quái Xyz không kích hoạt được gì, kể cả "nếu được dùng làm nguyên liệu" (SUM-52).
+/// Cùng lá thật đó xuống Mộ làm nguyên liệu Link thì vẫn được rút.
+#[test]
+fn material_under_an_xyz_monster_has_no_effects() {
+    for (boss, act, speaks) in [("AE-E1", Act::Xyz, false), ("AH-E2", Act::Link, true)] {
+        let mut s = bench(&pool().rules, "AH-01", 3, 0);
+        let (m, other) = (s.unit(0, "AE-04"), s.unit(0, "AH-01"));
+        let x = s.extra(0, boss);
+        let mut d = Duel::at(s);
+        d.go(act, x);
+        while d.q().ask == Ask::Material {
+            let u = [m, other].into_iter().find(|u| d.can(Act::Card, *u));
+            d.take(u.unwrap());
+        }
+        assert_eq!(d.zone(m) == Zone::Under, !speaks, "{boss}");
+        assert_eq!(d.may_use(m), speaks, "{boss}");
+    }
+}

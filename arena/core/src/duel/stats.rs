@@ -521,27 +521,29 @@ impl State {
         let mut out = vec![];
         self.gifts(u, |s, g| {
             let print = s.c(g.src).print;
-            out.push(Mark {
-                id: if g.lasting { i32::from(print) } else { -1 },
-                text: give_text(&s.r.rows, print, g.give, g.lasting),
-            });
+            let id = if g.lasting { i32::from(print) } else { -1 };
+            out.push(Mark::new(
+                id,
+                give_text(&s.r.rows, print, g.give, g.lasting),
+            ));
             None::<()>
         });
         out
     }
     pub(super) fn bans(&self, seat: Seat) -> Vec<Mark> {
         let live = self.lasting();
-        let made = self.bars.iter().filter(|b| b.seat == seat).map(|b| Mark {
-            id: -1,
-            text: ban_text(&self.r.rows, 0, &b.no),
-        });
+        let made = self
+            .bars
+            .iter()
+            .filter(|b| b.seat == seat)
+            .map(|b| Mark::new(-1, ban_text(&self.r.rows, 0, &b.no)));
         let kept = live.0.iter().flat_map(|(src, e)| {
             let c = self.c(*src);
             ops(&e.run).filter_map(move |o| match o {
-                Op::Lock { who, no, .. } if side(*who, seat, c.ctrl) => Some(Mark {
-                    id: i32::from(c.print),
-                    text: ban_text(&self.r.rows, c.print, no),
-                }),
+                Op::Lock { who, no, .. } if side(*who, seat, c.ctrl) => Some(Mark::new(
+                    c.print.into(),
+                    ban_text(&self.r.rows, c.print, no),
+                )),
                 _ => None,
             })
         });

@@ -48,7 +48,7 @@ fn a_shared_limit_is_told_once_for_the_group() {
     // Nút kích hoạt chỉ hiện một hiệu ứng: mỗi nút tự nói giới hạn của mình.
     let at = rows.iter().position(|r| r.code == "RL29").unwrap();
     for k in 0..2 {
-        let one = words::effect_text(rows, at as Print, k);
+        let one = words::effect_text(rows, at as Print, k).text();
         assert!(one.contains("1 lần mỗi lượt"), "{one}");
         assert!(!one.contains("hiệu ứng trên"), "{one}");
     }
@@ -98,5 +98,66 @@ fn faces_tell_theme_and_role() {
         ("PK4", "Hỗ trợ"),
     ] {
         assert_eq!(face(code).role, role, "{code}");
+    }
+}
+/// Dựng câu chỉ từ `words` và bảng mẫu, như giao diện làm với bản dịch.
+fn rebuild<'a>(lines: &mut impl Iterator<Item = &'a str>) -> String {
+    let head = lines.next().expect("thiếu mảnh");
+    if head.is_empty() {
+        return String::new();
+    }
+    if let Some(v) = head.strip_prefix('=') {
+        return v.into();
+    }
+    let (k, n) = head.split_once(' ').unwrap_or((head, "0"));
+    let kids: Vec<String> = (0..n.parse().unwrap()).map(|_| rebuild(lines)).collect();
+    match k {
+        "+" => kids.concat(),
+        "^" => {
+            let up = |s: &str| {
+                let mut c = s.chars();
+                c.next().map_or(String::new(), |f| {
+                    f.to_uppercase().collect::<String>() + c.as_str()
+                })
+            };
+            match kids[0].strip_prefix('(').and_then(|s| s.split_once(") ")) {
+                Some((mark, rest)) => format!("({}) {}", up(mark), up(rest)),
+                None => up(&kids[0]),
+            }
+        }
+        k => {
+            let (_, vi) = PHRASES.iter().find(|p| p.0 == k).expect(k);
+            assert_eq!(slots(vi), kids.len(), "{k}");
+            // Thay từng chỗ từ trái sang, để tên lá có dấu ngoặc nhọn không bị thay lần nữa.
+            let mut out = String::new();
+            for (i, part) in vi.split('{').enumerate() {
+                match part.split_once('}') {
+                    Some((n, rest)) if i > 0 => {
+                        out += &kids[n.parse::<usize>().unwrap()];
+                        out += rest
+                    }
+                    _ => out += part,
+                }
+            }
+            out
+        }
+    }
+}
+#[test]
+fn words_rebuild_the_printed_text() {
+    let rows = &pool().rules.rows;
+    for r in rows {
+        let face = printed(r, rows);
+        let mut lines = face.words.split('\n');
+        assert_eq!(rebuild(&mut lines), face.text, "{}", r.code);
+        assert_eq!(lines.next(), None, "{}: thừa mảnh", r.code);
+    }
+    let mut keys: Vec<_> = PHRASES.iter().map(|p| p.0).collect();
+    keys.sort_unstable();
+    keys.dedup();
+    assert_eq!(keys.len(), PHRASES.len());
+    // Số chỗ đếm được phải là mọi chỗ có trong mẫu, không nhảy số.
+    for (k, vi) in PHRASES {
+        assert_eq!(vi.matches('{').count(), slots(vi), "{k}");
     }
 }

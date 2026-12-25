@@ -1,6 +1,7 @@
 //! Mặt lá: những gì in trên lá và hiện trong thư viện, suy hết từ một dòng `effects.jsonl`.
 use super::data::*;
-use super::text::card_text;
+use super::phrase::{Say, K};
+use super::text::card_say;
 use serde::Serialize;
 
 #[derive(Debug, Serialize)]
@@ -8,6 +9,8 @@ pub struct Printed {
     pub code: String,
     pub name: String,
     pub text: String,
+    /// Lời đó tách thành cụm từ, cho bản dịch (`phrase.rs`).
+    pub words: String,
     /// `monster`, `spell`, `trap`.
     pub kind: &'static str,
     pub style: &'static str,
@@ -49,13 +52,15 @@ pub fn printed(r: &Row, rows: &[Row]) -> Printed {
         .arrows
         .iter()
         .map(|a| a.replace("_left", "Left").replace("_right", "Right"));
+    let text = match card_say(r, rows) {
+        Say::Nil => K::no_effect.into(),
+        s => s,
+    };
     Printed {
         code: r.code.clone(),
         name: r.name.clone(),
-        text: match card_text(r, rows) {
-            t if t.is_empty() => "Quái không có hiệu ứng.".into(),
-            t => t,
-        },
+        text: text.text(),
+        words: text.words(),
         kind,
         style,
         theme: r.theme.clone(),

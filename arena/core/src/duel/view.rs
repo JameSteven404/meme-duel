@@ -1,6 +1,7 @@
 //! Gói gửi cho một ghế. Mọi lá kín thành -1; `Uid`, hạt giống và thứ tự bộ bài không bao giờ rời lõi (INFO-9).
 //! Trường nào cũng phẳng vì `JsonUtility` của Unity không đọc được `null`, từ điển hay dữ liệu đa hình.
 use super::data::*;
+use super::phrase::Say;
 use super::run::Duel;
 use super::state::*;
 use super::text::{choice_text, effect_text};
@@ -67,6 +68,8 @@ pub struct ActView {
     pub effect: i8,
     pub n: u8,
     pub text: String,
+    /// `text` tách thành cụm từ, cho bản dịch.
+    pub words: String,
 }
 #[derive(Clone, PartialEq, Debug, Serialize)]
 pub struct LinkView {
@@ -130,6 +133,16 @@ pub struct UnitView {
 pub struct Mark {
     pub id: i32,
     pub text: String,
+    pub words: String,
+}
+impl Mark {
+    pub(super) fn new(id: i32, s: Say) -> Self {
+        Self {
+            id,
+            text: s.text(),
+            words: s.words(),
+        }
+    }
 }
 #[derive(Clone, PartialEq, Debug, Serialize)]
 pub struct SupportView {
@@ -298,10 +311,10 @@ impl Eye<'_> {
         };
         let text = match (o.act, o.card) {
             (Act::Activate, Some(u)) => effect_text(rows, self.s.c(u).print, o.n as usize),
-            (Act::Number, _) if p.ask == Ask::Option => link().map_or(String::new(), |l| {
+            (Act::Number, _) if p.ask == Ask::Option => link().map_or(Say::Nil, |l| {
                 choice_text(rows, l.print, l.effect as usize, o.n as usize)
             }),
-            _ => String::new(),
+            _ => Say::Nil,
         };
         // Lá trong bộ bài chỉ lộ ra khi luật cho tìm, và chỉ lộ mã, không lộ chỗ.
         let card = o.card.map_or(CardView::default(), |u| {
@@ -325,7 +338,8 @@ impl Eye<'_> {
                 -1
             },
             n: o.n,
-            text,
+            text: text.text(),
+            words: text.words(),
         }
     }
     fn event(&self, n: &Note, batch: u32) -> EventView {
