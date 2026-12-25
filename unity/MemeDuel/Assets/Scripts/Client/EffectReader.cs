@@ -208,8 +208,8 @@ namespace MemeDuel
             }
             if(preview.id>=0&&cardUnderPointer!=-1)ReadOnBoard(preview.id,false,preview.unit,preview.side,previewPages,previewZone);
             else if(selectedId>=0)ReadOnBoard(selectedId,true);
-            // While a reply is asked for, the card that would answer matters most.
-            else if(DrawerOpen&&!DrawerFolded&&reply<faces.Count&&Picks[faces[reply]].id>=0)ReadOnBoard(Picks[faces[reply]].id,false);
+            // The tray tells the own card that would answer. What it answers to is worth more here.
+            else if(DrawerOpen&&!DrawerFolded&&!(Board.chain.Length>0&&Board.chain[Board.chain.Length-1].side==1)&&reply<faces.Count&&Picks[faces[reply]].id>=0)ReadOnBoard(Picks[faces[reply]].id,false);
             else if(Board.chain.Length>0&&!TrayNext){
                 var link=Board.chain[Board.chain.Length-1];
                 ReadOnBoard(link.id,false,-1,link.side);
@@ -218,10 +218,12 @@ namespace MemeDuel
         static string RuleTag(Entry c)=>c.kind=="trap"?"Đáp trả khi đủ điều kiện":
             c.kind=="monster"&&c.text=="Quái không có hiệu ứng."?"Quái không có hiệu ứng":"HIỆU ỨNG";
         readonly List<string> usable=new List<string>();
-        // The effects of this card that the player can use at this moment. Two copies on the table differ by their place.
+        // The effects of this card that are on the chain, or that the player can use at this moment. Two copies on the table differ by their place.
         List<string> UsableEffects(int id,int side,int unit)
         {
             usable.Clear();
+            foreach(var l in packet.view.chain)
+                if(l.id==id&&l.seat==side&&l.text.Length>0&&(unit<0||l.Where!=Zone.Unit||l.slot==unit))usable.Add(DuelLanguage.Sentence(l.text,l.words));
             if(!human||side!=0)return usable;
             int asked=DrawerOpen&&Faced&&Picks[faces[reply]].id==id?faces[reply]:-1;
             for(int i=0;i<Picks.Length;i++){
@@ -263,7 +265,7 @@ namespace MemeDuel
             float intro=readReveal.Read(id,uiTime,.18f,profile.reduced);
             // Keep the text and every page target still while the colour strip fills.
             Box(R(x-2,y+4,w+5,frame.height+3),C(0x030419,.45f),9);
-            Border(Inset(frame,-2),C(0x0b122c),Color.Lerp(Thin,tone,.32f),8,2);
+            Border(Inset(frame,-2),C(0x0b122c),Color.Lerp(Thin,OwnerInk(side),.7f),8,2);
             Box(R(x+1,y+1,w-2,43),Color.Lerp(C(0x111a3c),tone,.18f),5);
             Box(R(x+3,y+1,4,41),tone,2);
             Box(R(x+4,y+44,(w-8)*intro,2),tone,1);

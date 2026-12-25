@@ -239,15 +239,19 @@ namespace MemeDuel
         {
             var offered=new Dictionary<(int,string),Pick>();
             var used=new Dictionary<(int,string),Pick>();
+            var said=new Dictionary<(int,string),Link>();
             for(int game=0;game<db.decks.Length;game++){
                 var p=Engine.Start(db,game,(game+3)%db.decks.Length,(uint)(9500+game),0,null);
                 for(int n=0;n<240&&!p.state.Over;n++){
                     if(p.state.actor==0)foreach(var a in p.view.actions)if(a.act=="activate"&&a.text.Length>0)offered[(a.id,a.text)]=a;
                     foreach(var side in p.view.sides)foreach(var a in side.spent)used[(a.id,a.text)]=a;
+                    foreach(var l in p.view.chain)if(!string.IsNullOrEmpty(l.text))said[(l.id,l.text)]=l;
                     p=NextOf(p);
                 }
                 yield return null;
             }
+            Verify(said.Count>10,"links tell the effect being used "+said.Count);
+            foreach(var l in said.Values)offered[(l.id,l.text)]=new Pick{id=l.id,text=l.text,words=l.words};
             string original=DuelLanguage.Code;
             int spentSeen=used.Count;
             var lost=new List<string>();
@@ -319,6 +323,26 @@ namespace MemeDuel
             Verify(reader.id==done.id&&reader.lit.Exists(l=>l.spent),"the used effect is ticked");
             Snap("used-words",true);
             GUIReset();
+            // While a reply is asked for, the reader holds what the rival is doing. The tray already tells the own card.
+            ChainLink rival=default;
+            yield return Reach("a reply to an effect of the rival",p=>{
+                if(p.view.ask.kind!="respond"||p.state.chain.Length==0)return false;
+                rival=p.state.chain[p.state.chain.Length-1];
+                return rival.side==1&&rival.Said.Length>0&&rival.Said.Length+20<DuelLanguage.Exact(db.cards[rival.id].text).Length&&
+                    Array.Exists(p.view.actions,a=>a.act=="activate"&&a.id!=rival.id);
+            });
+            replies=Replies.Always;
+            for(int k=0;k<120&&!TraySettled;k++)yield return Drawn;
+            yield return Frames(3);
+            Verify(reader.id==rival.id&&reader.lit.Exists(l=>!l.spent),"the reader opens the rival's card at the effect being used");
+            var line=reader.lit.Find(l=>!l.spent);
+            Verify(string.Concat(reader.parts).Substring(line.from,line.to-line.from)==rival.Said,"the lit words are what the rival is doing");
+            Snap("rival-words",true);
+            // The own card is one move of the pointer away.
+            G.Probe=new Vector2(607,758);
+            yield return Frames(3);
+            Verify(previewPages.id==Picks[faces[0]].id&&preview.id==previewPages.id,"a card in the tray opens under the pointer");
+            G.Probe=noPointer;GUIReset();
         }
         IEnumerator RulesExamples(RulesFonts fonts)
         {

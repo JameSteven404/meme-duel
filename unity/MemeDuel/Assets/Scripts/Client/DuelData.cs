@@ -156,7 +156,13 @@ namespace MemeDuel
         public Fighter[] units;
         public Support[] supports;
     }
-    [Serializable] internal struct ChainLink { public int side,id,from; public string verb; }
+    [Serializable] internal struct ChainLink
+    {
+        public int side,id,from;
+        // The effect being used, in the words of its card.
+        public string verb,text,words;
+        public string Said=>string.IsNullOrEmpty(text)?"":DuelLanguage.Sentence(text,words);
+    }
     [Serializable] internal struct ResolvedLink { public ChainLink link; public string outcome; public int cause; }
     [Serializable] internal sealed class Board
     {

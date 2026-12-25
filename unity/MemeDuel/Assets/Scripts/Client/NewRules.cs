@@ -44,7 +44,7 @@ namespace MemeDuel
     {
         public int seat,effect;
         public Spot[] targets;
-        public string state;
+        public string state,text,words;
         public override void Turn(int[] pool){base.Turn(pool);foreach(var t in targets)t.Turn(pool);}
         public override void Cross(){base.Cross();seat=Over(seat);foreach(var t in targets)t.Cross();}
     }
@@ -52,7 +52,7 @@ namespace MemeDuel
     [Serializable] internal sealed class Blow { public Spot from,to; }
     [Serializable] internal sealed class Happening:Spot
     {
-        public string kind,why;
+        public string kind,why,text,words;
         public int batch,by,n;
         public Spot from,to;
         public override void Turn(int[] pool){base.Turn(pool);from.Turn(pool);to.Turn(pool);}
@@ -136,7 +136,7 @@ namespace MemeDuel
                     "lp"=>"LP về 0","deck"=>"Hết bài để rút","win_card"=>"Đủ 5 mảnh Phong Ấn","surrender"=>"Xin thua","time"=>DuelClient.OutOfTime,
                     "aborted"=>"Ván bị dừng",_=>""},
                 sides=new[]{Table(v.sides[0],false,pool),Table(v.sides[1],true,pool)},
-                chain=Array.ConvertAll(v.chain,l=>new ChainLink{side=l.seat,id=l.id,from=l.slot,verb=Way(l.id)}),
+                chain=Array.ConvertAll(v.chain,l=>new ChainLink{side=l.seat,id=l.id,from=l.slot,verb=Way(l.id),text=l.text,words=l.words}),
                 resolution=Array.Empty<ResolvedLink>(),cues=Array.Empty<Cue>()
             };
             // Same length and order as the new choices. The verbs only name a sign for a button or a phase.

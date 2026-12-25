@@ -224,6 +224,12 @@ namespace MemeDuel
             if(links.Length>0)Verify(stage.ReplyCount==links.Length,"the stage shows every link of "+key);
             float all=stage.Duration;
             bool paused=links.Length<2;
+            var told=new HashSet<string>();
+            var listener=G.Drawn;
+            if(links.Length>0)G.Drawn=(source,text,area,style)=>{
+                listener?.Invoke(source,text,area,style);
+                if(style.CalcHeight(new GUIContent(text),area.width)<=area.height+1)told.Add(text);
+            };
             for(int n=0,frame=0;stage.Busy&&frame<3000;frame++){
                 if(!paused&&stage.Resolving){
                     // The menu stops a chain halfway, and it goes on from the same link.
@@ -235,7 +241,9 @@ namespace MemeDuel
                 if(n<9&&frame%(links.Length>1?40:14)==5)Snap("film-"+key+"-"+n++);
                 yield return Drawn;
             }
+            G.Drawn=listener;
             Verify(!stage.Busy,"the scene of "+key+" ends");
+            foreach(var l in links)Verify(l.link.Said.Length==0||told.Contains(l.link.Said),"the film tells all the words of "+db.Name(l.link.id));
             Debug.Log("Audit • film "+key+" "+all.ToString("0.00")+" s • "+string.Join(" | ",Array.ConvertAll(Board.cues,c=>c.kind+" "+c.text))+" • "+
                 string.Join(" ",Array.ConvertAll(links,l=>(l.link.id>=0?db.Name(l.link.id):"?")+"="+l.outcome+(l.cause>0?"<"+l.cause:""))));
         }

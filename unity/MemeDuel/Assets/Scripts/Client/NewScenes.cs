@@ -107,7 +107,7 @@ namespace MemeDuel
                     case "activated":
                         if(e.n==1)EndChain();
                         string verb=NewPacket.Way(e.id);
-                        openChain.Add(new ResolvedLink{outcome="",link=new ChainLink{side=e.by,id=e.id,from=e.slot,verb=verb}});
+                        openChain.Add(new ResolvedLink{outcome="",link=new ChainLink{side=e.by,id=e.id,from=e.slot,verb=verb,text=e.text,words=e.words}});
                         Add(verb=="cast"?"spell":verb,"Kích hoạt • "+name,e.by,e.Where==Zone.Back?e.slot:-1);
                         break;
                     case "resolved":

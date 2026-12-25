@@ -1,6 +1,6 @@
 # Đối chiếu với Master Duel
 
-Nguồn: một ván Solo với máy, đấu ngày 25/12/2026 ở cửa sổ thường, chụp màn hình từng bước. Chỉ ghi cách bày và thao tác, không lấy tranh, chữ, logo hay âm thanh của Konami. Chưa xem tận mắt: mở gói bài, thua trận, đấu với người. Chưa đo được nhịp từng khung hình.
+Nguồn: hai ván Solo với máy, đấu ngày 25/12/2026 ở cửa sổ thường, chụp màn hình từng bước. Ván thứ hai đầu hàng có chủ ý để xem cảnh thua. Chỉ ghi cách bày và thao tác, không lấy tranh, chữ, logo hay âm thanh của Konami. Chưa xem tận mắt: chuỗi từ hai mắt xích, gọi quái từ bộ phụ, mở gói bài, đấu với người. Chưa đo được nhịp từng khung hình.
 
 Từ chuyên môn dùng trong bảng này: [REFRAME-MASTER-DUEL.md](REFRAME-MASTER-DUEL.md).
 
@@ -13,16 +13,21 @@ Từ chuyên môn dùng trong bảng này: [REFRAME-MASTER-DUEL.md](REFRAME-MAST
 | Chọn mục tiêu trên sân | Bấm một lá thì nút xác nhận mọc ngay trên lá đó, bấm lần nữa mới chốt. Băng câu hỏi nhảy sang nửa sân kia để khỏi che. | Bấm lần một: nút mọc trên lá. Bấm lần hai mới chốt. Bấm lá khác thì đổi, `Esc` hoặc bấm ra ngoài thì bỏ. Chỉ hỏi hai lần khi có từ hai lá để chọn và đây là lá cuối của câu hỏi. |
 | Chọn nguyên liệu trên sân | Từng lá một. Lá đã chọn sáng hồng, chỉ lá còn hợp mới có viền. | Từng lá một, lá đã chọn có dấu tích. |
 | Quái gọi ra | Chọn tư thế trước, chọn ô sau. | Theo thứ tự lõi hỏi. |
+| Đối thủ kích hoạt | Lá lật lên trên sân, bên cạnh hiện đúng câu hiệu ứng đang dùng. | Cảnh lập chuỗi hiện câu đang dùng dưới lá. Lúc được hỏi đáp trả, khung đọc mở lá đối thủ vừa dùng và tô câu đó. |
+| Khung đọc là lá của ai | Nền đỏ: của đối thủ. Nền xanh: của mình. | Viền khung theo màu của bên giữ lá. |
+| Nút pha | Lượt mình là hình tròn vàng, lượt đối thủ là lục giác đỏ. | Cùng một nút tròn, đổi màu và chữ. |
+| Chỉ có một mục tiêu để đánh | Bấm đánh là đánh luôn. | Chưa so. |
 | Rút bài đầu lượt | Đợi người chơi bấm vào bộ bài. | Tự rút, giữ nguyên. Người chơi không quyết định gì ở bước này nên không bắt bấm thêm. |
 | Mộ và bộ phụ | Viền sáng khi trong đó có lá dùng được. Rê chuột hiện số lá. | Viền sáng đã có; số lá luôn hiện. |
 | Mất LP | Ống kính nghiêng, tia đỏ, số lớn, thanh LP đếm lùi. Vết nứt ở lại trên nửa sân người mất máu, càng đau nứt càng rộng. | Đã có, vết nứt trên sân đá mờ hơn. |
 | Kết trận | Đồ trên nửa sân người thua biến mất, ống kính đứng yên một nhịp, chữ thắng rất lớn, rồi mới tới lý do và nút OK. | Có cảnh kết riêng, chưa so từng bước. |
+| Thua trận | Bài trên tay vỡ ra, LP về 0, đồ trên nửa sân mình biến mất, linh thú gục, chữ thua rất lớn. Sau đó mới tới lý do và nút đấu lại. Khoảng 5 đến 6 giây. | Có cảnh kết riêng, chưa so từng bước. |
 
-## Không để phần mềm chơi thay
+## Chỉ đấu Solo với máy
 
-[Điều khoản Master Duel](https://legal.konami.com/games/yugioh_masterduel/terms/tou/mb_other/en/), bản 26/05/2025, mục 3, cấm dùng phần mềm tự động hoặc bot để có lợi thế. Vi phạm có thể bị khoá tài khoản. Vì vậy từ 25/12/2026 agent không tự đấu trong Master Duel nữa: không cày Solo lấy thưởng, không đấu với người. Ván Solo ở đầu tệp này diễn ra trước khi đọc điều khoản.
+[Điều khoản Master Duel](https://legal.konami.com/games/yugioh_masterduel/terms/tou/mb_other/en/), bản 26/05/2025, mục 3, cấm dùng phần mềm tự động hoặc bot để có lợi thế. Vi phạm có thể bị khoá tài khoản. Chủ dự án đã biết điều này và ngày 25/12/2026 cho agent đấu tiếp, chỉ trong Solo với máy. Không đấu với người, không mua gì, không tiêu gem, không đổi cài đặt tài khoản, không mở tệp của game.
 
-Muốn xem thêm thì chủ dự án tự chơi, agent nhìn màn hình và ghi lại. Mục **Duel Live** của game cũng cho xem trận của người khác ([Game8](https://game8.co/games/Yu-Gi-Oh-Master-Duel/archives/354453)).
+Muốn xem người thật đấu thì chủ dự án tự chơi, agent nhìn màn hình và ghi lại. Mục **Duel Live** của game cũng cho xem trận của người khác ([Game8](https://game8.co/games/Yu-Gi-Oh-Master-Duel/archives/354453)).
 
 ## Bộ trang trí của một người chơi
 

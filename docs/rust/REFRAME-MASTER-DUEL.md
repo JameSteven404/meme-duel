@@ -10,7 +10,7 @@ Viết ngày 25/12/2026, sau một ván Solo thật và [bảng đối chiếu](
 | **Visual language**: màu, khung, chữ khớp nhau | Che chữ đi vẫn thấy hai màn hình khác không khí |
 | **Cosmetic loadout**: mỗi người một bộ đồ | Hai người vào trận mà hai nửa sân trông y như nhau |
 
-Việc đầu quan trọng nhất lúc này. Bạn hỏi nhiều nhất về "tương tác", và bốn dòng còn lệch trong bảng đối chiếu đều là thao tác. Việc thứ ba đã có khung, đang chờ bộ mặc định xong.
+Việc đầu quan trọng nhất lúc này. Bạn hỏi nhiều nhất về "tương tác", và các dòng còn lệch trong bảng đối chiếu phần lớn là thao tác. Việc thứ ba đã có khung, đang chờ bộ mặc định xong.
 
 ## Mười từ, xếp theo mức làm đổi bản chơi
 
@@ -41,4 +41,4 @@ Việc đầu quan trọng nhất lúc này. Bạn hỏi nhiều nhất về "t�
 
 ## Yêu cầu viết lại
 
-> Làm **competitive evaluation** giữa màn đấu của Meme Duel và Master Duel, theo từng thao tác. Ưu tiên **interaction parity**: chặn **slip** bằng **two-step confirmation** ở chỗ không rút lại được, giữ **user control**, và cho thấy **system status** kể cả khi chờ đối thủ. Chỗ nào **heuristic evaluation** cho thấy game gốc còn yếu thì làm khác và ghi lý do. Về **cosmetic loadout**, giữ đủ ô: sân, linh thú, bệ, Field Parts, bọc bài. Không để phần mềm chơi thay trong Master Duel.
+> Làm **competitive evaluation** giữa màn đấu của Meme Duel và Master Duel, theo từng thao tác. Ưu tiên **interaction parity**: chặn **slip** bằng **two-step confirmation** ở chỗ không rút lại được, giữ **user control**, và cho thấy **system status** kể cả khi chờ đối thủ. Chỗ nào **heuristic evaluation** cho thấy game gốc còn yếu thì làm khác và ghi lý do. Về **cosmetic loadout**, giữ đủ ô: sân, linh thú, bệ, Field Parts, bọc bài. Trong Master Duel chỉ đấu Solo với máy.

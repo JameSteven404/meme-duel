@@ -84,6 +84,13 @@ namespace MemeDuel
             // A returning card passes under the one that takes its place.
             for(int j=0;j<n;j++)if(j!=currentLink)DrawLinkCard(j,t,opacity);
             DrawLinkCard(currentLink,t,opacity);
+            // The very words being used, under the card and left of the skip key.
+            string said=replies[currentLink].Said;
+            if(said.Length==0)return;
+            float shown=opacity*(Attaching?Ease(.15f,.4f,t):1);
+            var words=R(264,804,1096,84);
+            Border(words,Alpha(C(0x0c1330),shown),Alpha(Team(replies[currentLink].side),shown),10,2);
+            Text(R(words.x+20,words.y+6,words.width-40,words.height-12),said,23,Alpha(Ivory,shown),Face.Plain,TextAnchor.MiddleCenter,true,15,true);
         }
         float RowY(int index)=>ChainMiddle+(index-chainMid)*RowPitch;
         float RowAlpha(int index)=>1-Mathf.InverseLerp(2.05f,2.6f,Mathf.Abs(index-chainMid));
