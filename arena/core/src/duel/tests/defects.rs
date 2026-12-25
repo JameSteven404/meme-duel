@@ -394,3 +394,62 @@ fn a_trap_that_keeps_raising_def_works_before_damage_calculation() {
     d.use_(t).calm();
     assert_eq!((d.zone(w), d.lp(0)), (Zone::Monster, 7950));
 }
+
+/// Token gọi theo số cố định: đủ ô cho cả nhóm, không thì không gọi con nào (TOK-5).
+#[test]
+fn tokens_come_all_together_or_not_at_all() {
+    let r = made(
+        r#"{"code":"TWINS","name":"TWINS","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"trigger","must":true,"on":{"summoned":{"this":true}},"do":[{"token":{"n":2,"card":"TOKEN"}}]}]}
+{"code":"SWAP","name":"SWAP","type":"spell","theme":"T","fx":[{"kind":"activate","cost":[{"tribute":{"pick":{"of":{"side":"mine"}}}}],"do":[{"token":{"n":2,"card":"TOKEN"}}]}]}"#,
+    );
+    let with = |others: usize, card: &str| {
+        let mut s = bench(r, "V3", 3, 0);
+        for _ in 0..others {
+            s.unit(0, "V3");
+        }
+        let c = s.hand(0, card);
+        (Duel::at(s), c)
+    };
+    for (others, ok) in [(3, true), (4, false)] {
+        let (d, c) = with(others, "TOKENS");
+        assert_eq!(d.may_use(c), ok, "{others}");
+    }
+    // Quái hiến tế làm phí nhường ô của nó.
+    for (others, ok) in [(4, true), (5, false)] {
+        let (d, c) = with(others, "SWAP");
+        assert_eq!(d.may_use(c), ok, "{others}");
+    }
+    // Trigger bắt buộc vẫn lên chuỗi, lúc giải thiếu ô thì không gọi con nào.
+    for (others, units) in [(2, 5), (3, 4)] {
+        let (mut d, c) = with(others, "TWINS");
+        d.go(Act::Summon, c).calm();
+        assert_eq!(d.live.units(0).count(), units, "{others}");
+    }
+}
+
+/// Đấu mạng: trigger ai cũng thấy mà trên tay không có gì để trả phí thì vẫn dừng lại hỏi (FET-13).
+#[test]
+fn a_public_trigger_stops_the_same_way_whatever_the_hand_holds() {
+    let r = made(
+        r#"{"code":"PICKY","name":"PICKY","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"trigger","on":{"summoned":{"this":true}},"cost":[{"discard":{"pick":{"of":{"side":"mine","at":["hand"],"class":"spell"}}}}],"do":[{"gain":500}]}]}"#,
+    );
+    let film = |other: &str, decoy: bool| {
+        let mut s = bench(r, "V3", 3, 0);
+        s.decoy = decoy;
+        let c = s.hand(0, "PICKY");
+        s.hand(0, other);
+        let mut d = Duel::at(s);
+        d.go(Act::Summon, c);
+        let (mut out, mut asked) = (vec![], false);
+        while !d.idle() {
+            asked |= d.q().ask == Ask::Trigger;
+            out.push(serde_json::to_string(&d.view(1)).unwrap());
+            d.pass();
+        }
+        (out, asked)
+    };
+    assert_eq!(film("UP", true), film("V3", true));
+    assert!(film("V3", true).1);
+    // Đấu với máy thì không hỏi thừa.
+    assert!(film("UP", false).1 && !film("V3", false).1);
+}
