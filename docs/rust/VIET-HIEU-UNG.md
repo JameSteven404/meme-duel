@@ -1,5 +1,7 @@
 # Viết và kiểm hiệu ứng Meme Duel
 
+> **Viết cho lõi luật cũ.** `skill`, `route` và `recipes.rs` không còn dùng để thêm lá. Hiệu ứng mới là một dòng trong `arena/data/effects.jsonl`, định dạng ở [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md). Tài liệu này sẽ được viết lại ở bước 30.
+
 Lấy **mã lá** làm điểm bắt đầu. Tìm `AH-02` trong [rules.tsv](../../arena/data/rules.tsv) sẽ thấy `Counter`, `Hand`, `counter`. Dữ liệu web cũ vẫn ghi quái. Trong bản Rust đây là **bẫy phản công tốc độ 3**. Muốn biết chính xác lá được phép làm gì, đi từ mã đến nước hợp lệ rồi kiểm kết quả trên bàn.
 
 ## Sửa ở đâu?
@@ -37,7 +39,7 @@ Lấy **mã lá** làm điểm bắt đầu. Tìm `AH-02` trong [rules.tsv](../.
 
 Xử lý từ mắt xích cuối lên. Nhờ có quái cùng chủ đề, `Sting` của CP20 gây 300 sát thương. CP20 chặn BR-17 nên TN15 vẫn gây 600 sát thương và ghế 1 rút một lá. BR-01 vào ô 2. Ghế 0 còn **4.900 LP**, ghế 1 còn **8.000 LP**. Cả ba bẫy đều vào mộ.
 
-Nếu ghế 1 chọn `Pass` ở bước 18, BR-17 chặn TN15. CP20 vẫn úp. BR-01 vào sân, cả hai bên giữ nguyên LP. [Kiểm thử](../../studio/sim/tests/recipes.rs) chạy cả hai lựa chọn và giữ thêm một ván cũ trong đó bẫy còn ngửa sau khi xử lý.
+Nếu ghế 1 chọn `Pass` ở bước 18, BR-17 chặn TN15. CP20 vẫn úp. BR-01 vào sân, cả hai bên giữ nguyên LP. Phép thử cũ (đã xoá) từng chạy cả hai lựa chọn và giữ thêm một ván cũ trong đó bẫy còn ngửa sau khi xử lý.
 
 ## Thử một ý tưởng
 

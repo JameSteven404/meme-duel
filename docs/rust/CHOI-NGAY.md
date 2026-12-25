@@ -74,8 +74,8 @@ Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy,
 - Trong **Kho bài**, bấm **Sửa bộ** để chỉnh bộ hiện tại. Mở **Tủ bộ bài** nếu muốn chọn bộ mẫu, bộ đã lưu hoặc tạo bộ trống. Tìm lá theo hiệu ứng như “rút 1 lá”. Hai thẻ **Meme tĩnh** và **Meme GIF** tách riêng hai tộc meme; meme GIF chạy ảnh trong khung khi được triệu hồi. Khi bộ hợp lệ, bấm **Rút thử 5 lá** để xem tay mở đầu và **Rút lại** để thử tay khác mà vẫn giữ nguyên bộ.
 - Chọn **Xem triệu hồi → Remix** để xem hai mèo gọi Hoàng Thượng. Muốn xem hết cảnh, vào **Cài đặt → Trận đấu** và chọn **Đầy đủ** cho cả **Chuyển động** và **Triệu hồi 2D**.
 - Chọn **Kho bài → Phóng to**. Bấm ngắn để lật hoặc giữ và kéo chuột lên xuống, sang trái, sang phải để soi mặt thẻ. R có tên bạc, SR có ánh lam và UR có viền cầu vồng. Chọn **Chuyển động → Giảm** nếu bạn chỉ muốn soi bằng tay.
-- Trong **Kho bài**, tìm “Kẻ Nhảy Múa” hoặc “Vũ Công Người Brazil” để thấy X1–X6. Tên cũ có thể gõ không dấu. **Ricardo Milos** còn trả về Phép Đạo Cụ US18.
-- Bấm **Xem triệu hồi → Xem Phá Đảo** để xem đủ sáu mặt gốc của Vũ Công Người Brazil. Trong trận thật, bạn cần đủ sáu mã X1–X6 tính cả trên tay và ngửa trên sân.
+- Trong **Kho bài**, tìm “Kẻ Nhảy Múa” hoặc “Vũ Công Người Brazil” để thấy X1–X5. Tên cũ có thể gõ không dấu. **Ricardo Milos** còn trả về Phép Đạo Cụ US18.
+- Bấm **Xem triệu hồi → Xem Phá Đảo** để xem đủ năm mặt gốc của Vũ Công Người Brazil. Trong trận thật, bạn cần đủ năm mã X1–X5 trên tay cùng lúc.
 - Muốn ghép clip thật, chọn **Xem triệu hồi → Clip X1 của bạn**. Gói này không kèm video cá nhân. Bạn có thể mở MP4 có sẵn trên máy, dừng ở đúng nhịp ra đòn rồi chọn **Áp dụng và xem**. Tiếng clip chỉ bật khi bạn chọn.
 
 ## Đấu với bạn

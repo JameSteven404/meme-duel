@@ -12,6 +12,11 @@ const subtypes={normal:'Thường',effect:'Hiệu ứng',counter:'Chốt hạ',e
 const pos=['topLeft','top','topRight','left','center','right','bottomLeft','bottom','bottomRight'];
 const labels=['↖','↑','↗','←','◆','→','↙','↓','↘'];
 const E=escapeHTML;
+// The materials of an Extra Deck monster are the first line, set apart from its effects.
+function rules(c){
+ const cut=c.extra?c.text.indexOf('\n'):-1,needs=cut<0?c.extra?c.text:'':c.text.slice(0,cut);
+ return needs?'<b>'+E(needs)+'</b>'+(cut<0?'':'<br>'+E(c.text.slice(cut+1))):E(c.text);
+}
 function renderCard(c){
  if(!c)return '<article class="sleeve"><img class="wordmark" src="../brand/meme-duel.svg">'+mascot+'<img class="wordmark" src="../brand/meme-duel.svg"></article>';
  const o=c.original,unit=c.kind==='monster';
@@ -29,8 +34,8 @@ function renderCard(c){
  return '<article class="card '+c.kind+' '+c.style+(c.scale?' spam':'')+'"><div class="shell">'+
  '<div class="head row"><div class="name">'+E(o.name)+'</div><div class="icon">'+icon+'</div></div>'+
  '<div class="art">'+face+'</div>'+
- '<div class="type row"><h3>'+E(c.title)+'</h3><span>'+E(type)+'</span></div>'+
- '<div class="body"><div class="desc">'+E(c.text)+'</div>'+(c.recipe?'<div class="req">'+E(c.recipe)+'</div>':'')+'</div><div class="foot">'+foot+'</div></div></article>';
+ '<div class="type row"><h3>'+E(c.theme)+'</h3><span>'+E(type)+'</span></div>'+
+ '<div class="body"><div class="desc">'+rules(c)+'</div></div><div class="foot">'+foot+'</div></div></article>';
 }
 function fitCard(c){
  const name=c.querySelector('.name'),d=c.querySelector('.desc'),box=c.querySelector('.body');

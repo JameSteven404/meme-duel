@@ -49,7 +49,7 @@ namespace MemeDuel
                 Verify(DuelLanguage.Display(old)==now&&DuelLanguage.Exact(old)==now,old+" => "+DuelLanguage.Display(old));
             foreach(var card in db.cards){
                 Verify(DuelLanguage.Display(card.Name)==card.Name,"card name "+card.original.code);
-                foreach(string line in new[]{card.text,card.recipe,card.title,card.role}){
+                foreach(string line in new[]{card.text,card.title,card.role}){
                     string shown=DuelLanguage.Exact(line);
                     Verify(string.IsNullOrEmpty(line)||!borrowedNames.IsMatch(shown),"rule text "+card.original.code);
                     // A label is often composed from parts that already went through.
@@ -137,14 +137,14 @@ namespace MemeDuel
         internal void CheckSummonNames()
         {
             foreach(var (old,now) in new[]{("dung hợp","cắt ghép"),("đồng bộ","remix"),("xyz","xếp chồng"),("nghi lễ","kịch bản"),
-                ("link","lập group"),("link 3","group 3"),("con lắc","spam"),("tuner","dj"),("thang","biên"),("thang 4","biên 4"),
-                ("link 3","group x3"),("giữa hai thang","giữa hai biên"),("trừ nghi lễ","trừ kịch bản"),
+                ("link","lập group"),("link 3","group 3"),("tuner","dj"),
+                ("link 3","group x3"),("trừ nghi lễ","trừ kịch bản"),
                 ("công 2300","gắt 2300"),("atk 2.300","diss 2300"),("thủ 2000","lì 2000"),("cấp 4","độ hot 4"),("hạng 4","đỉnh 4"),("hạng 4","dinh 4"),
                 ("bộ phụ","xưởng chế"),("phép sân","phép phông nền"),("phép nhanh","phép rep ngay"),("bẫy phản công","bẫy chốt hạ"),
                 ("phép liên tục","phép 24/7"),("phép trang bị","phép đạo cụ"),("tốc độ 2","mạng 4G"),("quái","meme"),("quái đồng bộ","meme remix"),
                 ("tay phải của vũ công người brazil","vẫy tay phải"),
                 ("nối chuỗi","nối luồng rep"),("xuyên thủ","xuyên lì"),("kẻ nhảy múa","phá đảo"),("phong ấn","phá đảo"),
-                ("link 2","group x2"),("scale 4","bound 4"),("ritual","script"),("xyz 4","pile-up 4"),("fusion","montage")}){
+                ("link 2","group x2"),("ritual","script"),("xyz 4","pile-up 4"),("fusion","montage")}){
                 query=old;Filter();var before=results.ToArray();
                 query=now;Filter();
                 if(before.Length==0||!new HashSet<int>(before).SetEquals(results))

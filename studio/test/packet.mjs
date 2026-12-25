@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {inspect} from '../../scripts/arena/inbox/files.mjs';
 import {zip} from '../../scripts/arena/inbox/zip.mjs';
-import {decodePacket,defaults,fromCard,matchRequest,validateShape} from '../shared/proposal.mjs';
+import {decodePacket,defaults,matchRequest,validateShape} from '../shared/proposal.mjs';
 import {enginePath} from '../sim/build.mjs';
 import {runStudio} from '../sim/bridge.mjs';
 import {review} from '../review.mjs';
@@ -13,10 +13,10 @@ import './art-index.mjs';
 
 const bytes=readFileSync(enginePath);
 const code='MM-01';
-const {base}=await runStudio(bytes,{op:'preview',code});
+const {original}=await runStudio(bytes,{op:'preview',code});
 const packet={
-    format:'meme-duel-studio',version:1,rules:2,code,engine:createHash('sha256').update(bytes).digest('hex'),
-    purpose:'review',intent:'edit',draft:{...fromCard(base),atk:800},
+    format:'meme-duel-studio',version:2,rules:3,code,engine:createHash('sha256').update(bytes).digest('hex'),
+    purpose:'review',intent:'edit',draft:{...original,atk:800},
     source:{...defaults(),reason:'Thử một thay đổi.'},art:null,
     trial:{home:'meo',away:'ai-hoi',seed:'0123456789abcdef',bot:1,pairs:4}
 };
@@ -53,7 +53,7 @@ try {
     await assert.rejects(review(file({...packet,engine:'0'.repeat(64)})),/Khác phiên bản/);
     assert.equal((await review(name,{recheck:true})).sameBuild,false);
     await assert.rejects(review(file({...packet,purpose:'draft'})),/nháp/);
-    await assert.rejects(review(file({...packet,draft:{...packet.draft,atk:5000}})));
+    await assert.rejects(review(file({...packet,draft:{...packet.draft,atk:6000}})));
     await assert.rejects(review(file({...packet,trial:{...packet.trial,home:'aaaa'}})));
     await assert.rejects(review(file({...packet,code:'X1',draft:null,source:{...packet.source,effect:'ghi chú'}})));
     assert.equal((await review(file({...packet,code:'X1',draft:null,trial:null,source:{...packet.source,effect:'ghi chú'}}))).code,'X1');
@@ -68,15 +68,15 @@ try {
     // A held code stays identifiable to the reviewer even when neither the
     // submitted title nor the example matches its archived meme.
     for (const code of ['BR-12','BR-13','N4','N22']) {
-        const {base}=await runStudio(bytes,{op:'preview',code});
-        const edit={...packet,code,trial:null,draft:fromCard(base),
+        const {original}=await runStudio(bytes,{op:'preview',code});
+        const edit={...packet,code,trial:null,draft:{...original},
             source:{...packet.source,effect:'Giới hạn một lần mỗi lượt.'}};
         const rename={...edit,draft:{...edit.draft,name:fresh.draft.name},source:fresh.source};
         for (const entry of [edit,rename]) {
             const result=await review(file(entry));
             const hits=result.notices.filter(line=>line.includes('tạm rút'));
             assert.equal(hits.length,1,code);
-            assert(hits[0].includes(code+' · '+base.name),hits[0]);
+            assert(hits[0].includes(code+' · '+original.name),hits[0]);
             assert.equal(result.proposedName,entry.draft.name);
             assert.equal(result.approved,undefined);
         }
@@ -99,11 +99,11 @@ try {
     assert.equal(checked.proposedName,'Huh? Cat');
     assert.match(checked.notices.join(' '),/chưa được cấp mã/);
     assert.doesNotMatch(checked.notices.join(' '),/chỉ để đối chứng/);
-    const renamed=await review(file({...fresh,draft:{...fromCard(base),name:'Huh? Cat'}}));
+    const renamed=await review(file({...fresh,draft:{...original,name:'Huh? Cat'}}));
     assert.match(renamed.notices.join(' '),/Đổi tên.*chỉ để đối chứng/);
     assert.equal(renamed.report.changed,0);
     const proposal={...packet,source:{...packet.source,effect:'Đề xuất một cách rút khác.'}};
-    const prose=await review(file({...proposal,draft:fromCard(base)}));
+    const prose=await review(file({...proposal,draft:{...original}}));
     assert.match(prose.notices.join(' '),/chưa mô phỏng.*đối chứng/);
     assert.deepEqual(prose.report.before,prose.report.after);
     const mixed=(await review(file(proposal))).notices.join(' ');
@@ -135,7 +135,7 @@ try {
         art:{...art,width,height,sha256}}),{photo});
     assert.equal(restored.photoHashMatches,true);
     assert.match(restored.notices.join(' '),/Tệp ảnh.*BR-13 · Cá Rô Cầm Dép Lào.*tạm rút/);
-    for (const name of [base.name.toUpperCase(),base.name.replace(' ','  '),'Mèo Lịch Sự'.normalize('NFD')]) {
+    for (const name of [original.name.toUpperCase(),original.name.replace(' ','  '),'Mèo Lịch Sự'.normalize('NFD')]) {
         await assert.rejects(review(file({...fresh,draft:{...fresh.draft,name}})),/tên meme khác|đã dùng/i);
     }
     const unfinished={...packet,purpose:'draft',draft:{...packet.draft,atk:'801.5'},

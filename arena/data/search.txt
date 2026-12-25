@@ -12,7 +12,6 @@ synchro|đồng bộ|synchro
 fusion|dung hợp|fusion
 link|link
 xyz|xyz
-pendulum|con lắc|pendulum
 tuner|tuner
 monster|quái thú|quái|monster
 spell|phép|spell
@@ -20,6 +19,5 @@ trap|bẫy|trap
 speed|tốc độ|speed
 level|cấp|level
 rank|hạng|rank
-scale|thang|scale
 atk|công|atk
 def|thủ|def

@@ -6,16 +6,16 @@ Studio là một ứng dụng soạn thẻ độc lập, chạy trên máy trong
 
 ## Tìm đúng meme
 
-Mặc định kho mở 929 lá đang chơi. Chọn **Tạm rút** hoặc nhập đúng mã BR-12, BR-13, N4, N22 để xem bốn bản lưu riêng. Bốn mã này không có trong bộ mẫu và không mở nút đấu thử. Ghi chú, tên, mã và đề xuất cũ vẫn tra cứu được.
+Mặc định kho mở 881 lá đang chơi. Chọn **Tạm rút** hoặc nhập đúng mã BR-12, BR-13, N4, N22 để xem bốn bản lưu riêng. Bốn mã này không có trong bộ mẫu và không mở nút đấu thử. Ghi chú, tên, mã và đề xuất cũ vẫn tra cứu được.
 
-Gõ **Kẻ Nhảy Múa** hoặc `ke nhay mua` để tìm sáu mảnh Phong Ấn từ X1 đến X6. Gõ cả tên cũ, chẳng hạn **Tay Phải của Kẻ Nhảy Múa**, để chọn riêng X2. Trong **Đề xuất**, mở **Hồ sơ cũ và ghi công ảnh** để xem tên in trước đây.
+Gõ **Kẻ Nhảy Múa** hoặc `ke nhay mua` để tìm năm mảnh Phong Ấn từ X1 đến X5. Gõ cả tên cũ, chẳng hạn **Tay Phải của Kẻ Nhảy Múa**, để chọn riêng X2. Trong **Đề xuất**, mở **Hồ sơ cũ và ghi công ảnh** để xem tên in trước đây.
 
 Tìm **Ricardo Milos** sẽ thấy thêm phép trang bị US18. Trong mục **Đề xuất**, thẻ nguồn ghi riêng tình trạng câu đùa và độ khớp hình. Bấm vào hai mốc **Arisu** và **Flex Air** để đối chiếu. Riêng X1 có thêm liên kết **Dancin · Tham chiếu X1**. Bạn có thể [căn đoạn MP4 của mình trong game](../docs/rust/CLIP-X1.md). Bộ lọc **Khớp cả hai** yêu cầu có nguồn nhận diện lẫn hình khớp. Xem [quy ước nguồn](../docs/rust/NGUON-MEME.md) khi góp ảnh.
 
 ## Thử sửa một lá
 
 1. Gõ `MM-01` hoặc `meo ha` ở **Kho bài**. Ghi lại công gốc rồi đổi sang 800. Bấm **Gốc** và **Bản thử** để đối chiếu.
-2. Mở **Hiệu ứng** để tìm “rút”, “đổi thế” hoặc một tên hiệu ứng. Mỗi loại có danh sách riêng. Khi đổi loại, xem lại gợi ý của bộ luật trước khi bấm **Áp dụng gợi ý**. Đề nghị một cơ chế hoàn toàn mới ở ô cuối của **Đề xuất**.
+2. Mở **Hiệu ứng** để tìm “rút”, “đổi thế” hoặc tên một lá, rồi chọn lá để mượn nguyên hiệu ứng của nó. Lá ở Extra Deck chỉ mượn được của lá cùng loại. Mượn hiệu ứng của lá khác loại thì xem lại gợi ý của bộ luật trước khi bấm **Áp dụng gợi ý**. Đề nghị một cơ chế hoàn toàn mới ở ô cuối của **Đề xuất**.
 3. Trong **Đấu thử**, chọn Mèo Meme đấu Ai Hỏi. Mỗi cặp gồm bốn ván. Máy đấu cả hai thứ tự đi trước trên lá gốc rồi làm lại trên bản thử với cùng mã xáo. Hai bản của MM-01 bên Mèo Meme cùng được thay. Đối thủ dùng nguyên bộ. Mở hai nhật ký để kiểm tra lúc lá được dùng.
 4. Trong **Đề xuất**, giải thích vì sao sửa và cách đối thủ đáp trả. **Lưu nháp** cho phép tiếp tục sau, kể cả khi lá chưa hợp lệ. **Xuất đề xuất** tạo JSON cho người duyệt. Tệp chứa dữ liệu và cách lặp lại trận thử. Ảnh đi riêng.
 
@@ -27,11 +27,11 @@ Bạn có thể lưu nháp khi đang nhập chỉ số, số cặp hoặc mã x�
 
 Trên bản thử, **MỚI** cho biết lá chưa có mã riêng. Hồ sơ gốc thuộc về mã mẫu. Studio nhắc bạn khi tên meme đã có trong kho hoặc tệp ảnh trùng khớp từng byte với ảnh đã ghi nhận. Nếu đang đề xuất một bản chế khác, hãy chỉ rõ điểm khác biệt. Khi đổi sang tệp ảnh khác hoặc gỡ ảnh, Studio sẽ gỡ luôn ghi công của ảnh cũ. Căn lại cùng tệp vẫn giữ ghi công.
 
-Chọn một mẫu có hệ và cách gọi gần nhất rồi bấm **Đề xuất lá mới**. Mặt thử để trống ảnh. Đặt đúng tên meme gốc, dẫn đến **một ví dụ cộng đồng dùng lại** và giải thích câu đùa. Ảnh của người nổi tiếng, ảnh trong game hoặc tuyến nhân vật tự nghĩ chưa đủ để xác nhận một meme. Nguồn meme, nguồn ảnh và quyền dùng là ba việc người duyệt cần kiểm tra riêng. Với các mảnh Phong Ấn, giữ nguyên đúng sáu mặt, gửi góp ý ở Đề xuất.
+Chọn một mẫu có hệ và cách gọi gần nhất rồi bấm **Đề xuất lá mới**. Mặt thử để trống ảnh. Đặt đúng tên meme gốc, dẫn đến **một ví dụ cộng đồng dùng lại** và giải thích câu đùa. Ảnh của người nổi tiếng, ảnh trong game hoặc tuyến nhân vật tự nghĩ chưa đủ để xác nhận một meme. Nguồn meme, nguồn ảnh và quyền dùng là ba việc người duyệt cần kiểm tra riêng. Với các mảnh Phong Ấn, giữ nguyên đúng năm mặt, gửi góp ý ở Đề xuất.
 
 **Căn ảnh** nhận PNG, JPEG, WebP tĩnh tối đa 20 MiB, 32 triệu điểm ảnh và 12.000 px mỗi chiều. Kéo bằng chuột hoặc dùng ba thanh trượt. Giữ trọn ảnh đặt tệp gốc vào ô vuông 600 × 600. Phần dư là màu phẳng. JSON chỉ chứa SHA-256, kích thước, nền và vị trí. Khi mở lại, chọn đúng tệp để khớp bản căn. Xem lại EXIF, khuôn mặt người ngoài cuộc, tài khoản và bình luận trước khi chia sẻ riêng. [Gom nhiều ảnh theo số](../docs/rust/NHAN-ANH.md) khi làm việc với đợt MD-01.
 
-Đề xuất mới chạy dưới dạng thay từng bản của mã mẫu trong một thử nghiệm tách biệt. Nó giữ ID, hệ và ràng buộc nguyên liệu của mẫu. Số liệu này chưa dự báo được tác động khi thêm hẳn mã mới. Chỉ các hiệu ứng đã có trong lõi mới chạy được. 19 mã có điều kiện riêng chỉ nhận ghi chú. [Cách viết hiệu ứng mới](../docs/rust/VIET-HIEU-UNG.md) và [kịch bản kiểm tra](../docs/rust/KIEM-THU-THE.md) dành cho người làm luật.
+Đề xuất mới chạy dưới dạng thay từng bản của mã mẫu trong một thử nghiệm tách biệt. Nó giữ ID và cách gọi của mẫu; tên, hệ, chỉ số và hiệu ứng mượn thì đổi được. Số liệu này chưa dự báo được tác động khi thêm hẳn mã mới. Chỉ các hiệu ứng đã có trong lõi mới chạy được. Năm mảnh Phong Ấn X1–X5 chỉ nhận ghi chú. [Cách viết hiệu ứng mới](../docs/rust/VIET-HIEU-UNG.md) và [kịch bản kiểm tra](../docs/rust/KIEM-THU-THE.md) dành cho người làm luật.
 
 ## Dựng từ kho mã
 
@@ -52,7 +52,7 @@ npx playwright install chromium-headless-shell
 node studio/test/browser.mjs
 ```
 
-Thêm `--art` ở lệnh cuối để kiểm tra bản cục bộ. Biến `STUDIO_BROWSER` nhận `chromium`, `firefox` hoặc `webkit` sau khi cài trình duyệt tương ứng của Playwright. Bài kiểm tra ngắt mạng, chạy các cỡ khung, kiểm tra bằng axe, chỉnh lá, đổi loại, xem nguồn, căn ảnh, xuất, mở lại và chạy lại ván. Kiểm tra tự động chưa thay thế thử nghiệm với người dùng trình đọc màn hình.
+Thêm `--art` ở lệnh cuối để kiểm tra bản cục bộ. Biến `STUDIO_BROWSER` nhận `chromium`, `firefox` hoặc `webkit` sau khi cài trình duyệt tương ứng của Playwright. Bài kiểm tra ngắt mạng, chạy các cỡ khung, kiểm tra bằng axe, chỉnh lá, mượn hiệu ứng, xem nguồn, căn ảnh, xuất, mở lại và chạy lại ván. Kiểm tra tự động chưa thay thế thử nghiệm với người dùng trình đọc màn hình.
 
 ## Kiểm tra ảnh đã dùng
 
@@ -92,6 +92,7 @@ Người duyệt xem lý do và nguồn, kiểm tra cách chặn, hai lượt đ
 | Khung thẻ dùng cùng trò chơi | [card.js](../arena/print/card.js) và [card.css](../arena/print/card.css) |
 | Giao diện, căn ảnh và so sánh ván | [ui](ui/) |
 | Giới hạn tệp, kiểu dữ liệu, điều kiện gửi | [proposal.mjs](shared/proposal.mjs) |
-| Các lựa chọn theo loại lá và bộ thử | [options.rs](sim/src/options.rs) |
+| Các trường sửa được, mã khóa và bộ thử | [draft.rs](sim/src/draft.rs) |
+| Loạt ván ghép cặp | [trial.rs](sim/src/trial.rs) |
 | Hiệu ứng mới trong bộ luật | [Lõi Rust](../arena/core/) |
 | Dựng, thử lại trên máy người duyệt | [build.mjs](build.mjs) và [review.mjs](review.mjs) |

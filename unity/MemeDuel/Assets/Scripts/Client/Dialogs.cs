@@ -212,23 +212,17 @@ namespace MemeDuel
         }
         bool seeSource;
         int detailPiece;
-        // The largest type, down to 18, that leaves room for the effect and for the way to summon under it.
-        // Both rectangles end with their words.
-        static (Rect body,int size,Rect rule,int small) DetailRules(string text,string condition)
+        // The largest type, down to 18, that leaves room for the effect. The rectangle ends with its words.
+        static (Rect body,int size) DetailRules(string text)
         {
             const float w=754,room=372;
             int size=30,low=18;
             float Body(int px)=>Tall(text,px,w)+3;
-            float Rule(int px)=>condition.Length==0?0:Tall(condition,Math.Max(16,px-4),w)+3;
-            float gap=condition.Length==0?0:48;
             while(low<size){
                 int px=(low+size+1)/2;
-                if(Body(px)+gap+Rule(px)<=room)low=px;else size=px-1;
+                if(Body(px)<=room)low=px;else size=px-1;
             }
-            var body=R(649,372,w,Mathf.Min(Body(size),room));
-            var rule=R(649,body.yMax+gap,w,Rule(size));
-            rule.yMax=Mathf.Min(rule.yMax,372+room);
-            return (body,size,rule,Math.Max(16,size-4));
+            return (R(649,372,w,Mathf.Min(Body(size),room)),size);
         }
         void Detail()
         {
@@ -247,9 +241,9 @@ namespace MemeDuel
             prints.InspectFace(print,id,false);
             Text(R(936,72,408,40),"Kéo lá để nghiêng",17,Mint,Face.Bold,TextAnchor.MiddleRight,false,13);
             var accent=card.kind=="trap"?C(0xff96c8):card.kind=="spell"?Mint:Sun;
-            string words=DuelLanguage.Exact(card.text),condition=string.IsNullOrWhiteSpace(card.recipe)?"":DuelLanguage.Exact(card.recipe);
-            var rules=DetailRules(words,condition);
-            float end=condition.Length>0?rules.rule.yMax:rules.body.yMax,air=Mathf.Min(24,(744-end)/4);
+            string words=DuelLanguage.Exact(card.text);
+            var rules=DetailRules(words);
+            float end=rules.body.yMax,air=Mathf.Min(24,(744-end)/4);
             Text(R(x,153,490,32),card.original.code+"    /    "+card.original.rarity+"    /    "+DuelLanguage.Exact(card.kind=="monster"?Clans.Name(card):card.Kind),18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
             Right(R(x+493,153,w-493,32),card.GroupNames,17,Sky,Face.Bold,11);
             // A short effect leaves room, and that room goes between the groups.
@@ -271,15 +265,10 @@ namespace MemeDuel
             Fact(213,"Vai trò",card.role);
             Fact(213,"Chủ đề",card.theme);
             float down=3*air;
-            rules.body.y+=down;rules.rule.y+=down;end+=down;
+            rules.body.y+=down;end+=down;
             Border(R(x,328+down,w,end+8-328-down),Night,Thin,6);
             Text(R(x+16,340+down,w-32,28),RuleTag(card),17,Mint,Face.Bold);
             Text(rules.body,words,rules.size,Ivory,Face.Plain,TextAnchor.UpperLeft,true,18,true);
-            if(condition.Length>0){
-                Box(R(x+16,rules.rule.y-40,w-32,1),Thin);
-                Text(R(x+16,rules.rule.y-32,w-32,28),"Triệu hồi và quy tắc",17,Mint,Face.Bold);
-                Text(rules.rule,condition,rules.small,Pale,Face.Plain,TextAnchor.UpperLeft,true,16,true);
-            }
             float keys=end+24+air;
             if(Button(R(x,keys,385,48),"Gốc meme",null,true,18)){detailPiece=id;seeSource=true;return;}
             if(Button(R(x+401,keys,385,48),"Quay lại",null,true,18))ClosePopup();

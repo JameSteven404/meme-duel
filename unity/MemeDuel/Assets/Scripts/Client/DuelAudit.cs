@@ -342,14 +342,14 @@ namespace MemeDuel
                 if(results.Count != count) off.Add(text + " " + results.Count + "/" + count);
             }
             if (affinity >= 0) throw new Exception("Affinity filter did not clear");
-            Find("TUNER", 28); Find("con lac", 46); Find("con lắc", 46); Find("Pendulum", 46);
+            Find("TUNER", 27); Find("Pendulum", 0);
             Find("Phép liên tục", 50); Find("bay lien tuc", 23);
             Find("LINK", 29); Find("đồng bộ", 24); Find("synchro", 24);
-            Find("Link 3", 10); Find("Xyz 4", 15); Find("Thang 4", 5); Find("Thang", 46);
-            Find("Bộ phụ", 96); Find("tốc độ 2", 208); Find("Quái Nghi lễ", 4); Find("Nghi lễ", 6);
-            Find("Bẫy phản công", 28); Find("Mèo “Hả?”", 1); Find("Đồng đội", 127); Find("N4", 0); Find("N22", 0);
-            Find("Công 2.300", 9); Find("ATK 2,300", 9); Find("Thắng", 6);
-            Find("Ricardo Milos", 7);
+            Find("Link 3", 10); Find("Xyz 4", 15); Find("thang", 15);
+            Find("Bộ phụ", 96); Find("tốc độ 2", 207); Find("Quái Nghi lễ", 4); Find("Nghi lễ", 6);
+            Find("Bẫy phản công", 28); Find("Mèo “Hả?”", 1); Find("N4", 0); Find("N22", 0);
+            Find("Công 2.300", 8); Find("ATK 2,300", 8); Find("Thắng", 5);
+            Find("Ricardo Milos", 6);
             Find("tay trai ke nhay mua", 1);
             if(selected!=db.Id("X3"))throw new Exception("Left arm matches a leg via the word hand");
             Find("Vũ Công Người Brazil", 5);
@@ -383,7 +383,7 @@ namespace MemeDuel
 
         internal void CheckConnections()
         {
-            if(affinity!=db.Id("MM-01")||results.Count!=98||results.Contains(affinity)||!results.Contains(db.Id("MM-03")))
+            if(affinity!=db.Id("MM-01")||results.Count!=46||results.Contains(affinity)||!results.Contains(db.Id("MM-03")))
                 throw new Exception("MM-01 connections " + affinity + " / " + results.Count);
         }
     }

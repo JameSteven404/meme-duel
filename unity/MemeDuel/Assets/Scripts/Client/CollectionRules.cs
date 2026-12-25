@@ -49,9 +49,7 @@ namespace MemeDuel
                     pages.at = Page(R(area.xMax - 128, area.y + 1, 128, 35), pages.at, pages.parts.Count);
                     title.width -= 136;
                 }
-                bool recipe = pages.at >= pages.recipeStart;
-                Text(title, recipe ? "Triệu hồi và quy tắc" : card.title,
-                    headingSize, recipe ? Sun : Mint, Face.Bold, TextAnchor.MiddleLeft, true, 12);
+                Text(title, card.title, headingSize, Mint, Face.Bold, TextAnchor.MiddleLeft, true, 12);
                 // RulesPages already split the localized string with exactly
                 // this font, size and rectangle. Do not translate or shrink it.
                 Text(body, pages.parts[pages.at], Mathf.Max(larger, pages.size), Ivory,

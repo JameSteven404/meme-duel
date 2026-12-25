@@ -109,6 +109,13 @@ export function studioReviews(checkArt=false) {
     return rows;
 }
 
+/** Rows for the duplicate check. A card with no rule is put away: its name and picture stay taken. */
+export function identityRows(rows=studioReviews()) {
+    const ruled=new Set(readFileSync(join(root,'arena/data/effects.jsonl'),'utf8').trimEnd().split('\n').map(line=>JSON.parse(line).code));
+    return Object.entries(rows).map(([code,row])=>[code,ruled.has(code) || row.status==='held' ? row :
+        {...row,status:'held',heldHashes:[row.sha256,row.jpeg].filter(Boolean)}]);
+}
+
 function regenerate() {
     const previous=existsSync(file)?json(file):{};
     const lines=[...cards.keys()].sort().map(code=>{

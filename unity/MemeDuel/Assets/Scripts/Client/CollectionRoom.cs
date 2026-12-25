@@ -29,7 +29,7 @@ namespace MemeDuel
         static readonly string[] Tabs = { "Tất cả", Clans.Still, Clans.Moving, "Phép", "Bẫy", "Bộ phụ", "Trong bộ" };
         static readonly string[] Orders = { "Ưu tiên bộ", "Tên A–Z", "Theo mã", "Công cao", "Cấp cao" };
         static readonly string[] Types = {
-            "Tất cả", "Quái thường", "Hiệu ứng", "Tuner", "Pendulum", "Nghi lễ",
+            "Tất cả", "Quái thường", "Hiệu ứng", "Tuner", "Nghi lễ",
             "Dung hợp", "Đồng bộ", "Xyz", "Link", "Phép nhanh", "Phép trang bị",
             "Phép sân", "Liên tục", "Bẫy phản công", "Phép thường", "Bẫy thường"
         };
@@ -114,6 +114,8 @@ namespace MemeDuel
                     exact[key] = exact[key.Replace(" cua ", " ")] = "@id:" + codes[i];
                 }
                 if (c.former != null) exact[Fold(c.former)] = "@id:" + codes[i];
+                // A card put away offers no filter of its own.
+                if (c.original.held) continue;
                 groups.Add(c.theme);
                 jobs.Add(c.role);
             }
@@ -157,22 +159,22 @@ namespace MemeDuel
             Entry c = db.cards[id];
             var source = db.Evidence(id);
             return index[id] = names[id] + " " + codes[id] + " " + FoldRule(string.Join(" ",
-                c.original.code, c.former, source.meme, source.alias, c.family_name, c.GroupNames, c.theme, c.role, c.title, c.text, c.recipe, Shown(c.text), Shown(c.recipe),
+                c.original.code, c.former, source.meme, source.alias, c.family_name, c.GroupNames, c.theme, c.role, c.title, c.text, Shown(c.text),
                 Shown(c.title), Shown(c.role), Shown(c.theme), Shown(c.GroupNames), Shown(TypeLabel(c)), c.Kind, c.style, TypeLabel(c), c.tuner ? "tuner" : "", c.scale > 0 ? "pendulum con lắc" : ""));
         }
 
-        // The rule as the card shows it. "Biên" stays under its old word, or "biến" would find it.
+        // The rule as the card shows it.
         static string Shown(string rule)
         {
             string shown = SummonNames.Apply(0, rule, rule);
-            return shown == rule ? "" : shown.Replace("biên", "thang").Replace("Biên", "Thang");
+            return shown == rule ? "" : shown;
         }
 
         string TranslatedRule(int id)
         {
             if (localRules[id] != null) return localRules[id];
             Entry c = db.cards[id];
-            return localRules[id] = FoldRule(string.Join(" ", DuelLanguage.Exact(c.text), DuelLanguage.Exact(c.recipe),
+            return localRules[id] = FoldRule(string.Join(" ", DuelLanguage.Exact(c.text),
                 DuelLanguage.Exact(c.title), DuelLanguage.Exact(c.theme), DuelLanguage.Exact(c.role)));
         }
 
@@ -262,19 +264,18 @@ namespace MemeDuel
                 case 1: return c.kind == "monster" && c.style == "normal";
                 case 2: return c.style == "effect";
                 case 3: return c.tuner;
-                case 4: return c.scale > 0;
-                case 5: return c.style == "ritual";
-                case 6: return c.style == "fusion";
-                case 7: return c.style == "synchro";
-                case 8: return c.style == "xyz";
-                case 9: return c.style == "link";
-                case 10: return c.style == "quickplay";
-                case 11: return c.style == "equip";
-                case 12: return c.style == "field";
-                case 13: return c.style == "continuous";
-                case 14: return c.style == "counter";
-                case 15: return c.style == "normal" && c.kind == "spell";
-                case 16: return c.style == "normal" && c.kind == "trap";
+                case 4: return c.style == "ritual";
+                case 5: return c.style == "fusion";
+                case 6: return c.style == "synchro";
+                case 7: return c.style == "xyz";
+                case 8: return c.style == "link";
+                case 9: return c.style == "quickplay";
+                case 10: return c.style == "equip";
+                case 11: return c.style == "field";
+                case 12: return c.style == "continuous";
+                case 13: return c.style == "counter";
+                case 14: return c.style == "normal" && c.kind == "spell";
+                case 15: return c.style == "normal" && c.kind == "trap";
                 default: return true;
             }
         }
@@ -425,13 +426,9 @@ namespace MemeDuel
         {
             if (phrase.Length==0) return Array.Empty<string>();
             if (phrase=="ke nhay mua" || phrase=="vu cong nguoi brazil" || phrase=="phong an" || phrase=="pha dao") return new[] { "@seal" };
-            // "Thắng" is a name. "Thang" alone is the scale filter.
+            // "Thắng" is a name. Without the accent, "thang" also finds "thằng" and "tháng".
             if (phrase=="thang" && query.Trim().Normalize().ToLowerInvariant()=="thắng")
                 return new[] { "@thangName" };
-            // "Biến" is an ordinary word. "Biên", or "biên" before a number, is the scale filter.
-            if (Regex.IsMatch(phrase, @"\bbien\b") && query.Normalize().ToLowerInvariant().Contains("biên") &&
-                (Regex.IsMatch(phrase, @"^bien( \d+)?$") || !Array.Exists(names, name => name.Contains(phrase))))
-                phrase = Regex.Replace(phrase, @"\bbien\b", "thang");
             string compact = phrase.Replace(" ", "");
             if (Array.IndexOf(codes,compact)>=0) return new[] { "@id:" + compact };
             if (exact.TryGetValue(phrase, out var field)) return new[] { field };
@@ -460,11 +457,9 @@ namespace MemeDuel
                 case "@gif": return Clans.Name(c) == Clans.Moving;
                 case "@still": return Clans.Name(c) == Clans.Still;
                 case "@tuner": return c.tuner;
-                case "@pendulum": return c.scale>0 && (number<0||number==c.scale);
                 case "@seal": return db.Evidence(id).SealPiece;
                 case "@monster": case "@spell": case "@trap": return token.Substring(1)==c.kind;
                 case "@speed": return number<0 || c.speed==number;
-                case "@scale": return c.scale>0 && (number<0||c.scale==number);
                 case "@level": return c.kind=="monster" && c.style!="xyz" && c.style!="link" && (number<0||c.level==number);
                 case "@rank": return c.style=="xyz" && (number<0||c.level==number);
                 case "@atk": return c.kind=="monster" && (number<0?RuleText(id).Contains("cong"):c.atk==number);
@@ -1657,40 +1652,41 @@ namespace MemeDuel
 
         void Filters()
         {
-            Rect panel = R(224, 80, 1152, 744);
+            Rect panel = R(48, 80, 1504, 744);
             Framed(panel);
-            Text(R(264, 84, 160, 64), "BỘ LỌC", 26, Ivory, Face.Bold);
-            ArtFilters(R(440, 96, 560, 40));
-            Right(R(1008, 96, 264, 40), "Chọn một mục ở mỗi nhóm", 16, Pale, Face.Plain);
-            float y = OptionsGrid(170, "Chủ đề", themes, ref theme, 5);
-            y = OptionsGrid(y, "Vai trò trong bộ", roles, ref role, 5);
-            OptionsGrid(y, "Loại lá", Types, ref type, 6);
-            if (Button(R(264, 752, 200, 48), "Bỏ tất cả"))
+            Text(R(88, 84, 160, 64), "BỘ LỌC", 26, Ivory, Face.Bold);
+            ArtFilters(R(264, 96, 736, 40));
+            Right(R(1008, 96, 440, 40), "Chọn một mục ở mỗi nhóm", 16, Pale, Face.Plain);
+            float y = OptionsGrid(156, "Chủ đề", themes, ref theme);
+            y = OptionsGrid(y, "Vai trò trong bộ", roles, ref role);
+            OptionsGrid(y, "Loại lá", Types, ref type);
+            if (Button(R(88, 752, 200, 48), "Bỏ tất cả"))
             {
                 ResetFilters();
                 Filter();
             }
-            Mid(R(480, 752, 544, 48), results.Count == 0 ? "Thử bỏ bớt điều kiện đang chọn" :
+            Mid(R(304, 752, 896, 48), results.Count == 0 ? "Thử bỏ bớt điều kiện đang chọn" :
                 "Kết hợp với ô tìm kiếm và thẻ đang mở", 16, Pale, Face.Plain, 12);
-            if (Button(R(1040, 752, 296, 48), "Xem " + results.Count + " lá", Mint, true, 18, true)) Escape();
-            CloseButton(panel, 1336);
+            if (Button(R(1216, 752, 296, 48), "Xem " + results.Count + " lá", Mint, true, 18, true)) Escape();
+            CloseButton(panel, 1512);
         }
 
-        float OptionsGrid(float y, string heading, string[] labels, ref int chosen, int cols)
+        float OptionsGrid(float y, string heading, string[] labels, ref int chosen)
         {
-            Text(R(264, y, 856, 32), heading, 20, Ivory, Face.Bold);
-            y += 40;
-            float pitch = 1080f / cols;
+            Text(R(88, y, 1424, 32), heading, 20, Ivory, Face.Bold);
+            y += 36;
+            const int cols = 8;
+            const float pitch = 1432f / cols;
             for (int i = 0; i < labels.Length; i++)
             {
-                Rect cell = R(264 + i % cols * pitch, y + i / cols * 48, pitch - 8, 40);
+                Rect cell = R(88 + i % cols * pitch, y + i / cols * 48, pitch - 8, 40);
                 if (Tab(cell, labels[i], chosen == i))
                 {
                     chosen = chosen == i ? 0 : i;
                     Filter();
                 }
             }
-            return y + ((labels.Length + cols - 1) / cols) * 48 + 24;
+            return y + ((labels.Length + cols - 1) / cols) * 48 + 16;
         }
 
 

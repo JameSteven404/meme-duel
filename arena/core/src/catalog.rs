@@ -327,6 +327,9 @@ impl Catalog {
         };
         let prints = new.rules.rows.iter().map(|r| known(&r.code));
         let prints = prints.collect::<Result<Vec<Id>, _>>()?;
+        for (row, &at) in new.rules.rows.iter().zip(&prints) {
+            cards[at].original.name.clone_from(&row.name);
+        }
         let stable = |codes: &[String]| {
             let ids = codes.iter().map(|c| Ok(cards[known(c)?].id.clone()));
             ids.collect::<Result<Vec<_>, String>>()

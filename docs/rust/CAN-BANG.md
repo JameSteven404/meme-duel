@@ -122,6 +122,8 @@ Năm mã có dưới 50 lần được chọn trong tập kiểm là CKG-E2 (9),
 
 ## Chạy lại
 
+> Các lệnh dưới đây chỉ chạy đúng trên commit `7735cbfc` trở về trước. Từ bước 29, Lab đo bằng luật mới và ghi cột khác; `balance.mjs` sẽ bị xoá ở bước 30.
+
 Đoạn PowerShell này tạo thư mục mới trong `arena/out` để giữ riêng kết quả từng lần, sau đó [đối chiếu với dữ liệu hiện tại](../../scripts/arena/balance.mjs). Để xem lại kết quả cũ cần dùng đúng dữ liệu tương ứng với phiên bản đó.
 
 ```powershell

@@ -64,9 +64,7 @@ namespace MemeDuel
                 Text(R(46,725,left-7,50),title,25,cream,Face.Smash,TextAnchor.MiddleLeft,false,14,true);
                 Text(R(47+left,725,634-left,50),type.ToUpperInvariant(),18,band,Face.Bold,TextAnchor.MiddleRight,false,11,true);
                 Border(R(34,785,658,178),C(0xf0e4c8,opacity),C(0xa9824a,opacity),0,1.5f);
-                bool recipe=!string.IsNullOrWhiteSpace(e.recipe);
-                Text(R(50,793,626,recipe?106:161),DuelLanguage.Exact(e.text),25,ink,Face.Plain,TextAnchor.UpperLeft,true,12,true);
-                if(recipe)Text(R(50,903,626,57),DuelLanguage.Exact(e.recipe),17,C(0x5d452b,opacity),Face.Bold,TextAnchor.UpperLeft,true,11,true);
+                Text(R(50,793,626,161),DuelLanguage.Exact(e.text),25,ink,Face.Plain,TextAnchor.UpperLeft,true,12,true);
                 if(e.kind!="monster"){
                     Box(R(456,984,229,45),strip);
                     Text(R(457,980,225,51),e.Net.ToUpperInvariant(),

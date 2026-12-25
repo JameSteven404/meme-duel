@@ -10,15 +10,6 @@ struct Vi<'a> {
 pub fn card_text(r: &Row, rows: &[Row]) -> String {
     let vi = Vi { rows, this: r };
     let mut out = vec![];
-    if !r.needs.is_empty() {
-        out.push(
-            r.needs
-                .iter()
-                .map(|p| vi.part(p))
-                .collect::<Vec<_>>()
-                .join(" + "),
-        )
-    }
     if r.summon_once {
         out.push(format!(
             "mỗi lượt chỉ gọi đặc biệt 1 lá {}",
@@ -44,10 +35,13 @@ pub fn card_text(r: &Row, rows: &[Row]) -> String {
         }
         out.extend(lines)
     }
-    out.iter()
-        .map(|s| capital(s) + ".")
-        .collect::<Vec<_>>()
-        .join(" ")
+    // Nguyên liệu đứng riêng dòng đầu, như trên lá thật.
+    let needs: Vec<_> = r.needs.iter().map(|p| vi.part(p)).collect();
+    match (needs.is_empty(), out.is_empty()) {
+        (true, _) => line(&out),
+        (_, true) => needs.join(" + "),
+        _ => needs.join(" + ") + "\n" + &line(&out),
+    }
 }
 
 fn line(s: &[String]) -> String {
@@ -59,7 +53,8 @@ fn line(s: &[String]) -> String {
 /// Lời của riêng một hiệu ứng, cho nút kích hoạt.
 pub fn effect_text(rows: &[Row], print: Print, k: usize) -> String {
     let this = &rows[print as usize];
-    line(&Vi { rows, this }.effect(&this.fx[k]))
+    // Bản sao đứng ngoài nhóm: nút chỉ hiện một hiệu ứng nên nói giới hạn của riêng nó.
+    line(&Vi { rows, this }.effect(&this.fx[k].clone()))
 }
 /// Điều một lá đang chịu, để hiện ở bảng trạng thái sân.
 pub(super) fn give_text(rows: &[Row], print: Print, g: &Give) -> String {
@@ -276,7 +271,9 @@ impl Vi<'_> {
         let may = if optional { "bạn có thể " } else { "" };
         let mut out = vec![format!("{mark}{lead}{may}{}", steps.join("; "))];
         let me = self.name(&self.this.code);
+        let (group, last) = self.shared(e);
         match e.limit {
+            _ if group > 1 => {}
             Some(Limit::Use(n)) => {
                 out.push(format!("chỉ dùng hiệu ứng này của {me} {n} lần mỗi lượt"))
             }
@@ -286,8 +283,16 @@ impl Vi<'_> {
             }
             Some(Limit::Copy(_) | Limit::FaceUp(_)) | None => {}
         }
-        if let Some(k) = e.share {
-            out.push(format!("dùng chung lượt với hiệu ứng {}", k + 1))
+        if group > 1 && last {
+            let by_name = matches!(e.limit, Some(Limit::Use(_) | Limit::Activate(_)));
+            let whose = if by_name {
+                format!(" của {me}")
+            } else {
+                String::new()
+            };
+            out.push(format!(
+                "mỗi lượt chỉ dùng 1 trong {group} hiệu ứng trên{whose}"
+            ))
         }
         if e.no_reply {
             out.push("đối thủ không được đáp lại".into())
@@ -298,6 +303,16 @@ impl Vi<'_> {
             None => {}
         }
         out
+    }
+    /// Cỡ nhóm hiệu ứng dùng chung giới hạn với `e`, và `e` có đứng cuối nhóm không.
+    fn shared(&self, e: &Effect) -> (usize, bool) {
+        let fx = &self.this.fx;
+        let Some(at) = fx.iter().position(|f| std::ptr::eq(f, e)) else {
+            return (1, true);
+        };
+        let key = |i: usize| fx[i].share.map_or(i, usize::from);
+        let all: Vec<_> = (0..fx.len()).filter(|&i| key(i) == key(at)).collect();
+        (all.len(), all.last() == Some(&at))
     }
     fn list(&self, ops: &[Op]) -> String {
         let e = none();

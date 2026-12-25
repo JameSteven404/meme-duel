@@ -13,22 +13,23 @@ const browser=await chromium.launch({executablePath,headless:true});
 const errors=[];
 const config=name=>JSON.parse(readFileSync(join(root,'arena','data',name+'.json'),'utf8'));
 const spec=config('illustrations'),motion=config('portraits'),requests=config('art-inbox').rows;
-const available=config('source').cards.filter(c=>!c.held);
+const ruled=new Set(readFileSync(join(root,'arena/data/effects.jsonl'),'utf8').trimEnd().split('\n').map(l=>JSON.parse(l).code));
+const available=config('source').cards.filter(c=>!c.held&&ruled.has(c.code));
 const active=available.filter(c=>spec[c.code]?.mode!=='pending');
-const pending=requests.filter(r=>r.category==='missing');
-assert.equal(available.length,929);
+const pending=requests.filter(r=>r.category==='missing'&&ruled.has(r.code));
+assert.equal(available.length,881);
 assert.equal(active.length+pending.length,available.length);
 for(const c of pending)assert.equal(spec[c.code]?.mode,'pending',c.code);
 const queryCounts={
-    'Kẻ Nhảy Múa':6,'ke nhay mua':6,'Vũ Công Người Brazil':6,'tay trai ke nhay mua':1,
-    ...Object.fromEntries(Object.values(config("print-aliases")).map(alias=>[alias,1])),
-    'Ricardo Milos':7,'Confused Nick Young':1,'BR-12':0,'BR-13':0,'N4':0,'N22':0,'Tuner':28,'con lac':46,'con lắc':46,'đồng bộ':24,'Pendulum':46,'Phép liên tục':37,'bay lien tuc':9,
-    'Link 3':10,'Xyz 4':15,'Thang 4':5,'Thang':46,'Bộ phụ':96,'Quái Nghi lễ':4,'Nghi lễ':6,'Bẫy phản công':41,
-    'Meme GIF':185,'gif':185,'Meme tĩnh':326,'gif remix':4,'meme tĩnh remix':20,'Meme GIF • Group':15,'Remix':24,'Group 3':10,'Group x3':10,'Group x2':12,'biến':22,'giữa hai biên':38,'Bound 4':5,'Script':6,'Xếp chồng 4':15,'Biên 4':5,'Biên':46,'Spam':46,'DJ':28,'Quái Kịch bản':4,
-    'Net Speed 4G':162,'clapback spell':61,'final say trap':41,'Meme Group x2':12,'Đỉnh nóc':1,'Mèo Meme':49,'Phong Ấn':6,'Phá Đảo':6,'Tay Phải của Vũ Công Người Brazil':1,
-    'Gắt 2.300':9,'Diss 2300':9,'Lì 2000':37,'Độ hot 4':200,'Đỉnh 4':15,'dinh 4':15,'Mạng 4G':162,'Xưởng chế':96,'Bẫy chốt hạ':41,'Phép 24/7':37,'bẫy 24/7':9,'Phép rep ngay':61,'Phép phông nền':14,'Meme Remix':24,'gia đình':3,
-    'Công 2.300':9,'ATK 2,300':9,'Thắng':6,
-    'Tốc độ 2':162,'Đồng đội':127,'MM-01':1,'mm01':1,'Mèo “Hả?”':1,'chuỗi không tồn tại 99999':0,
+    'Kẻ Nhảy Múa':5,'ke nhay mua':5,'Vũ Công Người Brazil':5,'tay trai ke nhay mua':1,
+    ...Object.fromEntries(Object.entries(config("print-aliases")).map(([code,alias])=>[alias,+ruled.has(code)])),
+    'Ricardo Milos':6,'Confused Nick Young':1,'BR-12':0,'BR-13':0,'N4':0,'N22':0,'Tuner':27,'con lac':5,'con lắc':5,'đồng bộ':24,'Pendulum':0,'Phép liên tục':50,'bay lien tuc':23,
+    'Link 3':10,'Xyz 4':15,'Thang 4':3,'Thang':15,'Bộ phụ':96,'Quái Nghi lễ':4,'Nghi lễ':6,'Bẫy phản công':28,
+    'Meme GIF':165,'gif':165,'Meme tĩnh':303,'gif remix':4,'meme tĩnh remix':20,'Meme GIF • Group':15,'Remix':24,'Group 3':10,'Group x3':10,'Group x2':12,'biến':5,'giữa hai biên':0,'Bound 4':0,'Script':6,'Xếp chồng 4':15,'Biên 4':1,'Biên':5,'Spam':0,'DJ':27,'Quái Kịch bản':4,
+    'Net Speed 4G':207,'clapback spell':105,'final say trap':28,'Meme Group x2':12,'Đỉnh nóc':1,'Mèo Meme':42,'Phong Ấn':5,'Phá Đảo':5,'Tay Phải của Vũ Công Người Brazil':1,
+    'Gắt 2.300':8,'Diss 2300':8,'Lì 2000':35,'Độ hot 4':177,'Đỉnh 4':15,'dinh 4':15,'Mạng 4G':207,'Xưởng chế':96,'Bẫy chốt hạ':28,'Phép 24/7':50,'bẫy 24/7':23,'Phép rep ngay':105,'Phép phông nền':13,'Meme Remix':24,'gia đình':1,
+    'Công 2.300':8,'ATK 2,300':8,'Thắng':5,
+    'Tốc độ 2':207,'Đồng đội':207,'MM-01':1,'mm01':1,'Mèo “Hả?”':1,'chuỗi không tồn tại 99999':0,
 };
 try{
     const ctx=await browser.newContext({viewport:{width:1512,height:936},reducedMotion:'reduce',offline:true});
@@ -68,15 +69,19 @@ try{
         return bad;
     },exported);
     assert.deepEqual(faults,[]);
+    // Gom mọi con số lệch rồi báo một lần.
+    const off=[];
     for(const [term,total] of Object.entries(queryCounts)){
         await page.fill('#search',term);
-        assert.equal(await count(),total,term);
+        const found=await count();
+        if(found!==total)off.push(term+' '+found+'/'+total);
         if(['Kẻ Nhảy Múa','Vũ Công Người Brazil'].includes(term))
             assert.deepEqual(await page.locator('button.tile').evaluateAll(els=>els.map(e=>e.getAttribute('aria-label').split(' ')[0])),
-                ['X1','X2','X3','X4','X5','X6']);
+                ['X1','X2','X3','X4','X5']);
     }
+    assert.deepEqual(off,[]);
     await clicked('#clear');
-    await page.selectOption('#art','motion');assert.equal(await count(),Object.keys(motion).length);
+    await page.selectOption('#art','motion');assert.equal(await count(),available.filter(c=>motion[c.code]).length);
     await page.selectOption('#art','wide');assert.equal(await count(),active.filter(c=>['extend','expanded'].includes(spec[c.code]?.mode)).length);
     await page.selectOption('#art','pending');assert.equal(await count(),pending.length);
     await clicked('#reset');
@@ -86,7 +91,7 @@ try{
     await page.keyboard.press('ArrowRight');
     assert.match(await page.locator('#text').textContent(),/Q18/);
     await page.keyboard.press('ArrowLeft');
-    await clicked('#group');assert.equal(await count(),98);
+    await clicked('#group');assert.equal(await count(),46);
     assert.ok(!await page.locator('[aria-label^="MM-01 "]').count());
     await clicked('#drop');
     assert.equal(await count(),available.length);
@@ -94,7 +99,7 @@ try{
     assert.match(await page.locator('#position').textContent(),/^2 /);
     await clicked('#back');
     await page.selectOption('#preset','meo');
-    await clicked('#deck button[data-code="MM-01"]');
+    await clicked('#deck button[data-code="CE1-MM1"]');
     assert.ok(await page.locator('#dialog').isVisible());
     await page.keyboard.press('Escape');
     await clicked('#reset');
@@ -113,7 +118,7 @@ try{
     assert.ok(await page.locator('#shelf button[aria-label^=X1]').count());
     await clicked('#reset');
     await page.selectOption('#art','matched');
-    assert.equal(await count(),Object.values(config('meme-review')).filter(r=>r.status==='confirmed'&&r.art==='match').length);
+    assert.equal(await count(),available.filter(({code})=>{const r=config('meme-review')[code];return r.status==='confirmed'&&r.art==='match';}).length);
     await clicked('#reset');
     await page.fill('#search','AE01');
     await clicked('#shelf button');await clicked('#group');
@@ -155,7 +160,7 @@ try{
                 const clip = page.locator('details#x1');
                 await clip.locator('summary').click();
                 const instructions=await clip.innerText();
-                for(const term of ['Clip X1 của bạn','Áp dụng và xem','Chỉ dùng sáu lá','Giảm chuyển động'])assert.ok(instructions.includes(term));
+                for(const term of ['Clip X1 của bạn','Áp dụng và xem','Chỉ dùng năm lá','Giảm chuyển động'])assert.ok(instructions.includes(term));
                 await check('x1-'+w);
             }
             if(file==='Can-bo-sung-anh'||file==='Nguon-anh'){
@@ -170,7 +175,7 @@ try{
             }
         }
         if(!page.url().endsWith('/Doi-chieu-meme.html'))await visit('Doi-chieu-meme.html');
-        assert.equal(await count(),available.length+4);
+        assert.equal(await count(),config('source').cards.length);
         const refs=await page.locator('#refs a').evaluateAll(items=>items.map(a=>a.href));
         assert.ok(refs.some(l=>l.endsWith('zIGbnt-3HIg&t=22s')));
         assert.ok(refs.some(l=>l.endsWith('pyo1KyCpa0Y&t=301s')));
@@ -180,7 +185,7 @@ try{
         const printedCodes=()=>page.locator('#result button').evaluateAll(els=>els.map(e=>e.dataset.code));
         for (const old of ['Kẻ Nhảy Múa','ke nhay mua','Vũ Công Người Brazil']) {
             await page.fill('#find',old);
-            assert.deepEqual(await printedCodes(),['X1','X2','X3','X4','X5','X6']);
+            assert.deepEqual(await printedCodes(),['X1','X2','X3','X4','X5']);
         }
         for (const [code, title] of Object.entries(config('print-aliases'))) {
             await page.fill('#find',title);
@@ -189,11 +194,11 @@ try{
         await page.fill('#find','chan trai ke nhay mua');
         assert.deepEqual(await printedCodes(),['X5']);
         await page.fill('#find','Ricardo Milos');
-        // US18 uses the same meme. Only the six printed X codes complete the seal.
+        // US18 uses the same meme. Only the five printed X codes complete the seal.
         assert.deepEqual(await page.locator('#result button').evaluateAll(els=>els.map(e=>e.dataset.code)),
-          ['X1','X2','X3','X4','X5','X6','US18']);
-        await clicked('#result [data-code=X6]');
-        assert.match(await page.locator('#title').textContent(),/Lắc Hông/);
+          ['X1','X2','X3','X4','X5','US18','X6']);
+        await clicked('#result [data-code=X5]');
+        assert.match(await page.locator('#title').textContent(),/Đá Chân Trái/);
         await clicked('#seals button');
         await page.fill('#find','001');
         assert.equal(await count(),1);

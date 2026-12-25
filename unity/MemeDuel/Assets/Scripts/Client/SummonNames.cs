@@ -24,7 +24,7 @@ namespace MemeDuel
         public const string Search="quickplay|phép rep ngay|clapback spell\nfield|phép phông nền|phông nền|backdrop spell\nequip|phép đạo cụ|đạo cụ|prop spell\n"+
             "counter|bẫy chốt hạ|chốt hạ|final say trap\ncontinuous|24/7\nextra|xưởng chế|workshop\nmonster|meme\nspeed|mạng|net speed\n"+
             "level|độ hot|hype\nrank|đỉnh|peak\natk|gắt|diss\ndef|lì|guts\n"+
-            "fusion|cắt ghép|montage\nsynchro|remix\nxyz|xếp chồng|pile-up\nritual|kịch bản|script\nlink|lập group|group\npendulum|spam\ntuner|dj\nscale|bound";
+            "fusion|cắt ghép|montage\nsynchro|remix\nxyz|xếp chồng|pile-up\nritual|kịch bản|script\nlink|lập group|group\ntuner|dj";
 
         // Lesson lines that only say "summon" in Vietnamese but name the type in the other languages.
         const string lesson="^(?:Kết lượt với hai bẫy|Gọi Boy and Girl Texting|Cộng đủ cấp vẫn|Dùng Tiến Hoá gọi|Đúng\\. Tư thế thủ vẫn|Quái úp không dùng|"+
@@ -44,7 +44,7 @@ quái đang thủ ở giữa|meme giữa sân đang ở thế lì
 Hạ công(?= quái)|Hạ Gắt của
 hạ 500 công(?= quái)|hạ 500 Gắt của
 giảm 500 công địch|giảm 500 Gắt của địch
-Sáu mảnh ghép đang|Sáu phần đang
+Năm mảnh ghép đang|Năm phần đang
 Gọi một mảnh để tìm thêm mảnh Phong Ấn|Gọi một phần Phá Đảo để tìm phần khác
 tìm thêm mảnh|tìm thêm một phần
 là vật hiến cho|nhường chỗ cho
