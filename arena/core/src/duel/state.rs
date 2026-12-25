@@ -919,6 +919,13 @@ impl State {
     pub(super) fn shed(&mut self, o: Obj) {
         self.mods.retain(|m| m.to != o);
         self.counters.retain(|c| c.0 != o);
+        // Việc hẹn "tới End Phase" trên nó cũng hết (POS-8, POS-11).
+        for d in &mut self.due {
+            let Cx { it, targets, .. } = &mut d.cx;
+            for v in targets.iter_mut().chain([it]) {
+                v.retain(|x| *x != o);
+            }
+        }
     }
     pub(super) fn shuffle(&mut self, seat: Seat) {
         self.rng.shuffle(&mut self.p[seat as usize].deck);

@@ -325,7 +325,11 @@ impl State {
         self.split();
         let came = self.c(u).zone;
         let proper = !matches!(how, How::Normal | How::Tribute | How::Flip);
-        if how != How::Flip {
+        if how == How::Flip {
+            // Nó bị vô hiệu với tư cách quái ngửa trên sân (NEG-11).
+            let c = self.m(u);
+            (c.up, c.guard) = (true, false);
+        } else {
             self.mv(u, Zone::Void, 0, Why::Rule);
         }
         self.summon = Some(Try {

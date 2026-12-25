@@ -186,7 +186,9 @@ impl State {
     pub(super) fn select(&mut self, cx: &Cx, s: &Sel, op: &Op, cost: bool) -> Go<Vec<Obj>> {
         let Sel::Pick(p) = s else {
             let mut v = self.named(s, cx, true);
-            v.retain(|o| self.here(*o));
+            // Quái đã định bị phá bởi chiến đấu thì không về tay hay bộ bài được nữa (DMG-10).
+            let back = matches!(op, Op::ToHand(_) | Op::ToDeck(_));
+            v.retain(|o| self.here(*o) && !(back && self.c(o.uid).marked.is_some()));
             if matches!(s, Sel::All(_)) {
                 v.retain(|o| {
                     self.apt(
@@ -430,6 +432,10 @@ impl State {
                 let v = self.select(cx, s, op, cost)?;
                 cx.it.clear();
                 for o in v {
+                    // Token rời sân là mất hẳn (TOK-2).
+                    if self.row(o.uid).ty == Type::Token {
+                        continue;
+                    }
                     let c = *self.c(o.uid);
                     let Some(slot) = self.gaps(c.owner, Zone::Monster).first().copied() else {
                         continue;
@@ -639,6 +645,8 @@ impl State {
                 if self.stage.phase() != PhaseIs::Battle {
                     return Ok(false);
                 }
+                // Quái đã thua trận vẫn xuống Mộ, không nằm lại chờ trận sau.
+                self.bury();
                 self.fight = None;
                 self.stage = Stage::BattleEnd;
             }

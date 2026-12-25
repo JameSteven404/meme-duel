@@ -176,3 +176,106 @@ fn a_draw_that_may_happen_can_be_answered() {
     d.use_(m);
     assert!(d.who() == 1 && d.may_use(ash), "{:?}", d.ask);
 }
+
+// ---- Lỗi của lõi mà chưa lá thật nào chạm tới ----
+const LATENT: &str = r#"{"code":"A12MUST","name":"A12MUST","type":"effect","theme":"T","level":2,"atk":300,"def":2000,"fx":[{"kind":"flip","must":true,"do":[{"gain":900}]}]}
+{"code":"A3LATE","name":"A3LATE","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"trigger","from":["hand"],"on":{"destroyed":{"of":{"side":"mine","class":"monster"},"why":["battle"]}},"do":[{"summon":{"what":"this"}}]}]}
+{"code":"A9HOLD","name":"A9HOLD","type":"quick","theme":"T","fx":[{"kind":"activate","do":[{"control":{"what":{"pick":{"of":{"side":"theirs","face":"up"}}},"until":"turn_end"}}]}]}
+{"code":"A11FADE","name":"A11FADE","type":"effect","theme":"T","level":4,"atk":1900,"def":1000,"fx":[{"kind":"trigger","must":true,"on":{"fight":["after",{"this":true}]},"do":["end_battle"]}]}
+{"code":"A12HALT","name":"A12HALT","type":"trap","theme":"T","fx":[{"kind":"activate","on":{"fight":["before",{"of":{"side":"theirs"}}]},"when":true,"do":["end_battle"]}]}"#;
+
+#[test]
+fn a_deck_keeps_each_cards_own_limit() {
+    let pool = pool();
+    let c = crate::catalog()
+        .cards
+        .iter()
+        .find(|c| c.limit == 1 && !c.held && !c.extra && pool.rules.find(&c.code).is_some());
+    let code = &c.expect("danh mục có lá chỉ được 1 bản").code;
+    let with = |n| {
+        let mut d = pool.decks[0].clone();
+        d.main.retain(|x| x != code);
+        d.main.extend(vec![code.clone(); n]);
+        pool.deck(&d).is_ok()
+    };
+    assert_eq!((with(1), with(2)), (true, false), "{code}");
+}
+#[test]
+fn a_token_banished_for_a_moment_is_gone() {
+    let mut s = bench(made(""), "V6", 3, 0);
+    let (_t, b) = (s.unit(0, "TOKEN"), s.hand(0, "BLINK"));
+    let mut d = s.duel();
+    d.use_(b).calm();
+    assert_eq!(d.live.units(0).count(), 0);
+}
+#[test]
+fn ending_the_battle_phase_still_buries_the_loser() {
+    let mut s = bench(made(LATENT), "V6", 3, 0);
+    let (a, v) = (s.unit(0, "A11FADE"), s.unit(1, "V4"));
+    let mut d = s.duel();
+    d.hit(a, Some(v)).calm();
+    assert_eq!((d.lp(1), d.zone(v)), (7600, Zone::Grave));
+}
+#[test]
+fn a_flip_effect_does_not_wait_for_another_battle() {
+    let mut s = bench(made(LATENT), "V6", 3, 0);
+    let (a, f) = (s.unit(0, "V4"), s.wall(1, "A12MUST", false));
+    let h = s.set(1, "A12HALT");
+    let mut d = s.duel();
+    d.hit(a, Some(f));
+    while !d.may_use(h) {
+        d.pass();
+    }
+    d.use_(h).calm();
+    assert!(d.live.held.is_empty());
+}
+#[test]
+fn a_declined_hand_trigger_is_gone_with_its_step() {
+    let mut s = bench(made(LATENT), "V6", 3, 0);
+    let (a, v) = (s.unit(0, "V6"), s.unit(1, "V3"));
+    s.unit(0, "V4");
+    s.hand(1, "A3LATE");
+    s.set(1, "TD1");
+    let mut d = s.duel();
+    d.hit(a, Some(v));
+    while d.live.stage != Stage::DmgEnd {
+        d.pass();
+    }
+    while d.live.stage.damage() {
+        d.pass();
+    }
+    assert_eq!(
+        (d.live.stage, d.who(), d.idle()),
+        (Stage::BattleStep, 0, true)
+    );
+}
+/// P0 mượn quái của P1, P1 lấy lại, rồi cả hai lần mượn đều hết: nó ở với chủ.
+#[test]
+fn a_monster_taken_back_stays_with_its_owner() {
+    let mut s = bench(made(LATENT), "V6", 3, 0);
+    let (v, t, h) = (s.unit(1, "V4"), s.hand(0, "TAKE"), s.set(1, "A9HOLD"));
+    let mut d = s.duel();
+    d.use_(t);
+    if d.q().ask == Ask::Target {
+        d.take(v);
+    }
+    while !(d.live.c(v).ctrl == 0 && d.may_use(h)) {
+        d.pass();
+    }
+    d.use_(h).calm();
+    d.turn();
+    assert_eq!(
+        (d.live.turn, d.zone(v), d.live.c(v).ctrl),
+        (4, Zone::Monster, 1)
+    );
+}
+#[test]
+fn a_flip_summon_is_negated_face_up() {
+    let mut s = bench(made(""), "V6", 3, 0);
+    let (v, n) = (s.wall(0, "V4", false), s.set(1, "SOLEMN"));
+    let mut d = s.duel();
+    d.go(Act::Flip, v);
+    assert!(d.may_use(n) && d.live.c(v).up);
+    d.use_(n).calm();
+    assert_eq!(d.zone(v), Zone::Grave);
+}

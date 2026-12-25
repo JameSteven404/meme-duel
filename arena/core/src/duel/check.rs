@@ -369,6 +369,10 @@ fn unbuilt(r: &Row, e: &Effect, say: &mut impl FnMut(&str)) {
     let uses = |s: Sel| all.iter().flat_map(|o| o.sels()).any(|x| *x == s);
     let still = e.kind == Kind::Static;
 
+    if e.cost.iter().filter(|o| matches!(o, Op::Pay(_))).count() > 1 {
+        say("hai lần trả LP trong một phí: gộp thành một")
+    }
+
     // Con số
     let picks = |n: &&Num| matches!(n, Num::Among { among: s, .. } | Num::Atk { atk_of: s, .. } | Num::Def { def_of: s } if matches!(**s, Sel::Pick(_)));
     if all.iter().any(|o| o.nums().iter().any(picks)) {

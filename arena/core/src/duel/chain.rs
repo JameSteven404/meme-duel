@@ -31,6 +31,12 @@ fn acts(e: &Effect, run: &[Item]) -> Vec<Does> {
                 let other = acts(e, tails);
                 out.extend(acts(e, heads).into_iter().filter(|d| other.contains(d)));
             }
+            Op::Choose(all) => {
+                let each: Vec<_> = all.iter().map(|run| acts(e, run)).collect();
+                if let Some((first, rest)) = each.split_first() {
+                    out.extend(first.iter().filter(|d| rest.iter().all(|r| r.contains(d))));
+                }
+            }
             Op::ToHand(Sel::Pick(p)) if p.of.at.contains(&Zone::Deck) => out.push(Does::Search),
             Op::Summon { what, .. } => {
                 out.push(Does::Summon);
@@ -62,6 +68,15 @@ fn fits_damage(e: &Effect, ty: Type, stage: Stage) -> bool {
     match e.damage_step {
         Some(false) => return false,
         Some(true) if early => return true,
+        // Lá chờ sát thương hoặc chờ quái bị phá thì chỉ dùng được sau khi tính sát thương.
+        Some(true)
+            if matches!(
+                e.on,
+                Some(On::Damaged(..) | On::Destroyed(_) | On::BeatInBattle(_) | On::ToGrave(_))
+            ) =>
+        {
+            return true
+        }
         _ => {}
     }
     let changes = |g: &Give| {
@@ -466,7 +481,8 @@ impl State {
     pub(super) fn can(&self, seat: Seat, u: Uid, k: usize, trigger: Option<&Pending>) -> bool {
         let (c, row) = (self.c(u), self.row(u));
         let e = &row.fx[k];
-        if c.ctrl != seat || e.kind == Kind::Static {
+        // shortcut: chuỗi dừng ở 250 mắt vì số mắt ghi bằng u8, đổi kiểu nếu có lá cần chuỗi dài hơn.
+        if c.ctrl != seat || e.kind == Kind::Static || self.chain.len() >= 250 {
             return false;
         }
         let phase = trigger.is_none() && self.phase_ready(seat, u, k, e);
@@ -645,6 +661,8 @@ impl State {
         for o in &e.cost {
             self.exec(&mut cx, o)?;
         }
+        // Phí cũng có thể gom đủ bộ thắng (WIN-8).
+        self.check_win()?;
         cx.src = self.obj(u);
         let mut targets = [vec![], vec![]];
         // Hiệu ứng bắt buộc không có mục tiêu vẫn lên chuỗi, rồi không làm gì (TGT-3).
@@ -757,6 +775,7 @@ impl State {
                 Kind::Trigger => hand && e.from.contains(&Zone::Hand) && !self.fresh.is_empty(),
                 Kind::Activate => {
                     hand && r.ty == Type::Quick && seat == self.active
+                        || hand && e.from.contains(&Zone::Hand)
                         || set && (r.ty == Type::Quick || r.ty.class() == Class::Trap)
                 }
                 _ => false,
@@ -764,7 +783,9 @@ impl State {
             hidden
                 && (!matches!(self.win, Win::Negation(_))
                     || matches!(e.on, Some(On::Summoning(..))))
-                && (!self.stage.damage() || fits_damage(e, r.ty, self.stage))
+                && (!self.stage.damage()
+                    || e.kind == Kind::Trigger && e.damage_step != Some(false)
+                    || fits_damage(e, r.ty, self.stage))
         };
         (hand || set) && self.r.rows.iter().any(|r| r.fx.iter().any(|e| fits(r, e)))
     }
@@ -817,7 +838,9 @@ impl State {
                 self.held.extend(hold);
                 wait = rest;
             }
-            Stage::DmgAfter | Stage::DmgEnd => {
+            Stage::DmgStart | Stage::DmgCalc => {}
+            // Battle Phase bị kết thúc giữa chừng thì hiệu ứng FLIP cũng không đợi sang trận khác.
+            _ => {
                 let held = std::mem::take(&mut self.held);
                 wait.extend(
                     held.into_iter()
@@ -825,7 +848,6 @@ impl State {
                         .map(|p| Pending { batch: last, ..p }),
                 );
             }
-            _ => {}
         }
         self.pending = wait;
         if self.stage == Stage::BattleStep

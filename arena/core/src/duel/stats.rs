@@ -136,7 +136,8 @@ impl State {
         place
             && side(f.side, s.ctrl, me)
             && f.class.is_none_or(|k| k == class)
-            && (f.types.is_empty() || f.types.contains(&row.ty))
+            // Token là Quái thường (TOK-1).
+            && (f.types.is_empty() || f.types.contains(&row.ty) || row.ty == Type::Token && f.types.contains(&Type::Normal))
             && f.theme.as_ref().is_none_or(|t| *t == row.theme)
             && f.card.as_ref().is_none_or(|k| *k == row.code)
             && f.except.as_ref().is_none_or(|k| *k != row.code)
@@ -313,6 +314,8 @@ impl State {
     pub(super) fn working(&self, u: Uid) -> bool {
         let c = self.c(u);
         c.up && on_field(c.zone)
+            // Quái đang lật để gọi thì chưa gọi xong, chưa có hiệu lực (FLIP-5).
+            && self.summon.as_ref().is_none_or(|t| t.card.uid != u)
             && !self.chain.iter().any(|l| {
                 // Lượt kích hoạt bị vô hiệu thì lá này không bao giờ có hiệu lực (NEG-1).
                 (!l.done || l.no_act)

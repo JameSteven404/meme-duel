@@ -221,6 +221,9 @@ impl State {
             self.fight = None;
             self.expire(Until::DamageEnd);
         }
+        // Trigger trên tay mà chủ nó bỏ qua thì mất, không sang chặng sau (TRG-10).
+        let old = self.offered;
+        self.pending.retain(|p| p.batch > old);
         let to = self.after();
         if to.phase() != self.stage.phase() || self.stage == Stage::TurnEnd {
             self.phased.clear();
@@ -264,6 +267,8 @@ impl State {
                 // Lần bỏ bài thứ hai không kích gì (TURN-13).
                 self.trim()?;
                 self.raw.clear();
+                self.new.clear();
+                self.pending.clear();
                 self.expire(Until::TurnEnd);
                 self.pass_turn();
             }
@@ -361,20 +366,29 @@ impl State {
         let before = (self.mods.len(), self.loans.len());
         self.mods.retain(|m| !done(m.until, m.turn));
         self.bars.retain(|b| !done(b.until, b.turn));
-        let (back, keep): (Vec<_>, Vec<_>) = std::mem::take(&mut self.loans)
-            .into_iter()
-            .partition(|l| done(l.until, l.turn));
-        self.loans = keep;
+        // Lá bị mượn qua mượn lại: khoản mượn cũ hết thì khoản mới hơn nhận luôn chỗ phải trả.
+        let mut home: Vec<Loan> = vec![];
+        for mut l in std::mem::take(&mut self.loans) {
+            let old = home.iter().position(|h| h.card == l.card);
+            if done(l.until, l.turn) {
+                if old.is_none() {
+                    home.push(l);
+                }
+            } else {
+                if let Some(i) = old {
+                    l.back = home.remove(i).back;
+                }
+                self.loans.push(l);
+            }
+        }
         let changed = before != (self.mods.len(), self.loans.len());
-        if !back.is_empty() {
+        if !home.is_empty() {
             self.split();
         }
-        for l in back
-            .into_iter()
-            .rev()
-            .filter(|l| self.here(l.card))
-            .collect::<Vec<_>>()
-        {
+        for l in home.into_iter().rev() {
+            if !self.here(l.card) || self.c(l.card.uid).ctrl == l.back {
+                continue;
+            }
             // Trả về ô chính; hết chỗ thì bị phá (CTRL-1, CTRL-2).
             match self.gaps(l.back, Zone::Monster).first() {
                 Some(&slot) => self.hand_over(l.card.uid, l.back, slot),

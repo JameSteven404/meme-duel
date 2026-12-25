@@ -207,7 +207,7 @@ impl State {
         self.lp(lp, Why::ByBattle, from)
     }
     /// Quái thua trận rời sân ở nhịp cuối.
-    fn bury(&mut self) {
+    pub(super) fn bury(&mut self) {
         let dead: Vec<Uid> = self
             .everyone()
             .filter(|u| self.c(*u).marked.is_some())
