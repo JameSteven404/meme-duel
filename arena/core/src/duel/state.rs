@@ -293,6 +293,8 @@ pub struct Link {
     pub print: Print,
     pub effect: u8,
     pub from: Zone,
+    /// Chính lá phép, bẫy đang được kích hoạt, không phải hiệu ứng của lá đã ngửa sẵn (ST-16).
+    pub whole: bool,
     pub targets: [Vec<Obj>; 2],
     pub cause: Vec<Obj>,
     pub partner: Option<Obj>,

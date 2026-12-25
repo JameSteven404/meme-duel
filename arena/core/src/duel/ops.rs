@@ -22,11 +22,9 @@ impl State {
             return false;
         }
         let busy = || {
-            self.chain.iter().any(|l| {
-                l.src == self.obj(u)
-                    && !ty.stays()
-                    && self.row(u).fx[l.effect as usize].kind == Kind::Activate
-            })
+            self.chain
+                .iter()
+                .any(|l| l.src == self.obj(u) && !ty.stays() && l.whole)
         };
         match w.op {
             Op::ToHand(_) | Op::ToDeck(_) => {
@@ -401,15 +399,14 @@ impl State {
                     && cx.answered.is_some_and(|i| {
                         let l = &self.chain[i];
                         // Lá đã ngửa sẵn thì vẫn là lá trên sân.
-                        l.no_act && self.row(l.src.uid).fx[l.effect as usize].kind == Kind::Activate
+                        l.no_act && l.whole
                     });
                 let mut v = self.select(cx, s, op, cost)?;
                 if let Some(i) = cx.answered.filter(|_| *s == Sel::Answered) {
                     // Đã rời chỗ kích hoạt để trả phí thì không bị phá nữa (NEG-4).
                     let l = &self.chain[i];
-                    let whole = self.row(l.src.uid).fx[l.effect as usize].kind == Kind::Activate;
                     let stays = |z: Zone| {
-                        if whole {
+                        if l.whole {
                             on_field(z)
                         } else {
                             z == l.from && z != Zone::Grave
