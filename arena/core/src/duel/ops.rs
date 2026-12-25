@@ -116,7 +116,12 @@ impl State {
                 .all(f, seat, Some(cx.src.uid))
                 .into_iter()
                 .any(|u| free(&u) && self.apt(w, u)),
-            Sel::This => self.apt(w, cx.src.uid),
+            Sel::This => self.here(cx.src) && self.apt(w, cx.src.uid),
+            // Lúc kích hoạt chưa chọn mục tiêu. Lúc giải thì mục tiêu phải còn đó (TRG-22).
+            Sel::Target | Sel::Second if cx.why != Why::Cost => self
+                .named(s, cx, true)
+                .iter()
+                .any(|o| self.here(*o) && self.apt(w, o.uid)),
             _ => true,
         };
         match o {
@@ -626,7 +631,10 @@ impl State {
                 self.counters.retain(|c| c.2 > 0);
                 return Ok(!v.is_empty());
             }
-            Op::MoreSummon(n) => self.p[me as usize].normal += n,
+            Op::MoreSummon(n) => {
+                let left = &mut self.p[me as usize].normal;
+                *left = left.saturating_add(*n);
+            }
             Op::EndBattle => {
                 if self.stage.phase() != PhaseIs::Battle {
                     return Ok(false);

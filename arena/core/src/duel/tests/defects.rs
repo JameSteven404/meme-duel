@@ -43,3 +43,13 @@ fn a_boost_for_one_attack_ends_when_the_attack_is_negated() {
     }
     assert!(boosted > 0, "không lần nào đồng xu ngửa");
 }
+#[test]
+fn and_does_nothing_when_the_card_itself_is_gone() {
+    let mut s = bench(all(), "PT1", 3, 0);
+    let (m, kill) = (s.hand(0, "BR-12"), s.set(1, "CN3"));
+    let mut d = s.duel();
+    d.go(Act::Summon, m);
+    use_both(&mut d, m, kill, m);
+    assert_eq!((d.zone(m), d.zone(kill)), (Zone::Grave, Zone::Grave));
+    assert_eq!(d.lp(0), 8000);
+}
