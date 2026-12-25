@@ -124,6 +124,8 @@ fn bad_input_names_the_field() {
         (json!({"name":""}), "name"),
         (json!({"name":"<b>"}), "name"),
         (json!({"name":rows()[1].name.to_uppercase()}), "name"),
+        // Lá đang cất, không có dòng luật mới.
+        (json!({"name":"Aura Farming"}), "name"),
         (json!({"effect":"ZZZ"}), "effect"),
         (json!({"effect":"X1"}), "effect"),
         (json!({"fx":[]}), "request"),

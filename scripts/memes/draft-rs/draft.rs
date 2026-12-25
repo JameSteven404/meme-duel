@@ -2,6 +2,7 @@
 //! Dùng: draft <effects.jsonl> <memes.json> <bản nháp.jsonl> [--full]
 //! Mỗi dòng nháp: {"meme": id, "same_as": mã lá cũ, "others": [mã], "note": ..} hoặc {"meme": id, "joke": .., "row": {Row}}.
 //! stdout: mỗi meme một dòng, các cột cách nhau bằng tab. stderr: lỗi của lá nháp. Mã thoát 1 khi có lỗi.
+use meme_duel_core::catalog;
 use meme_duel_core::duel::{card_text, check, Row, Type};
 use serde_json::Value;
 use std::{env, fs, process};
@@ -66,6 +67,13 @@ fn main() {
                 }
                 if m["moving"] == true && !tier(&r).contains("boss") {
                     bad.push(format!("{}: ảnh là GIF nên lá phải là boss, đang là bậc {}", r.code, tier(&r)))
+                }
+                // Lá đang cất không có trong effects.jsonl nhưng vẫn giữ tên của nó.
+                let kept = catalog().cards.iter().map(|c| &c.original);
+                for c in kept.filter(|c| c.name.to_lowercase() == r.name.to_lowercase()) {
+                    if !rows[..old].iter().any(|r| r.code == c.code) {
+                        bad.push(format!("{}: trùng tên \"{}\" với lá đang cất {}", r.code, r.name, c.code))
+                    }
                 }
                 out.push((id, Some(rows.len()), String::new(), why("joke")));
                 rows.push(r)

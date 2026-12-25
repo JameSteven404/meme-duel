@@ -127,6 +127,7 @@ def self_test():
         ('lá boss có GIF qua được', {'meme': 'popcat', 'row': boss}, ''),
         ('GIF mà không phải boss', {'meme': 'popcat', 'row': {**boss, 'level': 4, 'atk': 1500}}, 'ảnh là GIF nên lá phải là boss'),
         ('tên khác memes.json', {'meme': 'popcat', 'row': {**boss, 'name': 'Tên Khác'}}, 'tên lá phải là'),
+        ('tên của lá đang cất', {'meme': 'popcat', 'row': {**boss, 'name': 'Aura Farming'}}, 'với lá đang cất N7'),
         ('same_as trỏ mã lạ', {'meme': 'two-buttons', 'same_as': 'KHONG-CO'}, 'mã lạ KHONG-CO'),
         ('meme không có trong kho ảnh', {'meme': 'khong-co', 'same_as': copy['code']}, 'meme lạ'),
         ('chép hiệu ứng của lá cũ', {'meme': 'two-buttons', 'row': {**copy, 'code': 'T-2', 'name': memes['two-buttons']['name']}}, 'trùng hiệu ứng'),

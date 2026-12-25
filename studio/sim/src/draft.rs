@@ -1,5 +1,6 @@
 //! Bản nháp của một lá: tên, hệ, chỉ số, và hiệu ứng mượn nguyên của một lá đã có luật.
 use crate::Issue;
+use meme_duel_core::catalog;
 use meme_duel_core::duel::{check, pool, printed, Class, Effect, Item, Op, Printed, Row, Type};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -184,16 +185,21 @@ pub fn preview(code: &str, draft: Map<String, Value>) -> Result<Preview, Issue> 
                 .join(" ")
                 .to_lowercase()
         };
+        // Lá đang cất không có luật mới nhưng vẫn giữ tên của nó.
+        let kept = catalog().cards.iter().map(|c| &c.original);
+        let kept = kept.filter(|c| pool.rules.find(&c.code).is_none());
         let taken = rows
             .iter()
-            .find(|r| r.code != base.code && key(&r.name) == key(&f.name));
+            .map(|r| (&r.code, &r.name))
+            .chain(kept.map(|c| (&c.code, &c.name)))
+            .find(|(code, name)| **code != base.code && key(name) == key(&f.name));
         let wrong = if !clean(&f.name) {
             Some(
                 "Tên cần 1–80 ký tự trên một dòng, không dùng thẻ hoặc khoảng trắng ở hai đầu."
                     .into(),
             )
         } else {
-            taken.map(|r| format!("Tên này đã dùng cho mã {}. Hãy chọn tên khác.", r.code))
+            taken.map(|(code, _)| format!("Tên này đã dùng cho mã {code}. Hãy chọn tên khác."))
         };
         if let Some(why) = wrong {
             issues.push(Issue::new("name", why));
