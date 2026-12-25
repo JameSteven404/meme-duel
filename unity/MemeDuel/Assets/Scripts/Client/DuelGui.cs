@@ -123,6 +123,29 @@ namespace MemeDuel
             Drawn?.Invoke(source,text,r,style);
             GUI.color=Color.white;
         }
+        static readonly StringBuilder marked=new StringBuilder();
+        // A page of a longer text with some of its words in another colour. The spans count from the start of the whole text.
+        public static void Marked(Rect r,string text,int size,Color color,Color mark,List<(int from,int to)> spans,int start)
+        {
+            if(!spans.Exists(s=>s.from<start+text.Length&&s.to>start)){Text(r,text,size,color,Face.Plain,TextAnchor.UpperLeft,true,0,true);return;}
+            if(Event.current.type!=EventType.Repaint)return;
+            var style=TextStyle(size,Face.Plain,TextAnchor.UpperLeft,true,DuelLanguage.Script(text));
+            string open="<color=#"+ColorUtility.ToHtmlStringRGB(new Color(mark.gamma.r/color.gamma.r,mark.gamma.g/color.gamma.g,mark.gamma.b/color.gamma.b))+">";
+            marked.Clear();
+            int at=0;
+            foreach(var (from,to) in spans){
+                int a=Mathf.Clamp(from-start,at,text.Length),b=Mathf.Clamp(to-start,a,text.Length);
+                if(a==b)continue;
+                marked.Append(text,at,a-at).Append(open).Append(text,a,b-a).Append("</color>");
+                at=b;
+            }
+            copy.text=marked.Append(text,at,text.Length-at).ToString();
+            GUI.color=Shown(color.gamma);
+            // The words of a card never hold a tag, and colour does not move a letter.
+            style.richText=true;GUI.Label(r,copy,style);style.richText=false;
+            Drawn?.Invoke(text,text,r,style);
+            GUI.color=Color.white;
+        }
         // Narrow summaries have an adjacent detail action. Keep complete lines
         // visible and signal an excerpt instead of cutting the first or last row.
         public static void SummaryText(Rect r,string text,int px,Color color,Face face=Face.Plain,

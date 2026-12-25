@@ -164,7 +164,7 @@ namespace MemeDuel
             if(joins.TryGetValue(language,out var all))foreach(var j in all)text=Regex.Replace(text,j.from,j.to);
             if(language!=3)return text;
             // A Korean particle depends on whether the word before it ends in a consonant.
-            return Regex.Replace(text,@"(\w)((?:[^\w\s(]|\("".*?"" 이외\))*)(을\(를\)|이\(가\)|은\(는\)|과\(와\)|\(으\)로)",m=>{
+            return Regex.Replace(text,@"(\w)((?:[^\w\s(]|\(""(?:(?!"" 이외\)).)*"" 이외\))*)(을\(를\)|이\(가\)|은\(는\)|과\(와\)|\(으\)로)",m=>{
                 char c=m.Groups[1].Value[0];
                 int tail=c>='가'&&c<='힣'?(c-'가')%28:"013678lmnrLMNR".IndexOf(c)>=0||c=='g'&&m.Index>0&&text[m.Index-1]=='n'?1:0;
                 string p=m.Groups[3].Value;

@@ -27,7 +27,37 @@ namespace MemeDuel
             public readonly List<string> parts=new List<string>();
             readonly GUIContent measure=new GUIContent();
             public int id=-1,language=-1,at;
+            // Where the effects that can be used now stand in the whole text.
+            public readonly List<(int from,int to)> lit=new List<(int,int)>();
+            readonly List<string> sought=new List<string>();
+            bool cut;
+            public void Rewind(){at=0;sought.Clear();cut=true;}
+            // After "Or" the same sentence starts with a small letter.
+            public static int Within(string all,string effect)
+            {
+                int n=all.IndexOf(effect,StringComparison.Ordinal);
+                if(n>=0||effect.Length<2)return n;
+                return all.IndexOf(char.ToLowerInvariant(effect[0])+effect.Substring(1),StringComparison.Ordinal);
+            }
+            // The page turns to the first of them once, when they change. Later the player turns it.
+            public void Seek(List<string> effects)
+            {
+                bool same=effects.Count==sought.Count;
+                for(int i=0;same&&i<effects.Count;i++)same=effects[i]==sought[i];
+                if(same&&!cut)return;
+                cut=false;sought.Clear();sought.AddRange(effects);lit.Clear();
+                string all=string.Concat(parts);
+                foreach(string s in effects){
+                    int n=Within(all,s);
+                    if(n>=0)lit.Add((n,n+s.Length));
+                }
+                lit.Sort();
+                if(same||lit.Count==0)return;
+                at=0;
+                for(int end=parts[0].Length;end<=lit[0].from;end+=parts[at].Length)at++;
+            }
             string source;
+            public int Start{get{int n=0;for(int i=0;i<at;i++)n+=parts[i].Length;return n;}}
             public int size {get;private set;}
             public void Load(int cardId,Entry card,int scale)
             {
@@ -37,6 +67,8 @@ namespace MemeDuel
                 // Keep the first character of the current page in view after resizing.
                 int offset=0;
                 if(same)for(int n=0;n<at;n++)offset+=parts[n].Length;
+                if(!same)sought.Clear();
+                cut=true;
                 language=DuelLanguage.Current;id=cardId;source=card.text;size=nextSize;parts.Clear();at=0;
                 Append(DuelLanguage.Exact(card.text));
                 if(parts.Count==0)parts.Add("");
@@ -133,10 +165,10 @@ namespace MemeDuel
             var selection=(selectedZone,selectedSide,selectedIndex,selectedId,isHint);
             if(readerBoard!=Board||readerSelection!=selection){
                 if(readerBoard!=Board||readerSelection.zone!=selectedZone||
-                   readerSelection.index!=selectedIndex||readerSelection.side!=selectedSide)reader.at=0;
+                   readerSelection.index!=selectedIndex||readerSelection.side!=selectedSide)reader.Rewind();
                 readerBoard=Board;readerSelection=selection;
                 preview=(-2,-1,0);approachUntil=0;
-                previewPages.at=0;
+                previewPages.Rewind();
             }
             bool reading=ReaderFrame.Contains(Mouse);
             if(!Block&&overlay==Overlay.None&&(selectedId<0||selectedZone!=Zone.None)){
@@ -172,6 +204,22 @@ namespace MemeDuel
         }
         static string RuleTag(Entry c)=>c.kind=="trap"?"Đáp trả khi đủ điều kiện":
             c.kind=="monster"&&c.text=="Quái không có hiệu ứng."?"Quái không có hiệu ứng":"HIỆU ỨNG";
+        readonly List<string> usable=new List<string>();
+        // The effects of this card that the player can use at this moment. Two copies on the table differ by their place.
+        List<string> UsableEffects(int id,int side,int unit)
+        {
+            usable.Clear();
+            if(!human||side!=0)return usable;
+            int asked=DrawerOpen&&Faced&&Picks[faces[reply]].id==id?faces[reply]:-1;
+            for(int i=0;i<Picks.Length;i++){
+                var p=Picks[i];
+                if(p.act!="activate"||p.id!=id||p.side!=0||p.text.Length==0||asked>=0&&i!=asked||
+                   unit>=0&&(p.Where!=Zone.Unit||p.slot!=unit))continue;
+                string words=DuelLanguage.Sentence(p.text,p.words);
+                if(!usable.Contains(words))usable.Add(words);
+            }
+            return usable;
+        }
         // Laid out like the card: name on its colour, picture and numbers, kind, then the words.
         void ReadOnBoard(int id,bool pinned,int unitIndex=-1,int owner=0,RulesPages pages=null)
         {
@@ -179,6 +227,9 @@ namespace MemeDuel
             var c=db.cards[id];
             pages??=reader;
             pages.Load(id,c,profile.readerScale);
+            int index=pinned?(selectedZone==Zone.Unit?selectedIndex:-1):unitIndex;
+            int side=pinned?selectedSide:owner;
+            pages.Seek(UsableEffects(id,side,index));
             bool many=pages.parts.Count>1,monster=c.kind=="monster";
             var frame=ReaderFrame;
             float x=frame.x,y=frame.y,w=frame.width;
@@ -207,8 +258,6 @@ namespace MemeDuel
             string status=null;
             if(monster){
                 int atk=c.atk,def=c.def;
-                int index=pinned?(selectedZone==Zone.Unit?selectedIndex:-1):unitIndex;
-                int side=pinned?selectedSide:owner;
                 if((uint)side<Board.sides.Length&&(uint)index<Board.sides[side].units.Length&&Board.sides[side].units[index].id==id){
                     var unit=Board.sides[side].units[index];atk=unit.atk;def=unit.def;
                     status=unit.hidden?"Lá úp":unit.muted?"KHÓA":null;
@@ -243,8 +292,7 @@ namespace MemeDuel
             if(room>0)Text(R(band.xMax-room-8,band.y,room,28),note,16,status!=null?RoseText:Sun,Face.Bold,TextAnchor.MiddleRight,false,11);
             var body=R(x+4,band.yMax,w-8,frame.yMax-band.yMax-3);
             if(Hot(body))Box(body,C(0x19244a),4);
-            Text(R(x+12,band.yMax+6,ReaderWidth,ReaderHeight),pages.parts[pages.at],pages.size,Ivory,
-                Face.Plain,TextAnchor.UpperLeft,true,0,true);
+            Marked(R(x+12,band.yMax+6,ReaderWidth,ReaderHeight),pages.parts[pages.at],pages.size,Ivory,EffectLight,pages.lit,pages.Start);
             // The words open the whole card, as the picture does.
             if(Hit(body,"Đọc toàn bộ")||Hit(frame,null,true,1))Inspect(id);
         }

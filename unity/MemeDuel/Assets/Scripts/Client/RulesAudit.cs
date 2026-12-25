@@ -170,6 +170,7 @@ namespace MemeDuel
             }
             Verify(cards==885&&locales==11&&runs.All(r=>r.Count==cards*locales),$"reader coverage {cards} x {locales} x {runs.Length}");
             yield return RulesExamples(fonts);
+            yield return UsableWords();
             Verify(runs.All(r=>r.Passed==r.Count),$"reader {runs.Sum(r=>r.Passed)}/{runs.Sum(r=>r.Count)} passed, see reader.tsv");
         }
 
@@ -233,6 +234,62 @@ namespace MemeDuel
             G.Drawn=null;G.Probe=noPointer;GUIReset();
         }
 
+        // Every effect that these matches offer is found in the text of its card, in every language.
+        IEnumerator UsableWords()
+        {
+            var offered=new Dictionary<(int,string),Pick>();
+            for(int game=0;game<db.decks.Length;game++){
+                var p=Engine.Start(db,game,(game+3)%db.decks.Length,(uint)(9500+game),0,null);
+                for(int n=0;n<240&&!p.state.Over;n++){
+                    if(p.state.actor==0)foreach(var a in p.view.actions)if(a.act=="activate"&&a.text.Length>0)offered[(a.id,a.text)]=a;
+                    p=NextOf(p);
+                }
+                yield return null;
+            }
+            string original=DuelLanguage.Code;
+            var lost=new List<string>();
+            foreach(string locale in DuelLanguage.Codes){
+                Verify(DuelLanguage.Select(locale),"locale "+locale);
+                foreach(var a in offered.Values){
+                    string whole=DuelLanguage.Exact(db.cards[a.id].text),part=DuelLanguage.Sentence(a.text,a.words);
+                    if(RulesPages.Within(whole,part)<0)lost.Add(locale+"\t"+db.cards[a.id].original.code+"\t"+part+"\t"+whole.Replace("\n"," / "));
+                }
+            }
+            DuelLanguage.Select(original);
+            File.WriteAllLines(Path.Combine(audit,"usable-words.tsv"),lost);
+            Verify(offered.Count>40&&lost.Count==0,"effects found in their card "+(offered.Count*DuelLanguage.Codes.Length-lost.Count)+"/"+offered.Count*DuelLanguage.Codes.Length);
+            // The page opens on the words that count now. After that the player turns it.
+            int longest=db.Id("AE-20");
+            G.Drawn=(_,_,_,_)=>{
+                G.Drawn=null;
+                var book=new RulesPages();
+                book.Load(longest,db.cards[longest],2);
+                string all=string.Concat(book.parts),last=all.Substring(all.Length-30);
+                book.Seek(new List<string>{last});
+                Verify(book.parts.Count>1&&book.at==book.parts.Count-1&&book.lit.Count==1,"the page with the effect opens by itself "+book.at);
+                book.at=0;book.Seek(new List<string>{last});
+                Verify(book.at==0&&book.lit.Count==1,"a page turned by hand stays");
+                book.Seek(new List<string>());
+                Verify(book.lit.Count==0,"nothing is lit when nothing can be used");
+            };
+            yield return Drawn;
+            Verify(G.Drawn==null,"the page check ran");
+            // On the table only the words of the effect are lit, not the rest of the card.
+            Pick now=null;
+            yield return Reach("a hand card with an effect to use and more to read",p=>{
+                if(!Turn(p))return false;
+                now=Array.Find(p.view.actions,a=>a.act=="activate"&&a.side==0&&a.Where==Zone.Hand&&a.text.Length>0&&
+                    DuelLanguage.Exact(db.cards[a.id].text).Length>DuelLanguage.Sentence(a.text,a.words).Length+20);
+                return now!=null;
+            });
+            yield return HitPoint(CardPoint(now.slot),"the card with an effect to use");
+            yield return Frames(3);
+            Verify(reader.id==now.id&&reader.lit.Count==1,"one effect is lit "+reader.lit.Count);
+            var (from,to)=reader.lit[0];
+            Verify(string.Concat(reader.parts).Substring(from,to-from)==DuelLanguage.Sentence(now.text,now.words),"the lit words are the effect");
+            Snap("usable-words",true);
+            GUIReset();
+        }
         IEnumerator RulesExamples(RulesFonts fonts)
         {
             string original=DuelLanguage.Code;

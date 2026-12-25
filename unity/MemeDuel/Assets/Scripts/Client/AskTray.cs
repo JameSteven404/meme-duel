@@ -119,7 +119,7 @@ namespace MemeDuel
             int n=AskAt(zone,side,index);
             if(n>=0){Answer(n);return true;}
             n=faces.FindIndex(i=>Offers(i,zone,side,index));
-            if(n>=0){GUIReset();reply=n;}
+            if(n>=0){GUIReset();reply=n;if(DrawerFolded)Unfold();}
             return n>=0;
         }
         void Commands(Zone zone,int index,int specific)

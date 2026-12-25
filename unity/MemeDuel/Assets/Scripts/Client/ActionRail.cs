@@ -99,6 +99,8 @@ namespace MemeDuel
         Board drawerBoard;
         bool DrawerOpen=>canPlay&&Asks;
         bool DrawerFolded=>drawerFolded&&drawerBoard==Board&&!isHint&&WideAsk;
+        // The tray comes back under the pointer, so the second press of a double click must not answer.
+        void Unfold(){drawerFolded=false;trayOpened=uiTime;}
         Rect Drawer=>DrawerFolded?R(1208,812,160,48):AskArea;
         static readonly Rect FoldTab=R(1108,638,52,32);
         // The scene that ends in a question leaves the hand's place free for it.
@@ -128,10 +130,11 @@ namespace MemeDuel
             var tray=Drawer;
             if(trayBoard!=Board){trayBoard=Board;trayOpened=uiTime;}
             if(DrawerFolded){
-                Pane(tray);
-                Text(R(tray.x+13,tray.y,tray.width-46,tray.height),ByEffect?"Đáp trả":"Chọn lá",18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,12);
-                VerticalPointer(tray.xMax-23,tray.center.y,false,Mint,8,3);
-                if(Hit(tray,"drawer/fold"))drawerFolded=false;
+                // The match waits for this, so it keeps the colour and the pulse of a card to use.
+                Border(tray,C(0x101629,.97f),Alpha(EffectLight,RimPulse),6,3);
+                Text(R(tray.x+13,tray.y,tray.width-46,tray.height),ByEffect?"Đáp trả":"Chọn lá",18,EffectLight,Face.Bold,TextAnchor.MiddleLeft,false,12);
+                VerticalPointer(tray.xMax-23,tray.center.y,false,EffectLight,8,3);
+                if(Hit(tray,"drawer/fold"))Unfold();
                 return false;
             }
             if(!WideAsk)return AskSheet(tray);

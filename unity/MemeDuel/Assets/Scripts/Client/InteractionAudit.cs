@@ -249,6 +249,14 @@ namespace MemeDuel
             int asked=Board.rev;
             yield return Observe("reply-prompt",63);
             if(!recording){
+                yield return Press("drawer/fold");
+                Verify(DrawerFolded&&!TrayOverHand,"a folded tray gives the hand back");
+                var ready=Picks[faces[0]];
+                Verify(ready.side==0&&ready.Where is Zone.Hand or Zone.Unit or Zone.Back,"the reply lies on the table or in the hand");
+                Verify(Usable(ready.Where,ready.slot)&&Activates(ready.Where,ready.slot),"what can reply is lit while the tray is folded");
+                yield return Observe("reply-folded");
+                yield return HitPoint(ready.Where==Zone.Hand?CardPoint(ready.slot):PlaceOf(ready.Where,0,ready.slot),"the lit card");
+                Verify(Board.rev==asked&&!DrawerFolded&&SameCard(Picks[faces[reply]],ready),"pressing it opens the tray on that card");
                 yield return Press("Trạng thái sân");
                 yield return Press("ĐỐI THỦ");
                 Verify(statusSeat==1&&statusUnits.Count>0&&statusUnits.TrueForAll(j=>
