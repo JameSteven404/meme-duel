@@ -18,12 +18,14 @@ Hai yêu cầu dưới đây dành cho [bộ thử Rust](../../studio/sim/README
 ```
 
 ```json
-{"op":"preview","code":"AE-05","draft":{"name":"Kê thêm cái ghế","style":"normal","skill":"Plain","route":"Base","level":4,"atk":500,"def":2000}}
+{"op":"preview","code":"MM-01","draft":{"name":"Mèo chấm công","level":4,"atk":1600,"effect":"MM-02"}}
 ```
 
-Đọc `base`, `card.text`, `card.recipe` và `decks` để đối chiếu bản gốc, lời in, nguyên liệu và số bản bị thay. Nếu `ok` sai, sửa trường báo lỗi. `suggested` là gợi ý cần xem lại. Nếu `locked` có nội dung, gửi tình huống bằng chữ. Hiện 19 mã chỉ cho xem, trong đó có sáu mảnh Phong Ấn. Lá bộ phụ giữ phương thức gọi, cấp hoặc hạng, số nguyên liệu và mũi tên. Mượn mã cũng giữ hệ và nhãn cũ.
+Đọc `base`, `card.text` và `decks` để đối chiếu bản gốc, lời in (dòng đầu là nguyên liệu nếu có) và số bản bị thay. Nếu `ok` sai, sửa trường báo lỗi. `suggested` là gợi ý cần xem lại. Nếu `locked` có nội dung, gửi tình huống bằng chữ. Hiện năm mã chỉ cho xem: năm mảnh Phong Ấn X1–X5. Lá bộ phụ giữ phương thức gọi, cấp hoặc hạng, số nguyên liệu và mũi tên.
 
 ### Ba tình huống kiểm luật với MM-E1
+
+> **Chưa viết lại cho luật mới.** Phần này dùng lõi cũ và các tệp đã xoá khỏi `studio/sim/tests`. Lệnh và ví dụ hiện hành nằm ở [studio/sim/README.md](../../studio/sim/README.md).
 
 Dùng **bản gốc**, Mèo Meme gặp Ai Hỏi. `rev` là số lệnh đã xử lý trước nước đang xét. Ván đầu dùng đúng hai lệnh trong băng mẫu. Hai ván sau chọn nước gợi ý của bot 1 ở cả hai ghế.
 
@@ -33,10 +35,10 @@ Dùng **bản gốc**, Mèo Meme gặp Ai Hỏi. `rev` là số lệnh đã xử
 | `0000000000000104` · Mèo | Lượt 3, `rev 25` ghép **CE1-MM4** và **MM-01**. Ở `rev 26`, **AH-13** trả 600 LP chặn lần gọi và gây thêm 300 nhờ đồng đội. MM-E1 cùng hai nguyên liệu nằm trong mộ. LP Mèo và Ai Hỏi lần lượt từ 7.300 và 8.000 xuống 7.000 và 7.400. |
 | `000000000000006b` · Ai Hỏi | Lượt 10, `rev 65` gọi MM-E1 thành công. Ở `rev 67` quái tấn công, `rev 68` **AH-11** chặn đòn rồi rút bài. MM-E1 vẫn trên sân. |
 
-Để xem tóm tắt hai ván cuối, thay `seed` trong ví dụ vòng 2, đặt `pairs` bằng 1 và bỏ `draft`. Đọc `before.examples` theo `first` bằng 0 cho Mèo hoặc 1 cho Ai Hỏi. Để kiểm cả ba tình huống, chạy [các phép thử Rust](../../studio/sim/tests/recipes.rs) từ gốc repo. Chúng so kết quả phát lại từ cả hai ghế.
+Để xem tóm tắt hai ván cuối, thay `seed` trong ví dụ vòng 2, đặt `pairs` bằng 1 và bỏ `draft`. Đọc `before.examples` theo `first` bằng 0 cho Mèo hoặc 1 cho Ai Hỏi. Phép thử hiện hành của Studio:
 
 ```powershell
-cargo test --locked --manifest-path studio/sim/Cargo.toml --test recipes
+cargo test --locked --manifest-path studio/sim/Cargo.toml --test contract
 ```
 
 ## Vòng 2 · So sánh nhỏ với máy
@@ -91,7 +93,7 @@ const ask = async q => {
 }
 const edit = {code:'MM-E1', draft:{atk:2500}}
 const p = await ask({op:'preview', ...edit})
-console.log(p.ruleset, p.card.recipe, p.decks)
+console.log(p.ruleset, p.card.text, p.decks)
 const small = await ask({...edit, op:'simulate', home:'meo', away:'ai-hoi',
                          seed:'0000000000000069', pairs:4, bot:1})
 console.log(small.before, small.after, small.changed)

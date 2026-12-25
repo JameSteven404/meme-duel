@@ -41,18 +41,19 @@ for (const file of ['docs/balance/effects-v1.json',
   stage(file, next)
 }
 assert.deepEqual(seen, new Set(labels.keys()), 'Title with no executable definition')
-const table = 'arena/data/rules.tsv'
-const synchronized = new Set()
-stage(table, read(table).split('\n').map(row => {
+// A card without a row here is shelved and keeps its title in the catalogue only.
+const table = 'arena/data/effects.jsonl'
+stage(table, read(table).split('\n').map(line => {
+  const row = line && JSON.parse(line)
+  return codes.has(row.code) ? JSON.stringify({ ...row, name: codes.get(row.code) }) : line
+}).join('\n'))
+// The old core still refuses to load when its table disagrees with the catalogue.
+const old = 'arena/data/rules.tsv'
+stage(old, read(old).split('\n').map(row => {
   const cells = row.split('\t')
-  if (!labels.has(cells[6])) return row
-  const id = cells[6]
-  assert.equal(ids.get(id), cells[0], 'Card code/ID mismatch ' + id)
-  synchronized.add(id)
-  cells[7] = labels.get(id)
+  if (codes.has(cells[0])) cells[7] = codes.get(cells[0])
   return cells.join('\t')
 }).join('\n'))
-assert.deepEqual(synchronized, seen, 'Missing rules')
 const inbox = 'arena/data/art-inbox.json'
 const orders = JSON.parse(read(inbox))
 for (const row of orders.rows) row.title = codes.get(row.code) ?? row.title

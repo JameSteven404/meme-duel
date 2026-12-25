@@ -1,6 +1,6 @@
 //! Single-session UTF-8 ABI. Unity owns neither the cards nor the rules.
 //! Every successful input returns the new observation for seat zero.
-use super::duel::{card_text, choose, pool, Class, Lesson, Match, Row, Tape, Type, BOOK, TAPE};
+use super::duel::{choose, pool, printed, Lesson, Match, Tape, BOOK, TAPE};
 use super::*;
 use serde_json::{json, Value};
 use std::ffi::{c_char, CStr, CString};
@@ -189,39 +189,6 @@ fn packet(g: &Game) -> Result<String, String> {
         via,
     })
     .map_err(|e| e.to_string())
-}
-/// Mặt lá theo luật mới, bằng những chữ mà thư viện cũ đang dùng.
-fn printed(r: &Row, rows: &[Row]) -> Value {
-    let kind = match r.ty.class() {
-        Class::Monster => "monster",
-        Class::Spell => "spell",
-        Class::Trap => "trap",
-    };
-    let (style, speed) = match r.ty {
-        Type::Normal | Type::Token | Type::Spell => ("normal", 1),
-        Type::Trap => ("normal", 2),
-        Type::Effect => ("effect", 1),
-        Type::Ritual | Type::Rite => ("ritual", 1),
-        Type::Fusion => ("fusion", 1),
-        Type::Synchro => ("synchro", 1),
-        Type::Xyz => ("xyz", 1),
-        Type::Link => ("link", 1),
-        Type::Quick => ("quickplay", 2),
-        Type::Continuous => ("continuous", 1),
-        Type::Lasting => ("continuous", 2),
-        Type::Equip => ("equip", 1),
-        Type::Field => ("field", 1),
-        Type::Counter => ("counter", 3),
-    };
-    let arrows = r
-        .arrows
-        .iter()
-        .map(|a| a.replace("_left", "Left").replace("_right", "Right"));
-    json!({
-        "code": r.code, "text": card_text(r, rows), "kind": kind, "style": style,
-        "speed": speed, "level": r.level, "atk": r.atk, "def": r.def, "tuner": r.tuner,
-        "extra": r.ty.extra(), "arrows": arrows.collect::<Vec<_>>(),
-    })
 }
 fn run(input: &str) -> Result<String, String> {
     if input.len() > 4 * 1024 * 1024 {

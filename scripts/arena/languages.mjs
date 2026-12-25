@@ -54,26 +54,13 @@ for(const file of files)if(file!=='common.json'&&file!=='unity-ui.json')load(fil
 load('common.json');
 if(files.includes('unity-ui.json'))load('unity-ui.json');
 
-// The lessons themselves have no translation yet: every language shows the Vietnamese text.
+// The lessons and the card effects have no translation yet: every language shows the Vietnamese text.
 const lessons=read(join(data,'academy.json')).lessons;
 assert.equal(lessons.length,15);
 let steps=0;
 for(const l of lessons){
   for(const key of ['key','title','intro','summary'])assert(l[key],l.key+' / '+key);
   for(const t of l.turns){steps++;assert(t.goal&&t.why&&t.picks.length,l.key+' / step');}
-}
-const library=join(root,'arena/out/guide/library.json');
-let cards=0;
-if(files.includes('cards.json')&&existsSync(library)){
-  for(const card of read(library).cards){
-    if(!card.text)continue;
-    const parts=card.text.split(/(?<=\.) +/).map(s=>entries.get(s));
-    assert(parts.every(Boolean),card.original.code+' '+card.text);
-    const result=locales.map((lang,i)=>parts.map(row=>row[i]).join(['ja','zh-Hans','zh-Hant'].includes(lang)?'':' '));
-    result[0]=card.text;
-    add(card.original.code,result);
-    cards++;
-  }
 }
 if(args.includes('--unity')){
   mkdirSync(output,{recursive:true});
@@ -92,4 +79,4 @@ if(args.includes('--unity')){
     if(!existsSync(path)||readFileSync(path,'utf8')!==text)writeFileSync(path,text);
   }
 }
-console.log(locales.length+' languages · '+entries.size+' phrases · '+steps+' practice steps · '+cards+' card effects');
+console.log(locales.length+' languages · '+entries.size+' phrases · '+steps+' practice steps');

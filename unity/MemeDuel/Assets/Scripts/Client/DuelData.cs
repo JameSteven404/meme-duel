@@ -20,7 +20,7 @@ namespace MemeDuel
     [Serializable] internal sealed class Entry
     {
         public PrintInfo original;
-        public string skill, family_name, kind, aim, style, route, theme, role, recipe, title, text;
+        public string skill, family_name, kind, aim, style, route, theme, role, title, text;
         public int atk, def, level, speed, scale;
         public bool extra, tuner;
         public string[] labels;
@@ -29,7 +29,7 @@ namespace MemeDuel
         // Keep the same three alternatives, including the neutral exception, as Card::related.
         public string Connection(Entry other)
         {
-            if(theme==other.theme)return "Chủ đề " + theme;
+            if(theme!="Trung lập"&&theme==other.theme)return "Chủ đề " + theme;
             if(original.family!="trung-lap"&&original.family==other.original.family)return "Hệ " + family_name;
             if(original.tags==null||other.original.tags==null)return null;
             for(int i=0;i<original.tags.Length;i++){
@@ -59,6 +59,7 @@ namespace MemeDuel
         public Entry[] cards;
         public int Playable { get; private set; }
         public Deck[] decks,ready;
+        public int[] prints;
         public Plan[] plans;
         public Curated[] curated;
         // Only free matches and LAN use the combined list. Story, deck editor and
@@ -88,7 +89,10 @@ namespace MemeDuel
             decks=Array.ConvertAll(decks,Ready);
             foreach(var row in curated)row.deck=Ready(row.deck);
             Playable=0;
+            // A card without a rule yet is put away: its name and picture stay.
+            var ruled=new HashSet<int>(prints);
             for (int n=0;n<cards.Length;n++) {
+                cards[n].original.held|=!ruled.Contains(n);
                 if(!cards[n].original.held)Playable++;
                 ids[cards[n].original.id]=n;
                 ids[cards[n].original.code]=n;

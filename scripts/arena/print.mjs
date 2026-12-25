@@ -10,7 +10,7 @@ const fromRoot=p=>join(root,p);
 const data=JSON.parse(readFileSync(fromRoot('arena/out/guide/library.json'),'utf8'));
 for(const c of data.cards){
   c.original.name=renamed(c.original.name);
-  for(const key of ['title','text','recipe'])c[key]=renamed(c[key]);
+  for(const key of ['theme','text'])c[key]=renamed(c[key]);
   c.clan=clan(c);
 }
 const memes=new Set(data.cards.filter(c=>c.kind==='monster').map(c=>c.original.code));
@@ -39,7 +39,7 @@ const problems=[];
 try{
  const p=await browser.newPage({viewport:{width:2156,height:1032}});
  await p.goto(html);
- const selected=(process.env.SHOW_CARDS||'MM-01 Q18 LK-02 MM-E1').split(' ').map(key=>data.cards.find(c=>c.original.code===key));
+ const selected=(process.env.SHOW_CARDS||'MM-01 Q18 PK5 MM-E1').split(' ').map(key=>data.cards.find(c=>c.original.code===key));
  problems.push(...await p.evaluate(cards=>window.printCards(cards,true),selected));
  await p.screenshot({path:join(out,'Meme-Duel-v2.png')});
  await p.close();

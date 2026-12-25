@@ -166,7 +166,7 @@ namespace MemeDuel
     }
     [Serializable] internal sealed class PoolCard
     {
-        public string code,text,kind,style;
+        public string code,text,kind,style,theme,role,title;
         public int speed,level,scale,atk,def;
         public bool tuner,extra;
         public string[] arrows;
@@ -201,8 +201,9 @@ namespace MemeDuel
             Pool();Worded=fresh;
             for(int n=0;n<spare.Length;n++){
                 var card=library.cards[pool[n]];var now=spare[n];
-                spare[n]=new PoolCard{code=card.original.code,text=card.text,kind=card.kind,style=card.style,speed=card.speed,level=card.level,
+                spare[n]=new PoolCard{code=card.original.code,theme=card.theme,role=card.role,title=card.title,text=card.text,kind=card.kind,style=card.style,speed=card.speed,level=card.level,
                     scale=card.scale,atk=card.atk,def=card.def,tuner=card.tuner,extra=card.extra,arrows=card.original.arrows};
+                card.theme=now.theme;card.role=now.role;card.title=now.title??now.theme;
                 card.text=now.text;card.kind=now.kind;card.style=now.style;card.speed=now.speed;card.level=now.level;
                 card.scale=now.scale;card.atk=now.atk;card.def=now.def;card.tuner=now.tuner;card.extra=now.extra;
                 card.original.arrows=now.arrows;

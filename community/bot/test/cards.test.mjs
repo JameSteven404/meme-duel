@@ -6,7 +6,10 @@ import { commands, suggest, answer } from '../cards.mjs';
 const arena = new URL('../../../arena/', import.meta.url);
 const load = path => JSON.parse(readFileSync(new URL(path, arena), 'utf8'));
 const { cards } = load('data/source.json');
-const { decks } = load('data/presets.json');
+const decks = load('data/decks.json').filter(d => !d.id.startsWith('verified-'));
+const rows = readFileSync(new URL('data/effects.jsonl', arena), 'utf8').trimEnd().split(/\r?\n/).map(l => JSON.parse(l));
+const rules = new Set(rows.map(r => r.code));
+const active = c => !c.held && rules.has(c.code);
 const { locales } = load('data/i18n/common.json');
 const hasLibrary = existsSync(new URL('out/guide/library.json', arena));
 
@@ -20,16 +23,15 @@ test('commands use required autocomplete string options', () => {
   }
 });
 
-test('case, accents and code separators are optional, duplicate names need a code', () => {
+test('case, accents and code separators are optional, names follow the released rules', () => {
   assert.match(answer('card', '#ah01', 'vi').embeds[0].title, /^AH-01 · /);
   assert.match(answer('card', 'Meo vn', 'vi').embeds[0].title, /^PT27 · Mèo VN$/);
   assert.match(answer('card', 'Cheems', 'en-US').embeds[0].title, /^Q16 · Cheems$/);
   const options = suggest('card', 'q1', 'en-US');
   assert.equal(options[0].value, 'Q1');
   assert.ok(options.some(o => o.value === 'Q15'));
-  const multiple = answer('card', 'Tung Tung Tung Sahur', 'vi').content;
-  assert.match(multiple, /BR-03/);
-  assert.match(multiple, /RL3/);
+  assert.match(answer('card', 'Tung Tung Tung Sahur', 'vi').embeds[0].title, /^BR-03 · /);
+  assert.match(answer('card', 'RL3', 'vi').embeds[0].title, /^RL3 · Meme Này Sẽ Làm Bạn Thùng Thùng$/);
   for (const command of ['card', 'deck']) {
     const options = suggest(command, '', 'vi');
     assert.ok(options.length > 0 && options.length <= 25);
@@ -38,7 +40,7 @@ test('case, accents and code separators are optional, duplicate names need a cod
 });
 
 test('never include held cards, reflect arbitrary input or ping members', () => {
-  const unavailable = cards.filter(c => c.held).flatMap(c => [c.name, c.code, c.id]);
+  const unavailable = cards.filter(c => !active(c)).flatMap(c => [c.name, c.code, c.id]);
   for (const query of [...unavailable, ' ', '!!!', '@everyone <@1234>', 'q'.repeat(101), null]) {
     const reply = answer('card', query, 'en-US');
     assert.equal(reply.content, 'No matches. Try /card Q15');
@@ -58,9 +60,9 @@ test('use current rules, including when the optional Rust catalog is absent', ()
   assert.doesNotMatch(answer('card', 'AH-E3', 'en').embeds[0].description, /DEF \d/);
   assert.match(answer('card', 'AE-E4', 'en').embeds[0].description, /Rank \d/);
   if (hasLibrary) {
-    assert.match(x1, /6 distinct Seal codes/);
-    assert.match(answer('card', 'F1-12', 'en-GB').embeds[0].description, /^Trap · /);
-    assert.match(answer('card', 'Q15', 'vi').embeds[0].description, /Đầu mỗi lượt/);
+    assert.match(x1, /bạn thắng/);
+    assert.match(answer('card', 'F1-12', 'en-GB').embeds[0].description, /^Spell · Quick/);
+    assert.match(answer('card', 'Q15', 'vi').embeds[0].description, /pha Chờ/);
   }
 });
 
@@ -76,7 +78,6 @@ test('a localized deck name finds the same preset, with a playable opening and e
     assert.deepEqual(localized, answer('deck', 'meo', game).embeds[0]);
     assert.notEqual(localized.description, deck.description);
   }
-  const codes = new Map(cards.filter(c => !c.held).map(c => [c.id, c.code]));
   for (const preset of decks) {
     const fields = answer('deck', preset.id, 'en').embeds[0].fields;
     for (const [i, ids] of [preset.main, preset.extra].entries()) {
@@ -85,14 +86,14 @@ test('a localized deck name finds the same preset, with a playable opening and e
         const [code, count = '1'] = group.split(' ×');
         return Array(Number(count)).fill(code);
       });
-      assert.deepEqual(actual.sort(), ids.map(id => codes.get(id)).sort(), preset.id);
+      assert.deepEqual(actual.sort(), [...ids].sort(), preset.id);
     }
   }
 });
 
 test('all active cards and decks fit a text-only Discord reply in every game language', () => {
   for (const lang of locales) {
-    for (const [command, items] of [['card', cards.filter(c => !c.held)], ['deck', decks]]) {
+    for (const [command, items] of [['card', cards.filter(active)], ['deck', decks]]) {
       for (const item of items) {
         const reply = answer(command, item.code ?? item.id, lang);
         assert.deepEqual(reply.allowedMentions, { parse: [] });

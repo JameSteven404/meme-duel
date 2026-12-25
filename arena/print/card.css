@@ -42,7 +42,7 @@ body{margin:0;font:500 16px Be,system-ui;color:var(--cream);background:#080d26}
 .card .type h3{margin:0;color:#fff6e2;font:900 italic 17px/1.1 Be;text-transform:none;letter-spacing:-.35px;display:flex;gap:7px;align-items:center}
 .card .type h3::before{content:"";width:10px;height:10px;transform:rotate(45deg);background:var(--brass);margin:0 2px 0 3px}
 .card .body .desc{font:500 16.5px/1.28 Be;letter-spacing:-.16px;text-wrap:pretty;overflow-wrap:break-word}
-.card .body .req{font:800 11.5px/1.25 Be;color:#5d452b}
+.card .body .desc b{font-weight:800;color:#5d452b}
 .card .foot{min-height:37px;flex:1;display:flex;align-items:center;color:#fff6e2;background:var(--low);margin-top:3px;justify-content:space-between;padding:0 9px;gap:5px}
 .card .stat{font:900 italic 29px Score;display:flex;align-items:center;gap:5px;letter-spacing:.4px}
 /* A fixed width keeps the label in one place, where the app writes the other languages. */

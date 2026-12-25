@@ -6,7 +6,7 @@ import {print} from './print.mjs';
 import {adjustPhoto} from './placement.mjs';
 import {installTrial,invalidate,suggestTrial,setTrial,updateTrial} from './trial.mjs';
 import {installSource,sourceRecord,showReview} from './review.mjs';
-import {fields,numeric,readNumber,fromCard,defaults,signature,changedKeys,previewRequest,decodePacket,maxProposalBytes,
+import {fields,numeric,readNumber,defaults,signature,changedKeys,previewRequest,decodePacket,maxProposalBytes,
         validateShape} from '../shared/proposal.mjs';
 
 const engine=queue();
@@ -51,16 +51,16 @@ function dropLocal() {
 }
 function create(result) {
     return {
-        format:'meme-duel-studio',version:1,rules:catalog.rules,engine:catalog.engine,
-        purpose:'draft',intent:'edit',code:result.code,draft:result.locked?null:fromCard(result.base),
+        format:'meme-duel-studio',version:2,rules:catalog.rules,engine:catalog.engine,
+        purpose:'draft',intent:'edit',code:result.code,draft:result.locked?null:{...result.original},
         source:defaults(),art:null,trial:suggestTrial(result)
     };
 }
 function loadFields() {
-    const d=packet.draft||view.base;
+    const d=packet.draft||view.original;
     for (const key of ['name',...numeric]) by(key).value=d[key];
     by('tuner').checked=d.tuner;
-    by('findSkill').value='';
+    by('findEffect').value='';
 }
 async function load(code,{file,makeNew=false,reveal=false}={}) {
     clearTimeout(timer);
@@ -94,7 +94,7 @@ async function load(code,{file,makeNew=false,reveal=false}={}) {
         by('newInfo').hidden=!fresh();
         by('newInfo').replaceChildren();
         if (fresh()) by('newInfo').append(block('notice',node('strong','Lá mới từ mẫu '+code),
-            para('Giữ hệ và cách gọi của mẫu. Đặt tên một meme có thật rồi ghi nguồn ở Đề xuất.')));
+            para('Giữ cách gọi của mẫu. Đặt tên một meme có thật rồi ghi nguồn ở Đề xuất.')));
         by('family').textContent=c.family;
         loadFields();
         setTrial(view,packet.trial);
@@ -119,17 +119,17 @@ function drawCard() {
         {...view.card,name:'Chờ tên hợp lệ'} : view.card;
     const bad=print(record,candidate,{fresh:fresh(),art:packet.art,localURL,original});
     if (!original) oversize=bad;
-    const keys=packet.draft?changedKeys(view.base,packet.draft):[];
+    const keys=packet.draft?changedKeys(view.original,packet.draft):[];
     by('readout').textContent=original ? 'Bản gốc · '+view.base.name :
         !view.ok ? 'Xem trước gợi ý · Chưa áp dụng' :
         packet.art && !localURL ? 'Chọn lại ảnh gốc ở Căn ảnh' :
         fresh() ? 'Mẫu '+packet.code+' · Đề xuất lá mới' :
         keys.length || packet.art ? (keys.length+(packet.art?1:0))+' thay đổi so với gốc' :
-        candidate.title+'  ·  '+candidate.role;
+        candidate.theme+'  ·  '+candidate.role;
 }
 function issues() {
     const extra=[];
-    if (oversize) extra.push('Chữ tràn khung in. Hãy dùng tên ngắn hơn hoặc chọn nhánh khác.');
+    if (oversize) extra.push('Chữ tràn khung in. Hãy dùng tên ngắn hơn hoặc mượn hiệu ứng khác.');
     if (packet.art && !localURL) extra.push('Mở Căn ảnh và chọn lại đúng tệp gốc trước khi xuất.');
     return extra;
 }
@@ -138,53 +138,44 @@ function review() {
     if (loading) by('download').disabled=true;
     return errors;
 }
-function writeSkills() {
-    const q=normalize(by('findSkill').value.trim());
-    const d=packet.draft||view.base;
-    const {skills,routes}=view.options;
-    const found=skills.filter(s=>normalize([s.id,s.label,s.text].join(' ')).includes(q));
-    const selected=skills.find(s=>s.id===d.skill);
-    const list=found.map(s=>[s.id,s.label]);
-    if (selected && !found.includes(selected)) list.unshift([selected.id,selected.label+' · đang dùng']);
-    else if (view.locked && !selected) list.unshift([d.skill,view.base.title]);
-    options('skill',list,d.skill);
-    by('skillCount').textContent='Hiệu ứng chính · '+found.length+' lựa chọn';
-    by('skillText').textContent=q && !found.length ? 'Chưa tìm thấy. Hãy đổi từ khóa hoặc loại lá.' :
-        selected?.text || (view.locked?view.base.text:'Chọn hiệu ứng dùng được với phân loại này.');
-    const pair=routes.find(s=>s.id===d.route);
-    const rows=routes.map(s=>[s.id,s.label]);
-    if (!pair && view.locked) rows.unshift([d.route,view.base.routeTitle]);
-    options('route',rows,d.route);
-    by('routeText').textContent=pair?.text || (pair || view.locked?'Không thêm nhánh phụ.':'Chọn một nhánh phù hợp.');
+// Same rule as the Rust check: an Extra Deck card keeps its way of being
+// summoned, so it can only borrow from cards of its own type.
+// Phép và bẫy dùng chung vài tên loại với quái, nên ghi cả hai.
+const kindOf=c=>types[c.kind]+' '+subtypes[c.style];
+const lends=c=>c.code===packet.code || !c.locked && !c.held &&
+    (record.extra ? c.style===record.style : !c.extra);
+function writeEffects() {
+    const q=normalize(by('findEffect').value.trim());
+    const code=(packet.draft||view.original).effect;
+    const found=[...records.values()].filter(c=>lends(c) && normalize([c.code,c.name,c.text].join(' ')).includes(q));
+    const list=found.map(c=>[c.code,c.name+' · '+kindOf(c)]);
+    const selected=records.get(code);
+    if (selected && !found.includes(selected)) list.unshift([code,selected.name+' · đang dùng']);
+    options('effect',list,code);
+    by('effectCount').textContent='Mượn hiệu ứng của · '+found.length+' lá';
+    by('effectText').textContent=q && !found.length ? 'Chưa tìm thấy. Hãy đổi từ khóa.' : selected?.text||'';
 }
 function summary(el,card) {
-    const title=node('h3',card.title);
-    if (card.routeTitle && card.route!=='Base') title.append(node('span','  ·  '+card.routeTitle));
-    el.replaceChildren(title,para(card.text));
-    if (card.recipe) el.append(node('b',card.recipe));
+    el.replaceChildren(node('h3',card.theme+'  ·  '+kindOf(card)),para(card.text));
 }
 function showOptions() {
-    const d=packet.draft||view.base, opt=view.options;
-    options('kind',opt.kinds,d.kind,k=>types[k]||k);
-    options('style',opt.styles,d.style,k=>subtypes[k]||k);
+    const d=packet.draft||view.original, opt=view.options;
     options('theme',opt.themes,d.theme);
     for (const key of fields) {
         const el=by(key);
         const fixed=numeric.includes(key) && opt[key][0]===opt[key][1];
         if (numeric.includes(key)) {el.min=opt[key][0];el.max=opt[key][1];}
-        const frozen = fixed || (key==='tuner' && !opt.tuner) ||
-            (key==='kind' && opt.kinds.length===1) ||
-            (key==='style' && opt.styles.length===1 && opt.styles.includes(d.style));
-        el.disabled=!!view.locked || frozen;
+        // A fixed box still opens when it holds a value that must change.
+        el.disabled=!!view.locked || (fixed && d[key]===opt[key][0]) || (key==='tuner' && !opt.tuner && !d.tuner);
         if (view.issues.some(i=>i.field===key)) el.setAttribute('aria-invalid','true');
         else el.removeAttribute('aria-invalid');
     }
     by('new').disabled=by('frame').disabled=!!view.locked;
     by('revert').disabled=signature(packet)===signature(create(view));
-    by('findSkill').disabled=!!view.locked;
-    by('rank').textContent=d.style==='xyz'?'Hạng':d.style==='link'?'Link':'Cấp';
-    by('stats').hidden=view.card.kind!=='monster';
-    writeSkills();
+    by('findEffect').disabled=!!view.locked;
+    by('rank').textContent=view.card.style==='xyz'?'Hạng':view.card.style==='link'?'Link':'Cấp';
+    by('stats').hidden=view.card.kind!=='monster' && view.ok;
+    writeEffects();
     summary(by('summary'),view.card);
     summary(by('finalText'),view.card);
 }
@@ -203,7 +194,7 @@ function warnings() {
         const msg=block('warning',node('strong',bare?'Kiểm tra tên lá':'Bản thử cần điều chỉnh'));
         if (!bare) {
             const changes=changedKeys(packet.draft,view.suggested).filter(k=>k!=='name');
-            const fixes=changes.map(k=>(types[view.suggested[k]]||subtypes[view.suggested[k]]||String(view.suggested[k])));
+            const fixes=changes.map(k=>k==='tuner' ? 'không phải Tuner' : by(k).labels[0].textContent.trim()+' '+view.suggested[k]);
             if (changes.length) {
                 const detail=node('details');
                 detail.append(node('summary','Xem '+lines.length+' điểm cần sửa'),issueList(lines));
@@ -212,7 +203,7 @@ function warnings() {
         } else msg.append(para(lines[0]));
         el.append(msg);
     }
-    if (oversize) el.append(block('error','Chữ tràn khung. Hãy rút gọn tên hoặc đổi tổ hợp hiệu ứng.'));
+    if (oversize) el.append(block('error','Chữ tràn khung. Hãy rút gọn tên hoặc mượn hiệu ứng khác.'));
     by('note').replaceChildren();
     if (record.held) by('note').append(block('warning',node('b','Tạm rút khỏi bộ chơi'),para('Studio giữ mã cũ để tra cứu. Hãy gửi bản chế có sẵn và nguồn để nhóm duyệt.')));
     if (view.locked) by('note').append(block('notice',node('b','Chỉ nhận ghi chú'),para(view.locked)));
@@ -278,11 +269,10 @@ for (const key of fields) {
         const value=key==='tuner' ? el.checked : numeric.includes(key) ?
             readNumber(el) : key==='name' ? el.value.normalize('NFC') : el.value;
         packet.draft[key]=value;
-        if (key==='kind' || key==='style') by('findSkill').value='';
         refresh(el.tagName==='SELECT' || key==='tuner' ? 0 : 75);
     };
 }
-by('findSkill').oninput=()=>{if(packet)writeSkills();};
+by('findEffect').oninput=()=>{if(packet)writeEffects();};
 by('new').onclick=()=>guard(()=>load(packet.code,{makeNew:true}));
 by('revert').onclick=()=>guard(()=>load(packet.code));
 by('open').onclick=()=>by('upload').click();

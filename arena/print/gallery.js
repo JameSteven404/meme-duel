@@ -29,24 +29,23 @@ for(const c of all){
     }
     if(c.former)oldNames.set(fold(c.former),c);
     codes.set(compact(c.original.code),c);
-    // "Biên" stays under its old word, or "biến" would find it.
-    const rule=[c.title,c.text,c.recipe].join(' ');
-    c.words=fold([c.original.name,c.meme,c.alias,c.original.code,compact(c.original.code),c.family_name,...c.labels,c.theme,c.before?c.before+' '+rule.replaceAll('biên','thang').replaceAll('Biên','Thang'):rule,c.role,c.style,tag(c)].join(' '));
+    const rule=[c.title,c.text].join(' ');
+    c.words=fold([c.original.name,c.meme,c.alias,c.original.code,compact(c.original.code),c.family_name,...c.labels,c.theme,c.before,rule,c.role,c.style,tag(c)].join(' '));
 }
 for(const field of ['theme','role']){
     const items=unique(all.map(c=>c[field]));
     options(field,items.map(name=>[name,name]));
     for(const name of items) fields.set(fold(name),c=>c[field]===name);
 }
-const types=[...Object.entries(kind),['extra','Xưởng chế'],['tuner','DJ'],['pendulum','Spam'],['ritual','Kịch bản'],['link','Lập group'],
+const types=[...Object.entries(kind),['extra','Xưởng chế'],['tuner','DJ'],['ritual','Kịch bản'],['link','Lập group'],
     ['synchro','Remix'],['xyz','Xếp chồng'],['fusion','Cắt ghép'],['quickplay','Phép rep ngay'],['equip','Phép đạo cụ'],['field','Phép phông nền'],
     ['continuous','24/7'],['counter','Bẫy chốt hạ'],['normal','Thường']];
 options('kind',types);
 const curated = new Map(library.curated.map(row=>[row.deck.id,row]));
-const choices=[...curated.values()].map(row=>row.deck).concat(library.decks);
+const choices=[...library.ready].sort((a,b)=>curated.has(b.id)-curated.has(a.id));
 const titleFor=d=>curated.has(d.id)?d.name+' · Đủ ảnh':d.name;
 $('preset').options[0].textContent='Tất cả '+choices.length+' bộ';
-for(const [name,group] of [['Đủ ảnh và nguồn',[...curated.values()].map(row=>row.deck)],['Bộ mẫu',[...library.decks].sort((a,b)=>byName(a.name,b.name))]]){
+for(const [name,group] of [['Đủ ảnh và nguồn',choices.filter(d=>curated.has(d.id))],['Bộ mẫu',choices.filter(d=>!curated.has(d.id)).sort((a,b)=>byName(a.name,b.name))]]){
     const section=document.createElement('optgroup');
     section.label=name;
     for(const deck of group)section.append(new Option(titleFor(deck),deck.id));
@@ -64,7 +63,6 @@ function fieldMatch(c,key,n=null){
         case 'tuner':return c.tuner;
         case 'main':return !c.extra;
         case 'extra':return c.extra;
-        case 'scale':case 'pendulum':return c.scale>0 && eq(c.scale);
         case 'level':return c.kind==='monster'&&!['link','xyz'].includes(c.style)&&eq(c.level);
         case 'rank':return c.style==='xyz'&&eq(c.level);
         case 'speed':return eq(c.speed);
@@ -87,8 +85,7 @@ function matcher(input){
     if(exact)return c=>c===exact;
     if(fields.has(term))return fields.get(term);
     if(names.has(term))return c=>fold(c.original.name)===term;
-    // "Biến" is an ordinary word. "Biên", or "biên" before a number, is the scale filter.
-    let q=' '+(input.normalize().toLowerCase().includes('biên')&&(/^bien( \d+)?$/.test(term)||![...names].some(name=>name.includes(term)))?term.replace(/\bbien\b/g,'thang'):term)+' ';
+    let q=' '+term+' ';
     const typed=input.normalize().toLowerCase();
     for (const [key,...phrases] of library.aliases)for (const phrase of phrases){
         const words=' '+fold(phrase)+' ';
@@ -108,7 +105,7 @@ function matcher(input){
     return c=>mixed&&c.words.includes(term)||tests.every(test=>test(c));
 }
 function reason(a,b){
-    if(a.theme===b.theme)return 'Chủ đề '+a.theme;
+    if(a.theme!=='Trung lập'&&a.theme===b.theme)return 'Chủ đề '+a.theme;
     if(a.original.family!=='trung-lap'&&a.original.family===b.original.family)return 'Hệ '+a.family_name;
     const i=a.original.tags.findIndex(t=>t!=='trung-lap'&&b.original.tags.includes(t));
     return i<0?'':'Nhóm '+(a.labels[i]||a.original.tags[i]);
@@ -183,10 +180,9 @@ function view(i){
     $('number').textContent=(current+1)+' / '+list.length;
     $('text').innerHTML=`<span class="eyebrow">${o.code}　/　${safe(o.rarity)}　/　${safe(c.role)}</span>
         <h2 id="name">${safe(o.name)}</h2>
-        <p id="mix">${safe([tag(c),c.theme,...(c.labels.length?c.labels:[c.family_name]),'Tối đa '+o.limit+' bản'].join(' · '))}</p>
+        <p id="mix">${safe([...new Set([tag(c),c.theme,...(c.labels.length?c.labels:[c.family_name]),'Tối đa '+o.limit+' bản'])].join(' · '))}</p>
         <p id="stats">${stats(c)}</p>${connection?`<p>Cùng ${safe(connection.toLowerCase())} với ${anchor.original.code}.</p>`:''}
         <h3>${safe(c.title)}</h3><p>${safe(c.text)}</p>
-        ${c.recipe?`<h3>Cách gọi</h3><p>${safe(c.recipe)}</p>`:''}
         ${p.motion?`<h3>Tranh động 2D</h3><p>${safe(p.motion)}</p>`:''}
         <button id="group" class="accent">Lá phối hợp · ${links}</button>
         <a href="Doi-chieu-meme.html#${safe(o.code)}">Xem nguồn meme</a>

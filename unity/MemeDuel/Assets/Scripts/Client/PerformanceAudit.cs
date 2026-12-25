@@ -249,15 +249,15 @@ namespace MemeDuel
                 if(results.Count!=expected)throw new InvalidOperationException("Cold search "+text+" returned "+results.Count);
             }
             Find("MM-01",1);
-            Find("ATK 2,300",9);
-            Find("TUNER",28);
+            Find("ATK 2,300",8);
+            Find("TUNER",27);
             if(Array.Exists(index,s=>s!=null)||localRules!=null&&Array.Exists(localRules,s=>s!=null))
                 throw new InvalidOperationException("Metadata-only search indexed rule text");
 
             // Time the first full-text query separately so the alias timing
             // cannot hide deferred work. Repeat it after the cache is filled.
             var clock=System.Diagnostics.Stopwatch.StartNew();
-            Find("Ricardo Milos",7);
+            Find("Ricardo Milos",6);
             double cold=clock.Elapsed.TotalMilliseconds;
             var ordered=results.ToArray();
             int entries=0;
@@ -267,7 +267,7 @@ namespace MemeDuel
                     throw new InvalidOperationException("Unexpected search cache entry "+id);
             }
             clock.Restart();
-            Find("Ricardo Milos",7);
+            Find("Ricardo Milos",6);
             double warm=clock.Elapsed.TotalMilliseconds;
             for(int i=0;i<ordered.Length;i++)if(results[i]!=ordered[i])throw new InvalidOperationException("Warm search order");
             Debug.Log(FormattableString.Invariant($"First binder • metadata 0 rows • text {entries} rows • filter cold {cold:0.0} ms • cached {warm:0.0} ms"));

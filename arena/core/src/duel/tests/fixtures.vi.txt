@@ -23,14 +23,14 @@ PIERCE	Xuyên thủ.
 FLOAT	Nếu lá này bị phá trong giao tranh: bạn có thể gọi đặc biệt 1 quái cấp 4 từ bộ bài.
 HANDSS	Nếu bạn không có quái và đối thủ có quái: bạn có thể gọi đặc biệt lá này từ tay.
 BOSS	Không gọi thường hay úp được. Lần đầu phải gọi đặc biệt từ tay bằng cách loại bỏ 1 quái trong mộ của bạn.
-FUS6	1 "V3" + 1 "V4".
+FUS6	1 "V3" + 1 "V4"
 RIT6	
-SYN6	1 quái Tuner + 1 quái không phải Tuner trở lên.
-XYZ4	2 quái cấp 4. Mỗi lượt 1 lần: tháo 1 nguyên liệu của lá này; rút 1 lá.
-LINK1	1 quái.
-LINK2	2 quái.
-LINK3	2 tới 3 quái.
-LINK2E	2 quái có hiệu ứng.
+SYN6	1 quái Tuner + 1 quái không phải Tuner trở lên
+XYZ4	2 quái cấp 4 / Mỗi lượt 1 lần: tháo 1 nguyên liệu của lá này; rút 1 lá.
+LINK1	1 quái
+LINK2	2 quái
+LINK3	2 tới 3 quái
+LINK2E	2 quái có hiệu ứng
 DRAW2	Rút 2 lá.
 WIPE	Phá mọi quái trên sân.
 BURN	Gây 1000 sát thương.
@@ -73,7 +73,7 @@ XSTART	Nếu lá này giao tranh, lúc đòn đánh bắt đầu: bạn có th�
 XDOWN	Úp mọi quái trên sân xuống.
 XTWICE	Chọn 1 quái ngửa trên sân; mục tiêu đó có công gấp 2 lần công gốc tới cuối lượt này.
 XHALVE	Chọn 1 quái ngửa trên sân; mục tiêu đó bị giảm nửa công tới cuối lượt này.
-XLOADED	1 quái Tuner + 1 quái không phải Tuner trở lên. Mỗi lượt chỉ gọi đặc biệt 1 lá "T065".
+XLOADED	1 quái Tuner + 1 quái không phải Tuner trở lên / Mỗi lượt chỉ gọi đặc biệt 1 lá "T065".
 XLOOP	Nếu lá này được gọi: loại bỏ lá này. (Từ khu loại) Nếu lá này bị loại bỏ: gọi đặc biệt lá này ở thế công.
 XENDMAY	Trong pha Kết thúc: bạn có thể rút 1 lá.
 XENDMUST	Trong pha Kết thúc: hồi 300 LP.

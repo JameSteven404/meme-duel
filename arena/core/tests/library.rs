@@ -40,7 +40,8 @@ fn names_do_not_replace_ids() {
     let c = catalog();
     let (a, b) = (c.code("BR-03").unwrap(), c.code("RL3").unwrap());
     assert_ne!(a, b);
-    assert_eq!(card(a).name, card(b).name);
+    // Hai lá này từng trùng tên; luật mới đặt cho mỗi lá một tên riêng.
+    assert_ne!(card(a).name, card(b).name);
     assert_eq!((card(a).atk, card(b).atk), (1700, 300));
     let mut bad = c.decks[0].clone();
     bad.main[1] = bad.extra[0].clone();

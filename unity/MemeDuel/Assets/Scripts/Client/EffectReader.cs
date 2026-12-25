@@ -26,7 +26,7 @@ namespace MemeDuel
             }
             public readonly List<string> parts=new List<string>();
             readonly GUIContent measure=new GUIContent();
-            public int id=-1,language=-1,recipeStart=0,at;
+            public int id=-1,language=-1,at;
             string source;
             public int size {get;private set;}
             public void Load(int cardId,Entry card,int scale)
@@ -39,8 +39,6 @@ namespace MemeDuel
                 if(same)for(int n=0;n<at;n++)offset+=parts[n].Length;
                 language=DuelLanguage.Current;id=cardId;source=card.text;size=nextSize;parts.Clear();at=0;
                 Append(DuelLanguage.Exact(card.text));
-                recipeStart=parts.Count;
-                if(!string.IsNullOrWhiteSpace(card.recipe))Append(DuelLanguage.Exact(card.recipe));
                 if(parts.Count==0)parts.Add("");
                 while(at+1<parts.Count&&offset>=parts[at].Length){
                     offset-=parts[at].Length;
@@ -198,7 +196,7 @@ namespace MemeDuel
         {
             if(c.kind=="trap")return "Đáp trả khi đủ điều kiện";
             if(c.kind!="monster")return "HIỆU ỨNG";
-            if(Engine.Worded)return c.text.Length>0?"HIỆU ỨNG":"Quái không có hiệu ứng";
+            if(Engine.Worded)return c.text!="Quái không có hiệu ứng."?"HIỆU ỨNG":"Quái không có hiệu ứng";
             if(c.skill=="Plain")return "Quái không có hiệu ứng";
             return c.route=="Relay"||c.route=="Chase"||c.route=="Returnee"||c.style=="xyz"?
                 "HIỆU ỨNG":"Tự áp dụng";
@@ -265,13 +263,12 @@ namespace MemeDuel
                 Text(R(right,y+48,wide,34),c.Net,19,Sun,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
                 Text(R(right,y+82,wide,56),c.role,18,Ivory,Face.Bold,TextAnchor.UpperLeft,true,13);
             }
-            bool condition=pages.at>=pages.recipeStart;
             var band=R(x,y+141,w,28);
             Box(band,Color.Lerp(C(0x131f44),tone,.1f));
             Box(R(x+4,band.y+6,3,band.height-12),tone,1);
             string note=status??(c.scale>0?"THANG "+c.scale:"");
             float room=note.Length>0?76:0;
-            Text(R(x+12,band.y,w-20-room,28),condition?DuelLanguage.Exact("Triệu hồi và quy tắc"):Clans.Line(c,Prints.TypeLabel(c)),17,condition?Sun:Color.white,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
+            Text(R(x+12,band.y,w-20-room,28),Clans.Line(c,Prints.TypeLabel(c)),17,Color.white,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
             if(room>0)Text(R(band.xMax-room-8,band.y,room,28),note,16,status!=null?RoseText:Sun,Face.Bold,TextAnchor.MiddleRight,false,11);
             var body=R(x+4,band.yMax,w-8,frame.yMax-band.yMax-3);
             if(Hot(body))Box(body,C(0x19244a),4);

@@ -15,7 +15,7 @@ const button = (title, action) => {
 const fmt = input => input.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')
 const narrow = matchMedia('(max-width: 1019px)')
 const slides=18
-const seals=['X1','X2','X3','X4','X5','X6']
+const seals=['X1','X2','X3','X4','X5']
 const {cards,labels,prints}=library
 const codes=new Map(cards.map(c=>[c.code,c]))
 const oldNames=new Map()

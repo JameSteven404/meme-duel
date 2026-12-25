@@ -8,9 +8,9 @@ import {FILE_LIMIT} from '../scripts/arena/inbox/files.mjs';
 import {enginePath} from './sim/build.mjs';
 import {runStudio} from './sim/bridge.mjs';
 import {decodePacket,previewRequest,matchRequest,reviewIssues,changedKeys,indexEvidence,trialNotes,maxProposalBytes} from './shared/proposal.mjs';
-import {studioReviews} from './art-index.mjs';
+import {identityRows} from './art-index.mjs';
 
-const identityNotes=indexEvidence(Object.entries(studioReviews()));
+const identityNotes=indexEvidence(identityRows());
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 function bytesFor(file,limit) {
@@ -32,8 +32,8 @@ export async function review(file,{photo,recheck=false}={}) {
     const errors=reviewIssues(packet,view);
     if (errors.length) throw Error([...errors,...(view.issues||[]).map(i=>i.message),...hints].join(' '));
     const {code,intent,draft,source,trial,art}=packet;
-    const fields=draft?changedKeys(view.base,draft):[];
-    const changes=Object.fromEntries(fields.map(k=>[k,[view.base[k],draft[k]]]));
+    const fields=draft?changedKeys(view.original,draft):[];
+    const changes=Object.fromEntries(fields.map(k=>[k,[view.original[k],draft[k]]]));
     const result={
         code,intent,engine,originalEngine:packet.engine,sameBuild:engine===packet.engine,
         label:view.base.name,proposedName:view.card.name,changes,source,rule:view.card.text,

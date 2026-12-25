@@ -117,7 +117,7 @@ namespace MemeDuel
         IEnumerator ReadCollectionRules(int id,Rect body,int scale,string key)
         {
             var card=db.cards[id];
-            string expected=DuelLanguage.Exact(card.text)+DuelLanguage.Exact(card.recipe);
+            string expected=DuelLanguage.Exact(card.text);
             int previousScale=profile.readerScale;
             var callback=G.Drawn;
             try
@@ -127,7 +127,8 @@ namespace MemeDuel
                 int size=0;
                 bool fits=false;
                 G.Drawn=(_,text,rect,style)=>{
-                    if(G.Block||rect!=body)return;
+                    // The enlarged view centres a short effect, so only the column is fixed.
+                    if(G.Block||rect.x!=body.x||rect.size!=body.size)return;
                     current=text;size=style.fontSize;
                     fits=style.CalcHeight(new GUIContent(text),rect.width)<=rect.height;
                 };
@@ -135,7 +136,7 @@ namespace MemeDuel
                 string seen="";
                 while(true)
                 {
-                    Verify(!string.IsNullOrEmpty(current)&&fits&&size==18+3*scale,key+" readable at requested size");
+                    Verify(!string.IsNullOrEmpty(current)&&fits&&(current==expected?size>=18+3*scale:size==18+3*scale),key+" readable at requested size");
                     if(seen.Length==0)Snap(key);
                     seen+=current;
                     Verify(expected.StartsWith(seen,StringComparison.Ordinal),key+" translated page");

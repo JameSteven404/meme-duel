@@ -35,8 +35,10 @@ def inventory():
     files.extend(DATA / name for name in (
         "source.json", "art-inbox.json", "print-aliases.json",
         "academy.json", "practice.json", "showcase.json",
-        "presets.json", "rules.tsv", "strategy.tsv", "tags.json",
+        "decks.json", "effects.jsonl", "strategy.tsv", "tags.json",
     ))
+    # The words between names and numbers on a card.
+    files.extend(REPO / "arena/core/src/duel" / name for name in ("text.rs", "face.rs"))
     for path in files:
         shared.update(read(path))
     # MemeSource.Draw shows the notes and names. Full URLs and individual
