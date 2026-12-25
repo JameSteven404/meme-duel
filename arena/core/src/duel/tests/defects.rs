@@ -2,6 +2,10 @@
 use super::content::all;
 use crate::duel::*;
 
+fn made(extra: &str) -> &'static Rules {
+    let text = [include_str!("fixtures.jsonl"), extra].join("\n");
+    Box::leak(Box::new(Rules::new(read(&text).unwrap())))
+}
 fn bench(r: &'static Rules, filler: &str, turn: u16, active: Seat) -> State {
     let mut s = State::empty(r, turn, active);
     for seat in 0..2 {
@@ -24,6 +28,7 @@ fn use_both(d: &mut Duel, a: Uid, b: Uid, aim: Uid) {
     }
 }
 
+/// "Tới hết đòn đánh này": đòn bị chặn thì cũng là hết.
 #[test]
 fn a_boost_for_one_attack_ends_when_the_attack_is_negated() {
     let r = all();
@@ -43,6 +48,7 @@ fn a_boost_for_one_attack_ends_when_the_attack_is_negated() {
     }
     assert!(boosted > 0, "không lần nào đồng xu ngửa");
 }
+/// TRG-22: "A và B" là làm cả hai hoặc không làm gì.
 #[test]
 fn and_does_nothing_when_the_card_itself_is_gone() {
     let mut s = bench(all(), "PT1", 3, 0);
@@ -52,4 +58,15 @@ fn and_does_nothing_when_the_card_itself_is_gone() {
     use_both(&mut d, m, kill, m);
     assert_eq!((d.zone(m), d.zone(kill)), (Zone::Grave, Zone::Grave));
     assert_eq!(d.lp(0), 8000);
+}
+#[test]
+fn a_normal_summon_is_done_by_its_player() {
+    let r = made(
+        r#"{"code":"Z25","name":"Z25","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"trigger","on":{"summoned":{"of":{"side":"theirs"},"by":"theirs"}},"do":[{"damage":100}]}]}"#,
+    );
+    let mut s = bench(r, "V6", 3, 0);
+    let (v, z) = (s.hand(0, "V3"), s.unit(1, "Z25"));
+    let mut d = s.duel();
+    d.go(Act::Summon, v);
+    assert!(d.who() == 1 && d.may_use(z), "{:?}", d.ask);
 }

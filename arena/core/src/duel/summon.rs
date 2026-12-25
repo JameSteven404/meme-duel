@@ -352,12 +352,15 @@ impl State {
                 self.mv(u, Zone::Grave, 0, Why::Rule);
             }
         } else if t.how == How::Flip {
+            self.actor = Some(t.seat);
             let c = self.m(u);
             (c.up, c.guard) = (true, false);
             self.settle();
             self.emit(Some(t.card), Fact::Flipped);
             self.emit(Some(t.card), Fact::Summoned(How::Flip));
         } else {
+            // Gọi thường không qua chuỗi vẫn là "do người đó gọi".
+            self.actor = Some(t.seat);
             self.arrive(u, t.seat, (t.slot, t.guard), t.how, t.proper, t.came);
         }
         self.used(
@@ -369,6 +372,7 @@ impl State {
                 Why::Material
             },
         );
+        self.actor = None;
     }
     fn used(&mut self, paid: &[Obj], boss: Uid, why: Why) {
         let boss = Some(self.obj(boss));
