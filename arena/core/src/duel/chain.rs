@@ -896,13 +896,18 @@ impl State {
         };
         let must = group < 2;
         let mut opts: Vec<Opt> = vec![];
+        let mut bait = false;
         for p in &self.pending {
             let u = p.src.uid;
-            if self.ready(p)
-                && self.row(u).fx[p.effect as usize].must == must
-                && self.c(u).zone != Zone::Hand
-                && self.can(seat, u, p.effect as usize, Some(p))
+            if !self.ready(p)
+                || self.row(u).fx[p.effect as usize].must != must
+                || self.c(u).zone == Zone::Hand
             {
+                continue;
+            }
+            // Trigger ai cũng thấy mà không kích được: lý do có thể nằm trên tay hay trong bộ bài, nên vẫn hỏi (FET-13).
+            bait |= self.decoy && !must && self.c(u).ctrl == seat && self.public(u);
+            if self.can(seat, u, p.effect as usize, Some(p)) {
                 let o = Opt {
                     act: Act::Activate,
                     card: Some(u),
@@ -914,16 +919,20 @@ impl State {
                 }
             }
         }
-        if !opts.is_empty() {
+        if !opts.is_empty() || bait {
             if !must {
                 opts.push(Opt::plain(Act::Pass));
             }
-            let o = self.ask_one(
+            let p = Prompt {
                 seat,
-                if must { Ask::Order } else { Ask::Trigger },
-                None,
+                ask: if must { Ask::Order } else { Ask::Trigger },
+                source: None,
+                picked: 0,
+                min: 1,
+                max: 1,
                 opts,
-            )?;
+            };
+            let o = self.ask_or(p, bait)?;
             if o.act == Act::Activate {
                 return self.activate(seat, o);
             }

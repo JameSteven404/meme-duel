@@ -188,9 +188,15 @@ impl State {
             Op::RiteSummon { of, with, exact } => {
                 !self.rites(of, with, *exact, seat, &cx.gone).is_empty()
             }
-            Op::Token { card, .. } => {
-                self.has_gap(seat, &cx.gone)
-                    && !self.no_special(seat, self.r.print(card), Zone::Void)
+            Op::Token { n, card } => {
+                let freed = |u: &&Uid| {
+                    let c = self.c(**u);
+                    c.zone == Zone::Monster && c.ctrl == seat && c.slot < 5
+                };
+                let room =
+                    self.gaps(seat, Zone::Monster).len() + cx.gone.iter().filter(freed).count();
+                // Đủ ô cho mọi token hoặc không gọi con nào (TOK-5).
+                room >= *n as usize && !self.no_special(seat, self.r.print(card), Zone::Void)
             }
             Op::Coin { heads, tails } => self.can_items(heads, cx) || self.can_items(tails, cx),
             Op::Choose(all) => all.iter().any(|run| self.can_items(run, cx)),
@@ -530,10 +536,10 @@ impl State {
             }
             Op::Token { n, card } => {
                 cx.it.clear();
+                if !self.can_op(op, cx, false) {
+                    return Ok(false);
+                }
                 for _ in 0..*n {
-                    if !self.can_op(op, cx, false) {
-                        break;
-                    }
                     let u = self.add(me, card, Zone::Void);
                     let slot = self.ask_slot(me, u)?;
                     let guard = self.ask_stance(me, u, None)?;
