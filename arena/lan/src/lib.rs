@@ -8,6 +8,7 @@ mod play;
 mod protocol;
 mod readiness;
 mod session;
+mod toss;
 mod wire;
 
 pub use session::{running, Session};

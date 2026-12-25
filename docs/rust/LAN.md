@@ -2,7 +2,7 @@
 
 Hai người dùng hai máy Windows trên **cùng mạng nội bộ riêng**, qua Wi-Fi hoặc dây mạng. Cả hai giải nén đầy đủ cùng một bản game và mở `MemeDuel.exe`. Chọn một người làm chủ phòng. Máy đó giữ ván đấu trong bộ nhớ nên hãy chơi với người bạn tin tưởng.
 
-**Khi nâng cấp lên v0.2.0, hãy cập nhật cả hai máy.** Bốn sân và tám linh thú dùng giao thức LAN 3. Bản v0.1.1 và các bản dùng giao thức 1 hoặc 2 sẽ báo khác phiên bản khi ghép phòng, kể cả khi cả hai người dùng linh thú cũ. Từ bản có Sân meme, giao thức là 4: máy còn dùng v0.2.0 hoặc v0.3.0-beta.1 cũng sẽ báo khác phiên bản. Từ bản có đồng hồ ván đấu, giao thức là 6 và không vào chung phòng với bản cũ hơn. Cho tới bước 30 của [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md), hãy mở cả hai máy với `-newRules` để chữ trên lá đúng với luật đang đấu.
+**Khi nâng cấp lên v0.2.0, hãy cập nhật cả hai máy.** Bốn sân và tám linh thú dùng giao thức LAN 3. Bản v0.1.1 và các bản dùng giao thức 1 hoặc 2 sẽ báo khác phiên bản khi ghép phòng, kể cả khi cả hai người dùng linh thú cũ. Từ bản có Sân meme, giao thức là 4: máy còn dùng v0.2.0 hoặc v0.3.0-beta.1 cũng sẽ báo khác phiên bản. Từ bản có tung xu trước ván, giao thức là 7 và không vào chung phòng với bản cũ hơn. Cho tới bước 30 của [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md), hãy mở cả hai máy với `-newRules` để chữ trên lá đúng với luật đang đấu.
 
 Trong gói Windows, mở `Choi-ngay.html` cạnh game và bấm **Đấu LAN trên hai máy**. Bạn có thể đọc hướng dẫn, cách xử lý lỗi và các bước thử một ván ngay cả khi không có Internet.
 
@@ -19,7 +19,7 @@ Trong gói Windows, mở `Choi-ngay.html` cạnh game và bấm **Đấu LAN tr�
 **Chủ phòng**
 
 1. Chọn **Tạo phòng**. Ở **Mạng trên máy của bạn**, dùng mũi tên chọn Wi-Fi hoặc Ethernet nối với máy bạn đấu. Nếu chưa thấy, bấm **Làm mới**. Mục **Nhập IPv4 thủ công** nhận địa chỉ của chính máy chủ. Nếu game báo mạng ảo, kiểm tra lại tên mạng và địa chỉ. Khi bạn quay lại từ **Linh thú**, mạng đã chọn vẫn được ưu tiên nếu còn kết nối.
-2. Chọn người đi trước. **Bạn** là chủ phòng, **Người kia** là khách. Cũng có thể chọn **Ngẫu nhiên**. Bấm **TẠO PHÒNG LAN**.
+2. Bấm **TẠO PHÒNG LAN**. Không ai đặt trước người đi trước: khi vào trận, hai người chọn mặt xu rồi tung, người thắng chọn đi trước hay đi sau.
 3. Khi thấy **ĐANG CHỜ BẠN ĐẤU**, bấm **SAO CHÉP LỜI MỜI** rồi gửi riêng cho bạn đấu. Gửi nguyên dòng `IPv4:cổng/mã`. Nút **Hiện mã** chỉ để đối chiếu. Nếu mã đang hiện, nhấn **Esc** để che mã và giữ phòng mở. Game cũng che mã khi chuyển cửa sổ hoặc sao chép. Nếu báo chưa sao chép được, thử lại và kiểm tra bên nhận đã có lời mời mới.
 
 **Người vào phòng**
@@ -30,7 +30,7 @@ Trong gói Windows, mở `Choi-ngay.html` cạnh game và bấm **Đấu LAN tr�
 
 Khi đang sửa lời mời, nhấn **Esc** hoặc bấm mũi tên quay lại để che mã và giữ dòng đang nhập. Thao tác này cũng kiểm tra định dạng. Bấm lần nữa để về sảnh và xóa lời mời.
 
-Lời mời dùng **một lần**. Phòng chờ tối đa **10 phút**. Đồng hồ bên phải địa chỉ đổi màu trong phút cuối. Hết giờ, tạo lại phòng và gửi mã mới. Nếu cần đổi bộ trong lúc chờ, bấm **Hủy chờ** khi nút này còn hiện. Để đổi nửa sân hoặc linh thú, về sảnh và mở **Linh thú**. Trong cùng lần mở game, khi quay lại **Đấu với bạn** bạn sẽ thấy vai trò, bộ bài và lựa chọn đi trước lần gần nhất. Game nhớ riêng bộ mẫu và bộ đủ ảnh trong phiên. Nếu đổi mạng, hãy kiểm tra lại địa chỉ ở thẻ **Tạo phòng**. Khi tạo lại phòng, gửi lời mời mới.
+Lời mời dùng **một lần**. Phòng chờ tối đa **10 phút**. Đồng hồ bên phải địa chỉ đổi màu trong phút cuối. Hết giờ, tạo lại phòng và gửi mã mới. Nếu cần đổi bộ trong lúc chờ, bấm **Hủy chờ** khi nút này còn hiện. Để đổi nửa sân hoặc linh thú, về sảnh và mở **Linh thú**. Trong cùng lần mở game, khi quay lại **Đấu với bạn** bạn sẽ thấy vai trò và bộ bài lần gần nhất. Game nhớ riêng bộ mẫu và bộ đủ ảnh trong phiên. Nếu đổi mạng, hãy kiểm tra lại địa chỉ ở thẻ **Tạo phòng**. Khi tạo lại phòng, gửi lời mời mới.
 
 **Đang nối lại** có thể xuất hiện ngay cả khi máy khách chưa thấy bàn. Chủ phòng có thể đã bắt đầu ván. Giữ game mở ở cả hai máy. Nếu lỡ bấm **Rời phòng**, chọn **Quay lại** hoặc nhấn **Esc** trong hộp xác nhận để tiếp tục chờ. Nếu bàn đã tới trong lúc hộp thoại mở, game đưa bạn vào ván ngay khi quay lại.
 
@@ -67,11 +67,11 @@ Chế độ này dành cho mạng riêng. Giữ nguyên tường lửa và khôn
 
 - [ ] Chọn hai bộ khác nhau, chẳng hạn **Mèo Meme** và **Ai Hỏi**. Máy A dùng **Bit** với **Toàn cầu**, máy B dùng **Quạc** với **Phố đèn lồng**.
 - [ ] Ở máy B, nhập thử một mã thiếu ký tự. Bấm **Esc** để kiểm tra báo lỗi khi đã che mã. Bấm **Esc** lần hai, vào lại **Đấu với bạn** và kiểm tra ô mời đã trống.
-- [ ] A tạo phòng, chọn **Bạn** đi trước. B dán lời mời. Cả hai thấy A đi trước và thấy hai nửa sân đúng phía theo góc nhìn của mình.
+- [ ] A tạo phòng, B dán lời mời. Cả hai chọn mặt xu và thấy cùng một kết quả. Người thắng chọn lượt, rồi cả hai thấy đúng người đó đi trước và thấy hai nửa sân đúng phía theo góc nhìn của mình.
 - [ ] Mỗi bên úp một lá khi có thể. Đối thủ chỉ thấy mặt lưng. So sánh lượt, LP, số lá trên tay và kết quả một chuỗi đáp trả. Bấm nhanh hai lần vào cùng lệnh chỉ thực hiện một nước.
 - [ ] Máy B mở **Phòng LAN** và giữ menu. Máy A đi hai nước liên tiếp khi có thể. Chờ máy B báo bàn đã cập nhật rồi ngắt mạng ngắn trên máy B. Kiểm tra đồng hồ trên menu và kết nối lại trước khi hết đếm ngược. Xác nhận đúng quyền đi, hai nước đều có trong nhật ký và mỗi sự kiện chỉ xuất hiện một lần.
 - [ ] Mở hộp thoại xin thua khi đối thủ sắp đi. Đợi người kia đánh một lá, trở lại bàn xem nước mới rồi kiểm tra xem lệnh xin thua có bị gửi ngoài ý muốn hay không.
-- [ ] Kết thúc ván, đổi bộ và để một bên bấm **TÁI ĐẤU** trước. Ván mới chỉ bắt đầu khi bên kia đồng ý. B đi trước, hai nửa sân và linh thú giữ nguyên.
+- [ ] Kết thúc ván, đổi bộ và để một bên bấm **TÁI ĐẤU** trước. Ván mới chỉ bắt đầu khi bên kia đồng ý, và xu được tung lại. Hai nửa sân và linh thú giữ nguyên.
 - [ ] Thử hủy rồi xác nhận xin thua. Nếu mất Wi-Fi đúng lúc gửi kết quả, giữ cửa sổ chủ phòng mở. Thử bấm rời, đọc cảnh báo rồi bấm **Quay lại**. Khôi phục Wi-Fi và đối chiếu kết quả hai bên. Rời phòng, kiểm tra bản lưu đấu máy cũ và đổi vai để B mở phòng mới cho A vào.
 - [ ] Trong ván thử riêng, để hết thời hạn nối lại. Ghi nhận bản game, máy chủ, loại kết nối, bước xảy ra lỗi và thông báo trên mỗi máy. Che địa chỉ và mã mời trong ảnh gửi kèm.
 

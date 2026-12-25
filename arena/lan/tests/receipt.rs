@@ -34,13 +34,27 @@ fn timed(client: &mut Session, kind: &str, seconds: u64) -> (Instant, Value) {
     }
 }
 
+/// Chọn mặt, rồi người thắng chọn sao cho chủ phòng đi trước.
+fn toss(host: &mut Session, guest: &mut Session, round: u32) {
+    for client in [&mut *host, &mut *guest] {
+        let e = next(client, "toss");
+        assert_eq!((&e["stage"], &e["round"]), (&json!("face"), &json!(round)));
+    }
+    assert!(guest.send(&json!({"op":"face","round":round,"face":1}).to_string()));
+    let e = next(host, "toss");
+    assert_eq!(next(guest, "toss")["chooser"], e["chooser"]);
+    let home = e["chooser"] == 0;
+    let winner = if home { host } else { guest };
+    assert!(winner.send(&json!({"op":"order","round":round,"first":home}).to_string()));
+}
+
 fn pair() -> (Session, Session) {
-    let mut host =
-        Session::open(r#"{"op":"host","ip":"127.0.0.1","deck":"meo","first":0}"#).unwrap();
+    let mut host = Session::open(r#"{"op":"host","ip":"127.0.0.1","deck":"meo"}"#).unwrap();
     let invite = next(&mut host, "hosting");
     let mut guest =
         Session::open(&json!({"op":"join","invite":invite["invite"],"deck":"ai-hoi"}).to_string())
             .unwrap();
+    toss(&mut host, &mut guest, 1);
     for client in [&mut host, &mut guest] {
         assert_eq!(next(client, "state")["packet"]["state"]["winner"], -2);
     }
@@ -121,6 +135,7 @@ fn immediate_rematch_never_overtakes_result_ack() {
             json!({"kind":"resultAck","round":round,"rev":0,"winner":winner})
         );
         assert_eq!(next(&mut guest, "state")["homeReady"], true);
+        toss(&mut host, &mut guest, round + 1);
         for client in [&mut host, &mut guest] {
             let new_round = next(client, "state");
             assert_eq!(new_round["round"], round + 1);

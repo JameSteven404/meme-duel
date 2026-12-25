@@ -39,6 +39,7 @@ Words: TP = turn player. NTP = the other player. EMZ = Extra Monster Zone. MMZ =
 - **SET-5** [O] Each player starts with 8000 LP and draws 5 cards from the top of a shuffled Deck. No guaranteed monster, no mulligan. [RB 32](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=19) [RB 33](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=19)
 - **SET-6** [O] There is no maximum LP. 8000 is only the start value: LP may be gained at or above 8000. [DB 197](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=197&request_locale=ja)
 - **SET-7** [D] No turn limit. A duel ends only by WIN-*. An engine guard against endless replays must be a technical abort, never a result decided by LP. [RB 32](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=19)
+- **SET-8** [O] Before any card is drawn, a random toss picks a winner, and the winner chooses to go first or second. Only then are the opening hands dealt (SET-5). [RB 33](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=19) [D] Each player holds one face of the coin: whoever picks first takes that face, the other gets the one left.
 
 ## 2. Winning and losing
 

@@ -47,7 +47,6 @@ pub(crate) enum Opening {
         #[serde(default)]
         port: u32,
         deck: String,
-        first: Option<u8>,
         #[serde(default)]
         skin: u32,
         #[serde(default)]
@@ -104,6 +103,16 @@ pub(crate) enum Command {
         round: u32,
         deck: String,
     },
+    /// Chọn mặt xu trước hiệp `round`.
+    Face {
+        round: u32,
+        face: u8,
+    },
+    /// Người thắng tung xu chọn đi trước hay đi sau.
+    Order {
+        round: u32,
+        first: bool,
+    },
     /// Đã chiếu xong phim của gói số `serial`.
     Seen {
         round: u32,
@@ -141,8 +150,8 @@ impl Version {
             Version {
                 // v5 plays the new rules: other packets, and a revision and serial of its own for
                 // each seat. Reject older peers before exchanging styles, even with the same catalog.
-                // v6 adds the clock to every state.
-                protocol: 6,
+                // v6 adds the clock to every state. v7 tosses a coin before every round.
+                protocol: 7,
                 build: env!("CARGO_PKG_VERSION").to_owned(),
                 ruleset: RULESET,
                 catalog: Blake2s256::digest(bytes).into(),
@@ -267,8 +276,8 @@ mod tests {
                 .unwrap()
         };
         assert!(fresh().check().is_ok());
-        assert_eq!(fresh().protocol, 6);
-        for protocol in [1, 2, 3, 4, 5] {
+        assert_eq!(fresh().protocol, 7);
+        for protocol in [1, 2, 3, 4, 5, 6] {
             let mut previous = fresh();
             previous.protocol = protocol;
             assert_eq!(previous.check(), Err(Fault::Version));

@@ -139,6 +139,40 @@ fn paired(home: &Client, away: &Client, round: u32, revs: [u32; 2], resumed: boo
     same_table(&events);
     events
 }
+/// Tung xu như người chơi thật, có đứt mạng giữa chừng. Ghế đi trước là (round - 1) % 2.
+fn toss(home: &Client, away: &Client, round: u32) {
+    let clients = [home, away];
+    let both = |resumed: bool| {
+        let e = clients.map(|c| c.event("toss"));
+        for (seat, e) in e.iter().enumerate() {
+            assert_eq!((&e["seat"], &e["round"]), (&json!(seat), &json!(round)));
+            assert_eq!(e["resumed"], resumed);
+            assert!(e.get("home").is_none() && e.get("away").is_none());
+        }
+        assert_eq!(e[0]["faces"], e[1]["faces"]);
+        assert_eq!(e[0]["chooser"], e[1]["chooser"]);
+        e
+    };
+    assert_eq!(both(false)[0]["stage"], "face");
+    // Cả hai bấm cùng một mặt gần như cùng lúc.
+    for client in clients {
+        client.send(json!({"op":"face","round":round,"face":0}));
+    }
+    let [e, _] = both(false);
+    away.send(json!({"op":"drop"}));
+    for client in clients {
+        client.event("reconnecting");
+    }
+    let [again, _] = both(true);
+    for key in ["faces", "side", "chooser", "stage"] {
+        assert_eq!(again[key], e[key], "nối lại không được tung lại");
+    }
+    let winner = e["chooser"].as_u64().unwrap() as usize;
+    let first = (round as usize - 1) % 2;
+    clients[1 - winner].send(json!({"op":"order","round":round,"first":true}));
+    clients[1 - winner].err("turn", false);
+    clients[winner].send(json!({"op":"order","round":round,"first":winner == first}));
+}
 fn same_table(events: &[Value; 2]) {
     let [a, b] = events.each_ref().map(|e| &e["packet"]["state"]);
     for key in ["turn", "actor", "active", "stage", "winner", "reason"] {
@@ -228,9 +262,8 @@ fn lifecycle_and_real_duel() {
         assert!(lan_poll(client.0).is_null());
     }
     wait_idle();
-    let home = Client::open(
-        json!({"op":"host","ip":"127.0.0.1","deck":"meo","skin":3,"familiar":6,"first":0}),
-    );
+    let home =
+        Client::open(json!({"op":"host","ip":"127.0.0.1","deck":"meo","skin":3,"familiar":6}));
     let lobby = home.event("hosting");
     assert_eq!(lobby["code"].as_str().unwrap().len(), 64);
     assert_eq!(lobby["ip"], "127.0.0.1");
@@ -255,6 +288,7 @@ fn lifecycle_and_real_duel() {
     }
     let away = Client::open(args.clone());
     let clients = [&home, &away];
+    toss(&home, &away, 1);
     let intro = paired(&home, &away, 1, [0, 0], false);
     assert!(!home.accepts(json!({"op":"play","round":1,"rev":0,"index":0,"seat":1})));
     assert!(!away.accepts(json!({"op":"surrender","rev":0})));
@@ -334,6 +368,7 @@ fn lifecycle_and_real_duel() {
     home.err("ready", false);
     reconnect(clients, 0, 1, revs, &voted);
     away.send(json!({"op":"rematch","round":1,"deck":"meo"}));
+    toss(&home, &away, 2);
     let mut states = paired(&home, &away, 2, [0, 0], false);
     assert_eq!(states[0]["home"], "ai-hoi");
     assert_eq!(states[1]["away"], "meo");
