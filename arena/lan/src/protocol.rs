@@ -91,9 +91,24 @@ impl Style {
 #[derive(Deserialize, Serialize, Debug)]
 #[serde(tag = "op", rename_all = "lowercase", deny_unknown_fields)]
 pub(crate) enum Command {
-    Play { round: u32, rev: u32, index: u32 },
-    Surrender { round: u32, rev: u32 },
-    Rematch { round: u32, deck: String },
+    Play {
+        round: u32,
+        rev: u32,
+        index: u32,
+    },
+    Surrender {
+        round: u32,
+        rev: u32,
+    },
+    Rematch {
+        round: u32,
+        deck: String,
+    },
+    /// Đã chiếu xong phim của gói số `serial`.
+    Seen {
+        round: u32,
+        serial: u32,
+    },
     Sync {},
     Drop {},
 }
@@ -126,7 +141,8 @@ impl Version {
             Version {
                 // v5 plays the new rules: other packets, and a revision and serial of its own for
                 // each seat. Reject older peers before exchanging styles, even with the same catalog.
-                protocol: 5,
+                // v6 adds the clock to every state.
+                protocol: 6,
                 build: env!("CARGO_PKG_VERSION").to_owned(),
                 ruleset: RULESET,
                 catalog: Blake2s256::digest(bytes).into(),
@@ -251,8 +267,8 @@ mod tests {
                 .unwrap()
         };
         assert!(fresh().check().is_ok());
-        assert_eq!(fresh().protocol, 5);
-        for protocol in [1, 2, 3, 4] {
+        assert_eq!(fresh().protocol, 6);
+        for protocol in [1, 2, 3, 4, 5] {
             let mut previous = fresh();
             previous.protocol = protocol;
             assert_eq!(previous.check(), Err(Fault::Version));

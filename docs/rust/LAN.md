@@ -2,7 +2,7 @@
 
 Hai người dùng hai máy Windows trên **cùng mạng nội bộ riêng**, qua Wi-Fi hoặc dây mạng. Cả hai giải nén đầy đủ cùng một bản game và mở `MemeDuel.exe`. Chọn một người làm chủ phòng. Máy đó giữ ván đấu trong bộ nhớ nên hãy chơi với người bạn tin tưởng.
 
-**Khi nâng cấp lên v0.2.0, hãy cập nhật cả hai máy.** Bốn sân và tám linh thú dùng giao thức LAN 3. Bản v0.1.1 và các bản dùng giao thức 1 hoặc 2 sẽ báo khác phiên bản khi ghép phòng, kể cả khi cả hai người dùng linh thú cũ. Từ bản có Sân meme, giao thức là 4: máy còn dùng v0.2.0 hoặc v0.3.0-beta.1 cũng sẽ báo khác phiên bản. Từ bản dùng luật mới, giao thức là 5 và không vào chung phòng với bản cũ hơn. Cho tới bước 30 của [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md), hãy mở cả hai máy với `-newRules` để chữ trên lá đúng với luật đang đấu.
+**Khi nâng cấp lên v0.2.0, hãy cập nhật cả hai máy.** Bốn sân và tám linh thú dùng giao thức LAN 3. Bản v0.1.1 và các bản dùng giao thức 1 hoặc 2 sẽ báo khác phiên bản khi ghép phòng, kể cả khi cả hai người dùng linh thú cũ. Từ bản có Sân meme, giao thức là 4: máy còn dùng v0.2.0 hoặc v0.3.0-beta.1 cũng sẽ báo khác phiên bản. Từ bản có đồng hồ ván đấu, giao thức là 6 và không vào chung phòng với bản cũ hơn. Cho tới bước 30 của [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md), hãy mở cả hai máy với `-newRules` để chữ trên lá đúng với luật đang đấu.
 
 Trong gói Windows, mở `Choi-ngay.html` cạnh game và bấm **Đấu LAN trên hai máy**. Bạn có thể đọc hướng dẫn, cách xử lý lỗi và các bước thử một ván ngay cả khi không có Internet.
 
@@ -36,6 +36,7 @@ Lời mời dùng **một lần**. Phòng chờ tối đa **10 phút**. Đồng 
 
 ## Trong và sau ván đấu
 
+- **Mỗi người có 300 giây.** Giờ chỉ trừ khi bạn đang phải chọn, không trừ lúc chiếu hiệu ứng. Đầu lượt của bạn được cộng 60 giây, đầu lượt đối thủ được cộng 30 giây, nhiều nhất là 300. Hết giờ thì thua ván. Mất kết nối thì đồng hồ dừng.
 - Mở **Phòng LAN** để xem nhãn **Bộ mẫu** hoặc **Đủ ảnh** cạnh vị trí của hai người. Hai bộ có thể cùng tên Mèo Meme. Nhãn này cho biết lựa chọn đã được hai máy nhận trong ván đang diễn ra. Đổi bộ lúc chờ tái đấu chỉ có hiệu lực khi ván kế tiếp bắt đầu.
 - Khi muốn so hai màn hình, dừng đi bài, chờ hiệu ứng xong rồi cùng mở **Phòng LAN**. Đọc **Ván**, **Lượt** và **Mã bàn**. Nếu có dòng báo cập nhật, trở lại bàn, chờ xong rồi mở lại menu. Chỉ so khi không ai đang chọn dở, ví dụ lúc một bên đang được hỏi đi bài hay đáp trả. Nếu cùng ván, cùng lượt mà mã vẫn khác, ghi lại hai mã và các bước trước đó để báo lỗi. Không gửi lời mời.
 - Trên mỗi máy, bạn ở phía dưới với nửa sân và linh thú mình chọn. Đối thủ ở phía trên. Bạn thấy số lá trên tay đối thủ, còn mặt các lá ấy được giấu. Xem thêm [luật chơi](LUAT.md).

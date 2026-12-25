@@ -1,6 +1,7 @@
 //! Two-player, private-IPv4 transport over an authenticated Noise channel.
 //! The authoritative room lives on the host. All network work runs on a bounded
 //! number of cancellable workers. See README.md for the C ABI and the trust model.
+mod clock;
 mod duel;
 mod network;
 mod play;
