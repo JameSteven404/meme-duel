@@ -2,8 +2,8 @@
 use super::data::*;
 use super::state::*;
 
-/// Đánh được ai: mọi quái đối thủ, mục tiêu hợp lệ, có được đánh trực tiếp không.
-type Aims = (Vec<Obj>, Vec<Obj>, bool);
+/// Đánh được ai: mục tiêu hợp lệ, có được đánh trực tiếp không, và bên thủ có phải chọn hộ không.
+type Aims = (Vec<Obj>, bool, bool);
 
 impl State {
     pub(super) fn aims(&self, u: Uid) -> Aims {
@@ -15,7 +15,6 @@ impl State {
             .collect();
         let open = |f: &Uid| !self.has(*f, |g| *g == Give::Hidden);
         // Quái "phải bị đánh" thắng mọi lệnh cấm chọn (BAT-15).
-        // shortcut: có nhiều quái như vậy thì người đánh tự chọn; muốn đúng hẳn thì để bên thủ chọn.
         let aims: Vec<Uid> = if lures.is_empty() {
             foes.iter().copied().filter(open).collect()
         } else {
@@ -23,7 +22,7 @@ impl State {
         };
         let direct = lures.is_empty() && (aims.is_empty() || self.has(u, |g| *g == Give::Direct));
         let objs = |v: Vec<Uid>| v.into_iter().map(|f| self.obj(f)).collect();
-        (objs(foes), objs(aims), direct)
+        (objs(aims), direct, lures.len() > 1)
     }
     pub(super) fn may_attack(&self, u: Uid) -> bool {
         let c = self.c(u);
@@ -33,7 +32,7 @@ impl State {
             && !self.has(u, |g| *g == Give::NoAttack)
             && !self.barred(c.ctrl, |n| *n == No::Attack)
             && {
-                let (_, aims, direct) = self.aims(u);
+                let (aims, direct, _) = self.aims(u);
                 direct || !aims.is_empty()
             }
     }
@@ -54,41 +53,59 @@ impl State {
     }
     /// `None` là thôi đánh, `Some(None)` là đánh trực tiếp.
     fn aim(&mut self, u: Uid, again: bool) -> Go<Option<Option<Obj>>> {
-        let (foes, aims, direct) = self.aims(u);
+        let (aims, direct, forced) = self.aims(u);
+        let foes = self.foes(u);
         let mut opts: Vec<Opt> = aims.iter().map(|o| Opt::card(Act::Card, o.uid)).collect();
+        let lures = opts.clone();
         if direct {
             opts.push(Opt::plain(Act::Attack));
         }
         if again {
             opts.push(Opt::plain(Act::Pass));
         }
-        let o = self.ask_one(
-            self.active,
-            if again { Ask::Replay } else { Ask::Victim },
-            Some(u),
-            opts,
-        )?;
+        // Nhiều quái "phải đánh lá này" thì bên thủ chọn con bị đánh (BAT-15). Chọn lại thì người đánh nói đánh tiếp hay thôi trước.
+        let mut o = Opt::plain(Act::Done);
+        if again || !forced {
+            let ask = if again { Ask::Replay } else { Ask::Victim };
+            o = self.ask_one(self.active, ask, Some(u), opts)?;
+        }
         if o.act == Act::Pass {
             self.fight = None;
             return Ok(None);
+        }
+        if forced {
+            o = self.ask_one(1 - self.active, Ask::Victim, Some(u), lures)?;
         }
         let to = o.card.map(|t| self.obj(t));
         self.fight = Some(Fight {
             from: self.obj(u),
             to,
             foes,
-            aims,
-            direct,
+            moved: false,
             over: false,
         });
         Ok(Some(to))
     }
-    /// BAT-7: bên thủ đổi quái hoặc đổi mục tiêu hợp lệ thì người đánh chọn lại. Không phải tuyên bố mới (BAT-10).
+    fn foes(&self, u: Uid) -> Vec<Obj> {
+        let all = self.units(1 - self.c(u).ctrl);
+        all.map(|f| self.obj(f)).collect()
+    }
+    /// Quái bên thủ đã đổi thì vẫn phải chọn lại, dù ngay sau đó sân trở về như cũ (BAT-7).
+    pub(super) fn stir(&mut self) {
+        let Some(f) = &self.fight else { return };
+        if self.stage == Stage::BattleStep && self.foes(f.from.uid) != f.foes {
+            self.fight.as_mut().expect("đang đánh").moved = true;
+        }
+    }
+    /// BAT-7: bên thủ thêm, bớt quái, hoặc không được đánh trực tiếp nữa, thì người đánh chọn lại.
+    /// Chỉ đổi luật chọn mục tiêu thì đòn đánh vẫn tiếp tục. Không phải tuyên bố mới (BAT-10).
     pub(super) fn replay(&mut self) -> Go<bool> {
         let Some(f) = self.fight.clone() else {
             return Ok(false);
         };
-        if self.aims(f.from.uid) == (f.foes, f.aims, f.direct) {
+        self.stir();
+        let moved = self.fight.as_ref().is_some_and(|f| f.moved);
+        if !moved && (f.to.is_some() || self.aims(f.from.uid).1) {
             return Ok(false);
         }
         self.split();
@@ -99,7 +116,8 @@ impl State {
     }
 
     // ---- Damage Step ----
-    /// Không tính sát thương được nữa (DMG-12). Chỉ mất quyền đánh trực tiếp thì đòn vẫn tiếp tục.
+    /// Không tính sát thương được nữa (DMG-12). Chỉ mất quyền đánh trực tiếp thì đòn vẫn tiếp tục;
+    /// đã vào Damage Step thì bị cấm đánh cũng vậy.
     pub(super) fn broken(&self) -> bool {
         self.fight.as_ref().is_none_or(|f| {
             let a = self.c(f.from.uid);
@@ -107,7 +125,6 @@ impl State {
                 || !self.here(f.from)
                 || a.guard
                 || !a.up
-                || self.has(f.from.uid, |g| *g == Give::NoAttack)
                 || f.to
                     .is_some_and(|t| !self.here(t) || self.c(t.uid).ctrl == a.ctrl)
         })
@@ -213,12 +230,21 @@ impl State {
             .filter(|u| self.c(*u).marked.is_some())
             .collect();
         let Some(f) = self.fight.clone() else { return };
-        for u in dead {
-            let foe = if u == f.from.uid { f.to } else { Some(f.from) };
-            let by = foe.map(|o| self.c(o.uid).ctrl);
+        let foe_of = |u: Uid| if u == f.from.uid { f.to } else { Some(f.from) };
+        // Ghi hết trước khi dời lá nào, vì quái mượn rời sân là về tay chủ.
+        let blow = |u: Uid| (u, foe_of(u), foe_of(u).map(|o| self.c(o.uid).ctrl));
+        let dead: Vec<_> = dead.into_iter().map(blow).collect();
+        // Cùng chết: lá khác vẫn thấy mỗi con phá một con, còn chính chúng đã rời sân nên không kích được (BAT-20).
+        let tie = dead.len() > 1;
+        if tie {
+            for (u, foe, by) in &dead {
+                self.tell(*foe, None, Some(self.obj(*u)), *by, Fact::Beat);
+            }
+        }
+        for (u, foe, by) in dead {
             let old = self.obj(u);
             self.mv_by(u, Zone::Grave, 0, Why::ByBattle, by);
-            if let Some(o) = foe.filter(|o| self.here(*o)) {
+            if let Some(o) = foe.filter(|o| !tie && self.here(*o)) {
                 self.tell(Some(o), None, Some(old), by, Fact::Beat);
             }
         }

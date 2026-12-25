@@ -367,15 +367,12 @@ impl State {
             self.actor = Some(t.seat);
             self.arrive(u, t.seat, (t.slot, t.guard), t.how, t.proper, t.came);
         }
-        self.used(
-            &t.paid,
-            u,
-            if t.how == How::Tribute {
-                Why::Tribute
-            } else {
-                Why::Material
-            },
-        );
+        // Lượt gọi bị vô hiệu thì nguyên liệu không tính là đã làm nguyên liệu, còn hiến tế thì vẫn tính (NEG-9).
+        if t.how == How::Tribute {
+            self.used(&t.paid, u, Why::Tribute);
+        } else if !t.negated {
+            self.used(&t.paid, u, Why::Material);
+        }
         self.actor = None;
     }
     fn used(&mut self, paid: &[Obj], boss: Uid, why: Why) {

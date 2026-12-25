@@ -366,7 +366,8 @@ impl State {
             .collect();
         let mut all: Vec<(Uid, &'static Effect)> = vec![];
         for u in self.everyone() {
-            if self.r.lasting(self.c(u).print) && self.working(u) {
+            // Quái đã thua trận thì hiệu ứng duy trì của nó tắt ngay (DMG-19).
+            if self.r.lasting(self.c(u).print) && self.working(u) && self.c(u).marked.is_none() {
                 all.extend(
                     self.row(u)
                         .fx
@@ -623,7 +624,14 @@ impl State {
         } else {
             vec![self.mod_num(give, to.uid, cx)]
         };
-        let own = cx.src.uid == to.uid && self.row(to.uid).ty.class() == Class::Monster;
+        // Hiệu ứng đổi được cả quái khác thì phần nó tự cho mình cũng ở lại khi nó bị vô hiệu (NEG-14).
+        let alone = |e: &Effect| {
+            let wide = |o: &Op| matches!(o, Op::Give { to, .. } if *to != Sel::This);
+            !ops(&e.run).flat_map(Op::deep).any(wide)
+        };
+        let own = cx.src.uid == to.uid
+            && self.row(to.uid).ty.class() == Class::Monster
+            && cx.fx.is_none_or(alone);
         for give in list {
             let kills: fn(&Give) -> bool = match give {
                 Give::AtkIs(_) => |g| matches!(g, Give::Atk(_) | Give::AtkIs(_)),

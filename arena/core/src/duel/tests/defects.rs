@@ -81,7 +81,6 @@ const KONAMI: &str = r#"{"code":"ZVEIL","name":"ZVEIL","type":"effect","theme":"
 {"code":"ZMAY","name":"ZMAY","type":"spell","theme":"T","fx":[{"kind":"activate","do":[{"gain":100},"then",{"if":{"test":[{"lp_at_most":["mine",1]}],"run":[{"draw":1}]}}]}]}"#;
 
 #[test]
-#[ignore = "đổi cách chơi của lá có thật, chờ chủ dự án duyệt"]
 fn a_new_choice_of_targets_alone_is_no_replay() {
     let mut s = bench(made(KONAMI), "V6", 3, 0);
     let (a, v, _x) = (s.unit(0, "V4B"), s.unit(1, "ZVEIL"), s.unit(1, "V3"));
@@ -105,7 +104,6 @@ fn a_new_choice_of_targets_alone_is_no_replay() {
     }
 }
 #[test]
-#[ignore = "đổi cách chơi của lá có thật, chờ chủ dự án duyệt"]
 fn a_watcher_of_other_summons_stays_quiet_in_the_damage_step() {
     let mut s = bench(made(KONAMI), "V6", 3, 0);
     let (a, f, w) = (s.unit(0, "V4B"), s.unit(1, "ZFLOAT"), s.unit(1, "ZWATCH"));
@@ -118,7 +116,6 @@ fn a_watcher_of_other_summons_stays_quiet_in_the_damage_step() {
     assert_eq!(d.zone(f), Zone::Grave);
 }
 #[test]
-#[ignore = "đổi cách chơi của lá có thật, chờ chủ dự án duyệt"]
 fn a_monster_beaten_in_battle_stops_its_lasting_effects() {
     let mut s = bench(made(KONAMI), "V6", 3, 0);
     let (a, m) = (s.unit(0, "XAFTER"), s.unit(1, "ZMUTE"));
@@ -278,4 +275,122 @@ fn a_flip_summon_is_negated_face_up() {
     assert!(d.may_use(n) && d.live.c(v).up);
     d.use_(n).calm();
     assert_eq!(d.zone(v), Zone::Grave);
+}
+
+// ---- Lõi từng chơi khác Master Duel ở lá có thật ----
+const MASTER: &str = r#"{"code":"A01POP","name":"A01POP","type":"spell","theme":"T","fx":[{"kind":"activate","target":[{"of":{"side":"theirs"}}],"do":[{"destroy":"target"},"if_so",{"draw":1}]}]}
+{"code":"A10PAY","name":"A10PAY","type":"trap","theme":"T","fx":[{"kind":"activate","when":true,"on":{"attack_declared":{"of":{"side":"theirs"}}},"do":[{"negate":"attack"},"if_so",{"gain":500}]}]}
+{"code":"A11DDWL","name":"A11DDWL","type":"effect","theme":"T","level":4,"atk":1500,"def":1600,"fx":[{"kind":"trigger","on":{"fight":["after",{"this":true}]},"do":[{"banish":"partner"},"also",{"banish":"this"}]}]}
+{"code":"A11WIN","name":"A11WIN","type":"effect","theme":"T","level":4,"atk":1600,"def":1000,"fx":[{"kind":"trigger","must":true,"on":{"beat_in_battle":{"this":true}},"do":[{"gain":500}]}]}
+{"code":"A11DOJO","name":"A11DOJO","type":"lasting","theme":"T","fx":[{"kind":"activate","do":[]},{"kind":"static","do":[{"give":{"to":{"all":{"side":"mine","face":"up"}},"give":[{"def":250}]}}]}]}
+{"code":"LURE","name":"LURE","type":"effect","theme":"T","level":4,"atk":1000,"def":2000,"fx":[{"kind":"static","do":[{"give":{"to":"this","give":["lure"]}}]}]}"#;
+
+#[test]
+fn material_of_a_negated_summon_draws_nothing() {
+    for negated in [false, true] {
+        let mut s = bench(&pool().rules, "AH-01", 3, 0);
+        let (m, x, n) = (s.unit(0, "AH-01"), s.extra(0, "AH-E1"), s.set(1, "BR-20"));
+        let mut d = s.duel();
+        d.go(Act::Link, x);
+        let mut drew = false;
+        while !d.idle() {
+            match d.q().ask {
+                Ask::Material => d.play(0).unwrap(),
+                Ask::Slot => d.play(0).unwrap(),
+                _ if negated && d.may_use(n) => _ = d.use_(n),
+                _ if d.may_use(m) => {
+                    drew = true;
+                    d.use_(m);
+                }
+                _ => _ = d.pass(),
+            }
+        }
+        assert_eq!(drew, !negated);
+    }
+}
+#[test]
+fn a_draw_after_another_step_needs_its_card_first() {
+    let can = |deck: usize| {
+        let mut s = bench(made(MASTER), "V6", 3, 0);
+        s.p[0].deck.truncate(deck);
+        let a = s.hand(0, "A01POP");
+        s.unit(1, "V3");
+        s.duel().may_use(a)
+    };
+    assert_eq!((can(0), can(1)), (false, true));
+}
+#[test]
+fn a_spell_is_not_in_the_hand_it_returns() {
+    let can = |others: usize| {
+        let mut s = bench(&pool().rules, "AH-01", 3, 0);
+        let a = s.hand(0, "CP9");
+        for _ in 0..others {
+            s.hand(0, "AH-01");
+        }
+        s.duel().may_use(a)
+    };
+    assert_eq!((can(0), can(1)), (false, true));
+}
+#[test]
+fn the_defender_picks_between_two_monsters_that_must_be_attacked() {
+    let mut s = bench(made(MASTER), "V6", 3, 0);
+    let (a, _x, y) = (s.unit(0, "V6"), s.unit(1, "LURE"), s.unit(1, "LURE"));
+    let mut d = s.duel();
+    d.end(Stage::BattleStart).calm();
+    d.go(Act::Attack, a);
+    assert_eq!((d.who(), d.q().ask), (1, Ask::Victim));
+    d.take(y).calm();
+    assert_eq!(d.zone(y), Zone::Grave);
+}
+#[test]
+fn monsters_that_die_together_get_no_reward_of_their_own() {
+    for first in 0..2 {
+        let mut s = bench(made(MASTER), "V6", 3, 0);
+        let mut u = [Uid(0); 2];
+        for seat in [first, 1 - first] {
+            u[seat as usize] = s.unit(seat, "A11WIN");
+        }
+        let mut d = s.duel();
+        d.hit(u[0], Some(u[1])).calm();
+        assert_eq!((d.zone(u[0]), d.zone(u[1])), (Zone::Grave, Zone::Grave));
+        assert_eq!((d.lp(0), d.lp(1)), (8000, 8000));
+    }
+}
+#[test]
+fn an_attack_that_already_ended_is_not_negated() {
+    for spin in [false, true] {
+        let mut s = bench(made(MASTER), "V6", 3, 0);
+        let (a, v) = (s.unit(0, "V4"), s.unit(1, "V3"));
+        let (t, x) = (s.set(1, "A10PAY"), s.set(1, "XSPIN"));
+        let mut d = s.duel();
+        d.hit(a, Some(v));
+        while !d.may_use(t) {
+            d.pass();
+        }
+        d.use_(t);
+        while spin && !d.may_use(x) {
+            d.pass();
+        }
+        if spin {
+            d.use_(x).take(a);
+        }
+        d.calm();
+        assert_eq!(d.lp(1), if spin { 8000 } else { 8500 });
+    }
+}
+#[test]
+fn a_trap_that_keeps_raising_def_works_before_damage_calculation() {
+    let mut s = bench(made(MASTER), "V6", 3, 0);
+    let (a, w, t) = (
+        s.unit(0, "V4B"),
+        s.wall(1, "A11DDWL", true),
+        s.set(1, "A11DOJO"),
+    );
+    let mut d = s.duel();
+    d.hit(a, Some(w));
+    while !(d.live.stage == Stage::DmgStart && d.may_use(t)) {
+        d.pass();
+    }
+    d.use_(t).calm();
+    assert_eq!((d.zone(w), d.lp(0)), (Zone::Monster, 7950));
 }

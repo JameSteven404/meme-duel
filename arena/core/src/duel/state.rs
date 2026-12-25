@@ -322,10 +322,9 @@ pub struct Try {
 pub struct Fight {
     pub from: Obj,
     pub to: Option<Obj>,
-    /// Lúc chọn mục tiêu: mọi quái đối thủ, mục tiêu hợp lệ, và có được đánh trực tiếp không (BAT-7, BAT-8).
+    /// Quái của bên thủ lúc chọn mục tiêu, và chúng đã đổi lần nào chưa (BAT-7).
     pub foes: Vec<Obj>,
-    pub aims: Vec<Obj>,
-    pub direct: bool,
+    pub moved: bool,
     /// Quái đánh đã bị đổi thế, bị úp hoặc đổi chủ. Quay lại như cũ cũng không cứu được đòn (BAT-12).
     pub over: bool,
 }

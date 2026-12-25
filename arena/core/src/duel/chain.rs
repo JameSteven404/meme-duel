@@ -63,7 +63,7 @@ fn acts(e: &Effect, run: &[Item]) -> Vec<Does> {
     out
 }
 /// Nhịp nào của Damage Step dùng được hiệu ứng nhanh này (DMG-2, DMG-3, DMG-5).
-fn fits_damage(e: &Effect, ty: Type, stage: Stage) -> bool {
+fn fits_damage(r: &Row, e: &Effect, stage: Stage) -> bool {
     let early = matches!(stage, Stage::DmgStart | Stage::DmgBefore);
     match e.damage_step {
         Some(false) => return false,
@@ -92,10 +92,16 @@ fn fits_damage(e: &Effect, ty: Type, stage: Stage) -> bool {
                 | Give::Swapped
         )
     };
-    let stats = ops(&e.run).any(|o| matches!(o, Op::Give { give, .. } if give.iter().any(changes)));
+    // Bẫy duy trì đổi ATK, DEF bằng hiệu ứng duy trì của nó thì cũng là lá đổi ATK, DEF (DMG-2).
+    let lasts = |x: &&Effect| {
+        std::ptr::eq(*x, e) || e.kind == Kind::Activate && x.kind == Kind::Static && r.ty.stays()
+    };
+    let stats = r.fx.iter().filter(lasts).any(|x| {
+        ops(&x.run).any(|o| matches!(o, Op::Give { give, .. } if give.iter().any(changes)))
+    });
     let stops = matches!(e.on, Some(On::Activated(_)))
         && ops(&e.run).any(|o| matches!(o, Op::Negate(What::Activation)));
-    ty == Type::Counter || stops || stats && early || matches!(e.on, Some(On::Fight(..)))
+    r.ty == Type::Counter || stops || stats && early || matches!(e.on, Some(On::Fight(..)))
 }
 fn hand_starter(e: &Effect) -> bool {
     e.kind == Kind::Trigger
@@ -181,9 +187,12 @@ impl State {
                 let way = w.how.is_empty() || how.is_some_and(|h| same_way(&w.how, h));
                 way && saw(w, *why)
             }
-            (On::AttackDeclared(w), Fact::Attack(_))
-            | (On::Aimed(w), Fact::Aimed)
-            | (On::BeatInBattle(w), Fact::Beat) => saw(w, Why::ByBattle),
+            (On::BeatInBattle(w), Fact::Beat) => {
+                (!w.this || ev.card.is_some_and(|o| self.here(o))) && saw(w, Why::ByBattle)
+            }
+            (On::AttackDeclared(w), Fact::Attack(_)) | (On::Aimed(w), Fact::Aimed) => {
+                saw(w, Why::ByBattle)
+            }
             (On::Fight(at, w), Fact::Fight(now)) => at == now && saw(w, Why::ByBattle),
             (
                 On::Damaged(who, w),
@@ -362,7 +371,10 @@ impl State {
             ..cx.clone()
         };
         // Hiệu ứng bắt buộc vẫn kích dù biết trước là không làm được, như rút khi hết bộ bài (TRG-1).
-        e.must || self.enough_targets(e, &cx) && self.can_items(&e.run, &cx)
+        e.must
+            || self.enough_targets(e, &cx)
+                && self.can_items(&e.run, &cx)
+                && self.can_draw(&e.run, &cx)
     }
     fn payable(&self, cx: &Cx, cost: &[Op]) -> bool {
         let mut gone = vec![];
@@ -406,7 +418,11 @@ impl State {
         };
         self.all(&p.of, cx.seat, Some(cx.src.uid))
             .into_iter()
-            .any(|u| self.apt(w, u) && self.after_cost(cx, &[&gone[..], &[u]].concat()))
+            .any(|u| {
+                !cx.gone.contains(&u)
+                    && self.apt(w, u)
+                    && self.after_cost(cx, &[&gone[..], &[u]].concat())
+            })
     }
     fn speed_of(&self, l: &Link) -> u8 {
         let row = &self.r.rows[l.print as usize];
@@ -489,7 +505,8 @@ impl State {
         let speed = e.speed(row.ty);
         let own = self.active == seat;
         if trigger.is_none() && !phase {
-            if matches!(e.kind, Kind::Trigger | Kind::Flip) {
+            // Quái đã thua trận chỉ còn dùng được trigger của nó (DMG-10).
+            if matches!(e.kind, Kind::Trigger | Kind::Flip) || c.marked.is_some() {
                 return false;
             }
             let open = self.win == Win::Open && own && self.stage.phase() == PhaseIs::Main;
@@ -501,7 +518,7 @@ impl State {
             if speed < floor {
                 return false;
             }
-            if self.stage.damage() && !fits_damage(e, row.ty, self.stage) {
+            if self.stage.damage() && !fits_damage(row, e, self.stage) {
                 return false;
             }
             // Cửa sổ vô hiệu chỉ mở bằng lá vô hiệu lượt gọi (FET-21).
@@ -512,8 +529,12 @@ impl State {
                 return false;
             }
         }
-        if trigger.is_some() && self.stage.damage() && e.damage_step == Some(false) {
-            return false;
+        if trigger.is_some() && self.stage.damage() {
+            // "Nếu có quái được gọi" của lá khác thì không dùng được ở đây, trừ khi bắt buộc (DMG-4).
+            let watch = !e.must && matches!(&e.on, Some(On::Summoned(w)) if !w.this);
+            if e.damage_step.map_or(watch, |yes| !yes) {
+                return false;
+            }
         }
         // Chỉ bẫy phản đòn mới đáp được bẫy phản đòn, kể cả với trigger trên tay (SS-2).
         if speed < 3 && self.chain.last().is_some_and(|l| self.speed_of(l) == 3) {
@@ -562,7 +583,11 @@ impl State {
                 None => return false,
             },
         };
-        let cx = self.cx(seat, u, e, Why::Cost, cause);
+        let mut cx = self.cx(seat, u, e, Why::Cost, cause);
+        // Lá đang được kích hoạt từ tay thì không còn là lá trên tay (SS-6).
+        if e.kind == Kind::Activate && c.zone == Zone::Hand {
+            cx.gone.push(u);
+        }
         self.conds(&e.cond, seat, u, true) && self.payable(&cx, &e.cost)
     }
     pub(super) fn activations(&self, seat: Seat) -> Vec<Opt> {
@@ -785,7 +810,7 @@ impl State {
                     || matches!(e.on, Some(On::Summoning(..))))
                 && (!self.stage.damage()
                     || e.kind == Kind::Trigger && e.damage_step != Some(false)
-                    || fits_damage(e, r.ty, self.stage))
+                    || fits_damage(r, e, self.stage))
         };
         (hand || set) && self.r.rows.iter().any(|r| r.fx.iter().any(|e| fits(r, e)))
     }
@@ -814,6 +839,7 @@ impl State {
     // ---- trigger ----
     pub(super) fn check(&mut self) -> Go {
         self.settle();
+        self.stir();
         self.check_win()?;
         self.collect();
         let last = self.batch;
