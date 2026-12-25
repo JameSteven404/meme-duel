@@ -41,29 +41,6 @@ namespace MemeDuel
             if(recording)yield return ShowControl(key,column,15,8);
             else yield return Press(key,column);
         }
-        // Reproduce a legal cost through the same card controls used by a player.
-        // A hint or a drag fixes the intended move, never the confirmation itself.
-        IEnumerator PayByCard(int action)
-        {
-            Verify(overlay==Overlay.Materials,"expected an explicit payment");
-            int revision=Board.rev;
-            var want=Board.actions[action];
-            if(want.via>=0&&controls.Exists(c=>c.label==ViaSite(want)))yield return Demonstrate(ViaSite(want));
-            if(want.verb=="special"&&want.a>=0)yield return Demonstrate("Mộ "+(want.a+1));
-            for(int bit=0;bit<64;bit++){
-                ulong mark=1UL<<bit;
-                if((want.material&mark)==0||(requiredCards&mark)!=0)continue;
-                int row=ingredients.IndexOf(bit);
-                Verify(row>=0,"offered material "+CostSite(bit));
-                int delta=row/IngredientsPerPage-ingredientPage;
-                for(int i=0;i<Math.Abs(delta);i++)yield return Demonstrate(delta>0?"Sau":"Trước");
-                yield return Demonstrate(CostSite(bit));
-            }
-            Verify(Board.rev==revision&&PaymentComplete&&requiredCards==want.material&&
-                PaymentTarget(selectedPayment)==action,"exact pending payment for "+want.verb+" at "+revision);
-            if(recording)yield return Frames(20);
-            yield return Demonstrate(PaymentLabel());
-        }
         IEnumerator Observe(string key,int duration=36)
         {
             if(recording)yield return Frames(duration);
@@ -110,15 +87,16 @@ namespace MemeDuel
         IEnumerator ShowReadbacks()
         {
             if(recording)Mark("Xem bộ ban đầu và nguồn thay đổi");
+            int rev=Board.rev;
             yield return Demonstrate("Tạm dừng");
             yield return Demonstrate("Xem bộ của bạn");
-            Verify(overlay==Overlay.Roster&&roster.main.Length==40&&!seeExtra&&members.Count>0,"deck at match start");
+            Verify(overlay==Overlay.Roster&&roster.main.Length>=40&&!seeExtra&&members.Count>0,"deck at match start");
             int total=0,last=-1;
             foreach(var member in members){
                 Verify(member.id>last,"initial roster groups prints, no draw order");
                 last=member.id;total+=member.count;
             }
-            Verify(total==40,"all copies in the starting list");
+            Verify(total==roster.main.Length,"all copies in the starting list");
             yield return Observe("initial-list",54);
             if(!recording){
                 int first=members[0].id;
@@ -130,26 +108,27 @@ namespace MemeDuel
             yield return Demonstrate("Quay lại");
             Verify(overlay==Overlay.Pause,"return to pause after starting list");
             yield return Demonstrate("TIẾP TỤC");
-            Verify(overlay==Overlay.None&&Board.rev==1,"no card played while reading deck");
+            Verify(overlay==Overlay.None&&Board.rev==rev,"no card played while reading deck");
 
-            yield return DragSetup("chapter1",1);
-            int id=db.Id("MM-E1");
+            yield return Reach("a summon from the extra deck",p=>Turn(p)&&Array.Exists(p.view.actions,a=>a.act is "synchro" or "xyz"));
+            int id=Array.Find(Picks,a=>a.act is "synchro" or "xyz").id;
             yield return Demonstrate("Bộ phụ");
-            var source=Control(db.Name(id));
-            var target=stage.Bounds(stage.Find(Zone.Unit,0,2)).center;
-            yield return ShowDrag(source,target);
-            yield return Observe("extra-drop",23);
-            yield return Demonstrate("drop/"+pendingDrop.anchor);
-            Verify(overlay==Overlay.Materials&&Board.rev==1,"materials pending");
-            yield return Observe("extra-price",41);
-            yield return PayByCard(picked);
-            yield return SettleTable();
-            Verify(Board.rev==2&&Board.sides[0].units[2].id==id,"summoned from reserve");
+            yield return Demonstrate(db.Name(id));
+            yield return Observe("extra-card",23);
+            yield return Demonstrate(PickLabel(methods[0]));
+            // The rest of the summon follows the advice: what it costs, its place and how it stands.
+            for(int k=0;k<40&&!history.Exists(h=>h.id==id&&h.paid?.Length>1);k++){
+                yield return Decided();
+                if(FreeTurn&&k>0)break;
+                Answer(Engine.Hint());
+            }
+            yield return Decided();
+            Verify(Array.Exists(Board.sides[0].units,u=>u.id==id),"summoned from the extra deck");
             yield return Demonstrate("Nhật ký");
             yield return Observe("journal",41);
-            yield return Demonstrate("Xem nguyên liệu");
+            yield return Demonstrate("log-paid/"+history.FindLastIndex(h=>h.id==id&&h.paid?.Length>1));
             Verify(overlay==Overlay.Log&&logFocus>=0&&history[logFocus].id==id&&
-                history[logFocus].paid?.Length==2,"two public materials attached to the right summon");
+                history[logFocus].paid?.Length>1,"public materials attached to the right summon");
             yield return Observe("journal-paid",63);
             if(!recording){
                 yield return Press("log-material/0");
@@ -159,58 +138,33 @@ namespace MemeDuel
             }
             yield return Demonstrate("Trở lại nhật ký");
             yield return Demonstrate("Quay lại");
-            yield return ShowDrag(CardPoint(1),target);
-            yield return SettleTable();
-            Verify(Board.rev==3,"spell confirmed");
+            int marked=-1;
+            yield return Reach("a monster under an effect",p=>Turn(p)&&(marked=Array.FindIndex(p.state.sides[0].units,u=>u.id>=0&&!u.hidden&&Array.Exists(u.marks,m=>m.id>=0)))>=0);
+            marked=Array.FindIndex(Board.sides[0].units,u=>u.id>=0&&!u.hidden&&Array.Exists(u.marks,m=>m.id>=0));
+            id=Board.sides[0].units[marked].id;rev=Board.rev;
             yield return Demonstrate("Trạng thái sân");
-            Verify(overlay==Overlay.Status&&statusSeat==0&&statusUnits.Contains(2),"visible affected unit");
-            var unit=Board.sides[0].units[2];
-            Verify(unit.mods?.Length>0,"public stat breakdown from Rust");
-            int atk=db.cards[id].atk,def=db.cards[id].def;
-            foreach(var mod in unit.mods){atk+=mod.atk;def+=mod.def;}
-            Verify(atk==unit.atk&&def==unit.def,"base plus modifiers gives current ATK and DEF");
+            Verify(overlay==Overlay.Status&&statusSeat==0&&statusUnits.Contains(marked),"visible affected unit");
+            FocusStatus(marked);yield return Drawn;
             yield return Observe("status-home",72);
             if(!recording){
-                int sourceIndex=activeRules.FindIndex(item=>item.id>=0&&item.detail.Contains("+300"));
-                Verify(sourceIndex>=0,"named source of 300 ATK");
+                int sourceIndex=activeRules.FindIndex(item=>item.id>=0);
+                Verify(sourceIndex>=0,"named source of an effect");
                 yield return Press("status-source/"+sourceIndex);
                 Verify(overlay==Overlay.Inspect&&inspectId==activeRules[sourceIndex].id,"read the modifier source");
                 yield return Press("Quay lại");
-                Verify(overlay==Overlay.Status&&statusIndex==2&&Board.rev==3,"modifier detail is read-only");
+                Verify(overlay==Overlay.Status&&statusIndex==marked&&Board.rev==rev,"modifier detail is read-only");
             }
             yield return Demonstrate("Đọc toàn bộ");
             Verify(overlay==Overlay.Inspect&&inspectId==id,"inspect unit from status");
             yield return Observe("status-card",33);
             yield return Demonstrate("Quay lại");
-            Verify(overlay==Overlay.Status&&statusIndex==2,"selected unit preserved");
+            Verify(overlay==Overlay.Status&&statusIndex==marked,"selected unit preserved");
             yield return Demonstrate("Về bàn đấu");
-            Verify(overlay==Overlay.None&&Board.rev==3,"read-only panels preserve state");
+            Verify(overlay==Overlay.None&&Board.rev==rev,"read-only panels preserve state");
         }
 
-        IEnumerator ShowSharedSummon()
-        {
-            if(recording)Mark("Dung hợp ở ô chung, đổi quái và chọn tư thế");
-            yield return Scenario("brainrot","ai-hoi",2466,1,5);
-            var shared=stage.SlotBounds(stage.Find(Zone.Unit,0,6)).center;
-            yield return ShowDrag(CardPoint(1),shared);
-            Verify(pendingDrop!=null&&pendingDrop.pairByMonster&&pendingDrop.options.Count>=4,"fusion choices");
-            yield return Observe("fusion-first",38);
-            int next=pendingDrop.options[3];
-            var wish=Board.actions[next];
-            Verify(wish.guard&&wish.to==6&&Board.rev==5,"second monster defense before payment");
-            Probe=tip=Control("drop/"+next);
-            yield return Observe("fusion-second",47);
-            yield return Demonstrate("drop/"+next);
-            Verify(overlay==Overlay.Materials&&Board.rev==5,"no charge before materials");
-            yield return Observe("fusion-materials",36);
-            yield return PayByCard(next);
-            yield return SettleTable();
-            var used=match.tape.moves[5];
-            Verify(Board.rev==6&&used.Equals(wish),
-                "confirmed exactly the second fusion monster and its pose in the right shared slot");
-            yield return Observe("fusion-result",42);
-        }
-
+        static bool Reply(Packet p)=>p.view.ask.kind=="respond"&&!p.view.ask.closing&&p.state.active==1&&
+            Array.Exists(p.view.actions,a=>a.act=="activate")&&Array.Exists(p.state.sides[1].units,PublicUnit);
         IEnumerator InteractionTest()
         {
             if(!recording){
@@ -254,38 +208,43 @@ namespace MemeDuel
             Verify(page==Place.Mascots&&profile.skin==0,"back to the wardrobe");
             Home();yield return Drawn;
             if(recording)Mark("Thả vào ô rồi chọn cách ra bài");
-            yield return DragSetup("duo",0);
+            yield return OpeningHand();
             CheckSlotGeometry();
             yield return Observe("before",35);
             var start=CardPoint(0);
             var to=stage.SlotBounds(stage.Find(Zone.Unit,0,1)).center;
             yield return ShowDrag(start,to);
-            var choice=Offered("summon",true);
-            Verify(Board.rev==0&&Board.actions[choice].to==1,"slot 2 reserved");
+            var choice=Offered("set");
+            Verify(Board.rev==0&&pendingDrop.goal.at==stage.Find(Zone.Unit,0,1),"slot 2 reserved");
             yield return Observe("post-drop",30);
             Probe=tip=Control("drop/"+choice);
             yield return Observe("defense",39);
             yield return Demonstrate("drop/"+choice);
-            yield return SettleTable();
-            Verify(Board.rev==1&&Board.sides[0].units[1].hidden&&Board.sides[0].units[1].guard,"guard confirmed only once");
+            yield return Decided();
+            Verify(Board.sides[0].units[1].hidden&&Board.sides[0].units[1].guard,"guard confirmed only once");
             yield return Observe("defense-set",47);
             if(recording)Mark("Bấm để tự đặt và đọc toàn bộ");
-            yield return DragSetup("duo",0);
+            yield return OpeningHand();
             if(recording)yield return Follow(CardPoint(0),"hand",18,8);
             else yield return HitPoint(CardPoint(0),"choose monster");
             yield return Observe("click-menu",46);
             yield return Demonstrate("Đọc toàn bộ",0);
             yield return Observe("read-all",65);
             yield return Demonstrate("Quay lại");
+            int summoned=Board.sides[0].hand[0];
             yield return Demonstrate("Triệu hồi thường");
-            yield return SettleTable();
-            Verify(Board.rev==1&&Board.sides[0].units[2].id==db.Id("Q15"),"auto placement at centre");
+            for(int k=0;k<240&&!(packet.view.ask.kind=="slot"&&canPlay);k++)yield return Drawn;
+            Verify(Board.rev==1&&packet.view.ask.kind=="slot"&&canPlay,"the place is asked for");
+            yield return new WaitForSecondsRealtime(.3f);yield return Drawn;
+            yield return HitPoint(PlaceOf(Zone.Unit,0,2),"the middle place");
+            yield return Decided();
+            Verify(Board.sides[0].units[2].id==summoned,"summoned in the middle");
             yield return Observe("centre",44);
             yield return ShowReadbacks();
-            yield return ShowSharedSummon();
             if(recording)Mark("Lượt đối thủ và quyền đáp trả");
-            yield return Scenario("toang","cs",35,0,14);
-            Verify(Board.active==1&&Board.actor==0&&ChainOpen&&Verb("pass")>=0,"defender has priority");
+            yield return Reach("a reply in the rival's turn",Reply);
+            Verify(Board.active==1&&Asks&&Array.Exists(Picks,p=>p.act=="pass"),"defender has priority");
+            int asked=Board.rev;
             yield return Observe("reply-prompt",63);
             if(!recording){
                 yield return Press("Trạng thái sân");
@@ -294,12 +253,13 @@ namespace MemeDuel
                     PublicUnit(Board.sides[1].units[j])),"no hidden opposing monsters in status");
                 Snap("status-away");
                 yield return Press("Về bàn đấu");
-                Verify(Board.rev==14&&Board.active==1&&Board.actor==0&&ChainOpen,"read during a response");
+                Verify(Board.rev==asked&&Board.active==1&&Board.actor==0&&Asks,"read during a response");
             }
             yield return Observe("reply-detail",57);
-            yield return Demonstrate(VerbLabel(activations[0].action));
-            Verify(Board.rev==15,"defender committed the reply");
-            yield return SettleTable();
+            yield return Demonstrate("pick/0");
+            yield return Demonstrate("Kích hoạt");
+            Verify(Board.rev>asked,"defender committed the reply");
+            yield return Decided();
             yield return Observe("resolved",41);
             Home();yield return Frames(3);
             if(recording)Mark("Thử tay đầu và cài đặt");

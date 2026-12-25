@@ -15,7 +15,7 @@ namespace MemeDuel
             if(modal!=Window.Sample||sampleAt!=at||sample.Length!=5)return false;
             // The one who starts holds the same five cards, and does not draw.
             var tape=new Tape{version=Tape.Current,first=0,seed=sampleSeed,
-                decks=new[]{draft,db.decks[0]},moves=Array.Empty<Move>(),picks=Array.Empty<int>()};
+                decks=new[]{draft,db.decks[0]},picks=Array.Empty<int>()};
             var dealt=Engine.Review(tape,0).state.sides[0].hand;
             if(dealt.Length!=5)return false;
             for(int i=0;i<5;i++)if(sample[i]!=dealt[i]||db.cards[sample[i]].original.held)return false;

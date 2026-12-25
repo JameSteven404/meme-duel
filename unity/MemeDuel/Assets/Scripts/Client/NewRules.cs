@@ -5,8 +5,7 @@ using UnityEngine;
 namespace MemeDuel
 {
     // The packet of the new core, as arena/core/src/duel/view.rs writes it. Card numbers are the library's:
-    // Engine changes them while reading. Everything the table already draws is copied into a Board,
-    // so the old and the new rules share one table until step 30 of docs/rust/LUAT-LOI-MOI.md.
+    // Engine changes them while reading. What the table draws is copied into a Board.
 #pragma warning disable CS0649
     [Serializable] internal class Spot
     {
@@ -133,18 +132,17 @@ namespace MemeDuel
                     "lp"=>"LP về 0","deck"=>"Hết bài để rút","win_card"=>"Đủ 5 mảnh Phong Ấn","surrender"=>"Xin thua",
                     "aborted"=>"Ván bị dừng",_=>""},
                 sides=new[]{Table(v.sides[0],false,pool),Table(v.sides[1],true,pool)},
-                chain=Array.ConvertAll(v.chain,l=>new ChainLink{side=l.seat,id=l.id,from=l.slot,to=-1,target=-1,verb=Way(l.id)}),
+                chain=Array.ConvertAll(v.chain,l=>new ChainLink{side=l.seat,id=l.id,from=l.slot,verb=Way(l.id)}),
                 resolution=Array.Empty<ResolvedLink>(),cues=Array.Empty<Cue>()
             };
             // Same length and order as the new choices. The verbs only name a sign for a button or a phase.
-            board.actions=Array.ConvertAll(v.actions,a=>new Move{from=-1,to=-1,via=-1,a=-1,b=-1,
+            board.actions=Array.ConvertAll(v.actions,a=>new Move{
                 verb=a.act switch{
                     "go"=>a.stage=="battle_start"?"battle":a.stage=="end"?"end":"encore",
                     "summon"=>"summon","set"=>OfMonster(a)?"summon":"set","flip"=>"flip","turn"=>"turn","attack"=>"attack",
                     "own_way" or "synchro" or "xyz" or "link"=>"special",_=>"cast"},
                 guard=a.act=="set"});
-            return new Packet{state=board,view=v,hint=hint,step=step,auto=auto,told=told,
-                source=Array.ConvertAll(v.actions,a=>a.id),via=Array.ConvertAll(v.actions,_=>-1)};
+            return new Packet{state=board,view=v,hint=hint,step=step,auto=auto,told=told};
         }
         public static string Way(int id)=>(id>=0?Engine.Kind(id):"") switch{"monster"=>"effect","trap"=>"trap",_=>"cast"};
         static bool OfMonster(Spot a)=>a.id>=0&&Engine.Kind(a.id)=="monster";
@@ -154,11 +152,11 @@ namespace MemeDuel
             Mark[] Turned(Mark[] list)=>Array.ConvertAll(list,m=>new Mark{id=m.id<0?m.id:pool[m.id],text=m.text});
             var side=new Side{bans=Turned(p.bans),
                 lp=p.lp,deck=p.deck,normal=p.normal,ground=p.ground.id<0?p.ground.id:pool[p.ground.id],
-                hand=Known(p.hand),extra=Known(p.extra),grave=Known(p.grave),@out=Known(p.@out),high=Array.Empty<int>(),
+                hand=Known(p.hand),extra=Known(p.extra),grave=Known(p.grave),@out=Known(p.@out),
                 units=Array.ConvertAll(p.units,u=>new Fighter{
                     id=u.id<0?u.id:pool[u.id],atk=u.atk,def=u.def,guard=u.guard,hidden=u.hidden,muted=u.negated,used=u.attacks>0,
-                    mods=Array.Empty<StatMod>(),overlay=Known(u.overlay),marks=Turned(u.marks)}),
-                supports=Array.ConvertAll(p.supports,s=>new Support{id=s.id<0?s.id:pool[s.id],hidden=s.hidden,bound=-1})
+                    overlay=Known(u.overlay),marks=Turned(u.marks)}),
+                supports=Array.ConvertAll(p.supports,s=>new Support{id=s.id<0?s.id:pool[s.id],hidden=s.hidden})
             };
             if(rival){Array.Reverse(side.units,0,5);Array.Reverse(side.supports);}
             return side;
@@ -189,27 +187,10 @@ namespace MemeDuel
         static Library library;
         static int[] pool;
         static string[] kinds;
-        // What the new core plays a card as. The library may still show the old kind.
+        // What the core plays a card as.
         public static string Kind(int id){Pool();return kinds[id];}
-        // Some cards have another type, level, strength or text by the new rules. The library holds one
-        // set of words at a time and `spare` the other, so each screen reads what its duel plays.
-        static PoolCard[] spare;
-        public static bool Worded {get;private set;}
-        public static void Words(bool fresh)
-        {
-            if(Worded==fresh)return;
-            Pool();Worded=fresh;
-            for(int n=0;n<spare.Length;n++){
-                var card=library.cards[pool[n]];var now=spare[n];
-                spare[n]=new PoolCard{code=card.original.code,theme=card.theme,role=card.role,title=card.title,text=card.text,kind=card.kind,style=card.style,speed=card.speed,level=card.level,
-                    scale=card.scale,atk=card.atk,def=card.def,tuner=card.tuner,extra=card.extra,arrows=card.original.arrows};
-                card.theme=now.theme;card.role=now.role;card.title=now.title??now.theme;
-                card.text=now.text;card.kind=now.kind;card.style=now.style;card.speed=now.speed;card.level=now.level;
-                card.scale=now.scale;card.atk=now.atk;card.def=now.def;card.tuner=now.tuner;card.extra=now.extra;
-                card.original.arrows=now.arrows;
-            }
-        }
-        // The new pool has its own order.
+        // The pool has its own order. Some of its cards have another type, level, strength or text
+        // than the library gives, and the pool is what a duel plays.
         internal static int[] Pool()
         {
             if(pool!=null)return pool;
@@ -219,26 +200,25 @@ namespace MemeDuel
             for(int n=0;n<map.Length;n++){
                 map[n]=library.Id(cards[n].code);
                 if(map[n]<0)throw new InvalidOperationException("Thư viện thiếu lá "+cards[n].code+".");
-                kinds[map[n]]=cards[n].kind;
+                var now=cards[n];var card=library.cards[map[n]];
+                kinds[map[n]]=now.kind;
+                card.theme=now.theme;card.role=now.role;card.title=now.title??now.theme;
+                card.text=now.text;card.kind=now.kind;card.style=now.style;card.speed=now.speed;card.level=now.level;
+                card.scale=now.scale;card.atk=now.atk;card.def=now.def;card.tuner=now.tuner;card.extra=now.extra;
+                card.original.arrows=now.arrows;
             }
-            spare=cards;
             return pool=map;
         }
-        static Packet Read(string text)=>
-            text.IndexOf("\"rules\":3",0,Math.Min(48,text.Length),StringComparison.Ordinal)>=0?
-                JsonUtility.FromJson<NewPacket>(text).Read(Pool()):JsonUtility.FromJson<Packet>(text);
-        static string Wire(Tape t)=>JsonUtility.ToJson(!t.Fresh?t:(object)new NewTape{
+        static Packet Read(string text)=>JsonUtility.FromJson<NewPacket>(text).Read(Pool());
+        static string Wire(Tape t)=>JsonUtility.ToJson(new NewTape{
             version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,moves=t.picks});
         public static Tape Recorded()
         {
-            string text=Save();
-            if(!text.StartsWith("{\"version\":3,",StringComparison.Ordinal))return JsonUtility.FromJson<Tape>(text);
-            var t=JsonUtility.FromJson<NewTape>(text);
-            return new Tape{version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,
-                moves=Array.Empty<Move>(),picks=t.moves};
+            var t=JsonUtility.FromJson<NewTape>(Save());
+            return new Tape{version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,picks=t.moves};
         }
         internal static string BookJson()=>Send("{\"op\":\"book\"}");
         public static Packet Lesson(int index,int step)=>Run("{\"op\":\"lesson\",\"index\":"+index+",\"step\":"+step+"}");
-        public static int Hint()=>JsonUtility.FromJson<Packet>(Send("{\"op\":\"hint\"}")).hint;
+        public static int Hint()=>JsonUtility.FromJson<NewPacket>(Send("{\"op\":\"hint\"}")).hint;
     }
 }

@@ -87,11 +87,6 @@ namespace MemeDuel
             if(scenario=="preview"){yield return TablePreviewTest();yield break;}
             if(scenario=="reader"){yield return RulesTest();yield break;}
             if(scenario=="settings"){yield return SettingsTest();yield return ScreensTest();yield break;}
-
-            if(scenario is "popcat" or "impact" or "festival"){
-                reel=OldClips("old-showcase");
-                foreach(var clip in reel.clips)clip.codes=new[]{"MM-01"};
-            }
             if(scenario=="lan"){yield return NetworkTest();yield break;}
             if(scenario=="clip"){yield return ClipTest();yield break;}
             if(scenario=="clipaudio"){yield return ClipAudioTest();yield break;}
@@ -103,13 +98,6 @@ namespace MemeDuel
             if(scenario=="movie"){yield return Movie();yield break;}
             if(scenario=="impact"||scenario=="festival"){yield return ImpactTest();yield break;}
             if(scenario=="click"){yield return ClickTest();yield break;}
-            if(scenario=="room"){
-#if DUEL_ROOM_LAB
-                yield return RoomTest();yield break;
-#else
-                throw new InvalidOperationException("Requires the dedicated room test build.");
-#endif
-            }
             if(scenario=="album"){yield return AlbumTest();yield break;}
             if(scenario=="names"){yield return SummonNamesTest();yield break;}
             if(scenario=="stone"){yield return StoneTest();yield break;}
@@ -117,7 +105,6 @@ namespace MemeDuel
             if(scenario=="measured"){yield return MeasuredTest();yield break;}
             if(scenario=="motion"){yield return MotionTest();yield break;}
             if(scenario=="clan"){yield return ClanTest();yield break;}
-            if(scenario=="tactics"){yield return TacticsTest();yield break;}
             if(scenario=="fieldstress"){yield return AuditSceneryCache();yield break;}
             if(scenario=="companions"){yield return CompanionTest();yield break;}
             if(scenario=="ornaments"){yield return InspectFields();yield break;}

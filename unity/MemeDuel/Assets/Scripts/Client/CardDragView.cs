@@ -13,7 +13,6 @@ namespace MemeDuel
         Rect returnFrom,returnToCard;
         float returnStart;
         const float ReturnSeconds=.21f;
-        readonly HashSet<Rect> paintedDrops=new HashSet<Rect>();
 
         bool Returning=>returningId>=0&&returningBoard==Board&&uiTime-returnStart<ReturnSeconds&&overlay==Overlay.None;
         bool HiddenByDrag(int handIndex)=>
@@ -79,16 +78,13 @@ namespace MemeDuel
             // that would take a second input while a pointer owns this card.
             var d=pendingDrop;
             var c=d?.owner??carry;
-            int hit=d==null?DropAt(Mouse):d.anchor;
-            int action=d?.action??(hit>=0?hit:c.modes[c.mode][0]);
-            var m=Board.actions[action];
-            bool place=hit>=0&&Placement(hit);
-            bool anchorPreview=place&&SameDrop(hit,action);
-            if(anchorPreview){
-                var cell=DropStation(hit);
-                int id=m.verb=="set"||m.verb=="summon"&&m.guard?-1:packet.source[action];
-                stage.PreviewAt(cell,id,m.guard);
-            }else stage.ClearPreview();
+            var hit=d==null?DropAt(Mouse):d.goal;
+            // Before a choice, the card shows the first thing it does there.
+            int way=d?.action??c.drops.Find(x=>hit==null||x.goal.Equals(hit.Value)).way;
+            var m=Board.actions[way];
+            bool facedown=Picks[way].act=="set",lands=hit?.Own==true;
+            if(lands)stage.PreviewAt(hit.Value.at,facedown?-1:c.id,m.guard);
+            else stage.ClearPreview();
             // Zones() below puts the lights out and only a repaint turns them on again.
             if(Stone&&Event.current.type!=EventType.Repaint)return;
             QuietPerimeter();
@@ -103,70 +99,49 @@ namespace MemeDuel
             if(studying)StudyPanel();
             Life(0);Life(1);
             if(Event.current.type!=EventType.Repaint)return;
-            var color=hit>=0?Sun:Mint;
-            paintedDrops.Clear();
-            foreach(var group in c.modes){
-                foreach(int i in group){
-                    Rect region=DropBounds(i);
-                    if(region.width<1||!paintedDrops.Add(region))continue;
-                    bool lit=hit>=0&&region==DropBounds(hit);
-                    var tone=lit?Sun:Mint;
-                    if(d!=null&&!lit&&(!Placement(i)||!Placement(hit)))continue;
-                    var station=DropStation(i);
-                    if(station!=null)PaintSlot(station,tone,lit);
-                    else DrawDropRing(region,tone,lit);
-                    if(lit&&place&&anchorPreview)continue;
-                    if(Aim(i)==Target.None&&Board.actions[i].verb!="discard"){
-                        Outlined(Inset(region,6),"THẢ ĐỂ KÍCH HOẠT",20,lit?Color.white:Mint,Face.Bold,TextAnchor.MiddleCenter,12);
-                    }else if(Aim(i)==Target.Direct)MarkDirect(region.center,lit);
-                    else if(!Stone&&(Aim(i)==Target.Empty||Aim(i)==Target.Support)){
-                        if(Aim(i)==Target.Empty&&Board.actions[i].to>=5){
-                            Diamond(region.center.x,region.center.y,16,tone);
-                            Diamond(region.center.x,region.center.y,8,Ink);
-                            continue;
-                        }
-                        var badge=R(region.center.x-17,region.center.y-17,34,34);
-                        Box(badge,Ink,7);
-                        Mid(badge,(Board.actions[i].to+1).ToString(),22,tone,Face.Count);
+            var color=hit!=null?Sun:Mint;
+            foreach(var goal in new HashSet<Goal>(c.drops.ConvertAll(x=>x.goal))){
+                bool lit=hit!=null&&goal.Equals(hit.Value);
+                // While choosing, only the other places stay open.
+                if(d!=null&&!lit&&(goal.at==null||hit.Value.at==null))continue;
+                var region=DropBounds(goal);
+                var tone=lit?Sun:Mint;
+                if(goal.at!=null)PaintSlot(goal.at,tone,lit);
+                else DrawDropRing(region,tone,lit);
+                if(lit&&lands)continue;
+                if(goal.direct)MarkDirect(region.center,lit);
+                else if(goal.at==null)
+                    Outlined(Inset(region,6),"THẢ ĐỂ KÍCH HOẠT",20,lit?Color.white:Mint,Face.Bold,TextAnchor.MiddleCenter,12);
+                else if(!Stone&&goal.Own){
+                    if(goal.at.index>=5){
+                        Diamond(region.center.x,region.center.y,16,tone);
+                        Diamond(region.center.x,region.center.y,8,Ink);
+                        continue;
                     }
+                    var badge=R(region.center.x-17,region.center.y-17,34,34);
+                    Box(badge,Ink,7);
+                    Mid(badge,(goal.at.index+1).ToString(),22,tone,Face.Count);
                 }
             }
-            bool choosing=d!=null;
-            if(!choosing&&hit>=0){
-                // Over a place: what the move will cost. Over a target: what the card will do there.
-                string price=CommandPrice(action),line=price.Length>0?price:place?"":VerbLabel(action);
-                var spot=DropBounds(hit);
-                // The rival's numbers stand above their card on the stone field.
-                float lift=Stone&&Aim(hit)==Target.Unit&&Board.actions[hit].side==1?52:34;
-                float y=spot.y-lift<76?spot.yMax+6:spot.y-lift;
-                if(line.Length>0&&Aim(action)!=Target.Direct)
-                    Outlined(R(Mathf.Clamp(spot.center.x-180,340,900),y,360,28),line,18,price.Length>0?Sun:Color.white,Face.Bold,TextAnchor.MiddleCenter,12);
-            }
-            if(choosing||anchorPreview)return;
+            if(d!=null||lands)return;
             if(m.verb=="attack"){
-                var end=hit<0?Mouse:DropBounds(hit).center;
+                bool direct=hit?.direct==true;
+                var end=hit==null?Mouse:DropBounds(hit.Value).center;
                 var origin=c.source.center;
                 var dir=(end-origin).normalized;
-                Ribbon(origin+dir*58,hit<0?end:end-dir*(Aim(action)==Target.Direct?80:58),Charge(0));
+                Ribbon(origin+dir*58,hit==null?end:end-dir*(direct?80:58),Charge(0));
                 return;
             }
             var flying=FlyingCard(Mouse);
             var old=GUI.matrix;
-            float lean=hit<0?c.lean*Mathf.Clamp01(1-(uiTime-c.lastMotion)*7):0;
-            if(hit>=0&&Aim(action)!=Target.Empty){
-                // A spell should never cover its recipient while it is being aimed.
-                var region=DropBounds(hit);
-                float w=58,h=w*Prints.FaceH/Prints.FaceW;
-                float x=region.center.x>800?region.x-w-13:region.xMax+13;
-                flying=R(x,Mathf.Clamp(region.center.y-h*.5f,16,884-h),w,h);
-            }
+            float lean=hit==null?c.lean*Mathf.Clamp01(1-(uiTime-c.lastMotion)*7):0;
             if(m.guard){
                 flying.x=Mathf.Clamp(flying.x,48,1552-flying.width);
                 G.Rotate(90+lean,flying.center);
             }else if(lean!=0)G.Rotate(lean,flying.center);
             Box(R(flying.x+4,flying.y+8,flying.width,flying.height),C(0x020518,.52f),9);
             Box(Inset(flying,-2),color,8);
-            prints.DrawFace(flying,m.verb=="set"||m.verb=="summon"&&m.guard?-1:c.id,7);
+            prints.DrawFace(flying,facedown?-1:c.id,7);
             GUI.matrix=old;
         }
     }

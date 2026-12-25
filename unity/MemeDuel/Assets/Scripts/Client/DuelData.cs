@@ -105,9 +105,7 @@ namespace MemeDuel
     [Serializable] internal struct Move
     {
         public string verb;
-        public int from, to, side, a, b, via;
-        public bool guard, reserve;
-        public ulong material;
+        public bool guard;
     }
     [Serializable] internal sealed class Tape
     {
@@ -115,14 +113,12 @@ namespace MemeDuel
         public int version, first;
         public ulong seed;
         public Deck[] decks;
-        public Move[] moves;
-        // A match by the new rules keeps the number of each answer, and a mark of the cards it was played with.
+        // The number of each answer, and a mark of the cards the match was played with.
         public string data;
         public bool decoy;
         public int[] picks;
-        public bool Fresh=>version>=Current;
-        // Below zero when the file has no answers at all.
-        public int Length=>(Fresh?picks?.Length:moves?.Length)??-1;
+        // Below zero when there is nothing to play: no answers, or a file of the rules before these.
+        public int Length=>version==Current&&picks!=null?picks.Length:-1;
     }
     [Serializable] internal sealed class Moment { public string key,label,goal; public string[] codes,shown; public int step; public Tape tape; }
     [Serializable] internal sealed class Highlights { public Moment[] clips; }
@@ -140,34 +136,30 @@ namespace MemeDuel
         public Offering[] paid;
         public int side,slot,id,n,dest,target;
     }
-    [Serializable] internal struct StatMod { public int id,atk,def; }
     // What acts on a monster or a player, in words. A negative id: an effect that has already resolved.
     [Serializable] internal struct Mark { public int id; public string text; }
     [Serializable] internal struct Fighter
     {
         public int id,atk,def;
-        public bool guard,hidden,used,spent,shield,muted,frozen,pierce;
-        public StatMod[] mods;
+        public bool guard,hidden,used,muted;
         public Mark[] marks;
         public int[] overlay;
     }
-    [Serializable] internal struct Support { public int id,bound; public bool hidden,exposed; }
+    [Serializable] internal struct Support { public int id; public bool hidden; }
     [Serializable] internal sealed class Side
     {
         public int lp,deck,normal,ground;
-        public int[] hand,extra,grave,@out,high;
-        public bool locked;
+        public int[] hand,extra,grave,@out;
         public Mark[] bans;
         public Fighter[] units;
         public Support[] supports;
     }
-    [Serializable] internal struct ChainLink { public int side,id,from,to,target; public string verb; }
+    [Serializable] internal struct ChainLink { public int side,id,from; public string verb; }
     [Serializable] internal struct ResolvedLink { public ChainLink link; public string outcome; public int cause; }
     [Serializable] internal sealed class Board
     {
         public int rev,turn,active,actor,winner;
         public string phase,reason;
-        public bool pendulum;
         public Side[] sides;
         public ChainLink[] chain;
         public ResolvedLink[] resolution;
@@ -179,13 +171,11 @@ namespace MemeDuel
     {
         public Board state;
         public int hint;
-        public int[] source,via;
         // Only a lesson: the step now asked for, and whether the hint is an answer the player need not see.
         public int step;
         public bool auto;
         // Only a replay: how many of the events the player has already seen.
         public int told;
-        // Only a match of the new core has one.
         [NonSerialized] public Position view;
     }
     [Serializable] internal class Failure { public string error; }
@@ -215,28 +205,27 @@ namespace MemeDuel
         public static Library Load()
         {
             var db=JsonUtility.FromJson<Library>(LibraryJson());
-            db.Index();library=db;
+            db.Index();library=db;Pool();
             foreach(var card in db.cards){
                 string name=SummonNames.Apply(0,card.Name,card.Name);
                 if(name!=card.Name){card.former=card.Name;card.original.name=name;}
             }
             return db;
         }
-        public static void Validate(Deck deck,bool fresh=true) =>
-            Send("{\"op\":\"validate\",\"deck\":"+JsonUtility.ToJson(deck)+(fresh?",\"rules\":3}":"}"));
-        public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom, bool fresh=true)
+        public static void Validate(Deck deck) =>
+            Send("{\"op\":\"validate\",\"rules\":3,\"deck\":"+JsonUtility.ToJson(deck)+"}");
+        public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom)
         {
-            var payload="{\"op\":\"start\",\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
+            var payload="{\"op\":\"start\",\"rules\":3,\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
                 "\",\"seed\":"+seed+",\"first\":"+first;
             if(custom!=null)payload+=",\"custom\":"+JsonUtility.ToJson(custom);
-            if(fresh)payload+=",\"rules\":3";
             return Run(payload+"}");
         }
         public static Packet Play(int rev,int index) => Run("{\"op\":\"play\",\"rev\":"+rev+",\"index\":"+index+"}");
         public static Packet Bot(int rev,int level) => Run("{\"op\":\"bot\",\"rev\":"+rev+",\"level\":"+level+"}");
         public static string Save() => Send("{\"op\":\"save\"}");
         public static Packet Resume(Tape tape) => Run("{\"op\":\"resume\",\"tape\":"+Wire(tape)+"}");
-        // `by` walks on from that step, or back, to the nearest one that changed the table. New rules only.
+        // `by` walks on from that step, or back, to the nearest one that changed the table.
         public static Packet Review(Tape tape,int step,int by=0) =>
             Run("{\"op\":\"review\",\"step\":"+step+",\"by\":"+by+",\"tape\":"+Wire(tape)+"}");
     }

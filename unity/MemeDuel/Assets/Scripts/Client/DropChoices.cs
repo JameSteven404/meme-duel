@@ -8,65 +8,30 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        // This is a local intent, never a Move. It expires with the exact snapshot
-        // whose action indices it references. Costs stay in the usual payment UI.
+        // This is a local intent, never an answer. It expires with the exact snapshot
+        // whose choices it lists. Costs and targets stay in the core's own questions.
         sealed class DropChoice
         {
             public Carry owner;
-            public int anchor,action,cursor;
-            public bool pairByMonster;
+            public Goal goal;
+            public int action,cursor;
             public Vector2 pointer;
             public bool followPointer;
-            public readonly List<int> options=new List<int>();
+            public List<int> options;
         }
         DropChoice pendingDrop;
         readonly RulesPages dropRules=new RulesPages();
         const int DropPageSize=4;
-        bool Placement(int i)
+        // One way is played at once. Two, such as summon or set, are a choice at the chosen place.
+        void AskDrop(Carry c,Goal goal)
         {
-            var m=Board.actions[i];
-            return Aim(i)==Target.Empty||m.verb=="set"||m.verb=="scale";
-        }
-        bool IsHandSpell(Carry c,Move m)=>c.zone==Zone.Hand&&
-            (m.verb=="cast"||m.via==c.index&&!m.reserve);
-
-        // A spell dropped onto our back row can be set there OR activated
-        // from hand. The latter can have its own target, unrelated to the cell.
-        // Never reinterpret a direct drag onto an actual opponent as a Set.
-        void AskDrop(Carry c,int anchor)
-        {
-            var d=new DropChoice{owner=c,anchor=anchor,action=anchor,pointer=Mouse};
-            bool back=Board.actions[anchor].verb=="set";
-            foreach(var group in c.modes){
-                int k=group.FindIndex(i=>SameDrop(i,anchor));
-                if(k>=0)d.options.Add(group[k]);
-                else if(back&&IsHandSpell(c,Board.actions[group[0]]))d.options.Add(group[0]);
-            }
-            if(d.options.Count==0)return;
-            // A fusion spell can reach several different monsters at the
-            // exact same position. Keep each monster's two poses together.
-            if(!back&&Aim(anchor)==Target.Empty&&Board.actions[anchor].via>=0){
-                d.options.Sort((left,right)=>{
-                    var a=Board.actions[left];var b=Board.actions[right];
-                    int order=a.from.CompareTo(b.from);
-                    return order!=0?order:a.guard.CompareTo(b.guard);
-                });
-                d.pairByMonster=d.options.Count%2==0;
-                for(int n=0;d.pairByMonster&&n<d.options.Count;n+=2){
-                    var x=Board.actions[d.options[n]];var y=Board.actions[d.options[n+1]];
-                    d.pairByMonster=x.verb==y.verb&&x.from==y.from&&!x.guard&&y.guard;
-                }
-            }
-            int preferred=anchor;
-            if(pendingDrop!=null&&pendingDrop.owner==c){
-                var method=ActionKind(Board.actions[pendingDrop.action]);
-                int at=d.options.FindIndex(i=>ActionKind(Board.actions[i])==method&&SameDrop(i,anchor));
-                if(at>=0)preferred=d.options[at];
-            }
-            d.action=preferred;
-            d.cursor=Math.Max(0,d.options.IndexOf(preferred));
+            var ways=c.drops.FindAll(d=>d.goal.Equals(goal)).ConvertAll(d=>d.way);
+            if(ways.Count==0)return;
+            if(ways.Count==1){pendingDrop=null;ResolveDrop(c,ways[0],goal);return;}
+            // Moving on to another place keeps the way chosen so far.
+            int at=pendingDrop?.owner==c?Math.Max(0,ways.IndexOf(pendingDrop.action)):0;
             if(pendingDrop==null){dropRules.at=0;dropReveal.Close();}
-            pendingDrop=d;
+            pendingDrop=new DropChoice{owner=c,goal=goal,options=ways,cursor=at,action=ways[at],pointer=Mouse};
             toastEnd=0;
             audioBus.Cue("tap");
         }
@@ -86,16 +51,8 @@ namespace MemeDuel
             if(d==null||!DropValid(d)||(uint)index>=(uint)d.options.Count){
                 CancelChoice(false);return;
             }
-            var c=d.owner;
-            int i=d.options[index];
             pendingDrop=null;
-            if(!SameDrop(i,d.anchor)){
-                // The player chose to activate instead. Use the same sequence
-                // of target/material choices as the button for that spell.
-                if(SelectCommand(c.zone,c.index,i))ChooseAction(moveGroup);
-                return;
-            }
-            ResolveDrop(c,i);
+            ResolveDrop(d.owner,d.options[index],d.goal);
         }
         void DropCursor(int next)
         {
@@ -134,17 +91,17 @@ namespace MemeDuel
         // In the back row they stand beside it, off the monsters in front.
         Rect DropPanel(DropChoice d)
         {
-            var slot=DropBounds(d.anchor);
+            var slot=DropBounds(d.goal);
             int first=DropPageStart(d),count=Math.Min(DropPageSize,d.options.Count-first),lines=1;
             float step=110;
             for(int j=first;j<first+count;j++){
-                string caption=CommandCaption(d.options[j]);
+                string caption=PickLabel(d.options[j]);
                 lines=Math.Max(lines,CaptionLines(caption));
                 step=Mathf.Max(step,CommandStride(caption));
             }
             float width=count*step+(d.options.Count>DropPageSize?52:0),height=114+lines*16;
             if(UseList(width,d.options.Count>DropPageSize))return ListFrame(count,d.options.Count>DropPageSize);
-            var place=DropStation(d.anchor);
+            var place=d.goal.at;
             if(place!=null&&place.zone==Zone.Back&&place.side==0){
                 float side=slot.xMax+16+width<=1288?slot.xMax+16:slot.x-16-width;
                 if(side>=336)return R(side,Mathf.Min(636,774-height),width,height);
@@ -165,7 +122,7 @@ namespace MemeDuel
             var d=pendingDrop;
             // Keep reading available until confirmation. Viewing the card
             // must neither spend a resource nor dismiss a chosen cell.
-            ReadOnBoard(d.pairByMonster?packet.source[d.action]:d.owner.id,false,-1,0,dropRules);
+            ReadOnBoard(d.owner.id,false,-1,0,dropRules);
             if(overlay!=Overlay.None||CancelSelection(true))return;
             var panel=DropPanel(d);
             int first=DropPageStart(d),visible=Math.Min(DropPageSize,d.options.Count-first);
@@ -175,7 +132,7 @@ namespace MemeDuel
                 d.pointer=Mouse;
                 d.followPointer=true;
             }
-            float reveal=dropReveal.Read(d.anchor*64+first,uiTime,ActionSeconds,profile.reduced);
+            float reveal=dropReveal.Read(d.goal.GetHashCode()*8+first/DropPageSize,uiTime,ActionSeconds,profile.reduced);
             if(panel.x==ListLeft){
                 if(CommandList(panel,first,visible,reveal,d))return;
             }else if(DropButtons(d,panel,first,visible,pages,reveal))return;
@@ -184,12 +141,12 @@ namespace MemeDuel
             // End Turn, another card, or the board behind the menu.
             if(!Consumed&&(CardEvent==CardPointer.Press||Probe.HasValue&&ProbeClick)){
                 bool insidePanel=panel.Contains(Mouse);
-                int candidate=Inside&&!insidePanel?DropAt(Mouse,d.owner):-1;
+                var candidate=insidePanel?null:DropAt(Mouse,d.owner);
                 if(CardEvent==CardPointer.Press)ConsumeCardEvent();
                 else {ConsumePointer();ProbeClick=false;}
                 if(insidePanel||ReaderFrame.Contains(Mouse))return;
-                if(candidate>=0&&Placement(candidate)&&Placement(d.anchor)){
-                    if(candidate!=d.anchor)AskDrop(d.owner,candidate);
+                if(candidate is Goal other){
+                    if(!other.Equals(d.goal))AskDrop(d.owner,other);
                 }else CancelChoice(true);
             }
         }
@@ -202,17 +159,13 @@ namespace MemeDuel
                 Chevron(more.center+new Vector2(2,0),1,Color.white,9);
                 if(Hit(more,"Sau")){DropCursor(first+DropPageSize<d.options.Count?first+DropPageSize:0);return true;}
             }
-            string shared=visible<2?"":CommandPrice(d.options[first]);
-            for(int j=1;j<visible;j++)if(CommandPrice(d.options[first+j])!=shared)shared="";
-            if(shared.Length>0){float hud=HudAlpha;HudAlpha*=reveal;PriceTag(new Vector2(panel.x+step*visible*.5f,panel.y+24-TagLift),360,shared);HudAlpha=hud;}
             for(int j=0;j<visible;j++){
                 int at=first+j,i=d.options[at];
                 var p=new Vector2(panel.x+step*(j+.5f),panel.y+64);
                 var r=CommandCell(p,step,panel.yMax);
-                var button=new CommandButton(r,CommandCaption(i));
+                var button=new CommandButton(r,PickLabel(i));
                 if(button.Hot&&d.followPointer)d.cursor=at;
-                Command(button,Board.actions[i],shared.Length>0?"":CommandPrice(i),
-                    visible>1?step-6:240,at==d.cursor?Mint:CoolLine,reveal,j);
+                Command(button,Board.actions[i],false,at==d.cursor?Mint:CoolLine,reveal,j);
                 if(button.Hit("drop/"+i)){CommitChoice(at);return true;}
             }
             return false;

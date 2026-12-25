@@ -21,7 +21,6 @@ namespace MemeDuel
         }
         readonly List<ChainBeat> chainBeats=new List<ChainBeat>(12);
         int chainCursor;
-        internal bool NothingMissed;
         bool resultSound,chainTableHeld;
         LinkPhase linkPhase;
         internal bool Attaching=>Responding&&linkPhase==LinkPhase.Attach;
@@ -70,14 +69,14 @@ namespace MemeDuel
             wasReply=next.resolution?.Length>0;
             if(wasReply){
                 foreach(var result in next.resolution)replies.Add(result.link);
-            }else if(next.chain.Length>before.chain.Length||NothingMissed&&next.chain.Length>0){
+            }else if(next.chain.Length>0){
                 replies.AddRange(next.chain);
             }else return;
 
             // A normal pass adds no card. A reconnect may miss a whole revision.
             // Only display public links actually present in this snapshot.
             // A chain that opened behind the film of the last one was never shown being built.
-            int known=(NothingMissed||next.rev==before.rev+1)&&!(before.resolution?.Length>0)?Mathf.Min(before.chain.Length,replies.Count):0;
+            int known=!(before.resolution?.Length>0)?Mathf.Min(before.chain.Length,replies.Count):0;
             for(int i=0;i<known;i++){
                 var a=before.chain[i];var b=replies[i];
                 if(a.side!=b.side||a.id!=b.id||a.verb!=b.verb||a.from!=b.from){

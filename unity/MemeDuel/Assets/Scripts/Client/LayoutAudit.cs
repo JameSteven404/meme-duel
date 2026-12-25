@@ -114,7 +114,7 @@ namespace MemeDuel
             ClosePopup();
             Pop(Overlay.Help);yield return Laid("help");ClosePopup();
             Pop(Overlay.Language);yield return Laid("languages");overlay=Overlay.None;
-            yield return Scenario("hoyo","doraemon",568,0,35);
+            yield return Crowded();
             Pop(Overlay.Pause);yield return Laid("pause");ClosePopup();
             OpenLog();yield return Laid("journal");ClosePopup();
             Inspect(db.Id("MM-E1"));yield return Laid("card");ClosePopup();

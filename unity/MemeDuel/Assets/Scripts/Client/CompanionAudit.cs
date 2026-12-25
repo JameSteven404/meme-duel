@@ -126,7 +126,7 @@ namespace MemeDuel
             yield return Press("Xem gần");Back();yield return Drawn;
             Verify(page==Place.Mascots&&!stage.CloseMate,"Esc returns to list first");
             Home();Apply();yield return Drawn;
-            yield return DragSetup("duo",0);yield return SettleTable();yield return Frames(5);
+            yield return OpeningHand();yield return SettleTable();yield return Frames(5);
             match.mine=7;match.rival=5;profile.neon=true;profile.skin=3;Apply();yield return Frames(5);
             ConfirmSeat(0,3,7);ConfirmSeat(1,1,5);
             Snap("match");

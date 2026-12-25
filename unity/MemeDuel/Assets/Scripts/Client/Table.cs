@@ -74,8 +74,7 @@ namespace MemeDuel
             else if(!WithoutPanels){
                 PhaseButtons();
                 if(Board!=snapshot||page!=Place.Arena)return;
-                if(canPlay&&choosingTarget)DrawTargetChoices();
-                else if(DrawerOpen){if(ResponseDrawer())return;}
+                if(DrawerOpen){if(ResponseDrawer())return;}
                 else Refusal();
                 if(Board!=snapshot||page!=Place.Arena)return;
                 ShowBoardRules();
@@ -86,11 +85,11 @@ namespace MemeDuel
             if(!isReview)FieldDuringDuel(was||covered);
             if(!was&&!covered&&overlay==Overlay.None&&!isReview&&hasChoice&&Inside&&!Consumed&&
                Event.current.type==EventType.MouseDown&&Event.current.button==0){
-                if(choosingTarget)StopTargeting();else GUIReset();
+                GUIReset();
                 Event.current.Use();
             }
             if(!was && !covered && Inside && Event.current.type==EventType.MouseDown && Event.current.button==1 && overlay==Overlay.None){
-                if(cardUnderPointer>=0)Inspect(cardUnderPointer);else if(choosingTarget)StopTargeting();else GUIReset();
+                if(cardUnderPointer>=0)Inspect(cardUnderPointer);else GUIReset();
                 Event.current.Use();
             }
         }
@@ -263,10 +262,10 @@ namespace MemeDuel
                 int i=k==n?hover:k;
                 if(i<0||k<n&&i==hover||stage.HideDraw(0,i)||HiddenByDrag(i))continue;
                 bool selected=selectedZone==Zone.Hand&&selectedIndex==i;
-                bool cost=Took(Zone.Hand,0,i)||ShowDestinations&&picked>=0&&Paying(Board.actions[picked],Zone.Hand,i);
-                int aimed=Fresh?AskAt(Zone.Hand,0,i):ShowDestinations?AimAt(Zone.Hand,0,i):-1;
-                bool aim=aimed>=0&&(!isHint||choosingTarget||aimed==picked)||cost;
-                bool legal=!choosingTarget&&Usable(Zone.Hand,i);
+                bool cost=Took(Zone.Hand,0,i);
+                int aimed=AskAt(Zone.Hand,0,i);
+                bool aim=aimed>=0&&(!isHint||aimed==picked)||cost;
+                bool legal=Usable(Zone.Hand,i);
                 bool raised=i==hover&&Lifts(i)||selected;
                 var r=HandLayout.Bounds(0,n,i,isReview,raised,profile.reduced);
                 bool strong=selected||aim;
@@ -302,15 +301,8 @@ namespace MemeDuel
         }
         bool DirectChoice(out int action)
         {
-            action=-1;
-            if(Asks){action=canPlay?Array.FindIndex(Picks,p=>p.act=="attack"&&!p.Card):-1;return action>=0;}
-            if(!canPlay||picked<0||methods.Count==0||selectedZone!=Zone.Unit||selectedSide!=0)return false;
-            foreach(int k in Targets()){
-                if(Aim(k)!=Target.Direct)continue;
-                action=k;
-                return true;
-            }
-            return false;
+            action=Asks&&canPlay?Array.FindIndex(Picks,p=>p.act=="attack"&&!p.Card):-1;
+            return action>=0;
         }
         static Rect StrikeWords(Vector2 p)=>R(p.x-106,p.y+84,212,34);
         void MarkDirect(Vector2 p,bool hover)
@@ -336,11 +328,11 @@ namespace MemeDuel
                 Rect hit=stage.Bounds(s),r=stage.SlotBounds(s);
                 var p=Board.sides[s.side];
                 bool home=s.side==0;
-                int guide=Fresh?AskAt(s.zone,s.side,s.zone==Zone.Grave||s.zone==Zone.Extra?-1:s.index):ShowDestinations?AimAt(s.zone,s.side,s.zone==Zone.Grave?-1:s.index):-1;
-                if(isHint&&!choosingTarget&&guide!=picked)guide=-1;
-                bool paying=Took(s.zone,s.side,s.index)||ShowDestinations&&picked>=0&&home&&Paying(Board.actions[picked],s.zone,s.index);
-                int spot=guide<0?OfferAt(s):-1;
-                bool can=guide>=0||spot>=0||!choosingTarget&&home&&Ready(s.zone,s.index);
+                int guide=AskAt(s.zone,s.side,s.zone==Zone.Grave||s.zone==Zone.Extra?-1:s.index);
+                if(isHint&&guide!=picked)guide=-1;
+                bool paying=Took(s.zone,s.side,s.index);
+                bool spot=guide<0&&OfferAt(s);
+                bool can=guide>=0||spot||home&&Usable(s.zone,s.index);
                 bool over=!stage.PileMoving(s)&&Hot(hit);
                 bool chosen=selectedZone==s.zone&&selectedIndex==s.index&&selectedSide==s.side;
                 stage.Light(s,can,chosen||over||guide>=0&&picked==guide||home&&Answers(s.zone,s.index));
@@ -356,28 +348,20 @@ namespace MemeDuel
                 }else if(can&&s.occupied&&guide<0&&!Stone)Diamond(r.center.x,r.y-1,10,Mint);
                 if(Stone){
                     StoneMarks(s,r,can,over);
-                    if(!Carrying&&pendingDrop==null&&(guide>=0||spot>=0))
+                    if(!Carrying&&pendingDrop==null&&(guide>=0||spot))
                         GuideMark(s,r,over||guide>=0&&picked==guide,guide>=0&&picked==guide);
                     else if(chosen&&s.occupied&&s.zone!=Zone.Extra)FrameTarget(s,true,1);
                 }
                 else if(s.zone==Zone.Unit && s.occupied){
                     var u=p.units[s.index];
                     StoneStats(u,stage.PrintBounds(s,u.guard),s.side==1,r.width);
-                    var tag=u.muted?"KHÓA":u.frozen?"GIỮ":u.shield?"KHIÊN":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
+                    var tag=u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
                     if(tag!=""){
                         // The rival's numbers take the upper edge.
                         var word=R(r.center.x-36,s.side==1?r.yMax-24:r.y-1,72,22);
                         Box(word,Ink,4);
                         Mid(word,tag,13,u.muted?RoseText:Ivory);
                     }
-                }else if(s.zone==Zone.Back&&s.occupied&&!s.concealed&&s.id>=0&&db.cards[s.id].scale>0){
-                    int scale=db.cards[s.id].scale;
-                    var badge=R(r.center.x-42,r.yMax-26,84,24);
-                    var color=s.index==0?Rose:Sky;
-                    Border(badge,Ink,color,5);
-                    Mid(badge,"THANG "+scale,14,Color.Lerp(color,Ivory,.43f));
-                }else if(s.zone==Zone.Back&&s.occupied && s.shown){
-                    Mid(R(r.x,r.yMax-27,r.width,27),"ĐÃ LỘ",12,Sun);
                 }else if((s.zone==Zone.Unit||s.zone==Zone.Back)&&!s.occupied){
                     Color tone=can?Mint:C(0xb4ceff,.46f);
                     if(guide>=0)tone=guide==picked?Sun:Mint;
@@ -414,7 +398,7 @@ namespace MemeDuel
                     if(over&&s.occupied)PointAtStation(s);
                     if(over&&(s.zone==Zone.Unit||s.zone==Zone.Back)&&s.occupied&&HoldCard(hit,s.zone,s.side,s.index,s.id))return;
                     if(Hit(hit,reserve?"Bộ phụ":s.zone+" "+s.side+" "+s.index)){
-                        if(spot>=0){AskDrop(offer,spot);return;}
+                        if(spot){AskDrop(offer,new Goal(s));return;}
                         if(s.zone==Zone.Grave||s.zone==Zone.Extra||s.zone==Zone.Deck)OpenPile(s.side,s.zone);
                         else SelectOrUse(s.zone,s.side,s.index);
                         return;
@@ -427,7 +411,7 @@ namespace MemeDuel
                 var p=stage.DefendedUI(1);
                 var area=R(p.x-77,p.y-79,154,161);
                 if(Event.current.type==EventType.Repaint)MarkDirect(p,Hot(area));
-                if(Hit(area,"Đánh vào linh thú"))Do(action);
+                if(Hit(area,"Đánh vào linh thú"))Answer(action);
             }
         }
     }

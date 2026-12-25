@@ -231,7 +231,7 @@ namespace MemeDuel
                 roomSerial=e.serial;
                 OpenMatch(next,false);
                 // Coming back in the middle of a round: the packet still tells what we have not answered yet.
-                if(e.serial!=0){history.Clear();eventsSeen=0;Observe(next,null,false);}
+                if(e.serial!=0){history.Clear();eventsSeen=0;Observe(next,false);}
                 ConfirmRoomFrame(e,digest);
                 if(view.Over)QueueSeal();
                 if(e.serial==0)BeginDeal();
@@ -244,7 +244,7 @@ namespace MemeDuel
                 roomSerial=e.serial;
                 bool film=!catchUp&&!RoomSurrender(view);
                 if(view.rev!=Board.rev)Answered(sentChoice,next,film);
-                else Observe(next,null,film);
+                else Observe(next,film);
                 if(!film&&view.Over)QueueSeal();
             }
             ConfirmRoomFrame(e,digest);

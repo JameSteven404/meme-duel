@@ -6,14 +6,13 @@ using static MemeDuel.Swatch;
 
 namespace MemeDuel
 {
-    // Every question of the new core is "choose one of these". A card or a place on the table and in the
+    // Every question of the core is "choose one of these". A card or a place on the table and in the
     // hand is pressed where it lies. Everything else is chosen in one tray at the bottom edge.
     internal sealed partial class DuelClient
     {
-        bool Fresh=>packet?.view!=null;
         // The open turn: summon, set, attack, activate, leave the phase. The other kinds ask for one answer.
-        bool FreeTurn=>Fresh&&packet.view.ask.kind=="act";
-        bool Asks=>Fresh&&human&&packet.view.ask.kind.Length>0&&!FreeTurn&&SkippedReply<0;
+        bool FreeTurn=>human&&packet.view.ask.kind=="act";
+        bool Asks=>human&&packet.view.ask.kind.Length>0&&!FreeTurn&&SkippedReply<0&&Planned<0;
         // When to be asked for a reply. Only this screen knows it: the core and the rival see an ordinary pass.
         enum Replies { Auto,Always,Never }
         Replies replies;
@@ -24,7 +23,7 @@ namespace MemeDuel
         int SkippedReply
         {
             get{
-                if(!Fresh||!human)return -1;
+                if(!human)return -1;
                 if(studying)return packet.auto?packet.hint:-1;
                 if(replies==Replies.Always||keepAsk==Board)return -1;
                 if(FreeTurn)return Picks.Length==1&&Picks[0].act=="go"?0:-1;
@@ -37,7 +36,7 @@ namespace MemeDuel
         // A long list of commands stands in the same place, and then nothing can be asked anyway.
         void ReplySwitch()
         {
-            if(!Fresh||isReview||HasCommands&&CommandArea.x==ListLeft)return;
+            if(isReview||HasCommands&&CommandArea.x==ListLeft)return;
             bool hot=Hot(ReplyArea);
             Pane(ReplyArea);
             Text(R(1420,752,74,40),"Đáp trả",15,Pale,Face.Bold,TextAnchor.MiddleLeft,false,11);
@@ -94,7 +93,7 @@ namespace MemeDuel
         }
         int FirstPick(Zone zone,int side,int index)
         {
-            if(Fresh&&human)for(int i=0;i<Picks.Length;i++)if(Offers(i,zone,side,index))return i;
+            if(human)for(int i=0;i<Picks.Length;i++)if(Offers(i,zone,side,index))return i;
             return -1;
         }
         // A place that answers the question with one press.
@@ -122,9 +121,9 @@ namespace MemeDuel
                 if(!Offers(i,zone,0,index))continue;
                 // Two copies in the workshop give the same command twice.
                 var p=Picks[i];
-                if(zone==Zone.Extra&&methods.Exists(m=>Picks[m.choices[0]].act==p.act&&Picks[m.choices[0]].effect==p.effect))continue;
+                if(zone==Zone.Extra&&methods.Exists(m=>Picks[m].act==p.act&&Picks[m].effect==p.effect))continue;
                 if(i==specific)moveGroup=methods.Count;
-                var way=new Method();way.choices.Add(i);methods.Add(way);
+                methods.Add(i);
             }
             if(methods.Count>0)SetMethod(moveGroup,specific);
         }
@@ -146,7 +145,8 @@ namespace MemeDuel
                 if(stepLog<history.Count)history.RemoveRange(stepLog,history.Count-stepLog);
                 logFocus=chainFocus=-1;
             }else if(!Array.Exists(Picks,p=>p.act=="back"))stepLog=history.Count;
-            Observe(after,null,film);
+            Observe(after,film);
+            KeepPlan();
             var next=packet.view.ask;
             // The room may still be sending, and then nothing is open to this player yet.
             if(pick.Card&&Board.actor==0&&next.kind==ask.kind&&next.id==ask.id&&next.picked==ask.picked+1)taken.Add(pick);
@@ -172,7 +172,7 @@ namespace MemeDuel
         Packet BotMove()
         {
             var next=Engine.Bot(Board.rev,match.level);
-            for(int k=0;k<60&&next.view!=null&&next.state.actor==1&&next.view.events.Length<=eventsSeen;k++)
+            for(int k=0;k<60&&next.state.actor==1&&next.view.events.Length<=eventsSeen;k++)
                 next=Engine.Bot(next.state.rev,match.level);
             return next;
         }

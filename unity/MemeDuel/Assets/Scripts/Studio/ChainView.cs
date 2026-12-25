@@ -33,14 +33,9 @@ namespace MemeDuel
         static string Activation(ChainLink link)
         {
             switch(link.verb){
-                case "hand":return "Đáp trả từ tay";
-                case "trigger":return "Đáp trả";
-                case "attack":return "Tuyên bố tấn công";
-                case "cast":case "open":case "ritual":case "merge":return "Kích hoạt phép";
+                case "cast":return "Kích hoạt phép";
                 case "trap":return "Kích hoạt bẫy";
                 case "effect":return "Kích hoạt hiệu ứng";
-                case "summon":return "Triệu hồi thường";
-                case "special":case "fuse":case "pendulum":return "Triệu hồi đặc biệt";
                 default:return "Kích hoạt";
             }
         }
@@ -48,11 +43,7 @@ namespace MemeDuel
         {
             switch(status){
                 case "negated":
-                    switch(link.verb){
-                        case "attack":return "Đòn đánh bị chặn";
-                        case "summon":case "special":case "fuse":case "pendulum":return "Lần gọi bị chặn";
-                        default:return "Hiệu ứng bị vô hiệu";
-                    }
+                    return "Hiệu ứng bị vô hiệu";
                 case "lost":return "Mất mục tiêu";
                 case "ended":return "Ván đấu đã kết thúc";
                 case "applied":return "Đã áp dụng";

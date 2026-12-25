@@ -9,7 +9,6 @@ param(
     [switch] $OnlineBeta,
     [string] $VCRuntime,
     [string] $Tunnel,
-    [switch] $RoomLab,
     [switch] $Timings,
     [string] $LogName = 'unity-build'
 )
@@ -18,9 +17,8 @@ $ErrorActionPreference='Stop'
 if ($OnlineBeta -and (!$ReleaseZip -or !$VCRuntime -or !$Tunnel)) {
     throw 'For an online beta pass -ReleaseZip, -VCRuntime and -Tunnel.'
 }
-if ($Timings -and ($RoomLab -or $ReleaseZip)) { throw 'Use -Timings for a separate profiling player only.' }
+if ($Timings -and $ReleaseZip) { throw 'Use -Timings for a separate profiling player only.' }
 if ($ReleaseZip -and $StageOnly) {throw 'A ZIP needs a full Windows player.'}
-if ($RoomLab -and $ReleaseZip) {throw 'The loopback test player cannot be released.'}
 if ($LogName -notmatch '^[A-Za-z0-9_-]{1,60}$') {throw 'Invalid log name'}
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $project=Join-Path $root 'unity\MemeDuel'
@@ -145,7 +143,7 @@ try {
     $logs=Join-Path $out 'Logs'
     [void][IO.Directory]::CreateDirectory($logs)
     $log=Join-Path $logs "$LogName.log"
-    $method=if ($RoomLab) {'MemeDuel.ArenaBuild.BuildRoomLab'} elseif ($Timings) {'MemeDuel.ArenaBuild.BuildTimings'} else {'MemeDuel.ArenaBuild.BuildWindows'}
+    $method=if ($Timings) {'MemeDuel.ArenaBuild.BuildTimings'} else {'MemeDuel.ArenaBuild.BuildWindows'}
     $flags=@('-nographics','-executeMethod',$method)
     $playerArgs=@('--player')
     if ($ReleaseZip) {
@@ -166,9 +164,9 @@ try {
         Select-String -LiteralPath $log -Pattern 'error CS|error [A-Z]|BuildFailed|compilation errors|Shader error|Exception:|No valid Unity|Build completed|failed building' | Select-Object -Last 20
         throw "Unity exited with $code. See $log"
     }
-    $win=if ($ReleaseZip) {Join-Path $build 'Windows'} elseif ($RoomLab) {Join-Path $out 'RoomLab'} elseif ($Timings) {Join-Path $out 'Timings'} else {Join-Path $out 'Windows'}
+    $win=if ($ReleaseZip) {Join-Path $build 'Windows'} elseif ($Timings) {Join-Path $out 'Timings'} else {Join-Path $out 'Windows'}
     if (!(Test-Path -LiteralPath (Join-Path $win 'MemeDuel.exe'))) {throw 'No Windows player.'}
-    if ($Timings -or $RoomLab) {Write-Output (Join-Path $win 'MemeDuel.exe');return}
+    if ($Timings) {Write-Output (Join-Path $win 'MemeDuel.exe');return}
     $legal=Join-Path $win 'Licenses'
     [void][IO.Directory]::CreateDirectory($legal)
     foreach ($ofl in Get-ChildItem -File 'arena\assets\fonts\*OFL.txt'){

@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('smoke','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','long','framing','chain','tactics','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','room','performance','gestures','firstopen','lan','impact','festival','curated','clip','clipaudio')][string] $Scenario='smoke',
+    [ValidateSet('smoke','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','long','framing','chain','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','festival','curated','clip','clipaudio')][string] $Scenario='smoke',
     [string] $Label,
     [int] $Width=1600, [int] $Height=900,
     [string] $Player,
@@ -10,7 +10,6 @@ param(
     [switch] $FullArt,
     [switch] $StoneField,
     [switch] $NeonField,
-    [ValidateRange(1,65535)][int] $Port,
     [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments')][string] $Take='demo',
     [ValidateRange(1,6)][int] $Rounds = 1,
     [ValidateSet('','play','late','early','edge','absent')][string] $ExpectFilm='',
@@ -24,7 +23,6 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-if ($Scenario -eq 'room' -and (!$Player -or !$Port)) {throw 'Specify the room test player and port.'}
 if (!$Player) { $Player=Join-Path $root 'arena\out\Windows\MemeDuel.exe' }
 if ($OnlineBeta) {
     if ($Scenario -ne 'lan' -or $ExternalInviteFile) {throw 'Use -OnlineBeta with the two-player LAN scenario only.'}
@@ -77,13 +75,8 @@ if ($ExpectFilm) {
     if ($Scenario -ne 'festival') {throw 'Use -ExpectFilm with -Scenario festival.'}
     $flags+=@('-duelFilm',$ExpectFilm)
 }
-if ($Scenario -eq 'room') { $flags+=@('-duelPort',$Port) }
 if ($Scenario -eq 'movie') { $flags+=@('-duelTake',$Take) }
 if ($Scenario -eq 'preview') { $flags+='-tablePreview' }
-if ($Scenario -in 'impact','festival' -or ($Scenario -eq 'movie' -and $Take -in 'impact','festival','effects','companions')) {
-    $probes=Join-Path $PSScriptRoot 'fixtures\impact-cases.json'
-    $flags+=@('-duelProbes',('"{0}"' -f $probes))
-}
 if ($Scenario -eq 'clip') { $flags+=@('-duelClipSpeed',$ClipSpeed) }
 elseif ($PSBoundParameters.ContainsKey('ClipSpeed')) { throw 'Use -ClipSpeed with the clip scenario.' }
 if ($ClipHitch) {
@@ -130,8 +123,6 @@ if ($Scenario -in 'clip','clipaudio') {
         if ($LASTEXITCODE -ne 0) {throw 'Could not add calibration audio.'}
     }
 }
-# Matches of the old rules that several checks still replay.
-$flags+=@('-duelCases',('"{0}"' -f (Join-Path $PSScriptRoot 'fixtures')))
 # The desktop player persists even -popupwindow coordinates in its own Unity key.
 # Serialize this short-lived test surface and restore the game's previous screen
 # values only if our exact offscreen sentinel owns both X and Y at exit.

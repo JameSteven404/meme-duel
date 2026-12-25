@@ -78,13 +78,19 @@ namespace MemeDuel
             }
             try{
                 playingReplay=profile.reduced=stage.reduced=false;
-                var chapter=OldClips("old-tutorials").clips[0];
-                Preview(chapter.tape,17,chapter.label);
+                var clip=reel.clips[0];
+                Preview(clip.tape,clip.step,clip.label);
+                // Only the picture of the table changes.
+                foreach(var (side,slot,code,guard) in new[]{(0,0,"CE1-MM4",true),(0,3,"MM-10",false),(1,1,"AH-E1",false),(0,2,"MM-E1",false)}){
+                    var u=Board.sides[side].units[slot];
+                    u.id=db.Id(code);u.guard=guard;u.hidden=false;u.overlay=Array.Empty<int>();Board.sides[side].units[slot]=u;
+                }
+                stage.State(Board);
                 yield return Frames(3);
                 // N in defence, R in attack, SR Link on the opposite side, UR Synchro.
                 CheckFinish(stage.Find(Zone.Unit,0,0),db.Id("CE1-MM4"),0);
                 CheckFinish(stage.Find(Zone.Unit,0,3),db.Id("MM-10"),0);
-                CheckFinish(stage.slots.Find(s=>s.zone==Zone.Unit&&s.side==1&&s.id==db.Id("AH-E1")),db.Id("AH-E1"),1);
+                CheckFinish(stage.Find(Zone.Unit,1,1),db.Id("AH-E1"),1);
                 CheckFinish(stage.Find(Zone.Unit,0,2),db.Id("MM-E1"),2);
                 CheckFinish(stage.Find(Zone.Deck,0),-1,0);
                 Snap("finish-grades");

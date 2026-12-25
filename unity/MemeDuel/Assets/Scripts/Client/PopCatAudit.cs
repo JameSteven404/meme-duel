@@ -14,19 +14,10 @@ namespace MemeDuel
             foreach(var (was,now,kept) in new[]{(new[]{1,2,3},new[]{1,3,9},2),(new[]{1,2},new[]{1,2,7,8},2),(new[]{4,4,5},new[]{4,5},2),(new int[0],new[]{6},0),(new[]{1,2},new int[0],0)})
                 Verify(DuelStage.Kept(was,now)==kept,"a card that comes while another leaves is seen "+kept);
             // A card thrown away or given up without a scene of its own, which no replay of the archive has.
-            var plain=new Moment();
-            for(uint seed=1;plain.tape==null&&seed<9;seed++){
-                var before=Engine.Start(db,db.Preset("ai-hoi"),db.Preset("toang"),seed,1,null,false);
-                for(int i=0;i<160&&!before.state.Over;i++){
-                    var after=before.state.actor==0?Engine.Play(i,before.hint):Engine.Bot(i,1);
-                    if(!Array.Exists(after.state.cues,e=>e.kind is "break" or "spell" or "trap" or "cancel" or "offer" or "extra")&&
-                       Array.Exists(new[]{0,1},s=>after.state.sides[s].grave.Length>before.state.sides[s].grave.Length)){
-                        plain.tape=JsonUtility.FromJson<Tape>(Engine.Save());plain.step=i;break;
-                    }
-                    before=after;
-                }
-            }
-            Verify(plain.tape!=null,"a card that goes to the graveyard without a scene");
+            var plain=Film("a card that goes to the graveyard without a scene",(before,p)=>!p.state.Over&&
+                Array.Exists(new[]{0,1},s=>p.state.sides[s].grave.Length>before.state.sides[s].grave.Length)&&
+                Told() is {Length:>0} told&&Array.TrueForAll(told,e=>e.kind is "moved" or "enter"&&!(e.from.OnTable&&!e.OnTable))&&
+                Array.Exists(told,e=>e.kind=="moved"&&e.Where==Zone.Grave));
             var archived=reel.clips[0];reel.clips[0]=plain;
             foreach(int clip in new[]{12,6,3,0}){
                 // The clock of a long session is coarser, and rounds the start of a fall down or up.
@@ -66,7 +57,7 @@ namespace MemeDuel
             Verify(fed>=4,"cards for the cats "+fed);
 
             // Pointing at a cat shows the card on top, a click still opens the list.
-            yield return Scenario("ai-hoi","toang",183,1,15);
+            yield return Crowded();
             var pit=stage.Find(Zone.Grave,0);
             Verify(pit.occupied&&!pit.face.enabled&&stage.Gape(0)==0,"nothing to see at rest");
             string seen=null;

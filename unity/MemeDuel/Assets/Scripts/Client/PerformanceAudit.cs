@@ -151,7 +151,7 @@ namespace MemeDuel
             var log=new PerformanceRecorder(prints,Time.realtimeSinceStartupAsDouble*1000,DateTime.UtcNow.ToFileTimeUtc());
             try{
                 profile.coach=true;profile.reduced=false;profile.shortEffects=false;
-                yield return DragSetup("duo",0);
+                yield return OpeningHand();
                 yield return TimedIdle(log,"settle",1);
                 var left=CardPoint(0);
                 var right=CardPoint(Board.sides[0].hand.Length-1);

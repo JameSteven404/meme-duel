@@ -98,7 +98,7 @@ namespace MemeDuel
         // or takes its click.
         static readonly Rect ReaderFrame=R(12,88,232,368);
         Board readerBoard;
-        (Zone zone,int side,int index,int id,bool aiming,bool hint) readerSelection;
+        (Zone zone,int side,int index,int id,bool hint) readerSelection;
         (int id,int unit,int side) preview=(-2,-1,0);
         float previewUntil,approachUntil,previousPointerX;
         int pointedUnit=-1,pointedSide;
@@ -123,34 +123,14 @@ namespace MemeDuel
                 Zone.Back=>owner.supports[s.index].id,
                 Zone.Ground=>owner.ground,
                 Zone.Grave when owner.grave.Length>0=>owner.grave[owner.grave.Length-1],
-                Zone.Extra when owner.high.Length>0=>owner.high[owner.high.Length-1],
-                _=>-1
+                                _=>-1
             };
-            if(id<0||id!=s.id||s.side!=0&&s.concealed&&!s.shown)PointAtCard(-1);
+            if(id<0||id!=s.id||s.side!=0&&s.concealed)PointAtCard(-1);
             else PointAtCard(id,s.zone==Zone.Unit?s.index:-1,s.side);
-        }
-        void PointAtTarget(int action)
-        {
-            var a=Board.actions[action];
-            var owner=Board.sides[a.side];
-            switch(Aim(action)){
-                case Target.Unit:
-                    var unit=owner.units[a.to];
-                    PointAtCard(a.side!=0&&unit.hidden?-1:unit.id,a.to,a.side);
-                    break;
-                case Target.Hand:PointAtCard(a.side==0?owner.hand[a.to]:-1);break;
-                case Target.Grave:PointAtCard(owner.grave[a.to]);break;
-                case Target.Support:
-                    var support=owner.supports[a.to];
-                    PointAtCard(a.side!=0&&support.hidden&&!support.exposed?-1:support.id);
-                    break;
-                case Target.Ground:PointAtCard(owner.ground);break;
-                case Target.Overlay:PointAtCard(owner.units[a.from].overlay[a.to]);break;
-            }
         }
         void ShowBoardRules()
         {
-            var selection=(selectedZone,selectedSide,selectedIndex,selectedId,choosingTarget,isHint);
+            var selection=(selectedZone,selectedSide,selectedIndex,selectedId,isHint);
             if(readerBoard!=Board||readerSelection!=selection){
                 if(readerBoard!=Board||readerSelection.zone!=selectedZone||
                    readerSelection.index!=selectedIndex||readerSelection.side!=selectedSide)reader.at=0;
@@ -184,23 +164,14 @@ namespace MemeDuel
             if(preview.id>=0&&cardUnderPointer!=-1)ReadOnBoard(preview.id,false,preview.unit,preview.side,previewPages);
             else if(selectedId>=0)ReadOnBoard(selectedId,true);
             // While a reply is asked for, the card that would answer matters most.
-            else if(DrawerOpen&&!DrawerFolded&&reply<activations.Count&&At(activations[reply].zone,0,activations[reply].index)>=0)
-                ReadOnBoard(At(activations[reply].zone,0,activations[reply].index),false);
-            else if(DrawerOpen&&!DrawerFolded&&Fresh&&reply<faces.Count&&Picks[faces[reply]].id>=0)ReadOnBoard(Picks[faces[reply]].id,false);
+            else if(DrawerOpen&&!DrawerFolded&&reply<faces.Count&&Picks[faces[reply]].id>=0)ReadOnBoard(Picks[faces[reply]].id,false);
             else if(Board.chain.Length>0&&!TrayNext){
                 var link=Board.chain[Board.chain.Length-1];
-                ReadOnBoard(link.id,false,link.verb=="attack"?link.from:-1,link.side);
+                ReadOnBoard(link.id,false,-1,link.side);
             }
         }
-        static string RuleTag(Entry c)
-        {
-            if(c.kind=="trap")return "Đáp trả khi đủ điều kiện";
-            if(c.kind!="monster")return "HIỆU ỨNG";
-            if(Engine.Worded)return c.text!="Quái không có hiệu ứng."?"HIỆU ỨNG":"Quái không có hiệu ứng";
-            if(c.skill=="Plain")return "Quái không có hiệu ứng";
-            return c.route=="Relay"||c.route=="Chase"||c.route=="Returnee"||c.style=="xyz"?
-                "HIỆU ỨNG":"Tự áp dụng";
-        }
+        static string RuleTag(Entry c)=>c.kind=="trap"?"Đáp trả khi đủ điều kiện":
+            c.kind=="monster"&&c.text=="Quái không có hiệu ứng."?"Quái không có hiệu ứng":"HIỆU ỨNG";
         // Laid out like the card: name on its colour, picture and numbers, kind, then the words.
         void ReadOnBoard(int id,bool pinned,int unitIndex=-1,int owner=0,RulesPages pages=null)
         {

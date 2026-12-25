@@ -119,7 +119,7 @@ namespace MemeDuel
             yield return Frames(38);Snap("still-b");
             yield return Press("Quay lại");
             Home();profile.reduced=false;Apply();yield return Drawn;
-            yield return DragSetup("duo",0);
+            yield return OpeningHand();
             yield return SettleTable();
             yield return Frames(4);Snap("in-match");
             yield return ConfirmCosmeticOnly(true);

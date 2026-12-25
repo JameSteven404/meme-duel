@@ -99,21 +99,18 @@ namespace MemeDuel
             }
             Verify(toast=="Qua lượt mở màn mà lá chính chưa ra sân. Mở Tạm dừng để đấu lại từ đầu."&&coached==null&&!Journal.Read<MatchFile>(PracticeFile(6)).openingCompleted,"a missed opening is said • turn "+Board.turn+" rev "+Board.rev+" • "+toast+" • "+(coached==null));
             yield return Drawn;Snap("missed");Home();
-            // A practice match left behind by the old rules can still be finished.
+            // A practice match left behind by the rules before these is not opened, and its file is kept.
             {
-                int other=(6+1)%db.decks.Length;
-                Engine.Start(db,6,other,77,0,null,false);
-                var tape=JsonUtility.FromJson<Tape>(Engine.Save());
-                Journal.Store(PracticeFile(6),new MatchFile{episode=-1,tape=tape,level=1,practice=db.decks[6].id,
-                    home=tape.decks[0].name,away=tape.decks[1].name});
+                var old=JsonUtility.FromJson<MatchFile>(File.ReadAllText(Journal.PathOf(PracticeFile(6))));
+                old.tape.version=Tape.Current-1;
+                string bytes=JsonUtility.ToJson(old);
+                foreach(string end in new[]{"",".bak"})File.WriteAllText(Journal.PathOf(PracticeFile(6))+end,bytes);
                 profile.home=6;GoSetup();yield return Drawn;yield return Drawn;
                 yield return Press("Học cách đánh");
-                Verify(resumeTraining&&olderTraining,"older practice detected");
-                Snap("previous-hand");
-                yield return Press("Tiếp tục ván tập");
-                yield return WaitForHuman(false);
-                Verify(!Fresh&&Board.rev==0&&canPlay,"the older match opens");
-                Hint();Do(picked);Verify(Board.rev==1,"and can be played on");
+                Verify(!resumeTraining,"an older practice match is not offered");
+                yield return Press("Bắt đầu bài tập");yield return Drawn;
+                Verify(page==Place.Arena&&Board.rev==0&&match.tape.version==Tape.Current,"a new one begins");
+                Verify(Array.Exists(Directory.GetFiles(Journal.Root,"practice-"+db.decks[6].id+".json.old-*.json"),p=>File.ReadAllText(p)==bytes),"the older file is kept");
                 Home();
             }
             Verify(table==File.ReadAllText(Journal.PathOf("table"))&&chapter==File.ReadAllText(Journal.PathOf("chapter")),

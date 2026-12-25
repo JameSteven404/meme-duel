@@ -88,7 +88,7 @@ Các đường dẫn dưới đây xuất hiện sau khi chạy công cụ tươ
 | `arena/out/Releases/Release-…/` | Mỗi lần đóng gói có một thư mục riêng gồm `Windows/`, `manifest.json`, `media.json` và `previous.zip` nếu có gói cũ. Nhật ký Unity ở `arena/out/Logs/`. |
 | `arena/out/guide/` | Danh mục `library.json`, trang `Bo-bai.html`, `Doi-chieu-meme.html` và các trang do [album.mjs](../scripts/arena/album.mjs) tạo từ [mẫu trang](../arena/print/). [Bộ gom ảnh](../scripts/arena/inbox/build.mjs) tạo `Gom-anh.html` và `Gom-anh.zip` ở đây. |
 | `arena/out/studio/portable/` và `arena/out/Meme-Duel-Studio.zip` | Bản Studio cộng đồng do `npm run studio -- --zip` tạo. Gói `Meme-Duel-Studio-Local.zip` có ảnh dành cho đối chiếu nội bộ. |
-| `arena/out/qa/` | Ảnh, nhật ký và kết quả từng lần thử, chia theo nhãn. `arena/out/Timings/` và `arena/out/RoomLab/` là các bản chạy phục vụ đo đạc và thử phòng. |
+| `arena/out/qa/` | Ảnh, nhật ký và kết quả từng lần thử, chia theo nhãn. `arena/out/Timings/` là bản chạy phục vụ đo đạc. |
 | `unity/MemeDuel/Assets/Plugins/x86_64/` và `unity/MemeDuel/Assets/Resources/GameArt/` | `build.ps1` chép DLL từ Rust cùng dữ liệu và tài sản dùng trong Unity. Sửa nguồn tương ứng rồi dựng lại. |
 | `unity/MemeDuel/Assets/StreamingAssets/` | `Art/` chứa tranh, `Print/` chứa mặt in, `Source/` chứa nguồn ảnh được phép kèm theo. [card_thumbnails.rs](../arena/examples/card_thumbnails.rs) sinh `CardThumbs.bin` để duyệt kho nhanh. |
 | `dist/` và `dist-pages/` | Kết quả của `npm run build` và `npm run build:pages`. Chỉnh [nguồn web](../design/) rồi dựng lại. |

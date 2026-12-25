@@ -8,7 +8,7 @@ Từ chuyên môn của đợt này, kèm cách dùng để ra lệnh cho agent:
 
 | Việc | Bên giữ | Tệp |
 | --- | --- | --- |
-| Frontend, ranh giới ở [RANH-GIOI.md](RANH-GIOI.md). Lõi luật mới đã xong bước 1–29 của [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7: Lab, Studio và mặt lá đều theo luật mới; 48 lá chưa có luật mới (47 lá Pendulum và X6) được cất khỏi kho, giữ tên và ảnh. Đang làm: gỡ các bài kiểm và nhánh `Fresh` của Unity còn gọi lõi cũ (nửa đầu bước 30; phiên backend xoá lõi Rust cũ sau khi nhận tin "Unity hết gọi lõi cũ"), dịch chữ luật mới sang 11 ngôn ngữ, rồi các gói giao diện của đợt đại tu | Claude (phiên frontend) | `unity/MemeDuel/**`, `arena/print/**`, `arena/data/i18n/**`, `studio/ui/**`, `studio/test/**` và các đường dẫn frontend khác trong RANH-GIOI.md |
+| Frontend, ranh giới ở [RANH-GIOI.md](RANH-GIOI.md). Lõi luật mới đã xong bước 1–29 của [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md) mục 7: Lab, Studio và mặt lá đều theo luật mới; 48 lá chưa có luật mới (47 lá Pendulum và X6) được cất khỏi kho, giữ tên và ảnh. Unity đã hết gọi lõi cũ (nửa đầu bước 30); lõi Rust cũ do phiên backend xoá. Đang làm: bàn mặc định dịu màu, dịch chữ luật mới sang 11 ngôn ngữ, rồi các gói giao diện của đợt đại tu | Claude (phiên frontend) | `unity/MemeDuel/**`, `arena/print/**`, `arena/data/i18n/**`, `studio/ui/**`, `studio/test/**` và các đường dẫn frontend khác trong RANH-GIOI.md |
 | Backend, ranh giới ở [RANH-GIOI.md](RANH-GIOI.md). Đang làm: kiểm lõi luật với bản đặc tả, nguồn luật gốc và ocgcore; săn lỗi; đo tốc độ lõi và bot. Chủ dự án chốt 25/12: nguồn luật lệch nhau thì theo ocgcore; giữ lõi Rust, chỉ đổi khi phần nền sai; luật chưa xây thì bộ kiểm lá từ chối; lỗi có phép thử và nguồn thì sửa luôn, báo sau; bản lưu được hỏng tới lúc phát hành | Claude (phiên backend), nhánh `claude/backend`, thư mục `F:/worktrees/backend/meme-duel` | Theo RANH-GIOI.md. Phép thử mới: `arena/core/src/duel/tests/audit_*.rs` |
 | Tạm dừng: hiệu ứng, bậc và hệ cho đợt meme đầu. Đã có công cụ kiểm bản nháp và ba khung đề xuất cho 58 meme mới; chưa thêm lá vào kho chơi | Claude (phiên backend) | `scripts/memes/draft.py`, `arena/data/meme-lists/dot-1.khung.json`, `docs/rust/REFRAME-DOT-MEME.md` |
 
@@ -51,4 +51,3 @@ Mỗi chặng một PR. Chặng sau chỉ bắt đầu khi chặng trước qua 
 
 - Reddit và Know Your Meme từ chối script ngay ở máy chủ của họ; đổi DNS không giúp được. Không lách. Ảnh từ hai nơi này do người lưu vào `E:\MemeDuel\inbox-tay`, rồi chạy `find.py drop`.
 - Agent chỉ được dùng Unity qua Unity CLI, xem [CONG-CU.md](CONG-CU.md). Dựng game: `. .\scripts\tools\env.ps1` rồi `.\scripts\arena\build.ps1`, mất khoảng 3 phút.
-- Kịch bản `room` chưa chạy vì cần bản dựng RoomLab.

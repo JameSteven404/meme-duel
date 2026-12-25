@@ -37,8 +37,8 @@ namespace MemeDuel
             pressBoard=null;
         }
         bool CanSeeField=>!isReview&&page==Place.Arena&&Board!=null&&!Board.Over&&
-            !dealing&&RoomInput&&!RoomInterrupted&&!stage.Busy&&!hasChoice&&!choosingTarget&&
-            !WaitingForPayment&&carry==null&&pendingDrop==null&&!ChainOpen&&overlay==Overlay.None;
+            !dealing&&RoomInput&&!RoomInterrupted&&!stage.Busy&&!hasChoice&&
+            carry==null&&pendingDrop==null&&!ChainOpen&&overlay==Overlay.None;
         bool WithoutPanels=>clearView!=null&&clearView==Board&&CanSeeField;
         void Overview(bool show)
         {
@@ -127,7 +127,7 @@ namespace MemeDuel
         }
         bool RailCoversScenery()
         {
-            return OnSeal||ToolRow.Contains(Mouse)||Fresh&&ReplyArea.Contains(Mouse)||BanishedButton.Contains(Mouse)||Gear.Contains(Mouse)||TurnStripArea.Contains(Mouse);
+            return OnSeal||ToolRow.Contains(Mouse)||ReplyArea.Contains(Mouse)||BanishedButton.Contains(Mouse)||Gear.Contains(Mouse)||TurnStripArea.Contains(Mouse);
         }
         void FieldDuringDuel(bool covered)
         {

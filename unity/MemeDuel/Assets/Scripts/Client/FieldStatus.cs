@@ -33,7 +33,7 @@ namespace MemeDuel
                 var u=units[j];
                 if(!PublicUnit(u))continue;
                 statusUnits.Add(j);
-                int points=j==prefer?10:u.mods?.Length>0?4:u.muted||u.frozen||u.shield||u.spent?3:u.used?2:1;
+                int points=j==prefer?10:u.marks.Length>0?4:u.muted?3:u.used?2:1;
                 if(points>score){score=points;best=j;}
             }
             FocusStatus(best);
@@ -44,37 +44,16 @@ namespace MemeDuel
             statusIndex=location;statusPage=0;activeRules.Clear();
             void Bans()
             {
-                if(Fresh)foreach(var ban in Board.sides[statusSeat].bans)
+                foreach(var ban in Board.sides[statusSeat].bans)
                     activeRules.Add((ban.id,ban.id<0?ban.text:db.Name(ban.id),ban.id<0?"":ban.text,Rose));
             }
             if(location<0){Bans();return;}
             var u=Board.sides[statusSeat].units[location];
             if(!PublicUnit(u))return;
-            var card=db.cards[u.id];
-            void State(string name,string detail,Color tone)=>activeRules.Add((-1,name,detail,tone));
-            if(Fresh){
-                // The new core names every effect in words, with the card it comes from.
-                foreach(var mark in u.marks)activeRules.Add((mark.id,mark.id<0?mark.text:db.Name(mark.id),mark.id<0?"Đã giải xong":mark.text,Mint));
-                if(u.used&&Board.active==statusSeat)State("Đã đánh trong lượt này","ĐÃ ĐÁNH",Sun);
-                Bans();
-            }
-            if(u.muted&&!Fresh)State("Hiệu ứng bị vô hiệu","KHÓA",Rose);
-            if(u.frozen)State("Không thể tấn công","GIỮ",Rose);
-            if(u.pierce)State("Đánh quái thủ vẫn gây sát thương chênh lệch.","Xuyên thủ",Mint);
-            if(u.shield)State("Chặn lần bị phá kế tiếp, vẫn nhận sát thương.","KHIÊN",Sky);
-            if(!Fresh&&!u.muted&&card.skill=="Guard")State("Chỉ được tấn công quái bảo vệ.","",Sun);
-            if(u.spent)State("Đã dùng hiệu ứng","Xyz",Sun);
-            if(!Fresh&&u.used&&Board.active==statusSeat)State("Đã hết lần tấn công","ĐÃ ĐÁNH",Sun);
-            if(u.mods!=null)foreach(var mod in u.mods){
-                // All attribution and math come from Rust. Never infer a buff
-                // by comparing the names or tags on two different prints.
-                if(mod.atk==0&&mod.def==0)continue;
-                var source=(uint)mod.id<db.cards.Length?mod.id:-1;
-                string delta=mod.atk!=0?"ATK "+SignedStat(mod.atk):"";
-                if(mod.def!=0)delta+=(delta.Length>0?"    ":"")+"DEF "+SignedStat(mod.def);
-                activeRules.Add((source,source<0?"Thay đổi tích lũy":db.Name(source),delta,
-                    mod.atk<0||mod.def<0?Rose:Mint));
-            }
+            // The core names every effect in words, with the card it comes from.
+            foreach(var mark in u.marks)activeRules.Add((mark.id,mark.id<0?mark.text:db.Name(mark.id),mark.id<0?"Đã giải xong":mark.text,Mint));
+            if(u.used&&Board.active==statusSeat)activeRules.Add((-1,"Đã đánh trong lượt này","ĐÃ ĐÁNH",Sun));
+            Bans();
             if(u.overlay!=null)foreach(int material in u.overlay)
                 if((uint)material<db.cards.Length)activeRules.Add((material,db.Name(material),"Dưới lá Xyz",Sky));
         }
@@ -96,8 +75,7 @@ namespace MemeDuel
                 string cap=side.normal>0?"Còn "+side.normal+" lần gọi thường":"Không còn lượt gọi thường";
                 Text(R(655,160,419,50),cap,16,side.normal>0?Mint:Pale,Face.Bold,TextAnchor.MiddleRight,true,12);
             }
-            if(side.locked)Text(R(1090,159,321,51),"Bẫy đang bị khóa",17,Rose,Face.Bold,TextAnchor.MiddleRight,true,13);
-            else Right(R(1090,159,321,51),side.lp+" LP",21,tone,Face.Bold,14);
+            Right(R(1090,159,321,51),side.lp+" LP",21,tone,Face.Bold,14);
             if(statusUnits.Count==0){
                 Mid(R(230,activeRules.Count>0?300:409,1140,65),"Chưa có quái ngửa ở phía này.",26,Pale,Face.Bold,16);
                 if(activeRules.Count>0)StatusRules(tone);

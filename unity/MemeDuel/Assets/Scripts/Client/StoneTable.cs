@@ -140,12 +140,8 @@ namespace MemeDuel
                 bool above=s.side==1;
                 var card=stage.PrintBounds(s,u.guard);
                 StoneStats(u,card,above,r.width);
-                var tag=u.muted?"KHÓA":u.frozen?"GIỮ":u.shield?"KHIÊN":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
+                var tag=u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
                 if(tag!="")Outlined(R(card.center.x-60,card.center.y-13,120,26),tag,16,u.muted?RoseText:Ivory,Face.Bold);
-            }else if(s.zone==Zone.Back&&s.occupied){
-                if(!s.concealed&&s.id>=0&&db.cards[s.id].scale>0)
-                    Outlined(R(r.x,r.yMax-27,r.width,26),"THANG "+db.cards[s.id].scale,16,s.index==0?C(0xff9db8):C(0x9fe6ff),Face.Bold);
-                else if(s.shown)Outlined(R(r.x,r.yMax-27,r.width,26),"ĐÃ LỘ",14,Sun,Face.Bold);
             }else if(s.zone==Zone.Deck||s.zone==Zone.Extra){
                 string name=s.zone==Zone.Deck?"BỘ":"PHỤ";
                 if((profile.coach||over)&&page==Place.Arena){
@@ -277,19 +273,14 @@ namespace MemeDuel
             var ink=Color.white;float x=p.x,y=p.y;
             if(a.verb=="attack"){
                 StanceIcon(p,false,14,ink);
-            }else if(a.verb=="set"||a.guard&&(a.verb=="summon")){
+            }else if(a.verb=="set"||a.guard){
                 Box(R(x-16,y-3,32,20),ink,3);Box(R(x-12.5f,y+.5f,25,13),C(0x1b3480),1);
                 Line(x,y-19,x,y-6,ink,4);Line(x-6,y-12,x,y-5,ink,4);Line(x+6,y-12,x,y-5,ink,4);
             }else if(a.verb=="turn"||a.verb=="flip"){
                 Line(x-14,y-6,x+13,y-6,ink,4);Line(x+13,y-6,x+5,y-14,ink,4);Line(x+14,y+6,x-13,y+6,ink,4);Line(x-13,y+6,x-5,y+14,ink,4);
-            }else if(a.verb=="discard"){
-                Line(x,y-16,x,y+7,ink,5);Line(x-9,y-1,x,y+8,ink,5);Line(x+9,y-1,x,y+8,ink,5);Box(R(x-14,y+13,28,4),ink,2);
-            }else if(a.verb=="summon"||a.verb=="special"||a.verb=="fuse"||a.verb=="ritual"||a.verb=="merge"||a.verb=="pendulum"){
-                if(a.guard)StanceIcon(p,true,14,ink);
-                else{
-                    Line(x,y+8,x,y-15,ink,5);Line(x-10,y-5,x,y-16,ink,5);
-                    Line(x+10,y-5,x,y-16,ink,5);Box(R(x-14,y+13,28,4),ink,2);
-                }
+            }else if(a.verb=="summon"||a.verb=="special"){
+                Line(x,y+8,x,y-15,ink,5);Line(x-10,y-5,x,y-16,ink,5);
+                Line(x+10,y-5,x,y-16,ink,5);Box(R(x-14,y+13,28,4),ink,2);
             }else{
                 Line(x+5,y-17,x-8,y+2,ink,5);Line(x-8,y+2,x+8,y-2,ink,5);Line(x+8,y-2,x-5,y+17,ink,5);
             }
@@ -331,15 +322,13 @@ namespace MemeDuel
         }
         // Between a monster's numbers and the top of the disc below them, also while the disc grows.
         const float TagLift=16;
-        static void PriceTag(Vector2 at,float room,string words)
+        static void EnterTag(Vector2 at)
         {
-            if(words.Length==0||Event.current.type!=EventType.Repaint)return;
-            float width=Mathf.Min(room,Width(words,16,Face.Bold)+24);
-            var r=R(Mathf.Clamp(at.x-width*.5f,332,1344-width),at.y-12,width,24);
+            var r=R(at.x-36,at.y-12,72,24);
             Box(r,Ink,5);
-            Mid(R(r.x+5,r.y,r.width-10,r.height),words,16,Sun,Face.Bold,11);
+            Mid(R(r.x+5,r.y,r.width-10,r.height),"Enter",16,Sun,Face.Bold,11);
         }
-        void Command(CommandButton button,Move a,string price,float room,Color rim,float reveal,int order)
+        void Command(CommandButton button,Move a,bool advised,Color rim,float reveal,int order)
         {
             if(Event.current.type!=EventType.Repaint)return;
             bool hot=button.Hot&&(pendingDrop==null||pendingDrop.followPointer);
@@ -354,7 +343,7 @@ namespace MemeDuel
             Dial(disc,"Command",hot,true,rim);
             CommandSign(a,at);
             ActionCaption(button,rim,hot);
-            PriceTag(new Vector2(at.x,button.disc.y-TagLift),room,price);
+            if(advised)EnterTag(new Vector2(at.x,button.disc.y-TagLift));
             HudAlpha=hud;
         }
         // A caption a little too wide shrinks by a step or two before it takes a second row.

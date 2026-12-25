@@ -116,7 +116,7 @@ namespace MemeDuel
             File.WriteAllText(table,JsonUtility.ToJson(wrong));
             Verify(ReadMatch("table",out var valid)?.episode== -1&&valid.rev==0&&Journal.NeedsRecovery("table"),"wrong mode uses legal backup");
             Home();
-            var chapter=OldClips("old-tutorials").clips[0].tape;
+            var chapter=Search("a chapter that was won",(_,p)=>p.state.Over&&p.state.winner==0,"meo",season.episodes[0].away);
             match=new MatchFile{episode=0,mine=0,rival=1,level=0,home=chapter.decks[0].name,away=chapter.decks[1].name,
                 first=0,answer=2,tape=chapter};
             episode=0;
