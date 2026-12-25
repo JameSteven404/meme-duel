@@ -1,4 +1,5 @@
 use super::*;
+use crate::toss::Table;
 use meme_duel_core::duel::pool;
 
 fn open(home: &str, away: &str, first: u8) -> Duel {
@@ -286,7 +287,14 @@ fn voluntary_end_never_appends_to_tape_or_reuses_last_round_clicks() {
             )
             .unwrap();
     }
-    assert_eq!((table.round, table.first), (2, 0));
+    // Đủ hai phiếu: tung xu lại, mỗi người giữ bộ vừa chọn.
+    let mut next = Table::Toss(table.rematch().unwrap().unwrap());
+    next.expire().unwrap();
+    next.expire().unwrap();
+    let Table::Duel(mut table) = next else {
+        panic!("hết giờ hai bước là vào ván")
+    };
+    assert_eq!(table.round, 2);
     assert_eq!(table.decks, ["ai-hoi", "meo"]);
     let stale = Command::Play {
         round: 1,
@@ -359,7 +367,11 @@ fn running_out_of_time_loses_the_round_and_a_rematch_starts_a_fresh_clock() {
             .apply(seat, Command::Rematch { round: 1, deck })
             .unwrap();
     }
-    assert_eq!(seen(&table, 1)["clock"], json!([300_000, 300_000]));
+    let mut next = Table::Toss(table.rematch().unwrap().unwrap());
+    next.expire().unwrap();
+    next.expire().unwrap();
+    let start: Value = serde_json::from_slice(&next.event(1, false).unwrap()).unwrap();
+    assert_eq!(start["clock"], json!([300_000, 300_000]));
 }
 
 #[test]

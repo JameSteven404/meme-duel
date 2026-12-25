@@ -2,11 +2,11 @@
 use super::content::all;
 use crate::duel::*;
 
-fn made(extra: &str) -> &'static Rules {
+pub fn made(extra: &str) -> &'static Rules {
     let text = [include_str!("fixtures.jsonl"), extra].join("\n");
     Box::leak(Box::new(Rules::new(read(&text).unwrap())))
 }
-fn bench(r: &'static Rules, filler: &str, turn: u16, active: Seat) -> State {
+pub fn bench(r: &'static Rules, filler: &str, turn: u16, active: Seat) -> State {
     let mut s = State::empty(r, turn, active);
     for seat in 0..2 {
         for _ in 0..20 {

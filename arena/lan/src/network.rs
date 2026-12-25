@@ -1,6 +1,5 @@
 //! The invitation is retired when a verified guest joins. A separate random
 //! guest ticket is exchanged *in transport mode* and lives only for this room.
-use super::duel::{verify_guest, Duel};
 use super::play;
 use super::protocol::{
     address, allowed, destination, invitation, parse_code, preset, random, Fault, Key, Opening,
@@ -8,6 +7,7 @@ use super::protocol::{
 };
 use super::readiness::Listener;
 use super::session::Worker;
+use super::toss::{receive, Table, Toss};
 use super::wire::{self, Wire};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -34,19 +34,13 @@ pub(crate) fn run(request: Opening, ui: &Worker) -> Result<()> {
             ip,
             port,
             deck,
-            first,
             skin,
             familiar,
         } => {
             let addr = address(&ip, port, true)?;
             let style = Style { skin, familiar }.check()?;
-            let first = match first {
-                Some(n @ 0..=1) => n,
-                Some(_) => return Err(Fault::Request),
-                None => random::<1>()?[0] & 1,
-            };
             preset(&deck)?;
-            host(ui, addr, deck, style, first)
+            host(ui, addr, deck, style)
         }
         Opening::Join {
             invite,
@@ -91,7 +85,7 @@ fn register(w: &mut Wire, resume: bool) -> Result<(Hello, Option<Key>)> {
     Ok((hello, Some(key)))
 }
 
-fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style, first: u8) -> Result<()> {
+fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style) -> Result<()> {
     let listener = TcpListener::bind(addr).map_err(|_| Fault::Bind)?;
     listener.set_nonblocking(true).map_err(|_| Fault::Bind)?;
     let addr = listener.local_addr().map_err(|_| Fault::Bind)?;
@@ -149,11 +143,8 @@ fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style, first: u8) ->
             return Err(Fault::Timeout);
         }
         if let Some(ticket) = ticket {
-            duel = Some(Duel::start(
-                [deck.clone(), hello.deck],
-                first,
-                [style, hello.style],
-            )?);
+            let decks = [deck.clone(), hello.deck];
+            duel = Some(Table::Toss(Toss::new(decks, [style, hello.style], 1)));
             key = ticket; // consume the invitation only after both version checks
         }
         let table = duel.as_mut().ok_or(Fault::Internal)?;
@@ -234,10 +225,7 @@ fn guest(ui: &Worker, addr: SocketAddr, key: Key, deck: String, style: Style) ->
             if kind == wire::REJECT {
                 return Err(wire::decode(&body)?);
             }
-            if kind != wire::STATE {
-                return Err(Fault::Protocol);
-            }
-            let ack = verify_guest(&body)?;
+            let ack = receive(kind, &body).ok_or(Fault::Protocol)??;
             invite = None;
             deadline = None;
             ui.online();

@@ -425,6 +425,7 @@ impl Mind<'_> {
         let cost: i32 = e.cost.iter().map(|o| self.op(o, e, &cx)).sum();
         let ty = self.s.row(u).ty;
         let own = match (e.kind, ty) {
+            _ if self.s.flips(u, e) => 300,
             (Kind::Activate, Type::Continuous | Type::Field | Type::Equip | Type::Lasting) => 300,
             (Kind::Activate, _) => -200,
             _ => 0,

@@ -13,6 +13,7 @@ mod numbers;
 mod oddities;
 mod play;
 mod reviews;
+mod rules;
 mod summons;
 mod text;
 mod triggers;

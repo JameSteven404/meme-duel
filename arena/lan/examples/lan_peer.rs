@@ -61,7 +61,7 @@ fn open() -> Result<Peer> {
         Some("host") if (5..=6).contains(&args.len()) => {
             let port = args[2].parse::<u16>().map_err(|_| USAGE)?;
             (
-                json!({"op":"host","ip":args[1],"port":port,"deck":args[3],"first":0,
+                json!({"op":"host","ip":args[1],"port":port,"deck":args[3],
                 "skin":1,"familiar":2}),
                 Some(PathBuf::from(&args[4])),
                 0,
@@ -272,6 +272,22 @@ fn run(mut peer: Peer) -> Result<()> {
                 eprintln!("peer error {}", e["error"]);
                 if e["fatal"] == true {
                     return Err("session ended");
+                }
+                continue;
+            }
+            Some("toss") if e["seat"] == peer.seat => {
+                drop(invite.take());
+                deadline = Instant::now() + Duration::from_secs(60);
+                // Ghế 0 lấy mặt 0, người thắng luôn nhường chủ phòng đi trước để các lần thử giống nhau.
+                let command = if e["stage"] == "face" && peer.seat == 0 {
+                    json!({"op":"face","round":e["round"],"face":0})
+                } else if e["chooser"] == peer.seat {
+                    json!({"op":"order","round":e["round"],"first":peer.seat == 0})
+                } else {
+                    continue;
+                };
+                if !peer.session.send(&command.to_string()) {
+                    return Err("toss queue unavailable");
                 }
                 continue;
             }

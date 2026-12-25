@@ -320,7 +320,7 @@ impl State {
                 // Lượt kích hoạt bị vô hiệu thì lá này không bao giờ có hiệu lực (NEG-1).
                 (!l.done || l.no_act)
                     && l.src == self.obj(u)
-                    && self.row(u).fx[l.effect as usize].kind == Kind::Activate
+                    && l.whole
             })
     }
     fn hits(&self, to: &Sel, src: Uid, u: Uid) -> bool {

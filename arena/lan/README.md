@@ -6,7 +6,7 @@ Dùng IPv4 cụ thể thuộc 10/8, 172.16/12, 192.168/16 hoặc `127.0.0.1` khi
 
 ## Giao diện Unity
 
-Giao thức LAN hiện là **phiên bản 6**: mỗi trạng thái kèm đồng hồ của ván. Phiên bản 5 đấu theo lõi luật mới (`"rules":3`), mỗi ghế có số riêng. Phiên bản 4 có năm sân, và mã sân 0 là Sân meme. Bản v0.2.0 và v0.3.0-beta.1 dùng phiên bản 3. Các máy dùng giao thức 1 đến 5 sẽ nhận lỗi `version` khi ghép phòng, kể cả khi hai bên chọn sân và linh thú cũ. Hãy dựng lại cả thư viện LAN cho Unity và `lan_peer`. Các hàm C và định dạng mã mời giữ nguyên.
+Giao thức LAN hiện là **phiên bản 7**: mỗi hiệp tung xu trước khi chia bài. Phiên bản 6 thêm đồng hồ của ván vào mỗi trạng thái. Phiên bản 5 đấu theo lõi luật mới (`"rules":3`), mỗi ghế có số riêng. Phiên bản 4 có năm sân, và mã sân 0 là Sân meme. Bản v0.2.0 và v0.3.0-beta.1 dùng phiên bản 3. Các máy dùng giao thức 1 đến 6 sẽ nhận lỗi `version` khi ghép phòng, kể cả khi hai bên chọn sân và linh thú cũ. Hãy dựng lại cả thư viện LAN cho Unity và `lan_peer`. Các hàm C và định dạng mã mời giữ nguyên.
 
 Tên thư viện là `meme_duel_lan`. Gọi theo Cdecl, dùng `uint` cho handle, `Encoding.UTF8.GetBytes(json + '\0')` cho đầu vào và `Marshal.PtrToStringUTF8` cho đầu ra. Mỗi chuỗi gửi vào dài tối đa 4.096 byte trước NUL. Chỉ gửi các trường của lệnh tương ứng.
 
@@ -22,10 +22,10 @@ Tên thư viện là `meme_duel_lan`. Gọi theo Cdecl, dùng `uint` cho handle,
 ### Mở phòng và tham gia
 
 ```json
-{"op":"host","ip":"192.168.1.5","port":0,"deck":"meo","first":0,"skin":1,"familiar":2}
+{"op":"host","ip":"192.168.1.5","port":0,"deck":"meo","skin":1,"familiar":2}
 ```
 
-Bỏ `first` để bốc ngẫu nhiên. Giá trị 0 chọn chủ phòng, 1 chọn khách. Cổng 0 để hệ điều hành cấp, hoặc chọn 1024–65535. Mỗi bên chọn bộ mẫu qua ID, nửa sân `skin` từ 0 đến 4 và linh thú `familiar` từ 0 đến 7. Nửa sân và linh thú mặc định là 0, giữ nguyên khi nối lại hoặc tái đấu.
+Không ai đặt trước người đi trước: xem [Tung xu](#tung-xu). Cổng 0 để hệ điều hành cấp, hoặc chọn 1024–65535. Mỗi bên chọn bộ mẫu qua ID, nửa sân `skin` từ 0 đến 4 và linh thú `familiar` từ 0 đến 7. Nửa sân và linh thú mặc định là 0, giữ nguyên khi nối lại hoặc tái đấu.
 
 | `skin` | Nửa sân | Trên máy đang dùng Sân in |
 | --- | --- | --- |
@@ -56,13 +56,27 @@ Chỉ máy chủ nhận `{kind:"hosting",seat:0,ip,port,code,invite}`. Lời m�
 {"op":"join","ip":"192.168.1.5","port":41234,"code":"<mã>","deck":"ai-hoi"}
 ```
 
+### Tung xu
+
+Trước ván đầu và trước mỗi ván đấu lại, cả hai nhận `toss` thay cho `state`:
+
+```json
+{"kind":"toss","seat":1,"round":1,"stage":"order","faces":[0,1],"side":1,"chooser":1,"remainingMs":25000,"resumed":false,"homeSkin":0,"awaySkin":0,"homeFamiliar":0,"awayFamiliar":0}
+```
+
+1. `stage` là `face`: `faces`, `side`, `chooser` đều là -1 và cả hai được gửi `{"op":"face","round":1,"face":0}` (hoặc 1). Ai tới trước lấy mặt đó, người kia nhận mặt còn lại, và máy chủ tung ngay.
+2. `stage` là `order`: `faces` là mặt của hai ghế, `side` là mặt ngửa, `chooser` là ghế thắng. Chỉ ghế đó gửi `{"op":"order","round":1,"first":true}`; ghế kia nhận lỗi `turn`.
+3. Máy chủ chia bài và gửi `state` đầu tiên, có `first` là ghế đi trước.
+
+Mỗi bước có 20 giây, bước hai thêm 5 giây cho cảnh xu bay. Hết giờ thì máy chủ chọn hộ: mặt ngẫu nhiên, rồi người thắng đi trước. Bấm muộn hơn người kia hoặc hơn đồng hồ thì bị bỏ qua, không báo lỗi. Đứt mạng thì kết quả tung giữ nguyên và có lại đủ giờ sau khi nối lại. Gói `toss` không mang tên bộ bài: biết bộ của đối thủ rồi mới chọn lượt là lợi thế.
+
 ### Trong ván
 
 | Lệnh | Kết quả |
 | --- | --- |
 | `{"op":"play","round":1,"rev":0,"index":2}` | Máy chủ kiểm ván, phiên bản bàn, lượt phản ứng và chỉ mục trong danh sách lệnh hợp lệ. |
 | `{"op":"surrender","round":1,"rev":0}` | Dùng được cả khi đối thủ đang đi. Bên kia thắng với lý do `surrender`, giữ nguyên `rev`, xóa câu hỏi, lựa chọn và chuỗi đang chờ. |
-| `{"op":"rematch","round":1,"deck":"meo"}` | Mỗi bên đồng ý một lần sau khi kết thúc. Đủ hai phiếu mới lật bộ mới, tăng round, đổi người đi trước và đưa rev về 0. |
+| `{"op":"rematch","round":1,"deck":"meo"}` | Mỗi bên đồng ý một lần sau khi kết thúc. Đủ hai phiếu thì tăng round và tung xu lại. Bộ mới chỉ lật khi chia bài. |
 | `{"op":"seen","round":1,"serial":4}` | Người đang được hỏi đã chiếu xong gói số `serial`, giờ bắt đầu trừ. Số cũ hoặc ghế không được hỏi thì bỏ qua. |
 | `{"op":"sync"}` | Gửi lại trạng thái riêng cho người yêu cầu. |
 | `{"op":"drop"}` | Chỉ dùng trong QA để ngắt kết nối của chính bên gọi. |

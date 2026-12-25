@@ -219,6 +219,7 @@ impl State {
         } else {
             // Lá úp không nghe sự kiện (TRG-9). Bẫy úp và hiệu ứng nhanh thì `can` xét chỗ đứng.
             let place = !matches!(e.kind, Kind::Trigger | Kind::Flip)
+                || self.flips(u, e)
                 || if e.from.is_empty() {
                     self.working(u)
                 } else {
@@ -248,7 +249,7 @@ impl State {
         }
         for u in self.everyone() {
             for (k, e) in self.row(u).fx.iter().enumerate() {
-                if !matches!(e.kind, Kind::Trigger | Kind::Flip) {
+                if !matches!(e.kind, Kind::Trigger | Kind::Flip) || self.flips(u, e) {
                     continue;
                 }
                 let heard: Vec<&Event> = raw.iter().filter(|ev| self.hears(e, u, ev)).collect();
@@ -268,6 +269,25 @@ impl State {
     }
 
     // ---- hợp lệ ----
+    /// Bẫy duy trì đang úp: lật nó lên được dùng luôn một hiệu ứng của nó, chung một mắt xích (ST-16).
+    // shortcut: chỉ cho lá có lượt kích hoạt trống, thêm phí hay mục tiêu vào đó thì phải gộp hai phần.
+    pub(super) fn flips(&self, u: Uid, e: &Effect) -> bool {
+        let (c, row) = (self.c(u), self.row(u));
+        let bare = |x: &Effect| {
+            x.run.is_empty()
+                && x.cost.is_empty()
+                && x.target.is_empty()
+                && x.cond.is_empty()
+                && x.on.is_none()
+                && x.limit.is_none()
+        };
+        row.ty == Type::Lasting
+            && c.zone == Zone::Support
+            && !c.up
+            && matches!(e.kind, Kind::Trigger | Kind::Quick)
+            && (e.from.is_empty() || e.from.contains(&Zone::Support))
+            && row.fx.iter().all(|x| x.kind != Kind::Activate || bare(x))
+    }
     pub(super) fn cx(&self, seat: Seat, u: Uid, e: &'static Effect, why: Why, cause: Cause) -> Cx {
         Cx {
             seat,
@@ -502,11 +522,12 @@ impl State {
             return false;
         }
         let phase = trigger.is_none() && self.phase_ready(seat, u, k, e);
-        let speed = e.speed(row.ty);
+        let flip = trigger.is_none() && self.flips(u, e);
+        let speed = if flip { 2 } else { e.speed(row.ty) };
         let own = self.active == seat;
         if trigger.is_none() && !phase {
             // Quái đã thua trận chỉ còn dùng được trigger của nó (DMG-10).
-            if matches!(e.kind, Kind::Trigger | Kind::Flip) || c.marked.is_some() {
+            if matches!(e.kind, Kind::Trigger | Kind::Flip) && !flip || c.marked.is_some() {
                 return false;
             }
             let open = self.win == Win::Open && own && self.stage.phase() == PhaseIs::Main;
@@ -540,11 +561,11 @@ impl State {
         if speed < 3 && self.chain.last().is_some_and(|l| self.speed_of(l) == 3) {
             return false;
         }
-        // Một lá phép bẫy chỉ vào chuỗi một lần (SS-9).
-        if row.ty.class() != Class::Monster && self.chain.iter().any(|l| l.src == self.obj(u)) {
+        // Lá đang kích hoạt trong chuỗi thì chưa dùng thêm hiệu ứng nào; lá ngửa sẵn thì được (SS-9).
+        if self.chain.iter().any(|l| l.whole && l.src == self.obj(u)) {
             return false;
         }
-        let place = if e.kind == Kind::Activate {
+        let place = if e.kind == Kind::Activate || flip {
             let spell = row.ty.class() == Class::Spell;
             let room = row.ty == Type::Field || !self.gaps(seat, Zone::Support).is_empty();
             match c.zone {
@@ -657,7 +678,8 @@ impl State {
         }
         self.split();
         let from = self.c(u).zone;
-        if e.kind == Kind::Activate {
+        let whole = e.kind == Kind::Activate || self.flips(u, e);
+        if whole {
             if from == Zone::Hand {
                 self.lay(seat, u)?;
             }
@@ -746,6 +768,7 @@ impl State {
             print,
             effect: k,
             from,
+            whole,
             targets,
             cause,
             partner,
@@ -796,6 +819,7 @@ impl State {
         let set = self.field(seat).any(|u| !self.c(u).up);
         let fits = |r: &Row, e: &Effect| {
             let hidden = match e.kind {
+                Kind::Quick | Kind::Trigger if set && r.ty == Type::Lasting => true,
                 Kind::Quick => hand && e.from.contains(&Zone::Hand),
                 Kind::Trigger => hand && e.from.contains(&Zone::Hand) && !self.fresh.is_empty(),
                 Kind::Activate => {
@@ -969,9 +993,8 @@ impl State {
         let row = &self.r.rows[l.print as usize];
         let e = &row.fx[l.effect as usize];
         let c = *self.c(l.src.uid);
-        let whole = e.kind == Kind::Activate;
         // Lá ở lại sân phải còn đó; phép thường thì không cần (ST-13).
-        let gone = whole && row.ty.stays() && !self.here(l.src);
+        let gone = l.whole && row.ty.stays() && !self.here(l.src);
         self.chain[i].done = true;
         let quiet = on_field(l.from)
             && self.here(l.src)
@@ -1045,10 +1068,7 @@ impl State {
     fn unchain(&mut self) -> Go {
         for l in std::mem::take(&mut self.chain) {
             let row = &self.r.rows[l.print as usize];
-            if self.here(l.src)
-                && row.fx[l.effect as usize].kind == Kind::Activate
-                && (l.no_act || !row.ty.stays())
-            {
+            if self.here(l.src) && l.whole && (l.no_act || !row.ty.stays()) {
                 self.mv(l.src.uid, Zone::Grave, 0, Why::Rule);
             }
         }

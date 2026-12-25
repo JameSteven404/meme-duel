@@ -1,8 +1,8 @@
 //! One authoritative stream of accepted moves. Only guest events cross the network.
-use super::duel::{verify_guest, Duel};
 use super::protocol::{allowed, Command, Fault, Result, ResultAck};
 use super::readiness::Listener;
 use super::session::Worker;
+use super::toss::{receive, Table};
 use super::wire::{self, Wire};
 use serde_json::json;
 use std::net::SocketAddr;
@@ -11,22 +11,22 @@ use std::time::{Duration, Instant};
 const PING_EVERY: Duration = Duration::from_secs(4);
 const SILENT: Duration = Duration::from_secs(10);
 
-pub(crate) fn publish(ui: &Worker, w: &mut Wire, table: &mut Duel, resumed: bool) -> Result<()> {
+pub(crate) fn publish(ui: &Worker, w: &mut Wire, table: &mut Table, resumed: bool) -> Result<()> {
     if table.news(0) || resumed {
         ui.emit(table.event(0, resumed)?)?;
     }
     if table.news(1) || resumed {
-        w.send(wire::STATE, &table.event(1, resumed)?)?;
+        w.send(table.kind(), &table.event(1, resumed)?)?;
     }
     Ok(())
 }
 
-fn apply(ui: &Worker, w: &mut Wire, table: &mut Duel, seat: usize, cmd: Command) -> Result<()> {
+fn apply(ui: &Worker, w: &mut Wire, table: &mut Table, seat: usize, cmd: Command) -> Result<()> {
     if matches!(cmd, Command::Sync {}) {
         return if seat == 0 {
             ui.emit(table.event(0, false)?)
         } else {
-            w.send(wire::STATE, &table.event(1, false)?)
+            w.send(table.kind(), &table.event(1, false)?)
         };
     }
     match table.apply(seat, cmd) {
@@ -37,7 +37,7 @@ fn apply(ui: &Worker, w: &mut Wire, table: &mut Duel, seat: usize, cmd: Command)
     }
 }
 
-pub(crate) fn run(ui: &Worker, w: &mut Wire, host: Option<(&Listener, &mut Duel)>) -> Result<()> {
+pub(crate) fn run(ui: &Worker, w: &mut Wire, host: Option<(&Listener, &mut Table)>) -> Result<()> {
     let guest = host.is_none();
     let mut sent_ack = None;
     let result = connected(ui, w, host, &mut sent_ack);
@@ -68,7 +68,7 @@ fn flush_ack(ui: &Worker, w: &mut Wire, sent: &mut Option<ResultAck>) -> Result<
 fn connected(
     ui: &Worker,
     w: &mut Wire,
-    mut host: Option<(&Listener, &mut Duel)>,
+    mut host: Option<(&Listener, &mut Table)>,
     sent_ack: &mut Option<ResultAck>,
 ) -> Result<()> {
     let mut next_ping = Instant::now() + PING_EVERY;
@@ -108,8 +108,8 @@ fn connected(
                         ui.sample(sent.elapsed().as_millis() as u32);
                     }
                 }
-                wire::STATE if host.is_none() => {
-                    let ack = verify_guest(&body)?;
+                wire::STATE | wire::TOSS if host.is_none() => {
+                    let ack = receive(kind, &body).ok_or(Fault::Protocol)??;
                     ui.enqueue(std::mem::take(&mut *body), ack)?;
                 }
                 wire::RESULT_ACK => {
@@ -177,6 +177,7 @@ fn connected(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::duel::Duel;
     use crate::protocol::Style;
     use crate::Session;
     use serde_json::Value;
@@ -197,6 +198,7 @@ mod tests {
             let decks = ["meo".into(), "ai-hoi".into()];
             let mut table = Duel::start(decks, 1, [Style::default(); 2])?;
             table.leave(1, LEFT);
+            let mut table = Table::Duel(Box::new(table));
             ui.online();
             publish(ui, &mut w, &mut table, false)?;
             run(ui, &mut w, Some((&listener, &mut table)))

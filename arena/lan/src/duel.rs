@@ -2,6 +2,7 @@
 //! a message. Surrender is a room result, not a made-up move in the rules engine.
 use super::clock::{Clock, BANK, FILM};
 use super::protocol::{preset, random, Command, Fault, Result, ResultAck, Style};
+use super::toss::Toss;
 use super::wire::STATE_LIMIT;
 use meme_duel_core::duel::{AskView, TAPE as RULES};
 use meme_duel_room::Room;
@@ -276,6 +277,7 @@ fn confirmation_requires_the_current_final_result_once() {
             )
             .unwrap();
     }
+    table = Duel::begin(["meo".into(), "meo".into()], 1, 2, [Style::default(); 2]).unwrap();
     table
         .apply(0, Command::Surrender { round: 2, rev: 0 })
         .unwrap();
@@ -288,10 +290,16 @@ fn confirmation_requires_the_current_final_result_once() {
 }
 
 impl Duel {
+    #[cfg(test)]
     pub(crate) fn start(decks: [String; 2], first: u8, styles: [Style; 2]) -> Result<Self> {
         Self::begin(decks, first, 1, styles)
     }
-    fn begin(decks: [String; 2], first: u8, round: u32, styles: [Style; 2]) -> Result<Self> {
+    pub(crate) fn begin(
+        decks: [String; 2],
+        first: u8,
+        round: u32,
+        styles: [Style; 2],
+    ) -> Result<Self> {
         let mut room = Room::default();
         let seed = u64::from_be_bytes(random()?);
         let current = ask(
@@ -317,6 +325,18 @@ impl Duel {
         };
         table.wake()?;
         Ok(table)
+    }
+    pub(crate) fn round(&self) -> u32 {
+        self.round
+    }
+    /// Đủ hai phiếu đấu lại thì tung xu cho hiệp sau.
+    pub(crate) fn rematch(&self) -> Result<Option<Toss>> {
+        let [Some(home), Some(away)] = &self.ready else {
+            return Ok(None);
+        };
+        let round = self.round.checked_add(1).ok_or(Fault::Internal)?;
+        let decks = [home.clone(), away.clone()];
+        Ok(Some(Toss::new(decks, self.styles, round)))
     }
     /// Khách đã đọc kết quả thật của hiệp này, kể cả hoà. Mỗi hiệp báo một lần, theo số câu của chủ phòng.
     pub(crate) fn acknowledge(&mut self, ack: ResultAck) -> Result<Option<ResultAck>> {
@@ -475,16 +495,7 @@ impl Duel {
                     return Err(Fault::Ready);
                 }
                 preset(&deck)?;
-                if let Some(other) = &self.ready[1 - seat] {
-                    let mut decks = [deck, other.clone()];
-                    if seat == 1 {
-                        decks.swap(0, 1);
-                    }
-                    let next = self.round.checked_add(1).ok_or(Fault::Internal)?;
-                    *self = Self::begin(decks, 1 - self.first, next, self.styles)?;
-                } else {
-                    self.ready[seat] = Some(deck);
-                }
+                self.ready[seat] = Some(deck);
             }
             // Báo muộn cho gói cũ thì bỏ qua, không phải lỗi của người chơi.
             Command::Seen { round, serial } => {
@@ -493,7 +504,9 @@ impl Duel {
                 }
             }
             Command::Sync {} => (),
-            Command::Drop {} => return Err(Fault::Request),
+            Command::Face { .. } | Command::Order { .. } | Command::Drop {} => {
+                return Err(Fault::Request)
+            }
         }
         Ok(())
     }
