@@ -27,9 +27,10 @@ namespace MemeDuel
             public readonly List<string> parts=new List<string>();
             readonly GUIContent measure=new GUIContent();
             public int id=-1,language=-1,at;
-            // Where the effects that can be used now stand in the whole text.
-            public readonly List<(int from,int to)> lit=new List<(int,int)>();
+            // Where the effects that can be used now, and those with no uses left, stand in the whole text.
+            public readonly List<(int from,int to,bool spent)> lit=new List<(int,int,bool)>();
             readonly List<string> sought=new List<string>();
+            int usable;
             bool cut;
             public void Rewind(){at=0;sought.Clear();cut=true;}
             // After "Or" the same sentence starts with a small letter.
@@ -39,22 +40,32 @@ namespace MemeDuel
                 if(n>=0||effect.Length<2)return n;
                 return all.IndexOf(char.ToLowerInvariant(effect[0])+effect.Substring(1),StringComparison.Ordinal);
             }
-            // The page turns to the first of them once, when they change. Later the player turns it.
-            public void Seek(List<string> effects)
+            // The page turns to the first usable one once, when they change. Later the player turns it.
+            public void Seek(List<string> effects,List<string> spent)
             {
-                bool same=effects.Count==sought.Count;
-                for(int i=0;same&&i<effects.Count;i++)same=effects[i]==sought[i];
+                int use=effects.Count;
+                bool same=use+spent.Count==sought.Count&&use==usable;
+                for(int i=0;same&&i<sought.Count;i++)same=sought[i]==(i<use?effects[i]:spent[i-use]);
                 if(same&&!cut)return;
-                cut=false;sought.Clear();sought.AddRange(effects);lit.Clear();
+                cut=false;usable=use;sought.Clear();sought.AddRange(effects);sought.AddRange(spent);lit.Clear();
                 string all=string.Concat(parts);
-                foreach(string s in effects){
+                int first=int.MaxValue;
+                for(int i=0;i<sought.Count;i++){
+                    string s=sought[i];
                     int n=Within(all,s);
-                    if(n>=0)lit.Add((n,n+s.Length));
+                    if(n<0&&i>=use){
+                        // Effects that share one limit print it once, after the last of them. The first sentence is still theirs.
+                        s=s.Substring(0,s.IndexOfAny(Stops)+1);
+                        n=s.Length>0?Within(all,s):-1;
+                    }
+                    if(n<0)continue;
+                    lit.Add((n,n+s.Length,i>=use));
+                    if(i<use)first=Math.Min(first,n);
                 }
                 lit.Sort();
-                if(same||lit.Count==0)return;
+                if(same||first==int.MaxValue)return;
                 at=0;
-                for(int end=parts[0].Length;end<=lit[0].from;end+=parts[at].Length)at++;
+                for(int end=parts[0].Length;end<=first;end+=parts[at].Length)at++;
             }
             string source;
             public int Start{get{int n=0;for(int i=0;i<at;i++)n+=parts[i].Length;return n;}}
@@ -134,13 +145,15 @@ namespace MemeDuel
         (int id,int unit,int side) preview=(-2,-1,0);
         float previewUntil,approachUntil,previousPointerX;
         int pointedUnit=-1,pointedSide;
+        Zone pointedZone,previewZone;
         bool ReaderOpen=>selectedId>=0||Board.chain.Length>0||readerBoard==Board&&preview.id>=0;
         bool OverEffectReader=>!isReview&&ReaderFrame.Contains(Mouse)&&ReaderOpen;
 
         // -2 is empty space, -1 is a concealed card. A concealed card must
         // never inherit the face or live stats of the last visible card.
-        void PointAtCard(int id,int unit=-1,int side=0)
+        void PointAtCard(int id,int unit=-1,int side=0,Zone zone=Zone.None)
         {
+            pointedZone=zone;
             cardUnderPointer=id;
             pointedUnit=unit;
             pointedSide=side;
@@ -158,7 +171,7 @@ namespace MemeDuel
                                 _=>-1
             };
             if(id<0||id!=s.id||s.side!=0&&s.concealed)PointAtCard(-1);
-            else PointAtCard(id,s.zone==Zone.Unit?s.index:-1,s.side);
+            else PointAtCard(id,s.zone==Zone.Unit?s.index:-1,s.side,s.zone);
         }
         void ShowBoardRules()
         {
@@ -189,11 +202,11 @@ namespace MemeDuel
                 }else if(cardUnderPointer==-1||selected){
                     preview=(-2,-1,0);
                 }else if(cardUnderPointer>=0){
-                    preview=(cardUnderPointer,pointedUnit,pointedSide);
+                    preview=(cardUnderPointer,pointedUnit,pointedSide);previewZone=pointedZone;
                     previewUntil=uiTime+1f;
                 }else if(uiTime>=previewUntil||InsideCommands)preview=(-2,-1,0);
             }
-            if(preview.id>=0&&cardUnderPointer!=-1)ReadOnBoard(preview.id,false,preview.unit,preview.side,previewPages);
+            if(preview.id>=0&&cardUnderPointer!=-1)ReadOnBoard(preview.id,false,preview.unit,preview.side,previewPages,previewZone);
             else if(selectedId>=0)ReadOnBoard(selectedId,true);
             // While a reply is asked for, the card that would answer matters most.
             else if(DrawerOpen&&!DrawerFolded&&reply<faces.Count&&Picks[faces[reply]].id>=0)ReadOnBoard(Picks[faces[reply]].id,false);
@@ -220,8 +233,20 @@ namespace MemeDuel
             }
             return usable;
         }
+        readonly List<string> spent=new List<string>();
+        // The effects of this card with no uses left. A second copy may still have its own, so the place counts.
+        List<string> SpentEffects(int id,int side,int unit,Zone zone)
+        {
+            spent.Clear();
+            foreach(var p in packet.view.sides[side].spent){
+                if(p.id!=id||zone!=Zone.None&&p.Where!=zone||unit>=0&&(p.Where!=Zone.Unit||p.slot!=unit))continue;
+                string words=DuelLanguage.Sentence(p.text,p.words);
+                if(!spent.Contains(words))spent.Add(words);
+            }
+            return spent;
+        }
         // Laid out like the card: name on its colour, picture and numbers, kind, then the words.
-        void ReadOnBoard(int id,bool pinned,int unitIndex=-1,int owner=0,RulesPages pages=null)
+        void ReadOnBoard(int id,bool pinned,int unitIndex=-1,int owner=0,RulesPages pages=null,Zone zone=Zone.None)
         {
             if(id<0)return;
             var c=db.cards[id];
@@ -229,7 +254,7 @@ namespace MemeDuel
             pages.Load(id,c,profile.readerScale);
             int index=pinned?(selectedZone==Zone.Unit?selectedIndex:-1):unitIndex;
             int side=pinned?selectedSide:owner;
-            pages.Seek(UsableEffects(id,side,index));
+            pages.Seek(UsableEffects(id,side,index),SpentEffects(id,side,index,pinned?selectedZone:zone));
             bool many=pages.parts.Count>1,monster=c.kind=="monster";
             var frame=ReaderFrame;
             float x=frame.x,y=frame.y,w=frame.width;

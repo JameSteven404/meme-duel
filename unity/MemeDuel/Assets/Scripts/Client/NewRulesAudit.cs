@@ -30,7 +30,15 @@ namespace MemeDuel
             for(int k=0;k<120&&!TraySettled;k++)yield return Drawn;
             Snap("defender");
             var chosen=Picks[Picks.Length-1];int rev=Board.rev;
-            yield return HitPoint(stage.Bounds(stage.Find(Zone.Unit,0,chosen.slot)).center,"the monster that takes the blow");
+            // An answer that cannot be taken back is pressed twice. The first press only marks it.
+            yield return PointAt(Picks[0]);
+            Verify(Board.rev==rev&&picked==0&&!isHint,"the first press only aims");
+            Back();yield return Drawn;
+            Verify(Board.rev==rev&&!hasChoice&&overlay==Overlay.None,"Escape takes the aim back");
+            yield return PointAt(Picks[0]);yield return PointAt(chosen);
+            Verify(Board.rev==rev&&picked==Picks.Length-1,"a press on another card moves the aim");
+            Snap("aimed");
+            yield return PointAt(chosen);
             var told=Engine.Review(Engine.Recorded(),rev,1);
             Verify(Board.rev>rev&&Array.Exists(told.view.events[told.told..],e=>e.kind=="attack"&&e.to.Card&&e.to.side==0&&e.to.slot==chosen.slot),"the blow goes to the chosen monster");
         }
@@ -281,6 +289,7 @@ namespace MemeDuel
                 yield return Press(word);yield break;
             }
             yield return PointAt(p);
+            if(lastPicks==Picks&&picked==n&&!isHint)yield return PointAt(p);
         }
         IEnumerator PointAt(Pick p)
         {

@@ -1,17 +1,48 @@
 # Đối chiếu với Master Duel
 
-Nguồn: một ván Solo với máy, đấu ngày 25/12/2026 ở cửa sổ thường, chụp màn hình từng bước. Chỉ ghi cách bày và thao tác, không lấy tranh, chữ, logo hay âm thanh của Konami. Chưa xem: mở gói bài, thua trận, đấu với người. Chưa đo được nhịp từng khung hình.
+Nguồn: một ván Solo với máy, đấu ngày 25/12/2026 ở cửa sổ thường, chụp màn hình từng bước. Chỉ ghi cách bày và thao tác, không lấy tranh, chữ, logo hay âm thanh của Konami. Chưa xem tận mắt: mở gói bài, thua trận, đấu với người. Chưa đo được nhịp từng khung hình.
+
+Từ chuyên môn dùng trong bảng này: [REFRAME-MASTER-DUEL.md](REFRAME-MASTER-DUEL.md).
 
 | Lúc | Master Duel | Meme Duel |
 | --- | --- | --- |
 | Được hỏi đáp trả | Khay giữa mép dưới, che tay bài. Dòng một nói chuyện vừa xảy ra, dòng hai hỏi. Chỉ hiện lá dùng được, xếp theo nơi đang nằm. | Đã có. Một dòng gộp cả hai ý; nơi đang nằm ghi trên nút. |
 | Gập khay để xem sân | Khay tụt xuống, còn một nút viền vàng nhấp nháy. Lá dùng được vẫn sáng tại chỗ. | Đã có. Bấm lá sáng thì khay mở lại, chọn sẵn lá đó. |
 | Lượt mình | Viền vàng: có hiệu ứng dùng được. Viền xanh: chỉ ra được bài. | Đã có, vàng và xanh ngọc. |
-| Đọc lá đang chọn | Câu dùng được lúc này đổi màu và tự cuộn tới. Hiệu ứng đã dùng có dấu tích. | Đã có màu vàng và tự lật tới trang có câu đó. Chưa có dấu tích cho hiệu ứng đã dùng. |
-| Chọn mục tiêu trên sân | Bấm một lá thì nút xác nhận mọc ngay trên lá đó, bấm lần nữa mới chốt. Băng câu hỏi nhảy sang nửa sân kia để khỏi che. | Bấm một lần là chốt. |
+| Đọc lá đang chọn | Câu dùng được lúc này đổi màu và tự cuộn tới. Hiệu ứng đã dùng có dấu tích. | Đã có. Câu dùng được màu vàng, tự lật tới trang có câu đó. Câu đã hết lượt dùng mờ đi và có dấu tích ở lề, cả trên lá ngửa của đối thủ. |
+| Chọn mục tiêu trên sân | Bấm một lá thì nút xác nhận mọc ngay trên lá đó, bấm lần nữa mới chốt. Băng câu hỏi nhảy sang nửa sân kia để khỏi che. | Bấm lần một: nút mọc trên lá. Bấm lần hai mới chốt. Bấm lá khác thì đổi, `Esc` hoặc bấm ra ngoài thì bỏ. Chỉ hỏi hai lần khi có từ hai lá để chọn và đây là lá cuối của câu hỏi. |
 | Chọn nguyên liệu trên sân | Từng lá một. Lá đã chọn sáng hồng, chỉ lá còn hợp mới có viền. | Từng lá một, lá đã chọn có dấu tích. |
 | Quái gọi ra | Chọn tư thế trước, chọn ô sau. | Theo thứ tự lõi hỏi. |
-| Rút bài đầu lượt | Đợi người chơi bấm vào bộ bài. | Tự rút. |
+| Rút bài đầu lượt | Đợi người chơi bấm vào bộ bài. | Tự rút, giữ nguyên. Người chơi không quyết định gì ở bước này nên không bắt bấm thêm. |
 | Mộ và bộ phụ | Viền sáng khi trong đó có lá dùng được. Rê chuột hiện số lá. | Viền sáng đã có; số lá luôn hiện. |
 | Mất LP | Ống kính nghiêng, tia đỏ, số lớn, thanh LP đếm lùi. Vết nứt ở lại trên nửa sân người mất máu, càng đau nứt càng rộng. | Đã có, vết nứt trên sân đá mờ hơn. |
 | Kết trận | Đồ trên nửa sân người thua biến mất, ống kính đứng yên một nhịp, chữ thắng rất lớn, rồi mới tới lý do và nút OK. | Có cảnh kết riêng, chưa so từng bước. |
+
+## Không để phần mềm chơi thay
+
+[Điều khoản Master Duel](https://legal.konami.com/games/yugioh_masterduel/terms/tou/mb_other/en/), bản 26/05/2025, mục 3, cấm dùng phần mềm tự động hoặc bot để có lợi thế. Vi phạm có thể bị khoá tài khoản. Vì vậy từ 25/12/2026 agent không tự đấu trong Master Duel nữa: không cày Solo lấy thưởng, không đấu với người. Ván Solo ở đầu tệp này diễn ra trước khi đọc điều khoản.
+
+Muốn xem thêm thì chủ dự án tự chơi, agent nhìn màn hình và ghi lại. Mục **Duel Live** của game cũng cho xem trận của người khác ([Game8](https://game8.co/games/Yu-Gi-Oh-Master-Duel/archives/354453)).
+
+## Bộ trang trí của một người chơi
+
+Mỗi người trang trí nửa sân của mình; nửa kia hiện đồ của đối thủ ([Game8](https://game8.co/games/Yu-Gi-Oh-Master-Duel/archives/355593)). Riêng Solo có thể ép sẵn sân.
+
+| Ô trang trí | Master Duel | Meme Duel |
+| --- | --- | --- |
+| Mặt sân | Duel Field | Có. Đang mở một sân mặc định, bốn sân khác cất đi. |
+| Linh thú | Mate, phản ứng theo diễn biến trận | Có. |
+| Bệ linh thú | Mate Base, [bán và nhận riêng](https://game8.co/games/Yu-Gi-Oh-Master-Duel/archives/355592) | Có, đang cất. |
+| Mộ và khu loại | Field Parts, [một món đổi cả hai chỗ](https://outof.games/news/5859-yu-gi-oh-master-duel-adds-new-accessories-to-the-shop-including-the-introduction-of-purchasable-field-cosmetics/) | Có, cũng một món cho cả hai, đang cất. |
+| Bọc bài | Protector | **Chưa có.** Nằm ở chặng 8 của lộ trình. |
+| Ảnh đại diện, khung, hình nền | Icon, Icon Frame, Wallpaper | Chưa có. Làm cùng trang chủ ở chặng 6. |
+
+Lỗ hổng tìm thấy khi lập bảng: phòng LAN chỉ gửi mã sân và mã linh thú (`LanTransport.cs`). Đối thủ không thấy bệ và mộ mình chọn. Hiện chưa ai gặp vì các món đó đang cất. Phải gửi thêm trước khi mở lại chúng.
+
+## Chỗ làm khác có chủ ý
+
+| Game gốc | Meme Duel | Vì sao |
+| --- | --- | --- |
+| Bấm bộ bài để rút mỗi lượt | Tự rút | Không có gì để chọn thì không hỏi. |
+| Nút xác nhận mọc trên lá được chọn | Chỉ mọc khi chọn nhầm là mất thật | Hỏi quá nhiều thì người chơi bấm theo quán tính, [xác nhận hết tác dụng](https://www.nngroup.com/articles/confirmation-dialog/). |
+| Hoạt ảnh [làm lượt chậm thêm](https://www.pcgamer.com/yu-gi-oh-master-duel-review) | Phím cách bỏ qua cảnh đang chạy; Cài đặt có mục rút ngắn hiệu ứng | Lần xem thứ mười không còn hay như lần đầu. |

@@ -81,6 +81,8 @@ namespace MemeDuel
         public SupportState[] supports;
         public SupportState ground;
         public Mark[] bans;
+        // The effects that have no uses left, on the cards this player may know.
+        public Pick[] spent;
     }
     [Serializable] internal sealed class Position
     {
@@ -103,6 +105,7 @@ namespace MemeDuel
             Array.Reverse(sides);
             foreach(var side in sides){
                 (side.units[5],side.units[6])=(side.units[6],side.units[5]);
+                foreach(var s in side.spent)s.Cross();
                 for(int k=0;k<side.supports.Length;k++){
                     ref var s=ref side.supports[k];
                     s.host_side=Spot.Over(s.host_side);s.host_slot=Spot.Shared(s.host_slot);
@@ -123,6 +126,7 @@ namespace MemeDuel
             foreach(var a in v.actions)a.Turn(pool);
             foreach(var l in v.chain)l.Turn(pool);
             foreach(var e in v.events)e.Turn(pool);
+            foreach(var side in v.sides)foreach(var s in side.spent)s.Turn(pool);
             var board=new Board{
                 rev=rev,turn=v.turn,active=v.active,actor=v.actor,winner=v.winner,
                 phase=v.stage switch{

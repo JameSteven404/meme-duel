@@ -117,10 +117,30 @@ namespace MemeDuel
             // The second press of a double click still lies where the last answer was.
             if(trayBoard!=Board||!TraySettled)return true;
             int n=AskAt(zone,side,index);
-            if(n>=0){Answer(n);return true;}
+            if(n>=0){Aim(n);return true;}
             n=faces.FindIndex(i=>Offers(i,zone,side,index));
             if(n>=0){GUIReset();reply=n;if(DrawerFolded)Unfold();}
             return n>=0;
+        }
+        static bool Aims(Pick p)=>p.act!="slot"&&(p.Card||p.act=="attack");
+        // The last pick of a question may be past taking back. If it could have been another card, the first press
+        // only marks it and the second gives the answer.
+        void Aim(int n)
+        {
+            var ask=packet.view.ask;
+            if(picked==n||!Aims(Picks[n])||ask.picked+1<ask.max||Array.FindAll(Picks,Aims).Length<2){Answer(n);return;}
+            GUIReset();picked=n;
+        }
+        bool Aimed(int n)=>n>=0&&n==picked&&Asks&&Aims(Picks[n]);
+        // On the marked card: what the next press on it does.
+        void AimTag(Vector2 at)
+        {
+            if(Event.current.type!=EventType.Repaint)return;
+            string word=PickLabel(picked);
+            float w=Mathf.Clamp(Width(DuelLanguage.Display(word),18,Face.Bold)+28,84,132);
+            var r=R(at.x-w*.5f,at.y-19,w,38);
+            Box(Inset(r,-3),Ink,11);Box(r,FocusGold,8);
+            Text(Inset(r,6),word,18,Ink,Face.Bold,TextAnchor.MiddleCenter,false,12);
         }
         void Commands(Zone zone,int index,int specific)
         {
@@ -296,7 +316,7 @@ namespace MemeDuel
                 prints.DrawFace(face,p.id,5);
                 // Where it lies decides what it costs. The same card can wait in two places.
                 if(p.side!=0)Box(R(face.x,face.y,face.width,4),Rose,1);
-                if(Hot(face))PointAtCard(p.id,p.Where==Zone.Unit?p.slot:-1,Math.Max(0,p.side));
+                if(Hot(face))PointAtCard(p.id,p.Where==Zone.Unit?p.slot:-1,Math.Max(0,p.side),p.Where);
                 if(Hit(face,null,true,1)){Inspect(p.id);return true;}
                 if(Hit(face,"pick/"+n)){GUIReset();reply=n;return true;}
             }

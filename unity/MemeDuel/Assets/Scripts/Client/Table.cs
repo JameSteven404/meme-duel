@@ -250,7 +250,7 @@ namespace MemeDuel
             if(TrayOverHand)return;
             var hand=Board.sides[0].hand;
             n=hand.Length;
-            if(hover>=0)PointAtCard(hand[hover]);
+            if(hover>=0)PointAtCard(hand[hover],zone:Zone.Hand);
             float keys=keyHover.Read(ShowKeys,uiTime,profile.reduced);
             // The dealt cards take over from the flying ones without a jump in their rims.
             // While a card is carried its targets lead, so the other playable cards dim, and come back after.
@@ -288,6 +288,7 @@ namespace MemeDuel
                         Box(Inset(seen,-ring),Alpha(trim,rim),8);
                     }
                     prints.DrawFace(seen,hand[i],6);
+                    if(Aimed(aimed))AimTag(new Vector2(seen.center.x,seen.y+46));
                     if(cost)Tick(new Vector2(seen.x+15,seen.y+15));
                     else if(key){
                         // The tab leaves with the first part of the card's rise and returns with the last.
@@ -355,6 +356,7 @@ namespace MemeDuel
                     if(!Carrying&&pendingDrop==null&&(guide>=0||spot))
                         GuideMark(s,r,over||guide>=0&&picked==guide,guide>=0&&picked==guide);
                     else if(chosen&&s.occupied&&s.zone!=Zone.Extra)FrameTarget(s,true,1);
+                    if(Aimed(guide))AimTag(r.center);
                 }
                 else if(s.zone==Zone.Unit && s.occupied){
                     var u=p.units[s.index];
@@ -415,7 +417,8 @@ namespace MemeDuel
                 var p=stage.DefendedUI(1);
                 var area=R(p.x-77,p.y-79,154,161);
                 if(Event.current.type==EventType.Repaint)MarkDirect(p,Hot(area));
-                if(Hit(area,"Đánh vào linh thú"))Answer(action);
+                if(Aimed(action))AimTag(p);
+                if(Hit(area,"Đánh vào linh thú"))Aim(action);
             }
         }
     }

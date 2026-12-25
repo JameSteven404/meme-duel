@@ -238,15 +238,18 @@ namespace MemeDuel
         IEnumerator UsableWords()
         {
             var offered=new Dictionary<(int,string),Pick>();
+            var used=new Dictionary<(int,string),Pick>();
             for(int game=0;game<db.decks.Length;game++){
                 var p=Engine.Start(db,game,(game+3)%db.decks.Length,(uint)(9500+game),0,null);
                 for(int n=0;n<240&&!p.state.Over;n++){
                     if(p.state.actor==0)foreach(var a in p.view.actions)if(a.act=="activate"&&a.text.Length>0)offered[(a.id,a.text)]=a;
+                    foreach(var side in p.view.sides)foreach(var a in side.spent)used[(a.id,a.text)]=a;
                     p=NextOf(p);
                 }
                 yield return null;
             }
             string original=DuelLanguage.Code;
+            int spentSeen=used.Count;
             var lost=new List<string>();
             foreach(string locale in DuelLanguage.Codes){
                 Verify(DuelLanguage.Select(locale),"locale "+locale);
@@ -265,12 +268,27 @@ namespace MemeDuel
                 var book=new RulesPages();
                 book.Load(longest,db.cards[longest],2);
                 string all=string.Concat(book.parts),last=all.Substring(all.Length-30);
-                book.Seek(new List<string>{last});
+                var none=new List<string>();
+                book.Seek(new List<string>{last},none);
                 Verify(book.parts.Count>1&&book.at==book.parts.Count-1&&book.lit.Count==1,"the page with the effect opens by itself "+book.at);
-                book.at=0;book.Seek(new List<string>{last});
+                book.at=0;book.Seek(new List<string>{last},none);
                 Verify(book.at==0&&book.lit.Count==1,"a page turned by hand stays");
-                book.Seek(new List<string>());
+                book.Seek(none,none);
                 Verify(book.lit.Count==0,"nothing is lit when nothing can be used");
+                book.Seek(none,new List<string>{last});
+                Verify(book.at==0&&book.lit.Count==1&&book.lit[0].spent,"a used effect is ticked without turning the page");
+                foreach(string locale in DuelLanguage.Codes){
+                    DuelLanguage.Select(locale);
+                    foreach(var a in used.Values){
+                        var page=new RulesPages();
+                        page.Load(a.id,db.cards[a.id],0);
+                        page.Seek(none,new List<string>{DuelLanguage.Sentence(a.text,a.words)});
+                        if(page.lit.Count==0)lost.Add(locale+"\t"+db.cards[a.id].original.code+"\t"+DuelLanguage.Sentence(a.text,a.words)+"\t"+DuelLanguage.Exact(db.cards[a.id].text).Replace("\n"," / "));
+                    }
+                }
+                DuelLanguage.Select(original);
+                File.WriteAllLines(Path.Combine(audit,"used-words.tsv"),lost);
+                Verify(spentSeen>20&&lost.Count==0,"used effects found in their card, "+lost.Count+" lost of "+spentSeen+" in each language");
             };
             yield return Drawn;
             Verify(G.Drawn==null,"the page check ran");
@@ -285,9 +303,21 @@ namespace MemeDuel
             yield return HitPoint(CardPoint(now.slot),"the card with an effect to use");
             yield return Frames(3);
             Verify(reader.id==now.id&&reader.lit.Count==1,"one effect is lit "+reader.lit.Count);
-            var (from,to)=reader.lit[0];
+            var (from,to,_)=reader.lit[0];
             Verify(string.Concat(reader.parts).Substring(from,to-from)==DuelLanguage.Sentence(now.text,now.words),"the lit words are the effect");
             Snap("usable-words",true);
+            GUIReset();
+            Pick done=null;
+            yield return Reach("an own monster with an effect already used",p=>{
+                if(!Turn(p))return false;
+                done=Array.Find(p.view.sides[0].spent,a=>a.Where==Zone.Unit&&
+                    !Array.Exists(p.view.actions,o=>o.act=="activate"&&o.id==a.id));
+                return done!=null;
+            });
+            yield return PointAt(done);
+            yield return Frames(3);
+            Verify(reader.id==done.id&&reader.lit.Exists(l=>l.spent),"the used effect is ticked");
+            Snap("used-words",true);
             GUIReset();
         }
         IEnumerator RulesExamples(RulesFonts fonts)

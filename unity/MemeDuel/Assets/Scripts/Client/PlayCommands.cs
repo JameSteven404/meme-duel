@@ -10,7 +10,7 @@ namespace MemeDuel
         void ChooseAction(int group)
         {
             if(!canPlay||picked<0)return;
-            if(methods.Count==0){if(isHint)Answer(picked);}
+            if(methods.Count==0){if(isHint||Aimed(picked))Answer(picked);}
             else if((uint)group<(uint)methods.Count)Answer(methods[group]);
         }
         const int CommandsPerPage=4;

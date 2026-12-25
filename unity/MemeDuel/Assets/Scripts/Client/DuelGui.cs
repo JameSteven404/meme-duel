@@ -125,18 +125,24 @@ namespace MemeDuel
         }
         static readonly StringBuilder marked=new StringBuilder();
         // A page of a longer text with some of its words in another colour. The spans count from the start of the whole text.
-        public static void Marked(Rect r,string text,int size,Color color,Color mark,List<(int from,int to)> spans,int start)
+        public static void Marked(Rect r,string text,int size,Color color,Color mark,List<(int from,int to,bool spent)> spans,int start)
         {
             if(!spans.Exists(s=>s.from<start+text.Length&&s.to>start)){Text(r,text,size,color,Face.Plain,TextAnchor.UpperLeft,true,0,true);return;}
             if(Event.current.type!=EventType.Repaint)return;
             var style=TextStyle(size,Face.Plain,TextAnchor.UpperLeft,true,DuelLanguage.Script(text));
-            string open="<color=#"+ColorUtility.ToHtmlStringRGB(new Color(mark.gamma.r/color.gamma.r,mark.gamma.g/color.gamma.g,mark.gamma.b/color.gamma.b))+">";
+            string Open(Color c)=>"<color=#"+ColorUtility.ToHtmlStringRGB(new Color(c.gamma.r/color.gamma.r,c.gamma.g/color.gamma.g,c.gamma.b/color.gamma.b))+">";
             marked.Clear();
             int at=0;
-            foreach(var (from,to) in spans){
+            foreach(var (from,to,spent) in spans){
                 int a=Mathf.Clamp(from-start,at,text.Length),b=Mathf.Clamp(to-start,a,text.Length);
                 if(a==b)continue;
-                marked.Append(text,at,a-at).Append(open).Append(text,a,b-a).Append("</color>");
+                marked.Append(text,at,a-at).Append(Open(spent?C(0x8f98bd):mark)).Append(text,a,b-a).Append("</color>");
+                if(spent&&from>=start){
+                    // In the margin of the line it starts on, so colour is not the only sign.
+                    copy.text=text.Substring(0,a+1);
+                    float y=r.y+style.CalcHeight(copy,r.width)-style.lineHeight*.5f;
+                    Line(r.x-7,y,r.x-5,y+3,Swatch.Mint,2);Line(r.x-5,y+3,r.x-1,y-4,Swatch.Mint,2);
+                }
                 at=b;
             }
             copy.text=marked.Append(text,at,text.Length-at).ToString();
