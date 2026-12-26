@@ -113,11 +113,14 @@ test('the offline walkthrough follows the actual opening, battle and response le
   for(const path of [...guides,'docs/rust/QUYEN-DAP-TRA.md']){
     const copy=read(path).replace(/<[^>]*>|\*\*/g,'')
     assert.ok(copy.toLowerCase().includes('bài '+(chain+1)),path)
-    for(const phrase of ['Phản Đối!', 'Xem luồng rep', 'Về bàn đấu', 'hai bên liên tiếp bỏ qua']){
+    for(const phrase of ['Phản Đối!', 'Xem luồng rep', 'Về bàn đấu', 'hai bên liên tiếp bỏ qua',
+                         'Tự động','Luôn hỏi','Không hỏi']){
       assert.ok(copy.includes(phrase),path+' / '+phrase)
     }
     assert.doesNotMatch(copy,/Thử đáp trả|Dừng ở #3|Nối #4|chốt luồng rep ngay|Bước tiếp theo/i,path)
     if(!guides.includes(path))continue
+    assert.match(copy,/viền vàng/i,path)
+    assert.match(copy,/viền xanh/i,path)
     for(const phrase of ['Where Banana','Mèo Xoay Ú Ì Á','Mèo Trọc Bingus','Ctrl+F']){
       assert.ok(copy.includes(phrase),path+' / '+phrase)
     }

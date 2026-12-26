@@ -2,6 +2,8 @@
 
 **Có, trong ván thường.** Khi thấy **Đến lượt bạn đáp trả**, chọn một lá trong khay ở mép dưới rồi bấm **Kích hoạt**. Khi bảng **Xem luồng rep** hiện bên phải, bấm vào đó để đọc từng lá. Bấm **Về bàn đấu** để trở lại đúng nước đang chờ. Chọn **Không đáp trả** để bỏ qua cơ hội này. Luồng bắt đầu giải quyết khi **hai bên liên tiếp bỏ qua**. Nếu có thêm lá kích hoạt, hai bên lại có cơ hội đáp trả.
 
+Trong ván tự do, bấm **Đáp trả** ở góc dưới bên phải để đổi chế độ. **Tự động** hỏi khi có lá dùng được, trừ lúc hết pha. **Luôn hỏi** cho bạn cơ hội đáp cả lúc hết pha. **Không hỏi** tự bỏ qua các lần đáp sau. Đổi chế độ vẫn giữ câu hỏi đang mở. Ván mới trở về **Tự động**.
+
 ## Thử nhìn đúng một đòn đánh
 
 Ở lượt 2, đối thủ dùng **Counter-Terrorists Win** có 3.000 Gắt để đánh **Cứu** có 1.100 Gắt ở ô meme 3 của bạn. Khay ở mép dưới hiện **Nghỉ việc**, một phép rep ngay đã úp ở ô hỗ trợ 1. Lúc này cả hai bên có 8.000 Fan. Việc bấm tên lá chỉ mở lệnh. Bạn vẫn có thể đổi ý.
