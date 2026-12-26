@@ -63,6 +63,8 @@ namespace MemeDuel
                 return true;
             });
             final=state;
+            // A committed, won match can repair an interrupted album write.
+            if(result!=null)CreditLocalWin(file,result,state);
             return result;
         }
 
@@ -106,6 +108,7 @@ namespace MemeDuel
         static readonly string[] lessonPlace={"lastLesson","nextExercise"};
         // skin counts within the kind of field that neon names.
         static readonly string[] fieldChoice={"neon","skin","print"};
+        static readonly string[] themeChoice={"neon","skin","print","stand","ring","familiar","sleeve","homeArt","gate","deckLooks"};
         // Unity stores null strings, arrays and decks as empty ones. Compare like with like.
         static Profile Copy(Profile p)=>JsonUtility.FromJson<Profile>(JsonUtility.ToJson(p));
 
@@ -130,6 +133,13 @@ namespace MemeDuel
                 return a is Deck?JsonUtility.ToJson(a)!=JsonUtility.ToJson(b):!Equals(a,b);
             }
             var set=new[]{deckChoice,privateDeck,lessonPlace,fieldChoice}.Where(names=>names.Any(Changed)).SelectMany(names=>names).ToArray();
+            if(Changed("deckLooks")){
+                // A different window must not silently substitute another bundle
+                // or lose its own saved combinations. Keep the disk version.
+                if(disk.deckLooks!=before.deckLooks&&disk.deckLooks!=mine.deckLooks)
+                    throw new IOException("Bộ chủ đề vừa đổi ở cửa sổ khác. Hãy mở lại sảnh.");
+                set=set.Union(themeChoice).ToArray();
+            }
             foreach(var field in fields){
                 object a=field.GetValue(before),b=field.GetValue(mine),c=field.GetValue(disk);
                 switch(field.Name){
@@ -231,6 +241,7 @@ namespace MemeDuel
             if(Board.Over){
                 // These are conveniences, independent of progress and the primary save.
                 savedAtEnd=true;
+                CreditLocalWin(ActiveFile,match,Board);
                 try{Journal.Store("last",match);}
                 catch(Exception){Tell("Đã lưu kết quả. Chưa cập nhật được nút xem ván gần nhất.");}
                 if(!recordedAtEnd){

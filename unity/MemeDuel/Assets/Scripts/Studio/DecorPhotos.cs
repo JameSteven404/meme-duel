@@ -18,6 +18,14 @@ namespace MemeDuel
         public static int Choices(int kind)=>kind==Prints2D?FieldCount:StoneArt.Count;
         static string PhotoKey(int kind,int i)=>kind+"/"+i;
         public Texture2D Photo(int kind,int i)=>photos.TryGetValue(PhotoKey(kind,i),out var print)?print:null;
+        internal Texture2D ThemePhoto(int kind,int i)
+        {
+            if(kind<0||kind>Rings||i<0||i>=StoneArt.Count)throw new ArgumentOutOfRangeException();
+            var image=Photo(kind,i);
+            if(image)return image;
+            image=StoneArt.Photo(kind==Tables?"table":kind==Stands?"stand":"ring",i);
+            return photos[PhotoKey(kind,i)]=image;
+        }
         void FillAlbum()
         {
             for(int i=0;i<Choices(album);i++){

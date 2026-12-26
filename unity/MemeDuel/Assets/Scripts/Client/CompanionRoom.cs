@@ -32,6 +32,7 @@ namespace MemeDuel
         }
         void Equip(int i,bool full)
         {
+            if(!AllDecor){ChooseThemePet(i);return;}
             if(full){ChooseField(i-DuelFamiliar.Originals,true);profile.stand=DuelStage.DockOf(profile.skin);}
             if(stage.CloseMate&&i>=DuelFamiliar.Originals)stage.MatchStand(!full);
             profile.familiar=i;
@@ -173,7 +174,10 @@ namespace MemeDuel
             if(MateAction(R(1048,712,504,56),chosen?"ĐANG ĐỒNG HÀNH":"CHỌN "+Names[which].ToUpperInvariant(),sole,Mint,chosen))
                 Equip(which,false);
             if(Button(R(1264,792,288,56),"Đấu tự do",null,true,18,true)){GoSetup(wardrobeFromSetup?curatedMatch:OpenVerified);return;}
-            if(!AllDecor)return;
+            if(!AllDecor){
+                if(Button(R(48,792,320,56),"Bộ chủ đề",null,true,18,true))OpenThemes();
+                return;
+            }
             Text(R(48,792,176,56),"NỬA SÂN BẠN",17,Pale,Face.Bold,TextAnchor.MiddleLeft,false,12);
             for(int i=0;i<=StoneArt.Count;i++){
                 bool printed=i==StoneArt.Count;

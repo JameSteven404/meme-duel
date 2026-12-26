@@ -92,7 +92,7 @@ namespace MemeDuel
             profile.lastLesson=lesson??"first";profile.lessonsDone=done;storyPending=true;yield return Laid("home");
             Verify(Routes[0]==Route.Story,"story and free save are both reachable");
             profile.nextExercise=nextStep;
-            Verify(DuelStage.AllDecor||!controls.Exists(c=>c.label=="Trang trí sân"),"one default field, so no room to choose one");
+            Verify(DuelStage.AllDecor||controls.Exists(c=>c.label=="Bộ chủ đề")&&!controls.Exists(c=>c.label=="Trang trí sân"),"public themes replace the debug showroom");
             Pop(Overlay.ConfirmQuit);yield return Laid("quit");ClosePopup();
             GoSetup();yield return Laid("setup");
             var kept=profile.parked;

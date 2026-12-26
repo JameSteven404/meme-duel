@@ -1,0 +1,303 @@
+// Run with check-collection.ps1. This is a file-system and rule test, not a Unity launch.
+// Only the two serialization calls use a substitute. The Player's ledger scenario
+// also exercises the real JsonUtility, Resources, and a completed Rust duel.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Threading.Tasks;
+using MemeDuel;
+using UnityEngine;
+
+namespace UnityEngine
+{
+    internal static class Application { internal static string root; public static string persistentDataPath=>root??throw new InvalidOperationException("Private path only"); }
+    internal static class JsonUtility
+    {
+        static readonly JsonSerializerOptions Options=new JsonSerializerOptions{IncludeFields=true,IgnoreReadOnlyProperties=true};
+        public static T FromJson<T>(string text)=>JsonSerializer.Deserialize<T>(text,Options);
+        public static string ToJson(object obj)=>JsonSerializer.Serialize(obj,Options);
+    }
+}
+namespace MemeDuel { internal sealed class MatchFile {} }
+
+internal static class CollectionTest
+{
+    sealed class Roll:Random
+    {
+        public int grade,coat,step;
+        public override int Next(int maxValue)
+        {
+            int pick=step++%3;
+            return pick==1?0:pick==0?grade:coat;
+        }
+    }
+    sealed class First:Random { public override int Next(int maxValue)=>0; }
+    sealed class Last:Random { public override int Next(int maxValue)=>maxValue-1; }
+    static int checks;
+    static string local;
+    static void Check(bool ok,string label)
+    {
+        if(!ok)throw new Exception("FAIL · "+label);
+        checks++;
+    }
+    static void Throws<T>(Action f,string name) where T:Exception
+    {
+        try{f();}catch(T){checks++;return;}
+        throw new Exception("Accepted "+name);
+    }
+    static string SourcePath=>Journal.PathOf(AlbumBank.FileKey);
+    static void Reset(string key)=>Journal.Root=Path.Combine(local,key);
+    static void CheckSame(Action f,string name)
+    {
+        string a=File.ReadAllText(SourcePath);
+        f();
+        Check(a==File.ReadAllText(SourcePath),name);
+    }
+    static void Policy(AlbumRules rules,string json,Dictionary<string,string> ids)
+    {
+        AlbumPolicy Next()=>JsonUtility.FromJson<AlbumPolicy>(json);
+        void Invalid(Action<AlbumPolicy> mutate,string label)
+        {
+            var p=Next();mutate(p);
+            Throws<InvalidDataException>(()=>new AlbumRules(p,code=>ids.GetValueOrDefault(code)),label);
+        }
+        Invalid(p=>p.price=-1,"negative price");
+        Invalid(p=>p.craft=0,"free craft");
+        Invalid(p=>p.box=int.MaxValue,"oversized box");
+        Invalid(p=>p.guarantee=p.ordinary,"invalid promise");
+        Invalid(p=>p.ordinary[0]++,"odds over 100%");
+        Invalid(p=>p.groups[3].coat[1]=-1,"negative foil chance");
+        Invalid(p=>p.groups[2].codes[0]="not-eligible","card outside pool");
+        Invalid(p=>p.groups[2].codes[0]=p.groups[0].codes[0],"duplicated grade");
+        Invalid(p=>p.packs[1].featured=new[]{p.groups[0].codes[0]},"sparse theme");
+        Invalid(p=>p.packs[1].key=p.packs[0].key,"duplicated theme");
+        Invalid(p=>p.packs[1].common=0-1,"wrong split");
+        Invalid(p=>p.packs[1].featured[0]=p.packs[1].featured[1],"duplicated selection");
+        Invalid(p=>p.prizes[1].episode=p.prizes[0].episode,"duplicated chapter");
+        var policy=rules.Policy;
+        var roller=new Roll();
+        var general=policy.packs.First(p=>p.common==policy.size);
+        foreach(var row in new[]{policy.ordinary,policy.last,policy.final,policy.guarantee}){
+            var actual=new int[4];
+            for(int i=0;i<AlbumRules.Unit;i++){
+                roller.grade=i;
+                var draw=rules.Draw(general,row==policy.ordinary?0:policy.size-1,row==policy.final||row==policy.guarantee,
+                    row==policy.guarantee,roller);
+                actual[rules.Grade(draw.id)]++;
+            }
+            Check(actual.SequenceEqual(row),"exact integer boundaries");
+        }
+        for(int g=0;g<4;g++){
+            roller.grade=policy.ordinary.Take(g).Sum();
+            if(policy.ordinary[g]==0)continue;
+            var actual=new int[3];
+            for(int i=0;i<AlbumRules.Unit;i++){
+                roller.coat=i;
+                var card=rules.Draw(general,0,false,false,roller);
+                Check(card.power==AlbumRules.Powers[g],"power vs foil");
+                actual[card.coat]++;
+            }
+            Check(actual.SequenceEqual(policy.groups[g].coat),"finish boundaries");
+        }
+        var alt=Next();
+        alt.ordinary=new[]{0,0,0,10000};
+        var changed=new AlbumRules(alt,code=>ids[code]);
+        Check(changed.Draw(alt.packs[0],0,false,false,new First()).power=="UR","file drives rates");
+        var first=new First();
+        var rand=new Random(72081);
+        foreach(var p in policy.packs){
+            var seen=new HashSet<string>();
+            for(int i=0;i<10000;i++){
+                int slot=i%policy.size;
+                var item=rules.Draw(p,slot,false,false,rand);
+                if(slot>=p.common)Check(rules.Featured(p.key,item.id),"themed draw");
+                else seen.Add(item.id);
+            }
+            if(p.common>0&&p.featured.Length>0)Check(seen.Any(id=>!rules.Featured(p.key,id)),"common pool is shared");
+            Check(rules.Draw(p,policy.size-1,true,true,first).power=="UR","box guarantee");
+        }
+    }
+    static void Ledger(AlbumRules rules)
+    {
+        Reset("two-windows");
+        var bank=new AlbumBank(rules,new First());
+        var other=new AlbumBank(rules,new Last());
+        var policy=rules.Policy;
+        var focus=policy.packs.First(p=>p.featured.Length>0);
+        var plain=policy.packs.First(p=>p.common==policy.size);
+        var sample=rules.Draw(plain,0,false,false,new First());
+        var item=sample.id;
+        Check(bank.Read().balance==0&&!File.Exists(SourcePath),"empty wallet");
+        Throws<InvalidOperationException>(()=>bank.Open(focus.key,1,0),"overspending before play");
+        Check(!File.Exists(SourcePath),"no empty file written");
+        Check(bank.Win("chapter/0",new[]{item,item}),"earn once");
+        CheckSame(()=>{
+            Check(!other.Win("chapter/0",new[]{item}),"no second payment");
+            Throws<InvalidDataException>(()=>bank.Win("bad",new[]{item,"?"}),"missing grant");
+            Throws<InvalidOperationException>(()=>bank.Salvage(item,"N",0,1,1),"protected card");
+            Throws<InvalidOperationException>(()=>bank.Craft(item,1),"zero ink");
+            Throws<ArgumentOutOfRangeException>(()=>bank.Salvage(item,"N",0,-1,1),"negative count");
+            Throws<ArgumentOutOfRangeException>(()=>bank.Open(focus.key,2,1),"invalid order");
+            Throws<ArgumentException>(()=>bank.Open("?",1,1),"unknown pack");
+            Throws<OverflowException>(()=>bank.Unlock(new Dictionary<string,int>{{"a",int.MaxValue},{"b",1}},1),"overflow");
+        },"failures leave bytes untouched");
+        var earned=other.Read();
+        Check(earned.revision==1&&earned.Owned(item)==2&&earned.stock.Single().Free==0,"protected on reload");
+        int reserve=policy.price*(policy.box*3+3);
+        for(int i=0;bank.Read().balance<reserve;i++)bank.Win("free/"+i);
+        var pre=bank.Read();
+        var a=bank.Open(focus.key,policy.box,pre.revision);
+        Check(a.nextPromise&&!a.usedPromise&&a.cards.Length==policy.size*policy.box&&a.cards.Last().power=="SR","first dry box");
+        CheckSame(()=>Throws<InvalidOperationException>(()=>other.Open(plain.key,1,pre.revision),"stale request"),"no double spend");
+        var b=other.Open(focus.key,1,a.revision);
+        Check(!b.usedPromise&&b.nextPromise&&b.cards.All(c=>c.power=="UR"&&c.coat==2),"single UR leaves promise untouched");
+        var c=bank.Open(plain.key,policy.box,b.revision);
+        Check(!c.usedPromise&&c.nextPromise,"other banner independent");
+        var d=bank.Open(focus.key,policy.box,c.revision);
+        var reopened=other.Read();
+        Check(d.usedPromise&&!d.nextPromise&&d.cards.Last().power=="UR"&&reopened.promises.SequenceEqual(new[]{plain.key}),"owed once");
+        Check(reopened.balance==pre.balance-(3*policy.box+1)*policy.price&&
+              reopened.stock.Sum(s=>s.count)==2+(3*policy.box+1)*policy.size&&reopened.history.Count==4,"stock matches receipts");
+        int rev=reopened.revision;
+        int free=reopened.Stack(item,"N",0).Free;
+        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Salvage(item,"N",0,free+1,rev),"protected remainder"),"mix of bound and ordinary");
+        bank.Salvage(item,"N",0,3,rev++);
+        string high=b.cards[0].id;
+        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Craft(high,rev),"wrong ink"),"ink locked to grade");
+        var made=bank.Craft(item,rev++);
+        var next=bank.Read();
+        Check(next.ink.Sum()==0&&made.coat==0&&next.Stack(item,"N",0).bound==2&&next.Stack(item,"N",0).Free==free-2,"three for one");
+        bank.Salvage(high,"UR",2,1,rev++);
+        Check(bank.Read().ink[3]==policy.salvage[2],"highest finish");
+        var prices=new Dictionary<string,int>{{"mat/1",10},{"pet/2",20}};
+        Check(bank.Unlock(prices,rev++),"full set");
+        CheckSame(()=>Check(!other.Unlock(prices,rev),"owned goods"),"no duplicate price");
+        prices["cover/1"]=5;
+        Check(other.Unlock(prices,rev++),"one missing piece");
+        Check(other.Read().balance==next.balance-35&&bank.Read().goods.Count==3,"pay only for the missing piece");
+        var broken=bank.Read();
+        broken.promises.Clear();Check(!broken.Valid(),"missing promise not silently accepted");
+        broken=bank.Read();broken.stock.First().count=-3;Check(!broken.Valid(),"negative copies");
+        broken=bank.Read();broken.history[1].cards[0].coat=4;Check(!broken.Valid(),"unknown finish");
+        var attr=File.GetAttributes(SourcePath);
+        try{
+            File.SetAttributes(SourcePath,attr|FileAttributes.ReadOnly);
+            CheckSame(()=>Throws<UnauthorizedAccessException>(()=>bank.Win("read-only"),"read-only disk"),"commit rolled back");
+        }finally{File.SetAttributes(SourcePath,attr);}
+        Check(bank.Read().revision==rev,"no new revision on write failure");
+        File.WriteAllText(SourcePath,"{bad");
+        Check(bank.Read().revision==rev-1&&Journal.NeedsRecovery(AlbumBank.FileKey),"backup recovered");
+        Check(bank.Win("after-recovery"),"commit backup safely");
+        Check(Directory.GetFiles(Journal.Root,"collection.json.old-*").Length==1,"damaged bytes retained");
+        File.WriteAllText(SourcePath,"{bad");File.WriteAllText(SourcePath+".bak","{bad backup");
+        CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("fail-closed"),"both copies damaged"),"no reset on corrupt save");
+    }
+    static void Themes(AlbumRules rules,string root)
+    {
+        Reset("outfits");
+        string data=File.ReadAllText(Path.Combine(root,"unity/MemeDuel/Assets/Resources/ThemeSets.json"));
+        bool Known(string key)=>rules.Policy.prizes.Any(p=>p.deck==key);
+        ThemeSets Load()=>JsonUtility.FromJson<ThemeSets>(data);
+        void Invalid(Action<ThemeSet[]> change,string label)
+        {
+            var set=Load();change(set.sets);
+            Throws<InvalidDataException>(()=>set.Validate(Known,5,4),label);
+        }
+        Invalid(a=>a[0].price[2]=1,"paid default");
+        Invalid(a=>a[1].chapter[0]=1,"two prices");
+        Invalid(a=>a[1].price[1]=0,"no way to earn");
+        Invalid(a=>a[2].chapter[2]=5,"impossible chapter");
+        Invalid(a=>a[1].price[1]=int.MaxValue,"overflow");
+        Invalid(a=>a[2].code=a[1].code,"duplicate style");
+        Invalid(a=>a[1].deck="unknown","no matching deck");
+        Invalid(a=>a[1].style=0,"wrong visual index");
+        Invalid(a=>a[1].price=new int[6],"missing item");
+        var catalog=Load();catalog.Validate(Known,5,4);
+        var bank=new AlbumBank(rules,new First());
+        var plain=new int[7];
+        var empty=bank.Read();
+        var off=catalog.Quote(0,ThemeSets.All,empty,0,plain);
+        Check(off.Cost==0&&!off.CanUse(0)&&off.requires==0,"free default is already worn");
+        var locked=catalog.Quote(2,ThemeSets.All,empty,0,plain);
+        Check(locked.requires==1&&!locked.CanUse(int.MaxValue),"achievement cannot be bought");
+        Check(catalog.Quote(2,ThemeSets.All,empty,1,plain).requires==2,"second milestone still locked");
+        Check(catalog.Quote(2,ThemeSets.All,empty,3,plain).requires==0,"both chapter bits");
+        for(int style=1;style<catalog.sets.Length;style++){
+            var s=catalog.sets[style];
+            var full=catalog.Quote(style,ThemeSets.All,empty,-1,plain);
+            Check(full.Cost==s.price.Sum()&&full.after.All(i=>i==style),"sum of all parts");
+            Check(!full.CanUse(full.Cost-1)&&full.CanUse(full.Cost),"affordability boundary");
+            for(int piece=0;piece<7;piece++){
+                var q=catalog.Quote(style,piece,empty,0,plain);
+                Check(q.requires==s.chapter[piece]&&q.Cost==s.price[piece],"individual quote");
+                Check(q.after[piece]==style&&q.changes==1&&q.after.Count(i=>i==0)==6,"only named piece changes");
+                Check(catalog.Has(style,piece,empty,-1)==(s.chapter[piece]>0),"achievement and currency");
+            }
+        }
+        Check(plain.All(i=>i==0)&&empty.goods.Count==0&&bank.Read().revision==0,"preview is read only");
+        int price=catalog.sets[1].price.Sum();
+        for(int i=0;bank.Read().balance<price&&i<12;i++)bank.Win("fixture/"+i);
+        var old=bank.Read();
+        var single=catalog.Quote(1,1,old,0,plain);
+        var stale=catalog.Quote(1,ThemeSets.All,old,0,plain);
+        Check(bank.Unlock(single.prices,single.revision),"buy sleeve");
+        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Unlock(stale.prices,stale.revision),"stale quote"),"concurrent purchase untouched");
+        var rest=catalog.Quote(1,ThemeSets.All,bank.Read(),0,single.after);
+        Check(rest.Cost==price-single.Cost&&rest.prices.Count==6,"deduct sleeve");
+        Check(bank.Unlock(rest.prices,rest.revision),"remaining six items");
+        var now=bank.Read();
+        Check(now.balance==old.balance-price&&now.goods.Count==7,"no double spending");
+        var free=catalog.Quote(1,ThemeSets.All,now,0,plain);
+        Check(free.Cost==0&&free.CanUse(0),"reuse for another deck");
+        var mixed=catalog.Quote(0,(int)ThemePart.Banish,now,0,free.after);
+        Check(mixed.after[4]==1&&mixed.after[5]==0,"independent grave and banished");
+        var looks=new DeckLooks();
+        looks.Save("set/a",rest.after);looks.Save("set/b",mixed.after);
+        var saved=JsonUtility.FromJson<DeckLooks>(JsonUtility.ToJson(looks));
+        Check(saved.Valid(catalog.sets.Length)&&saved.For("set/b")[5]==0&&saved.For("set/a")[5]==1&&saved.For("other")==null,"separate profiles");
+        saved.Save("set/a",plain);plain[1]=3;
+        Check(saved.records.Count==2&&saved.For("set/a")[1]==0,"replace by value");
+        saved.records[0].parts[4]=5;
+        Check(!saved.Valid(catalog.sets.Length),"reject bad index");
+    }
+
+    static void Main(string[] args)
+    {
+        string root=args[0];local=args[1];
+        // Initialize the test's substituted persistentDataPath before invoking Journal.
+        Application.root=Path.Combine(local,"stub");
+        string Read(string file)=>File.ReadAllText(Path.Combine(root,"arena/data",file));
+        var source=JsonDocument.Parse(Read("source.json")).RootElement.GetProperty("cards");
+        var mapped=source.EnumerateArray().Where(c=>!c.TryGetProperty("held",out var h)||!h.GetBoolean())
+            .ToDictionary(c=>c.GetProperty("code").GetString(),c=>c.GetProperty("id").GetString());
+        var reviewed=JsonDocument.Parse(Read("meme-review.json")).RootElement;
+        var active=File.ReadLines(Path.Combine(root,"arena/data/effects.jsonl")).Where(s=>s.Length>0)
+            .Select(s=>JsonDocument.Parse(s).RootElement.GetProperty("code").GetString()).ToHashSet();
+        string Eligible(string code){
+            if(!active.Contains(code)||!mapped.ContainsKey(code))return null;
+            var card=reviewed.GetProperty(code);
+            return card.GetProperty("status").GetString()=="confirmed"&&card.GetProperty("art").GetString()=="match"?mapped[code]:null;
+        }
+        string json=File.ReadAllText(Path.Combine(root,"unity/MemeDuel/Assets/Resources/AlbumPolicy.json"));
+        var rules=new AlbumRules(JsonUtility.FromJson<AlbumPolicy>(json),Eligible);
+        var decks=JsonDocument.Parse(Read("decks.json")).RootElement.EnumerateArray().ToDictionary(d=>d.GetProperty("id").GetString());
+        foreach(var p in rules.Policy.prizes){
+            var d=decks[p.deck];
+            foreach(string side in new[]{"main","extra"})
+                foreach(var code in d.GetProperty(side).EnumerateArray())Check(rules.Grade(Eligible(code.GetString()))>=0,"bound deck eligible");
+        }
+        Policy(rules,json,mapped);
+        Ledger(rules);
+        Themes(rules,root);
+        Reset("race");
+        var bank=new AlbumBank(rules,new First());
+        var b=new AlbumBank(rules,new First());
+        Parallel.Invoke(()=>bank.Win("only-once"),()=>b.Win("only-once"));
+        Check(bank.Read().balance==rules.Policy.win,"concurrent wins");
+        Parallel.Invoke(()=>bank.Win("two"),()=>b.Win("three"));
+        Check(bank.Read().balance==3*rules.Policy.win,"concurrent independent wins");
+        Console.WriteLine($"PASS collection · {rules.Count} cards, {rules.Policy.packs.Length} packs, {checks} checks, 80000 threshold probes");
+    }
+}

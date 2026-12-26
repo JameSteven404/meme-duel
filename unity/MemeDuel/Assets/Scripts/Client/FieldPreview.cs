@@ -66,7 +66,7 @@ namespace MemeDuel
         {
             if(DecorChosen==i)return;
             if(decor==DuelStage.Stands)profile.stand=i;
-            else if(decor==DuelStage.Rings)profile.ring=i;
+            else if(decor==DuelStage.Rings){profile.ring=i;profile.gate=0;stage.personalGate=-1;}
             else ChooseField(nearStyle=i,decor==DuelStage.Prints2D);
             SaveProfile();
             ApplyTrial(0);

@@ -28,6 +28,8 @@ Game thẻ bài meme cho Windows: Unity 6000.3.30f1 (giao diện) gọi lõi lu�
 | Cắt phim ngắn và giữ mốc về đúng khung nguồn | `node scripts/review/highlights.mjs <mốc.json> <tệp-mới.mp4>` | đặt phim gốc cạnh phim đích, dùng cùng danh sách mốc cho trang góp ý, thử bằng `node --test scripts/review/highlights.test.mjs` |
 | Xuất phim từ lần quay QA có âm và mốc cảnh | `node scripts/review/reel.mjs <thư-mục-movie-hoặc-ZIP> <tệp-mới.mp4>` | dùng ZIP từ `frames.ps1` để xuất lại trực tiếp, kiểm mốc, xem và nghe bản xuất |
 | Lưu khung hình một lần quay QA vào ZIP riêng | `./scripts/review/frames.ps1 -Label <nhãn> -Destination <thư-mục-lưu>` | mặc định giữ gốc, thêm `-RemoveFrames -WhatIf` để xem trước, bỏ `-WhatIf` khi cần dọn JPG đã kiểm chứng |
+| Kiểm phối chủ đề và mở từng món | `./scripts/arena/check-player.ps1 -Scenario themes -Label <nhãn mới>` | hồ sơ QA riêng, quay cùng thao tác bằng `-Scenario movie -Take themes` |
+| Kiểm ví, dữ liệu gói, lá thưởng, phân rã và chế lá | `./scripts/arena/check-collection.ps1` | kiểm thêm `-Scenario ledger` trong ca được dùng Player |
 
 - Làm một việc giống nhau tới lần thứ ba thì viết script, kèm một phép thử, rồi thêm vào bảng này.
 - Script in ngắn khi đạt và in đúng chỗ hỏng khi lỗi. Nhật ký dài ghi ra tệp, đừng đổ vào cuộc trò chuyện.

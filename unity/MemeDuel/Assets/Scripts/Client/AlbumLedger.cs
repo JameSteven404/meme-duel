@@ -1,0 +1,211 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace MemeDuel
+{
+    [Serializable] internal sealed class AlbumCard
+    {
+        public string id,power;
+        public int coat;
+        public bool Valid=>AlbumRules.Key(id)&&Array.IndexOf(AlbumRules.Powers,power)>=0&&coat>=0&&coat<3;
+    }
+    [Serializable] internal sealed class AlbumStock
+    {
+        public string id,power;
+        public int coat,count,bound;
+        public int Free=>count-bound;
+    }
+    [Serializable] internal sealed class AlbumOpening
+    {
+        public int revision,size,quantity,cost;
+        public long utc;
+        public string pack,table;
+        public bool usedPromise,nextPromise;
+        public AlbumCard[] cards;
+    }
+    [Serializable] internal sealed class AlbumLedger
+    {
+        public int schema=1,revision,balance;
+        public int[] ink=new int[4];
+        public List<AlbumStock> stock=new List<AlbumStock>();
+        public List<AlbumOpening> history=new List<AlbumOpening>();
+        public List<string> promises=new List<string>(),rewards=new List<string>(),goods=new List<string>();
+
+        // A changed catalogue must not erase or reinterpret a retired card, a
+        // finish earned earlier or a historic price. Validate the save on its own.
+        static bool Keys(List<string> keys)=>keys!=null&&keys.All(AlbumRules.Key)&&keys.Distinct().Count()==keys.Count;
+        public bool Valid()
+        {
+            if(schema!=1||revision<0||balance<0||ink==null||ink.Length!=4||ink.Any(i=>i<0)||
+               history==null||stock==null||!Keys(promises)||!Keys(rewards)||!Keys(goods))return false;
+            var seen=new HashSet<(string,string,int)>();
+            foreach(var row in stock){
+                if(row==null||!AlbumRules.Key(row.id)||Array.IndexOf(AlbumRules.Powers,row.power)<0||
+                   row.coat<0||row.coat>=3||row.count<=0||row.bound<0||row.bound>row.count||
+                   !seen.Add((row.id,row.power,row.coat)))return false;
+            }
+            int previous=0;
+            var owed=new HashSet<string>();
+            foreach(var item in history){
+                if(item==null||item.revision<=previous||item.revision>revision||item.utc<=0||item.utc>DateTime.MaxValue.Ticks||
+                   !AlbumRules.Key(item.pack)||!AlbumRules.Key(item.table)||item.cost<=0||
+                   item.size<2||item.size>32||item.quantity<1||item.quantity>20||
+                   item.cards==null||item.cards.Length!=item.size*item.quantity||item.cards.Any(c=>c==null||!c.Valid))return false;
+                bool box=item.quantity>1;
+                if(item.usedPromise!=(box&&owed.Contains(item.pack)))return false;
+                if(box){
+                    if(item.usedPromise&&item.cards[item.cards.Length-1].power!="UR")return false;
+                    if(item.cards.Any(c=>c.power=="UR"))owed.Remove(item.pack);else owed.Add(item.pack);
+                }
+                if(item.nextPromise!=owed.Contains(item.pack))return false;
+                previous=item.revision;
+            }
+            return owed.SetEquals(promises);
+        }
+
+        public int Owned(string id)=>stock.Where(s=>s.id==id).Sum(s=>s.count);
+        public AlbumStock Stack(string id,string power,int coat)=>stock.Find(s=>s.id==id&&s.power==power&&s.coat==coat);
+        internal void Credit(AlbumCard card,bool bound)
+        {
+            var row=Stack(card.id,card.power,card.coat);
+            if(row==null){
+                row=new AlbumStock{id=card.id,power=card.power,coat=card.coat};
+                stock.Add(row);
+            }
+            checked{row.count++;if(bound)row.bound++;}
+        }
+    }
+
+    // The save is the transaction boundary. Read from disk *after* acquiring the
+    // same lock in every window. Never publish a change if Journal.Store fails.
+    internal sealed class AlbumBank
+    {
+        internal const string FileKey="collection";
+        public readonly AlbumRules Rules;
+        readonly Random random;
+        internal AlbumBank(AlbumRules rules,Random source)
+        {
+            Rules=rules??throw new ArgumentNullException(nameof(rules));
+            random=source??throw new ArgumentNullException(nameof(source));
+        }
+        static AlbumLedger Load()=>Journal.Read<AlbumLedger>(FileKey,book=>book.Valid())??new AlbumLedger();
+        public AlbumLedger Read()
+        {
+            using(Journal.Lock(FileKey))return Load();
+        }
+        bool Change(int? expected,Func<AlbumLedger,bool> apply)
+        {
+            using(Journal.Lock(FileKey)){
+                var book=Load();
+                if(expected.HasValue&&expected.Value!=book.revision)
+                    throw new InvalidOperationException("Sổ vừa đổi ở cửa sổ khác. Hãy xem lại số dư.");
+                if(!apply(book))return false;
+                book.revision=checked(book.revision+1);
+                AlbumRules.Require(book.Valid(),"Giao dịch chưa thể ghi, sổ cũ vẫn được giữ.");
+                Journal.Store(FileKey,book);
+                return true;
+            }
+        }
+        static void Spend(AlbumLedger book,int amount)
+        {
+            if(amount<=0||amount>book.balance)throw new InvalidOperationException("Số dư chưa đủ.");
+            book.balance-=amount;
+        }
+
+        // Idempotent receipts belong to completed games or earned deck grants,
+        // never to menus, playback frames or a button that creates currency.
+        internal bool Win(string receipt,IEnumerable<string> bound=null)
+        {
+            AlbumRules.Require(AlbumRules.Key(receipt),"Thiếu mã ván đấu.");
+            return Change(null,book=>{
+                if(book.rewards.Contains(receipt))return false;
+                book.balance=checked(book.balance+Rules.Policy.win);
+                if(bound!=null){
+                    int n=0;
+                    foreach(var id in bound){
+                        int g=Rules.Grade(id);
+                        AlbumRules.Require(g>=0,"Lá thưởng chưa có trong sổ.");
+                        book.Credit(new AlbumCard{id=id,power=AlbumRules.Powers[g],coat=0},true);
+                        n++;
+                    }
+                    AlbumRules.Require(n>0,"Bộ thưởng trống.");
+                }
+                book.rewards.Add(receipt);
+                return true;
+            });
+        }
+
+        public AlbumOpening Open(string key,int quantity,int expected)
+        {
+            var policy=Rules.Policy;
+            var pack=Rules.Find(key);
+            bool box=quantity==policy.box;
+            if(!box&&quantity!=1)throw new ArgumentOutOfRangeException(nameof(quantity));
+            AlbumOpening opening=null;
+            Change(expected,book=>{
+                int cost=checked(quantity*policy.price);
+                Spend(book,cost);
+                var cards=new AlbumCard[quantity*policy.size];
+                bool owed=box&&book.promises.Contains(key),hit=false;
+                for(int i=0;i<cards.Length;i++){
+                    var card=Rules.Draw(pack,i%policy.size,box&&i==cards.Length-1,owed,random);
+                    cards[i]=card;book.Credit(card,false);
+                    if(card.power=="UR")hit=true;
+                }
+                if(box){
+                    book.promises.Remove(key);
+                    if(!hit)book.promises.Add(key);
+                }
+                opening=new AlbumOpening{pack=key,quantity=quantity,size=policy.size,table=policy.table,cost=cost,
+                    revision=checked(book.revision+1),utc=DateTime.UtcNow.Ticks,cards=cards,
+                    usedPromise=owed,nextPromise=book.promises.Contains(key)};
+                book.history.Add(opening);
+                return true;
+            });
+            return opening;
+        }
+        public void Salvage(string id,string power,int coat,int quantity,int expected)
+        {
+            if(quantity<=0)throw new ArgumentOutOfRangeException(nameof(quantity));
+            Change(expected,book=>{
+                var row=book.Stack(id,power,coat);
+                if(row==null||quantity>row.Free)throw new InvalidOperationException("Không đủ bản được phân rã.");
+                int g=Array.IndexOf(AlbumRules.Powers,row.power);
+                book.ink[g]=checked(book.ink[g]+quantity*Rules.Policy.salvage[row.coat]);
+                row.count-=quantity;
+                if(row.count==0)book.stock.Remove(row);
+                return true;
+            });
+        }
+        public AlbumCard Craft(string id,int expected)
+        {
+            AlbumCard made=null;
+            Change(expected,book=>{
+                int g=Rules.Grade(id);
+                if(g<0||book.ink[g]<Rules.Policy.craft)throw new InvalidOperationException("Chưa đủ mực in đúng bậc để chế lá này.");
+                made=Rules.Craft(id,random);
+                book.ink[g]-=Rules.Policy.craft;
+                book.Credit(made,false);
+                return true;
+            });
+            return made;
+        }
+
+        // The dressing room resolves milestone goods itself. Only charge for
+        // entries it offers for play-earned currency. Buy the selection once.
+        public bool Unlock(IReadOnlyDictionary<string,int> prices,int expected)
+        {
+            if(prices==null||prices.Count==0||prices.Any(e=>!AlbumRules.Key(e.Key)||e.Value<=0))
+                throw new ArgumentException("Danh sách trang trí chưa hợp lệ.");
+            return Change(expected,book=>{
+                var pending=prices.Where(e=>!book.goods.Contains(e.Key)).ToArray();
+                if(pending.Length==0)return false;
+                Spend(book,pending.Sum(e=>e.Value));
+                book.goods.AddRange(pending.Select(e=>e.Key));
+                return true;
+            });
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "locales": ["vi","en","ja","ko","zh-Hans","zh-Hant","es-419","pt-BR","fr","de","it"],
+  "messages": {
+    "album.hold": ["Đã lưu ván. Chưa ghi được phần thưởng, sẽ thử lại khi đọc kết quả.","Match saved. We'll retry your reward when the result is read again.","対戦を保存しました。結果を読み直す際に報酬の記録を再試行します。","대전을 저장했습니다. 결과를 다시 읽을 때 보상 저장을 재시도합니다.","对局已保存。再次读取结果时会重试发放奖励。","對局已儲存。再次讀取結果時會重試發放獎勵。","Partida guardada. Volveremos a guardar la recompensa al leer el resultado.","Duelo salvo. A recompensa será registrada na próxima leitura do resultado.","Partie sauvegardée. La récompense sera enregistrée à la prochaine lecture du résultat.","Duell gespeichert. Beim nächsten Laden des Ergebnisses wird die Belohnung erneut verbucht.","Partita salvata. Riproveremo a registrare la ricompensa alla prossima lettura del risultato."],
+    "album.fish": ["Cá khô","Dried fish","ドライフィッシュ","말린 생선","小鱼干","小魚","Pescado seco","Peixe seco","Poisson séché","Trockenfisch","Pesce secco"],
+    "album.ink": ["Mực in","Ink","インク","잉크","油墨","油墨","Tinta","Tinta","Encre","Druckfarbe","Inchiostro"],
+    "album.paper": ["Giấy mộc","Natural paper","クラフトペーパー","무지","素纸","素紙","Papel natural","Papel natural","Papier brut","Naturpapier","Carta naturale"],
+    "album.thread": ["Ánh tơ","Silk sheen","絹の光","비단빛","丝光","絲光","Brillo de seda","Brilho de seda","Éclat de soie","Seidenglanz","Lucentezza di seta"],
+    "album.star": ["Vân sao","Star grain","星模様","별무늬","星光","星光","Veta estelar","Traço estelar","Motif étoilé","Sternenmuster","Trama stellare"],
+    "album.common": ["Quà quán cóc","Street café treats","屋台のプレゼント","길거리 카페의 선물","街角好礼","街角好禮","Regalos del café","Presentes do café","Cadeaux du café","Cafégeschenke","Regali del chiosco"],
+    "album.cats": ["Hẻm mèo","Cat alley","猫の路地","고양이 골목","猫街","貓街","Callejón gatuno","Beco dos gatos","Ruelle des chats","Katzengasse","Vicolo dei gatti"],
+    "album.inbox": ["Hộp thư ồn ào","Noisy inbox","にぎやかな受信箱","시끄러운 편지함","消息爆满","消息爆滿","Buzón ruidoso","Caixa barulhenta","Boîte à lettres bruyante","Lautes Postfach","Posta rumorosa"],
+    "album.talk": ["Đấu khẩu","War of words","言い合い","말싸움","言语对决","言語對決","Duelo verbal","Duelo verbal","Joute verbale","Wortgefecht","Duello verbale"],
+    "album.dance": ["Sàn nhảy bí mật","Secret dance floor","ひみつのダンスフロア","비밀 댄스 플로어","秘密舞池","秘密舞池","Pista secreta","Pista secreta","Piste secrète","Geheime Tanzfläche","Pista segreta"]
+  }
+}

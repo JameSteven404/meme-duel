@@ -48,7 +48,9 @@ namespace MemeDuel
         }
         readonly Renderer[] table=new Renderer[2];
         readonly StoneArt.Half[] halves=new StoneArt.Half[2];
-        readonly (int skin,int ring,int stand)[] laid={(-1,-1,-1),(-1,-1,-1)},wanted={(-1,-1,-1),(-1,-1,-1)};
+        internal int personalGate=-1;
+        readonly (int skin,int ring,int stand,int gate)[] laid={(-1,-1,-1,-1),(-1,-1,-1,-1)},wanted={(-1,-1,-1,-1),(-1,-1,-1,-1)};
+        public int BanishStyle(int seat)=>wanted[seat].gate;
         public int RingStyle(int seat)=>wanted[seat].ring;
         // Set on a stage that is on show. A new choice then keeps the old half until its picture is ready.
         // shortcut: the first picture of a rebuilt stage still holds the game for about a quarter of a second.
@@ -56,24 +58,27 @@ namespace MemeDuel
         void LayTable(int seat,int skin,int ringStyle,int standStyle)
         {
             var old=wanted[seat];
-            wanted[seat]=(skin,ringStyle,standStyle);
-            if(old.skin>=0&&old!=wanted[seat])StoneArt.Forget(old.skin,old.ring,old.stand,seat);
+            // The LAN field carries a single rim ID. A visitor's pair keeps
+            // that look. The local banished zone may have its own finish.
+            int gate=seat==0&&personalGate>=0?StoneArt.Safe(personalGate):ringStyle;
+            wanted[seat]=(skin,ringStyle,standStyle,gate);
+            if(old.skin>=0&&old!=wanted[seat])StoneArt.Forget(old.skin,old.ring,old.stand,seat,old.gate);
             if(laid[seat]==wanted[seat])return;
-            StoneArt.Prepare(skin,ringStyle,standStyle,seat);
+            StoneArt.Prepare(skin,ringStyle,standStyle,seat,gate);
             if(!live||halves[seat]==null)Show(seat);
         }
         // Every frame, under an open menu too. One half at a time.
         public void FinishCut()
         {
             if(!Stone)return;
-            for(int n=0;n<2;n++)if(wanted[n].skin>=0&&laid[n]!=wanted[n]&&StoneArt.Ready(wanted[n].skin,wanted[n].ring,wanted[n].stand,n)){Show(n);return;}
+            for(int n=0;n<2;n++)if(wanted[n].skin>=0&&laid[n]!=wanted[n]&&StoneArt.Ready(wanted[n].skin,wanted[n].ring,wanted[n].stand,n,wanted[n].gate)){Show(n);return;}
         }
         public bool Cutting=>Stone&&(laid[0]!=wanted[0]||laid[1]!=wanted[1]);
         void Show(int seat)
         {
-            var (skin,ringStyle,standStyle)=laid[seat]=wanted[seat];
-            if(halves[seat]!=null&&!StoneArt.Ready(skin,ringStyle,standStyle,seat))StoneArt.Stops++;
-            var now=StoneArt.Take(skin,ringStyle,standStyle,seat);
+            var (skin,ringStyle,standStyle,gate)=laid[seat]=wanted[seat];
+            if(halves[seat]!=null&&!StoneArt.Ready(skin,ringStyle,standStyle,seat,gate))StoneArt.Stops++;
+            var now=StoneArt.Take(skin,ringStyle,standStyle,seat,gate);
             table[seat].GetComponent<MeshFilter>().sharedMesh=now.mesh;
             Tint(table[seat],Color.white,now.print);
             halves[seat]?.Drop();halves[seat]=now;
@@ -137,6 +142,24 @@ namespace MemeDuel
         {
             var pet=pets[seat];
             if(!pet||!pet.isActiveAndEnabled)return;
+            MakeBadge(seat,petKinds[seat],pet);
+        }
+        public Texture2D ThemeBadge(int model)
+        {
+            if(!badges[0,model]){
+                // Do not move either player's live companion for a menu photo.
+                var actor=new GameObject("Companion preview");
+                try{
+                    actor.transform.position=Vector3.down*60;
+                    var pet=actor.AddComponent<DuelFamiliar>();
+                    pet.Setup(model);pet.SetReducedMotion(true);
+                    MakeBadge(0,model,pet);
+                }finally{actor.SetActive(false);UnityEngine.Object.Destroy(actor);}
+            }
+            return badges[0,model];
+        }
+        void MakeBadge(int seat,int model,DuelFamiliar pet)
+        {
             const int w=188,h=184;
             Texture2D print;
             try{
@@ -161,7 +184,7 @@ namespace MemeDuel
                 px[j*w+i]=c;
             }
             print.SetPixels32(px);print.Apply(true,true);
-            badges[seat,petKinds[seat]]=print;
+            badges[seat,model]=print;
         }
         // Heights measured on the original table. Its cards are wider than ours for the same height.
         // shortcut: the width follows our narrower print, widen the print to 0.686 to match it too.
