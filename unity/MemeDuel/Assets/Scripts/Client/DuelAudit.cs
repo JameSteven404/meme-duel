@@ -177,7 +177,21 @@ namespace MemeDuel
             Verify(page==Place.Archive&&!isReview,"return to archive");Snap("archive");
             yield return Press("Ván đã chơi");
             Verify(recorded.Count==1&&recorded[0].outcome==goal,"recent shelf stores one record");
-            Snap("recorded");yield return Press("Ván 1");
+            Snap("recorded");
+            var priorDraw=G.Drawn;
+            bool captionDrawn=false,captionClear=true;
+            try{
+                G.Drawn=(source,text,r,style)=>{
+                    priorDraw?.Invoke(source,text,r,style);
+                    if(source!="PHÁT LẠI"||r.y>100||G.HudAlpha<=0)return;
+                    captionDrawn=true;
+                    captionClear&=GUI.color.a+.01f>=G.HudAlpha;
+                };
+                yield return Press("Ván 1");
+                yield return Drawn;
+            }finally{G.Drawn=priorDraw;}
+            Verify(captionDrawn&&captionClear,"turn tint leaves replay title as opaque as the HUD");
+            Snap("record-start");
             Verify(page==Place.Arena&&playingReplay&&ReplayName==RecordingTime(recorded[0]),"play selected recording with its own timestamp");
             for(int k=0;k<900&&Board.rev<endStep;k++)Step(1);
             stage.CancelScene();yield return Drawn;
