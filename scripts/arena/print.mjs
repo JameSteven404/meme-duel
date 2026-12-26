@@ -43,6 +43,18 @@ try{
  problems.push(...await p.evaluate(cards=>window.printCards(cards,true),selected));
  await p.screenshot({path:join(out,'Meme-Duel-v2.png')});
  await p.close();
+ // The plate behind the name without the name, one per frame. CardLanguage.cs puts it under the other languages.
+ const bare=await browser.newPage({viewport:{width:484,height:708},deviceScaleFactor:1.5});
+ await bare.goto(html);
+ for(const frame of ['normal','effect','fusion','synchro','xyz','ritual','link','spam','spell','trap']){
+  const kind=['spell','trap'].includes(frame)?frame:'monster';
+  await bare.evaluate(card=>window.printCards([card],false),{kind,style:frame==='spam'||kind!=='monster'?'normal':frame,scale:frame==='spam'?1:0,level:1,atk:0,def:0,speed:1,
+   waiting:true,theme:'',text:'',original:{name:'',code:'',arrows:[]}});
+  const plate=await bare.screenshot({type:'jpeg',quality:94,clip:{x:26,y:18,width:364,height:60}});
+  const file=fromRoot('unity/MemeDuel/Assets/Resources/Studio/plate-'+frame+'.bytes');
+  if(!existsSync(file)||!readFileSync(file).equals(plate))writeFileSync(file,plate);
+ }
+ await bare.close();
  if(!process.argv.includes('--poster')){
   mkdirSync(prints,{recursive:true});
   const cache=join(out,'print-cache.json');

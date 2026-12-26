@@ -274,7 +274,7 @@ namespace MemeDuel
             }
             words=DuelLanguage.Display(words);
             if(ask.max>1)words+="  "+ask.picked+"/"+ask.max;
-            return name.Length>0?words+"  ·  "+name:words;
+            return name.Length>0?words+"  ·  "+DuelLanguage.CardName(name):words;
         }
         // Cards in the hand rise to 660 and number plates end at 646, so a question about both stands above the middle row.
         Rect AskArea=>WideAsk?R(560,668,600,216):R(432,HandPicks?TablePicks?284:624:836,736,48);
@@ -335,9 +335,9 @@ namespace MemeDuel
             var chosen=Picks[faces[reply]];
             float at=576+76*Math.Min(row,faces.Count-first)+8,room=1144-at;
             string place=PlaceName(chosen);
-            if(room<150)Text(R(576,812,112,56),db.Name(chosen.id),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);
+            if(room<150)Text(R(576,812,112,56),db.Shown(chosen.id),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);
             else{
-                Text(R(at,710,room,28),db.Name(chosen.id),19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
+                Text(R(at,710,room,28),db.Shown(chosen.id),19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
                 SummaryText(R(at,740,room,64),chosen.text.Length>0?DuelLanguage.Sentence(chosen.text,chosen.words):OnlyFlips(faces[reply])?"Lật lá này lên mà chưa dùng hiệu ứng nào.":place,16,C(0xd3dbf5),align:TextAnchor.UpperLeft);
             }
             // The reader at the left may be showing the opposing link. Keep a

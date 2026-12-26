@@ -65,4 +65,7 @@ def inventory():
     for row in read_json(DATA / "card-words.json")["phrases"].values():
         for role, language in LANG.items():
             regional[role].update(characters(row[columns.index(language)]))
+    for row in read_json(DATA / "card-names.json")["names"].values():
+        for role, language in LANG.items():
+            regional[role].update(characters(row[columns.index(language)]))
     return {role: shared | chars for role, chars in regional.items()}

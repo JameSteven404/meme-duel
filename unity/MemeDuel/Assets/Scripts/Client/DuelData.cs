@@ -100,6 +100,8 @@ namespace MemeDuel
         }
         public int Id(string id) => !string.IsNullOrEmpty(id) && ids.TryGetValue(id,out var n) ? n : -2;
         public int Preset(string id) => Mathf.Max(0,Array.FindIndex(decks,x=>x.id==id));
+        // For places that measure, cut or draw a name word for word. Everywhere else the label is translated as it is drawn.
+        public string Shown(int id) => DuelLanguage.CardName(Name(id));
         public string Name(int id) => id>=0 && id<cards.Length ? cards[id].Name : id==-1 ? "Lá úp" : "Ô trống";
     }
     [Serializable] internal struct Move

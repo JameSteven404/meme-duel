@@ -149,7 +149,7 @@ namespace MemeDuel
                 rosterLabels.Clear();lastLabelScale=G.Scale;lastLabelLanguage=DuelLanguage.Current;
             }
             if(rosterLabels.TryGetValue(id,out string cached))return cached;
-            string name=db.Name(id);
+            string name=db.Shown(id);
             var text=TextStyle(12,Face.Bold,TextAnchor.MiddleLeft,true);
             var holder=new GUIContent(name);
             bool Fits(string candidate){
@@ -198,7 +198,7 @@ namespace MemeDuel
                 bool local=prints.PrivateArt(id);
                 personal|=local;
                 Right(R(slot.x+96,slot.y+141,68,24),ok?entry.original.code:(local?"* ":"? ")+entry.original.code,12,ok?Pale:Sun,Face.Bold,10);
-                Text(R(slot.x+8,slot.y+165,155,38),RosterCaption(id),14,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12);
+                Text(R(slot.x+8,slot.y+165,155,38),RosterCaption(id),14,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);
                 if(Hit(slot,"Đọc "+entry.original.code)){Inspect(id);return;}
             }
             string help=personal?"*  Ảnh riêng     /     ?  Chờ đối chiếu     /     Bấm vào lá để xem nguồn.":flagged?"?  Cần xem lại nguồn hoặc ảnh. Bấm vào lá để đọc Gốc meme.":"Bấm vào ảnh để xem toàn bộ lá.";

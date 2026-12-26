@@ -6,7 +6,7 @@ using static MemeDuel.Swatch;
 
 namespace MemeDuel
 {
-    internal enum Face { Plain, Bold, Smash, Number, Count }
+    internal enum Face { Plain, Bold, Smash, Number, Count, Title }
     internal static class G
     {
         static readonly Dictionary<int,GUIStyle> styles=new Dictionary<int,GUIStyle>();
@@ -41,7 +41,8 @@ namespace MemeDuel
         public static void Begin()
         {
             if(fonts==null)fonts=new[]{Font("BeVietnamPro-Medium"),Font("BeVietnamPro-ExtraBold"),
-                Font("BeVietnamPro-ExtraBold"),Font("BarlowCondensed-ExtraBold"),Font("BarlowCondensed-ExtraBold")};
+                Font("BeVietnamPro-ExtraBold"),Font("BarlowCondensed-ExtraBold"),Font("BarlowCondensed-ExtraBold"),
+                Font("BeVietnamPro-BlackItalic")};
             save=GUI.matrix;
             Scale=Mathf.Min(Screen.width/1600f,Screen.height/900f);
             float dx=(Screen.width-1600*Scale)*.5f,dy=(Screen.height-900*Scale)*.5f;

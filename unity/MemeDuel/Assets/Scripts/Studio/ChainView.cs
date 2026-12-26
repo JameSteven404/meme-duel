@@ -114,7 +114,7 @@ namespace MemeDuel
             Mid(badge,(index+1).ToString(),30,Alpha(Ink,alpha),Face.Number,18);
             Border(RowFace(y),Alpha(Ink,alpha),Alpha(C(0x44568c),alpha),5,1);
             float x=RowsX+176,width=row.xMax-x-18;
-            Text(R(x,y-44,width,46),db.Name(link.id),24,Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,false,15,true);
+            Text(R(x,y-44,width,46),db.Shown(link.id),24,Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,false,15,true);
             Text(R(x,y+6,130,32),link.side==0?"Bạn":"Đối thủ",18,Alpha(owner,alpha),Face.Bold,TextAnchor.MiddleLeft,false,13);
             string result=LinkResult(status);
             if(result==null)return;

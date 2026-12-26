@@ -86,9 +86,9 @@ Khung lá trong ảnh in đã theo cùng bảng màu này.
 | Tên cũ | Tên mới | Tiếng Anh |
 |---|---|---|
 | Phong Ấn, đủ 6 mảnh Phong Ấn | Phá Đảo, đủ 6 phần Phá Đảo | Break the Internet |
-| Tay Phải, Tay Trái của Vũ Công | Vẫy Tay Phải, Vẫy Tay Trái | Giữ tiếng Việt như mọi tên lá |
-| Chân Phải, Chân Trái của Vũ Công | Đá Chân Phải, Đá Chân Trái | Giữ tiếng Việt |
-| Phần Giữa của Vũ Công | Lắc Hông | Giữ tiếng Việt |
+| Tay Phải, Tay Trái của Vũ Công | Vẫy Tay Phải, Vẫy Tay Trái | Tên tiếng khác nằm trong `arena/data/card-names.json` |
+| Chân Phải, Chân Trái của Vũ Công | Đá Chân Phải, Đá Chân Trái | Như trên |
+| Phần Giữa của Vũ Công | Lắc Hông | Như trên |
 
 ## Tên ở mười ngôn ngữ còn lại
 
