@@ -88,7 +88,7 @@ fn publish(s: &mut State, c: Cell, who: Seat, listeners: [Uid; 2]) {
 }
 
 /// Dùng đúng bộ lọc của collect. Thay đổi điều kiện trên bản sao tạm thời để thử cả nhánh có và không.
-fn heard(s: &State, u: Uid, n: &Note, side: Side, matches: bool) {
+fn heard(s: &State, u: Uid, n: &Note, side: Side, matches: bool) -> bool {
     let mut e = s.row(u).fx[0].clone();
     let watch = Watch {
         of: Some(Filter {
@@ -98,10 +98,13 @@ fn heard(s: &State, u: Uid, n: &Note, side: Side, matches: bool) {
         }),
         ..Watch::default()
     };
+    let mut accepted = false;
     let mut check = |on, yes| {
         e.on = Some(on);
+        let heard = s.hears(&e, u, n);
+        accepted |= heard;
         assert_eq!(
-            s.hears(&e, u, n),
+            heard,
             yes && matches,
             "người nghe {u:?}, {side:?}, {:?}, {n:?}",
             e.on
@@ -143,9 +146,11 @@ fn heard(s: &State, u: Uid, n: &Note, side: Side, matches: bool) {
     check(On::Phase(s.stage.phase(), side), false);
     check(On::Activated(LinkWatch::default()), false);
     check(On::Summoning(watch), false);
+    accepted
 }
 
-fn check(d: &mut Duel, c: Cell, listeners: [Uid; 2]) {
+fn check(d: &mut Duel, c: Cell, listeners: [Uid; 2]) -> bool {
+    let mut accepted = [false; 2];
     let who = d.base.active ^ u8::from(c.3);
     publish(&mut d.base, c, who, listeners);
     d.past.append(&mut d.base.log);
@@ -153,8 +158,9 @@ fn check(d: &mut Duel, c: Cell, listeners: [Uid; 2]) {
     let n = &d.past[0];
     assert_eq!(Cell::from_note(n), c);
     for (me, u) in [0, 1].into_iter().zip(listeners) {
-        heard(&d.base, u, n, Side::Mine, me == who);
-        heard(&d.base, u, n, Side::Theirs, me != who);
+        let own = heard(&d.base, u, n, Side::Mine, me == who);
+        let other = heard(&d.base, u, n, Side::Theirs, me != who);
+        accepted[me as usize] = own || other;
         let v = d.view(me);
         assert_eq!((v.stage, v.events.len()), (c.1, 1));
         let event = &v.events[0];
@@ -184,10 +190,13 @@ fn check(d: &mut Duel, c: Cell, listeners: [Uid; 2]) {
             assert_eq!(event.card.id, EMPTY);
         }
     }
+    assert_eq!(accepted[0], accepted[1], "hai ghế khác nhau ở {c:?}");
+    accepted[0]
 }
 
-pub(super) fn all_cells() -> usize {
-    let mut tested = 0;
+/// Đếm ô riêng biệt. Đảo người đi trước phải cho đúng cùng kết luận ở từng ô.
+pub(super) fn all_cells() -> (usize, usize) {
+    let mut forward = BTreeMap::new();
     for active in [0, 1] {
         let mut s = State::empty(&pool().rules, 3, active);
         let listeners = [0, 1].map(|seat| s.add(seat, "TG-08", Zone::Monster));
@@ -200,15 +209,19 @@ pub(super) fn all_cells() -> usize {
                     for other in [false, true] {
                         let c = Cell(tag, when, place, other);
                         if c.excluded().is_none() {
-                            check(&mut blank.clone(), c, listeners);
-                            tested += usize::from(active == 0);
+                            let accepts = check(&mut blank.clone(), c, listeners);
+                            if active == 0 {
+                                assert_eq!(forward.insert(c.key(), accepts), None);
+                            } else {
+                                assert_eq!(forward.get(&c.key()), Some(&accepts), "{c:?}");
+                            }
                         }
                     }
                 }
             }
         }
     }
-    tested
+    (forward.len(), forward.values().filter(|&&x| x).count())
 }
 
 /// Trạng thái mở và cửa đáp nhanh có cùng chặng nhưng không cho cùng loại hành động.
@@ -302,7 +315,142 @@ fn a_newly_flipped_trap_cannot_reenter_the_same_chain() {
 
 #[test]
 fn every_cell_filters_events_for_both_seats() {
-    let count = all_cells();
-    assert!(count > 0);
-    println!("{count} ô, mỗi ô thử cả hai ghế đi trước và hai góc nhìn.");
+    let (tested, accepts) = all_cells();
+    assert_eq!((tested, accepts), (2411, 782));
+    println!(
+        "{tested} ô ở hai lượt đi trước và hai góc nhìn, {accepts} ô nhận ít nhất một điều kiện."
+    );
+}
+
+/// Cửa đáp chỉ nhận mắt xích trên cùng. Bản tin Activated trong lịch sử
+/// không được kéo một hiệu ứng cũ trở lại sau khi đã giải xong.
+#[test]
+fn activation_tracks_the_last_live_link_for_each_seat() {
+    use crate::duel::tests::play::{table, theirs};
+    for mut s in [table(), theirs()] {
+        let a = s.active;
+        let spell = s.hand(a, "DRAW2");
+        let trap = s.set(1 - a, "TD1");
+        let replies = [0, 1].map(|me| s.set(me, "NOPE"));
+        let mut d = s.duel();
+        let check = |s: &State, expected: Option<(Seat, Uid, Class)>| {
+            for (me, u) in [0, 1].into_iter().zip(replies) {
+                let mut e = s.row(u).fx[0].clone();
+                for side in [Side::Mine, Side::Theirs, Side::Both] {
+                    for class in [Class::Spell, Class::Trap, Class::Monster] {
+                        e.on = Some(On::Activated(LinkWatch {
+                            side,
+                            class: vec![class],
+                            does: vec![Does::Draw],
+                        }));
+                        let want = expected
+                            .filter(|&(by, _, kind)| {
+                                kind == class
+                                    && (side == Side::Both || (side == Side::Mine) == (by == me))
+                            })
+                            .map(|(_, source, _)| (vec![s.obj(source)], None));
+                        assert_eq!(s.heard(me, u, &e), want, "{a} {me} {side:?} {class:?}");
+                    }
+                }
+                e.on = Some(On::Activated(LinkWatch {
+                    does: vec![Does::Destroy],
+                    ..Default::default()
+                }));
+                assert_eq!(s.heard(me, u, &e), None);
+            }
+        };
+        check(&d.live, None);
+        d.use_(spell);
+        assert!(d.may_use(replies[(1 - a) as usize]));
+        check(&d.live, Some((a, spell, Class::Spell)));
+        d.use_(trap);
+        assert!(d.may_use(replies[a as usize]));
+        check(&d.live, Some((1 - a, trap, Class::Trap)));
+        d.calm();
+        check(&d.live, None);
+        assert_eq!((d.held(a as usize), d.held((1 - a) as usize)), (2, 1));
+    }
+}
+
+/// Thử cả khi cho qua, khi vô hiệu, và khi đã thêm lệnh đáp lên chuỗi.
+#[test]
+fn only_an_unanswered_summon_has_a_negation_window() {
+    use crate::duel::tests::play::{table, theirs};
+    for mut s in [table(), theirs()] {
+        let a = s.active;
+        let other = 1 - a;
+        let monster = s.hand(a, "V4");
+        let stop = s.set(other, "SOLEMN");
+        let counter = s.set(a, "NOPE");
+        let mut d = s.duel();
+        let check = |s: &State, pending: bool| {
+            let mut e = s.row(stop).fx[0].clone();
+            for (by, how, fits) in [
+                (Side::Theirs, How::Normal, true),
+                (Side::Mine, How::Normal, false),
+                (Side::Theirs, How::Special, false),
+            ] {
+                e.on = Some(On::Summoning(Watch {
+                    by,
+                    how: vec![how],
+                    ..Default::default()
+                }));
+                let want = (pending && fits).then(|| (vec![s.obj(monster)], None));
+                assert_eq!(s.heard(other, stop, &e), want, "{a} {by:?} {how:?}");
+            }
+        };
+        check(&d.live, false);
+        d.go(Act::Summon, monster);
+        assert!(d.may_use(stop));
+        check(&d.live, true);
+        let mut allowed = d.clone();
+        allowed.calm();
+        assert_eq!(allowed.zone(monster), Zone::Monster);
+        check(&allowed.live, false);
+        d.use_(stop);
+        assert!(d.may_use(counter) && d.live.summon.is_some());
+        check(&d.live, false);
+        d.calm();
+        assert_eq!(d.zone(monster), Zone::Grave);
+        check(&d.live, false);
+    }
+}
+
+/// Hai bên có cùng lá. Cuối lượt lần lượt mở quyền cho bên đang đi và
+/// bên kia. Không trộn cửa này với trigger của một sự kiện hoặc chuỗi.
+#[test]
+fn phase_choices_follow_seat_window_and_spent_marker() {
+    use crate::duel::tests::play::{table, theirs};
+    for mut s in [table(), theirs()] {
+        let a = s.active;
+        let units = [0, 1].map(|me| s.unit(me, "XENDMAY"));
+        let draw = s.hand(a, "DRAW2");
+        s.set(1 - a, "TD1");
+        for (stage, win, allowed) in [
+            (Stage::Main1, Win::Open, None),
+            (Stage::End, Win::Open, Some(a)),
+            (Stage::End, Win::Fast(a), None),
+            (Stage::End, Win::Closing, Some(1 - a)),
+        ] {
+            s.stage = stage;
+            s.win = win;
+            for (me, u) in [0, 1].into_iter().zip(units) {
+                assert_eq!(s.heard(me, u, &s.row(u).fx[0]), None);
+                assert_eq!(
+                    s.can(me, u, 0, None),
+                    allowed == Some(me),
+                    "{a} {me} {win:?}"
+                );
+                s.phased.push((s.obj(u), 0));
+                assert!(!s.can(me, u, 0, None));
+                s.phased.clear();
+            }
+        }
+        let mut d = s.at(Stage::Main1).duel();
+        d.use_(draw);
+        assert!(!d.live.chain.is_empty());
+        d.live.stage = Stage::End;
+        d.live.win = Win::Open;
+        assert!(!d.live.can(a, units[a as usize], 0, None));
+    }
 }

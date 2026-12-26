@@ -4,13 +4,15 @@
 
 Mỗi cặp là bên đang lượt / bên kia. Số là hạt nhỏ nhất tái hiện trong kho thật, kể cả số 0. K là phép thử riêng về cách nhận và truyền sự kiện, chưa chứng minh có thể đi tới đó trong ván. Mọi ô có số cũng chạy phép thử riêng. [Cách đọc và tái hiện](C2-SOAT-CHEO.md).
 
+Trong 2411 ô thử riêng ở cả hai ghế, 782 ô có ít nhất một điều kiện được `hears` nhận. 1629 ô còn lại chỉ kiểm từ chối ở hàm này. Mọi ô đã thử đều kiểm thông tin hiển thị của hai bên.
+
 Chặng lấy khi ghi sự kiện. Vùng và bên lấy theo vị trí lá ngay sau sự kiện. Với Lp, bên là người đổi điểm, vùng là chỗ lá gây ra. Shuffled dùng chủ bộ bài. Enter dùng người đang lượt. Dấu ∅ là sự kiện không kèm lá, khác với Void.
 
 | Mã | Vì sao không xảy ra trong lõi này |
 | --- | --- |
 | C | Enter và Shuffled không mang lá. |
 | N | Nơi phát cần có lá. Mọi lần đổi LP đang dùng đều có nguồn. |
-| M | Chỉ xảy ra với quái ở vùng quái. |
+| M | Với kho hiện tại, chỉ xảy ra với quái ở vùng quái. |
 | S | Úp bài xuống sân cần vùng quái, phép bẫy hoặc sân. |
 | L | Người đang lượt đổi chặng, úp bài và tấn công. Chỉ quái bên kia là đích của đòn. |
 | P | Lệnh úp bài chỉ có ở Main1 và Main2. |

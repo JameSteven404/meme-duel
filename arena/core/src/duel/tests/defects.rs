@@ -538,7 +538,7 @@ fn use_second_effect(d: &mut Duel, u: Uid) {
 }
 
 /// ST-13, ST-16. Dù dùng khi lật hay từ sân đã ngửa, bẫy duy trì bị
-/// phá trước khi giải không phá lại và không rút ở vế độc lập.
+/// phá trước khi giải không phá lại và không rút ở vế phụ thuộc.
 #[test]
 fn lasting_needs_its_source_even_when_already_face_up() {
     for me in [0, 1] {

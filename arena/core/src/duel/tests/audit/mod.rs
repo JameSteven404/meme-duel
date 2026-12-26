@@ -1,6 +1,7 @@
 //! Soát bằng kho thật. Chạy lại đúng một ván bằng MEME_AUDIT_SEED, không cần ghi băng cá nhân.
 mod choices;
 mod draw;
+mod groups;
 mod material;
 mod matrix;
 mod pressure;
