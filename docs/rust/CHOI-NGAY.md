@@ -66,9 +66,9 @@ Từ sảnh, bạn cũng có thể chọn **Xem triệu hồi → Khẩu chiến
 Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy, bạn cũng có thể vào **Tạm dừng → Cài đặt**.
 
 - Trong **Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Hàng **Giới hạn giờ với máy** tắt hoặc bật đồng hồ khi đấu với máy. Bạn cũng có thể bật **Gợi ý trên bàn**, chỉnh **Rung bàn** hoặc chọn **Chuyển động → Giảm** để tắt rung và rút gọn hoạt ảnh.
-- Vào **Linh thú** để đổi bạn đồng hành: bốn bạn ở **Ban đầu**, và Turbo, Lân, Mực, Luna ở **Bốn bạn khác**. Bấm **CHỌN** kèm tên để dùng. Trong **Xem gần**, kéo để xoay, bấm **Góc trên sân** để nhìn từ cao và **Thử bệ** để xem bệ phản ứng.
-- Mọi trận dùng chung **Sân meme**. Các sân, bệ và kiểu mộ khác đang cất đi, sẽ trở lại khi bộ mặc định hoàn chỉnh. Hồ sơ cũ đã chọn sân khác vẫn mở được và hiện Sân meme.
-- Mộ là con Popcat: lá xuống mộ thì mèo há miệng nuốt từng lá rồi ngậm lại, rê chuột vào mèo để thấy lá trên cùng, bấm vào mèo để mở danh sách.
+- Từ sảnh, vào **Linh thú** để xem bạn đồng hành. Mở **Bộ chủ đề** để xem trang trí của bộ bài đang chọn và số Cá khô còn lại.
+- Chọn **Dùng trọn bộ** để phối cùng chủ đề. Muốn đổi một chi tiết, chọn sân, bọc bài, linh thú, bệ, mộ, khu loại hoặc ảnh sảnh rồi bấm **Dùng riêng món**. Thắng máy để kiếm Cá khô. Với món cần mở, đọc yêu cầu thắng tập hoặc kiểm tra phí rồi xác nhận **Mở và dùng**. Chỉ tính phí những món còn thiếu.
+- Khi dùng mộ Popcat, rê chuột vào mèo để xem lá trên cùng. Bấm vào mèo để mở danh sách. Nếu game báo đang chờ ghi thưởng, hãy về sảnh và kiểm tra lại số Cá khô trước khi đổi phiên bản.
 - Trên sân, bạn có thể bấm vào linh thú. Nếu bảng thông tin che mất một góc, bấm nút **Tạm dừng** ở góc trên bên trái rồi chọn **Góc toàn sân**. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
 - **Âm thanh** có thanh riêng cho âm lượng tổng, nhạc và hiệu ứng. Bấm **Lật bài** để nghe thử.
 - **Hiển thị** cho phép chỉnh kích thước cửa sổ, chất lượng đồ họa và giới hạn FPS. Nhấn **F11** để đổi chế độ toàn màn hình.
@@ -90,7 +90,7 @@ Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy,
 
 1. Hai máy Windows giải nén cùng bản, dùng chung mạng riêng. Mỗi người vào **Linh thú** để chọn bạn đồng hành, sau đó vào **Đấu với bạn** chọn bộ. So tám ký tự sau chữ **BẢN** trên hai máy. Để xem đủ ảnh, cả hai cùng dùng nhóm 4 bộ.
 2. Chủ phòng chọn **Tạo phòng**, chọn đúng Wi-Fi hoặc Ethernet rồi bấm **Tạo phòng LAN**. Sao chép lời mời và gửi riêng cho bạn.
-3. Khách chọn **Vào phòng**, dán nguyên dòng bằng **Ctrl+V**. Giữ máy chủ mở suốt ván. Nếu muốn đối chiếu sau khi nối lại, chờ bàn cập nhật rồi cùng mở **Phòng LAN**, so số ván, nước và mã bàn. Nếu mất kết nối, xem mục **Đấu LAN trên hai máy** trong **Choi-ngay.html**. Không cần mở cổng ra Internet.
+3. Khách chọn **Vào phòng**, dán nguyên dòng bằng **Ctrl+V**. Mỗi ván đều tung xu. Người thắng chọn đi trước hoặc đi sau. Giữ cả hai game mở tới khi cả hai bên thấy kết quả. Sau khi nối lại, chờ bàn cập nhật rồi cùng mở **Phòng LAN** để đối chiếu **Ván**, **Lượt** và **Mã bàn**. Nếu mất kết nối, xem mục **Đấu LAN trên hai máy** trong **Choi-ngay.html**. Không cần mở cổng ra Internet.
 
 ## Tra cứu và gửi tư liệu
 

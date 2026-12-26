@@ -181,7 +181,10 @@ try{
                     assert.ok(await details.locator('ol').isVisible());
                 }
                 const expanded=await lan.innerText();
-                for(const term of ['Hủy chờ','tường lửa','Xin thua','Tái đấu','Che địa chỉ'])assert.ok(expanded.includes(term),term);
+                for(const term of ['Hủy chờ','tường lửa','Xin thua','Tái đấu','Che địa chỉ','tung xu lại','Lượt','Mã bàn'])assert.ok(expanded.includes(term),term);
+                assert.ok(!expanded.includes('B đi trước nếu A đã đi trước'));
+                assert.ok(!expanded.includes('Chọn Bạn để A đi trước'));
+                assert.ok(!await page.getByText('Ôn bằng câu hỏi',{exact:true}).count());
                 await check('lan-'+w);
                 if(screen)await lan.screenshot({path:join(out,'lan-'+w+'.png')});
                 const clip = page.locator('details#x1');

@@ -185,7 +185,7 @@ namespace MemeDuel
             if(pick.Card&&Board.actor==0&&next.kind==ask.kind&&next.id==ask.id&&next.picked==ask.picked+1)taken.Add(pick);
             else taken.Clear();
         }
-        void Suggest()=>ShowSuggestion(NetworkMatch||studying?packet.hint:Engine.Hint());
+        void Suggest()=>ShowSuggestion(NetworkMatch||studying?packet.hint:PracticeHint());
         void ShowSuggestion(int n)
         {
             if((uint)n>=Picks.Length)return;

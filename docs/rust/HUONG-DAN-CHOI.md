@@ -75,11 +75,11 @@ Ví dụ, nếu Hoàng Thượng có 2.600 Gắt thay vì 2.300, hãy tìm dòng
 
 Trong **Cài đặt → Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Bạn cũng có thể giảm chuyển động hoặc tắt riêng rung bàn. Mục **Âm thanh** chỉnh âm lượng tổng, nhạc và hiệu ứng. Mục **Hiển thị** chỉnh độ phân giải cửa sổ, chất lượng đồ họa và giới hạn FPS.
 
-Vào **Linh thú** để đổi bạn đồng hành: bốn bạn ở **Ban đầu**, và Turbo, Lân, Mực, Luna ở **Bốn bạn khác**. Bấm **CHỌN** kèm tên để dùng. Trong **Xem gần**, kéo để xoay, bấm **Góc trên sân** để nhìn từ cao và **Thử bệ** để xem bệ phản ứng.
+Từ sảnh, vào **Linh thú** để xem bạn đồng hành. Mở **Bộ chủ đề** để xem trang trí của bộ bài đang chọn và số Cá khô còn lại.
 
-Mọi trận dùng chung **Sân meme**. Các sân, bệ và kiểu mộ khác đang cất đi, sẽ trở lại khi bộ mặc định hoàn chỉnh. Hồ sơ cũ đã chọn sân khác vẫn mở được và hiện Sân meme.
+Chọn **Dùng trọn bộ** để phối cùng chủ đề. Muốn đổi một chi tiết, chọn sân, bọc bài, linh thú, bệ, mộ, khu loại hoặc ảnh sảnh rồi bấm **Dùng riêng món**. Thắng máy để kiếm Cá khô. Với món cần mở, đọc yêu cầu thắng tập hoặc kiểm tra phí rồi xác nhận **Mở và dùng**. Chỉ tính phí những món còn thiếu.
 
-Mộ là con Popcat: lá xuống mộ thì mèo há miệng nuốt từng lá rồi ngậm lại, rê chuột vào mèo để thấy lá trên cùng, bấm vào mèo để mở danh sách.
+Khi dùng mộ Popcat, rê chuột vào mèo để xem lá trên cùng. Bấm vào mèo để mở danh sách. Nếu game báo đang chờ ghi thưởng, hãy về sảnh và kiểm tra lại số Cá khô trước khi đổi phiên bản.
 
 Trên sân, bạn có thể bấm vào linh thú. Nếu bảng thông tin che mất một góc, bấm nút **Tạm dừng** ở góc trên bên trái rồi chọn **Góc toàn sân**. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
 
