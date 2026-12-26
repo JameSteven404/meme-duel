@@ -25,7 +25,7 @@ namespace MemeDuel
         internal int SampleCard=>sample[sampleAt];
         internal void ReadForTest(int id)=>Select(id,false);
 
-        void CheckMainCapacity()
+        internal void CheckMainCapacity()
         {
             if(draft.main.Length!=40)throw new InvalidOperationException("Expected a 40-card starter");
             for(int size=41;size<=61;size++){
@@ -43,13 +43,17 @@ namespace MemeDuel
             }
         }
 
+        internal void RestoreStarterForAudit()
+        {
+            LoadDeck(saved,true);
+            notice=null;
+        }
+
         // This deliberately invalid shelf never sees the player's slots or Journal.
         internal CollectionRoom TestShelf()
         {
             var room=new CollectionRoom(db,prints,examples,showExample,openSeal){readOnly=true,onShelf=true};
             room.CountArt();
-            room.LoadDeck(draft,true);
-            room.CheckMainCapacity();
             room.LoadDeck(draft,true);
             Deck Copy(string suffix)
             {
@@ -179,6 +183,10 @@ namespace MemeDuel
                 yield return Drawn;
                 Snap("deck-status");
                 yield return Press("Đóng");
+                libraryRoom.CheckMainCapacity();
+                yield return Drawn;
+                Snap("main-60");
+                libraryRoom.RestoreStarterForAudit();
                 int id=db.Id("LK-E5");
                 libraryRoom.ReadForTest(id);
                 yield return ReadCollectionRules(id,new Rect(76,492,280,196),2,"rules-editor");
@@ -252,6 +260,15 @@ namespace MemeDuel
                     continue;
                 }
                 var tape=examples.Example(id,out int step);
+                var stock=db.PlayDeck(db.PlayIndex(tape.decks[0].id));
+                bool extended=tape.decks[0]!=stock;
+                if(extended){
+                    var demo=tape.decks[0];
+                    Verify(c.extra&&demo.extra.Length==stock.extra.Length+1&&
+                        db.Id(demo.extra[demo.extra.Length-1])==id&&
+                        (demo.main.Length==stock.main.Length||demo.main.Length==stock.main.Length+1),
+                        "isolated example deck "+code);
+                }
                 Verify(!string.IsNullOrWhiteSpace(examples.Heading(id)),"example heading "+code);
                 if(c.kind=="monster")monsters++;else if(c.kind=="trap")traps++;else spells++;
                 bool seen=false;
@@ -266,11 +283,12 @@ namespace MemeDuel
                 // Let the real player run at least one full example of every animated
                 // print, plus a normal summon, a spell, a chain and a missing image.
                 bool hero=prints.ClipInstalled(id);
-                if(!hero&&code!="MM-03"&&code!="PN25"&&code!="MM-E3"&&code!="PK14"&&code!="CK-E2"){
+                if(!hero&&!extended&&code!="MM-03"&&code!="PN25"&&code!="MM-E3"&&code!="PK14"&&code!="CK-E2"){
                     if(id%30==0)yield return Drawn;
                     continue;
                 }
                 libraryRoom.InspectExample(id);yield return Drawn;
+                if(extended)Snap("extra-example-"+code);
                 if(code=="MM-E1"||code=="PK14")Snap("card-"+code);
                 yield return Press("Xem trên sân");
                 Verify(page==Place.Arena&&FromAlbum&&Board.rev==step&&clipStart==step,"open example "+code);
@@ -301,7 +319,7 @@ namespace MemeDuel
             Debug.Log("Album • "+heroes+" of "+prints.ClipCount+" moving pictures have an example");
             libraryRoom.ChangeDraftForTest();
             var changed=libraryRoom.Draft;
-            Verify(libraryRoom.HasDraft&&changed!=draft,"edit before watching the six pieces");
+            Verify(libraryRoom.HasDraft&&changed!=draft,"edit before watching the five pieces");
             libraryRoom.InspectExample(db.Id("X1"));yield return Drawn;
             yield return Press("Gốc meme");
             for(int i=1;i<=5;i++){
@@ -315,7 +333,7 @@ namespace MemeDuel
                     Snap("preview-from-X3");
                     yield return Press("Xem Phá Phong Ấn");
                     Verify(page==Place.Arena&&isReview&&fromClipRoom&&clipFromLibrary&&draftDeck,"preserve editor in replay");
-                    Verify(reel.clips[archivePick].key=="seal","real six-piece tape");
+                    Verify(reel.clips[archivePick].key=="seal","real five-piece tape");
                     ExitReview();yield return WaitForOriginalPieces();
                 }
                 if(i%2==0){Back();yield return Drawn;}else yield return Press("Về gốc meme");
@@ -324,7 +342,7 @@ namespace MemeDuel
             }
             yield return Press("Về chi tiết lá");
             Verify(libraryRoom.Showing(db.Id("X1"))&&!libraryRoom.HasSource(db.Id("X6")),"original selection");
-            Debug.Log("Album • six fragments • editor retained");
+            Debug.Log("Album • five fragments • editor retained");
             Verify(checkpoint==File.ReadAllText(file)&&native==Engine.Save(),"examples do not advance live game");
             Debug.Log("Album PASS • "+monsters+" summons • "+spells+" spells • "+traps+" traps • "+steps+" steps • "+missing+" without an example");
         }

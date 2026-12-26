@@ -158,16 +158,21 @@ namespace MemeDuel
             if (index[id] != null) return index[id];
             Entry c = db.cards[id];
             var source = db.Evidence(id);
+            string groups = c.GroupNames, typeLabel = TypeLabel(c);
             return index[id] = names[id] + " " + codes[id] + " " + FoldRule(string.Join(" ",
-                c.original.code, c.former, source.meme, source.alias, c.family_name, c.GroupNames, c.theme, c.role, c.title, c.text, Shown(c.text),
-                Shown(c.title), Shown(c.role), Shown(c.theme), Shown(c.GroupNames), Shown(TypeLabel(c)), c.Kind, c.style, TypeLabel(c), c.tuner ? "tuner" : "", c.scale > 0 ? "pendulum con lắc" : ""));
+                c.original.code, c.former, source.meme, source.alias, c.family_name, groups, c.theme, c.role, c.title, c.text, Shown(c.text),
+                Shown(c.title), Shown(c.role), Shown(c.theme), Shown(groups), Shown(typeLabel), c.Kind, c.style, typeLabel, c.tuner ? "tuner" : "", c.scale > 0 ? "pendulum con lắc" : ""));
         }
 
-        // The rule as the card shows it.
-        static string Shown(string rule)
+        // Reuse Vietnamese display substitutions across cards. Only the bundled
+        // catalogue reaches this cache, never queries or translated user text.
+        readonly Dictionary<string, string> searchLabels = new Dictionary<string, string>(StringComparer.Ordinal);
+        string Shown(string rule)
         {
-            string shown = SummonNames.Apply(0, rule, rule);
-            return shown == rule ? "" : shown;
+            if (string.IsNullOrEmpty(rule)) return "";
+            if (searchLabels.TryGetValue(rule, out string shown)) return shown;
+            shown = SummonNames.Apply(0, rule, rule);
+            return searchLabels[rule] = shown == rule ? "" : shown;
         }
 
         string TranslatedRule(int id)

@@ -15,7 +15,8 @@ namespace MemeDuel
         [Serializable] sealed class Line
         {
             public string code,home,away;
-            public string data,how;
+            public string data,how,support;
+            public bool add_extra;
             public int first,step,seed;
             public int[] picks;
         }
@@ -59,9 +60,24 @@ namespace MemeDuel
         {
             var row=rows[id];
             step=row.step;
+            var home=db.PlayDeck(db.PlayIndex(row.home));
+            if(row.add_extra){
+                // A demonstration may borrow one extra card. Never mutate the
+                // shared preset, the player's draft, or the live match.
+                if(!db.cards[id].extra||home.extra.Length>=15||Array.Exists(home.extra,key=>db.Id(key)==id))
+                    throw new InvalidOperationException("Bộ minh họa không hợp lệ: "+row.code);
+                home=home.Copy();
+                Array.Resize(ref home.extra,home.extra.Length+1);
+                home.extra[home.extra.Length-1]=row.code;
+                if(!string.IsNullOrEmpty(row.support)){
+                    Array.Resize(ref home.main,home.main.Length+1);
+                    home.main[home.main.Length-1]=row.support;
+                }
+                Engine.Validate(home);
+            }
             return new Tape{
                 version=Tape.Current,data=row.data,first=row.first,seed=checked((ulong)row.seed),
-                decks=new[]{db.PlayDeck(db.PlayIndex(row.home)),db.PlayDeck(db.PlayIndex(row.away))},
+                decks=new[]{home,db.PlayDeck(db.PlayIndex(row.away))},
                 picks=row.picks
             };
         }
