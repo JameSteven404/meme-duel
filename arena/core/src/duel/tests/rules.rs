@@ -31,6 +31,7 @@ fn cards() -> &'static Rules {
 {"code":"RFUEL","name":"RFUEL","type":"quick","theme":"T","fx":[{"kind":"activate","cost":[{"send":{"pick":{"of":{"side":"mine","at":["support"],"face":"up","other":true}}}}],"do":[{"gain":100}]}]}
 {"code":"RGIFT","name":"RGIFT","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"ignition","target":[{"of":{"side":"mine","other":true}}],"do":[{"give":{"to":"target","give":[{"atk":500}],"until":"turn_end"}}],"limit":{"copy":1}}]}
 {"code":"RSELF","name":"RSELF","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"ignition","do":[{"give":{"to":"this","give":[{"atk":500}],"until":"turn_end"}}],"limit":{"copy":1}}]}
+{"code":"RVOID","name":"RVOID","type":"counter","theme":"T","fx":[{"kind":"activate","on":{"activated":{"class":["spell"]}},"do":[{"negate":"effect"}]}]}
 "#].join("\n"))
     })
 }
@@ -772,4 +773,18 @@ fn st_8_a_new_field_spell_sends_the_old_one_away_without_destroying_it() {
 fn atk_9_doubling_the_original_reads_the_original_in_force() {
     assert_eq!(after(&["RBASE", "XTWICE"]).0, 2000);
     assert_eq!(after(&["RBASE", "DOUBLE"]).0, 2000);
+}
+/// Theo ocgcore: trang bị chưa gắn được vào quái nào thì xuống Mộ, phép duy trì thì ở lại sân.
+#[test]
+fn neg_3_an_equip_spell_whose_effect_is_negated_goes_to_the_grave() {
+    let mut s = table();
+    let (v, e, n) = (s.unit(0, "V4"), s.hand(0, "EQ"), s.set(1, "RVOID"));
+    let mut d = s.duel();
+    d.use_(e);
+    if d.ask.as_ref().is_some_and(|a| a.ask == Ask::Target) {
+        d.take(v);
+    }
+    d.use_(n).calm();
+    assert_eq!((d.zone(e), d.zone(v)), (Zone::Grave, Zone::Monster));
+    assert_eq!(d.atk(v), 1500);
 }

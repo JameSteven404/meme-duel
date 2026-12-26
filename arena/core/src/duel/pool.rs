@@ -18,7 +18,12 @@ pub struct Pool {
 pub fn pool() -> &'static Pool {
     static POOL: OnceLock<Pool> = OnceLock::new();
     POOL.get_or_init(|| {
-        let rows = include_str!("../../../data/effects.jsonl").lines();
+        let text = include_str!("../../../data/effects.jsonl");
+        // Chỉ bản thử mới đọc kho khác, để đo cân bằng mà không đổi dữ liệu thật.
+        #[cfg(test)]
+        let text =
+            std::env::var("MEME_POOL").map_or(text, |p| std::fs::read_to_string(p).unwrap().leak());
+        let rows = text.lines();
         let rules = Rules::new(
             rows.map(|l| serde_json::from_str::<Row>(l).expect("effects.jsonl"))
                 .collect(),
