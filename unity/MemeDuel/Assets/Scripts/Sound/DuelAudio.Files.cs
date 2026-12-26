@@ -48,6 +48,7 @@ namespace MemeDuel
         // Every take of an approved sound plays in turn.
         string Pick(string kind, int variant)
         {
+            if (kind == "horn" && variant == StrikeSound.Final) return "answer";
             if (kind == "linkup") return "chuoi-" + (Mathf.Clamp(variant, 0, 3) + 1) + "-1";
             if (kind == "slam" && variant >= 1 && variant <= LandingSound.Count) return "land " + variant;
             if (kind == "companion" && variant == 0) return "m-meo-1";
@@ -71,6 +72,7 @@ namespace MemeDuel
                     for (int i = 1; i <= f.takes; i++) yield return f.file + "-" + i;
             for (int i = 1; i <= 4; i++) yield return "chuoi-" + i + "-1";
             yield return "m-meo-1";
+            yield return "answer";
             for (int i = 1; i <= LandingSound.Count; i++) yield return "land " + i;
             for (int v = StrikeSound.Card; v <= StrikeSound.Final; v++)
                 for (int take = 1; take <= StrikeSound.Takes(v); take++) yield return StrikeSound.Key(v, take);
@@ -79,6 +81,7 @@ namespace MemeDuel
 
         static float[] Load(string folder, string name)
         {
+            if (name == "answer") return StrikeSound.Answer(Read(Path.Combine(folder,"m-coi-1.wav")),Rate);
             if (name.StartsWith("strike ", StringComparison.Ordinal))
             {
                 int dash = name.IndexOf('-');

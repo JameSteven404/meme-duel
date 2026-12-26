@@ -185,6 +185,7 @@ namespace MemeDuel
             var b=Board;
             foreach(float dt in new[]{.01667f,.03333f,.057f,.085f,.124f,.17f}){
                 stage.Play(a,b,true,true);
+                Verify(!stage.Announced(b),"old verdict at the start of a new take "+dt);
                 float peak=0;
                 int crosses=0;
                 bool impact=false,warned=false;
@@ -199,7 +200,9 @@ namespace MemeDuel
                     }
                     warned=warning;
                     if(last&&stage.Finale&&stage.OutroTime>2.65f&&stage.OutroTime<3.85f){
-                        Verify(!stage.Announced(b)&&audioBus.ResultBreath>.99f&&stage.TableGone(seat),"pause before the result "+dt);
+                        Verify(!stage.Announced(b),"verdict too soon "+dt);
+                        Verify(audioBus.ResultBreath>.99f,"music not yet lowered "+dt);
+                        Verify(stage.TableGone(seat),"half of the field still visible "+dt+" seat "+seat);
                         quiet=true;
                     }
                     if(!stage.DirectContact)continue;

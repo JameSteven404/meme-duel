@@ -271,7 +271,7 @@ namespace MemeDuel
             stage.PrintsOnly=true; // Never include private local files in a demo export.
             // These takes cut straight to a duel. Let both halves finish loading and
             // the cat's initial greeting settle before starting either recording clock.
-            if(take is "impact" or "festival" or "effects"){
+            if(take is "impact" or "festival" or "effects" or "showcase"){
                 float ready=uiTime;
                 for(int i=0;i<300&&uiTime-ready<.60f;i++){
                     yield return Drawn;
@@ -293,6 +293,7 @@ namespace MemeDuel
             else if(take=="companions")yield return CompanionMovie();
             else if(take=="ornaments")yield return SceneryMovie();
             else if(take=="foils")yield return FoilReel(true);
+            else if(take=="showcase")yield return ShowcaseMovie();
             else if(take=="impact"||take=="festival")yield return ImpactMovie(take=="festival");
             else{
                 if(take=="effects"){

@@ -8,6 +8,7 @@ namespace MemeDuel
         internal readonly bool Last,SplitCard;
         internal bool Full=>WindUp>0;
         internal float Duration=>WindUp+Tail;
+        internal const float HornAt=.30f;
         internal const float Split=1.10f,CollapseAt=1.06f,StillAt=2.48f;
         internal const float VerdictAt=StillAt+1.50f;
         internal float CountAt=>Last?1.10f:1.20f;
