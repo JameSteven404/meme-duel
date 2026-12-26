@@ -84,19 +84,69 @@ fn places_and_materials_are_free() {
     }
     assert!(chosen > 20, "{chosen}");
 }
+fn at(key: &str) -> usize {
+    lessons().iter().position(|l| l.key == key).expect(key)
+}
+/// LP của đối thủ sau một bước, và những con số lời giải của bước đó phải nói ra.
+type Mark = (i32, &'static [&'static str]);
+#[test]
+fn every_hit_leaves_the_lp_its_words_promise() {
+    let marks: [(&str, &[Mark]); 2] = [
+        (
+            "strike",
+            &[
+                (8000, &[]),
+                (6300, &["2.000", "300", "1.700"]),
+                (4750, &["1.550"]),
+            ],
+        ),
+        (
+            "lethal",
+            &[
+                (3400, &["1.700", "1.000", "3.700"]),
+                (1700, &["1.700"]),
+                (700, &["1.000", "700"]),
+                (0, &[]),
+            ],
+        ),
+    ];
+    let book: serde_json::Value = serde_json::from_str(BOOK).unwrap();
+    for (key, steps) in marks {
+        let n = at(key);
+        assert_eq!(lessons()[n].turns.len(), steps.len(), "{key}");
+        let mut l = Lesson::open(n, 0).unwrap();
+        for (k, (lp, said)) in steps.iter().enumerate() {
+            for _ in 0..400 {
+                if l.step() > k {
+                    break;
+                }
+                l.play(l.next().unwrap().0).unwrap();
+            }
+            assert_eq!(l.step(), k + 1, "{key} chưa qua bước {}", k + 1);
+            let now = [l.game.duel.lp(0), l.game.duel.lp(1)];
+            assert_eq!(now, [8000, *lp], "{key} bước {}", k + 1);
+            let why = book["lessons"][n]["turns"][k]["why"].as_str().unwrap();
+            // So cả số, để "1.700" không bị nhận nhầm là "700".
+            let told = |x: &str| {
+                why.split(' ')
+                    .any(|w| w.trim_matches(|c: char| !c.is_ascii_digit()) == x)
+            };
+            for x in *said {
+                assert!(told(x), "{key} bước {} thiếu {x}: {why}", k + 1);
+            }
+        }
+    }
+}
 /// Những con số mà lời dạy nói tới.
 #[test]
 fn lessons_end_where_their_words_say() {
-    let end = |key: &str| {
-        let n = lessons().iter().position(|l| l.key == key).unwrap();
-        walk(n).unwrap().0.game.duel
-    };
+    let end = |key: &str| walk(at(key)).unwrap().0.game.duel;
     let lp = |key: &str| {
         let d = end(key);
         [d.base.p[0].lp, d.base.p[1].lp]
     };
     assert_eq!(lp("first"), [8000, 8000]);
-    assert_eq!(lp("strike"), [8000, 4550]);
+    assert_eq!(lp("strike"), [8000, 4750]);
     assert_eq!(lp("guard"), [8000, 6600]);
     assert_eq!(lp("tribute"), [8000, 7400]);
     assert_eq!(lp("support"), [8500, 7550]);

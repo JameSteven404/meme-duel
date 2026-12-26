@@ -63,7 +63,7 @@
      },
      {
       "field": [
-       "N17@2"
+       "MM-02@2"
       ],
       "hand": [
        "TL-02",
@@ -83,8 +83,8 @@
      ]
     },
     {
-     "goal": "Cho Where Banana đánh NPC.",
-     "why": "2.000 công gặp 100 công. NPC bị phá và đối thủ mất 1.900 LP.",
+     "goal": "Cho Where Banana đánh Mèo Xoay Ú Ì Á.",
+     "why": "2.000 công gặp 300 công. Mèo Xoay Ú Ì Á bị phá và đối thủ mất 1.700 LP.",
      "picks": [
       "attack TG-09"
      ]
@@ -190,7 +190,7 @@
        "MM-15"
       ],
       "field": [
-       "N17@2"
+       "MM-02@2"
       ]
      },
      {
@@ -208,8 +208,8 @@
    },
    "turns": [
     {
-     "goal": "Hiến tế NPC để gọi Sad Pablo Escobar.",
-     "why": "Lá này cấp 5 nên cần một quái nhường chỗ. Đổi NPC 100 công lấy quái 2.100 công.",
+     "goal": "Hiến tế Mèo Xoay Ú Ì Á để gọi Sad Pablo Escobar.",
+     "why": "Lá này cấp 5 nên cần một quái nhường chỗ. Đổi Mèo Xoay Ú Ì Á 300 công lấy quái 2.100 công.",
      "picks": [
       "summon AH-09"
      ]
@@ -821,7 +821,7 @@
      {
       "lp": 3400,
       "field": [
-       "N17@2"
+       "MM-02@2"
       ],
       "hand": [
        "TL-02",
@@ -835,21 +835,21 @@
    "turns": [
     {
      "goal": "Vào pha Giao tranh.",
-     "why": "Where Banana đánh NPC được 1.900. Mèo Cầu Vồng Bánh Quy đánh được hai lần, mỗi lần 1.000. Tổng là 3.900.",
+     "why": "Where Banana đánh Mèo Xoay Ú Ì Á được 1.700. Mèo Cầu Vồng Bánh Quy đánh được hai lần, mỗi lần 1.000. Tổng là 3.700.",
      "picks": [
       "go battle_start"
      ]
     },
     {
-     "goal": "Cho Where Banana hạ NPC.",
-     "why": "Dùng quái mạnh để dọn đường. Đối thủ còn 1.500 LP.",
+     "goal": "Cho Where Banana hạ Mèo Xoay Ú Ì Á.",
+     "why": "Dùng quái mạnh để dọn đường. Đối thủ còn 1.700 LP.",
      "picks": [
       "attack TG-09"
      ]
     },
     {
      "goal": "Cho Mèo Cầu Vồng Bánh Quy đánh thẳng.",
-     "why": "Đòn thứ nhất lấy 1.000 LP. Còn 500.",
+     "why": "Đòn thứ nhất lấy 1.000 LP. Còn 700.",
      "picks": [
       "attack CP17"
      ]

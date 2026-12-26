@@ -85,6 +85,24 @@ test('retired and pending records cannot silently restore a printed asset', () =
   assert.throws(() => check(false,'pending','b'.repeat(64)))
 })
 
+test('every lesson opens with art for its featured card and both sides of the board', () => {
+  const {lessons}=JSON.parse(readFileSync(new URL('../../arena/data/academy.json',import.meta.url),'utf8'))
+  assert.ok(lessons.length)
+  for(const {key,card,board} of lessons){
+    const check=ref=>{
+      const code=ref.split('@')[0]
+      const row=reviews[code]
+      assert.ok(row?.sha256 && row.status!=='held' && row.art!=='pending', key+' / '+code+' cần ảnh')
+    }
+    check(card)
+    for(const seat of board.seats){
+      for(const area of ['hand','field','back','grave','deck','extra']){
+        for(const ref of seat[area]??[])check(ref)
+      }
+    }
+  }
+})
+
 test('private and unconfirmed pictures cannot enter the four complete lists', () => {
   const sets = JSON.parse(readFileSync(new URL('../../arena/data/curated.json',import.meta.url),'utf8'))
   assert.equal(sets.length,4)
