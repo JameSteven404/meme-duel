@@ -74,7 +74,15 @@ namespace MemeDuel
                             var largest=ChainStack(StackLinks);
                             Verify(list==ChainStack(Board.chain.Length)&&!list.Overlaps(StudyArea)&&
                                 !largest.Overlaps(StudyArea)&&!largest.Overlaps(ToastArea)&&
-                                !largest.Overlaps(ClockArea(1)),l.key+": replies leave the instructions and controls clear");
+                                !largest.Overlaps(ClockArea(1))&&!largest.Overlaps(ClockArea(0))&&
+                                !largest.Overlaps(ReaderFrame)&&!largest.Overlaps(RefusalArea),
+                                l.key+": replies leave the instructions and controls clear");
+                            for(int seat=0;seat<2;seat++){
+                                var pet=stage.DefendedUI(seat);
+                                Verify(!largest.Overlaps(new Rect(pet.x-45,pet.y-80,90,140))&&
+                                    (seat==0||!largest.Overlaps(StrikeWords(pet))),
+                                    l.key+": pending replies stay clear of companion "+seat);
+                            }
                             chainSteps++;
                             if(l.key=="chain"&&shown==1){
                                 int before=Board.rev;

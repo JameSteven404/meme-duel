@@ -19,14 +19,14 @@ namespace MemeDuel
             chainPage=(Board.chain.Length-1)/LinksPerPage;Pop(Overlay.Chain);
         }
         const int StackLinks=5;
-        // A learner needs both the next move and the pending replies. Keep
-        // the list above the notice, below the rival clock. The sheet has all links.
+        // In lessons the whole right column belongs to the rival, notices and
+        // instructions. Use the space below the player's companion and reader.
         int VisibleLinks=>studying?4:StackLinks;
+        float LinkPitch=>studying?38:54;
         Rect ChainStack(int count)
         {
-            float height=34+54*Mathf.Min(count,VisibleLinks);
-            float bottom=studying?ToastArea.yMin-8:744;
-            return R(1384,bottom-height,208,height);
+            float height=34+LinkPitch*Mathf.Min(count,VisibleLinks);
+            return studying?R(ReaderFrame.x,744-height,ReaderFrame.width,height):R(1384,744-height,208,height);
         }
         // The open chain stands beside the table, link 1 on top, while someone thinks about a reply.
         void ChainCounter()
@@ -37,13 +37,14 @@ namespace MemeDuel
             Text(R(area.x+10,area.y+1,area.width-20,32),DuelLanguage.Exact("Xem chuỗi")+(first>0?"  +"+first:""),16,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,11,true);
             for(int i=first;i<n;i++){
                 var link=Board.chain[i];
-                float y=area.y+34+54*(i-first);
+                float y=area.y+34+LinkPitch*(i-first),h=LinkPitch-3;
                 bool last=i==n-1;
-                Box(R(area.x+3,y,area.width-6,51),last?C(0x1b2853):Card,4);
-                Box(R(area.x+3,y,4,51),OwnerInk(link.side));
-                Mid(R(area.x+9,y,26,51),(i+1).ToString(),20,OwnerText(link.side),Face.Number,13);
-                prints.DrawFace(R(area.x+37,y+3,30.8f,45),link.id,3);
-                SummaryText(R(area.x+75,y+2,area.width-82,47),db.Name(link.id),16,Ivory,Face.Bold,12);
+                Box(R(area.x+3,y,area.width-6,h),last?C(0x1b2853):Card,4);
+                Box(R(area.x+3,y,4,h),OwnerInk(link.side));
+                Mid(R(area.x+9,y,26,h),(i+1).ToString(),20,OwnerText(link.side),Face.Number,13);
+                float art=h-6,left=studying?64:75;
+                prints.DrawFace(R(area.x+37,y+3,art*(30.8f/45),art),link.id,3);
+                SummaryText(R(area.x+left,y+2,area.width-left-7,h-4),db.Name(link.id),16,Ivory,Face.Bold,12);
             }
             if(Hit(area,"Xem chuỗi"))OpenChain();
         }

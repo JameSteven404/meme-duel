@@ -150,7 +150,7 @@ namespace MemeDuel
             return AskSheet(tray);
         }
         // On the free ground under the own companion, so it hides neither a candidate nor the companion.
-        static readonly Rect RefusalArea=R(16,616,236,72);
+        Rect RefusalArea=>studying&&ChainOpen?ToastArea:R(16,616,236,72);
         (Board board,Zone zone,int index) refused;
         float refusedUntil;
         const string Refused="Lá này chưa dùng được lúc này.";
@@ -158,6 +158,9 @@ namespace MemeDuel
         {
             if(!hasChoice)refused=default;
             if(!canPlay||!hasChoice||isHint||selectedSide!=0||HasCommands||selectedZone==Zone.None)return;
+            // With replies open, RecentEvent is hidden. A notice already in
+            // that space keeps priority over the card selection explanation.
+            if(studying&&ChainOpen&&HasToast)return;
             var at=(Board,selectedZone,selectedIndex);
             if(refused!=at){refused=at;refusedUntil=uiTime+4;}
             if(uiTime>refusedUntil&&!profile.coach)return;
