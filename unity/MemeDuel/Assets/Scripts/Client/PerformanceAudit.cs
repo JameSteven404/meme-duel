@@ -58,6 +58,13 @@ namespace MemeDuel
                 Verify(request==KeyCode.None&&libraryRoom.EditingSearch&&inputMs>=0,"Ctrl+F enters the gallery search");
                 Debug.Log(FormattableString.Invariant($"Gallery first focus • {focusMs:0.00} ms in {focusFrames} frame(s) • input {inputMs:0.00} ms"));
                 Snap("find-focus");
+                libraryRoom.TypeInField(false,'デ',false);
+                yield return Drawn;
+                Verify(libraryRoom.HasInput(false,"デ"),"first kana in empty search");
+                yield return Drawn;
+                libraryRoom.TypeInField(false,'\0',true);
+                yield return Drawn;
+                Verify(libraryRoom.HasInput(false,""),"delete back to empty search");
                 Back();yield return Drawn;
                 Verify(page==Place.Library&&!libraryRoom.EditingSearch,"first Escape leaves the field");
                 Snap("find-available");
@@ -79,6 +86,33 @@ namespace MemeDuel
                 libraryRoom.CheckFirstShelf();
                 Back();yield return Drawn;
                 Verify(page==Place.Home,"next Escape returns home");
+
+                // Exercise the other text stop on a private draft, after the timings.
+                OpenLibrary(true);
+                libraryRoom.FocusDraftName();
+                yield return Drawn;yield return Drawn;
+                foreach(var (key,replace,expected) in new[]{
+                    ('남',true,"남"),('\0',true,""),('考',false,"考"),('Đ',true,"Đ"),
+                    ('a',false,"Đa"),('\u0306',false,"Đa\u0306"),('\u0301',false,"Đa\u0306\u0301"),
+                    ('5',false,"Đa\u0306\u03015")})
+                {
+                    libraryRoom.TypeInField(true,key,replace);
+                    yield return Drawn;
+                    Verify(libraryRoom.HasInput(true,expected),"draft name after U+"+((int)key).ToString("X4"));
+                    yield return Drawn;
+                }
+                string draft=libraryRoom.SampleState;
+                Back();yield return Drawn;
+                Verify(page==Place.Library&&libraryRoom.PreservedDraft(draft,false),"Escape releases the name before asking to leave");
+                Back();yield return Drawn;
+                Verify(libraryRoom.PreservedDraft(draft,true),"next Escape asks before discarding the draft");
+                Back();yield return Drawn;
+                Verify(libraryRoom.PreservedDraft(draft,false),"cancel leaves the draft intact");
+                Back();yield return Drawn;
+                yield return HitPoint(new Vector2(940,544),"discard test draft");
+                Verify(!libraryRoom.HasDraft,"leave only after confirmation");
+                Back();yield return Drawn;
+                Verify(page==Place.Home,"return after editing");
             }
             finally{G.Drawn=monitor;G.Probe=noPointer;G.ProbeClick=false;}
         }
@@ -314,7 +348,7 @@ namespace MemeDuel
             gridProbe=null;
             firstGrid[stampCount++]=new GridStamp("present");
             if(stampCount!=firstGrid.Length)throw new InvalidOperationException("Incomplete gallery drawing trace");
-            if(searchInputStarted||searchFocused||focusSearch)throw new InvalidOperationException("Unrequested gallery input");
+            if(searchInputStarted||focusedInput!=null||focusSearch)throw new InvalidOperationException("Unrequested gallery input");
             var text=new System.Text.StringBuilder("Gallery paint (ms/gc)");
             for(int i=1;i<stampCount;i++)
             {
@@ -326,10 +360,10 @@ namespace MemeDuel
             firstGrid=null;
         }
 
-        internal bool EditingSearch=>searchFocused;
+        internal bool EditingSearch=>focusedInput==SearchField;
         internal void WatchFirstInput(Action<double> measured)
         {
-            if(searchInputStarted||gridProbe!=null||focusSearch||searchFocused)
+            if(searchInputStarted||gridProbe!=null||focusSearch||focusedInput!=null)
                 throw new InvalidOperationException("Expected the first request to edit search");
             // These are virtual GUI coordinates at any window size. The real
             // mouse path must pass the event through, including the first press.
@@ -365,6 +399,72 @@ namespace MemeDuel
                     throw new InvalidOperationException("Entering search must not pin a card");
             }
             finally{Event.current=repaint;}
+        }
+
+        internal bool PreservedDraft(string before,bool confirmation)=>
+            HasDraft&&focusedInput==null&&modal==(confirmation?Window.Confirm:Window.None)&&SampleState==before;
+
+        internal bool HasInput(bool name,string value)=>
+            gridProbe==null&&focusedInput==(name?NameField:SearchField)&&(name?draft.name:query)==value;
+
+        internal void FocusDraftName()
+        {
+            gridProbe=part=>{
+                if(part!="name"||Event.current.type!=EventType.Repaint)return;
+                gridProbe=null;
+                GUI.FocusControl(NameField);
+            };
+        }
+
+        // Send synthetic shortcuts and an IME string to the actual focused control.
+        // Do not dispatch Ctrl+V to the OS or read the player's clipboard.
+        void CheckComposition(string field)
+        {
+            string before=SampleState;
+            var repaint=Event.current;
+            var reader=readComposition;
+            try{
+                readComposition=()=>"かな";
+                if(!Escape()||blur)throw new InvalidOperationException("Escape interrupted IME in "+field);
+                foreach(var (key,mods,blocked) in new[]{
+                    (KeyCode.Return,EventModifiers.None,false),(KeyCode.KeypadEnter,EventModifiers.None,false),
+                    (KeyCode.Escape,EventModifiers.None,false),(KeyCode.Tab,EventModifiers.None,true),
+                    (KeyCode.Tab,EventModifiers.Shift,true),(KeyCode.F,EventModifiers.Control,true),
+                    (KeyCode.V,EventModifiers.Control,false)})
+                {
+                    Event.current=new Event{type=EventType.KeyDown,keyCode=key,modifiers=mods};
+                    Keys();
+                    if((Event.current.type==EventType.Used)!=blocked||focusSearch||focusedInput!=field||
+                       GUI.GetNameOfFocusedControl()!=field||blur||modal!=Window.None)
+                        throw new InvalidOperationException("IME focus changed in "+field+" on "+key);
+                }
+                if(SampleState!=before)throw new InvalidOperationException("IME changed committed text");
+            }
+            finally{readComposition=reader;Event.current=repaint;}
+        }
+
+        // Reuse the real control ID and GUI.TextField at its normal place in
+        // the draw order. Restore the repaint immediately after that call.
+        internal void TypeInField(bool name,char key,bool replace)
+        {
+            string field=name?NameField:SearchField;
+            if(gridProbe!=null||focusedInput!=field)throw new InvalidOperationException("Expected focus in "+field);
+            Event repaint=null;
+            gridProbe=part=>{
+                if(repaint==null){
+                    if(part!=(name?"pager":"details")||Event.current.type!=EventType.Repaint)return;
+                    if(G.Block||name&&!isEditor)throw new InvalidOperationException("Blocked input "+field);
+                    if(replace)((TextEditor)GUIUtility.GetStateObject(typeof(TextEditor),GUIUtility.keyboardControl)).SelectAll();
+                    repaint=Event.current;
+                    Event.current=new Event{type=EventType.KeyDown,character=key,
+                        keyCode=key=='\0'?KeyCode.Backspace:KeyCode.None};
+                }
+                else if(part==(name?"name":"input")){
+                    Event.current=repaint;
+                    gridProbe=null;
+                    CheckComposition(field);
+                }
+            };
         }
 
         internal void SearchOnFirstFrame()
