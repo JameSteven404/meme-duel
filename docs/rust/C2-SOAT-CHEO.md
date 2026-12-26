@@ -1,4 +1,4 @@
-# C2 · Soát chéo lõi luật, 26/12/2026
+# C2 · Soát chéo lõi luật, 26–27/12/2026
 
 **Ưu tiên duyệt cân bằng cho bộ tự ghép khi mở cả kho.** Một bộ Phong Ấn hợp lệ có thể thắng ngay lượt đầu trong 1.922/1.950 lần thử dù đối thủ chọn phản hồi đầu tiên. Với số bản thực nhận từ bốn chương đầu, một bộ khác thắng 11/2.000. Đây là số của từng bộ và cách đi cụ thể, không đại diện cho người chơi nói chung. Chưa đổi lá, danh sách giới hạn hay luật đấu.
 
@@ -73,13 +73,15 @@ Kiểm tám thế LL17 khi đảo ghế và úp hoặc ngửa từng bên, phát
 
 ## 22.815 ván và ma trận sự kiện
 
+Số dưới đây đo lại ở `72f14bc4`, sau sửa ST-13. Ván dùng nước đi ngẫu nhiên và bộ dò theo kịch bản nên không phụ thuộc cách chấm điểm của bot. Kho luật và hạt giữ nguyên để so với các lần trước.
+
 Mẫu 15.210 ván gồm toàn bộ 39 × 39 cặp bộ có thứ tự, đổi người đi trước và lặp năm lần, mỗi tổ hợp có một lần bật cửa hỏi giả. 7.605 ván còn lại ghép ngẫu nhiên từ lá được phép trong kho, mỗi mã tối đa một lần mỗi bộ, 40–60 lá chính và 0–15 lá phụ. Chọn ngẫu nhiên từ các nước hợp lệ, bốc lại một lần nếu lần đầu trúng chuyển chặng hay quay lại.
 
 | Chỉ tiêu | Kết quả |
 | --- | --- |
-| Câu hỏi và lựa chọn | 10.768.248 câu, 37.155.165 lựa chọn |
-| Sự kiện | 19.140.516 |
-| Kết thúc | 15.285 do LP, 7.526 do hết bài, 4 do điều kiện lá |
+| Câu hỏi và lựa chọn | 10.767.113 câu, 37.152.456 lựa chọn |
+| Sự kiện | 19.139.698 |
+| Kết thúc | 15.286 do LP, 7.525 do hết bài, 4 do điều kiện lá |
 | Kết thúc lượt đầu trong mẫu ngẫu nhiên | 0 |
 | Ván dài nhất | 78 lượt ở hạt 11465. Nhiều câu nhất là 3.127 ở hạt 18270 |
 | Chuỗi dài nhất quan sát tại cửa hỏi | 6 mắt xích |
@@ -101,7 +103,7 @@ Mẫu 15.210 ván gồm toàn bộ 39 × 39 cặp bộ có thứ tự, đổi ng
 - Hạt 9216, lượt 3, bước 280 → 342. US7 gặp US-E3. LP từ 8.500/8.000 thành 8.450/8.600. Đòn thứ hai chọn US4.
 - Trên bàn thử riêng, PN20 hồi sinh từng GI23 và OP7. Quái gọi lại lấy chính phép đó từ Mộ. Lặp được năm lần rồi dừng vì kín ô quái chính dù trong Mộ còn mục tiêu thứ sáu. [T141](../../arena/core/src/duel/tests/triggers.rs) vẫn thử ngắt vòng vô hạn bằng lá giả.
 
-Trong 609.892 lượt trọn, loại lượt cuối mỗi ván, 1.095 lượt không có nước chủ động ngoài qua chặng, bỏ qua hoặc thao tác bắt buộc. Dài nhất bảy lượt liên tiếp của cùng một ghế, ví dụ hạt 19434. Trong 31 lượt như vậy có lệnh cấm, bỏ lệnh cấm trên bản sao tại các cửa đã hỏi không mở lại kích hoạt nào. Đây là đối chứng cục bộ, không tái dựng những cửa đã bị lược tự động.
+Trong 609.875 lượt trọn, loại lượt cuối mỗi ván, 1.095 lượt không có nước chủ động ngoài qua chặng, bỏ qua hoặc thao tác bắt buộc. Dài nhất bảy lượt liên tiếp của cùng một ghế, ví dụ hạt 19434. Trong 31 lượt như vậy có lệnh cấm, bỏ lệnh cấm trên bản sao tại các cửa đã hỏi không mở lại kích hoạt nào. Đây là đối chứng cục bộ, không tái dựng những cửa đã bị lược tự động.
 
 Quét các nhánh hiệu ứng của 885 dòng được 16 lệnh `Lock`, đều giới hạn bẫy đối phương trong vùng phép bẫy tới hết lượt. Với DD28, PN6 có thể đáp trước khi lệnh cấm giải, bị chặn sau đó rồi dùng lại ở lượt sau. Chưa thấy khóa tuyệt đối hay vòng sinh tài nguyên vô hạn. Phép dò có thể bỏ sót vòng đổi vị trí, thay tên lá hoặc đi qua nhiều lượt.
 
@@ -117,7 +119,18 @@ $env:MEME_AUDIT_DUELS = '22815'
 $env:MEME_AUDIT_MATRIX = Join-Path $env:TEMP 'C2-MA-TRAN.md'
 cargo test --locked --release -p meme-duel-core --lib duel::tests::audit -- --nocapture
 
-cargo test --locked --release -p meme-duel-core --lib duel::tests::audit::pressure -- --include-ignored --nocapture
+cargo test --locked --release -p meme-duel-core --lib duel::tests::audit::pressure::opening_pressure -- --exact --ignored --nocapture
+```
+
+Bốn phép thử còn lại cần thư mục và tham số do [chương trình đo cân bằng](../../scripts/arena/draw_options.py) tạo ra. Chạy lần lượt trong một phiên PowerShell mới. Mỗi phần ghi vào một thư mục mới, không đụng đến hồ sơ người chơi. Chỉ phần `league` trong bốn phép này dùng bot, nên khi tái hiện cần ghi lại phiên bản bot.
+
+```powershell
+$ketQua = Join-Path $env:TEMP ("meme-c2-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $ketQua | Out-Null
+foreach ($mau in 'burn', 'search', 'league', 'sealed') {
+    python -B -X utf8 scripts/arena/draw_options.py --study $mau --out (Join-Path $ketQua $mau)
+    if ($LASTEXITCODE) { throw "Lỗi khi đo $mau" }
+}
 ```
 
 Để rút ngắn phép dò mở đầu, đặt `MEME_AUDIT_OPENINGS` thành số hạt cho mỗi bộ và mỗi cách đáp. Để xem từng lựa chọn của một ván trong ma trận, dùng đoạn sau. Hạt đơn có ưu tiên cao hơn tổng số ván và không ghi đè ma trận.
@@ -128,6 +141,6 @@ $env:MEME_AUDIT_TRACE = '1'
 cargo test --locked --release -p meme-duel-core --lib duel::tests::audit::audit_duels -- --exact --nocapture
 ```
 
-Ba lần đo cùng 22.815 hạt (trước sửa, sau SUM-25 và sau WIN-6) cho bảng trùng từng byte. Lần thứ tư sau sửa mất mục tiêu vẫn có 574 ô với số hạt cụ thể. Hai ô ở Standby thay đổi hạt nhỏ nhất. Lp ở ô quái của bên kia đổi từ 6046 sang 8146. Resolved trong Mộ bên đang lượt đổi từ 687 sang 1424. Số ván kết thúc do LP tăng ròng một, số ván hết bài giảm ròng một. Đã chạy lại 15.800 lần thử mở đầu, thống kê thắng không đổi. Các lần chạy lại không làm tăng mẫu số.
+Ba lần đo cùng 22.815 hạt (trước sửa, sau SUM-25 và sau WIN-6) cho bảng trùng từng byte. Lần thứ tư sau sửa mất mục tiêu vẫn có 574 ô với số hạt cụ thể. Hai ô ở Standby thay đổi hạt nhỏ nhất. Lp ở ô quái của bên kia đổi từ 6046 sang 8146. Resolved trong Mộ bên đang lượt đổi từ 687 sang 1424. Số ván kết thúc do LP tăng ròng một, số ván hết bài giảm ròng một. Đã chạy lại 15.800 lần thử mở đầu, thống kê thắng không đổi. Sau ST-13, 574 ô vẫn giữ nguyên hạt của lần ngay trước và đã chạy riêng lại 232/232 hạt. So với kết quả ghi sau sửa mất mục tiêu, có thêm một ván kết thúc do LP, bớt một ván hết bài. Các lần chạy lại không làm tăng mẫu số.
 
-Phạm vi kiểm là lõi Rust và yêu cầu kiểm bộ qua cầu nối. Không dùng Player, đối thủ do bot điều khiển hay đường truyền LAN để lấy các số trên.
+Phạm vi kiểm là lõi Rust và yêu cầu kiểm bộ qua cầu nối. Các số trong bảng ma trận và thử thắng lượt đầu không dựa vào Player, đối thủ do bot điều khiển hay đường truyền LAN.
