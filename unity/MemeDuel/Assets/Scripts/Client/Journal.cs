@@ -96,8 +96,15 @@ namespace MemeDuel
         {
             var bytes=Utf8.GetBytes(data is string s?s:JsonUtility.ToJson(data));
             if(bytes.Length>Limit)throw new InvalidDataException("Bản lưu vượt 4 MB.");
-            Directory.CreateDirectory(Root);
             return bytes;
+        }
+
+        // Even an existing folder may block on storage. Use the captured
+        // destination on the writer, never the current profile or Unity API.
+        static void WriteSnapshot(string path,byte[] bytes,string backup,string receipt)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            Write(path,bytes,backup,receipt);
         }
 
         // Serialize the exact revision on Unity's thread. The worker owns
@@ -108,7 +115,7 @@ namespace MemeDuel
             var path=PathOf(file);
             if(Keep(path))throw new InvalidOperationException("Cần giữ lại bản lỗi trước khi lưu ván.");
             var bytes=Snapshot(data);
-            return Task.Run(()=>Write(path,bytes,path+".bak",receipt));
+            return Task.Run(()=>WriteSnapshot(path,bytes,path+".bak",receipt));
         }
 
         public static void Store(string file,object data,string receipt=null,bool preservePrevious=false)
@@ -117,7 +124,7 @@ namespace MemeDuel
             var path=PathOf(file);
             bool keep=preservePrevious||Keep(path);
             string backup=path+(keep?".old-"+DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fffffff")+".json":".bak");
-            Write(path,bytes,backup,receipt);
+            WriteSnapshot(path,bytes,backup,receipt);
             if(keep){
                 preserve.Remove(path);fallback.Remove(path);
                 Warning="Đã lưu "+SaveLabel(file)+" và giữ bản cũ trong thư mục dữ liệu của game.";
