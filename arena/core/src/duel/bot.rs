@@ -1,10 +1,12 @@
 //! Ba đối thủ dùng chung thang điểm cho các hiệu ứng và chỉ nhận những nước đi hợp lệ.
 //! Chấm lá kín theo giá trị chung. Khi thử trước, bot chỉ đoán từ những lá đã hiện.
+mod seal;
 use super::data::*;
 use super::run::Duel;
 use super::state::*;
 use super::stats::side;
 use super::view::imagine;
+use std::cell::OnceCell;
 
 const WIN: i32 = 1_000_000;
 /// Giá trị của lá chưa biết là gì, trên tay hay úp trên sân.
@@ -25,6 +27,7 @@ fn removes(op: &Op) -> bool {
 struct Mind<'a> {
     s: &'a State,
     me: Seat,
+    seal: OnceCell<Option<u8>>,
 }
 
 // Số nhánh đầu được thử. Mọi nhánh cùng bộ giả và cùng hạn mức, không phụ thuộc đồng hồ máy.
@@ -52,7 +55,7 @@ pub fn choose(d: &Duel, level: u8) -> Option<usize> {
     }
     let s = super::view::observed(&d.live, p);
     let _cold = s.freeze();
-    let m = Mind { s: &s, me: p.seat };
+    let m = Mind::new(&s, p.seat);
     if level == 3 {
         // Tập sự chọn nước có lợi đầu tiên, không tối ưu thứ tự hay dựng chuỗi dài.
         // Vẫn biết kết thúc ván khi có đòn thắng ngay.
@@ -146,11 +149,7 @@ fn rollout(mut base: State, first: usize, me: Seat) -> Option<i32> {
             Err(Halt::Ask(p)) => {
                 left = left.checked_sub(1)?;
                 let _cold = live.freeze();
-                let pick = Mind {
-                    s: &live,
-                    me: p.seat,
-                }
-                .greedy(&p)?;
+                let pick = Mind::new(&live, p.seat).greedy(&p)?;
                 base.answers.push(pick as u16);
             }
             Err(Halt::Over) => return Some(value(&live, me)),
@@ -176,19 +175,30 @@ fn value(s: &State, me: Seat) -> i32 {
     }
     let _cold = s.freeze();
     let side = |seat: Seat| {
-        let m = Mind { s, me: seat };
+        let m = Mind::new(s, seat);
         let units: i32 = s.units(seat).map(|u| m.worth(u)).sum();
         let back = s.everyone().filter(|u| {
             let c = s.c(*u);
             c.ctrl == seat && matches!(c.zone, Zone::Support | Zone::Ground)
         });
         let p = &s.p[seat as usize];
-        units + 850 * back.count() as i32 + 800 * p.hand.len() as i32 + p.lp / 3
+        units
+            + 850 * back.count() as i32
+            + 800 * p.hand.len() as i32
+            + p.lp / 3
+            + if seat == me { m.seal_value() } else { 0 }
     };
     side(me) - side(1 - me)
 }
 
-impl Mind<'_> {
+impl<'a> Mind<'a> {
+    fn new(s: &'a State, me: Seat) -> Self {
+        Self {
+            s,
+            me,
+            seal: OnceCell::new(),
+        }
+    }
     /// Bằng điểm thì lấy lựa chọn đứng trước.
     fn greedy(&self, p: &Prompt) -> Option<usize> {
         playable(p).rev().max_by_key(|i| self.score(p, &p.opts[*i]))
@@ -286,7 +296,7 @@ impl Mind<'_> {
     fn loss(&self, u: Uid) -> i32 {
         match self.s.c(u).zone {
             z if on_field(z) => self.worth(u),
-            Zone::Hand => 200 + self.worth(u) / 3,
+            Zone::Hand => 200 + self.worth(u) / 3 + self.piece_loss(u),
             Zone::Grave => 100,
             Zone::Deck => -150,
             _ => 50,
@@ -420,10 +430,18 @@ impl Mind<'_> {
             | Op::ToDeck(_)
             | Op::Discard(_)
             | Op::Tribute(_) => sign * self.loss(u),
-            Op::ToHand(_) if on_field(c.zone) => {
-                sign * self.loss(u) * 2 / 3 + if own { 200 } else { 0 }
+            Op::ToHand(_) => {
+                if cx.seat == self.me {
+                    if let Some(points) = self.recover(u) {
+                        return points;
+                    }
+                }
+                if on_field(c.zone) {
+                    sign * self.loss(u) * 2 / 3 + if own { 200 } else { 0 }
+                } else {
+                    500 + self.worth(u) / 4
+                }
             }
-            Op::ToHand(_) => 500 + self.worth(u) / 4,
             Op::Summon { .. } if c.zone == Zone::Hand => self.worth(u) / 2,
             Op::Summon { .. } | Op::ToField(_) => self.worth(u),
             Op::Control { .. } => {
@@ -532,10 +550,7 @@ impl Mind<'_> {
         if self.s.c(f.from.uid).ctrl == seat {
             return 0;
         }
-        let foe = Mind {
-            s: self.s,
-            me: 1 - seat,
-        };
+        let foe = Mind::new(self.s, 1 - seat);
         foe.clash(f.from.uid, f.to.map(|o| o.uid)).max(0)
     }
     /// Điều đang bị đe doạ mà `seat` có thể chặn: mắt xích hay lượt gọi của bên kia.
@@ -575,7 +590,7 @@ impl Mind<'_> {
     // ---- điểm của một lựa chọn ----
     fn score(&self, p: &Prompt, o: &Opt) -> i32 {
         match p.ask {
-            Ask::Act => self.idle(o),
+            Ask::Act => self.idle(o) + self.summon_bias(p, o),
             Ask::Respond | Ask::Trigger | Ask::Order => match o.card {
                 Some(u) => {
                     // Chặng này chỉ có một ngưỡng chung; giữ hay dùng theo từng lá làm ở bước 22.
