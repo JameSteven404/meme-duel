@@ -54,7 +54,7 @@ namespace MemeDuel
                 // A different window may have restored a backup that predates
                 // this win. Only the receipts read under the lock are current.
                 book.Win(key,gift);
-                ClearPendingWin(key);
+                ClearPendingWin(key,game);
                 return true;
             }catch(Exception e){
                 // Never turn an album error into a broken primary match save.
