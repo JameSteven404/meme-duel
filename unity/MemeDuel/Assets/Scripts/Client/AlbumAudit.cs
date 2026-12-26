@@ -24,6 +24,16 @@ namespace MemeDuel
 
         internal int SampleCard=>sample[sampleAt];
         internal void ReadForTest(int id)=>Select(id,false);
+        internal void SearchForMovie(string text)
+        {
+            query=text;
+            Filter();
+        }
+        internal bool ValidMovieDeck(int size)
+        {
+            Engine.Validate(draft);
+            return draft.main.Length==size;
+        }
 
         internal void CheckMainCapacity()
         {
@@ -248,7 +258,7 @@ namespace MemeDuel
             yield return SampleTest();
             Verify(libraryRoom.Draft==draft&&checkpoint==File.ReadAllText(file)&&native==Engine.Save(),
                 "test draws do not change deck, save or live game");
-            Verify(examples.Count>db.Playable*9/10,"an example for nearly every playable card "+examples.Count);
+            Verify(examples.Count==db.Playable,"one example for every playable card "+examples.Count+" / "+db.Playable);
             int spells=0,traps=0,monsters=0,heroes=0,missing=0,steps=0;
             for(int id=0;id<db.cards.Length;id++){
                 var c=db.cards[id];

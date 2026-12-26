@@ -37,8 +37,8 @@ namespace MemeDuel
         bool CoinLanded=>toss.side>=0&&(profile.reduced||toss.age>=CoinFlight);
         void OpenToss(Action start,int round=0)
         {
-            // Only its own check looks at the coin. The others start from the first turn they asked for.
-            if(isAudit&&scenario!="toss"&&round==0){start();return;}
+            // A full match recording includes the toss. Other scenarios request a fixed first turn.
+            if(isAudit&&scenario!="toss"&&!filmingMatch&&round==0){start();return;}
             stage.CancelScene();
             for(int i=0;i<3;i++)if(coin[i]==null){
                 var t=coin[i]=new Texture2D(2,2,TextureFormat.RGBA32,i<2){wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};

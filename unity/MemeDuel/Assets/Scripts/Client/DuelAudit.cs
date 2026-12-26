@@ -13,6 +13,7 @@ namespace MemeDuel
         uint? seedForTest;
         IEnumerator HitPoint(Vector2 at,string label)
         {
+            if(filmingMatch){yield return Follow(at,label,10,5);yield break;}
             G.Probe=at;
             G.ProbeClick=true;
             yield return Drawn;

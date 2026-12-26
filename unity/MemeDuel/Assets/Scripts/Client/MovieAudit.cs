@@ -14,7 +14,7 @@ namespace MemeDuel
     internal sealed partial class DuelClient
     {
         const int movieRate=30;
-        bool recording;
+        bool recording,filmingMatch;
         float cursorOpacity;
         int tapFrame=-100;
         Vector2 tip,tapAt;
@@ -102,6 +102,110 @@ namespace MemeDuel
             Verify(!stage.Busy&&Board.rev==endStep&&stage.AtRest,"complete clip "+index);
             yield return Frames(Board.Over?23:8);
         }
+        IEnumerator FullMatchMovie()
+        {
+            // Use the normal lobby and the same legal input path as the player audit.
+            // Only the seed and which legal action to click come from the test.
+            filmingMatch=true;
+            seedForTest=8100;
+            Mark("Sảnh chính");
+            yield return Frames(42);
+            yield return Press("ĐẤU TỰ DO");
+            Verify(page==Place.Setup,"free duel lobby");
+            Mark("Chọn bộ bài");
+            if(!curatedMatch)yield return Press(FullArtLabel);
+            yield return Frames(48);
+            yield return Press("VÀO TRẬN");
+            Verify(page==Place.Toss,"coin before the deal");
+            Mark("Tung đồng xu");
+            yield return Frames(21);
+            yield return Press(CoinSides[0]);
+            for(int i=0;i<150&&!CoinLanded;i++)yield return Drawn;
+            Verify(CoinLanded&&toss.chooser==0,"winning coin toss");
+            yield return Frames(24);
+            yield return Press("ĐI TRƯỚC");
+            yield return TossEnds(0);
+            int turn=0,answers=0;
+            while(!showResult){
+                Verify(frame<18000&&Board.rev<1000,"bounded match recording");
+                if(!Board.Over&&Board.turn!=turn){
+                    turn=Board.turn;
+                    Mark("Lượt "+turn+(Board.active==0?" · Bạn":" · Đối thủ"));
+                }
+                if(!canPlay||moveSave!=null||SkippedReply>=0){yield return Drawn;continue;}
+                yield return Frames(12);
+                if(!canPlay||showResult||SkippedReply>=0)continue;
+                PrepareAsk();
+                int n=Engine.Hint(),rev=Board.rev;
+                Verify(n>=0&&n<Picks.Length,"legal advice at "+rev);
+                var want=Picks[n];
+                yield return PressPick(n,"",false);
+                for(int k=0;k<45&&Board.rev==rev;k++)yield return Drawn;
+                Verify(Board.rev>rev&&LastAnswer(rev) is int got&&(got==n||SamePick(got,want,lastPicks)),
+                    "recorded click at "+rev);
+                answers++;
+            }
+            Verify(Board.Over&&answers>0,"match played to completion");
+            Mark("Kết quả");
+            yield return Frames(90);
+            Debug.Log("Full match PASS • "+turn+" turns • "+answers+" decisions • "+Board.reason);
+            filmingMatch=false;
+        }
+
+        IEnumerator FilmSearch(string code)
+        {
+            // Simulate entering a query through the catalogue's usual filter.
+            for(int i=0;i<=code.Length;i++){
+                libraryRoom.SearchForMovie(code.Substring(0,i));
+                yield return Frames(5);
+            }
+            yield return Frames(22);
+            Verify(controls.Exists(c=>c.label==code),"search result "+code);
+        }
+
+        IEnumerator AlbumMovie()
+        {
+            Mark("Mở kho bài");
+            yield return Frames(32);
+            yield return Demonstrate("Kho bài");
+            Verify(page==Place.Library&&examples.Count==db.Playable,"complete album in Windows player");
+            yield return Frames(40);
+            Mark("Tìm Lật Kèo Vương");
+            yield return FilmSearch("LK-E4");
+            yield return Demonstrate("Phóng to");
+            int id=db.Id("LK-E4");
+            Verify(libraryRoom.Showing(id),"selected fusion card");
+            yield return Frames(58);
+            Mark("Xem ví dụ trên sân");
+            yield return Demonstrate("Xem trên sân");
+            Verify(FromAlbum&&exampleId==id,"open extra-deck example");
+            for(int k=0;k<1800&&(playingReplay||stage.Busy);k++)yield return Drawn;
+            Verify(!playingReplay&&!stage.Busy&&Board.rev==endStep&&stage.AtRest,"complete example");
+            yield return Frames(38);
+            yield return Demonstrate("Về chi tiết lá");
+            Verify(libraryRoom.Showing(id),"restore selected card");
+            yield return Demonstrate("Về kho bài");
+            Mark("Thêm lá thứ 41 vào bộ chính");
+            yield return Demonstrate("SỬA BỘ");
+            yield return FilmSearch("SV-11");
+            Verify(libraryRoom.ValidMovieDeck(40),"untouched starter");
+            var starter=libraryRoom.Draft;
+            yield return Demonstrate("+ Thêm");
+            Verify(libraryRoom.ValidMovieDeck(41)&&libraryRoom.HasDraft,"41st card in the editor");
+            yield return Frames(48);
+            Mark("Thử tay đầu từ 41 lá");
+            yield return Demonstrate("Rút thử 5 lá");
+            Verify(libraryRoom.ShowingSample(0),"legal draw from the edited deck");
+            yield return Frames(54);
+            yield return Demonstrate("sample/4");
+            yield return Frames(42);
+            yield return Demonstrate("Quay lại");
+            Mark("Hoàn tác về 40 lá");
+            yield return Demonstrate("Hoàn tác");
+            Verify(!libraryRoom.HasDraft&&libraryRoom.Draft==starter&&libraryRoom.ValidMovieDeck(40),"restore starter");
+            yield return Frames(50);
+        }
+
         IEnumerator Movie()
         {
             string take=Option("-duelTake")??"demo";
@@ -111,7 +215,9 @@ namespace MemeDuel
             audioBus.BeginCapture(movieRate);
             stage.PrintsOnly=true; // Never include private local files in a demo export.
             recording=true;
-            if(take=="chain")yield return ChainTest();
+            if(take=="match")yield return FullMatchMovie();
+            else if(take=="album")yield return AlbumMovie();
+            else if(take=="chain")yield return ChainTest();
             else if(take=="controls")yield return InteractionTest();
             else if(take=="companions")yield return CompanionMovie();
             else if(take=="ornaments")yield return SceneryMovie();

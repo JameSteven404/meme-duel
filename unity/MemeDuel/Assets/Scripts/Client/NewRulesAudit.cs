@@ -278,7 +278,8 @@ namespace MemeDuel
                 int at=methods.FindIndex(m=>Picks[m].act==p.act&&Picks[m].effect==p.effect);
                 Verify(at>=0,"a command for "+p.act);
                 if(at/CommandsPerPage*CommandsPerPage!=FirstCommand){SetMethod(at);yield return Drawn;}
-                yield return new WaitForSecondsRealtime(.25f);yield return Drawn;
+                if(filmingMatch)yield return Frames(8);else yield return new WaitForSecondsRealtime(.25f);
+                yield return Drawn;
                 if(photo)Snap("command-"+p.act);
                 yield return Press(PickLabel(methods[at]));
                 yield break;
@@ -286,14 +287,16 @@ namespace MemeDuel
             int face=faces.IndexOf(n);
             if(face>=0){
                 for(int k=0;k<40&&face/7!=reply/7;k++){reply=face;yield return Drawn;}
-                yield return new WaitForSecondsRealtime(.25f);yield return Drawn;
+                if(filmingMatch)yield return Frames(8);else yield return new WaitForSecondsRealtime(.25f);
+                yield return Drawn;
                 yield return Press("pick/"+face);
                 Verify(reply==face,"the pressed face is chosen");
                 yield return Press(ByEffect?"Kích hoạt":"Chọn");
                 yield break;
             }
             if(keys.Contains(n)&&p.act!="attack"){
-                yield return new WaitForSecondsRealtime(.25f);yield return Drawn;
+                if(filmingMatch)yield return Frames(8);else yield return new WaitForSecondsRealtime(.25f);
+                yield return Drawn;
                 yield return Press(word);yield break;
             }
             yield return PointAt(p);
