@@ -48,6 +48,18 @@ Hai lỗi SUM-25 và WIN-6 dưới đây tái hiện trước khi sửa bằng b
 | AH-15 chọn PT1, CP44 trả PT1 về tay, còn AH-01 | Trong bộ còn 20 lá | 19 lá. Nếu thiếu AH-01 thì 20 lá |
 | TG-18 chặn đòn trực tiếp, Q13 lấy CK-02 từ Mộ về tay | Mất 1.700 LP | Giữ đủ 8.000 LP. CK-02 vẫn ở tay |
 
+**ST-13, hiệu ứng dùng từ lá đã ngửa.** [DB 6104](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=6104&keyword=&ope=5&request_locale=ja&tag=-1) và [DB 5385](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=5385&ope=5&request_locale=ja) nêu điều kiện còn trên sân khi giải. [DB 14487](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=14487&keyword=&ope=5&request_locale=ja&tag=-1) phân biệt việc phá nguồn đã ngửa với vô hiệu. Đọc được câu trả lời này trong bản chỉ mục của Konami, trang chi tiết có lúc không còn hiển thị dữ liệu. Lõi cũ chỉ kiểm nguồn khi kích hoạt cả lá. Nay kiểm cả hiệu ứng từ sân của bẫy duy trì, phép liên tục, phép sân và trang bị. Vẫn xét dấu lần hiện diện **sau** khi trả phí. Không mở rộng điều kiện cho hiệu ứng kích từ Mộ.
+
+[Phép thử](../../arena/core/src/duel/tests/defects.rs) dùng hai ghế. Cả hai bên chỉ có một mục tiêu hợp lệ cho mỗi lần dùng LL17. Khi lá đáp phá nguồn trước lúc giải, mắt xích đầu mất tác dụng, không bị ghi thành vô hiệu.
+
+| Thế bài | Trước sửa | Sau sửa |
+| --- | --- | --- |
+| LL17 ngửa chọn phá LL17 đối thủ, bị lá này đáp trả | Hai bên đều mất bẫy và rút một lá | Chỉ bên đáp giữ bẫy và rút một lá |
+| AH-17 ngửa bị LL17 phá | Chủ phép vẫn rút một lá | Không rút |
+| AH-18 ngửa bị LL17 phá | PT1 của đối thủ bị xoay sang thủ | PT1 giữ thế công |
+
+Kiểm tám thế LL17 khi đảo ghế và úp hoặc ngửa từng bên, phát lại đúng góc nhìn mỗi ghế. Tám thế phép gồm hai phép, hai ghế, cho và không cho phá nguồn. Đối chứng thêm hai ghế với phép thường bị phá vẫn rút đủ hai lá. Chỉ sửa cách giải chuỗi, giữ nguyên dữ liệu lá.
+
 **ST-16 và SS-9.** Đã đọc năm mục trước đây chưa tải được trong [sổ soát](SOAT-LOI-LUAT.md). Khi lật bẫy duy trì, một hiệu ứng phù hợp có thể dùng trong cùng một mắt xích. [DB 15435](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15435&request_locale=ja). Quyền lật ngay lượt úp còn cần điều kiện riêng. [DB 14557](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14557&request_locale=ja). Trong chuỗi vừa kích hoạt lá ấy, không thêm mắt xích khác của cùng lá. Lá đã ngửa từ trước có thể có nhiều mắt xích nếu các điều kiện khác cho phép. [DB 15752](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15752&request_locale=ja). Hai ngoại lệ liên quan tới điều kiện đã ngửa sẵn và hiệu ứng chỉ nhận được sau khi giải. [DB 22345](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22345&request_locale=ja) và [DB 8401](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8401&request_locale=ja).
 
 [Phép thử trên lá thật](../../arena/core/src/duel/tests/audit/matrix/contract.rs) lật AH-19 không dùng hiệu ứng khi đối thủ dùng BD10, rồi nối TG-16. AH-19 chưa được đáp thêm dù PN6 còn đáp được. Tới phép tiếp theo ở chuỗi mới thì AH-19 kích hoạt được. [Hai phép thử trong rules.rs](../../arena/core/src/duel/tests/rules.rs) còn kiểm lật kèm hiệu ứng, vô hiệu kích hoạt và lá đã ngửa. `flips` hiện chỉ ghép khi lượt kích hoạt chính để trống, chưa mô phỏng mọi loại văn bản trong hai ngoại lệ.
