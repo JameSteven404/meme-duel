@@ -185,6 +185,7 @@ namespace MemeDuel
         // Only a replay: how many of the events the player has already seen.
         public int told;
         [NonSerialized] public Position view;
+        [NonSerialized] internal bool thought;
     }
     [Serializable] internal class Failure { public string error; }
 #pragma warning restore CS0649
@@ -232,6 +233,10 @@ namespace MemeDuel
             return Run(payload+"}");
         }
         public static Packet Play(int rev,int index) => Run("{\"op\":\"play\",\"rev\":"+rev+",\"index\":"+index+"}");
+        // Acknowledgement only. A move, the resulting state and the visible
+        // events still arrive together through Bot at the original time.
+        internal static void Think(int rev,int level)=>
+            Send("{\"op\":\"think\",\"rev\":"+rev+",\"level\":"+level+"}");
         public static Packet Bot(int rev,int level)=>Bot(rev,level,null);
         internal static Packet Bot(int rev,int level,BotFrameRecorder probe)=>
             Run("{\"op\":\"bot\",\"rev\":"+rev+",\"level\":"+level+"}",probe);
