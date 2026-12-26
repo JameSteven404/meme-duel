@@ -333,7 +333,7 @@ namespace MemeDuel
         // replacing the suspended summon that should resume when options close.
         internal bool PreviewPlaying => preview != null && (capture == null ? preview.isPlaying : capture.Active(preview));
 
-        internal bool Preview(string kind)
+        internal bool Preview(string kind, bool inWardrobe = false)
         {
             if (!isActiveAndEnabled || bus == null || fxGain <= 0f ||
                 kind is not ("flip" or "summon" or "slam" or "directHit")) return false;
@@ -350,6 +350,15 @@ namespace MemeDuel
                 nextPreviewDuck = now + HitDuck + .4f;
             }
             ResolveSound(Files[kind].file + "-1", out var clip, out var pcm);
+            // A number key can beat the tail of the click that opened Settings.
+            // Leave a paused match and its low-time warning entirely alone.
+            StopVoice(button);
+            StopVoice(hover);
+            if (inWardrobe && !paused)
+            {
+                EndProps();
+                StopVoice(companion);
+            }
             PlayVoice(preview, clip, pcm);
             return true;
         }
