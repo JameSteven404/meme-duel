@@ -1,3 +1,4 @@
+mod audit;
 mod battles;
 mod bots;
 mod chains;

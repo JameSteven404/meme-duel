@@ -34,7 +34,7 @@ pub fn luck(r: &mut Rng, p: &Prompt) -> usize {
     }
 }
 /// Mỗi lá ở đúng một chỗ, mỗi ô đúng một lá (bất biến 3).
-fn sound(s: &State, real: usize) {
+pub(super) fn sound(s: &State, real: usize) {
     let mut seen = vec![0; s.cards.len()];
     for (seat, p) in s.p.iter().enumerate() {
         for (z, l) in [

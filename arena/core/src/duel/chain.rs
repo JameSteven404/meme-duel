@@ -132,12 +132,36 @@ fn same_why(via: &[Via], why: Why) -> bool {
             Via::Material => why == Why::Material,
         })
 }
+/// WIN-6, DB 12465. Một phí lấy N lá từ bộ của mình, rồi chỉ rút số cố định.
+/// Không suy rộng cho số lá biến thiên, các bước nối hoặc rút của đối thủ.
+fn deck_reserve(e: &Effect) -> usize {
+    let [Op::Banish(Sel::Pick(p)) | Op::Send(Sel::Pick(p)) | Op::ToHand(Sel::Pick(p))] =
+        e.cost.as_slice()
+    else {
+        return 0;
+    };
+    if e.must || p.up_to || p.by != Side::Mine || p.of.side != Side::Mine || p.of.at != [Zone::Deck]
+    {
+        return 0;
+    }
+    let [Item::Op(Op::Draw(d))] = e.run.as_slice() else {
+        return 0;
+    };
+    match d {
+        Dose::Usual(Num::N(n))
+        | Dose::To {
+            who: Side::Mine,
+            n: Num::N(n),
+        } => usize::from(p.n) + usize::try_from(*n).unwrap_or_default(),
+        _ => 0,
+    }
+}
 /// Lá đã gây ra trigger, và lá ở đầu kia.
 type Cause = (Vec<Obj>, Option<Obj>);
 
 impl State {
     // ---- nghe sự kiện ----
-    fn hears(&self, e: &Effect, u: Uid, ev: &Event) -> bool {
+    pub(super) fn hears(&self, e: &Effect, u: Uid, ev: &Event) -> bool {
         let flip = On::Flipped(Watch {
             this: true,
             ..Watch::default()
@@ -239,7 +263,22 @@ impl State {
                     .and_then(|x| self.c(x).came)
                     .is_some_and(|z| w.from.contains(&z)),
             };
-        who && by && from && same_why(&w.why, why)
+        // SUM-25, DB 13222. Lúc giải phép Dung hợp hay Nghi lễ, nguyên liệu hoặc
+        // vật hiến tế còn là lá xuống Mộ bởi hiệu ứng. Chỉ lần chuyển có chủ
+        // hiệu ứng (actor). Phí và thủ tục gọi không qua chuỗi chưa có actor.
+        let sent = || {
+            w.why.contains(&Via::Effect)
+                && ev.by.is_some()
+                && matches!(
+                    ev.fact,
+                    Fact::Moved {
+                        to: Zone::Grave,
+                        why: Why::Material | Why::Tribute,
+                        ..
+                    }
+                )
+        };
+        who && by && from && (same_why(&w.why, why) || sent())
     }
     /// Loạt vừa rồi kích hoạt những gì, xét khi các lá còn đứng ở chỗ lúc việc xảy ra (TRG-9, TRG-10).
     pub(super) fn collect(&mut self) {
@@ -398,6 +437,14 @@ impl State {
                 && self.can_draw(&e.run, &cx)
     }
     fn payable(&self, cx: &Cx, cost: &[Op]) -> bool {
+        // Chỉ tính trước khi trả phí, không tính lại ở mỗi lần chọn.
+        if !cost.is_empty()
+            && cx
+                .fx
+                .is_some_and(|e| deck_reserve(e) > self.p[cx.seat as usize].deck.len())
+        {
+            return false;
+        }
         let mut gone = vec![];
         for o in cost {
             if matches!(

@@ -1,4 +1,6 @@
 //! Kho lá và bộ dựng sẵn của luật mới, đọc một lần từ `arena/data`.
+mod meme;
+
 use super::check::legal_deck;
 use super::data::Row;
 use super::run::{digest, Duel, Tape};
@@ -31,35 +33,14 @@ pub fn pool() -> &'static Pool {
     })
 }
 impl Pool {
-    /// Bộ do người chơi xếp: ghi bằng mã bền hoặc mã lá đều được, trả về bộ ghi bằng mã lá.
+    /// Bộ người chơi tự xếp. Không dùng tiêu chí biên tập bộ mẫu của [`crate::Catalog::validate`].
+    /// Chuyển mã, kiểm luật chung, rồi đối chiếu danh sách giới hạn của danh mục.
     pub fn deck(&self, d: &Deck) -> Result<Deck, String> {
         let book = crate::catalog();
-        let code = |id: &String| {
-            let old = book.id(id).or_else(|| book.code(id)).map(crate::card);
-            if let Some(c) = old.filter(|c| c.held) {
-                let wait = "đang chờ xác nhận meme. Hãy đổi lá này.";
-                return Err(format!("{} {wait}", c.code));
-            }
-            let code = old.map_or(id, |c| &c.code);
-            match self.rules.find(code) {
-                Some(p) => Ok(&self.rules.rows[p as usize]),
-                None => Err(match book.id(id) {
-                    Some(i) => format!("\"{}\" chưa dùng được ở luật mới.", crate::card(i).name),
-                    None => "Bộ bài có lá không tồn tại.".into(),
-                }),
-            }
-        };
-        let rows = |ids: &[String]| ids.iter().map(code).collect::<Result<Vec<_>, String>>();
-        let (main, extra) = (rows(&d.main)?, rows(&d.extra)?);
+        let main = meme::rows(book, &self.rules, &d.main)?;
+        let extra = meme::rows(book, &self.rules, &d.extra)?;
         legal_deck(&main, &extra)?;
-        // Số bản riêng của từng lá (SET-3).
-        for r in main.iter().chain(&extra) {
-            let n = main.iter().chain(&extra).filter(|x| x.name == r.name);
-            let limit = book.code(&r.code).map_or(3, |i| crate::card(i).limit);
-            if n.count() > limit {
-                return Err(format!("\"{}\" chỉ dùng tối đa {limit} bản.", r.name));
-            }
-        }
+        meme::limits(book, &main, &extra)?;
         let codes = |v: Vec<&Row>| v.into_iter().map(|r| r.code.clone()).collect();
         Ok(Deck {
             id: d.id.clone(),
