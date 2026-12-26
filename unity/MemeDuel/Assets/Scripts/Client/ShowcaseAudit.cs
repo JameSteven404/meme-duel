@@ -8,18 +8,29 @@ namespace MemeDuel
     internal sealed partial class DuelClient
     {
         // Ready decks only. The step is immediately BEFORE the material payment, if any.
-        static readonly (string home,string away,uint seed,int first,int step,int rev,string code,int slot,string paid,string data)[] showcaseShots={
-            ("verified-ai-hoi","verified-phong-an",9209u,0,29,30,"AH-10",2,"","077237222e477d5f"),
-            ("verified-dau-do","verified-meo",9210u,0,66,67,"CK-08",1,"","796fba78138e5cc5"),
-            ("ca-khia","verified-dau-do",16753u,1,29,31,"CK-09",0,"AH-07","f263ecb26f4431be"),
-            ("verified-meo","verified-dau-do",9484u,0,57,58,"MM-09",0,"","796fba78138e5cc5"),
-            ("naruto","verified-ai-hoi",9322u,1,63,65,"NR6",2,"Q16,AE-07","71b69f2b5904cd4f"),
-            ("brainrot","verified-dau-do",9224u,0,41,42,"BR-02",2,"","157ea2faa386805f"),
-            ("brainrot","pokemon",9108u,0,7,10,"BR-E4",0,"US5,CE1-BR4,BR-04,BR-03","ef9a2e160439f0eb"),
-            ("pokemon","verified-meo",18781u,0,4,7,"PK5",1,"PK4,PK8","d5944438980ca789"),
-            ("verified-meo","verified-ai-hoi",9400u,0,13,16,"MM-E4",1,"PT4,MM-07","5971f03933ff9a46"),
-            ("sinh-vien","verified-meo",13906u,0,24,27,"CE1-SV-E1",1,"PT8,PT20","b57ec1d0588bbb64"),
-            ("lat-keo","verified-ai-hoi",9893u,0,63,65,"LK-E5",5,"TL-01,LK-E1","9172449f0a84bb8e")
+        static readonly (string home,string away,uint seed,int first,int step,int rev,string code,int slot,string paid,string data,int[] picks)[] showcaseShots={
+            ("verified-ai-hoi","verified-phong-an",9209u,0,29,30,"AH-10",2,"","077237222e477d5f",
+                new[]{0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,8,0,0,3,0,0,0,2,1,0,1,8,0}),
+            ("verified-dau-do","verified-meo",9210u,0,66,67,"CK-08",1,"","796fba78138e5cc5",
+                new[]{1,0,0,0,0,0,0,1,1,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,1,0,1,0,1,6,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,2,0,0,1}),
+            ("ca-khia","verified-dau-do",16753u,1,29,31,"CK-09",0,"AH-07","f263ecb26f4431be",
+                new[]{0,0,0,0,0,0,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,2,0,0,0,0}),
+            ("verified-meo","verified-dau-do",9484u,0,57,58,"MM-09",0,"","796fba78138e5cc5",
+                new[]{0,0,1,0,0,0,0,1,1,0,0,1,3,0,1,0,0,1,1,0,0,0,1,1,0,0,0,1,1,1,1,1,8,0,0,1,0,0,0,0,0,0,0,3,0,1,0,0,0,0,0,2,0,0,0,0,0,0}),
+            ("naruto","verified-ai-hoi",9322u,1,63,65,"NR6",2,"Q16,AE-07","71b69f2b5904cd4f",
+                new[]{4,0,0,1,0,0,0,0,0,2,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,2,0,0,0,0,0,0,0,2,0,2,1,1,0,1,0,0,0,0,0,0,0,0,4,0,1,0,0,2,0,0,1,0,0,3,2,0}),
+            ("brainrot","verified-dau-do",9224u,0,41,42,"BR-02",2,"","157ea2faa386805f",
+                new[]{0,0,0,0,0,0,0,0,0,0,0,0,0,7,0,0,1,0,1,0,1,1,0,1,0,2,1,0,1,1,1,0,1,1,0,0,0,0,3,2,0,0}),
+            ("brainrot","verified-meo",19113u,0,11,14,"BR-E4",0,"BR-09,BR-25,BR-04,BR-10","add2ba2ccdd39845",
+                new[]{7,0,0,0,0,0,0,0,6,1,2,0,0,0}),
+            ("pokemon","verified-meo",18781u,0,4,7,"PK5",1,"PK4,PK8","d5944438980ca789",
+                new[]{1,0,0,0,0,0,0}),
+            ("verified-meo","verified-ai-hoi",9400u,0,13,16,"MM-E4",1,"PT4,MM-07","5971f03933ff9a46",
+                new[]{4,0,1,0,0,0,0,0,0,0,0,4,2,1,0,0}),
+            ("sinh-vien","verified-meo",13906u,0,24,27,"CE1-SV-E1",1,"PT8,PT20","b57ec1d0588bbb64",
+                new[]{1,1,3,0,0,0,1,0,0,0,0,1,1,0,2,0,0,5,0,0,1,0,0,1,0,0,0}),
+            ("lat-keo","verified-ai-hoi",9893u,0,63,65,"LK-E5",5,"TL-01,LK-E1","9172449f0a84bb8e",
+                new[]{0,0,0,0,0,0,0,0,0,3,0,3,0,4,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,1,1,0,0,1,5,0,0,1,1,1,0,0})
         };
 
         Moment ShowcaseShot(int index)
@@ -29,16 +40,17 @@ namespace MemeDuel
             string tag="showcase "+index+" "+shot.code;
             int home=db.PlayIndex(shot.home),away=db.PlayIndex(shot.away);
             Verify(home>=0&&away>=0,tag+" decks");
-            var p=Engine.Start(db,home,away,shot.seed,shot.first,null);
-            for(int n=0;n<shot.rev;n++){
-                Verify(!p.state.Over&&p.state.rev==n,tag+" rev "+n);
-                p=NextOf(p);
-            }
-            var tape=Engine.Recorded();
-            Verify(tape.Length==shot.rev&&tape.data==shot.data&&p.state.rev==shot.rev&&!p.state.Over,tag+" tape");
+            // Replay the recorded legal choices. A later bot may prefer
+            // another opening and must not change a reference shot.
+            var tape=new Tape{
+                version=Tape.Current,data=shot.data,first=shot.first,seed=shot.seed,
+                decks=new[]{db.PlayDeck(home),db.PlayDeck(away)},picks=shot.picks
+            };
+            Verify(tape.Length==shot.rev,tag+" tape");
+            var p=Engine.Review(tape,tape.Length-1,1);
+            Verify(p.state.rev==shot.rev&&!p.state.Over,tag+" arrival");
             int id=db.Id(shot.code);
-            Verify(id>=0&&Array.Exists(p.view.events,e=>e.kind=="summoned"&&e.why==way&&e.id==id),tag+" arrival");
-            var fresh=Told();
+            var fresh=p.view.events[p.told..];
             var arrived=Array.FindAll(fresh,e=>e.kind=="summoned");
             Verify(arrived.Length==1&&arrived[0].why==way&&arrived[0].Where==Zone.Unit&&arrived[0].id==id&&
                 arrived[0].side==0&&arrived[0].slot==shot.slot,tag+" destination");

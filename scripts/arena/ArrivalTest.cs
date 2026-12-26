@@ -141,7 +141,19 @@ public static class ArrivalTest
             var moving=SummonTiming.For(Math.Min(i,6),i==6,true);
             for(int n=0;n<=8;n++){
                 var group=SummonTiming.For(Math.Min(i,6),i==6,false,n);
-                float extra=Math.Min(4,Math.Max(0,n-2))*.1f;
+                float extra=n==0?0:(12+3*Math.Min(5,n-1))/30f;
+                if(n>0){
+                    float scale=cut.Open/1.25f;
+                    float still=(SummonTiming.Rise+(n-1)*SummonTiming.Offset)*scale;
+                    float fold=SummonTiming.Fold(group.Voice==3)*scale+extra;
+                    Near(group.ArtTime(still),cut.ArtTime(still),"last partner arrives at speed");
+                    Near(group.ArtTime(fold),cut.ArtTime(fold-extra),"fold starts at the original pose");
+                    Need(fold-still>=(n==1?.67f:n==2?.75f:.78f),"complete partner row visible");
+                    for(int f=1;f<=170;f++){
+                        float t=f*group.Contact/170;
+                        Need(group.ArtTime(t)>group.ArtTime((f-1)*group.Contact/170),"no frozen frame");
+                    }
+                }
                 Near(group.Contact,cut.Contact+extra,"extra reading frames");
                 Near(group.Open,cut.Open+extra,"only the partner row is extended");
                 Near(group.ArtTime(group.Descent),3.048f,"aligned descent");
