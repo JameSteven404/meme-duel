@@ -132,6 +132,37 @@ fn t140_the_tape_rebuilds_the_duel() {
     }
 }
 #[test]
+fn saving_moves_reuses_only_the_immutable_match_data() {
+    let pair = [pool().decks[0].clone(), pool().decks[1].clone()];
+    let mut game = Match::start(pair.clone(), 161_017, 1, true).unwrap();
+    let start = game.tape();
+    assert_eq!(start, game.duel.tape(&pair, 161_017, 1));
+
+    // Băng để chia lại có thể mang mã cũ, phải lấy mã từ dữ liệu hiện hành.
+    let mut old = start.clone();
+    old.data = "cũ".into();
+    let mut replay = Match::open(old).unwrap();
+    assert_eq!(replay.tape(), start);
+    for _ in 0..6 {
+        game.duel.play(0).unwrap();
+        replay.duel.play(0).unwrap();
+        let current = game.tape();
+        assert_eq!(current, game.duel.tape(&pair, 161_017, 1));
+        assert_eq!(replay.tape(), current);
+    }
+    let mut saved = game.tape();
+    assert_eq!(Match::open(saved.clone()).unwrap().tape(), saved);
+    saved.data.clear();
+    assert!(Match::open(saved).is_err());
+
+    game.duel.expire().unwrap();
+    assert!(game.tape().late);
+    assert_eq!(game.tape(), game.duel.tape(&pair, 161_017, 1));
+    game.duel.base.r = book();
+    assert_eq!(game.tape().data, stamp(book(), &pair));
+}
+
+#[test]
 fn the_stamp_ignores_names_and_other_cards() {
     let mut r = Rng(1);
     let mut two = decks(&mut r);

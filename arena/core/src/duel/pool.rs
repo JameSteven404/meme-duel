@@ -1,7 +1,7 @@
 //! Kho lá và bộ dựng sẵn của luật mới, đọc một lần từ `arena/data`.
 use super::check::legal_deck;
 use super::data::Row;
-use super::run::{digest, Duel, Tape};
+use super::run::{digest, stamp, Duel, Tape};
 use super::state::{Rules, Seat};
 use crate::Deck;
 use std::sync::OnceLock;
@@ -76,6 +76,9 @@ pub struct Match {
     decks: [Deck; 2],
     seed: u64,
     first: Seat,
+    // Hai bộ bài riêng của Match không đổi. Chỉ tính mã hiệu ứng ở lần
+    // ghi đầu, kể cả khi mở từ băng cũ chưa đi nước nào.
+    effects: OnceLock<(&'static Rules, String)>,
 }
 impl Match {
     /// Hai bộ bài phải đúng luật từ trước. `decoy` hỏi cả khi không đáp được, để khoảng dừng không khai lá trên tay.
@@ -88,6 +91,7 @@ impl Match {
             decks,
             seed,
             first,
+            effects: OnceLock::new(),
         })
     }
     pub fn open(tape: Tape) -> Result<Self, String> {
@@ -96,6 +100,7 @@ impl Match {
             decks: tape.decks,
             seed: tape.seed,
             first: tape.first,
+            effects: OnceLock::new(),
         })
     }
     /// Ván trên bàn dựng sẵn. Nó không có bộ bài để chia lại, nên không ghi băng.
@@ -105,9 +110,19 @@ impl Match {
             decks: Default::default(),
             seed: 0,
             first: 0,
+            effects: OnceLock::new(),
         }
     }
     pub fn tape(&self) -> Tape {
-        self.duel.tape(&self.decks, self.seed, self.first)
+        let rules = self.duel.base.r;
+        let (source, data) = self
+            .effects
+            .get_or_init(|| (rules, stamp(rules, &self.decks)));
+        // Mã thử có thể thay toàn bộ Duel bằng một bàn thuộc bộ luật khác.
+        if !std::ptr::eq(*source, rules) {
+            return self.duel.tape(&self.decks, self.seed, self.first);
+        }
+        self.duel
+            .recording(&self.decks, self.seed, self.first, data.clone())
     }
 }
