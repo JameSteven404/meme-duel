@@ -17,11 +17,11 @@ namespace MemeDuel
         public static bool Native=>Current==0;
 
 #pragma warning disable CS0649
-        [Serializable] sealed class DictionaryFile { public string code; public Pair[] lines,words; public Pattern[] formats; }
+        [Serializable] sealed class DictionaryFile { public string code; public Pair[] lines,words,names; public Pattern[] formats; }
         [Serializable] sealed class Pair { public string source,value; }
         // The Rust feed stays Vietnamese in every locale. Parse only complete,
         // known formats. Values such as deck names, card names and table hashes
-        // must pass through untouched, even if they include spaces or braces.
+        // must pass through whole, even if they include spaces or braces.
         [Serializable] sealed class Pattern
         {
             public string[] chunks,kinds;
@@ -75,7 +75,7 @@ namespace MemeDuel
                             item=DeckName(item);
                             break;
                         case "raw":
-                            if(former.TryGetValue(item,out string present))item=present;
+                            item=Present(item);
                             break;
                     }
                     if(args==null)args=new object[count];
@@ -94,6 +94,8 @@ namespace MemeDuel
         static readonly HashSet<string> fixedNames=new HashSet<string>(StringComparer.Ordinal);
         // The core reports a renamed card by the name it had before.
         static readonly Dictionary<string,string> former=new Dictionary<string,string>(StringComparer.Ordinal);
+        // What each card is called in the language on screen, by its Vietnamese name. A language can lack one.
+        static readonly Dictionary<string,string> named=new Dictionary<string,string>(StringComparer.Ordinal);
         static readonly HashSet<string> translations=new HashSet<string>(StringComparer.Ordinal);
         static readonly HashSet<string> stockDecks=new HashSet<string>(StringComparer.Ordinal);
         static readonly HashSet<string> kept=new HashSet<string>(StringComparer.Ordinal);
@@ -129,7 +131,7 @@ namespace MemeDuel
                 finally{Resources.UnloadAsset(file);}
                 if(input==null||input.code!=code||input.lines==null||input.lines.Length==0||input.words==null)return false;
             }
-            labels.Clear();composed.Clear();phrases.Clear();translations.Clear();phrasebook.Clear();
+            labels.Clear();composed.Clear();phrases.Clear();translations.Clear();phrasebook.Clear();named.Clear();
             formats=input?.formats??Array.Empty<Pattern>();
             Current=index;
             if(index==0)return true;
@@ -148,6 +150,10 @@ namespace MemeDuel
                 string a=p.source.Trim(),b=p.value.Trim();
                 if(a.Length>0&&a.Length<80)Add(a.ToUpperInvariant(),b.ToUpperInvariant());
             }
+            // The file goes by card code: the names are free to change in either language.
+            var byCode=new Dictionary<string,string>(StringComparer.Ordinal);
+            foreach(var p in input.names??Array.Empty<Pair>())byCode[p.source]=p.value;
+            foreach(var card in printed)if(byCode.TryGetValue(card.original.code,out string called)){named[card.Name]=called;translations.Add(called);}
             // Typed straight into the code, so no language file has them.
             foreach(string stat in new[]{"ATK","DEF","LP"})Add(stat,SummonNames.Apply(index,stat,stat));
             // The number of a link monster is the size of its group.
@@ -173,8 +179,8 @@ namespace MemeDuel
                 if(!phrases.TryGetValue(name[0],out var list))phrases.Add(name[0],list=new List<Pair>());
                 list.Add(new Pair{source=name,value=shown});
             }
-            foreach(string name in fixedNames)Name(name,name);
-            foreach(var p in former)Name(p.Key,p.Value);
+            foreach(string name in fixedNames)Name(name,CardName(name));
+            foreach(var p in former)Name(p.Key,CardName(p.Value));
             foreach(var list in phrases.Values)list.Sort((x,y)=>y.source.Length.CompareTo(x.source.Length));
             foreach(var p in input.words)phrasebook[p.source]=p.value;
             var told=new string[printed.Length];
@@ -185,8 +191,11 @@ namespace MemeDuel
         // A deck named by the player keeps the words the player typed. Only a deck that comes
         // with the game has a translated name. Draw the result verbatim.
         public static string DeckName(string name)=>!stockDecks.Contains(name)?name:Exact(name);
-        // The name a card has now. The core writes the one it had before.
-        internal static string Present(string name)=>former.TryGetValue(name,out string now)?now:name;
+        // A card's name on screen. Data, saved decks and the network keep the Vietnamese one. Draw the result verbatim.
+        public static string CardName(string name)=>name!=null&&named.TryGetValue(name,out string shown)?shown:name;
+        internal static bool Named(string name)=>named.ContainsKey(name);
+        // The same from the core, which writes the name a card had before.
+        internal static string Present(string name)=>CardName(former.TryGetValue(name,out string now)?now:name);
         static string Known(string name)=>name!=null&&labels.TryGetValue(name,out string value)?value:name;
         // The same for a whole message that quotes such a name.
         public static string Keep(string message){kept.Add(message);return message;}
@@ -219,7 +228,8 @@ namespace MemeDuel
         public static string Display(string source)=>Translate(source,0);
         static string Translate(string source,int depth)
         {
-            if(string.IsNullOrEmpty(source)||fixedNames.Contains(source))return source;
+            if(string.IsNullOrEmpty(source))return source;
+            if(fixedNames.Contains(source))return CardName(source);
             if(Native)return Rename(source);
             if(labels.TryGetValue(source,out string label))return label;
             if(translations.Contains(source))return source;

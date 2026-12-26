@@ -83,7 +83,7 @@ namespace MemeDuel
             prints.DrawFace(R(area.x+72,area.y+8,54.7f,80),visible?link.id:-1,4);
             Text(R(area.x+139,area.y+7,area.width-173,25),link.side==0?"Bạn":"Đối thủ",
                 17,accent,Face.Bold,TextAnchor.MiddleLeft,false,12);
-            Text(R(area.x+139,area.y+31,area.width-173,58),visible?db.Name(link.id):"Lá úp",
+            Text(R(area.x+139,area.y+31,area.width-173,58),visible?db.Shown(link.id):"Lá úp",
                 18,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,visible);
             if(!visible)return false;
             Chevron(new Vector2(area.xMax-18,area.center.y),1,Pale,6);

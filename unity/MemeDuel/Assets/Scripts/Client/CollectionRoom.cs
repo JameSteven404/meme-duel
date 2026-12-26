@@ -98,6 +98,7 @@ namespace MemeDuel
             int n = db.cards.Length;
             results = new List<int>(n);
             names = new string[n];
+            localNames = new string[n];
             codes = new string[n];
             index = new string[n];
             priority = new int[n];
@@ -146,6 +147,8 @@ namespace MemeDuel
 
         int nextRule, rulesLocale = -1;
         string[] localRules;
+        // The names on screen. The Vietnamese ones in names still find the card.
+        readonly string[] localNames;
         void SelectSearchLocale()
         {
             // Returning from Settings keeps the Vietnamese index, but only
@@ -154,6 +157,7 @@ namespace MemeDuel
             rulesLocale = DuelLanguage.Current;
             nextRule = 0;
             localRules = DuelLanguage.Native ? null : new string[index.Length];
+            for (int i = 0; i < localNames.Length; i++) localNames[i] = Fold(db.Shown(i));
         }
 
         // Search synchronously only for cards that reach a text predicate.
@@ -195,7 +199,7 @@ namespace MemeDuel
         {
             if (localRules[id] != null) return localRules[id];
             Entry c = db.cards[id];
-            return localRules[id] = FoldRule(string.Join(" ", DuelLanguage.Exact(c.text),
+            return localRules[id] = FoldRule(string.Join(" ", db.Shown(id), DuelLanguage.Exact(c.text),
                 DuelLanguage.Exact(c.title), DuelLanguage.Exact(c.theme), DuelLanguage.Exact(c.role)));
         }
 
@@ -542,7 +546,7 @@ namespace MemeDuel
             phrase = Regex.Replace(phrase, @"\bmang ([345])g\b", found => "mang " + (found.Groups[1].Value[0] - '2'));
             string code = phrase.Replace(" ", "");
             var tokens = Keywords(phrase);
-            if (tokens.Length != 0) SelectSearchLocale();
+            SelectSearchLocale();
             string literal = tokens.Length > 1 &&
                 Array.Exists(tokens, token => token.StartsWith("@", StringComparison.Ordinal)) &&
                 Array.Exists(tokens, token => token.Length > 0 && char.IsLetter(token[0])) ? phrase : null;
@@ -551,9 +555,9 @@ namespace MemeDuel
             {
                 if (code.Length == 0) return 0;
                 if (codes[id] == code) return 0;
-                if (names[id] == phrase) return 1;
+                if (names[id] == phrase || localNames[id] == phrase) return 1;
                 if (codes[id].StartsWith(code, StringComparison.Ordinal)) return 2;
-                if (names[id].IndexOf(phrase, StringComparison.Ordinal) >= 0) return 3;
+                if (names[id].IndexOf(phrase, StringComparison.Ordinal) >= 0 || localNames[id].IndexOf(phrase, StringComparison.Ordinal) >= 0) return 3;
                 return 4;
             }
             int Shelf(int id)
@@ -575,7 +579,7 @@ namespace MemeDuel
                     case 3: rank = db.cards[b].atk.CompareTo(db.cards[a].atk); break;
                     case 4: rank = db.cards[b].level.CompareTo(db.cards[a].level); break;
                 }
-                if (rank == 0) rank = string.CompareOrdinal(names[a], names[b]);
+                if (rank == 0) rank = string.CompareOrdinal(localNames[a], localNames[b]);
                 return rank == 0 ? a.CompareTo(b) : rank;
             }
             // Reading the local art state or searching a title once per card keeps
@@ -1433,7 +1437,7 @@ namespace MemeDuel
             {
                 int id = results[nextThumb++];
                 prints.TryThumbnail(id, TileArt * G.Scale, out _, true);
-                TileName(db.cards[id].Name, width, out _);
+                TileName(db.Shown(id), width, out _);
             }
         }
 
@@ -1455,8 +1459,8 @@ namespace MemeDuel
             var art = R(r.center.x - TileArt / 2, r.y + 4, TileArt, TileArt);
             Artwork(art, id);
             Box(R(art.x, art.yMax, art.width, 2), Tone(c));
-            string name = TileName(c.Name, (int)r.width - 13, out bool two);
-            Text(R(r.x + 6, art.yMax + 3, r.width - 12, 33), name, two ? 13 : 15, Ivory, Face.Bold, TextAnchor.MiddleCenter, two, two ? 11 : 14);
+            string name = TileName(db.Shown(id), (int)r.width - 13, out bool two);
+            Text(R(r.x + 6, art.yMax + 3, r.width - 12, 33), name, two ? 13 : 15, Ivory, Face.Bold, TextAnchor.MiddleCenter, two, two ? 11 : 14, true);
             // Code, copies and the state of the art sit in the corners of the picture. The name has the foot to itself.
             void Tag(string text, Color ink, bool right, bool low)
             {
@@ -1567,7 +1571,7 @@ namespace MemeDuel
         bool DeckTools(Rect r, int id)
         {
             Entry c = db.cards[id];
-            Text(R(r.x, r.y, 208, 24), Caption(c.Name, 16, 206), 16, Ivory, Face.Bold);
+            Text(R(r.x, r.y, 208, 24), Caption(db.Shown(id), 16, 206), 16, Ivory, Face.Bold, verbatim: true);
             Text(R(r.x, r.y + 24, 104, 24), c.original.code, 14, Tone(c), Face.Bold);
             Right(R(r.x + 104, r.y + 24, 104, 24), "×" + counts[id] + " / " + c.original.limit, 14, Pale);
             if (Button(R(r.xMax - 208, r.y, 48, 48), "−", null, true, 21)) { Edit(id, -1); return true; }
@@ -1629,7 +1633,7 @@ namespace MemeDuel
                 prints.Expanded(displayed) ? "Ảnh đã mở rộng" : "Ảnh gốc";
             Text(R(221, 772, 163, 26), state + "  ·  " + c.original.code, 16,
                 customized ? Mint : pending ? Sun : Sky, Face.Bold, TextAnchor.MiddleLeft, false, 12);
-            Text(R(221, 797, 163, 41), sourceVisible || flipped ? Caption(c.Name, 14, 161) : "Kéo nghiêng · Bấm lật", 14, Ivory, Face.Bold, TextAnchor.MiddleLeft, true, 11);
+            Text(R(221, 797, 163, 41), sourceVisible || flipped ? Caption(db.Shown(displayed), 14, 161) : "Kéo nghiêng · Bấm lật", 14, Ivory, Face.Bold, TextAnchor.MiddleLeft, true, 11);
             if (!sourceVisible && Button(R(392, 776, 128, 48), "Gốc meme", null, true, 16))
             {
                 ShowSource(true);

@@ -98,6 +98,7 @@ namespace MemeDuel
                     Verify(DuelLanguage.Select(code),"language "+code);
                     foreach(string old in new[]{"Đồng bộ","Xyz","Con lắc","Tuner","Thang","Nghi lễ","Link","Dung hợp"})
                         Debug.Log("Name • "+code+" • "+old+" • "+DuelLanguage.Exact(old));
+                    libraryRoom.CheckNameSearch();
                     Verify(DuelLanguage.Exact("Tuner")=="DJ","one word for the tuner in "+code);
                     foreach(string old in new[]{"ATK","DEF","LP"})
                         Verify(DuelLanguage.Exact(old)!=old&&DuelLanguage.Display(old+" 1800").StartsWith(DuelLanguage.Exact(old)),old+" in "+code);
@@ -116,7 +117,7 @@ namespace MemeDuel
                     // The core still reports a renamed card by its old name.
                     foreach(var card in db.cards)if(card.former!=null)foreach(string verb in new[]{"Triệu hồi • ","Bị phá • "}){
                         told=DuelLanguage.Display(verb+card.former);
-                        Verify(told.EndsWith(card.Name,StringComparison.Ordinal),code+" event "+told);
+                        Verify(told.EndsWith(DuelLanguage.CardName(card.Name),StringComparison.Ordinal),code+" event "+told);
                     }
                     // The print is Vietnamese. The other languages write their own words over its labels.
                     var written=new HashSet<string>(StringComparer.Ordinal);
@@ -134,6 +135,15 @@ namespace MemeDuel
 
     internal sealed partial class CollectionRoom
     {
+        // A card answers to its name on screen and to its Vietnamese one.
+        internal void CheckNameSearch()
+        {
+            for(int id=0;id<db.cards.Length;id+=9)if(!db.cards[id].original.held)foreach(string name in new[]{db.Shown(id),db.Name(id)}){
+                query=name;Filter();
+                if(!results.Contains(id))throw new Exception(DuelLanguage.Code+" search "+db.cards[id].original.code+" by "+name);
+            }
+            query="";Filter();
+        }
         internal void CheckSummonNames()
         {
             foreach(var (old,now) in new[]{("dung hợp","cắt ghép"),("đồng bộ","remix"),("xyz","xếp chồng"),("nghi lễ","kịch bản"),

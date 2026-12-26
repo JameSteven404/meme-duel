@@ -62,7 +62,7 @@ namespace MemeDuel
                 float half=entry.turn>0?wide*.54f:wide;
                 Text(R(x,r.y+5,half,24),who,16,tone,Face.Bold,TextAnchor.MiddleLeft,false,12);
                 if(entry.turn>0)Text(R(x+half,r.y+5,wide-half,24),"Lượt "+entry.turn,15,Pale,Face.Plain,TextAnchor.MiddleRight,false,11);
-                Text(R(x,r.y+29,wide,46),hasChain?visible?db.Name(id):"Lá úp":entry.label,16,Ivory,Face.Plain,TextAnchor.UpperLeft,true,12,hasChain&&visible);
+                Text(R(x,r.y+29,wide,46),hasChain?visible?db.Shown(id):"Lá úp":entry.label,16,Ivory,Face.Plain,TextAnchor.UpperLeft,true,12,hasChain&&visible);
                 if(hasChain||hasMaterials)Chevron(more.center,1,Hot(more)||hasChain&&Hot(r)?Sun:Pale,7);
                 if(hasChain&&Hit(r,"Xem chuỗi")){chainFocus=k;chainHistoryPage=0;return;}
                 if(hasMaterials&&Hit(more,"log-paid/"+k)){logFocus=k;materialPage=0;return;}

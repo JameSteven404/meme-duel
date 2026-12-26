@@ -4,6 +4,7 @@ import {readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'n
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
+import {renamed} from './names.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const data=join(root,'arena/data');
@@ -68,6 +69,53 @@ for(const [key,row] of Object.entries(cards.phrases)){
     for(const pair of ['{}','[]'])assert.equal(item.split(pair[0]).length,item.split(pair[1]).length,where+' / '+pair);
   }
 }
+// What each card is called. The Vietnamese column is the name in the game, so a renamed card asks for new translations.
+const named=read(join(data,'card-names.json'));
+assert.deepEqual(named.locales,locales,'card-names.json');
+const effects=new Map(readFileSync(join(data,'effects.jsonl'),'utf8').trim().split(/\r?\n/).map(JSON.parse).map(c=>[c.code,c.name]));
+const printed=new Map(read(join(data,'source.json')).cards.map(c=>[c.code,renamed(effects.get(c.code)??c.name)]));
+assert.deepEqual(Object.keys(named.names).sort(),[...printed.keys()].sort(),'card-names.json / codes');
+const fold=s=>s.normalize('NFKC').toLowerCase();
+const native=new Map([...printed].map(([code,name])=>[fold(name),code]));
+for(const [i,locale] of locales.entries()){
+  const seen=new Map();
+  for(const [code,row] of Object.entries(named.names)){
+    const name=row[i],where='card name '+code+' / '+locale;
+    assert.equal(row.length,locales.length,where);
+    assert(clean(name)&&name===name.trim()&&!/[\u0000-\u001f{}<>]/.test(name),where);
+    if(!i)assert.equal(name,printed.get(code),where);
+    assert(!seen.has(fold(name)),where+' is also '+seen.get(fold(name))+': '+name);
+    seen.set(fold(name),code);
+    // Such a name would be translated a second time as the other card.
+    const other=native.get(fold(name));
+    assert(!other||other===code||fold(named.names[other][i])===fold(name),where+' is the Vietnamese name of '+other+': '+name);
+  }
+}
+// A translated sentence can quote a card or a theme by its Vietnamese name. It gets the name the player sees on the card.
+const called=new Map();
+for(const c of read(join(data,'source.json')).cards)for(const name of [c.name,effects.get(c.code),printed.get(c.code)])if(name)called.set(name,named.names[c.code]);
+for(const [key,row] of Object.entries(read(join(dir,'cards.json')).messages))if(key.startsWith('family.')&&!called.has(row[0]))called.set(row[0],row);
+const latin='A-Za-zÀ-ỹ0-9';
+const quoted=new RegExp('(?<!['+latin+'])(?:'+[...called.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?!['+latin+'])','g');
+// Korean endings follow the last sound of the word before them.
+function ending(before,rest){
+  const last=before.match(/[\p{L}\p{N}](?=[^\p{L}\p{N}]*$)/u)?.[0];
+  if(!/[가-힣]/.test(last??''))return rest;
+  const sound=(last.charCodeAt(0)-0xac00)%28;
+  return rest.replace(/^(은|는|이|가|을|를|과|와|으로|로)(?![가-힣])/,now=>{
+    const [closed,open]=[['은','는'],['이','가'],['을','를'],['과','와'],['으로','로']].find(e=>e.includes(now));
+    return sound&&!(closed==='으로'&&sound===8)?closed:open;
+  });
+}
+const mark='\u0001';
+let swapped=0;
+for(const [source,row] of entries){
+  const here=new Set(source.match(quoted)??[]);
+  if(here.size)entries.set(source,row.map((text,i)=>i?text.replace(quoted,m=>here.has(m)&&++swapped?called.get(m)[i]+mark:m).split(mark)
+    .reduce((out,part)=>out+(locales[i]==='ko'?ending(out,part):part)):text));
+}
+if(args.includes('--quoted'))for(const [source,row] of entries)for(const name of new Set(source.match(quoted)??[]))
+  for(const [i,text] of row.entries())if(!text.includes(called.get(name)[i]))console.log(locales[i]+'\t'+name+' = '+called.get(name)[i]+'\t'+text.slice(0,150));
 const lessons=read(join(data,'academy.json')).lessons;
 assert.equal(lessons.length,15);
 let steps=0;
@@ -107,7 +155,7 @@ function glyphs(name){
 }
 for(const [code,font] of [['ja','JP'],['ko','KR'],['zh-Hans','SC'],['zh-Hant','TC']]){
   const held=glyphs('MemeDuelSans'+font+'.ttf'),missing=new Set();
-  for(const row of [...entries.values(),...Object.values(cards.phrases)])for(const c of row[locales.indexOf(code)])if(c>' '&&!held.has(c.codePointAt(0)))missing.add(c);
+  for(const row of [...entries.values(),...Object.values(cards.phrases),...Object.values(named.names)])for(const c of row[locales.indexOf(code)])if(c>' '&&!held.has(c.codePointAt(0)))missing.add(c);
   assert(!missing.size,code+' font lacks '+[...missing].join('')+'. Run scripts/arena/fonts/prepare.py');
 }
 if(args.includes('--unity')){
@@ -123,8 +171,8 @@ if(args.includes('--unity')){
     // Match more specific patterns before shorter alternatives.
     formats.sort((a,b)=>b.chunks.join('').length-a.chunks.join('').length);
     const path=join(output,'lang-'+code+'.json');
-    const text=JSON.stringify({code,lines,formats,words})+'\n';
+    const text=JSON.stringify({code,lines,formats,words,names:Object.entries(named.names).map(([source,row])=>({source,value:row[i]}))})+'\n';
     if(!existsSync(path)||readFileSync(path,'utf8')!==text)writeFileSync(path,text);
   }
 }
-console.log(locales.length+' languages · '+entries.size+' phrases · '+Object.keys(cards.phrases).length+' card phrases · '+steps+' practice steps');
+console.log(locales.length+' languages · '+entries.size+' phrases · '+Object.keys(cards.phrases).length+' card phrases · '+printed.size+' card names · '+swapped+' quoted · '+steps+' practice steps');

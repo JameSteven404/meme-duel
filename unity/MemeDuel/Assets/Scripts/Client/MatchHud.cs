@@ -26,7 +26,7 @@ namespace MemeDuel
             foreach(int id in Board.sides[0].hand){
                 if(id<0)continue;
                 var c=db.cards[id];
-                titles.Append(c.Name).Append(' ');
+                titles.Append(db.Shown(id)).Append(' ');
                 rules.Append(DuelLanguage.Exact(c.text)).Append(' ');
                 labels.Append(Clans.Line(c,Prints.TypeLabel(c))).Append(' ');
                 if(c.kind!="monster")verbs.Append(DuelLanguage.Display(c.role)).Append(' ');

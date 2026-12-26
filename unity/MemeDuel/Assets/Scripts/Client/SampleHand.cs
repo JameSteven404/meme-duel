@@ -70,7 +70,7 @@ namespace MemeDuel
                 bool active = sampleAt == i;
                 Border(r, active ? Rail : Night, active ? Mint : Hot(r) ? Ivory : Rail, 12, active ? 3 : 1);
                 Print(R(r.center.x - 94, r.y + 12, 188, 188 * Ratio), id);
-                Mid(R(r.x + 9, r.y + 319, r.width - 18, 34), Caption(db.cards[id].Name, 16, 244),
+                Mid(R(r.x + 9, r.y + 319, r.width - 18, 34), Caption(db.Shown(id), 16, 244),
                     16, active ? Mint : Ivory, Face.Bold, 12);
             }
 

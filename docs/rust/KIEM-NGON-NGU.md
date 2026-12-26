@@ -25,7 +25,18 @@ Lõi gửi mỗi câu hiệu ứng kèm một cây cụm từ (`words`). [CardWo
 - Mở đầu bằng `@1`, `@2`, `@3` để chọn lựa chọn thứ hai, thứ ba, thứ tư của `[g:…]` (giống cái, giống trung, hoặc loại từ trong tiếng Nhật, Hàn, Trung), `@p` cho số nhiều, `@<1` để lấy theo mảnh 1.
 - Cột tiếng Việt phải trùng câu trong `arena/core/src/duel/phrase.rs`. Khi lõi thêm cụm mới, `cargo nextest run -p meme-duel-core --test words` báo tên cụm còn thiếu.
 
-Tên lá giữ nguyên ở mọi ngôn ngữ. Tên hệ lấy từ bảng dịch chung.
+Tên hệ lấy từ bảng dịch chung.
+
+## Khi thêm lá hoặc đổi tên lá
+
+Mỗi lá có tên riêng ở từng ngôn ngữ, ghi theo mã trong [card-names.json](../../arena/data/card-names.json). Cột đầu là tên tiếng Việt đang dùng trong game, nên đổi tên ở `effects.jsonl` mà quên bảng này thì `languages.mjs` báo lỗi.
+
+- Meme đã có tên quen ở nước đó thì dùng đúng tên ấy. Câu tiếng Anh mà người ở đó vẫn nói bằng tiếng Anh thì để nguyên. Câu đùa chỉ người Việt hiểu thì viết lại cho người bản xứ cười được, không dịch từng chữ.
+- Tối đa 46 cột chữ Latin hoặc 20 chữ Đông Á. Hai lá không trùng tên trong cùng một tiếng, và không lấy tên tiếng Việt của lá khác.
+- Lõi, bản lưu, bộ bài và mạng LAN vẫn dùng mã và tên tiếng Việt. Game chỉ đổi tên lúc vẽ, qua `DuelLanguage.CardName`. Chỗ nào vẽ nguyên văn (`verbatim`) thì gọi `db.Shown(id)`.
+- Câu dịch cứ ghi tên lá, tên hệ bằng tiếng Việt như câu gốc. `languages.mjs` tự thay bằng tên của ngôn ngữ đó lúc đóng gói, kể cả trợ từ tiếng Hàn đi sau. Thêm `--quoted` để liệt kê câu có tên chưa khớp.
+- Ô tìm kiếm nhận cả tên đang hiện lẫn tên tiếng Việt.
+- Thêm chữ Nhật, Hàn, Trung mới thì dựng lại phông. Mặt lá in sẵn tiếng Việt: các tiếng khác phủ nền trống `Studio/plate-*.bytes` do `print.mjs` tạo rồi viết tên mới lên.
 
 ## Khi sửa bản web
 

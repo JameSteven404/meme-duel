@@ -26,12 +26,13 @@ namespace MemeDuel
                     Verify(DuelLanguage.Exact(pick)!=pick&&DuelLanguage.Exact(saved)!=saved,code+" • mate "+name);
                 }
             }
+            var named=new HashSet<string>(StringComparer.Ordinal);
             foreach(var item in db.cards){
-                string name=item.Name;
-                Verify(DuelLanguage.Display(name)==name,code+" • card name "+item.original.code);
+                string name=item.Name,shown=DuelLanguage.CardName(name);
+                Verify(DuelLanguage.Display(name)==shown&&(DuelLanguage.Native?shown==name:DuelLanguage.Named(name)&&named.Add(shown)),code+" • card name "+item.original.code+" => "+shown);
                 foreach(var raw in new[]{"Triệu hồi • "+name,name+" • 1800 công","Bị phá • "+name}){
                     string value=DuelLanguage.Display(raw);
-                    Verify(value.Contains(name)&&(DuelLanguage.Native?!borrowedNames.IsMatch(value.Replace(name,"")):value!=raw),
+                    Verify(value.Contains(shown)&&(DuelLanguage.Native?!borrowedNames.IsMatch(value.Replace(shown,"")):value!=raw),
                            code+" • "+raw+" => "+value);
                 }
                 string told=DuelLanguage.Exact(item.text);
@@ -57,7 +58,7 @@ namespace MemeDuel
                 log.Add(code+"\t"+source+"\t"+value);
                 Verify(DuelLanguage.Native?!borrowedNames.IsMatch(value.Replace(custom,"")):source!=value,code+" • "+source+" => "+value);
                 foreach(string raw in new[]{"Mèo Cau Có","A113 52F0",custom})
-                    Verify(!source.Contains(raw)||value.Contains(raw),code+" • verbatim "+value);
+                    Verify(!source.Contains(raw)||value.Contains(DuelLanguage.CardName(raw)),code+" • verbatim "+value);
                 if(!DuelLanguage.Native){
                     foreach(string token in new[]{"ô chung","ô quái","hàng sau","công.","Vào sân","công,","thủ.","Bị chặn","Nước đi","Mặt sấp","Đối thủ","Mã bàn"})
                         Verify(!value.Contains(token),code+" • "+value);

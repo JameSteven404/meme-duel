@@ -1,5 +1,7 @@
 # Meme Duel · Lộ trình sau bản thử Windows
 
+Muốn biết khi nào chuyển từ LAN sang Internet, máy chủ, xếp hạng và ai làm gì, xem [Gặp trường hợp nào thì làm gì](KICH-BAN.md).
+
 Mục tiêu gần nhất là hai người chưa từng chơi có thể mở cùng bản ZIP, dùng hai máy trên một mạng riêng và đánh hết một trận. Cả hai phải nhận ra meme trên sân và hiểu vì sao mình thắng hoặc thua.
 
 ## Điều đã có thể thử

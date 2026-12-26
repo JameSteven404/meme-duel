@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using static MemeDuel.G;
 using static MemeDuel.Swatch;
@@ -8,7 +9,7 @@ namespace MemeDuel
     internal sealed partial class Prints
     {
         // Use the print's native coordinates. The JPEG, edited square,
-        // monster name, foil, numbers and Link arrows stay untouched.
+        // foil, numbers and Link arrows stay untouched.
         // The print is Vietnamese, so that language needs no cover.
         internal static string TypeLabel(Entry e)
         {
@@ -36,6 +37,27 @@ namespace MemeDuel
             return type>=0?(SummonNames.Band[type],SummonNames.Strip[type]):e.style=="normal"?(0xd6c7a4,0x30291d):(0xe6b06a,0x3f2309);
         }
         static readonly string[] framed={"fusion","synchro","xyz","ritual","link","pendulum"};
+        // The place of the name on the print, and the same place without a name. print.mjs makes one per frame.
+        static readonly Rect plate=R(39,27,546,90);
+        readonly Dictionary<string,Texture2D> plates=new Dictionary<string,Texture2D>();
+        Texture2D Plate(Entry e)
+        {
+            string frame=e.kind!="monster"?e.kind:e.scale>0?"spam":e.style;
+            if(plates.TryGetValue(frame,out var found)&&found)return found;
+            // Read as a picture: the interface shader brings it back to display colours, like the print itself.
+            var blank=new Texture2D(2,2,TextureFormat.RGB24,true){name="Title plate "+frame,wrapMode=TextureWrapMode.Clamp};
+            var file=Resources.Load<TextAsset>("Studio/plate-"+frame);
+            if(file){blank.LoadImage(file.bytes,true);Resources.UnloadAsset(file);}
+            return plates[frame]=blank;
+        }
+        void DrawTitle(Entry e,Color ink,Color low)
+        {
+            GUI.DrawTexture(plate,Plate(e));
+            string name=DuelLanguage.CardName(e.Name);
+            var place=R(44,29,528,86);
+            Text(R(place.x,place.y+3,place.width,place.height),name,43,low,Face.Title,TextAnchor.MiddleLeft,true,18,true);
+            Text(place,name,43,ink,Face.Title,TextAnchor.MiddleLeft,true,18,true);
+        }
         public void DrawCardLanguage(Rect bounds,int id,float opacity=1f)
         {
             if(id<0||id>=library.cards.Length||bounds.width<90||opacity<.95f||
@@ -46,6 +68,7 @@ namespace MemeDuel
                 Entry e=library.cards[id];
                 var tones=Tones(e);
                 Color ink=C(0x231a12,opacity),cream=C(0xfff6e2,opacity),band=C(tones.light,opacity),strip=C(tones.strip,opacity);
+                DrawTitle(e,cream,strip);
                 if(e.style=="link"||e.style=="xyz"){
                     Box(R(606,39,70,21),strip);
                     string metric=e.style=="xyz"?DuelLanguage.Exact("Hạng"):DuelLanguage.Exact("Link 1").Split(' ')[0];

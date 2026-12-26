@@ -21,6 +21,7 @@ Game thẻ bài meme cho Windows: Unity 6000.3.30f1 (giao diện) gọi lõi lu�
 | Tìm và tải ảnh, GIF | `python scripts/memes/find.py search <danh sách.tsv>` | nhìn tấm chọn, ghi số |
 | Cất ảnh chủ dự án lưu tay | `python scripts/memes/find.py drop <thư mục>` | xử lý dòng bị từ chối |
 | Cất ảnh đã chọn | `python scripts/memes/find.py take <tệp chọn>` | xử lý dòng bị từ chối |
+| Tải kho meme dự trữ, chỉ cất chứ chưa làm lá | `python scripts/memes/bulk.py get arena/data/meme-lists/kho-du-tru.tsv --want <số>`, `sheet`, `reject <số…>` | nhìn tấm ảnh, ghi số ảnh hỏng |
 | Kiểm kho ảnh | `python scripts/memes/store.py check` | đọc dòng cuối |
 | Kiểm bản nháp lá mới | `python scripts/memes/draft.py` | sửa dòng HỎNG |
 | Kiểm giao diện ngoài trận và quay đúng đường đã thử | `./scripts/arena/check-player.ps1 -Scenario menus -Label <nhãn>` rồi `-Scenario movie -Take menus -Label <nhãn-mới> -Timeout 1800` | xem ảnh các bước, kiểm mốc phim và âm, giữ riêng hồ sơ QA |
