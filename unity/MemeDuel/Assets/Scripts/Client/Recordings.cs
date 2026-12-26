@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
 using UnityEngine;
 using static MemeDuel.G;
 using static MemeDuel.Swatch;
@@ -14,31 +16,114 @@ namespace MemeDuel
         bool inShelf;
 
         static string RecordingKey(int i)=>"replay-"+(i+1).ToString("00");
+        enum ResultPart { Table, Last, Lock, Replay }
+        sealed class ResultWrite
+        {
+            public readonly string file,json;
+            public readonly MatchFile game;
+            public readonly Board state;
+            public ResultPart part;
+            public FileStream shelf;
+
+            public ResultWrite(string file,MatchFile game,Board state)
+            {
+                this.file=file;this.game=game;this.state=state;
+                json=JsonUtility.ToJson(game);
+            }
+        }
+        ResultWrite resultWrite;
+        void LastCopyWarning()=>Tell("Đã lưu kết quả. Chưa cập nhật được nút xem ván gần nhất.");
+        void RecordingWarning()=>Tell("Đã lưu kết quả. Chưa ghi được vào tủ phát lại.");
+
+        // Called on Unity's thread, only after the primary file is durable.
+        // The shelf lock covers both slot selection and replacement, even
+        // when two games end together in different windows.
+        void FinishResultPart(Task done,bool failed)
+        {
+            var job=resultWrite;
+            try{
+                if(job.part==ResultPart.Table){
+                    job.part=ResultPart.Last;
+                    try{moveSave=Journal.StoreMove("last",job.json);return;}
+                    catch(Exception){failed=true;}
+                }
+                if(job.part==ResultPart.Last){
+                    if(failed)LastCopyWarning();
+                    if(recordedAtEnd)return;
+                    job.part=ResultPart.Lock;
+                    moveSave=Journal.LockAsync("recordings");
+                    return;
+                }
+                if(job.part==ResultPart.Lock){
+                    if(failed)return;
+                    job.shelf=((Task<FileStream>)done).Result;
+                    if(!RecordingSlot(job.game,job.state,out var slot))return;
+                    if(slot==null){recordedAtEnd=true;return;}
+                    if(Journal.NeedsRecovery(slot)){
+                        Journal.Store(slot,job.game);
+                        recordedAtEnd=true;
+                        return;
+                    }
+                    job.part=ResultPart.Replay;
+                    moveSave=Journal.StoreMove(slot,job.game);
+                    return;
+                }
+                recordedAtEnd=!failed;
+            }catch(Exception){recordedAtEnd=false;}
+            finally{
+                if(moveSave==null){
+                    resultWrite=null;
+                    job.shelf?.Dispose();
+                    if(!recordedAtEnd)RecordingWarning();
+                }
+            }
+        }
+
         bool SaveRecording()
         {
-            if(match.closedUtc==0){
-                match.closedUtc=DateTime.UtcNow.Ticks;
-                match.outcome=Board.winner;
-                match.turns=Board.turn;
-                match.result=Board.reason;
+            using(Journal.Lock("recordings")){
+                if(!RecordingSlot(match,Board,out var slot))return false;
+                if(slot!=null)Journal.Store(slot,match);
+                return true;
             }
-            int slot=-1;
+        }
+        static bool UsableRecording(MatchFile item)=>item?.tape!=null&&item.tape.Length>=0&&
+            item.KnownCompanions&&item.closedUtc>0&&item.closedUtc<=DateTime.MaxValue.Ticks&&
+            item.outcome>=-1&&item.outcome<=1;
+
+        // True with no destination means this exact save is already present.
+        static bool RecordingSlot(MatchFile game,Board state,out string slot)
+        {
+            slot=null;
+            string empty=null,replace=null;
             long oldest=long.MaxValue;
+            var times=new HashSet<long>();
             for(int i=0;i<RecordLimit;i++){
                 var file=RecordingKey(i);
-                if(!Journal.Has(file)){slot=i;break;}
+                if(!Journal.Has(file)){empty??=file;continue;}
                 try{
                     var old=Journal.Read<MatchFile>(file);
-                    if(old==null){slot=i;break;}
-                    if(old.closedUtc==match.closedUtc)return true;
-                    if(old.closedUtc<oldest){oldest=old.closedUtc;slot=i;}
+                    if(old==null){empty??=file;continue;}
+                    if(!UsableRecording(old))continue;
+                    times.Add(old.closedUtc);
+                    if(old.closedUtc==game.closedUtc&&old.outcome==state.winner&&
+                       JsonUtility.ToJson(old.tape)==JsonUtility.ToJson(game.tape))return true;
+                    if(old.closedUtc<oldest){oldest=old.closedUtc;replace=file;}
                 }catch(Exception){
                     // Leave a damaged file intact. Other slots and "last" are independent.
                     continue;
                 }
             }
-            if(slot<0)return false;
-            Journal.Store(RecordingKey(slot),match);
+            slot=empty??replace;
+            if(slot==null)return false;
+            // Two distinct results can share the same coarse system tick.
+            if(game.closedUtc<=0||game.closedUtc>DateTime.MaxValue.Ticks||times.Contains(game.closedUtc)){
+                game.closedUtc=DateTime.UtcNow.Ticks;
+                while(times.Contains(game.closedUtc))game.closedUtc++;
+            }
+            game.outcome=state.winner;
+            game.turns=state.turn;
+            game.result=state.reason;
             return true;
         }
         void RefreshRecordings()
@@ -49,8 +134,7 @@ namespace MemeDuel
                 if(!Journal.Has(file))continue;
                 try{
                     var item=Journal.Read<MatchFile>(file);
-                    if(item?.tape==null||item.tape.Length<0||!item.KnownCompanions||item.closedUtc<=0||item.closedUtc>DateTime.MaxValue.Ticks||
-                        item.outcome< -1||item.outcome>1)throw new FormatException("replay");
+                    if(!UsableRecording(item))throw new FormatException("replay");
                     recorded.Add(item);
                 }catch(Exception){invalidRecords++;}
             }

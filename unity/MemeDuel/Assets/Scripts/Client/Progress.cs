@@ -219,33 +219,54 @@ namespace MemeDuel
             if(saveIssue!=null&&toast==saveIssue)toastEnd=0;
             saveIssue=null;
         }
-        void FinishMoveSave()
+        // Update polls only completed writes. Leaving the table, quitting and
+        // another move must also finish any copies started by this completion.
+        void FinishMoveSave(bool drain=true)
         {
-            if(moveSave==null)return;
-            try{
-                moveSave.GetAwaiter().GetResult();
-                needsSave=false;ClearSaveIssue();
-            }catch(Exception error){SaveFailed(error);}
-            finally{moveSave=null;}
+            while(moveSave!=null&&(drain||moveSave.IsCompleted)){
+                var done=moveSave;moveSave=null;
+                Exception fault=null;
+                try{done.GetAwaiter().GetResult();}
+                catch(Exception e){fault=e;}
+                if(resultWrite==null||resultWrite.part==ResultPart.Table){
+                    if(fault!=null){resultWrite=null;SaveFailed(fault);return;}
+                    needsSave=false;ClearSaveIssue();
+                    if(resultWrite==null)return;
+                    // Reward only the durable, captured result. The caller may
+                    // already be preparing a new match when draining this one.
+                    savedAtEnd=true;
+                    winReceiptPending=!CreditLocalWin(resultWrite.file,resultWrite.game,resultWrite.state);
+                }
+                FinishResultPart(done,fault!=null);
+                if(!drain)return;
+            }
         }
         void SaveMove()
         {
-            if(studying)return;
-            if(Board.Over||profileDirty||Journal.NeedsRecovery(ActiveFile)){
+            if(studying||isReview||NetworkMatch)return;
+            string file=ActiveFile;
+            // Chapter progress, practice and damaged copies keep their
+            // foreground recovery path. An ordinary duel can play its ending.
+            if(profileDirty||Journal.NeedsRecovery(file)||
+               Board.Over&&(episode>=0||Training||Journal.NeedsRecovery("last"))){
                 SaveGame();
                 return;
             }
             needsSave=true;ClearSaveIssue();
             try{
                 CaptureMove();
-                moveSave=Journal.StoreMove(ActiveFile,match);
+                var result=Board.Over?new ResultWrite(file,match,Board):null;
+                moveSave=Journal.StoreMove(file,result==null?(object)match:result.json);
+                resultWrite=result;
             }catch(Exception error){SaveFailed(error);}
         }
 
         bool SaveGame()
         {
+            bool finishing=resultWrite!=null&&resultWrite.game==match;
             FinishMoveSave();
             if(isReview||NetworkMatch||studying||match==null||packet==null)return false;
+            if(finishing&&savedAtEnd&&!needsSave&&!profileDirty)return true;
             needsSave=true;
             try{
                 CaptureMove();
@@ -264,11 +285,11 @@ namespace MemeDuel
                 savedAtEnd=true;
                 winReceiptPending=!CreditLocalWin(ActiveFile,match,Board);
                 try{Journal.Store("last",match);}
-                catch(Exception){Tell("Đã lưu kết quả. Chưa cập nhật được nút xem ván gần nhất.");}
+                catch(Exception){LastCopyWarning();}
                 if(!recordedAtEnd){
                     try{recordedAtEnd=SaveRecording();}
                     catch(Exception){recordedAtEnd=false;}
-                    if(!recordedAtEnd)Tell("Đã lưu kết quả. Chưa ghi được vào tủ phát lại.");
+                    if(!recordedAtEnd)RecordingWarning();
                 }
             }
             return true;
@@ -293,6 +314,9 @@ namespace MemeDuel
         // resumable, but check both lists as new decks before a fresh deal.
         bool RematchAllowed()
         {
+            // A skipped ending can reach Pause before the results panel.
+            if(resultWrite!=null)FinishMoveSave();
+            if(Board.Over&&needsSave)return false;
             if(!RetryFreeWin())return false;
             try{
                 foreach(var deck in match.tape.decks)Engine.Validate(deck);
