@@ -34,6 +34,7 @@ namespace MemeDuel
         public Vector2 DefendedUI(int seat)=>ToUI(arena.TransformPoint(DefendedPoint(seat)));
         void DefendAt(float age)
         {
+            if(age<0&&!Stone&&!reduced)cam.fieldOfView=Lens*(1+BraceLens(age));
             int seat=Shot.dest;
             var pet=pets[seat];
             if(!pet||!pet.isActiveAndEnabled)return;
@@ -46,7 +47,7 @@ namespace MemeDuel
             // soles below the platform before the card arrived.
             if(!reduced){
                 float focus=Throb(age,-.47f,-.021f,Mathf.Min(.73f,Remaining));
-                float size=(1+.225f*focus);
+                float size=1+(Stone?.225f:.07f+.155f*Shake)*focus;
                 pet.transform.localScale=companionSize*size;
             }
             var dir=pet.transform.InverseTransformDirection(arena.TransformDirection(strikeUnit));

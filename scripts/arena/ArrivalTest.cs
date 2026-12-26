@@ -13,15 +13,15 @@ public static class ArrivalTest
     }
     static void Near(float a,float b,string label)=>Need(Math.Abs(a-b)<.0001f,label);
 
-    static float[] Source(string folder,int take)
+    static float[] Source(string folder,int take,string stem="trung")
     {
         if(string.IsNullOrEmpty(folder)){
-            // Isolated contact at sample zero. Keep the right channel silent to
+            // Isolated contact at the expected peak. Keep the right channel silent to
             // check the return path and prevent stereo crosstalk.
-            var impulse=new float[Rate];impulse[0]=.92f;
+            var impulse=new float[Rate];impulse[stem=="trung"?0:2*(int)(Rate*.19f)]=.92f;
             return impulse;
         }
-        var data=File.ReadAllBytes(Path.Combine(folder,"trung-"+take+".wav"));
+        var data=File.ReadAllBytes(Path.Combine(folder,stem+"-"+take+".wav"));
         int channels=BitConverter.ToInt16(data,22);
         Need((channels==1||channels==2)&&BitConverter.ToInt16(data,20)==1&&
              BitConverter.ToInt32(data,24)==Rate&&BitConverter.ToInt16(data,34)==16&&
@@ -37,6 +37,54 @@ public static class ArrivalTest
     {
         var shape=LandingSound.Get(voice);
         return LandingSound.Render(Source(folder,shape.Take),Rate,shape);
+    }
+
+    public static float[] Strike(string folder,int voice,int take)
+    {
+        var raw=Source(folder,take,StrikeSound.Stem(voice));
+        return StrikeSound.Render(raw,Rate,voice);
+    }
+
+    static void StrikeTests(string folder)
+    {
+        var keys=new HashSet<string>();
+        float lastDuck=0;
+        var tailEnergy=new double[2];
+        for(int v=StrikeSound.Card;v<=StrikeSound.Final;v++){
+            var shape=StrikeSound.Get(v);
+            Need(shape.Duck>lastDuck&&shape.Duck<1,"independent music recovery");
+            lastDuck=shape.Duck;
+            foreach(string key in new[]{"slam","directHit","finishHit","quake","attack"}){
+                string expected=v==StrikeSound.Card?"slam":v==StrikeSound.Final?"finishHit":"directHit";
+                Need(StrikeSound.Applies(key,v)==(key==expected)&&!StrikeSound.Applies(key,0),"cue mapping");
+            }
+            int contact=v==StrikeSound.Card?0:Rate*19/100;
+            for(int take=1;take<=StrikeSound.Takes(v);take++){
+                Need(keys.Add(StrikeSound.Key(v,take)),"duplicate cached sound");
+                var raw=Source(folder,take,StrikeSound.Stem(v));
+                var copy=(float[])raw.Clone();
+                var a=StrikeSound.Render(raw,Rate,v);
+                var b=Strike(folder,v,take);
+                Need(a.Length==raw.Length&&b.Length==a.Length,"unaltered cue length");
+                float peak=0;
+                int at=0;
+                double tail=0;
+                for(int s=0;s<a.Length;s++){
+                    float x=Math.Abs(a[s]);
+                    if(peak<x){peak=x;at=s/2;}
+                    Need(a[s]==b[s]&&raw[s]==copy[s]&&x<=.9001f,"stable battle sound");
+                    if(string.IsNullOrEmpty(folder)&&s%2==1)Need(x==0,"battle crosstalk");
+                    if(s/2>contact+Rate/9)tail+=x*x;
+                }
+                Need(peak>.3f&&Math.Abs(at-contact)<=Rate/200,"contact "+v+"-"+take+" at "+at);
+                Need(a[a.Length-1]==0&&a[a.Length-2]==0,"rest after hit");
+                if(v!=StrikeSound.Card&&!string.IsNullOrEmpty(folder)){
+                    Need(tail>tailEnergy[take-1],"progressive decay "+v+"-"+take);
+                    tailEnergy[take-1]=tail;
+                }
+            }
+        }
+        Need(keys.Count==9,"complete set of battle voices");
     }
 
     public static int Check(string folder)
@@ -82,6 +130,7 @@ public static class ArrivalTest
             Need(peak>.3f&&first>=0&&first<Rate/100,"onset within 5 ms");
             Need(Math.Abs(mixed[mixed.Length-1])<.00001f,"end at rest");
         }
+        StrikeTests(folder);
         return frames.Count;
     }
 }

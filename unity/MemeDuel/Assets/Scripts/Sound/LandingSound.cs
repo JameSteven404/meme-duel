@@ -3,7 +3,7 @@ using System;
 namespace MemeDuel
 {
     // Render once in the existing audio loader, never on the mixer thread.
-    // The same three approved "trung" takes also drive the unaltered battle hit.
+    // The same three approved "trung" takes also drive the shorter battle hit.
     // Only their spectral balance, contact echoes and decay change at a landing.
     internal static class LandingSound
     {

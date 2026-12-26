@@ -264,6 +264,8 @@ namespace MemeDuel
                     "one swoosh before impact "+key+" "+launched+"/"+cued+"/"+met);
                 Verify(heard.Contains("damage"),"strike: "+all);
                 bool last=key=="hit-final";
+                Verify(heard.FindAll(k=>k=="finishHit").Count==(last?1:0)&&
+                    heard.FindAll(k=>k=="directHit").Count==(last?0:1),"one battle voice "+all);
                 Verify(heard.Contains("horn")==last&&heard.Contains("quake")==last&&heard.Contains("lose")==last,"only the last blow is a finish: "+all);
                 if(last)Verify(audioBus.Playing==Tune.Duel,"calm after the end");
             }

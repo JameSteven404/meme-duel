@@ -129,7 +129,10 @@ namespace MemeDuel
                 -(.41f*primary+.21f*echo)*Vector3.up;
             arena.localRotation=Quaternion.Euler(1.13f*primary+.39f*second,.35f*second,
                 -.95f*primary+.46f*second);
-            cam.fieldOfView=Lens*(1-.0402f*major-.0161f*echo);
+            bool braced=Striking&&Connected;
+            float pull=braced?BraceLens(StrikeAge):0;
+            float zoom=braced?(Stone?.036f:0):.0402f;
+            cam.fieldOfView=Lens*(1+pull-zoom*major-.0161f*echo);
             PeakBoard=Mathf.Max(PeakBoard,arena.localPosition.magnitude);
             foreach(var pose in poses)PeakNeighbor=Mathf.Max(PeakNeighbor,pose.Move(age));
         }

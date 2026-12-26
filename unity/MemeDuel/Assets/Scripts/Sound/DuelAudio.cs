@@ -297,7 +297,8 @@ namespace MemeDuel
                 case "quake": case "directHit": case "finishHit": case "slam":
                     s = body;
                     float length = kind == "slam" && variant >= 1 && variant <= LandingSound.Count
-                        ? LandingSound.Get(variant).Duck : kind == "quake" ? 1.4f : HitDuck;
+                        ? LandingSound.Get(variant).Duck : StrikeSound.Applies(kind, variant)
+                        ? StrikeSound.Get(variant).Duck : kind == "quake" ? 1.4f : HitDuck;
                     duckRemaining = Mathf.Max(duckRemaining, length);
                     break;
                 case "damage":

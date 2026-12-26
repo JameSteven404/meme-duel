@@ -214,7 +214,7 @@ namespace MemeDuel
             if(Responding){DrawResponse();return;}
             if(Finale){DrawEnding();return;}
             if(Spotlight)return;
-            if(Striking){if(Direct)DirectGuide();else DrawStrike();}
+            if(Striking){if(Direct)DirectGuide();else DrawStrike();WarnOfFinish();}
             if(drawPhase&&!dramatic)DrawNewCards();
             if(!dramatic && !Striking){
                 if(Announcing)AnnouncePhase();

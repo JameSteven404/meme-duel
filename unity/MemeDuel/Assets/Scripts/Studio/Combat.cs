@@ -127,6 +127,9 @@ namespace MemeDuel
             if(attacker==null)return;
             if(Direct){DirectMotion(p);return;}
             if(!swung&&StrikeAge>=-.235f){swung=true;sound?.Cue("attack");} // The whoosh is loudest .235 s in.
+            if(!launched&&FinishingStrike&&StrikeAge>=-DuelAudio.HitLead){
+                launched=true;sound?.Cue("finishHit",StrikeSound.Final);
+            }
             float age=StrikeAge*FightPace,after=age-Freeze;
             var home=Quaternion.Euler(0,Shot.side==0?0:180,0);
             float aim=.8f*Vector3.SignedAngle(home*Vector3.forward,strikeUnit,Vector3.up);
@@ -147,7 +150,7 @@ namespace MemeDuel
             }else{
                 if(!collided){
                     collided=true;
-                    sound?.Cue("slam");
+                    if(!launched)sound?.Cue("slam",StrikeSound.Card);
                     CrackAt(dst,.92f*blow,hue);
                     MakeWave(dst,Shake*blow*1.15f,null,attacker);
                 }
@@ -164,9 +167,9 @@ namespace MemeDuel
                 float light=(1.2f+1.65f*blow)*(1+.14f*EaseOut(after/.15f));
                 Panel(flash,Vector3.Lerp(hit,dst,.45f)+Vector3.up*.2f,Quaternion.identity,light,light);
                 Tint(flash,Alpha(Color.Lerp(Ivory,hue,Ease(0,.16f,after)),1-Ease(.0f,.20f,after)));
-                Shock(open?0:after+.033f,blow*Shake,strikeUnit);
+                Shock(open?0:after+.033f,blow*Shake*(FinishingStrike?1:.80f),strikeUnit);
                 Widen(StrikeAge,blow,.95f*AfterHit);
-                Spark(dst,Mathf.Clamp01(after/.37f),hue,9);
+                Spark(dst,Mathf.Clamp01(after/.37f),hue,FinishingStrike?12:5);
             }
             var pose=Quaternion.AngleAxis(nose,strikeSide)*Quaternion.Euler(0,turn,0)*home;
             if(age<0||!Leaves(attacker)||after<0){

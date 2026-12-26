@@ -181,11 +181,11 @@ namespace MemeDuel
                     Prism(p,j==0?52:29,color,a*(j==0?1:.21f),-theta*57);
                 }
             }else{
-                // Only show points that identify a material or the ritual seal.
-                if(route==6)return;
-                int count=route==0?2:route==2?Mathf.Clamp(gifts.Count,1,6):4;
+                // A stack already has a moving edge for each of its materials.
+                if(route==2||route==6)return;
+                int count=route==0?2:4;
                 for(int n=0;n<count;n++){
-                    float angle=n*Tau/count+t*(route==2?3.92f:1.4f);
+                    float angle=n*Tau/count+t*1.4f;
                     var dir=Rot2(angle);
                     var p=origin+new Vector2(dir.x*486,dir.y*246)*span;
                     var c=n%2==0?ink:other;
@@ -197,20 +197,42 @@ namespace MemeDuel
                 }
             }
         }
+        // Public payment order runs left to right. Keep one focus card or a
+        // pair at full size and tuck the two wings in on different levels.
+        static Pose MaterialLane(int index,int count,float pitch)
+        {
+            float middle=(count-1)*.5f;
+            float offset=index-middle;
+            float inner=(count&1)==0?.5f:0;
+            float wing=count<=2?0:(Mathf.Abs(offset)-inner)/(middle-inner);
+            float direction=offset==0?0:Mathf.Sign(offset);
+            // Leave outer lanes straight across when a late card must cross
+            // the whole table to reach the last seat of a crowded group.
+            float tuck=Mathf.Clamp((pitch-190)*.12f,0,18);
+            float x=offset*pitch-direction*tuck*wing*wing;
+            float y=16+direction*(12-52*wing);
+            float width=pitch*.81f*(1-.20f*wing);
+            var size=new Vector2(width,width*Prints.FaceH/Prints.FaceW);
+            return new Pose(origin+new Vector2(x,y),size,direction*(5.2f+3*wing),false);
+        }
+        static float MaterialIn(float t,int j)=>EaseOut((t-.027f*j)/.34f);
         void PresentMaterials(float t,float alpha)
         {
             int count=Math.Min(gifts.Count,8);
             if(t>1.23f||count==0)return;
+            float pitch=Mathf.Min(340,1480f/count);
+            bool labels=t<=.9f&&(Channel==1||Channel==2||Channel==4||Channel==5);
+            float bottom=0;
             for(int j=0;j<count;j++){
                 float side=j-(count-1)*.5f;
                 float pos=count==1?0:side*2/(count-1);
-                float appear=EaseOut((t-.027f*j)/.34f);
+                float appear=MaterialIn(t,j);
                 float fold=Ease(.61f+.011f*j,1.15f+.009f*j,t);
-                float free=1-fold;
-                float w=Mathf.Min(265,1190f/count),h=w*1.46f;
-                Vector2 p=origin+new Vector2(side*(w+48),36+17*Mathf.Abs(pos));
+                var lane=MaterialLane(j,count,pitch);
+                float h=lane.size.y;
+                Vector2 p=lane.at;
                 if(j<giftsAt.Count)p=Vector2.Lerp(giftsAt[j].at,p,appear);
-                float yaw=pos*6*appear;
+                float yaw=lane.angle;
                 float swirl=Sin(fold*Mathf.PI);
                 switch(Channel){
                     case 0:
@@ -218,7 +240,10 @@ namespace MemeDuel
                         p=Vector2.Lerp(p,origin,fold)+Rot2(fold*5.31f+.38f)*swirl*s*221;
                         yaw+=fold*158*s;break;
                     case 1:
-                        p=Vector2.Lerp(p,origin,fold)+new Vector2(-19*pos,-171*pos)*swirl;
+                        // A larger print needs less travel to keep its lower
+                        // edge above the level row throughout the beat.
+                        float lift=Mathf.Min(171,240-pitch*.3f);
+                        p=Vector2.Lerp(p,origin,fold)+new Vector2(-19*pos,-lift*pos)*swirl;
                         yaw-=pos*fold*36;break;
                     case 2:
                         // Overlay the materials like a stack, from the outside
@@ -232,7 +257,7 @@ namespace MemeDuel
                         yaw-=pos*fold*10;break;
                     case 4:
                         p=Vector2.Lerp(p,origin,fold)+Vector2.up*swirl*(j%2==0?119:-119);
-                        yaw=0;break;
+                        yaw*=1-fold;break;
                     case 5:
                         p=Vector2.Lerp(p,origin+new Vector2(pos*555,0),appear)-Vector2.up*fold*64;
                         yaw=-pos*5;break;
@@ -249,15 +274,34 @@ namespace MemeDuel
                 float grown=Mathf.Clamp01(appear*4),fade=alpha*grown*(1-Ease(.88f,1,fold));
                 // A partner that lay on the table is solid from the first frame.
                 FlatPrint(id,card,yaw,j<giftsAt.Count?1-Ease(.88f,1,fold):fade,glow,.96f*grown);
-                if(id<0||t>.9f)continue;
+                if(labels){
+                    // Include the lower shadow and both possible corners of a tilted print.
+                    float theta=yaw*Mathf.Deg2Rad;
+                    float edge=p.y+card.height*.535f*Mathf.Abs(Cos(theta))+card.width*.53f*Mathf.Abs(Sin(theta));
+                    bottom=Mathf.Max(bottom,edge);
+                }
+            }
+            if(!labels||bottom>=688)return;
+            // Keep each level under its own lane as the prints converge. A card
+            // leaving the hand can still cross this row, so let it clear first.
+            float y=Mathf.Clamp(bottom+32,origin.y+100+pitch*.59f,716);
+            float opacity=alpha*(1-Ease(674,688,bottom));
+            float width=Mathf.Min(208,(Channel==5&&count>1?1110f/(count-1):pitch)-22);
+            for(int j=0;j<count;j++){
+                float appear=MaterialIn(t,j);
+                int id=gifts[j];
+                if(id<0||j<giftsAt.Count&&giftsAt[j].back&&appear<.5f)continue;
                 var c=db.cards[id];
                 string tag=Channel==5&&c.scale>0?"THANG   "+c.scale:Channel==1?
                     (c.tuner?"TUNER  •  CẤP ":"CẤP   ")+c.level:Channel==2?"CẤP   "+c.level:
                     Channel==4&&c.style=="link"?"LINK   "+c.level:null;
                 if(tag!=null){
-                    var label=Central(new Vector2(p.x,card.yMax+34),Mathf.Clamp(w,128,207),38);
+                    float x=Channel==5&&count>1?origin.x+555*(2f*j/(count-1)-1):MaterialLane(j,count,pitch).at.x;
+                    Color key=Channel==5?(x<origin.x?summonColors[5]:signalColors[5]):hue;
+                    float fade=opacity*Mathf.Clamp01(appear*4);
+                    var label=Central(new Vector2(x,y),width,40);
                     Box(label,Alpha(Ink,fade),7);
-                    Mid(Inset(label,3),tag,17,Alpha(glow,fade),Face.Bold,12);
+                    Mid(Inset(label,3),tag,19,Alpha(key,fade),Face.Bold,14);
                 }
             }
         }
