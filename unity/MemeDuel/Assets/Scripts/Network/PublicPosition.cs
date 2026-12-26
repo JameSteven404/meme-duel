@@ -21,18 +21,36 @@ namespace MemeDuel
             output.Write(cards.Length);
             foreach(int id in cards)output.Write(id);
         }
-        static void WriteSide(BinaryWriter output,Side side)
+        static void Tallies(BinaryWriter output,Tally[] list)
+        {
+            output.Write(list.Length);
+            foreach(var t in list){Text(output,t.name);output.Write(t.n);}
+        }
+        static void Marks(BinaryWriter output,Mark[] list)
+        {
+            output.Write(list.Length);
+            foreach(var m in list){output.Write(m.id);Text(output,m.text);}
+        }
+        static void WriteSupport(BinaryWriter output,SupportState s)
+        {
+            output.Write(s.hidden);
+            if(s.hidden)return;
+            output.Write(s.id);
+            output.Write(s.host_side);
+            output.Write(s.host_slot);
+            output.Write(s.negated);
+            Tallies(output,s.counters);
+        }
+        static void WriteSide(BinaryWriter output,SideState side)
         {
             output.Write(side.lp);
             output.Write(side.deck);
             output.Write(side.normal);
             output.Write(side.hand.Length);
             output.Write(side.extra.Length);
-            output.Write(side.ground);
-            output.Write(side.locked);
             Pile(output,side.grave);
             Pile(output,side.@out);
-            Pile(output,side.high);
+            Marks(output,side.bans);
             output.Write(side.units.Length);
             foreach(var u in side.units){
                 output.Write(u.hidden);
@@ -40,22 +58,24 @@ namespace MemeDuel
                 output.Write(u.id);
                 output.Write(u.atk);
                 output.Write(u.def);
+                output.Write(u.level);
+                output.Write(u.attacks);
                 output.Write(u.guard);
-                output.Write(u.used);
-                output.Write(u.shield);
-                output.Write(u.muted);
-                output.Write(u.frozen);
+                output.Write(u.negated);
                 Pile(output,u.overlay);
+                Tallies(output,u.counters);
+                Marks(output,u.marks);
             }
             output.Write(side.supports.Length);
-            foreach(var s in side.supports){
-                output.Write(s.hidden);
-                output.Write(s.exposed);
-                if(s.hidden)continue;
-                output.Write(s.id);
-                output.Write(s.bound);
-            }
+            foreach(var s in side.supports)WriteSupport(output,s);
+            WriteSupport(output,side.ground);
         }
+        // The seat that is choosing sees a cost or a pick before the other one does. In between the
+        // two players look at different tables, so there is no code to compare until the choice is made.
+        // Giving up or running out of time may freeze them like that, so it keeps the last code.
+        public static bool Settled(LanTransport.Event frame)=>
+            frame.packet.state.reason is not ("surrender" or "time")&&
+            frame.packet.state.ask.kind is ("" or "wait" or "act" or "respond" or "trigger" or "victim");
         public static string Digest(LanTransport.Event frame)
         {
             var b=frame.packet.state;
@@ -70,22 +90,31 @@ namespace MemeDuel
                 output.Write(frame.awaySkin);
                 output.Write(frame.homeFamiliar);
                 output.Write(frame.awayFamiliar);
-                output.Write(b.rev);
+                output.Write(b.turn);
                 output.Write(b.active);
                 output.Write(b.actor);
-                output.Write(b.turn);
                 output.Write(b.winner);
-                output.Write(b.pendulum);
-                Text(output,b.phase);
+                Text(output,b.stage);
                 Text(output,b.reason);
                 output.Write(b.chain.Length);
                 foreach(var link in b.chain){
-                    output.Write(link.side);
+                    output.Write(link.seat);
                     output.Write(link.id);
-                    Text(output,link.verb);
-                    output.Write(link.from);
-                    output.Write(link.to);
-                    output.Write(link.target);
+                    output.Write(link.effect);
+                    Text(output,link.state);
+                    output.Write(link.targets.Length);
+                    foreach(var t in link.targets){
+                        output.Write(t.side);
+                        Text(output,t.zone);
+                        // Only a place on the table is public. The target may be face-down.
+                        if(t.Where==Zone.Unit||t.Where==Zone.Back)output.Write(t.slot);
+                    }
+                }
+                output.Write(b.summon.id);
+                Text(output,b.summon.how);
+                foreach(var fighter in new[]{b.fight.from,b.fight.to}){
+                    output.Write(fighter.side);
+                    output.Write(fighter.slot);
                 }
                 foreach(var side in b.sides)WriteSide(output,side);
                 output.Flush();

@@ -85,6 +85,51 @@ test('retired and pending records cannot silently restore a printed asset', () =
   assert.throws(() => check(false,'pending','b'.repeat(64)))
 })
 
+test('every lesson opens with art for its featured card and both sides of the board', () => {
+  const {lessons}=JSON.parse(readFileSync(new URL('../../arena/data/academy.json',import.meta.url),'utf8'))
+  assert.ok(lessons.length)
+  for(const {key,card,board} of lessons){
+    const check=ref=>{
+      const code=ref.split('@')[0]
+      const row=reviews[code]
+      assert.ok(row?.sha256 && row.status!=='held' && row.art!=='pending', key+' / '+code+' cần ảnh')
+    }
+    check(card)
+    for(const seat of board.seats){
+      for(const area of ['hand','field','back','grave','deck','extra']){
+        for(const ref of seat[area]??[])check(ref)
+      }
+    }
+  }
+})
+
+test('the offline walkthrough follows the actual opening, battle and response lessons', () => {
+  const read=file=>readFileSync(new URL('../../'+file,import.meta.url),'utf8')
+  const {lessons}=JSON.parse(read('arena/data/academy.json'))
+  const chain=lessons.findIndex(l=>l.key==='chain')
+  assert.deepEqual(lessons.slice(0,2).map(l=>l.key),['first','strike'])
+  assert.ok(chain>1)
+  const guides=['docs/rust/CHOI-NGAY.md','docs/rust/HUONG-DAN-CHOI.md','arena/print/quickstart.html']
+  for(const path of [...guides,'docs/rust/QUYEN-DAP-TRA.md']){
+    const copy=read(path).replace(/<[^>]*>|\*\*/g,'')
+    assert.ok(copy.toLowerCase().includes('bài '+(chain+1)),path)
+    for(const phrase of ['Phản Đối!', 'Xem luồng rep', 'Về bàn đấu', 'hai bên liên tiếp bỏ qua',
+                         'Tự động','Luôn hỏi','Không hỏi']){
+      assert.ok(copy.includes(phrase),path+' / '+phrase)
+    }
+    assert.doesNotMatch(copy,/Thử đáp trả|Dừng ở #3|Nối #4|chốt luồng rep ngay|Bước tiếp theo/i,path)
+    if(!guides.includes(path))continue
+    assert.match(copy,/viền vàng/i,path)
+    assert.match(copy,/viền xanh/i,path)
+    for(const phrase of ['Where Banana','Mèo Xoay Ú Ì Á','Mèo Trọc Bingus','Ctrl+F']){
+      assert.ok(copy.includes(phrase),path+' / '+phrase)
+    }
+    for(const turn of lessons[1].turns){
+      for(const n of turn.why.match(/\d\.\d{3}/g)??[])assert.ok(copy.includes(n),path+' / '+n)
+    }
+  }
+})
+
 test('private and unconfirmed pictures cannot enter the four complete lists', () => {
   const sets = JSON.parse(readFileSync(new URL('../../arena/data/curated.json',import.meta.url),'utf8'))
   assert.equal(sets.length,4)

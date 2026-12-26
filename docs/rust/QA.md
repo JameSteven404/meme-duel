@@ -27,6 +27,23 @@ Ghi rõ bản Windows, vai trò, Wi-Fi hay mạng dây, bước cuối, lượt,
 
 ## Chọn phép thử theo thay đổi
 
+### Bản Windows chơi với máy và qua LAN
+
+Để thử trên máy sạch, mở Developer PowerShell có `VCToolsRedistDir` và đóng kèm thư viện x64 từ bộ phân phối lại Visual C++. Gói này giữ nguyên chế độ chơi với máy và LAN. Giải nén vào thư mục mới để tránh dùng nhầm DLL hoặc dữ liệu của lần thử trước.
+
+```powershell
+$crt = Get-ChildItem "$env:VCToolsRedistDir\x64\Microsoft.VC*.CRT\vcruntime140.dll" -ErrorAction Stop | Select-Object -First 1
+.\scripts\arena\build.ps1 -ReleaseZip -VCRuntime $crt.FullName
+$dir = Join-Path $env:TEMP ('duel-table-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive .\arena\out\Meme-Duel-Windows.zip $dir
+$label = 'controls-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+.\scripts\arena\check-player.ps1 -Player "$dir\MemeDuel.exe" -Scenario controls -Width 1280 -Height 720 -Label $label
+```
+
+Xem ảnh trong thư mục của nhãn: lệnh cạnh lá, ô sáng, khay hỏi, chuỗi và bảng trạng thái phải đọc được. Lặp lại ở 1920 × 1080 với nhãn khác.
+
+Khi chơi thử, hỏi người chơi lá nào sẽ rời sân, bấm nút gì để đổi ý và mắt xích nào sẽ được xử lý trước nếu họ bỏ qua. Ghi riêng lần cần gợi ý và lần bấm nhầm.
+
 ### Gói thử Internet
 
 Dựng [thành phần iroh](../../experiments/iroh-tunnel/README.md) và dùng thư viện x64 từ bộ phân phối lại Visual C++ của máy dựng. Đặt `VCToolsRedistDir` trong Developer PowerShell. Lệnh dưới dùng một gói và một tên ZIP riêng, giữ nguyên gói LAN.
@@ -47,12 +64,12 @@ Hai phiên Unity đều phải ghi nhận đã kết nối qua Internet Beta và
 | Phần vừa sửa | Kiểm tra nhanh | Kiểm tra trước khi giao |
 | --- | --- | --- |
 | Tên, ảnh hoặc ghi công | Tìm mã, tên cũ có dấu và không dấu, tên meme quốc tế. Đối chiếu hồ sơ gốc. | `node --test scripts/arena/review.test.mjs`, `node scripts/arena/sources.mjs --check`, `node scripts/arena/check-guide.mjs` và cảnh `framing` |
-| Lệnh, bộ, luật thắng | `cargo test --locked -p meme-duel-core` | Kiểm toàn workspace, phát lại các ván cũ, chạy `album`, `practice` và `long` |
-| Bộ mẫu và độ khó | `node --test scripts/arena/balance-book.test.mjs scripts/arena/balance-replay.test.mjs` | [Chạy lại 17 lịch trên Rust](DOI-CHIEU-BOT.md) và ghi riêng các cặp có thay đổi |
+| Lệnh, bộ, luật thắng | `cargo test --locked -p meme-duel-core` | Kiểm toàn workspace, phát lại các ván cũ, chạy `album`, `practice`, `clock` và `long` |
+| Bộ mẫu và độ khó | `node --test scripts/arena/balance-book.test.mjs` | Cảnh `newrules` và `long`, rồi ghi riêng các bộ có thay đổi |
 | Studio | `node studio/test/packet.mjs` | [Dựng hai gói](../../studio/README.md), thử nhập, xuất và mô phỏng trên Chromium, Firefox, WebKit |
 | Ảnh chờ và gói đóng góp | `python -B -X utf8 scripts/arena/inbox/test_ingest.py` | `node scripts/arena/inbox/test.mjs --timing` gồm thử mã thời gian với FFmpeg |
 | Kho bài | `firstopen` thử ngay từ khung sảnh đầu tiên, `click` thử các nút | [Ba lần đo sau khi ở sảnh](HIEU-NANG-KHO.md) và `node --test scripts/arena/performance.test.mjs` |
-| Cảnh và âm | `impact`, `festival` | [Đồng hồ clip, thử khựng và âm thanh](CLIP-X1.md), kiểm trực tiếp phản ứng của từng linh thú |
+| Cảnh và âm | `impact`, `ending`, `festival` | [Đồng hồ clip, thử khựng và âm thanh](CLIP-X1.md), kiểm trực tiếp phản ứng của từng linh thú |
 | Mạng | `cargo test --locked -p meme-duel-lan` | `lan` với cả hai nhóm bộ, [Linux và Windows](LAN.md), sau đó thực hiện phiếu hai máy |
 | Web | `npm run typecheck` và `npm test` | `npm run build`, `npm run build:pages`, `node scripts/arena/check-pages.mjs` |
 
@@ -64,8 +81,7 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --release --locked --workspace
 cargo test --release --locked -p meme-duel-lan --example lan_peer
 cargo test --release --locked -p meme-duel-lan --test receipt unread_result_keeps_the_full_rejoin_window -- --ignored --exact
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
-python -B -X utf8 scripts/arena/check-saves.py
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Phép thử chờ nối lại mất hơn 45 giây. Bộ mặc định bỏ qua phép thử này. Trong phần kiểm trò chơi, chạy cả hai bên đi trước, kiểm ván đầu hàng, lệnh trùng và phản ứng từ tay. Đừng kết luận rằng cả hai tay bài giống nhau từ việc mã bàn khớp.
@@ -82,7 +98,7 @@ Expand-Archive -LiteralPath 'arena\out\Meme-Duel-Windows.zip' -DestinationPath $
 $player = (Resolve-Path (Join-Path $folder 'MemeDuel.exe')).Path
 node scripts/arena/check-guide.mjs $folder
 node scripts/arena/check-prints.mjs --assets (Join-Path $folder 'MemeDuel_Data\StreamingAssets')
-foreach ($case in 'firstopen','curated','all','tactics','chain','languages','click','framing','practice','recovery','album','impact','festival','lan') {
+foreach ($case in 'firstopen','curated','all','drag','chain','clock','ending','languages','click','framing','practice','recovery','album','impact','festival','lan') {
     .\scripts\arena\check-player.ps1 -Player $player -Scenario $case -Label "$batch-$case" -Timeout 600
 }
 .\scripts\arena\check-player.ps1 -Player $player -Scenario lan -FullArt -Label "$batch-full"

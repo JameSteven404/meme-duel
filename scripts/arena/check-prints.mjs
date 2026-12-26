@@ -45,11 +45,11 @@ try {
           return .299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2];
         };
       }
-      const [art,print]=await Promise.all([decode(images[0],600,600),decode(images[1],660,1062)]);
+      const [art,print]=await Promise.all([decode(images[0],600,600),decode(images[1],726,1062)]);
       const row={source,code:printCode,n:0,same:0,blend:0,high:0,highSame:0,highBlend:0};
       // Stay clear of the frame. Check 37 × 37 points on every face.
       for(let y=12;y<589;y+=16)for(let x=12;x<589;x+=16) {
-        const a=art(x,y),b=art(x,y+1),p=print(x+30,y+122);
+        const a=art(x,y),b=art(x,y+1),p=print(x+63,y+122);
         const same=Math.abs(a-p),blend=Math.abs(.5*(a+b)-p);
         row.n++;row.same+=same;row.blend+=blend;
         if(Math.abs(a-b)>60){row.high++;row.highSame+=same;row.highBlend+=blend}

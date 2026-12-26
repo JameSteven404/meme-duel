@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('demo','chapter','effects','sample','lab','impact','festival','foils','controls','chain','response','companions','ornaments')][string]$Take='demo',
+    [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments')][string]$Take='demo',
     [string]$Label,
     [string]$Player,
     [ValidateRange(720,2160)][int]$Height=1080,
@@ -15,7 +15,7 @@ if(!$Label) {$Label='movie-'+$Take+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss')}
 if($Label -notmatch '^[A-Za-z0-9_-]{1,60}$'){throw 'Invalid take label'}
 $folder=Join-Path $root "arena\out\qa\$Label"
 if(!$Name) {
-    $Name=@{demo='Meme-Duel-Demo';chapter='Meme-Duel-Tap-1';effects='Meme-Duel-Trieu-Hoi';sample='Thu-Mo-Dau';lab='Thu-Tranh';impact='Meme-Duel-Va-Cham';festival='Meme-Duel-Phong-An';foils='Meme-Duel-Do-Hiem';controls='Meme-Duel-Dieu-Khien';chain='Meme-Duel-Giai-Chuoi';response='Meme-Duel-Luot-Doi-Thu';companions='Meme-Duel-Linh-Thu';ornaments='Meme-Duel-San-3D'}[$Take]
+    $Name=@{demo='Meme-Duel-Demo';effects='Meme-Duel-Trieu-Hoi';impact='Meme-Duel-Va-Cham';festival='Meme-Duel-Phong-An';foils='Meme-Duel-Do-Hiem';controls='Meme-Duel-Dieu-Khien';chain='Meme-Duel-Giai-Chuoi';companions='Meme-Duel-Linh-Thu';ornaments='Meme-Duel-San-3D'}[$Take]
 }
 if($Phone){
     if($Height -gt 1080){throw 'For phone exports use a 720p to 1080p take'}
@@ -37,7 +37,7 @@ try {
     if(!(Select-String -LiteralPath 'player.log' -Encoding UTF8 -Pattern "Movie PASS.*$Take.* $frames frames" -Quiet)){throw 'Take mismatch'}
     if((Get-ChildItem -File -Filter '?????.jpg').Count -ne $frames){throw 'Missing frames'}
     $sound=& ffprobe -v error -of json -show_streams audio.wav | ConvertFrom-Json
-    if($sound.streams[0].duration_ts -ne $frames*800 -or $sound.streams[0].channels -ne 2 -or $sound.streams[0].sample_rate -ne 24000){
+    if($sound.streams[0].duration_ts -ne $frames*1600 -or $sound.streams[0].channels -ne 2 -or $sound.streams[0].sample_rate -ne 48000){
         throw 'PCM and picture lengths disagree'
     }
     $lines=@(Get-Content -LiteralPath 'chapters.tsv' -Encoding UTF8)

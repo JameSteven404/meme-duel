@@ -19,7 +19,7 @@ namespace MemeDuel
             try{
                 Picture(full,Get(id));
                 if(tier>0){
-                    foilPhases[3]=-1;
+                    foilSteps[3]=-1;
                     Picture(full,Surface(tier,id,true,optical,raised));
                 }
             }finally{GUI.EndGroup();}

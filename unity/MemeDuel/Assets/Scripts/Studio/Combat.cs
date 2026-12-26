@@ -24,6 +24,15 @@ namespace MemeDuel
         public bool PileMoving(Station z)=>z.zone==Zone.Grave&&(heldPiles&(1<<z.side))!=0;
         void HoldGraves()
         {
+            if(dramatic){
+                // A paid card still rises from its slot. Its pile takes it once the scene covers the table.
+                int seat=Shot.side;
+                var before=previousView.sides[seat].grave;
+                if(Shot.paid==null||!System.Array.Exists(Shot.paid,c=>c.id>=0&&Fewer(goalView.sides[seat].grave,before,c.id)))return;
+                heldPiles|=1<<seat;
+                ShowZone(Find(Zone.Grave,seat),previousView.sides[seat]);
+                return;
+            }
             foreach(var e in exits){
                 if(e.kind!="break"||(heldPiles&(1<<e.side))!=0)continue;
                 var old=previousView.sides[e.side];
@@ -40,20 +49,6 @@ namespace MemeDuel
             heldPiles=0;
         }
         Station attacker,defender;
-        (bool broken,string label) clash;
-        // Rust also emits "shield" without a card or a slot for equal ATK/DEF.
-        // Only the shield at the actual target can colour this strike.
-        internal static (bool broken,string label) StrikeNotice(Cue attack,Cue[] cues)
-        {
-            if(attack.target<0)return default;
-            bool tied=false;
-            foreach(var e in cues){
-                if(e.kind!="shield"||e.side!=attack.dest)continue;
-                if(e.slot==attack.target)return (true,"VỠ KHIÊN");
-                if(e.slot==-1)tied=true;
-            }
-            return tied?(false,"Hòa chỉ số • Không mất LP"):default;
-        }
         int faceDefender;
         Vector3 strikeUnit,strikeSide;
         public bool Acting(Station z)
@@ -83,13 +78,14 @@ namespace MemeDuel
             dst=defender!=null?Over(defender):DefendedPoint(c.dest);
             strikeUnit=dst-src;strikeUnit.y=0;strikeUnit.Normalize();
             strikeSide=Vector3.Cross(strikeUnit,Vector3.up);
-            faceDefender=-1;clash=StrikeNotice(c,goalView.cues);
+            faceDefender=-1;
             if(defender!=null){
                 var f=previousView.sides[c.dest].units[c.target];
                 if(!f.hidden)faceDefender=f.id;
                 foreach(var e in goalView.cues){
                     if(e.kind=="flip"&&e.side==c.dest&&e.slot==c.target)faceDefender=e.id;
                 }
+                WeighBlow();
             }
         }
         static float Throb(float p,float on,float top,float off)=>Ease(on,top,p)*(1-Ease(top,off,p));
@@ -106,59 +102,123 @@ namespace MemeDuel
             s.face.enabled=size>.01f;
             if(s.face.enabled)prints.TintFace(s.face,id);
         }
+        // Two monsters. The attacker swings back, flies the whole way, and everything stops on the blow. The card
+        // that lost shows its cracks while it stands still and is thrown apart, away from the hit.
+        const float FightAt=.36f,Contact=1.04f;
+        float blow;
+        bool Fighting=>Shot.kind=="attack"&&defender!=null;
+        float HitAt=>Direct?ArrivalAt:FightAt;
+        float AfterHit=>bodyLength-touchAt*FightAt;
+        // Everything after the blow is written for a full scene and squeezed into a short one.
+        float FightPace=>Mathf.Max(1,.90f/AfterHit);
+        float Freeze=>.055f+.05f*blow;
+        // Cards leave the table from here, as a part of the scene.
+        float ExitAt=>Fighting?FightAt+Freeze/FightPace/touchAt:.515f;
+        bool Falls(Station s)=>exits.Exists(e=>e.zone==s&&e.kind=="break");
+        bool Leaves(Station s)=>exits.Exists(e=>e.zone==s&&e.kind!="break");
+        void WeighBlow()
+        {
+            var u=previousView.sides[Shot.side].units[Shot.slot];
+            int atk=u.id>=0?u.atk:db.cards[Shot.id].atk;
+            blow=deadly?1.18f:Mathf.Lerp(.68f,1.06f,Mathf.InverseLerp(500,3200,atk));
+        }
         void StrikeMotion(float p)
         {
             if(attacker==null)return;
             if(Direct){DirectMotion(p);return;}
-            float bend=Throb(p,0,.26f,.47f);
-            float jab=Throb(p,.28f,.50f,.89f);
-            float tip=Throb(p,.42f,.52f,.77f);
-            float raise=bend*.36f+jab*.52f;
-            var angle=Quaternion.AngleAxis(-14*bend+7*tip,strikeSide)*Quaternion.Euler(0,Shot.side==0?0:180,0);
-            var here=src+strikeUnit*(-.38f*bend+.54f*jab)+Vector3.up*raise;
-            PlaceActing(attacker,Shot.id,here,angle);
-            if(defender!=null){
-                var u=previousView.sides[Shot.dest].units[Shot.target];
-                float roll=u.hidden?Ease(.20f,.43f,p):1;
-                float bounce=Throb(p,.49f,.59f,.91f);
-                var rot=Quaternion.Euler(0,(Shot.dest==1?180:0)+(u.guard?90:0),0);
-                if(roll<1){
-                    rot=rot*Quaternion.Euler(0,0,roll<.5f?180*roll:-180*(1-roll));
+            if(!swung&&StrikeAge>=-.235f){swung=true;sound?.Cue("attack");} // The whoosh is loudest .235 s in.
+            float age=StrikeAge*FightPace,after=age-Freeze;
+            var home=Quaternion.Euler(0,Shot.side==0?0:180,0);
+            float aim=.8f*Vector3.SignedAngle(home*Vector3.forward,strikeUnit,Vector3.up);
+            var hit=dst-strikeUnit*Contact+Vector3.up*.36f;
+            var drawn=src-strikeUnit*.80f+Vector3.up*.78f;
+            Vector3 here;float nose,size,turn=aim,speed=0;
+            if(age<0){
+                float k=p/FightAt;
+                float take=Ease(0,.50f,k),flight=Mathf.InverseLerp(.60f,1,k);
+                drive=flight*flight*(.35f+.65f*flight);
+                float shiver=take*(flight>0?0:1);
+                here=Vector3.LerpUnclamped(Vector3.Lerp(src,drawn,take),hit,drive)+Vector3.up*.34f*Sin(flight*Mathf.PI)+strikeSide*.016f*shiver*Sin(Elapsed*95);
+                nose=26*take*(1-drive)-20*drive;size=1+.17f*take*(1-drive)+.09f*drive;
+                turn*=take;speed=Ease(0,.35f,flight);
+                float heat=take*(1-Ease(.72f,1,k));
+                Panel(land,src,Quaternion.identity,.8f+2.1f*heat,.8f+2.1f*heat);
+                Tint(land,Alpha(hue,.8f*heat));
+            }else{
+                if(!collided){
+                    collided=true;
+                    sound?.Cue("slam");
+                    CrackAt(dst,.92f*blow,hue);
+                    MakeWave(dst,Shake*blow*1.15f,null,attacker);
                 }
-                var at=dst+strikeUnit*.21f*bounce+Vector3.up*(.25f*bounce+.65f*Sin(roll*Mathf.PI));
-                PlaceActing(defender,roll<.5f?-1:faceDefender,at,Quaternion.AngleAxis(-10*bounce,strikeSide)*rot);
+                bool open=after<0,alone=!Falls(defender)&&!Leaves(defender);
+                float through=open||alone?0:.42f*EaseOut(after/.09f);
+                float back=open?0:alone?Ease(0,.40f,after):Ease(.15f,.56f,after);
+                here=Vector3.Lerp(hit+strikeUnit*through,src,back)+Vector3.up*((alone?.75f:.5f)*Sin(back*Mathf.PI));
+                if(open)here+=strikeSide*.02f*Sin(age*210);
+                nose=-20*(1-back)+(alone?30:12)*Sin(back*Mathf.PI);size=1.09f-.09f*back;turn*=1-back;
+                speed=1-Ease(0,.10f,after);
+                float ring=(.9f+4.4f*EaseOut(after/.42f))*(.75f+.4f*blow);
+                Panel(land,dst+Vector3.up*.05f,Quaternion.identity,ring,ring);
+                Tint(land,Alpha(hue,.9f*(1-Ease(.06f,.44f,after))));
+                float light=(1.7f+2.3f*blow)*(1+.25f*EaseOut(after/.2f));
+                Panel(flash,Vector3.Lerp(hit,dst,.45f)+Vector3.up*.2f,Quaternion.identity,light,light);
+                Tint(flash,Alpha(Color.Lerp(Ivory,hue,Ease(0,.16f,after)),1-Ease(.0f,.20f,after)));
+                Shock(open?0:after+.033f,blow*Shake,strikeUnit);
+                Widen(StrikeAge,blow,.95f*AfterHit);
+                Spark(dst,Mathf.Clamp01(after/.52f),hue,32);
             }
-            float fly=Ease(.25f,.505f,p),fade=1-Ease(.50f,.73f,p);
-            float energy=Ease(.16f,.30f,p)*fade;
-            if(energy>.008f){
-                for(int k=0;k<strip.Length;k++){
-                    float q=fly*k/(strip.Length-1f);
-                    strip[k]=Vector3.Lerp(here+Vector3.up*.13f,dst,q)+Vector3.up*(.64f*Sin(q*Mathf.PI));
-                }
-                Stripe(0,Alpha(hue,energy*.19f),Alpha(hue,energy),.055f,.38f);
-                Stripe(1,Alpha(Ivory,energy*.26f),Alpha(Ivory,energy),.014f,.138f);
-            }else foreach(var line in trails)line.enabled=false;
-            var focus=p<.26f?here:Vector3.Lerp(here,dst,fly)+Vector3.up*(.64f*Sin(fly*Mathf.PI));
-            float t=Mathf.InverseLerp(.50f,.98f,p);
-            float burst=Ease(.475f,.508f,p)*(1-Ease(.55f,.87f,p));
-            float scale=deadly?1.43f:1;
-            float ring=(.72f+3.73f*EaseOut(t))*scale;
-            Panel(land,focus+Vector3.up*.12f,Quaternion.identity,ring,ring);
-            Tint(land,Alpha(clash.broken?Sky:hue,.86f*burst));
-            float blaze=.57f+1.03f*bend+.86f*energy+3.41f*scale*burst;
-            Panel(flash,focus+Vector3.up*.13f,Quaternion.identity,blaze,blaze);
-            Tint(flash,Alpha(Color.Lerp(hue,Ivory,tip*.85f),Mathf.Clamp01(bend+energy+burst)));
-            if(t>0)Spark(dst,t,hue,32);
-            if(t<=0||Shake<=0)return;
-            float rumble=Mathf.Exp(-9*t)*(1-Ease(.40f,.95f,t))*Shake*scale;
-            arena.localPosition=rumble*(strikeUnit*.119f*Sin(33*t)+strikeSide*.048f*Sin(62*t));
-            arena.localRotation=Quaternion.Euler(0,0,rumble*Sin(50*t)*.76f);
+            var pose=Quaternion.AngleAxis(nose,strikeSide)*Quaternion.Euler(0,turn,0)*home;
+            if(age<0||!Leaves(attacker)||after<0){
+                PlaceActing(attacker,Shot.id,here,pose,size);
+                if(age>=0&&Falls(attacker))Smash(attacker,Shot.id,hit,pose,size,after,-strikeUnit);
+            }
+            Defend(age,after);
+            Streak(here,drawn,speed);
+        }
+        void Defend(float age,float after)
+        {
+            var u=previousView.sides[Shot.dest].units[Shot.target];
+            // A hidden card is turned up while the other one swings.
+            float roll=u.hidden?Ease(.14f,.62f,ActionTime/FightAt):1;
+            var rot=Quaternion.Euler(0,(Shot.dest==1?180:0)+(u.guard?90:0),0);
+            if(roll<1)rot*=Quaternion.Euler(0,0,roll<.5f?180*roll:-180*(1-roll));
+            var at=dst+Vector3.up*.65f*Sin(roll*Mathf.PI);
+            int id=roll<.5f?-1:faceDefender;
+            if(age>=0){
+                if(after>=0&&Leaves(defender))return;
+                // Dented towards the far side while everything stands still, then thrown.
+                float dent=1-Ease(.10f,.46f,after),kick=after<0?0:Throb(after,0,.05f,.42f);
+                at+=strikeUnit*(.15f*dent+.62f*blow*kick)+Vector3.up*.16f*kick;
+                rot=Quaternion.AngleAxis(9*dent+16*Sin(after*24)*Mathf.Exp(-7*Mathf.Max(0,after))*(after>0?1:0),strikeSide)*rot;
+                if(Falls(defender)){at=dst+strikeUnit*.15f;PlaceActing(defender,id,at,rot);Smash(defender,id,at,rot,1,after,strikeUnit);return;}
+            }
+            PlaceActing(defender,id,at,rot);
+        }
+        void Smash(Station s,int id,Vector3 at,Quaternion pose,float size,float after,Vector3 way)
+        {
+            s.face.enabled=s.shadow.enabled=false;
+            foreach(var under in s.stack)under.enabled=false;
+            BreakCard(id,at,pose,size*CardSize(s),after,way*(5.2f*blow)+Vector3.up*.9f,1.7f+1.2f*blow,Color.Lerp(Sun,hue,.35f));
+        }
+        // The path of the card burns for as long as it is fast.
+        void Streak(Vector3 head,Vector3 tail,float amount)
+        {
+            if(amount<.01f){foreach(var line in trails)line.enabled=false;return;}
+            tail=Vector3.Lerp(tail,head,Ease(0,.10f,StrikeAge));
+            for(int k=0;k<strip.Length;k++)strip[k]=Vector3.Lerp(tail,head,k/(strip.Length-1f));
+            Stripe(0,Alpha(hue,0),Alpha(hue,.85f*amount),.10f,1.25f);
+            Stripe(1,Alpha(Ivory,0),Alpha(Ivory,.8f*amount),.02f,.46f);
         }
         void RemoveMotion(float p)
         {
+            if(p<ExitAt&&Fighting)return;
+            if(!broke&&p>=ExitAt&&exits.Exists(e=>e.kind=="break")){broke=true;sound?.Cue("shatter");}
             foreach(var e in exits){
                 if(e.zone==destination||secondary.Contains(e.zone))continue;
-                float t=Mathf.InverseLerp(.515f,.951f,p);
+                bool fighter=Fighting&&(e.zone==attacker||e.zone==defender);
+                if(fighter&&e.kind=="break")continue;
+                float t=Mathf.InverseLerp(ExitAt,.951f,p);
                 if(t<=0&&(e.zone==attacker||e.zone==defender))continue;
                 float collapse=Ease(.03f,.94f,t);
                 bool faceDown=e.wasHidden&&e.zone!=defender;
@@ -166,18 +226,25 @@ namespace MemeDuel
                 var pos=Over(e.zone);
                 float yaw=(e.side==1?180:0)+(e.guard?90:0);
                 float height=t*.91f;
+                foreach(var piece in e.zone.stack)piece.enabled=false;
+                if(e.kind=="break"){
+                    var flat=Quaternion.Euler(0,yaw,0);
+                    PlaceActing(e.zone,id,pos,flat);
+                    if(t<=0)continue;
+                    e.zone.face.enabled=e.zone.shadow.enabled=false;
+                    // The cracks show for a moment before the card goes.
+                    BreakCard(id,pos,flat,CardSize(e.zone),(t-.16f)*ShardLife/.84f,Vector3.up*2.2f,2.4f,Sun);
+                    continue;
+                }
                 if(e.kind=="return"){
-                    pos=Vector3.Lerp(pos,new Vector3(0,.64f,e.side==0?-6:6),collapse);
+                    pos=Vector3.Lerp(pos,new Vector3(0,.64f,e.side==0?-5.35f:4.4f),collapse);
                     height=0;
                 }else if(e.kind=="exile"){
                     height=2.45f*t;
                     yaw+=177*t*t;
-                }else{
-                    yaw+=(e.zone.index%2==0?12:-12)*collapse;
                 }
                 var rot=Quaternion.Euler(-11*t,yaw,13*t);
                 PlaceActing(e.zone,id,pos+Vector3.up*height,rot,1-collapse);
-                foreach(var piece in e.zone.stack)piece.enabled=false;
             }
         }
         void MoveFighters(float p)
@@ -185,78 +252,60 @@ namespace MemeDuel
             if(reduced||dramatic)return;
             if(Shot.kind=="attack")StrikeMotion(p);
             if(exits.Count>0)RemoveMotion(p);
+            SweepShards();
             if(heldPiles!=0&&p>=.89f)UpdateGraves();
         }
         void Fragments()
         {
-            if(exits.Count==0||ActionTime<.515f)return;
-            float p=Mathf.InverseLerp(.515f,1f,ActionTime);
+            if(exits.Count==0||ActionTime<ExitAt)return;
+            float p=Mathf.InverseLerp(ExitAt,1f,ActionTime);
             foreach(var e in exits){
-                if(e.kind=="return")continue;
-                var center=ToUI(arena.TransformPoint(Over(e.zone)));
-                Color col=e.kind=="exile"?C(0xd494ff):Sun;
-                Stardust(center,p,.84f,143,false);
-                for(int i=0;i<11;i++){
-                    float t=Mathf.Clamp01((p-(i%5)*.028f)*1.18f);
-                    if(t>=.995f)continue;
-                    float d=EaseOut(t);
-                    var u=Rot2(i*2.399963f);
-                    var loc=center+u*(14+(54+i%4*21)*d)+Vector2.up*(-61*t+131*t*t);
-                    var n=new Vector2(-u.y,u.x);
-                    float s=(1-t)*(11+i%4*4);
-                    Stroke(loc-u*s*.7f,loc+u*s*.7f,Alpha(i%3==1?Ivory:col,1-t*t),s*.42f);
-                    Stroke(loc,loc+n*s*.56f,Alpha(i%2==0?col:Ivory,1-t),s*.15f);
-                }
+                // A card that breaks on its own blow goes to pieces over there, not at home.
+                if(e.kind=="return"||Fighting&&e.kind=="break"&&e.zone==attacker)continue;
+                Shards(ToUI(arena.TransformPoint(Over(e.zone))),p,e.kind=="exile"?C(0xd494ff):Sun);
+            }
+        }
+        void Shards(Vector2 center,float p,Color col)
+        {
+            Stardust(center,p,.84f,143,false);
+            for(int i=0;i<11;i++){
+                float t=Mathf.Clamp01((p-(i%5)*.028f)*1.18f);
+                if(t>=.995f)continue;
+                float d=EaseOut(t);
+                var u=Rot2(i*2.399963f);
+                var loc=center+u*(14+(54+i%4*21)*d)+Vector2.up*(-61*t+131*t*t);
+                var n=new Vector2(-u.y,u.x);
+                float s=(1-t)*(11+i%4*4);
+                Stroke(loc-u*s*.7f,loc+u*s*.7f,Alpha(i%3==1?Ivory:col,1-t*t),s*.42f);
+                Stroke(loc,loc+n*s*.56f,Alpha(i%2==0?col:Ivory,1-t),s*.15f);
             }
         }
         void DrawStrike()
         {
             var a=ToUI(arena.TransformPoint(src));
             var b=ToUI(arena.TransformPoint(dst));
-            float p=ActionTime;
-            float weight=Ease(0,.13f,p)*(1-Ease(.42f,.53f,p));
+            float k=ActionTime/FightAt;
             var u=(b-a).normalized;
-            var n=new Vector2(-u.y,u.x);
-            var c=Shot.side==0?Mint:Rose;
-            // A narrow targeting line becomes a white core with coloured edges at release.
-            if(weight>0){
-                float k=Ease(.23f,.50f,p);
-                var head=Vector2.Lerp(a,b,.24f+.76f*Ease(.05f,.49f,p));
-                Stroke(a,b,Alpha(c,.21f*weight),3);
-                Stroke(a,head,Alpha(c,.33f*weight),9+12*k);
-                Stroke(a,head,Alpha(Ivory,.86f*weight),2+4*k);
-                for(int i=0;i<3;i++){
-                    var h=head-u*(i*17);
-                    Stroke(h-u*17+n*15,h,Alpha(c,weight*(1-.22f*i)),8);
-                    Stroke(h-u*17-n*15,h,Alpha(c,weight*(1-.22f*i)),8);
-                    Stroke(h-u*17-n*15,h,Alpha(Ivory,weight*(1-.22f*i)),2);
-                    Stroke(h-u*17+n*15,h,Alpha(Ivory,weight*(1-.22f*i)),2);
-                }
-                string label=Shot.target<0?"ĐÁNH TRỰC TIẾP":"TẤN CÔNG";
-                var panel=R(543,Shot.side==0?646:143,514,69);
-                Box(panel,Alpha(Ink,.956f*weight),10);
-                Box(R(panel.x+12,panel.y+3,panel.width-24,3),Alpha(c,weight),2);
-                Mid(Inset(panel,4),label+"    /    "+Shot.n+" ATK",26,Alpha(Ivory,weight),Face.Smash,17);
+            float weight=Ease(0,.30f,k)*(1-Ease(.62f,.80f,k));
+            if(weight>0)DuelClient.Ribbon(a+u*52,Vector2.Lerp(a+u*92,b-u*52,Ease(0,.46f,k)),DuelClient.Charge(Shot.side),k*94,weight);
+            float after=StrikeAge*FightPace-Freeze;
+            if(StrikeAge<0)return;
+            // Printed at full size while everything stands still, then it flies off along the blow.
+            float t=Mathf.Clamp01(after/.30f),f=1-Ease(.05f,1,t);
+            if(f<=.002f)return;
+            var c=Color.Lerp(hue,Sun,.4f);
+            var spot=b-u*30;
+            float radius=(150+130*blow)*(1+.55f*EaseOut(t));
+            for(int j=0;j<30;j++){
+                var v=Rot2(j*2.399963f+.4f);
+                float along=Vector2.Dot(v,u),r=radius*(.52f+.13f*(j%4))*(1+.75f*Mathf.Max(0,along));
+                var core=spot+v*r*(.20f+.72f*t);
+                Stroke(core,spot+v*r,Alpha(c,.55f*f),j%3==0?13:6);
+                Stroke(core,spot+v*r,Alpha(Ivory,f),j%3==0?5:2);
             }
-            if(p<.485f)return;
-            float t=Mathf.InverseLerp(.485f,1,p);
-            float f=Ease(.0f,.06f,t)*(1-Ease(.12f,.77f,t));
-            if(f<=.002f&&clash.label==null)return;
-            float radius=(deadly?283:182)*EaseOut(t*1.6f);
-            var accent=clash.broken?Sky:c;
-            for(int j=0;j<22&&f>.002f;j++){
-                var v=Rot2(j*2.399963f+p*.19f);
-                float r=radius*(.54f+.15f*(j%4));
-                var core=b+v*r*(.16f+.71f*t);
-                Stroke(core,b+v*r,Alpha(accent,.43f*f),j%3==0?7:3);
-                Stroke(core,b+v*r,Alpha(Ivory,f),j%3==0?2:1);
-            }
-            if(clash.label!=null){
-                float opacity=Ease(.0f,.06f,t)*(1-Ease(.75f,1,t));
-                float width=clash.broken?236:424;
-                var panel=R(Mathf.Clamp(b.x-width/2,310,1290-width),b.y-51,width,46);
-                Border(panel,Alpha(Ink,.94f*opacity),Alpha(clash.broken?Sky:Pale,opacity),9);
-                Mid(Inset(panel,5),clash.label,22,Alpha(Ivory,opacity),Face.Bold,14);
+            if(after<0)for(int j=0;j<4;j++){
+                var v=Rot2(j*Mathf.PI*.5f+.6f)*(radius*(j%2==0?.95f:.5f));
+                Stroke(spot-v,spot+v,Alpha(Color.white,.95f),7);
             }
         }
     }

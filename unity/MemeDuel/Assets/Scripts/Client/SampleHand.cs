@@ -20,13 +20,12 @@ namespace MemeDuel
             {
                 // Replay accepts historical decks. Apply today's deck rules first.
                 Engine.Validate(draft);
-                // The first player already drew for turn at step zero. Seat zero
-                // goes second to show only the opening five, using the real deal.
+                // The starting player opens with five cards and skips the first draw.
                 // Review leaves the active MATCH and its random stream intact.
                 var tape = new Tape
                 {
-                    version = db.version, first = 1, seed = unchecked(++sampleSeed),
-                    decks = new[] { draft, db.decks[0] }, moves = Array.Empty<Move>()
+                    version = Tape.Current, first = 0, seed = unchecked(++sampleSeed),
+                    decks = new[] { draft, db.decks[0] }, picks = Array.Empty<int>()
                 };
                 var hand = Engine.Review(tape, 0).state.sides[0].hand;
                 if (hand.Length != SampleSlots.Length)
@@ -47,26 +46,26 @@ namespace MemeDuel
 
         void DrawSampleButton()
         {
-            var r = R(978, 13, 146, 60);
+            var r = R(1016, 32, 168, 48);
             bool ready = issue == null, hot = ready && Hot(r);
-            Border(r, hot ? Rail : Card, hot ? Ivory : ready ? Mint : Thin, 9, hot ? 2 : 1);
-            Mid(R(r.x + 5, r.y + 4, r.width - 10, 24), DrawFive, 15, ready ? Mint : Mute, Face.Bold, 11);
-            Text(R(r.x + 6, r.y + 28, r.width - 12, 25), Caption(draft.name, 15, 132, false),
+            Border(r, hot ? Lit : Card, hot ? Ivory : ready ? Mint : Thin, 4, 2);
+            Mid(R(r.x + 6, r.y + 3, r.width - 12, 21), DrawFive, 15, ready ? Mint : Mute, Face.Bold, 11);
+            Text(R(r.x + 6, r.y + 24, r.width - 12, 21), Caption(DuelLanguage.DeckName(draft.name), 15, 154, false),
                 15, Ivory, Face.Bold, TextAnchor.MiddleCenter, false, 11, true);
             if (ready && Hit(r, DrawFive)) DealSample();
         }
 
         void SamplePanel()
         {
-            var panel = R(60, 39, 1480, 822);
-            Border(panel, Slab, Rail, 20, 2);
-            Text(R(104, 55, 534, 52), DrawFive, 32, Mint, Face.Smash, TextAnchor.MiddleLeft, false, 20);
-            Text(R(650, 55, 797, 52), draft.name, 24, Ivory, Face.Bold, TextAnchor.MiddleRight, false, 14, true);
-            Text(R(104, 105, 1350, 34), "Bấm lá để đọc chi tiết", 18, Pale);
+            var panel = R(60, 39, 1480, 809);
+            Framed(panel);
+            Text(R(108, 43, 534, 64), DrawFive, 26, Ivory, Face.Bold, TextAnchor.MiddleLeft, false, 20);
+            Text(R(650, 43, 778, 64), DuelLanguage.DeckName(draft.name), 24, Ivory, Face.Bold, TextAnchor.MiddleRight, false, 14, true);
+            Text(R(108, 113, 1350, 34), "Bấm lá để đọc chi tiết", 18, Pale);
             for (int i = 0; i < sample.Length; i++)
             {
                 int id = sample[i];
-                var r = R(108 + 280 * i, 150, 264, 362);
+                var r = R(108 + 280 * i, 152, 264, 360);
                 if (Hit(r, SampleSlots[i])) sampleAt = i;
                 bool active = sampleAt == i;
                 Border(r, active ? Rail : Night, active ? Mint : Hot(r) ? Ivory : Rail, 12, active ? 3 : 1);
@@ -76,17 +75,17 @@ namespace MemeDuel
             }
 
             var c = db.cards[sample[sampleAt]];
-            Border(R(108, 531, 1384, 211), Night, Rail, 12);
+            Border(R(108, 528, 1384, 216), Night, Rail, 6);
             Text(R(132, 550, 350, 82), c.Name, 25, Ivory, Face.Bold, TextAnchor.MiddleLeft, true, 15);
-            Text(R(132, 634, 350, 34), TypeLabel(c), 19, Tone(c), Face.Bold, TextAnchor.MiddleLeft, false, 13);
+            Text(R(132, 634, 350, 34), Clans.Line(c, TypeLabel(c)), 19, Tone(c), Face.Bold, TextAnchor.MiddleLeft, false, 13, true);
             Text(R(132, 669, 350, 56), CardStats(c), 17, Pale, Face.Bold, TextAnchor.UpperLeft, true, 13);
             Box(R(501, 550, 2, 173), Rail);
             sampleRules.Draw(sample[sampleAt], c, CurrentReaderScale);
-            Text(R(108, 760, 872, 77), "Đây là 5 lá trước lần rút đầu lượt. Rút lại không ảnh hưởng đến bộ hay ván đấu.",
+            Text(R(108, 768, 872, 56), "Đây là 5 lá trước lần rút đầu lượt. Rút lại không ảnh hưởng đến bộ hay ván đấu.",
                 17, Pale, Face.Plain, TextAnchor.MiddleLeft, true, 14);
-            if (Button(R(1010, 772, 218, 54), "Quay lại", null, true, 18)) Escape();
-            if (Button(R(1248, 772, 244, 54), "Rút lại", Mint, true, 20)) DealSample();
-            CloseButton(panel);
+            if (Button(R(1016, 772, 224, 48), "Quay lại", null, true, 18)) Escape();
+            if (Button(R(1256, 772, 236, 48), "Rút lại", Mint, true, 20)) DealSample();
+            CloseButton(panel, 1492);
         }
     }
 }

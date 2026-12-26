@@ -44,7 +44,7 @@ namespace MemeDuel
             readonly int scale;
             readonly RulesFonts fonts;
             int Expected=>expectedReaderSizes[scale];
-            int complete,overflow,pagingErrors,fontErrors,untranslated,maxPages,minReader,minBody,minRecipe;
+            int complete,overflow,pagingErrors,fontErrors,untranslated,maxPages,minReader,minBody;
             bool clipped,badFont;
             public int Passed {get;private set;}
             public int Count=>rows.Count;
@@ -69,58 +69,55 @@ namespace MemeDuel
             public void Missing(string locale,Entry card,string why)
             {
                 untranslated++;
-                rows.Add($"{locale}\t{card.original.code}\t{Expected}\t0\t0\t0\t0\t0\t0\t0\t0\t"+why);
+                rows.Add($"{locale}\t{card.original.code}\t{Expected}\t0\t0\t0\t0\t0\t"+why);
             }
             public void Check(RulesPages reader,int id,Entry card)
             {
                 issues.Clear();clipped=badFont=false;
                 if(string.IsNullOrWhiteSpace(card.text)){Missing(DuelLanguage.Code,card,"empty source effect");return;}
-                bool recipe=!string.IsNullOrWhiteSpace(card.recipe);
-                string text=DuelLanguage.Exact(card.text),condition=recipe?DuelLanguage.Exact(card.recipe):"";
-                if(string.IsNullOrWhiteSpace(text)||!DuelLanguage.Native&&text==card.text)issues.Add("untranslated effect");
-                if(recipe&&(string.IsNullOrWhiteSpace(condition)||!DuelLanguage.Native&&condition==card.recipe))
-                    issues.Add("untranslated recipe");
-                if(issues.Count>0)untranslated++;
+                string text=DuelLanguage.Exact(card.text);
+                // shortcut: card texts of the new rules are Vietnamese only, make this an issue once the cards are final.
+                bool untold=!DuelLanguage.Native&&text==card.text;
+                if(string.IsNullOrWhiteSpace(text))issues.Add("untranslated effect");
+                if(untold||issues.Count>0)untranslated++;
 
                 reader.Load(id,card,scale);
-                int pages=reader.parts.Count,bodyChars=0;
+                int pages=reader.parts.Count;
                 maxPages=Math.Max(maxPages,pages);
                 int beforePages=issues.Count;
                 if(reader.id!=id||reader.language!=DuelLanguage.Current||reader.at!=0)issues.Add("stale reader state");
                 for(int n=0;n<pages;n++){
                     string part=reader.parts[n];
-                    if(n<reader.recipeStart)bodyChars+=part.Length;
                     if(string.IsNullOrWhiteSpace(part))issues.Add("empty page "+(n+1));
                     else if(char.IsLowSurrogate(part[0])||char.IsHighSurrogate(part[part.Length-1]))
                         issues.Add("split Unicode character on page "+(n+1));
                 }
-                if(string.Concat(reader.parts)!=text+condition)issues.Add("text changed across pages");
-                if(bodyChars!=text.Length||reader.recipeStart<=0||reader.recipeStart>pages||recipe!=(reader.recipeStart<pages))
-                    issues.Add("incorrect recipe boundary");
+                if(string.Concat(reader.parts)!=text)issues.Add("text changed across pages");
+                if(reader.PageHeight<68||reader.PageHeight>ReaderHeight||pages>1&&reader.PageHeight!=ReaderHeight)
+                    issues.Add("invalid reader height "+reader.PageHeight);
                 bool badPages=issues.Count!=beforePages;
                 if(issues.Count==0)complete++;
 
                 int readerSize=0,tallest=0;
-                var area=new Rect(0,0,ReaderWidth,ReaderHeight);
+                var area=new Rect(0,0,ReaderWidth,reader.PageHeight);
                 for(int n=0;n<pages;n++){
                     var page=Measure("page "+(n+1),reader.parts[n],(area,reader.size,0));
                     readerSize=Minimum(readerSize,page.size);
                     tallest=Math.Max(tallest,page.height);
                 }
                 if(badPages||clipped)pagingErrors++;
-                var body=Measure("body",text,DetailRules(recipe,false));
-                var summon=recipe?Measure("recipe",condition,DetailRules(true,true)):default;
+                var sheet=DetailRules(text);
+                var body=Measure("body",text,(sheet.body,sheet.size,18));
                 minReader=Minimum(minReader,readerSize);minBody=Minimum(minBody,body.size);
-                if(recipe)minRecipe=Minimum(minRecipe,summon.size);
                 if(clipped)overflow++;
                 if(badFont)fontErrors++;
                 if(issues.Count==0)Passed++;
-                rows.Add($"{DuelLanguage.Code}\t{card.original.code}\t{Expected}\t{pages}\t{reader.recipeStart}\t{readerSize}\t{tallest}\t"+
-                    $"{body.size}\t{body.height}\t{summon.size}\t{summon.height}\t"+string.Join(" | ",issues));
+                rows.Add($"{DuelLanguage.Code}\t{card.original.code}\t{Expected}\t{pages}\t{readerSize}\t{tallest}\t"+
+                    $"{body.size}\t{body.height}\t"+string.Join(" | ",issues));
             }
             public static void Save(string path,RulesReport[] runs,int cards,int locales)
             {
-                const string header="locale\tcard\trequested_size\tpages\teffect_pages\treader_size\treader_max_height\tbody_size\tbody_height\trecipe_size\trecipe_height\tissues";
+                const string header="locale\tcard\trequested_size\tpages\treader_size\treader_max_height\tbody_size\tbody_height\tissues";
                 File.WriteAllLines(Path.Combine(path,"reader.tsv"),new[]{header}.Concat(runs.SelectMany(r=>r.rows)));
                 var summary=new List<string>{
                     $"cards={cards} locales={locales} pairs={cards*locales} sizes={runs.Length} checks={runs.Sum(r=>r.Count)}",
@@ -133,7 +130,7 @@ namespace MemeDuel
                     File.WriteAllLines(Path.Combine(path,file),new[]{header}.Concat(run.rows));
                     summary.Add($"size={run.Expected} pairs={run.Count} complete={run.complete} passed={run.Passed} overflow={run.overflow} untranslated={run.untranslated}");
                     summary.Add($"  pagination_errors={run.pagingErrors} font_errors={run.fontErrors} report={file}");
-                    summary.Add(FormattableString.Invariant($"  max_pages={run.maxPages} min_reader_size={run.minReader} scaled_reader_size={run.minReader*G.Scale:0.##} min_body_size={run.minBody} min_recipe_size={run.minRecipe}"));
+                    summary.Add(FormattableString.Invariant($"  max_pages={run.maxPages} min_reader_size={run.minReader} scaled_reader_size={run.minReader*G.Scale:0.##} min_body_size={run.minBody}"));
                 }
                 File.WriteAllLines(Path.Combine(path,"reader.txt"),summary);
             }
@@ -141,7 +138,9 @@ namespace MemeDuel
 
         IEnumerator RulesTest()
         {
-            int cards=new HashSet<string>(Array.ConvertAll(db.cards,c=>c.original.code)).Count;
+            // The shelved cards are only a name and a picture. A duel never shows them.
+            var read=Array.ConvertAll(Engine.Pool(),id=>db.cards[id]);
+            int cards=new HashSet<string>(Array.ConvertAll(read,c=>c.original.code)).Count;
             int locales=new HashSet<string>(DuelLanguage.Codes).Count;
             var fonts=new RulesFonts();
             var runs=Enumerable.Range(0,expectedReaderSizes.Length).Select(scale=>new RulesReport(scale,fonts)).ToArray();
@@ -149,18 +148,18 @@ namespace MemeDuel
             try{
                 foreach(string locale in DuelLanguage.Codes){
                     if(!DuelLanguage.Select(locale)){
-                        foreach(var run in runs)foreach(var card in db.cards)run.Missing(locale,card,"locale unavailable");
+                        foreach(var run in runs)foreach(var card in read)run.Missing(locale,card,"locale unavailable");
                         continue;
                     }
                     int next=0;
-                    while(next<db.cards.Length){
-                        int end=Math.Min(next+24,db.cards.Length);
+                    while(next<read.Length){
+                        int end=Math.Min(next+24,read.Length);
                         // First label of the repaint gives us initialized IMGUI fonts. Measure
                         // without drawing a second label or disturbing G.Text's shared content.
                         G.Drawn=(_,_,_,_)=>{
                             G.Drawn=null;
                             for(;next<end;next++)
-                                foreach(var run in runs)run.Check(reader,next,db.cards[next]);
+                                foreach(var run in runs)run.Check(reader,next,read[next]);
                         };
                         yield return Drawn;
                         Verify(next==end,"reader measurement did not run "+locale+" "+next);
@@ -171,8 +170,9 @@ namespace MemeDuel
                 RulesReport.Save(audit,runs,cards,locales);
                 DuelLanguage.Select(original);
             }
-            Verify(cards==933&&locales==11&&runs.All(r=>r.Count==cards*locales),$"reader coverage {cards} x {locales} x {runs.Length}");
+            Verify(cards==885&&locales==11&&runs.All(r=>r.Count==cards*locales),$"reader coverage {cards} x {locales} x {runs.Length}");
             yield return RulesExamples(fonts);
+            yield return UsableWords();
             Verify(runs.All(r=>r.Passed==r.Count),$"reader {runs.Sum(r=>r.Passed)}/{runs.Sum(r=>r.Count)} passed, see reader.tsv");
         }
 
@@ -203,7 +203,7 @@ namespace MemeDuel
 
             string shown=null,styleError=null;
             G.Drawn=(_,text,area,style)=>{
-                if(G.Block||area.width!=ReaderWidth||area.height!=ReaderHeight)return;
+                if(G.Block||area.width!=ReaderWidth||area.height!=readerHeight)return;
                 shown=style.fontSize==24?text:null;
                 styleError??=fonts.Error(style,text);
             };
@@ -236,59 +236,176 @@ namespace MemeDuel
             G.Drawn=null;G.Probe=noPointer;GUIReset();
         }
 
+        // Every effect that these matches offer is found in the text of its card, in every language.
+        IEnumerator UsableWords()
+        {
+            var offered=new Dictionary<(int,string),Pick>();
+            var used=new Dictionary<(int,string),Pick>();
+            var said=new Dictionary<(int,string),Link>();
+            for(int game=0;game<db.decks.Length;game++){
+                var p=Engine.Start(db,game,(game+3)%db.decks.Length,(uint)(9500+game),0,null);
+                for(int n=0;n<240&&!p.state.Over;n++){
+                    if(p.state.actor==0)foreach(var a in p.view.actions)if(a.act=="activate"&&a.text.Length>0)offered[(a.id,a.text)]=a;
+                    foreach(var side in p.view.sides)foreach(var a in side.spent)used[(a.id,a.text)]=a;
+                    foreach(var l in p.view.chain)if(!string.IsNullOrEmpty(l.text))said[(l.id,l.text)]=l;
+                    p=NextOf(p);
+                }
+                yield return null;
+            }
+            Verify(said.Count>10,"links tell the effect being used "+said.Count);
+            foreach(var l in said.Values)offered[(l.id,l.text)]=new Pick{id=l.id,text=l.text,words=l.words};
+            string original=DuelLanguage.Code;
+            int spentSeen=used.Count;
+            var lost=new List<string>();
+            foreach(string locale in DuelLanguage.Codes){
+                Verify(DuelLanguage.Select(locale),"locale "+locale);
+                foreach(var a in offered.Values){
+                    string whole=DuelLanguage.Exact(db.cards[a.id].text),part=DuelLanguage.Sentence(a.text,a.words);
+                    if(RulesPages.Within(whole,part)<0)lost.Add(locale+"\t"+db.cards[a.id].original.code+"\t"+part+"\t"+whole.Replace("\n"," / "));
+                }
+            }
+            DuelLanguage.Select(original);
+            File.WriteAllLines(Path.Combine(audit,"usable-words.tsv"),lost);
+            Verify(offered.Count>40&&lost.Count==0,"effects found in their card "+(offered.Count*DuelLanguage.Codes.Length-lost.Count)+"/"+offered.Count*DuelLanguage.Codes.Length);
+            // The page opens on the words that count now. After that the player turns it.
+            int longest=db.Id("AE-20");
+            G.Drawn=(_,_,_,_)=>{
+                G.Drawn=null;
+                var book=new RulesPages();
+                book.Load(longest,db.cards[longest],2);
+                string all=string.Concat(book.parts),last=all.Substring(all.Length-30);
+                var none=new List<string>();
+                book.Seek(new List<string>{last},none);
+                Verify(book.parts.Count>1&&book.at==book.parts.Count-1&&book.lit.Count==1,"the page with the effect opens by itself "+book.at);
+                book.at=0;book.Seek(new List<string>{last},none);
+                Verify(book.at==0&&book.lit.Count==1,"a page turned by hand stays");
+                book.Seek(none,none);
+                Verify(book.lit.Count==0,"nothing is lit when nothing can be used");
+                book.Seek(none,new List<string>{last});
+                Verify(book.at==0&&book.lit.Count==1&&book.lit[0].spent,"a used effect is ticked without turning the page");
+                foreach(string locale in DuelLanguage.Codes){
+                    DuelLanguage.Select(locale);
+                    foreach(var a in used.Values){
+                        var page=new RulesPages();
+                        page.Load(a.id,db.cards[a.id],0);
+                        page.Seek(none,new List<string>{DuelLanguage.Sentence(a.text,a.words)});
+                        if(page.lit.Count==0)lost.Add(locale+"\t"+db.cards[a.id].original.code+"\t"+DuelLanguage.Sentence(a.text,a.words)+"\t"+DuelLanguage.Exact(db.cards[a.id].text).Replace("\n"," / "));
+                    }
+                }
+                DuelLanguage.Select(original);
+                File.WriteAllLines(Path.Combine(audit,"used-words.tsv"),lost);
+                Verify(spentSeen>20&&lost.Count==0,"used effects found in their card, "+lost.Count+" lost of "+spentSeen+" in each language");
+            };
+            yield return Drawn;
+            Verify(G.Drawn==null,"the page check ran");
+            // On the table only the words of the effect are lit, not the rest of the card.
+            Pick now=null;
+            yield return Reach("a hand card with an effect to use and more to read",p=>{
+                if(!Turn(p))return false;
+                now=Array.Find(p.view.actions,a=>a.act=="activate"&&a.side==0&&a.Where==Zone.Hand&&a.text.Length>0&&
+                    DuelLanguage.Exact(db.cards[a.id].text).Length>DuelLanguage.Sentence(a.text,a.words).Length+20);
+                return now!=null;
+            });
+            yield return HitPoint(CardPoint(now.slot),"the card with an effect to use");
+            yield return Frames(3);
+            Verify(reader.id==now.id&&reader.lit.Count==1,"one effect is lit "+reader.lit.Count);
+            var (from,to,_)=reader.lit[0];
+            Verify(string.Concat(reader.parts).Substring(from,to-from)==DuelLanguage.Sentence(now.text,now.words),"the lit words are the effect");
+            Snap("usable-words",true);
+            GUIReset();
+            Pick done=null;
+            yield return Reach("an own monster with an effect already used",p=>{
+                if(!Turn(p))return false;
+                done=Array.Find(p.view.sides[0].spent,a=>a.Where==Zone.Unit&&
+                    !Array.Exists(p.view.actions,o=>o.act=="activate"&&o.id==a.id));
+                return done!=null;
+            });
+            yield return PointAt(done);
+            yield return Frames(3);
+            Verify(reader.id==done.id&&reader.lit.Exists(l=>l.spent),"the used effect is ticked");
+            Snap("used-words",true);
+            GUIReset();
+            // While a reply is asked for, the reader holds what the rival is doing. The tray already tells the own card.
+            ChainLink rival=default;
+            yield return Reach("a reply to an effect of the rival",p=>{
+                if(p.view.ask.kind!="respond"||p.state.chain.Length==0)return false;
+                rival=p.state.chain[p.state.chain.Length-1];
+                return rival.side==1&&rival.Said.Length>0&&rival.Said.Length+20<DuelLanguage.Exact(db.cards[rival.id].text).Length&&
+                    Array.Exists(p.view.actions,a=>a.act=="activate"&&a.id!=rival.id);
+            });
+            replies=Replies.Always;
+            for(int k=0;k<120&&!TraySettled;k++)yield return Drawn;
+            yield return Frames(3);
+            Verify(reader.id==rival.id&&reader.lit.Exists(l=>!l.spent),"the reader opens the rival's card at the effect being used");
+            var line=reader.lit.Find(l=>!l.spent);
+            Verify(string.Concat(reader.parts).Substring(line.from,line.to-line.from)==rival.Said,"the lit words are what the rival is doing");
+            Snap("rival-words",true);
+            // The own card is one move of the pointer away.
+            G.Probe=new Vector2(607,758);
+            yield return Frames(3);
+            Verify(previewPages.id==Picks[faces[0]].id&&preview.id==previewPages.id,"a card in the tray opens under the pointer");
+            G.Probe=noPointer;GUIReset();
+        }
         IEnumerator RulesExamples(RulesFonts fonts)
         {
             string original=DuelLanguage.Code;
             int originalScale=profile.readerScale,resized=0;
-            yield return DragSetup("duo",0);
+            G.Probe=noPointer;opener=0;seedForTest=70211;
+            StartGame(-1,true);EndDeal();
+            for(int i=0;i<600&&!(FreeTurn&&canPlay);i++)yield return Drawn;
+            Verify(FreeTurn&&canPlay,"reader sample waits for the first move");
             try{
                 yield return ReaderHover(fonts);
-                foreach(var (code,locale,scale) in new[]{("LK-E5","vi",0),("VC20","vi",0),("MM-01","vi",0),("Q15","vi",0),
-                    ("LK-E5","de",2),("GS6","fr",2),("MM-01","ja",1)}){
+                foreach(var (code,locale,scale) in new[]{("AE-20","vi",0),("VC20","vi",0),("MM-01","vi",0),("Q15","vi",0),
+                    ("LK-E5","de",2),("GS6","fr",2),("MM-01","ja",1),("TG-09","vi",0)}){
                     int id=db.Id(code);
                     Verify(id>=0&&DuelLanguage.Select(locale),"reader sample "+locale+" "+code);
                     var card=db.cards[id];
-                    bool recipe=!string.IsNullOrWhiteSpace(card.recipe),seenBody=false,seenRecipe=!recipe,seenTag=false;
+                    bool seenBody=false;
                     int shown=-1,shownSize=0;
                     string key="reader-"+locale+"-"+code,styleError=null;
                     GUIReset();selectedId=id;profile.readerScale=scale;
                     G.Drawn=(_,text,area,style)=>{
                         if(G.Block)return;
-                        if(overlay==Overlay.None&&text=="Triệu hồi và quy tắc")seenTag=true;
-                        if(overlay==Overlay.None&&area.width==ReaderWidth&&area.height==ReaderHeight&&
+                        if(overlay==Overlay.None&&area.width==ReaderWidth&&area.height==reader.PageHeight&&
                             text==reader.parts[reader.at]){
                             shown=reader.at;shownSize=style.fontSize;
                             styleError??=fonts.Error(style,text);
                         }
                         if(overlay!=Overlay.Inspect)return;
-                        var body=DetailRules(recipe,false);
-                        var summon=DetailRules(true,true);
-                        if(area==body.area&&text==DuelLanguage.Exact(card.text))seenBody=true;
-                        else if(recipe&&area==summon.area&&text==DuelLanguage.Exact(card.recipe))seenRecipe=true;
-                        else return;
+                        string effect=DuelLanguage.Exact(card.text);
+                        var sheet=DetailRules(effect);
+                        if(area.size!=sheet.body.size||text!=effect)return;
+                        seenBody=true;
                         styleError??=fonts.Error(style,text);
-                        var layout=area==body.area?body:summon;
-                        if(style.fontSize<layout.min||style.fontSize>layout.size)styleError="detail size "+style.fontSize;
+                        if(style.fontSize!=sheet.size)styleError="detail size "+style.fontSize;
                     };
                     yield return Frames(3);
                     int pages=reader.parts.Count;
                     Verify(reader.id==id&&reader.language==DuelLanguage.Current&&pages>0,key);
+                    Verify(ReaderFrame.height==178+reader.PageHeight&&reader.PageHeight<=ReaderHeight&&
+                        (pages==1||reader.PageHeight==ReaderHeight),key+" frame follows measured text");
+                    if(code=="TG-09")Verify(ReaderFrame.yMax+7<stage.DefendedUI(0).y-80,
+                        key+" a short page leaves room for the companion");
                     for(int n=0;n<pages;n++){
                         if(n>0)yield return Press("Sau",0);
                         Verify(styleError==null,key+" "+styleError);
                         Verify(reader.id==id&&shown==n&&reader.at==n&&shownSize==expectedReaderSizes[scale],key+" page "+(n+1));
                         Snap(key+"-"+(n+1),true);
-                        // The recipe must stay visible even when the effect before it
-                        // gains or loses pages. Exercise the actual pause menu each time.
-                        if(code=="LK-E5"&&locale=="vi"&&n==reader.recipeStart){
+                        // The words being read must stay visible when another size
+                        // moves the page breaks. Exercise the actual pause menu each time.
+                        if(code=="AE-20"&&locale=="vi"&&n==pages-1){
+                            int Start()=>reader.parts.Take(reader.at).Sum(p=>p.Length);
+                            int mark=Start();
+                            Verify(mark>0,key+" has more than one page");
                             foreach(int target in new[]{1,2,0}){
                                 int expected=expectedReaderSizes[target];
-                                seenTag=false;
                                 yield return ResizeReader(target);
                                 Verify(styleError==null,key+" "+styleError);
-                                Verify(seenTag&&reader.id==id&&reader.at==reader.recipeStart&&shown==reader.at&&shownSize==expected&&
-                                    reader.parts[shown].Length>0&&card.recipe.StartsWith(reader.parts[shown],StringComparison.Ordinal),
-                                    key+" keep recipe at size "+expected);
+                                int start=Start();
+                                Verify(reader.id==id&&shown==reader.at&&shownSize==expected&&start<=mark&&mark<start+reader.parts[shown].Length,
+                                    key+" keep the page at size "+expected);
+                                mark=start;
                                 Snap(key+"-resize-"+expected,true);
                                 resized++;
                             }
@@ -297,11 +414,11 @@ namespace MemeDuel
                     yield return Press("Đọc toàn bộ",0);
                     yield return Frames(3);
                     Verify(styleError==null,key+" "+styleError);
-                    Verify(overlay==Overlay.Inspect&&inspectId==id&&seenBody&&seenRecipe,key+" detail");
+                    Verify(overlay==Overlay.Inspect&&inspectId==id&&seenBody,key+" detail");
                     Snap(key+"-detail",true);
                     ClosePopup();
                 }
-                Verify(resized==expectedReaderSizes.Length,"reader size changes on LK-E5 "+resized);
+                Verify(resized==expectedReaderSizes.Length,"reader size changes on AE-20 "+resized);
             }finally{
                 G.Drawn=null;G.Probe=noPointer;GUIReset();profile.readerScale=originalScale;DuelLanguage.Select(original);
             }

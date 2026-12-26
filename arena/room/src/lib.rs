@@ -2,7 +2,7 @@
 //! Send each participant only packets[seat], using the server's seat assignment.
 //! The caller owns persistence and serializes updates for each room.
 
-use meme_duel_core::{catalog, decide, Game, Replay, View};
+use meme_duel_core::duel::{self, choose, pool, Match, Tape, TAPE};
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
 
@@ -20,6 +20,7 @@ enum Request {
         away: String,
         seed: String,
         first: u64,
+        rules: u32,
     },
     Sync {
         tape: String,
@@ -32,35 +33,66 @@ enum Request {
     },
 }
 
+/// `rev` là số câu chính ghế này đã trả lời: con số đó không nói gì về ghế kia.
 #[derive(Serialize)]
-struct Packet {
-    state: View,
+struct Seen {
+    rules: u32,
+    rev: u32,
     hint: i32,
-    source: Vec<i32>,
-    via: Vec<i32>,
-}
-
-impl Packet {
-    fn for_seat(game: &Game, seat: usize) -> Self {
-        let state = game.view(seat);
-        // Derive hints and card references only from this seat's visible actions.
-        let hint = decide(&state).map_or(-1, |i| i as i32);
-        let source = state.actions.iter().map(|&a| state.source(a)).collect();
-        let via = state.actions.iter().map(|&a| state.via_id(a)).collect();
-        Self {
-            state,
-            hint,
-            source,
-            via,
-        }
-    }
+    state: duel::View,
 }
 
 #[derive(Serialize)]
 struct Reply<'a> {
     tape: &'a str,
-    packets: [Packet; 2],
+    packets: [Seen; 2],
     over: bool,
+}
+
+fn start(home: &str, away: &str, seed: u64, first: u8) -> Result<Match, &'static str> {
+    let find = |id: &str| pool().decks.iter().find(|d| d.id == id).cloned();
+    let decks = [find(home).ok_or("deck")?, find(away).ok_or("deck")?];
+    Match::start(decks, seed, first, true).map_err(|_| "request")
+}
+fn open(tape: &str) -> Result<Match, &'static str> {
+    let saved: Tape = serde_json::from_str(tape).map_err(|_| "tape")?;
+    if saved.version != TAPE {
+        return Err("tape");
+    }
+    // Never accept a custom deck disguised as a preset.
+    if !saved.decks.iter().all(|d| pool().decks.contains(d)) {
+        return Err("deck");
+    }
+    // Our private format is the exact JSON string we emitted.
+    if !saved.decoy || serde_json::to_string(&saved).map_err(|_| "tape")? != tape {
+        return Err("tape");
+    }
+    Match::open(saved).map_err(|_| "tape")
+}
+fn play(game: &mut Match, seat: u64, rev: u64, index: u64) -> Result<(), &'static str> {
+    let due = game.duel.ask.as_ref().ok_or("over")?.seat;
+    if seat != u64::from(due) {
+        return Err("turn");
+    }
+    if rev != u64::from(game.duel.rev(due)) {
+        return Err("rev");
+    }
+    // A u64 that does not fit wasm32 must never wrap to a valid index.
+    let index = usize::try_from(index).map_err(|_| "index")?;
+    game.duel.play(index).map_err(|_| "index")
+}
+fn packets(game: &Match) -> [Seen; 2] {
+    let duel = &game.duel;
+    let due = duel.ask.as_ref().map(|p| p.seat);
+    [0, 1].map(|seat| Seen {
+        rules: TAPE,
+        rev: duel.rev(seat),
+        hint: match due {
+            Some(s) if s == seat => choose(duel, 1).map_or(-1, |i| i as i32),
+            _ => -1,
+        },
+        state: duel.view(seat),
+    })
 }
 
 // Multiple Durable Objects can share one Wasm module. Avoid replaying a whole
@@ -72,7 +104,7 @@ const CACHE_LIMIT: usize = 2 * 1024 * 1024;
 /// the worker. The bounded cache is optional and never decides the current revision.
 #[derive(Default)]
 pub struct Room {
-    cached: VecDeque<(String, Game)>,
+    cached: VecDeque<(String, Match)>,
 }
 
 impl Room {
@@ -93,12 +125,17 @@ impl Room {
                 away,
                 seed,
                 first,
+                rules,
             } => {
-                if first > 1 || seed.len() != 16 || !seed.bytes().all(|c| c.is_ascii_hexdigit()) {
+                if rules != TAPE
+                    || first > 1
+                    || seed.len() != 16
+                    || !seed.bytes().all(|c| c.is_ascii_hexdigit())
+                {
                     return Err("request");
                 }
                 let seed = u64::from_str_radix(&seed, 16).map_err(|_| "request")?;
-                Game::preset(&home, &away, seed, first as usize).map_err(|_| "deck")?
+                start(&home, &away, seed, first as u8)?
             }
             Request::Sync { tape } => self.restore(&tape)?,
             Request::Play {
@@ -108,35 +145,22 @@ impl Room {
                 index,
             } => {
                 let mut game = self.restore(&tape)?;
-                if game.over() {
-                    return Err("over");
-                }
-                if seat != game.actor() as u64 {
-                    return Err("turn");
-                }
-                if rev != game.revision() as u64 {
-                    return Err("rev");
-                }
-                if game.revision() >= Replay::MAX_MOVES {
-                    return Err("tape");
-                }
-                // A u64 that does not fit wasm32 must never wrap to a valid index.
-                let index = usize::try_from(index).map_err(|_| "index")?;
-                game.select(game.revision(), index).map_err(|_| "index")?;
+                play(&mut game, seat, rev, index)?;
                 game
             }
         };
-        let tape = serde_json::to_string(game.tape()).map_err(|_| "tape")?;
+        let tape = serde_json::to_string(&game.tape()).map_err(|_| "tape")?;
+        let over = game.duel.ask.is_none();
         if tape.len() > MAX_TAPE {
             return Err("tape");
         }
         let reply = Reply {
             tape: &tape,
-            packets: [Packet::for_seat(&game, 0), Packet::for_seat(&game, 1)],
-            over: game.over(),
+            packets: packets(&game),
+            over,
         };
         let output = serde_json::to_string(&reply).map_err(|_| "request")?;
-        if !game.over() {
+        if !over {
             let mut size = self.cached.iter().map(|(s, _)| s.len()).sum::<usize>();
             while self.cached.len() >= MAX_WARM || size + tape.len() > CACHE_LIMIT {
                 let Some((old, _)) = self.cached.pop_back() else {
@@ -149,7 +173,7 @@ impl Room {
         Ok(output)
     }
 
-    fn restore(&mut self, tape: &str) -> Result<Game, &'static str> {
+    fn restore(&mut self, tape: &str) -> Result<Match, &'static str> {
         if tape.len() > MAX_TAPE {
             return Err("tape");
         }
@@ -160,22 +184,7 @@ impl Room {
                 return Ok(game);
             }
         }
-        let replay: Replay = serde_json::from_str(tape).map_err(|_| "tape")?;
-        if replay.moves.len() > Replay::MAX_MOVES {
-            return Err("tape");
-        }
-        // Never accept custom decks disguised as presets, including legacy ID aliases.
-        for deck in &replay.decks {
-            if catalog().preset(&deck.id) != Some(deck) {
-                return Err("deck");
-            }
-        }
-        // Our private format is the exact JSON string we emitted. This also rejects
-        // unknown fields inside the nested tape without changing offline replay import.
-        if serde_json::to_string(&replay).map_err(|_| "tape")? != tape {
-            return Err("tape");
-        }
-        Game::replay(&replay).map_err(|_| "tape")
+        open(tape)
     }
 }
 
@@ -189,7 +198,7 @@ mod tests {
         let mut shared = Room::default();
         let mut records = Vec::new();
         for i in 0..MAX_WARM + 4 {
-            let message = json!({"op":"start","home":"meo","away":"ai-hoi","first":i%2,"seed": format!("{i:016x}")});
+            let message = json!({"op":"start","rules":TAPE,"home":"meo","away":"ai-hoi","first":i%2,"seed": format!("{i:016x}")});
             let response = shared.request(message.to_string().as_bytes());
             let doc: Value = serde_json::from_str(&response).unwrap();
             assert!(doc["tape"].is_string());

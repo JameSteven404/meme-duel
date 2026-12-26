@@ -367,21 +367,21 @@ namespace MemeDuel
             var f=framer;
             if(f==null){Change(Place.Library);return;}
             DarkBackdrop();
-            if(Arrow(R(49,40,51,50),-1)){LeaveFraming();return;}
-            Text(R(121,24,225,78),"CĂN ẢNH",35,Ivory,Face.Smash);
-            Box(R(337,45,2,40),Thin);
-            Text(R(367,40,130,47),f.code,24,Mint,Face.Bold);
-            Text(R(491,32,698,61),f.title,22,Pale,Face.Bold,TextAnchor.MiddleLeft,false,14);
-            Right(R(1203,40,340,46),f.Dirty?"CÓ THAY ĐỔI CHƯA LƯU":"CHỈ LƯU TRÊN MÁY NÀY",15,f.Dirty?Sun:Mute,Face.Bold);
-            Box(R(49,109,1499,2),Thin);
-            Text(R(50,122,272,41),"KHUNG ẢNH   /   600 × 600",15,Ivory,Face.Bold);
-            var canvas=R(50,172,600,600);
-            var zoom=R(788,428,207,51);
+            Box(R(0,0,1600,112),C(0x101629,.92f));Box(R(0,110,1600,2),Thin);
+            if(Arrow(R(48,32,48,48),-1)){LeaveFraming();return;}
+            Text(R(120,28,200,56),"CĂN ẢNH",28,Ivory,Face.Bold);
+            Box(R(328,36,2,40),Thin);
+            Text(R(352,32,128,48),f.code,24,Mint,Face.Bold);
+            Text(R(488,32,696,48),f.title,22,Pale,Face.Bold,TextAnchor.MiddleLeft,false,14);
+            Right(R(1200,32,352,48),f.Dirty?"CÓ THAY ĐỔI CHƯA LƯU":"CHỈ LƯU TRÊN MÁY NÀY",15,f.Dirty?Sun:Mute,Face.Bold);
+            Text(R(48,124,272,40),"KHUNG ẢNH   /   600 × 600",15,Ivory,Face.Bold);
+            var canvas=R(48,168,600,600);
+            var zoom=R(752,432,272,48);
             DragFrame(canvas,zoom);
             bool ready=f.SourceReady;
             if(ready){
                 if(!f.proof.IsCreated())f.Render();
-                Right(R(320,122,330,41),f.SourceLabel+"    "+f.source.width+" × "+f.source.height,16,Mint);
+                Right(R(320,124,328,40),f.SourceLabel+"    "+f.source.width+" × "+f.source.height,16,Mint);
             }
             Border(Inset(canvas,-3),Ink,movingImage?Sun:ready?Mint:Steel,0,3);
             if(f.Preview){
@@ -408,52 +408,53 @@ namespace MemeDuel
                 !f.CanCover?"Ảnh quá dài để lấp khung ở mức 16×. Dùng Trọn ảnh hoặc chọn tệp có khung hình gần vuông hơn.":
                 outside>0?(f.crop.cover?"Đã khóa mép. ":"")+fraction+" ảnh nằm ngoài khung. Kéo để căn lại hoặc chọn Trọn ảnh nếu thiếu chữ.":
                 "Kéo để di chuyển, lăn chuột để thu phóng. Phím mũi tên dịch 1 px, giữ Shift để dịch 10 px.";
-            Para(R(50,790,603,76),instructions,17,Pale,Face.Plain,15);
+            Para(R(48,784,600,46),instructions,17,Pale,Face.Plain,15);
 
-            Border(R(683,144,418,627),Panel,Thin,14,2);
-            Text(R(711,164,230,35),"ẢNH NGUỒN",15,Mint,Face.Bold);
-            Right(R(913,164,159,35),f.SourceLabel,16,Ivory);
-            if(Button(R(710,211,174,46),"Bản in",null,f.Supplied,16))TryFrame(()=>f.BuiltIn(false));
-            if(Button(R(897,211,175,46),"Ảnh gốc",null,f.originalAvailable,16))TryFrame(()=>f.BuiltIn(true));
-            if(Button(R(710,271,174,48),"Chọn tệp…",Mint,!picking,17))StartCoroutine(PickPicture());
-            if(Button(R(897,271,175,48),"Dán đường dẫn",null,!picking,16)){
+            Border(R(672,168,432,600),Panel,Thin,14,2);
+            Text(R(688,180,200,36),"ẢNH NGUỒN",15,Mint,Face.Bold);
+            Right(R(896,180,192,36),f.SourceLabel,16,Ivory);
+            if(Button(R(688,224,192,48),"Bản in",null,f.Supplied,16))TryFrame(()=>f.BuiltIn(false));
+            if(Button(R(896,224,192,48),"Ảnh gốc",null,f.originalAvailable,16))TryFrame(()=>f.BuiltIn(true));
+            if(Button(R(688,280,192,48),"Chọn tệp…",Mint,!picking,17))StartCoroutine(PickPicture());
+            if(Button(R(896,280,192,48),"Dán đường dẫn",null,!picking,16)){
                 if(!isAudit)TryFrame(()=>framer.Import(GUIUtility.systemCopyBuffer));
             }
-            Text(R(712,324,361,40),"JPG, PNG, WebP    /    Tối đa 32 MB",15,Mute);
-            Box(R(711,374,359,1),Thin);
-            Text(R(711,386,178,36),"THU PHÓNG",15,Mint,Face.Bold);
-            Right(R(886,379,183,46),ready?(f.crop.scale*100).ToString("0.#")+" %":"—",24,Ivory,Face.Bold);
+            Text(R(688,332,400,36),"JPG, PNG, WebP    /    Tối đa 32 MB",15,Mute);
+            Box(R(688,380,400,1),Thin);
+            Text(R(688,392,192,36),"THU PHÓNG",15,Mint,Face.Bold);
+            Right(R(896,388,192,44),ready?(f.crop.scale*100).ToString("0.#")+" %":"—",24,Ivory,Face.Bold);
             float minimum=f.crop.cover?f.Cover:.5f;
-            if(Button(R(710,430,53,46),"−",null,ready&&f.crop.scale>minimum,26))FrameScale(1/1.08f);
-            if(Button(R(1020,430,52,46),"+",null,ready&&f.crop.scale<16,25))FrameScale(1.08f);
+            if(Button(R(688,432,48,48),"−",null,ready&&f.crop.scale>minimum,26))FrameScale(1/1.08f);
+            if(Button(R(1040,432,48,48),"+",null,ready&&f.crop.scale<16,25))FrameScale(1.08f);
             float u=!ready?0:minimum>=16?1:Mathf.Clamp01(Mathf.Log(f.crop.scale/minimum,16/minimum));
-            Box(R(zoom.x,450,zoom.width,7),Steel,3);
-            Box(R(zoom.x,450,zoom.width*u,7),Mint,3);
-            Border(R(zoom.x+zoom.width*u-9,444,19,19),ready?Ivory:Mute,movingZoom?Sun:Ink,10,2);
-            if(Button(R(710,494,174,45),"Trọn ảnh",null,ready,16))f.Fit(false);
-            if(Button(R(897,494,175,45),f.crop.cover?"Mở khóa mép":"Lấp khung",null,f.CanCover,16)){
+            Box(R(zoom.x,453,zoom.width,6),Steel,3);
+            Box(R(zoom.x,453,zoom.width*u,6),Mint,3);
+            Border(R(zoom.x+zoom.width*u-10,446,20,20),ready?Ivory:Mute,movingZoom?Sun:Ink,10,2);
+            if(Button(R(688,496,192,48),"Trọn ảnh",null,ready,16))f.Fit(false);
+            if(Button(R(896,496,192,48),f.crop.cover?"Mở khóa mép":"Lấp khung",null,f.CanCover,16)){
                 if(f.crop.cover)f.Unlock();else f.Fit(true);
             }
-            if(Button(R(710,554,174,45),"Căn giữa",null,ready,16)){f.Position(Vector2.zero);f.Mark();}
-            if(Button(R(897,554,175,45),thirds?"Ẩn lưới":"Hiện lưới",null,ready,16))thirds=!thirds;
+            if(Button(R(688,552,192,48),"Căn giữa",null,ready,16)){f.Position(Vector2.zero);f.Mark();}
+            if(Button(R(896,552,192,48),thirds?"Ẩn lưới":"Hiện lưới",null,ready,16))thirds=!thirds;
             string delta="X   "+Mathf.RoundToInt(f.crop.x*600)+" px     Y   "+Mathf.RoundToInt(f.crop.y*600)+" px";
             bool background=ready&&(f.HasAlpha||f.HasGap||f.Legacy);
-            Text(R(713,609,background?205:358,42),delta,16,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,12);
-            if(background&&Button(R(921,609,151,41),f.Background,f.Legacy?Mint:null,true,15))f.Backdrop();
-            Box(R(711,658,359,1),Thin);
-            if(Button(R(710,681,174,48),"Hoàn tác",null,f.CanUndo,16))f.Undo(-1);
-            if(Button(R(897,681,175,48),"Làm lại",null,f.CanRedo,16))f.Undo(1);
-            if(Button(R(683,794,201,54),"Như đã lưu",null,f.Dirty,16))TryFrame(f.Revert);
-            if(Button(R(900,794,201,54),"Đặt lại",null,!f.Default,16))TryFrame(()=>f.BuiltIn(false));
+            Text(R(688,612,background?232:400,40),delta,16,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,12);
+            if(background&&Button(R(928,612,160,40),f.Background,f.Legacy?Mint:null,true,15))f.Backdrop();
+            Box(R(688,680,400,1),Thin);
+            if(Button(R(688,704,192,48),"Hoàn tác",null,f.CanUndo,16))f.Undo(-1);
+            if(Button(R(896,704,192,48),"Làm lại",null,f.CanRedo,16))f.Undo(1);
+            if(Button(R(672,784,208,64),"Như đã lưu",null,f.Dirty,16))TryFrame(f.Revert);
+            if(Button(R(896,784,208,64),"Đặt lại",null,!f.Default,16))TryFrame(()=>f.BuiltIn(false));
 
-            Mid(R(1140,122,401,41),"XEM TRƯỚC TRÊN LÁ BÀI",15,Ivory);
-            float w=365,k=w/Prints.FaceW;
-            var card=R(1157,173,w,k*Prints.FaceH);
-            Box(R(card.x+9,card.y+11,w,card.height),C(0x00041d,.7f),18);
+            Mid(R(1128,124,424,40),"XEM TRƯỚC TRÊN LÁ BÀI",15,Ivory);
+            // As tall as the frame beside it.
+            float k=600f/Prints.FaceH,w=k*Prints.FaceW;
+            var card=R(1340-w/2,168,w,600);
+            Box(R(card.x+8,card.y+8,w,card.height),C(0x00041d,.7f),18);
             Picture(card,f.basePrint);
             if(f.Preview)Picture(R(card.x+Prints.OffsetX*k,card.y+(Prints.FaceH-Prints.Edge-Prints.OffsetY)*k,Prints.Edge*k,Prints.Edge*k),f.Preview);
-            if(Button(R(1135,793,410,59),!f.Dirty?"CHƯA CÓ THAY ĐỔI":f.Default?"KHÔI PHỤC BẢN IN":"LƯU ẢNH",Sun,f.Dirty,22,true)){SaveFraming();return;}
-            Mid(R(1135,856,410,29),"Ctrl + S để lưu   /   Esc để quay lại",14,Mute,Face.Plain);
+            if(Button(R(1128,784,424,64),!f.Dirty?"CHƯA CÓ THAY ĐỔI":f.Default?"KHÔI PHỤC BẢN IN":"LƯU ẢNH",Sun,f.Dirty,22,true)){SaveFraming();return;}
+            Text(R(48,830,600,18),"Ctrl + S để lưu   /   Esc để quay lại",14,Mute,Face.Plain);
         }
     }
 }

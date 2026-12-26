@@ -33,7 +33,7 @@ Trang gom các tệp WebP giống từng byte bằng SHA-256. Với các tệp k
 
 ## Xem triệu hồi
 
-Trong 19 cảnh mẫu, các mặt bài xuất hiện khi phát phải có cả nguồn nhận diện và ảnh khớp. Bộ kiểm [phát lại bằng Rust](../../scripts/arena/showcase.py) duyệt từ đầu từng ván, kể cả đoạn trước điểm mở cảnh. Lần kiểm ngày 16/12/2026 có 113 mã khác nhau trong 227 trạng thái, gồm 61 trạng thái từ các điểm mở cảnh tới lúc dừng. Cảnh **Doge và Cheems** dùng hai lần gọi liên tiếp. Cảnh **Dung hợp** dùng bốn quái đã có trên sân.
+14 cảnh mẫu do [samples.rs](../../arena/core/examples/samples.rs) chọn từ các ván máy tự chơi, theo luật mới. Bước chọn cảnh chưa xét ảnh, nên có thể gặp lá còn chờ ảnh.
 
 Khi bấm **Bộ phụ** bên mình trong cảnh mẫu, **Đã khớp** cho xem những lá đã xác nhận cả nguồn lẫn ảnh. **Đủ bộ** mở danh sách thật của bộ bài, gồm cả các lá chưa xuất hiện. Bấm vào lá có nhãn vàng rồi chọn **Gốc meme** để xem phần còn thiếu. Khi đấu hoặc mở ván cá nhân, bạn luôn xem được đủ các lá trong bộ phụ của mình. Tùy chỉnh ảnh riêng trên máy có thể thay đổi hình bạn thấy.
 

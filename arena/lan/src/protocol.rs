@@ -1,6 +1,6 @@
 //! Only the UI boundary accepts an address or invitation. They are never network commands.
 use blake2::{Blake2s256, Digest};
-use meme_duel_core::{catalog, RULESET};
+use meme_duel_core::{catalog, duel::pool, RULESET};
 use serde::{Deserialize, Serialize};
 use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
 use std::sync::OnceLock;
@@ -47,7 +47,6 @@ pub(crate) enum Opening {
         #[serde(default)]
         port: u32,
         deck: String,
-        first: Option<u8>,
         #[serde(default)]
         skin: u32,
         #[serde(default)]
@@ -79,9 +78,9 @@ pub(crate) struct Style {
 
 impl Style {
     pub fn check(self) -> Result<Self> {
-        // Keep the wire IDs stable and in step with DuelStage.FieldCount and
+        // Keep the wire IDs stable and in step with StoneArt.Count and
         // DuelStage.Names respectively. Any familiar can occupy any half.
-        if self.skin > 3 || self.familiar > 7 {
+        if self.skin > 4 || self.familiar > 7 {
             return Err(Fault::Request);
         }
         Ok(self)
@@ -91,9 +90,34 @@ impl Style {
 #[derive(Deserialize, Serialize, Debug)]
 #[serde(tag = "op", rename_all = "lowercase", deny_unknown_fields)]
 pub(crate) enum Command {
-    Play { round: u32, rev: u32, index: u32 },
-    Surrender { round: u32, rev: u32 },
-    Rematch { round: u32, deck: String },
+    Play {
+        round: u32,
+        rev: u32,
+        index: u32,
+    },
+    Surrender {
+        round: u32,
+        rev: u32,
+    },
+    Rematch {
+        round: u32,
+        deck: String,
+    },
+    /// Chọn mặt xu trước hiệp `round`.
+    Face {
+        round: u32,
+        face: u8,
+    },
+    /// Người thắng tung xu chọn đi trước hay đi sau.
+    Order {
+        round: u32,
+        first: bool,
+    },
+    /// Đã chiếu xong phim của gói số `serial`.
+    Seen {
+        round: u32,
+        serial: u32,
+    },
     Sync {},
     Drop {},
 }
@@ -124,9 +148,10 @@ impl Version {
             // serde skips Catalog's internal lookups. The public card/action order matters.
             let bytes = serde_json::to_vec(catalog()).expect("catalog is JSON");
             Version {
-                // v3 expands the allowed field and familiar IDs. Reject older
-                // peers before exchanging styles, even with the same catalog.
-                protocol: 3,
+                // v5 plays the new rules: other packets, and a revision and serial of its own for
+                // each seat. Reject older peers before exchanging styles, even with the same catalog.
+                // v6 adds the clock to every state. v7 tosses a coin before every round.
+                protocol: 7,
                 build: env!("CARGO_PKG_VERSION").to_owned(),
                 ruleset: RULESET,
                 catalog: Blake2s256::digest(bytes).into(),
@@ -232,7 +257,7 @@ pub(crate) fn destination(
 }
 
 pub(crate) fn preset(id: &str) -> Result<()> {
-    if catalog().preset(id).is_none() {
+    if !pool().decks.iter().any(|d| d.id == id) {
         return Err(Fault::Deck);
     }
     Ok(())
@@ -251,8 +276,8 @@ mod tests {
                 .unwrap()
         };
         assert!(fresh().check().is_ok());
-        assert_eq!(fresh().protocol, 3);
-        for protocol in [1, 2] {
+        assert_eq!(fresh().protocol, 7);
+        for protocol in [1, 2, 3, 4, 5, 6] {
             let mut previous = fresh();
             previous.protocol = protocol;
             assert_eq!(previous.check(), Err(Fault::Version));

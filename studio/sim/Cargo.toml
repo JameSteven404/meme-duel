@@ -1,6 +1,6 @@
 [package]
 name = "meme-duel-studio"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 license = "AGPL-3.0-only"
 publish = false
@@ -12,7 +12,7 @@ resolver = "2"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-meme-duel-core = { path = "../../arena/core", features = ["studio"] }
+meme-duel-core = { path = "../../arena/core" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

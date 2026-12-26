@@ -33,6 +33,29 @@ namespace MemeDuel
             yield return Drawn;
             libraryRoom.CheckFirstShelf();
             Verify(libraryRoom.PerformancePages==(db.Playable+17)/18,"return to default collection");
+            var monitor=G.Drawn;
+            int phase=0;
+            try{
+                G.Drawn=(source,rendered,area,style)=>{
+                    monitor?.Invoke(source,rendered,area,style);
+                    if(source!="KHO BÀI"||phase!=0)return;
+                    libraryRoom.SendFindKey();
+                    phase++;
+                };
+                yield return Drawn;yield return Drawn;
+                Verify(phase==1&&libraryRoom.EditingSearch,"Ctrl+F enters the gallery search");
+                Snap("find-focus");
+                Back();yield return Drawn;
+                Verify(page==Place.Library&&!libraryRoom.EditingSearch,"first Escape leaves the field");
+                Snap("find-available");
+                G.Probe=new Vector2(521,152);G.ProbeClick=true;
+                yield return Drawn;yield return Drawn;
+                Verify(libraryRoom.EditingSearch,"magnifier also focuses search");
+                Back();yield return Drawn;
+                Back();yield return Drawn;
+                Verify(page==Place.Home,"next Escape returns home");
+            }
+            finally{G.Drawn=monitor;G.Probe=noPointer;G.ProbeClick=false;}
         }
 
         // Dispatched before the screenshot suite's 14-frame delay. The first
@@ -107,9 +130,11 @@ namespace MemeDuel
                 yield return Drawn;
                 log.End("archive_open");
                 yield return TimedIdle(log,"archive_idle",1);
-                yield return TimedReplay(log,2,"summon_ce1_sv_e1","CE1-SV-E1");
-                yield return TimedReplay(log,9,"summon_mm_e4","MM-E4");
-                yield return TimedReplay(log,12,"attack",null);
+                foreach(string key in new[]{"synchro","xyz"}){
+                    int at=Array.FindIndex(reel.clips,k=>k.key==key);
+                    yield return TimedReplay(log,at,"summon_"+key,reel.clips[at].codes[0]);
+                }
+                yield return TimedReplay(log,Array.FindIndex(reel.clips,k=>k.key=="duel"),"attack",null);
 
                 log.Begin();
                 ExitReview();
@@ -122,6 +147,72 @@ namespace MemeDuel
                     log.ReadDelayedTiming();
                 }
                 log.Write(audit,pages);
+                sampleCount=log.Count;
+            }finally{log.Dispose();}
+        }
+
+        // A separate real-time run with the reader and coaching enabled, starting with
+        // cold controls. The page column is the repetition. Exclude "settle" from gestures.
+        // Do not capture images, write files or change the rules while sampling.
+        IEnumerator MeasuredInput(PerformanceRecorder log,string kind,int run,Vector2 point,
+            CardPointer input=CardPointer.None,bool click=false)
+        {
+            log.Begin();
+            G.Probe=point;
+            if(input!=CardPointer.None)cardProbe=input;
+            if(click)G.ProbeClick=true;
+            yield return Drawn;
+            log.End(kind,run);
+            if(input!=CardPointer.None||click)Verify(G.Consumed&&cardProbe==CardPointer.None,kind+" input read");
+        }
+        IEnumerator MeasuredTable()
+        {
+            G.Inspected=null;
+            G.Drawn=null;
+            yield return Drawn;
+            Verify(Time.captureFramerate==0&&Stone,"real-time on the stone");
+            var log=new PerformanceRecorder(prints,Time.realtimeSinceStartupAsDouble*1000,DateTime.UtcNow.ToFileTimeUtc());
+            try{
+                profile.coach=true;profile.reduced=false;profile.shortEffects=false;
+                yield return OpeningHand();
+                yield return TimedIdle(log,"settle",1);
+                var left=CardPoint(0);
+                var right=CardPoint(Board.sides[0].hand.Length-1);
+                var cancel=new Vector2(RefusalArea.x+112,RefusalArea.y+20);
+                var a=stage.Bounds(stage.Find(Zone.Unit,0,0)).center;
+                var b=stage.Bounds(stage.Find(Zone.Unit,0,4)).center;
+                for(int run=1;run<=6;run++){
+                    for(int i=0;i<72;i++)yield return MeasuredInput(log,"hover",run,Vector2.Lerp(left,right,Mathf.PingPong(i/35.5f,1f)));
+                    yield return MeasuredInput(log,"commands",run,left,CardPointer.Press);
+                    yield return MeasuredInput(log,"commands",run,left,CardPointer.Release);
+                    Verify(HasCommands&&Board.rev==0,"hand commands");
+                    var panel=CommandArea;
+                    for(int i=0;i<28;i++)yield return MeasuredInput(log,"commands",run,new Vector2(panel.x+panel.width*(i<14?.25f:.75f),panel.y+40));
+                    yield return MeasuredInput(log,"cancel",run,cancel,CardPointer.None,true);
+                    Verify(!hasChoice&&!Carrying,"free cancellation");
+                    yield return MeasuredInput(log,"drag",run,left,CardPointer.Press);
+                    for(int i=1;i<=16;i++)yield return MeasuredInput(log,"drag",run,Vector2.Lerp(left,a,i/16f),CardPointer.Move);
+                    Verify(Carrying,"moving a card");
+                    for(int i=1;i<=44;i++)yield return MeasuredInput(log,"target",run,Vector2.Lerp(a,b,i/44f),CardPointer.Move);
+                    yield return MeasuredInput(log,"drop",run,b,CardPointer.Release);
+                    Verify(pendingDrop!=null&&Board.rev==0,"preview without a move");
+                    var drop=DropPanel(pendingDrop);
+                    for(int i=0;i<36;i++)yield return MeasuredInput(log,"drop",run,new Vector2(drop.x+drop.width*(i<18?.25f:.75f),drop.y+64));
+                    yield return MeasuredInput(log,"cancel",run,cancel,CardPointer.None,true);
+                    Verify(pendingDrop==null&&Board.rev==0,"free drop cancellation");
+                    yield return MeasuredInput(log,"phase",run,PhaseTab.center,CardPointer.None,true);
+                    Verify(PhaseMenu,"phase menu");
+                    for(int i=0;i<21;i++)yield return MeasuredInput(log,"phase",run,PhaseTab.center);
+                    yield return MeasuredInput(log,"phase",run,PhaseTab.center,CardPointer.None,true);
+                    Verify(!PhaseMenu&&Board.rev==0,"phase closed");
+                    G.Probe=noPointer;
+                    yield return TimedIdle(log,"wait",.22,run);
+                }
+                yield return TimedIdle(log,"idle",2);
+                for(int i=0;i<PerformanceRecorder.TimingDelay;i++){
+                    yield return Drawn;log.ReadDelayedTiming();
+                }
+                log.Write(audit,0);
                 sampleCount=log.Count;
             }finally{log.Dispose();}
         }
@@ -150,9 +241,9 @@ namespace MemeDuel
                 bool battle=stage.Striking;
                 bool landing=stage.Impacting;
                 string part=battle?"strike":landing?"landing":!reveal?"setup":
-                    stage.PortraitOnScreen?"art":stage.Elapsed<1.06f?"charge":"card";
+                    stage.ClipOnScreen?"art":stage.Elapsed<1.06f?"charge":"card";
                 log.End(reveal||battle||landing?phase:"replay_wait",clip:index,part:part);
-                portrait|=reveal&&stage.PortraitOnScreen&&stage.SummonedCode==expected;
+                portrait|=reveal&&stage.ShowsCard(stage.Shot.id)&&stage.SummonedCode==expected;
                 contact|=landing;
                 strike|=battle;
             }
@@ -163,13 +254,27 @@ namespace MemeDuel
 
     internal sealed partial class CollectionRoom
     {
+        internal bool EditingSearch=>searchFocused;
+        internal void SendFindKey()
+        {
+            int before=pins.Count;
+            var repaint=Event.current;
+            try{
+                Event.current=new Event{type=EventType.KeyDown,keyCode=KeyCode.F,modifiers=EventModifiers.Control};
+                Keys();
+                if(!focusSearch||pins.Count!=before||Event.current.type!=EventType.Used)
+                    throw new InvalidOperationException("Ctrl+F must not pin a card");
+            }
+            finally{Event.current=repaint;}
+        }
+
         internal void SearchOnFirstFrame()
         {
             if(nextRule!=0)throw new InvalidOperationException("Expected a cold index");
             query="Kẻ Nhảy Múa";
             Filter();
-            if(results.Count!=6)throw new InvalidOperationException("First alias search "+results.Count);
-            for(int i=1;i<=6;i++)if(results[i-1]!=db.Id("X"+i))throw new InvalidOperationException("Expected piece X"+i);
+            if(results.Count!=5)throw new InvalidOperationException("First alias search "+results.Count);
+            for(int i=1;i<=5;i++)if(results[i-1]!=db.Id("X"+i))throw new InvalidOperationException("Expected piece X"+i);
         }
 
         internal void CheckColdSearch()
@@ -181,15 +286,15 @@ namespace MemeDuel
                 if(results.Count!=expected)throw new InvalidOperationException("Cold search "+text+" returned "+results.Count);
             }
             Find("MM-01",1);
-            Find("ATK 2,300",9);
-            Find("TUNER",28);
+            Find("ATK 2,300",8);
+            Find("TUNER",27);
             if(Array.Exists(index,s=>s!=null)||localRules!=null&&Array.Exists(localRules,s=>s!=null))
                 throw new InvalidOperationException("Metadata-only search indexed rule text");
 
             // Time the first full-text query separately so the alias timing
             // cannot hide deferred work. Repeat it after the cache is filled.
             var clock=System.Diagnostics.Stopwatch.StartNew();
-            Find("Ricardo Milos",7);
+            Find("Ricardo Milos",6);
             double cold=clock.Elapsed.TotalMilliseconds;
             var ordered=results.ToArray();
             int entries=0;
@@ -199,7 +304,7 @@ namespace MemeDuel
                     throw new InvalidOperationException("Unexpected search cache entry "+id);
             }
             clock.Restart();
-            Find("Ricardo Milos",7);
+            Find("Ricardo Milos",6);
             double warm=clock.Elapsed.TotalMilliseconds;
             for(int i=0;i<ordered.Length;i++)if(results[i]!=ordered[i])throw new InvalidOperationException("Warm search order");
             Debug.Log(FormattableString.Invariant($"First binder • metadata 0 rows • text {entries} rows • filter cold {cold:0.0} ms • cached {warm:0.0} ms"));

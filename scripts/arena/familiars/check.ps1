@@ -10,6 +10,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '..\..\tools\unity.ps1')
 $Repo = [IO.Path]::GetFullPath($Repo)
 $Workspace = [IO.Path]::GetFullPath($Workspace)
 $source = Join-Path $Repo 'unity\MemeDuel'
@@ -65,17 +66,15 @@ if (!$env:HOMEPATH) {$env:HOMEPATH=$env:USERPROFILE.Substring(2)}
 if (!$env:ProgramW6432) {$env:ProgramW6432=$env:ProgramFiles}
 if (!$env:PUBLIC) {$env:PUBLIC=Join-Path $env:SystemDrive 'Users\Public'}
 $log = Join-Path $output 'unity.log'
-$flags = @('-batchmode','-quit','-force-d3d11','-projectPath',('"{0}"' -f $project),
-           '-logFile',('"{0}"' -f $log),'-executeMethod','MemeDuel.FamiliarDiagnostics.Run',
+$flags = @('-force-d3d11','-executeMethod','MemeDuel.FamiliarDiagnostics.Run',
            '-familiarOutput',('"{0}"' -f $output))
 $flags+=@('-familiarFloor',$(if ($FloorSweep) {'sweep'} else {'standard'}))
 if ($Video) {$flags+=@('-familiarFFmpeg',('"{0}"' -f $FFmpeg))}
-$process = Start-Process -FilePath $Unity -WindowStyle Hidden -ArgumentList $flags -PassThru
-$process.WaitForExit()
-if ($process.ExitCode -ne 0 -or !(Select-String -LiteralPath $log -SimpleMatch 'Meme Duel familiar checks passed') -or
+$code = Invoke-DuelUnity $Unity $project $log $flags
+if ($code -ne 0 -or !(Select-String -LiteralPath $log -SimpleMatch 'Meme Duel familiar checks passed') -or
     (Select-String -LiteralPath $log -Pattern 'Shader error|error CS\d+|Familiar error')) {
     Select-String -LiteralPath $log -Pattern 'Shader error|error CS|Exception:|Familiar error' | Select-Object -Last 20
-    throw "Unity exited with $($process.ExitCode). See $log"
+    throw "Unity exited with $code. See $log"
 }
 
 $verified = @(Select-String -LiteralPath $log -Pattern 'Verified familiar ([0-7]) ' |

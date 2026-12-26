@@ -30,7 +30,7 @@ Dùng [Meme Duel Studio](studio/README.md) độc lập để thử thay chỉ s
 
 ### Bắt đầu bằng một meme đã có thật
 
-Trước khi tạo thẻ, tìm cả tên từng dùng lẫn tên quốc tế. Chẳng hạn **Kẻ Nhảy Múa** trả về sáu mảnh, còn **Ricardo Milos** có thêm US18. Khi đề xuất đổi tên, giữ mã, hình và ván cũ. Đưa tên cũ vào [danh sách tra cứu](arena/data/print-aliases.json) và bổ sung phép thử tìm có dấu, không dấu và theo từng mã. Một cách gọi khác của cùng câu đùa có thể chỉ cần thêm tên tra cứu.
+Trước khi tạo thẻ, tìm cả tên từng dùng lẫn tên quốc tế. Chẳng hạn **Kẻ Nhảy Múa** trả về năm mảnh, còn **Ricardo Milos** có thêm US18. Khi đề xuất đổi tên, giữ mã, hình và ván cũ. Đưa tên cũ vào [danh sách tra cứu](arena/data/print-aliases.json) và bổ sung phép thử tìm có dấu, không dấu và theo từng mã. Một cách gọi khác của cùng câu đùa có thể chỉ cần thêm tên tra cứu.
 
 Gắn một nguồn giúp nhận ra bản gốc và một lần cộng đồng dùng lại meme. Ghi mốc nếu đó là video. Nêu chi tiết cần nhìn thấy trên mặt in. Khi chưa có đúng ảnh, gửi nguồn hoặc quy tắc trước và để trống ô ảnh. [Cách gửi theo số](docs/rust/NHAN-ANH.md) cho phép chọn nhiều tệp một lần. Việc dán đường dẫn vào Studio hay lưu ZIP trên máy chưa gửi đề xuất cho ai.
 
@@ -59,9 +59,9 @@ Tạo nhánh từ bản `main` mới nhất và chọn `main` làm nhánh đích
 
 | Muốn sửa | Đọc và kiểm tra |
 |---|---|
-| Hiệu ứng, loại và chi phí | [Gán hiệu ứng](arena/data/rules.tsv), [kỹ năng](arena/core/src/skills.rs), [phân giải](arena/core/src/resolve.rs). Kiểm tra cả nước hợp lệ, nước bị cấm và nước phản ứng. |
+| Hiệu ứng, loại và chi phí | [Gán hiệu ứng](arena/data/rules.tsv), [kỹ năng](arena/data/effects.jsonl), [phân giải](arena/core/src/duel/ops.rs). Kiểm tra cả nước hợp lệ, nước bị cấm và nước phản ứng. |
 | Bộ mẫu và bot | [Bộ mẫu](arena/data/presets.json), [chiến thuật](arena/data/strategy.tsv), [bot](docs/rust/BOT.md). So với cùng bộ, thứ tự và seed. |
-| Trận đấu, lưu ván và mạng | [Góc nhìn](arena/core/src/view.rs), [phòng hai người](arena/room/README.md). Lõi Rust chỉ nhận quyết định hợp lệ, phát lại được từ seed. Không cho bot hay máy khách đọc tay đối thủ. |
+| Trận đấu, lưu ván và mạng | [Góc nhìn](arena/core/src/duel/view.rs), [phòng hai người](arena/room/README.md). Lõi Rust chỉ nhận quyết định hợp lệ, phát lại được từ seed. Không cho bot hay máy khách đọc tay đối thủ. |
 | Hiển thị, âm thanh và chuyển động | [Client](unity/MemeDuel/Assets/Scripts/Client/), [tranh](unity/MemeDuel/Assets/Scripts/Illustrations/). Kiểm tra cửa sổ nhỏ, giảm chuyển động và tắt tiếng. Kèm ảnh so sánh không chứa dữ liệu cá nhân. |
 | Web | [Mã nguồn](src/), [kiểm thử](tests/). TypeScript strict. Luật thuần trong `src/engine/` không phụ thuộc DOM, mạng hay `Math.random`. |
 
@@ -71,7 +71,7 @@ Chạy các lệnh liên quan ở thư mục gốc. Rust ổn định và Cargo 
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Dữ liệu dùng chung và giao diện web cần Node.js 24 trở lên. Kiểm thử ảnh dùng thêm `ffmpeg` và `ffprobe` trong PATH.

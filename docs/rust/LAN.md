@@ -2,15 +2,15 @@
 
 Hai người dùng hai máy Windows trên **cùng mạng nội bộ riêng**, qua Wi-Fi hoặc dây mạng. Cả hai giải nén đầy đủ cùng một bản game và mở `MemeDuel.exe`. Chọn một người làm chủ phòng. Máy đó giữ ván đấu trong bộ nhớ nên hãy chơi với người bạn tin tưởng.
 
-**Khi nâng cấp lên v0.2.0, hãy cập nhật cả hai máy.** Bốn sân và tám linh thú dùng giao thức LAN 3. Bản v0.1.1 và các bản dùng giao thức 1 hoặc 2 sẽ báo khác phiên bản khi ghép phòng, kể cả khi cả hai người dùng linh thú cũ.
+**Khi nâng cấp lên v0.2.0, hãy cập nhật cả hai máy.** Bốn sân và tám linh thú dùng giao thức LAN 3. Bản v0.1.1 và các bản dùng giao thức 1 hoặc 2 sẽ báo khác phiên bản khi ghép phòng, kể cả khi cả hai người dùng linh thú cũ. Từ bản có Sân meme, giao thức là 4: máy còn dùng v0.2.0 hoặc v0.3.0-beta.1 cũng sẽ báo khác phiên bản. Từ bản có tung xu trước ván, giao thức là 7 và không vào chung phòng với bản cũ hơn. Cho tới bước 30 của [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md), hãy mở cả hai máy với `-newRules` để chữ trên lá đúng với luật đang đấu.
 
 Trong gói Windows, mở `Choi-ngay.html` cạnh game và bấm **Đấu LAN trên hai máy**. Bạn có thể đọc hướng dẫn, cách xử lý lỗi và các bước thử một ván ngay cả khi không có Internet.
 
 ## Chuẩn bị trên mỗi máy
 
-1. Từ sảnh, vào **Linh thú**. Thử bốn bạn ở **Ban đầu** hoặc chọn Turbo, Lân, Mực, Luna ở **Bộ sân**. Bấm **CHỌN** kèm tên để đổi riêng linh thú hoặc **Dùng trọn bộ** để lấy cả sân đi kèm. Bệ luôn theo sân của mỗi người.
-2. Ở dòng **NỬA SÂN BẠN**, chọn **Toàn cầu**, **Phố đèn lồng**, **Vịnh san hô** hoặc **Trạm quỹ đạo**. **Xem thử sân** cho phép thử nửa trên mà không ảnh hưởng đến lựa chọn của người kia. Bấm mũi tên góc trên bên trái để về sảnh.
-3. Vào **ĐẤU VỚI BẠN**. Chọn thẻ **35 bộ mẫu** hoặc **4 bộ đủ ảnh** ở bên trái. Khi dùng hồ sơ mới game đề xuất nhóm đã đủ ảnh. Dùng mũi tên hoặc cuộn để đổi trang. Bấm **Xem từng lá** để kiểm tra bộ bài. Kiểm tra linh thú và nửa sân trước khi kết nối. LAN chưa dùng bộ tự sửa.
+1. Từ sảnh, vào **Linh thú**. Thử bốn bạn ở **Ban đầu** hoặc Turbo, Lân, Mực, Luna ở **Bốn bạn khác**. Bấm **CHỌN** kèm tên để đổi linh thú.
+2. Hai người cùng đấu trên **Sân meme**. Bấm mũi tên góc trên bên trái để về sảnh.
+3. Vào **ĐẤU VỚI BẠN**. Chọn thẻ **35 bộ mẫu** hoặc **4 bộ đủ ảnh** ở bên trái. Khi dùng hồ sơ mới game đề xuất nhóm đã đủ ảnh. Dùng mũi tên hoặc cuộn để đổi trang. Bấm **Xem từng lá** để kiểm tra bộ bài. Kiểm tra linh thú trước khi kết nối. LAN chưa dùng bộ tự sửa.
 
 Ở đầu trang **Đấu với bạn**, đối chiếu tám ký tự sau chữ **BẢN** trên hai máy. Game kiểm thư viện luật và danh mục LAN trên từng máy trước khi cho mở phòng. Nếu báo lỗi hoặc hai mã khác nhau, hãy giải nén cùng một ZIP vào thư mục mới trên mỗi máy. Mã này giúp so nhanh danh mục và giao thức. Cùng mã vẫn có thể khác phần hình hoặc âm thanh.
 
@@ -19,7 +19,7 @@ Trong gói Windows, mở `Choi-ngay.html` cạnh game và bấm **Đấu LAN tr�
 **Chủ phòng**
 
 1. Chọn **Tạo phòng**. Ở **Mạng trên máy của bạn**, dùng mũi tên chọn Wi-Fi hoặc Ethernet nối với máy bạn đấu. Nếu chưa thấy, bấm **Làm mới**. Mục **Nhập IPv4 thủ công** nhận địa chỉ của chính máy chủ. Nếu game báo mạng ảo, kiểm tra lại tên mạng và địa chỉ. Khi bạn quay lại từ **Linh thú**, mạng đã chọn vẫn được ưu tiên nếu còn kết nối.
-2. Chọn người đi trước. **Bạn** là chủ phòng, **Người kia** là khách. Cũng có thể chọn **Ngẫu nhiên**. Bấm **TẠO PHÒNG LAN**.
+2. Bấm **TẠO PHÒNG LAN**. Không ai đặt trước người đi trước: khi vào trận, hai người chọn mặt xu rồi tung, người thắng chọn đi trước hay đi sau.
 3. Khi thấy **ĐANG CHỜ BẠN ĐẤU**, bấm **SAO CHÉP LỜI MỜI** rồi gửi riêng cho bạn đấu. Gửi nguyên dòng `IPv4:cổng/mã`. Nút **Hiện mã** chỉ để đối chiếu. Nếu mã đang hiện, nhấn **Esc** để che mã và giữ phòng mở. Game cũng che mã khi chuyển cửa sổ hoặc sao chép. Nếu báo chưa sao chép được, thử lại và kiểm tra bên nhận đã có lời mời mới.
 
 **Người vào phòng**
@@ -30,18 +30,19 @@ Trong gói Windows, mở `Choi-ngay.html` cạnh game và bấm **Đấu LAN tr�
 
 Khi đang sửa lời mời, nhấn **Esc** hoặc bấm mũi tên quay lại để che mã và giữ dòng đang nhập. Thao tác này cũng kiểm tra định dạng. Bấm lần nữa để về sảnh và xóa lời mời.
 
-Lời mời dùng **một lần**. Phòng chờ tối đa **10 phút**. Đồng hồ bên phải địa chỉ đổi màu trong phút cuối. Hết giờ, tạo lại phòng và gửi mã mới. Nếu cần đổi bộ trong lúc chờ, bấm **Hủy chờ** khi nút này còn hiện. Để đổi nửa sân hoặc linh thú, về sảnh và mở **Linh thú**. Trong cùng lần mở game, khi quay lại **Đấu với bạn** bạn sẽ thấy vai trò, bộ bài và lựa chọn đi trước lần gần nhất. Game nhớ riêng bộ mẫu và bộ đủ ảnh trong phiên. Nếu đổi mạng, hãy kiểm tra lại địa chỉ ở thẻ **Tạo phòng**. Khi tạo lại phòng, gửi lời mời mới.
+Lời mời dùng **một lần**. Phòng chờ tối đa **10 phút**. Đồng hồ bên phải địa chỉ đổi màu trong phút cuối. Hết giờ, tạo lại phòng và gửi mã mới. Nếu cần đổi bộ trong lúc chờ, bấm **Hủy chờ** khi nút này còn hiện. Để đổi linh thú, về sảnh và mở **Linh thú**. Trong cùng lần mở game, khi quay lại **Đấu với bạn** bạn sẽ thấy vai trò và bộ bài lần gần nhất. Game nhớ riêng bộ mẫu và bộ đủ ảnh trong phiên. Nếu đổi mạng, hãy kiểm tra lại địa chỉ ở thẻ **Tạo phòng**. Khi tạo lại phòng, gửi lời mời mới.
 
 **Đang nối lại** có thể xuất hiện ngay cả khi máy khách chưa thấy bàn. Chủ phòng có thể đã bắt đầu ván. Giữ game mở ở cả hai máy. Nếu lỡ bấm **Rời phòng**, chọn **Quay lại** hoặc nhấn **Esc** trong hộp xác nhận để tiếp tục chờ. Nếu bàn đã tới trong lúc hộp thoại mở, game đưa bạn vào ván ngay khi quay lại.
 
 ## Trong và sau ván đấu
 
+- **Mỗi người có 300 giây.** Giờ chỉ trừ khi bạn đang phải chọn, không trừ lúc chiếu hiệu ứng. Đầu lượt của bạn được cộng 60 giây, đầu lượt đối thủ được cộng 30 giây, nhiều nhất là 300. Hết giờ thì thua ván. Mất kết nối thì đồng hồ dừng.
 - Mở **Phòng LAN** để xem nhãn **Bộ mẫu** hoặc **Đủ ảnh** cạnh vị trí của hai người. Hai bộ có thể cùng tên Mèo Meme. Nhãn này cho biết lựa chọn đã được hai máy nhận trong ván đang diễn ra. Đổi bộ lúc chờ tái đấu chỉ có hiệu lực khi ván kế tiếp bắt đầu.
-- Khi muốn so hai màn hình, dừng đi bài, chờ hiệu ứng xong rồi cùng mở **Phòng LAN**. Đọc **Ván**, **Nước** và **Mã bàn**. Nếu có dòng báo cập nhật, trở lại bàn, chờ xong rồi mở lại menu. Đối chiếu khi số ván và nước đã trùng. Nếu cùng nước nhưng mã vẫn khác, ghi lại hai mã và các bước trước đó để báo lỗi. Không gửi lời mời.
-- Trên mỗi máy, bạn ở phía dưới với nửa sân và linh thú mình chọn. Đối thủ ở phía trên. Bạn thấy số lá trên tay đối thủ, còn mặt các lá ấy được giấu. Xem thêm [luật chơi](LUAT.md).
-- Khi thấy **Đang xác nhận nước đi…**, chờ bàn cập nhật. Quyền đi chỉ chuyển khi máy chủ đã xác nhận. Mở **Phòng LAN** để xem nhật ký hoặc cách chơi. Đối thủ vẫn có thể đi khi bạn mở menu.
+- Khi muốn so hai màn hình, dừng đi bài, chờ hiệu ứng xong rồi cùng mở **Phòng LAN**. Đọc **Ván**, **Lượt** và **Mã bàn**. Nếu có dòng báo cập nhật, trở lại bàn, chờ xong rồi mở lại menu. Chỉ so khi không ai đang chọn dở, ví dụ lúc một bên đang được hỏi đi bài hay đáp trả. Nếu cùng ván, cùng lượt mà mã vẫn khác, ghi lại hai mã và các bước trước đó để báo lỗi. Không gửi lời mời.
+- Trên mỗi máy, bạn ở phía dưới với linh thú mình chọn. Đối thủ ở phía trên. Bạn thấy số lá trên tay đối thủ, còn mặt các lá ấy được giấu. Xem thêm [luật chơi](LUAT.md).
+- Khi thấy **Đang xác nhận nước đi…**, chờ bàn cập nhật. Quyền đi chỉ chuyển khi máy chủ đã xác nhận. Mở **Phòng LAN** để xem nhật ký hoặc cách chơi. Đối thủ đi tiếp được khi bạn mở menu, cho tới lúc bạn được hỏi có đáp trả không.
 - Nếu hiện **ĐANG NỐI LẠI**, giữ cả hai trò chơi mở và khôi phục kết nối mạng. Game tự thử nối lại trong **45 giây** kể từ khi phát hiện mất kết nối. Đồng hồ vẫn hiện khi mở menu, kể cả khi đã có kết quả. Nếu game vừa khựng vài giây, thời gian đó đã tính vào hạn. Chờ bàn hiện nước đã xác nhận rồi mới đi tiếp. Lời mời cũ không dùng để nối lại.
-- Sau khi nối lại, mở **Nhật ký**. Những nước đã nhận trong lúc menu mở vẫn xếp theo thứ tự. Game bỏ qua hoạt ảnh cũ để bạn kịp theo ván. Nếu có nước chưa chuyển tới máy, một dòng **LAN** ghi số nước thiếu. Hai bên tiếp tục từ bàn mới nhất của chủ phòng.
+- Sau khi nối lại, mở **Nhật ký**. Những nước đã nhận trong lúc menu mở vẫn xếp theo thứ tự. Game bỏ qua hoạt ảnh cũ để bạn kịp theo ván. Mỗi gói kể lại mọi việc từ câu trả lời gần nhất của bạn, nên nhật ký không thiếu dòng nào. Hai bên tiếp tục từ bàn mới nhất của chủ phòng.
 - Muốn nhường ván mà vẫn ở trong phòng, bấm **Phòng LAN → Xin thua ván này → Xin thua**. Bấm **Quay lại** nếu đổi ý trước khi xác nhận. Nếu đối thủ vừa đi, hãy trở lại bàn xem nước mới rồi quyết định. Nếu ván đã kết thúc, bấm **Xem kết quả**.
 - Nếu mất kết nối ngay lúc bấm chọn nước, hãy đợi phòng nối lại. Khi thấy **Nước vừa rồi chưa được ghi nhận**, bạn chọn lại nước muốn đi. Nếu thấy **Bàn đã đổi**, mở **Nhật ký** để xem nước đã tới chủ phòng. Game không tự gửi lại nước cũ. Khi tái đấu, nếu chưa nhận phiếu, game nhắc bấm **TÁI ĐẤU** lần nữa.
 - Khi chủ phòng thấy **Đang gửi kết quả**, hãy giữ phòng mở. Nếu bấm rời phòng quá sớm, chọn **Quay lại** trong thông báo **Đang chờ xác nhận**. Sau khi máy khách nhận gói cuối ván, người chơi trên máy đó có thể vẫn đang xem hiệu ứng.
@@ -64,21 +65,21 @@ Chế độ này dành cho mạng riêng. Giữ nguyên tường lửa và khôn
 
 ## Kiểm thử trên hai máy Windows vật lý
 
-- [ ] Chọn hai bộ khác nhau, chẳng hạn **Mèo Meme** và **Ai Hỏi**. Máy A dùng **Bit** với **Toàn cầu**, máy B dùng **Quạc** với **Phố đèn lồng**.
+- [ ] Chọn hai bộ khác nhau, chẳng hạn **Mèo Meme** và **Ai Hỏi**. Máy A dùng **Bit**, máy B dùng **Quạc**.
 - [ ] Ở máy B, nhập thử một mã thiếu ký tự. Bấm **Esc** để kiểm tra báo lỗi khi đã che mã. Bấm **Esc** lần hai, vào lại **Đấu với bạn** và kiểm tra ô mời đã trống.
-- [ ] A tạo phòng, chọn **Bạn** đi trước. B dán lời mời. Cả hai thấy A đi trước và thấy hai nửa sân đúng phía theo góc nhìn của mình.
+- [ ] A tạo phòng, B dán lời mời. Cả hai chọn mặt xu và thấy cùng một kết quả. Người thắng chọn lượt, rồi cả hai thấy đúng người đó đi trước và thấy hai nửa sân đúng phía theo góc nhìn của mình.
 - [ ] Mỗi bên úp một lá khi có thể. Đối thủ chỉ thấy mặt lưng. So sánh lượt, LP, số lá trên tay và kết quả một chuỗi đáp trả. Bấm nhanh hai lần vào cùng lệnh chỉ thực hiện một nước.
 - [ ] Máy B mở **Phòng LAN** và giữ menu. Máy A đi hai nước liên tiếp khi có thể. Chờ máy B báo bàn đã cập nhật rồi ngắt mạng ngắn trên máy B. Kiểm tra đồng hồ trên menu và kết nối lại trước khi hết đếm ngược. Xác nhận đúng quyền đi, hai nước đều có trong nhật ký và mỗi sự kiện chỉ xuất hiện một lần.
 - [ ] Mở hộp thoại xin thua khi đối thủ sắp đi. Đợi người kia đánh một lá, trở lại bàn xem nước mới rồi kiểm tra xem lệnh xin thua có bị gửi ngoài ý muốn hay không.
-- [ ] Kết thúc ván, đổi bộ và để một bên bấm **TÁI ĐẤU** trước. Ván mới chỉ bắt đầu khi bên kia đồng ý. B đi trước, hai nửa sân và linh thú giữ nguyên.
+- [ ] Kết thúc ván, đổi bộ và để một bên bấm **TÁI ĐẤU** trước. Ván mới chỉ bắt đầu khi bên kia đồng ý, và xu được tung lại. Hai nửa sân và linh thú giữ nguyên.
 - [ ] Thử hủy rồi xác nhận xin thua. Nếu mất Wi-Fi đúng lúc gửi kết quả, giữ cửa sổ chủ phòng mở. Thử bấm rời, đọc cảnh báo rồi bấm **Quay lại**. Khôi phục Wi-Fi và đối chiếu kết quả hai bên. Rời phòng, kiểm tra bản lưu đấu máy cũ và đổi vai để B mở phòng mới cho A vào.
 - [ ] Trong ván thử riêng, để hết thời hạn nối lại. Ghi nhận bản game, máy chủ, loại kết nối, bước xảy ra lỗi và thông báo trên mỗi máy. Che địa chỉ và mã mời trong ảnh gửi kèm.
 
 ## Cách đọc mã bàn
 
-Mã bàn là tám ký tự đầu của SHA-256 trên trạng thái chung theo thứ tự máy chủ. Game tính mã khi áp dụng một trạng thái lên bàn. Gói mới đang chờ sau menu chưa thay đổi mã cũ. Việc quay góc nhìn cho máy khách diễn ra sau bước tính mã.
+Mã bàn là tám ký tự đầu của SHA-256 trên trạng thái chung theo thứ tự máy chủ. Game tính mã khi áp dụng một trạng thái lên bàn. Gói mới đang chờ sau menu chưa thay đổi mã cũ. Việc quay góc nhìn cho máy khách diễn ra sau bước tính mã. Trong lúc một bên đang chọn dở (trả giá, chọn nguyên liệu, chọn ô), bên đó thấy trước bên kia nên game giữ mã cũ tới khi chọn xong. Ván kết thúc vì xin thua cũng giữ mã cũ, vì có thể một bên đang chọn dở.
 
-- Có số ván, nước, lượt, pha, người đi trước, kết quả, hai nửa sân, linh thú, LP, số lá từng vùng kín, các chồng bài công khai, tư thế, khiên, trạng thái khóa, nguyên liệu và chuỗi đáp trả trên sân.
+- Có số ván, lượt, pha, người đi trước, kết quả, hai nửa sân, linh thú, LP, số lá từng vùng kín, các chồng bài công khai, tư thế, khiên, trạng thái khóa, nguyên liệu và chuỗi đáp trả trên sân.
 - Bỏ qua danh tính và thứ tự bài trên tay, bộ phụ kín, mã lá úp, lựa chọn chưa công bố, gợi ý và hình người chơi tự căn. Mã rút gọn giúp tra nhanh, có khả năng trùng. Kiểm thử so toàn bộ 256 bit.
 - Mã bàn dùng để trao đổi khi kiểm thử. Chỉ dòng mời riêng mới dùng để vào phòng.
 

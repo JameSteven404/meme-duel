@@ -4,9 +4,18 @@ import {readFileSync, existsSync, writeFileSync, mkdirSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {resolve,join} from 'node:path';
+import {clan,clans,renamed} from './names.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const fromRoot=p=>join(root,p);
 const data=JSON.parse(readFileSync(fromRoot('arena/out/guide/library.json'),'utf8'));
+for(const c of data.cards){
+  c.original.name=renamed(c.original.name);
+  for(const key of ['theme','text'])c[key]=renamed(c[key]);
+  c.clan=clan(c);
+}
+const memes=new Set(data.cards.filter(c=>c.kind==='monster').map(c=>c.original.code));
+const lost=[...clans].filter(code=>!memes.has(code));
+if(lost.length)throw Error('Clans.cs có mã không phải meme: '+lost.join(', '));
 const executablePath=[process.env.MEME_CHROMIUM,chromium.executablePath(),'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>p&&existsSync(p));
 const browser=await chromium.launch({executablePath,headless:true});
 const out=fromRoot('arena/out/guide');
@@ -28,9 +37,9 @@ writeFileSync(fromRoot('unity/MemeDuel/Assets/Resources/GameArt/illustrations.js
 const html=pathToFileURL(fromRoot('arena/print/sheet.html')).toString();
 const problems=[];
 try{
- const p=await browser.newPage({viewport:{width:1980,height:1032}});
+ const p=await browser.newPage({viewport:{width:2156,height:1032}});
  await p.goto(html);
- const selected=(process.env.SHOW_CARDS||'MM-01 Q18 LK-02 MM-E1').split(' ').map(key=>data.cards.find(c=>c.original.code===key));
+ const selected=(process.env.SHOW_CARDS||'MM-01 Q18 PK5 MM-E1').split(' ').map(key=>data.cards.find(c=>c.original.code===key));
  problems.push(...await p.evaluate(cards=>window.printCards(cards,true),selected));
  await p.screenshot({path:join(out,'Meme-Duel-v2.png')});
  await p.close();
@@ -52,7 +61,7 @@ try{
   console.log('Printing',list.length,'sides');
   let done=0;
   await Promise.all(Array.from({length:3},async()=>{
-   const page=await browser.newPage({viewport:{width:440,height:708},deviceScaleFactor:1.5});
+   const page=await browser.newPage({viewport:{width:484,height:708},deviceScaleFactor:1.5});
    await page.goto(html);
    while(list.length){
     const {id,c,path,hash}=list.pop();

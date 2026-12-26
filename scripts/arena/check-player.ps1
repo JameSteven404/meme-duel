@@ -1,15 +1,16 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('smoke','all','click','movie','long','framing','chain','tactics','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','room','performance','firstopen','lan','impact','festival','curated','clip','clipaudio')][string] $Scenario='smoke',
+    [ValidateSet('smoke','toss','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','menus','long','framing','chain','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','fight','festival','curated','clip','clipaudio','clock','ending','sounds')][string] $Scenario='smoke',
     [string] $Label,
     [int] $Width=1600, [int] $Height=900,
     [string] $Player,
     [ValidateSet('d3d11','d3d12','auto')][string] $Graphics='d3d11',
     [string] $ExternalInviteFile,
     [switch] $FullArt,
-    [ValidateRange(1,65535)][int] $Port,
-    [ValidateSet('demo','chapter','effects','sample','lab','impact','festival','foils','controls','chain','response','companions','ornaments')][string] $Take='demo',
+    [switch] $StoneField,
+    [switch] $NeonField,
+    [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments','match','album','academy','menus')][string] $Take='demo',
     [ValidateRange(1,6)][int] $Rounds = 1,
     [ValidateSet('','play','late','early','edge','absent')][string] $ExpectFilm='',
     [ValidateSet('24','30','60','30000/1001','24000/1001','25','50','120','variable','variable-b')][string] $ClipRate='30',
@@ -22,7 +23,6 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-if ($Scenario -eq 'room' -and (!$Player -or !$Port)) {throw 'Specify the room test player and port.'}
 if (!$Player) { $Player=Join-Path $root 'arena\out\Windows\MemeDuel.exe' }
 if ($OnlineBeta) {
     if ($Scenario -ne 'lan' -or $ExternalInviteFile) {throw 'Use -OnlineBeta with the two-player LAN scenario only.'}
@@ -50,6 +50,11 @@ if (-not ('MemeDuelPlayerWindow' -as [type])) { Add-Type -Path (Join-Path $PSScr
 $log=Join-Path $folder 'player.log'
 $flags=@('-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Height,'-popupwindow',
           '-logFile',('"{0}"' -f $log),'-duelQA',('"{0}"' -f $folder),'-scenario',$Scenario,'-rounds',$Rounds)
+# The stone field is the default. These scenarios look at the older neon fields.
+if ($NeonField -or (!$StoneField -and $Scenario -in 'ornaments','fieldstress','companions')) { $flags+='-neonField' }
+else { $flags+='-stoneField' }
+# Players are offered only the default field for now. These scenarios test the fields that are put away. A film shows what players see.
+if ($NeonField -or $StoneField -or $Scenario -in 'stone','popcat','ornaments','fieldstress','companions','impact','festival','long' -or ($Scenario -eq 'movie' -and $Take -in 'companions','ornaments')) { $flags+='-allDecor' }
 if ($Graphics -ne 'auto') { $flags=@("-force-$Graphics")+$flags }
 if ($FullArt) {
     if ($Scenario -ne 'lan') {throw 'Use -FullArt with the LAN scenario.'}
@@ -72,15 +77,8 @@ if ($ExpectFilm) {
     if ($Scenario -ne 'festival') {throw 'Use -ExpectFilm with -Scenario festival.'}
     $flags+=@('-duelFilm',$ExpectFilm)
 }
-if ($Scenario -eq 'room') { $flags+=@('-duelPort',$Port) }
 if ($Scenario -eq 'movie') { $flags+=@('-duelTake',$Take) }
-if ($Scenario -in 'impact','festival' -or ($Scenario -eq 'movie' -and $Take -in 'impact','festival','effects','companions')) {
-    $dll=Join-Path (Split-Path $Player -Parent) 'MemeDuel_Data\Plugins\x86_64\meme_duel_core.dll'
-    & python -X utf8 -B (Join-Path $PSScriptRoot 'impact-cases.py') --dll $dll
-    if ($LASTEXITCODE -ne 0) {throw 'Could not verify impact cases'}
-    $probes=Join-Path $root 'arena\out\guide\cases.json'
-    $flags+=@('-duelProbes',('"{0}"' -f $probes))
-}
+if ($Scenario -eq 'preview') { $flags+='-tablePreview' }
 if ($Scenario -eq 'clip') { $flags+=@('-duelClipSpeed',$ClipSpeed) }
 elseif ($PSBoundParameters.ContainsKey('ClipSpeed')) { throw 'Use -ClipSpeed with the clip scenario.' }
 if ($ClipHitch) {
@@ -126,10 +124,6 @@ if ($Scenario -in 'clip','clipaudio') {
         & ffmpeg -hide_banner -nostdin -n -loglevel error -i $preview -f lavfi -i 'aevalsrc=0.35*sin(2*PI*if(lt(t\,5)\,440\,880)*t):s=48000:d=10' -map 0:v -map 1:a -c:v copy -c:a aac -ac 2 -b:a 192k -movflags faststart $voiced
         if ($LASTEXITCODE -ne 0) {throw 'Could not add calibration audio.'}
     }
-}
-if ($Scenario -in 'tactics','chain' -or ($Scenario -eq 'movie' -and $Take -eq 'chain')) {
-    $cases=Join-Path $PSScriptRoot 'fixtures'
-    $flags+=@('-duelCases',('"{0}"' -f $cases))
 }
 # The desktop player persists even -popupwindow coordinates in its own Unity key.
 # Serialize this short-lived test surface and restore the game's previous screen
@@ -200,9 +194,11 @@ try {
         }
         if ($guest) {
             if ($guest.ExitCode -ne 0 -or !(Test-Path -LiteralPath (Join-Path $guestFolder 'done.txt'))) {throw "Guest failed. Inspect $guestFolder"}
-            $serverTrace=Get-FileHash -LiteralPath (Join-Path $folder 'public.trace')
-            $guestTrace=Get-FileHash -LiteralPath (Join-Path $guestFolder 'public.trace')
-            if ($serverTrace.Hash -ne $guestTrace.Hash) {throw 'Public round histories diverged'}
+            . (Join-Path $PSScriptRoot 'public-trace.ps1')
+            $hostTrace=@(Get-Content -LiteralPath (Join-Path $folder 'public.trace'))
+            $guestTrace=@(Get-Content -LiteralPath (Join-Path $guestFolder 'public.trace'))
+            $shared=(Compare-DuelTrace $hostTrace $guestTrace)+(Compare-DuelTrace $guestTrace $hostTrace)
+            if ($shared -lt 2 -or $hostTrace[-1].Substring(0,64) -cne $guestTrace[-1].Substring(0,64)) {throw 'The two players ended on different tables.'}
             if ($OnlineBeta) {
                 foreach ($location in @($folder,$guestFolder)) {
                     $playerLog=Join-Path $location 'player.log'
@@ -211,7 +207,7 @@ try {
                     }
                 }
             }
-            Write-Output "Both players agree on every public revision • $($serverTrace.Hash)"
+            Write-Output "Both players agree on $shared shared public positions"
         }
     } finally {
         foreach ($child in @($job,$guest)) {
@@ -233,8 +229,9 @@ $done=Join-Path $folder 'done.txt'
 $bad=@()
 $logs=@($log)
 if ($duo) { $logs+=Join-Path $guestFolder "player.log" }
+$fatalPlayerMessage='Exception|Shader error|Ignoring invalid matrix|(^|\s)Error:|Assertion failed|Could not load|MissingMethod|Missing sound '
 if ((Test-Path -LiteralPath $log)){
-    $bad=@(Select-String -LiteralPath $logs -Pattern 'Exception|Shader error|Ignoring invalid matrix|(^|\s)Error:|Assertion failed|Could not load|MissingMethod|Audit .*hero|Meme Duel.*Rust|LAN PASS|LAN round' -Encoding UTF8)
+    $bad=@(Select-String -LiteralPath $logs -Pattern ($fatalPlayerMessage+'|Audit .*hero|Meme Duel.*Rust|LAN PASS|LAN round') -Encoding UTF8)
     $bad | Select-Object -First 15 | ForEach-Object { Write-Output $_.Line }
 }
 if ($job.ExitCode -ne 0 -or !(Test-Path -LiteralPath $done)) {throw "QA failed ($($job.ExitCode)). Inspect $log"}
@@ -244,11 +241,5 @@ if ($CompanionLanguage) {
         throw 'The companion test fell back to another language or lost the mixed selection.'
     }
 }
-if ($Scenario -eq 'foils') {
-    $still=Get-FileHash -LiteralPath (Join-Path $folder 'no-motion-a.png'),(Join-Path $folder 'no-motion-b.png')
-    $active=Get-FileHash -LiteralPath (Join-Path $folder 'idle-a.png'),(Join-Path $folder 'idle-b.png')
-    if($still[0].Hash -ne $still[1].Hash){throw 'Idle shimmer must stop in reduced motion mode.'}
-    if($active[0].Hash -eq $active[1].Hash){throw 'Idle foil is static.'}
-}
-if ($bad | Where-Object {$_.Line -match 'Exception|Shader error|Ignoring invalid matrix|Assertion failed|Could not load|MissingMethod|(^|\s)Error:'}) {throw "Check errors in $log"}
+if ($bad | Where-Object {$_.Line -match $fatalPlayerMessage}) {throw "Check errors in $log"}
 Get-Content -LiteralPath $done

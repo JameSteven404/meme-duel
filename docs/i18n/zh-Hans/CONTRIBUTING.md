@@ -14,7 +14,7 @@
 
 ### 先核对原梗
 
-请分别搜索旧卡名和国际上常用的梗名。搜索 **Kẻ Nhảy Múa** 会找到 X1–X6，搜索 **Ricardo Milos** 还会找到 US18。修改卡名时，请保留卡牌 ID 和原图，确保旧对局仍可回放。将旧卡名加入[搜索别名列表](../../../arena/data/print-aliases.json)，分别用带越南语附加符号的写法、去掉符号的写法和各张卡的编号测试搜索。
+请分别搜索旧卡名和国际上常用的梗名。搜索 **Kẻ Nhảy Múa** 会找到 X1–X5，搜索 **Ricardo Milos** 还会找到 US18。修改卡名时，请保留卡牌 ID 和原图，确保旧对局仍可回放。将旧卡名加入[搜索别名列表](../../../arena/data/print-aliases.json)，分别用带越南语附加符号的写法、去掉符号的写法和各张卡的编号测试搜索。
 
 请附上原始出处和一个社区复用的例子。如果来源是视频，请标明具体时间点，并说明卡面上要保留哪些能让人认出这个梗的细节。在找到合适的原图之前，请将图片栏留空。可以用[按编号收集图片的工具](../../../docs/rust/NHAN-ANH.md)一次整理多个原始文件。在 Studio 中编辑和将文件导出为 ZIP 都在你的电脑上完成。
 
@@ -43,9 +43,9 @@
 
 | 模块 | 参考入口与检查要点 |
 |---|---|
-| 效果、类型与费用 | 查看[卡牌配置](../../../arena/data/rules.tsv)、[技能](../../../arena/core/src/skills.rs)和[效果结算](../../../arena/core/src/resolve.rs)。测试合法操作、应被拒绝的操作和响应对手的操作。 |
+| 效果、类型与费用 | 查看[卡牌配置](../../../arena/data/rules.tsv)、[技能](../../../arena/data/effects.jsonl)和[效果结算](../../../arena/core/src/duel/ops.rs)。测试合法操作、应被拒绝的操作和响应对手的操作。 |
 | 预组卡组与 AI | 查看[卡组](../../../arena/data/presets.json)、[策略](../../../arena/data/strategy.tsv)和[对战 AI 设计](../../../docs/rust/BOT.md)。比较时保持对手、随机种子和先后手顺序一致。 |
-| 对局、存档与联网 | 查看[各玩家可见的信息](../../../arena/core/src/view.rs)和[房间模型](../../../arena/room/README.md)。保证相同的种子和操作会产生相同的结果。AI 和远程玩家都只能看到自己的手牌内容。 |
+| 对局、存档与联网 | 查看[各玩家可见的信息](../../../arena/core/src/duel/view.rs)和[房间模型](../../../arena/room/README.md)。保证相同的种子和操作会产生相同的结果。AI 和远程玩家都只能看到自己的手牌内容。 |
 | 画面与演出 | 查看[客户端](../../../unity/MemeDuel/Assets/Scripts/Client/)和[2D 插画](../../../unity/MemeDuel/Assets/Scripts/Illustrations/)。测试小窗口、减少动态效果和静音设置。分享截图前请清除个人信息。 |
 | 网页版 | 查看[源码](../../../src/)和[测试](../../../tests/)。使用 TypeScript 严格模式，确保 `src/engine/` 中的规则不依赖 DOM、网络或 `Math.random`。 |
 
@@ -55,7 +55,7 @@
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 共享数据和网页版的检查需要 Node.js 24 或更高版本。测试图片还需要在 PATH 中配置 `ffmpeg` 和 `ffprobe`。

@@ -7,218 +7,132 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        bool choosingTarget,paymentCommand;
-        int targetPage;
-        static readonly int[] centerFirst={2,1,3,0,4};
-        static bool NeedsPayment(Move a)=>a.material!=0||a.via>=0||a.a>=0||a.b>=0;
-        // Never choose an opponent's card, Link arrow, scale or material on behalf
-        // of the player. Rust remains the sole source of legal move indices.
-        bool RoutinePosition(int index)
-        {
-            var a=Board.actions[index];
-            if(a.side!=0||(uint)a.to>=5)return false;
-            if(a.verb=="set")return true;
-            if(a.verb!="summon"&&a.verb!="special"&&a.verb!="ritual")return false;
-            var units=Board.sides[0].units;
-            for(int j=0;j<units.Length;j++){
-                if((a.material&(1UL<<j))!=0)continue;
-                if(units[j].id>=0&&db.cards[units[j].id].style=="link")return false;
-            }
-            return true;
-        }
-        bool NeedsPosition(int index,int count)=>count>1&&!RoutinePosition(index)&&
-            (Aim(index)==Target.Empty||Board.actions[index].verb=="scale");
         void ChooseAction(int group)
         {
-            if(!canPlay||picked<0||choosingTarget)return;
-            if(methods.Count==0){if(isHint)Do(picked);return;}
-            if(group<0||group>=methods.Count)return;
-            if(group!=moveGroup)SetMethod(group);
-            if(NeedsPayment(Board.actions[picked])){
-                OpenPayments();paymentCommand=overlay==Overlay.Materials;return;
-            }
-            FinishCommand();
-        }
-        void FinishCommand()
-        {
             if(!canPlay||picked<0)return;
-            var goal=Aim(picked);
-            var a=Board.actions[picked];
-            // A hint proposes one exact move, including its target. Paying for a
-            // different group clears the hint and resumes ordinary targeting.
-            if(!isHint&&(NeedsPosition(picked,Targets().Count)||goal==Target.Unit||
-                goal==Target.Hand||goal==Target.Ground||goal==Target.Grave||
-                goal==Target.Support&&a.verb!="set"&&a.verb!="scale"||
-                goal==Target.Overlay&&Targets().Count>1)){
-                choosingTarget=true;targetPage=Math.Max(0,Targets().IndexOf(picked))/3;
-                if(goal==Target.Grave)OpenPile(a.side,Zone.Grave);
-                return;
-            }
-            Do(picked);
+            if(methods.Count==0){if(isHint||Aimed(picked))Answer(picked);}
+            else if((uint)group<(uint)methods.Count)Answer(methods[group]);
         }
-        void StopTargeting(){choosingTarget=false;targetPage=0;toastEnd=0;}
-        string TargetInstruction()
+        const int CommandsPerPage=4;
+        // Commands open right beside the card they belong to.
+        bool HasCommands=>canPlay&&picked>=0&&methods.Count>0&&!isHint;
+        Rect ChosenCard
         {
-            if(picked<0)return "";
-            var a=Board.actions[picked];
-            if(a.verb=="scale")return "Chọn mép trái hoặc phải để đặt thang.";
-            return Aim(picked) switch{
-                Target.Empty=>"Chọn một trong các ô sáng. Vị trí có thể ảnh hưởng đến đồng đội.",
-                Target.Support or Target.Ground=>"Chọn lá hỗ trợ hoặc phép sân của đối thủ.",
-                Target.Grave=>"Chọn lá trong mộ",
-                Target.Hand=>"Chọn một lá trên tay để bỏ.",
-                Target.Overlay=>"Chọn nguyên liệu Xyz",
-                _=>"Chọn quái cần tác động trên bàn."
-            };
-        }
-        string LifeCost(int i)
-        {
-            var a=Board.actions[i];
-            if(a.verb!="cast"&&a.verb!="open"&&a.verb!="trigger"&&a.verb!="hand")return "";
-            if(packet.source[i]<0)return "";
-            return db.cards[packet.source[i]].skill switch{
-                "Deny" or "Revenge"=>"Trả 600 LP","Silence" or "Exile"=>"Trả 800 LP",_=>""
-            };
-        }
-        string CommandNote(int index)
-        {
-            var a=Board.actions[index];
-            string lp=LifeCost(index);
-            if(lp.Length>0)return lp;
-            if(a.via>=0){
-                if(ViaSelected(a))return db.Name(packet.source[index])+"  #"+(a.from+1);
-                return "Chọn nguyên liệu";
+            get{
+                if(selectedZone==Zone.Hand)
+                    return HandLayout.Bounds(0,Board.sides[0].hand.Length,selectedIndex,false,true,profile.reduced);
+                if(selectedZone==Zone.Out)return stage.VoidBounds(selectedSide);
+                var slot=stage.Find(selectedZone,selectedSide,selectedZone==Zone.Unit||selectedZone==Zone.Back?selectedIndex:0);
+                return slot==null?R(750,700,100,60):stage.SlotBounds(slot);
             }
-            if(NeedsPayment(a))return "Chọn nguyên liệu";
-            if(a.verb=="scale")return "Chọn thang";
-            if(RoutinePosition(index)){
-                int source=packet.source[index];
-                if(source>=0&&db.cards[source].kind=="monster")
-                    return a.guard?"DEF "+db.cards[source].def:"ATK "+db.cards[source].atk;
-                return "Tự xếp";
-            }
-            if(Aim(index)==Target.Direct)return TargetText(index);
-            if(a.verb=="turn"||a.verb=="flip")return a.guard?"Ngửa • Thủ":"Ngửa • Công";
-            if(Aim(index)==Target.Grave)return "Chọn lá trong mộ";
-            if(Aim(index)==Target.Hand)return "Bỏ 1 lá";
-            if(Aim(index)==Target.Overlay)return DuelLanguage.Exact("Tháo 1 nguyên liệu")+" · +500 ATK";
-            if(Aim(index)!=Target.None)return "Chọn mục tiêu";
-            return "";
         }
+        // A suggested move opens one command of its own.
+        bool CardHint=>canPlay&&isHint&&picked>=0&&methods.Count>0;
+        int FirstCommand=>moveGroup/CommandsPerPage*CommandsPerPage;
+        int CommandCount=>CardHint?1:Math.Min(CommandsPerPage,methods.Count-FirstCommand);
+        int CommandAt(int k)=>CardHint||FirstCommand+k==moveGroup?picked:methods[FirstCommand+k];
+        Rect CommandArea
+        {
+            get{
+                int count=CommandCount,lines=1;
+                float step=110;
+                for(int k=0;k<count;k++){
+                    string caption=PickLabel(CommandAt(k));
+                    lines=Math.Max(lines,CaptionLines(caption));
+                    step=Mathf.Max(step,CommandStride(caption));
+                }
+                bool paged=!CardHint&&methods.Count>CommandsPerPage;
+                float width=count*step+(paged?52:0),height=90+lines*16;
+                if(UseList(width,paged))return ListFrame(count,paged);
+                var card=ChosenCard;
+                // Below a shared zone stand the player's own monsters. The gap between the two zones is free.
+                if(selectedZone==Zone.Unit&&selectedIndex>=5)return R(800-width*.5f,card.center.y-height*.5f+12,width,height);
+                // Beside a hand card, a back-row card or the extra deck the commands stay under the monsters'
+                // numbers, and the pile can still be opened again. A very wide row still opens above.
+                if(selectedZone==Zone.Hand||selectedZone==Zone.Extra||selectedZone==Zone.Back){
+                    float side=card.xMax+16+width<=1288?card.xMax+16:card.x-16-width;
+                    if(side>=334)return R(side,Mathf.Min(646,HandLayout.Top(false)-6-height),width,height);
+                }
+                // A monster acts on what stands above it, so its commands open below, off those targets.
+                // They fit exactly between its numbers and the hand. The key tag above a suggestion takes the room of the hand's upper edge.
+                float y=selectedZone!=Zone.Unit?card.y-height-3:CardHint?Mathf.Min(card.yMax+48,774-height):Mathf.Max(card.yMax+18.5f,HandLayout.Top(false)-4-height);
+                return R(Mathf.Clamp(card.center.x-width*.5f,334,1288-width),y,width,height);
+            }
+        }
+        // The discs and their captions cover the table. The space between two discs still belongs to the card below.
+        bool InsideCommands
+        {
+            get{
+                if(!HasCommands&&!CardHint)return false;
+                var box=CommandArea;
+                if(!box.Contains(Mouse))return false;
+                // The visible part of a support remains reachable
+                // beside a round button. Empty slots must never confirm through it.
+                if(box.x==ListLeft)return true;
+                int count=CommandCount;
+                bool paged=!CardHint&&methods.Count>CommandsPerPage;
+                if(paged&&Mouse.x>=box.xMax-52)return true;
+                float step=(box.width-(paged?52:0))/count;
+                int index=Mathf.Clamp((int)((Mouse.x-box.x)/step),0,count-1);
+                if(MenuButton(box,step,index,CommandAt(index)).Contains(Mouse))return true;
+                foreach(var s in stage.slots){
+                    if(s.side!=0||s.zone!=Zone.Back||!s.occupied)continue;
+                    if(stage.PrintBounds(s,false).Contains(Mouse))return false;
+                }
+                return true;
+            }
+        }
+        CommandButton MenuButton(Rect box,float step,int offset,int action)
+        {
+            var at=new Vector2(box.x+step*(offset+.5f),box.y+40);
+            return new CommandButton(CommandCell(at,step,box.yMax),PickLabel(action));
+        }
+        bool InsideDrawer=>DrawerOpen&&(Drawer.Contains(Mouse)||!DrawerFolded&&WideAsk&&FoldTab.Contains(Mouse));
 
-        // Several monsters can be summoned by the same spell. Keep them distinct
-        // in both the UI and pointer probes, even if they have the same stance.
-        bool ViaSelected(Move a)=>a.via>=0&&selectedZone==(a.reserve?Zone.Back:Zone.Hand)&&selectedIndex==a.via;
-        string CommandKey(int index){
-            var a=Board.actions[index];
-            return ViaSelected(a)?VerbLabel(index)+" / "+db.Name(packet.source[index])+" #"+(a.from+1):VerbLabel(index);
-        }
-        int CommandsPerPage=>methods.Count>2&&selectedId>=0&&db.cards[selectedId].kind=="spell"?2:3;
-        Board layoutBoard;
-        Rect menuRect;
-        float pointerX,commandSlot;
-        int firstCommand,visibleCommands;
-        bool dockCommands;
-        // Cache the resting geometry for this selection. Re-evaluating while
-        // a face lifts on hover can otherwise move a button under the cursor.
-        void LocateCommands()
+        // The words often cross a lit slot, so they carry their own ground.
+        static void Reason(Rect r,string words)
         {
-            if(!HasCommands||layoutBoard==Board)return;
-            layoutBoard=Board;
-            menuRect=CommandBounds(out pointerX,out firstCommand,out visibleCommands,out commandSlot);
-            dockCommands=false;
-            if(!CoversCard(menuRect))return;
-            // Slide along the same row first. If all nearby gaps are occupied,
-            // use the reserved instruction column and leave every card clickable.
-            for(int j=1;j<=12;j++){
-                var trial=menuRect;
-                trial.x+=((j&1)==0?-1:1)*((j+1)/2)*24f;
-                if(trial.x<312||trial.xMax>1288||CoversCard(trial))continue;
-                menuRect=trial;
-                pointerX=Mathf.Clamp(pointerX,trial.x+16,trial.xMax-16);
-                return;
-            }
-            dockCommands=true;
-            menuRect=R(RailX,454,RailW,189);
+            float w=Mathf.Min(r.width,Width(DuelLanguage.Display(words),17,Face.Bold)+28);
+            bool one=w<r.width;
+            var plate=R(r.center.x-w*.5f,r.y+(one?8:0),w,r.height-(one?16:0));
+            Box(plate,C(0x101629,.86f),10);
+            var inner=R(plate.x+10,plate.y+1,plate.width-20,plate.height-2);
+            if(one)Text(inner,words,17,Ivory,Face.Bold,TextAnchor.MiddleCenter,false,13);
+            else SummaryText(inner,words,17,Ivory,Face.Bold,13,TextAnchor.MiddleCenter);
         }
-        bool CoversCard(Rect area)
+        // Across the middle row, between the number plates of both sides and beside the turn disc.
+        // Only a monster in that row has its advice below its commands, still above the hand.
+        Rect ReasonArea(Rect box)
         {
-            var test=Inset(area,-7);
-            if(test.Overlaps(R(772,381,56,58)))return true;
-            foreach(var s in stage.slots){
-                if(s.occupied&&test.Overlaps(stage.Bounds(s)))return true;
-            }
-            return false;
+            bool below=selectedZone==Zone.Unit&&selectedIndex>=5;
+            return R(Mathf.Clamp(box.center.x-270,360,below?700:512),below?box.yMax+10:Mathf.Min(box.y-80,367),540,50);
         }
-        bool HasCommands=>canPlay&&picked>=0&&methods.Count>0&&!choosingTarget&&!isHint;
-        Rect CommandBounds(out float stem,out int first,out int count,out float slot)
-        {
-            first=moveGroup/CommandsPerPage*CommandsPerPage;
-            count=Math.Min(CommandsPerPage,methods.Count-first);
-            slot=count==1?249:count==2?212:202;
-            var anchor=R(742,719,116,128);
-            if(selectedZone==Zone.Hand){
-                anchor=HandLayout.Bounds(0,Board.sides[0].hand.Length,selectedIndex,false,true,profile.reduced);
-            }else if(selectedZone!=Zone.None){
-                var z=selectedZone==Zone.High?Zone.Extra:selectedZone;
-                var s=z==Zone.Extra?stage.Find(Zone.Extra,0):stage.Find(z,0,selectedIndex);
-                if(s!=null)anchor=stage.Bounds(s);
-            }
-            float w=count*slot+65+(methods.Count>CommandsPerPage?77:0);
-            float x=Mathf.Clamp(anchor.center.x-count*slot*.5f-9,313,1286-w);
-            stem=Mathf.Clamp(anchor.center.x,x+18,x+w-18);
-            return R(x,Mathf.Clamp(anchor.y-98,156,652),w,76);
-        }
-        // The popover occludes board hit boxes, not just their pixels.
-        bool InsideCommands{
-            get{if(!HasCommands)return false;LocateCommands();return Inset(menuRect,-4).Contains(Mouse);}
-        }
-        bool CommandsInRail{
-            get{if(!HasCommands)return false;LocateCommands();return dockCommands;}
-        }
-
         void ActionMenu()
         {
-            if(!HasCommands)return;
-            LocateCommands();
-            var box=menuRect;
-            int first=firstCommand,count=visibleCommands;
-            float slot=commandSlot;
-            bool dock=dockCommands;
-            Box(R(box.x-3,box.y+2,box.width+6,box.height+6),C(0x02051c,.72f),15);
-            if(!dock)Diamond(pointerX,box.yMax+6,16,Sun);
-            Border(box,C(0x070e28),C(0x696f91),12,1);
-            if(dock){
-                Text(R(box.x+13,box.y+4,box.width-124,41),"Hành động",16,Mint,Face.Bold,TextAnchor.MiddleLeft,false,13);
+            if(!HasCommands&&!CardHint){commandReveal.Close();return;}
+            if(CancelSelection(false)){commandReveal.Close();return;}
+            float reveal=commandReveal.Read(((int)selectedZone*256+selectedIndex)*64+FirstCommand,uiTime,ActionSeconds,profile.reduced);
+            var box=CommandArea;
+            int count=CommandCount;
+            if(box.x==ListLeft){CommandList(box,FirstCommand,count,reveal);return;}
+            bool paged=!CardHint&&methods.Count>CommandsPerPage;
+            float step=(box.width-(paged?52:0))/count;
+            if(paged){
+                int pages=(methods.Count+CommandsPerPage-1)/CommandsPerPage,current=FirstCommand/CommandsPerPage;
+                var more=R(box.xMax-46,box.y+17,46,46);
+                Dial(more,"More",Hot(more));
+                Chevron(more.center+new Vector2(2,0),1,Color.white,9);
+                int next=Scroll(box,current,pages);
+                if(Hit(more,"Sau"))next=(current+1)%pages;
+                if(next!=current){SetMethod(next*CommandsPerPage);return;}
             }
             for(int k=0;k<count;k++){
-                int j=first+k;
-                int action=j==moveGroup?picked:methods[j].choices[0];
-                var r=dock?R(box.x+10,box.y+51+k*(count==3?45:65),box.width-20,count==3?39:57):
-                    R(box.x+9+slot*k,box.y+8,slot-8,59);
-                string name=VerbLabel(action);
-                string info=CommandNote(action);
-                bool main=j==moveGroup;
-                bool hot=Hot(r);
-                Color fill=main?Sun:hot?C(0x263d68):C(0x15274d);
-                Color fg=main?Ink:Ivory;
-                if(hot&&main)fill=Color.Lerp(Sun,Ivory,.33f);
-                Border(r,fill,hot?Ivory:main?Sun:C(0x5673a9),8,hot?2:1);
-                bool second=info.Length>0&&r.height>=50;
-                var label=R(r.x+8,r.y+(second?2:0),r.width-16,second?31:r.height);
-                Mid(label,name,18,fg,Face.Bold,13);
-                if(second)Mid(R(r.x+8,r.y+30,r.width-16,25),info,15,main?C(0x403209):Mint,Face.Bold,11);
-                if(HoldCard(r,selectedZone,selectedSide,selectedIndex,selectedId,false,true,j))return;
-                if(Hit(r,CommandKey(action))){ChooseAction(j);return;}
+                int action=CommandAt(k),j=CardHint?moveGroup:FirstCommand+k;
+                var button=MenuButton(box,step,k,action);
+                Command(button,Board.actions[action],CardHint,CardHint?Sun:j==moveGroup?Mint:CoolLine,reveal,k);
+                if(button.Hot&&Picks[action].text.Length>0)Reason(ReasonArea(box),DuelLanguage.Sentence(Picks[action].text,Picks[action].words));
+                if(button.Hit(PickLabel(action))){ChooseAction(j);return;}
             }
-            float headerY=box.y+(dock?5:13),headerH=dock?40:49;
-            if(methods.Count>CommandsPerPage){
-                int current=first/CommandsPerPage+1,pages=(methods.Count+CommandsPerPage-1)/CommandsPerPage;
-                if(Button(R(box.xMax-126,headerY,66,headerH),current+"/"+pages+"  ›",null,true,16)){
-                    SetMethod(first+count>=methods.Count?0:first+count);return;
-                }
-            }
-            if(Button(R(box.xMax-53,headerY,44,headerH),"×",null,true,21))GUIReset();
         }
     }
 }

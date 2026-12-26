@@ -12,9 +12,9 @@ Beschwöre Mèo “Hả?”, um Mèo Xoay Vòng Vòng aufs Feld zu holen. Nutze 
 
 Entpacke das gesamte ZIP-Archiv für Windows und starte **MemeDuel.exe** im entpackten Ordner. Wähle oben im Hauptmenü **VI · Tiếng Việt** und dann **Deutsch**. Das Spiel speichert deine Auswahl.
 
-**Deine erste Partie?** Öffne unter Windows im Hauptmenü **SPIELANLEITUNG**. Die [15 Lektionen mit 39 Übungsschritten](../../../docs/rust/HUONG-DAN-CHOI.md) führen dich durch die drei Stufen **Grundlagen**, **Kombos** und **Fortgeschritten**. Bei einem Fehler kannst du den Schritt gleich wiederholen. Mit `H` blendest du Tipps ein oder aus, mit `Esc` kehrst du zur Lektionsliste zurück. Das Spiel merkt sich, bei welchem Schritt du aufgehört hast.
+**Deine erste Partie?** Öffne unter Windows im Hauptmenü **SPIELANLEITUNG**. Die [15 Lektionen mit 50 Übungsschritten](../../../docs/rust/HUONG-DAN-CHOI.md) führen dich durch die drei Stufen **Grundlagen**, **Kombos** und **Fortgeschritten**. Bei einem Fehler kannst du den Schritt gleich wiederholen. Mit `H` blendest du Tipps ein oder aus, mit `Esc` kehrst du zur Lektionsliste zurück. Das Spiel merkt sich, bei welchem Schritt du aufgehört hast.
 
-Im Branch `main` findest du **929 spielbare Karten**, 35 Starterdecks, [vier weitere Decks mit vollständig geprüften, lokal verfügbaren Kartenbildern](../../../docs/rust/BON-BO.md), drei KI-Schwierigkeitsstufen und acht Episoden im Storymodus. In der Sammlung kannst du dir für jede Karte einen regelkonformen Spielzug als Wiederholung ansehen. Das gilt auch für Karten, deren Bild noch fehlt. Das Verzeichnis enthält zusätzlich die Codes von vier vorläufig zurückgezogenen Karten und kommt damit auf insgesamt 933 Einträge.
+Im Branch `main` findest du **881 spielbare Karten**, 35 Starterdecks, [vier weitere Decks mit vollständig geprüften, lokal verfügbaren Kartenbildern](../../../docs/rust/BON-BO.md), drei KI-Schwierigkeitsstufen und acht Episoden im Storymodus. In der Sammlung kannst du dir für 841 davon einen regelkonformen Spielzug als Wiederholung ansehen, auch wenn das Bild noch fehlt. Das Verzeichnis bewahrt außerdem Namen und Bilder von 52 Karten auf, die derzeit nicht im Spiel sind, und kommt damit auf insgesamt 933 Einträge.
 
 So findest du dich in der Windows-Version zurecht.
 
@@ -22,7 +22,7 @@ So findest du dich in der Windows-Version zurecht.
 - Suche in **Kho bài** (Kartensammlung) nach dem ursprünglichen Namen eines Memes. Unter **Gốc meme** (Herkunft des Memes) siehst du, woran das Meme und das zugehörige Bild erkannt wurden.
 - **Đấu tự do → Học cách đánh** (Freies Duell → Spielen lernen) führt dich durch die ersten Züge mit einem Deck. Mit **Chơi cốt truyện** (Storymodus spielen) startest du die Geschichte. Drücke `H` für einen Tipp und bestätige den vorgeschlagenen Zug mit `Enter`.
 
-**Xem triệu hồi** (Beschwörungen ansehen) zeigt 19 Szenen aus tatsächlich gespielten Partien. Die Beschwörungen zeigen die jeweilige Karte oder ihr Bild in 2D.
+**Xem triệu hồi** (Beschwörungen ansehen) zeigt 14 Szenen aus tatsächlich gespielten Partien. Die Beschwörungen zeigen die jeweilige Karte oder ihr Bild in 2D.
 
 Unter [Begleiter](../../../docs/rust/LINH-THU.md) findest du acht 3D-Figuren. Die ersten vier stehen unter **Originale**, vier weitere unter **Feldsets**. Mit **Set anlegen** wählst du Begleiter und Spielfeld zusammen aus. Du kannst sie auch frei kombinieren. Welcher der vier Sockel auf jeder Hälfte des 3D-Spielfelds steht, hängt vom Design dieser Hälfte ab.
 
@@ -30,13 +30,13 @@ Spiele lokal gegen die KI oder wähle [**Đấu với bạn** (Mit Freunden spie
 
 Öffne **Doi-chieu-meme.html** im Ordner der Windows-Anwendung, um eine Karte mit den [Quellen zum Meme](../../../arena/data/meme-review.json) zu vergleichen. Die Seite zeigt getrennt an, ob das Meme identifiziert wurde und wie gut das Bild dazu passt. Im Windows-Spiel kannst du unter **Xem triệu hồi → Clip X1 của bạn** (Beschwörungen ansehen → Dein X1-Clip) [deine eigene MP4-Datei für X1 in der Vorschau ansehen und den Moment des Aufpralls markieren](../../../docs/rust/CLIP-X1.md). Diese Auswahl gilt für die laufende Sitzung. Mit **Gom-anh.html** ordnest du Ersatzbilder ihren Nummern zu oder bündelst sie in einer einzigen ZIP-Datei. Beide Seiten arbeiten lokal und senden keine Dateien an einen Server.
 
-Führe `node scripts/arena/balance-book.mjs` aus und öffne `arena/out/guide/Can-bang.html` für den [Vergleich der 35 Decks](../../../docs/rust/DOI-CHIEU-BOT.md). Du kannst nach Gegner filtern, KI-Stufen vergleichen und nachsehen, wie sich der Austausch einer einzigen Karte auf die Siegquote mit allen sechs Teilen auswirkt. Die Offline-Ansicht und die Erläuterungen sind auf Vietnamesisch.
+Führe `node scripts/arena/balance-book.mjs` aus und öffne `arena/out/guide/Can-bang.html` für den [Vergleich der 35 Decks](../../../docs/rust/DOI-CHIEU-BOT.md). Du kannst nach Gegner filtern, KI-Stufen vergleichen und nachsehen, wie sich der Austausch einer einzigen Karte auf die Siegquote mit allen fünf Teilen auswirkt. Die Offline-Ansicht und die Erläuterungen sind auf Vietnamesisch.
 
-### Die sechs Originalteile finden
+### Die fünf Teile finden
 
-Suche nach **Kẻ Nhảy Múa** oder **Vũ Công Người Brazil**, um X1–X6 unter ihren aktuellen Namen zu finden. **Ricardo Milos** liefert zusätzlich die Ausrüstungskarte US18. Für den Sieg brauchst du alle sechs verschiedenen Codes X1–X6. Es zählen nur Karten auf deiner Hand und offene Karten auf deiner Spielfeldhälfte. Unter **Xem triệu hồi → Xem Phá Phong Ấn** (Beschwörungen ansehen → Siegelbruch ansehen) siehst du das Finale noch einmal mit allen sechs Karten in ihrer ursprünglichen Gestaltung.
+Suche nach **Kẻ Nhảy Múa** oder **Vũ Công Người Brazil**, um X1–X5 unter ihren aktuellen Namen zu finden. **Ricardo Milos** liefert zusätzlich die Ausrüstungskarte US18. Du gewinnst, sobald du alle fünf Codes X1–X5 gleichzeitig auf der Hand hast. Karten auf dem Spielfeld zählen nicht. Unter **Xem triệu hồi → Xem Phá Phong Ấn** (Beschwörungen ansehen → Siegelbruch ansehen) siehst du das Finale noch einmal mit allen fünf Karten.
 
-Der Filter **Đã khớp** (Übereinstimmung bestätigt) umfasst 701 aktive Karten, bei denen sowohl das Meme als auch das passende Bild bestätigt wurden. Für weitere 133 Karten fehlt noch das passende Bild. Die [Anleitung zur Einreichung nach Nummern](../../../docs/rust/NHAN-ANH.md) erklärt, wie du Originaldateien und Quellenangaben in einer ZIP-Datei zusammenfasst.
+Der Filter **Đã khớp** (Übereinstimmung bestätigt) umfasst 657 aktive Karten, bei denen sowohl das Meme als auch das passende Bild bestätigt wurden. Für weitere 130 Karten fehlt noch das passende Bild. Die [Anleitung zur Einreichung nach Nummern](../../../docs/rust/NHAN-ANH.md) erklärt, wie du Originaldateien und Quellenangaben in einer ZIP-Datei zusammenfasst.
 
 ## Einen Vorschlag einreichen
 
@@ -48,7 +48,7 @@ Für diese Prüfungen genügen die stabile Rust-Version und Cargo.
 
 ```sh
 cargo test --locked -p meme-duel-core
-cargo run --locked --release -p meme-duel-core --example album_lines -- --check
+cargo run --locked --release -p meme-duel-core --example samples -- --check
 ```
 
 ## Windows-Version erstellen
@@ -70,7 +70,7 @@ Um eine Testversion weiterzugeben, führe `.\scripts\arena\build.ps1 -ReleaseZip
 
 | Bereich | Einstiegspunkte |
 |---|---|
-| Zulässige Aktionen, Effekte, verdeckte Informationen und KI | [Rust-Kern](../../../arena/core/src/) · [Effekte](../../../arena/core/src/skills.rs) · [Individuelle Spielansichten](../../../arena/core/src/view.rs) · [KI](../../../docs/rust/BOT.md) |
+| Zulässige Aktionen, Effekte, verdeckte Informationen und KI | [Rust-Kern](../../../arena/core/src/) · [Effekte](../../../arena/data/effects.jsonl) · [Individuelle Spielansichten](../../../arena/core/src/duel/view.rs) · [KI](../../../docs/rust/BOT.md) |
 | Kartendaten, Deckaufbau und Spielbalance | [Zuordnung der Effekte](../../../arena/data/rules.tsv) · [Decks](../../../arena/data/presets.json) · [Strategien](../../../arena/data/strategy.tsv) · [Vergleichswerte](../../../docs/rust/CAN-BANG.md) |
 | Spielclient | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [Visuelles Erscheinungsbild](../../../arena/brand/) |
 | Leistung und Netzwerk | [Messungen](../../../docs/rust/HIEU-NANG-KHO.md) · [Werkzeuge](../../../docs/rust/REFRAME-TOI-UU.md) · [LAN](../../../docs/rust/LAN.md) · [Spielräume im Internet](../../../docs/rust/CHOI-VOI-BAN.md) |

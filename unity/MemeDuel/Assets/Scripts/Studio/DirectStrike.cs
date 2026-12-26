@@ -12,7 +12,7 @@ namespace MemeDuel
         float drive;
         public bool Direct=>Shot.kind=="attack"&&Shot.target<0;
         public bool DirectContact=>Striking&&Direct&&collided;
-        public float StrikeAge=>Elapsed-touchAt*ArrivalAt;
+        public float StrikeAge=>Elapsed-touchAt*HitAt;
         bool Connected=>Direct&&lifeTo[Shot.dest]<lifeFrom[Shot.dest];
         float Severity=>Connected?Mathf.Clamp01((lifeFrom[Shot.dest]-lifeTo[Shot.dest])/3200f):0;
         float Power=>Connected?(deadly?1.18f:.64f+.46f*Severity):.18f;
@@ -37,8 +37,8 @@ namespace MemeDuel
             var rotation=Quaternion.AngleAxis(-22*brace+14*jab-10*recoil,strikeSide)
                 *Quaternion.Euler(0,turn-8*brace+3*jab,0);
             PlaceActing(attacker,Shot.id,here,rotation,1+.2f*brace+.119f*jab);
-            if(!swung&&p>=.314f){
-                swung=true;sound?.Cue("rush",Shot.side);
+            if(!swung&&Connected&&StrikeAge>=-DuelAudio.HitLead){
+                swung=true;sound?.Cue(deadly?"finishHit":"directHit");
             }
             float heat=take*(1-Ease(.352f,.47f,p));
             float size=.82f+2.18f*heat;
@@ -56,8 +56,6 @@ namespace MemeDuel
                 if(Connected){
                     CrackAt(dst,power,C(0xff3f2f),Shot.dest);
                     MakeWave(dst,Shake*power*1.25f,null,attacker);
-                    if(deadly)sound?.Cue("finishHit");
-                    else sound?.Cue("directHit",DuelAudio.Score.Pressure(lifeFrom[Shot.dest],lifeTo[Shot.dest]));
                     if(pets[Shot.dest]&&pets[Shot.dest].isActiveAndEnabled)
                         sound?.Cue("companion",petKinds[Shot.dest]);
                     platforms[Shot.dest].Tap();
@@ -80,34 +78,15 @@ namespace MemeDuel
             var a=ToUI(attacker.face.transform.position);
             var b=ToUI(arena.TransformPoint(dst));
             var v=(b-a).normalized;
-            var normal=new Vector2(-v.y,v.x);
             var warm=Color.Lerp(hue,Ivory,.46f);
             float begin=Ease(.03f,.25f,p);
             var end=Vector2.Lerp(a,b,begin);
-            Stroke(a,end,Alpha(hue,.23f*visible),13);
-            Stroke(a,end,Alpha(warm,.74f*visible),2);
-            for(int j=0;j<4;j++){
-                float u=Mathf.Repeat(p*2.1f+.25f*j,1);
-                var head=Vector2.Lerp(a,end,u);
-                float w=10+10*u;
-                float alpha=visible*Throb(u,0,.5f,1);
-                for(int i=-1;i<=1;i+=2){
-                    var tip=head-v*w+normal*w*i;
-                    Stroke(tip,head,Alpha(hue,alpha),7);
-                    Stroke(tip,head,Alpha(Ivory,alpha),2);
-                }
-            }
+            DuelClient.Ribbon(a+v*58,end-v*58,DuelClient.Charge(Shot.side),p*260,visible);
             for(int j=0;j<12;j++){
                 var d=Rot2(j*Tau/12f+p*.8f);
                 float r=65+45*(1-begin);
                 Stroke(b+d*r,b+d*(r-(j%3==0?27:11)),Alpha(warm,visible*.96f),j%3==0?4:2);
             }
-            float y=Shot.side==0?646:166;
-            float offset=(1-visible)*89*(Shot.side==0?-1:1);
-            var banner=R(504+offset,y,592,69);
-            Box(banner,Alpha(Ink,.94f*visible),9);
-            Box(R(banner.x+13,y+1,566*begin,3),Alpha(hue,visible),2);
-            Mid(banner,"ĐÁNH TRỰC TIẾP    /    "+Shot.n+" ATK",27,Alpha(Ivory,visible),Face.Smash,19);
         }
         void DirectNumber()
         {
@@ -116,10 +95,10 @@ namespace MemeDuel
             float visible=Ease(.016f,.074f,time)*(1-Ease(.82f,.98f,ActionTime));
             if(visible<=0)return;
             bool local=Shot.dest==0;
-            var point=new Vector2(local?433:1137,local?669:251);
+            var point=new Vector2(local?262:1440,local?752:158);
             float scale=1+.43f*(1-Ease(.043f,.182f,time));
             point.y-=(1-Mathf.Exp(-time*5.3f))*41;
-            point.x+=Mathf.Exp(-time*17)*(local?-75:75);
+            point.x+=Mathf.Exp(-time*17)*(local?-75:25);
             var matrix=GUI.matrix;
             G.Rotate(local?5:-5,point);
             int font=Mathf.RoundToInt((78+17*Severity)*scale);

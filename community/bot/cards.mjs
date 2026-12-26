@@ -20,7 +20,8 @@ export const commands = [
 const arena = new URL('../../arena/', import.meta.url);
 const load = name => JSON.parse(readFileSync(new URL('data/' + name + '.json', arena), 'utf8'));
 const { systems, cards } = load('source');
-const { decks } = load('presets');
+// The four lists of checked pictures share their names with a preset. The game shows them apart.
+const decks = load('decks').filter(d => !d.id.startsWith('verified-'));
 const { locales, messages } = load('i18n/common');
 const { messages: plans } = load('i18n/practice');
 const phrases = new Map(Object.values(load('i18n/cards').messages).map(row => [row[0], row]));
@@ -36,25 +37,24 @@ const translated = (text, lang) => phrases.get(text)?.[lang] ?? text;
 const label = (key, lang) => messages[key][lang];
 
 // A source sheet can describe a different effect, type or ATK from the released
-// game. Use the executable's export for effects, and the shipped rules for stats.
+// game. Use the executable's export for the words, and the shipped rules for the rest.
 const guide = new URL('out/guide/library.json', arena);
 const library = existsSync(guide) ? JSON.parse(readFileSync(guide, 'utf8')).cards : [];
 const runtime = new Map(library.map(c => [c.original.code, c]));
-const [header, ...rows] = readFileSync(new URL('data/rules.tsv', arena), 'utf8').trimEnd().split(/\r?\n/);
-const keys = header.split('\t');
-const rules = new Map(rows.map(line => {
-  const values = line.split('\t');
-  return [values[0], Object.fromEntries(keys.map((k, i) => [k, values[i]]))];
-}));
+const rows = readFileSync(new URL('data/effects.jsonl', arena), 'utf8').trimEnd().split(/\r?\n/).map(line => JSON.parse(line));
+const rules = new Map(rows.map(row => [row.code, row]));
+// Which kind a type belongs to, and the word for it where that differs from the type.
+const spells = { spell: 'normal', quick: 'quick', continuous: 'continuous', equip: 'equip', field: 'field', rite: 'ritual' };
+const traps = { trap: 'normal', lasting: 'continuous', counter: 'counter' };
 
 const normalize = text => text.normalize('NFKD').toLowerCase().replaceAll('đ', 'd')
   .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]/gu, '');
-const playable = cards.filter(c => !c.held);
-const byId = new Map(playable.map(c => [c.id, c]));
-const withheld = new Set(cards.filter(c => c.held).flatMap(c => [normalize(c.name), normalize(c.code)]));
+const playable = cards.filter(c => !c.held && rules.has(c.code)).map(c => ({ ...c, name: rules.get(c.code).name }));
+const byCode = new Map(playable.map(c => [c.code, c]));
+const withheld = new Set(cards.filter(c => !byCode.has(c.code)).flatMap(c => [normalize(c.name), normalize(c.code)]));
 const entries = {
   card: playable.map(c => ({ key: normalize(c.code), names: [normalize(c.name)], value: c.code, item: c })),
-  deck: decks.filter(d => [...d.main, ...d.extra].every(id => byId.has(id))).map(d => ({
+  deck: decks.filter(d => [...d.main, ...d.extra].every(code => byCode.has(code))).map(d => ({
     key: normalize(d.id), names: [...new Set((phrases.get(d.name) ?? [d.name]).map(normalize))],
     value: d.id, item: d,
   })),
@@ -88,27 +88,20 @@ export function suggest(command, query, locale) {
 
 function cardEmbed(card, lang) {
   const rule = rules.get(card.code);
-  if (!rule || rule.id !== card.id || rule.name !== card.name) throw Error('Card data mismatch ' + card.code);
   const exported = runtime.get(card.code);
-  const current = exported && !exported.original.held && exported.original.id === card.id &&
-    ['atk', 'def', 'style', 'level', 'skill', 'route', 'theme'].every(k => rule[k] === String(exported[k]));
   const t = key => label('card.' + key, lang);
   const family = translated(systems[card.family], lang);
-  const style = t(rule.style === 'quickplay' ? 'quick' : rule.style);
-  const kind = current ? exported.kind : Number(rule.level) > 0 ? 'monster' : 'card';
+  const kind = spells[rule.type] ? 'spell' : traps[rule.type] ? 'trap' : 'monster';
+  const style = t(spells[rule.type] ?? traps[rule.type] ?? rule.type);
   const lines = [[t(kind), style, family, card.rarity].join(' · ')];
   if (kind === 'monster') {
-    const rank = rule.style === 'link' ? 'Link' : rule.style === 'xyz' ? t('rank') : t('level');
-    lines.push([rank + ' ' + rule.level, 'ATK ' + rule.atk, rule.style !== 'link' && 'DEF ' + rule.def,
-      card.tuner && t('tuner'), card.scale && t('scale') + ' ' + card.scale].filter(Boolean).join(' · '));
+    const rank = rule.type === 'link' ? 'Link' : rule.type === 'xyz' ? t('rank') : t('level');
+    lines.push([rank + ' ' + rule.level, 'ATK ' + rule.atk, rule.type !== 'link' && 'DEF ' + rule.def,
+      rule.tuner && t('tuner')].filter(Boolean).join(' · '));
   }
-  if (current) {
-    // Match the game's per-sentence translations, preserving thousands separators.
-    const joiner = ['ja', 'zh-Hans', 'zh-Hant'].includes(locales[lang]) ? '' : ' ';
-    lines.push('', exported.text.split(/(?<=\.) +/).map(s => translated(s, lang)).join(joiner));
-    if (exported.recipe) lines.push('', translated(exported.recipe, lang));
-  }
-  const included = entries.deck.filter(({ item }) => item.main.includes(card.id) || item.extra.includes(card.id));
+  // The effects are written in Vietnamese only for now.
+  if (exported) lines.push('', translated(exported.text, lang));
+  const included = entries.deck.filter(({ item }) => item.main.includes(card.code) || item.extra.includes(card.code));
   if (included.length) lines.push('', '/deck ' + included.map(d => d.value).join(' · '));
   return {
     title: clip(title(card, lang), 256), description: clip(lines.join('\n'), 4096), color: 0x53ffcf,
@@ -116,10 +109,10 @@ function cardEmbed(card, lang) {
   };
 }
 
-function list(ids) {
+function list(codes) {
   const copies = new Map();
-  for (const id of ids) copies.set(id, 1 + (copies.get(id) ?? 0));
-  return [...copies].map(([id, count]) => byId.get(id).code + (count > 1 ? ' ×' + count : '')).join(' · ');
+  for (const code of codes) copies.set(code, 1 + (copies.get(code) ?? 0));
+  return [...copies].map(([code, count]) => code + (count > 1 ? ' ×' + count : '')).join(' · ');
 }
 
 function deckEmbed(deck, lang) {
@@ -130,7 +123,7 @@ function deckEmbed(deck, lang) {
   return {
     title: clip(title(deck, lang) + ' · ' + deck.id, 256), color: 0xffdf42,
     description: clip(description.join('\n\n'), 2700), fields,
-    footer: { text: 'Meme Duel · /card ' + byId.get(deck.main[0]).code },
+    footer: { text: 'Meme Duel · /card ' + deck.main[0] },
   };
 }
 

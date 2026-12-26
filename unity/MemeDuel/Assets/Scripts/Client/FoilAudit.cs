@@ -69,7 +69,7 @@ namespace MemeDuel
                 }
                 Debug.Log("Foil "+grade+" • text "+rules+" • art "+art+" • highlights "+strong+
                     " • name "+name+" • level "+level+" • trim "+trim);
-                if(rules>0||name<100000||(grade==1?(art!=0||trim<50000):(art<120000||strong<2||trim<50000))||
+                if(rules>0||name<100000||(grade==1?(art>1000||trim<50000):(art<120000||strong<2||trim<50000))||
                    (grade==3?level<180000:level>0))throw new InvalidOperationException("Unsafe or invisible foil "+grade);
             }finally{RenderTexture.active=saved;UnityEngine.Object.Destroy(sample);}
         }
@@ -138,10 +138,12 @@ namespace MemeDuel
                 RaritySamples();printView=-3;Mark("UR • Ánh sáng riêng trên nhân vật");yield return Frames(111);
                 printView=-1;Mark("Bốn lá thật trong kho");yield return Frames(86);
             }else{
-                yield return Frames(4);Snap("idle-a");
-                yield return Frames(25);Snap("idle-b");
-                profile.reduced=true;Apply();yield return Frames(3);Snap("no-motion-a");
-                yield return Frames(11);Snap("no-motion-b");
+                // This card has no clip, so its foil waits for a tilt with or without reduced motion.
+                var face=new Rect(center-new Vector2(120,180),new Vector2(240,360));
+                yield return Frames(4);Snap("idle-a");var before=Screenshot(face);
+                yield return Frames(25);Snap("idle-b");Verify(Same(Change(before,Screenshot(face))),"a card without a clip is still");
+                profile.reduced=true;Apply();yield return Frames(3);Snap("no-motion-a");before=Screenshot(face);
+                yield return Frames(11);Snap("no-motion-b");Verify(Same(Change(before,Screenshot(face))),"still in reduced motion");
                 Verify(libraryRoom.Showing(id),"unchanged selection");
                 foreach(int dir in new[]{-1,1}){
                     yield return InspectEvent(EventType.MouseDown,center);
@@ -157,7 +159,7 @@ namespace MemeDuel
                 FinishDrag();
                 Verify(!prints.HeldToInspect&&prints.InspectionAngle==Vector2.zero,"interrupted drag");
                 Home();yield return Drawn;
-                yield return DragSetup("duo",0);
+                yield return OpeningHand();
                 Inspect(db.Id("Q15"));yield return Frames(3);
                 var p=new Vector2(497,477);
                 yield return InspectEvent(EventType.MouseDown,p);

@@ -10,7 +10,7 @@ Phiên bản này chỉ đổi lá thứ 38 trong bộ chính Phong Ấn, từ C
 
 ## Cách đọc số liệu
 
-[Chương trình đo](../../arena/src/main.rs) chạy [35 bộ mẫu](../../arena/data/presets.json) với [luật v2](../../arena/core/src/catalog.rs) và `decide` ở [cấp 1](../../arena/core/src/bot.rs). Bản đầu nằm tại `arena/out/baseline`, trước khi chỉnh bộ, luật, cách máy chọn nước và cách đếm. Hai cột v2 giữ số liệu từ `arena/out/v2-tune` và `arena/out/v2-verify`. Hai cột v2.1 dùng cùng lịch với v2 và cùng cách đo, xuất riêng bằng các lệnh cuối trang.
+[Chương trình đo](../../arena/src/main.rs) chạy [35 bộ mẫu](../../arena/data/presets.json) với [luật v2](../../arena/core/src/catalog.rs) và `decide` ở cấp 1. Bản đầu nằm tại `arena/out/baseline`, trước khi chỉnh bộ, luật, cách máy chọn nước và cách đếm. Hai cột v2 giữ số liệu từ `arena/out/v2-tune` và `arena/out/v2-verify`. Hai cột v2.1 dùng cùng lịch với v2 và cùng cách đo, xuất riêng bằng các lệnh cuối trang.
 
 | Phép đo | Bản đầu | Chỉnh v2 | Kiểm v2 | Chỉnh v2.1 | Kiểm v2.1 |
 |---|---:|---:|---:|---:|---:|
@@ -37,9 +37,9 @@ Phiên bản này chỉ đổi lá thứ 38 trong bộ chính Phong Ấn, từ C
 
 Ở đợt đo này cả 933 mã đều đang mở. [Bảng luật](../../arena/data/rules.tsv) phân 515 quái, 276 phép và 142 bẫy vào 91 hiệu ứng chính cùng 21 nhánh bổ sung ngoài `Base`. Có 96 quái bộ phụ. So với [dữ liệu web](../../arena/data/source.json), 21 lá đổi giữa quái, phép hoặc bẫy, 163 lá đổi kiểu, 20 lá đổi cấp hoặc hạng và 195 lá đổi công hoặc thủ. Các nhóm có thể trùng nhau.
 
-Mỗi bộ có 40 lá chính với 21–37 mã khác nhau và 1–10 lá phụ. Cả 35 bộ có [đường chơi chính và dự phòng](../../arena/data/strategy.tsv) cùng [bài tập mở màn](../../arena/data/practice.json). Khi theo đúng các gợi ý, cả 35 bài chỉ lộ những mặt đã khớp nguồn và ảnh, kể cả các lá rút thêm cùng các nguyên liệu. Ra khỏi hướng dẫn hoặc chủ động mở toàn bộ danh sách bài phụ có thể thấy thêm các mã khác. Các ván đo dùng tay bài xào theo seed của giải.
+Mỗi bộ có 40 lá chính với 21–37 mã khác nhau và 1–10 lá phụ. Cả 35 bộ có [đường chơi chính và dự phòng](../../arena/data/strategy.tsv) cùng [bài tập mở màn](../../arena/data/practice.json). Các ván đo dùng tay bài xào theo seed của giải.
 
-Lần cập nhật 16/12 thay 12 đường mở màn, giữ nguyên bộ và luật. Kiểm 139 nước và 174 trạng thái bằng [kịch bản Python](../../scripts/arena/practice.py). [Gợi ý bản trước](../../arena/data/practice-archive.json) vẫn hoạt động khi tải ván cũ có cùng bộ, thứ tự và các nước đã đi. Trong cửa sổ học, **Tiếp tục ván tập** giữ bài cũ. **Tập lại từ đầu** mở bài mới sau khi người chơi xác nhận.
+Bài tập mở màn do [samples.rs](../../arena/core/examples/samples.rs) tự chơi rồi chọn ra: mỗi bộ một tay bài đưa được lá chính ra sân ngay lượt đầu. Ván tập đang dở của luật cũ vẫn mở và đánh tiếp được.
 
 | Bộ | Nước đi và điều kiện cần nhớ |
 |---|---|
@@ -54,8 +54,8 @@ Lần cập nhật 16/12 thay 12 đường mở màn, giữ nguyên bộ và lu�
 
 ### Những tương tác cần kiểm riêng ở v2
 
-- **PK14 và PK13.** Bấm B Huỷ Tiến Hoá chặn phép Nghi lễ lúc đối phương kích hoạt phép. Nếu chặn thành công, phép xuống mộ, quái và vật hiến vẫn ở chỗ cũ. Trong giải, Pokémon có thể gặp Nghi lễ của Toang. Để thử PK14 chặn chính Tiến Hoá, xem `press_b_cancels_pokemon_evolution_at_the_spell_window_only` trong [kiểm thử Rust](../../arena/core/src/tests.rs).
-- **PN25 và Q6.** Khi Chống Rickroll ngửa, đối thủ bị khóa Rickroll kể cả từ tay. Có thể bật Chống Rickroll khi không có mục tiêu, nhưng chỉ rút nếu phá được lá. Cả hai mã chỉ nằm trong Lật Kèo. Giải loại trừ hai bên cầm cùng bộ, nên hai ca `rickroll_ward_*` trong [kiểm thử Rust](../../arena/core/src/tests.rs) là nơi xác nhận tương tác.
+- **PK14 và PK13.** Bấm B Huỷ Tiến Hoá chặn phép Nghi lễ lúc đối phương kích hoạt phép. Nếu chặn thành công, phép xuống mộ, quái và vật hiến vẫn ở chỗ cũ. Trong giải, Pokémon có thể gặp Nghi lễ của Toang. Để thử PK14 chặn chính Tiến Hoá, xem `press_b_cancels_pokemon_evolution_at_the_spell_window_only` trong kiểm thử Rust.
+- **PN25 và Q6.** Khi Chống Rickroll ngửa, đối thủ bị khóa Rickroll kể cả từ tay. Có thể bật Chống Rickroll khi không có mục tiêu, nhưng chỉ rút nếu phá được lá. Cả hai mã chỉ nằm trong Lật Kèo. Giải loại trừ hai bên cầm cùng bộ, nên hai ca `rickroll_ward_*` trong kiểm thử Rust là nơi xác nhận tương tác.
 - **So cùng lịch v1 và v2.** Trong `arena/out/balance-verify/games.csv` và `arena/out/v2-verify/games.csv`, 47/28.560 ván đổi bên thắng. Lật Kèo có mặt ở 46 ván trong số đó, thắng thêm 8 và mất 38, từ 48,96% xuống 47,12%. Ván còn lại là Toang gặp Pokémon. Cần tách riêng từng thay đổi luật nếu muốn xác định nguyên nhân.
 
 ## Kết quả từng bộ
@@ -122,7 +122,9 @@ Năm mã có dưới 50 lần được chọn trong tập kiểm là CKG-E2 (9),
 
 ## Chạy lại
 
-Đoạn PowerShell này tạo thư mục mới trong `arena/out` để giữ riêng kết quả từng lần, sau đó [đối chiếu với dữ liệu hiện tại](../../scripts/arena/balance.mjs). Để xem lại kết quả cũ cần dùng đúng dữ liệu tương ứng với phiên bản đó.
+> Các lệnh dưới đây chỉ chạy đúng trên commit `7735cbfc` trở về trước. Từ bước 29, Lab đo bằng luật mới và ghi cột khác; `balance.mjs` đã xoá ở bước 30.
+
+Đoạn PowerShell này tạo thư mục mới trong `arena/out` để giữ riêng kết quả từng lần, sau đó đối chiếu với dữ liệu hiện tại. Để xem lại kết quả cũ cần dùng đúng dữ liệu tương ứng với phiên bản đó.
 
 ```powershell
 $run = Join-Path "arena/out" ("v2.1-" + [guid]::NewGuid().ToString("N"))

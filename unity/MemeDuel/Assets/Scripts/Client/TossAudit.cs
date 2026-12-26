@@ -1,0 +1,70 @@
+using System.Collections;
+using UnityEngine;
+
+namespace MemeDuel
+{
+    internal sealed partial class DuelClient
+    {
+        IEnumerator TossTest()
+        {
+            profile.custom=null;profile.reduced=profile.shortEffects=false;profile.difficulty=1;replies=Replies.Never;
+            // An even seed throws the cat's face, an odd one its tail.
+            seedForTest=8100;Change(Place.Setup);yield return Drawn;
+            Verify(!controls.Exists(c=>c.label=="Đối thủ"),"nobody picks the first turn in the lobby");Snap("lobby");
+            float row=controls.Find(c=>c.label=="Tập sự").rect.y;
+            Verify(controls.FindAll(c=>(c.label=="Chiến thuật"||c.label=="Cao thủ")&&c.rect.y==row).Count==2,"the three machines stand in one row");
+            yield return Press("VÀO TRẬN");yield return Drawn;
+            Verify(page==Place.Toss&&match==null&&toss.side<0,"the coin comes before the cards");
+            yield return new WaitForSecondsRealtime(.4f);Snap("sides");
+            Back();yield return Drawn;
+            Verify(page==Place.Setup&&toss==null&&match==null,"back to the lobby without a match");
+            yield return Press("VÀO TRẬN");yield return Drawn;
+            var clinks=new System.Collections.Generic.List<float>();
+            audioBus.Heard=cue=>{if(cue=="coinland")clinks.Add(toss.age);};
+            yield return Press(CoinSides[0]);
+            Verify(toss.side==0&&toss.chooser==0&&!CoinLanded,"this player's side lands up");
+            foreach(float at in new[]{.25f,.75f,1.25f,1.9f}){
+                while(toss.age<at)yield return Drawn;
+                Verify(!controls.Exists(c=>c.label=="ĐI TRƯỚC"),"no choice while the coin is in the air");
+                Snap("flight-"+at.ToString("0.00",System.Globalization.CultureInfo.InvariantCulture));
+            }
+            while(!CoinLanded)yield return Drawn;
+            yield return new WaitForSecondsRealtime(2);
+            // The coin meets the table .86 of the way, and the clink is .06 s into its file.
+            Verify(clinks.Count==1&&clinks[0]>=1.74f&&clinks[0]<1.84f,"one clink as the coin lands "+string.Join(" ",clinks));audioBus.Heard=null;
+            Verify(page==Place.Toss&&toss.first<0,"the coin waits for this player");yield return Drawn;Snap("choice");yield return Drawn;
+            yield return Press("ĐI SAU");yield return Drawn;
+            Verify(toss.first==1,"going second");Snap("order");
+            yield return TossEnds(1);
+            Verify(match.clock[0]==FullClock&&match.clock[1]==FullClock&&match.tape.first==1,"the clocks start with the cards "+match.clock[0]+" / "+match.clock[1]+" first "+match.tape.first+" dealing "+dealing);
+            // A rematch throws again. This time the machine wins and goes second.
+            for(int k=0;k<900&&!canPlay&&!Board.Over;k++){stage.CancelScene();if(dealing)EndDeal();wait=0;yield return Drawn;}
+            match.clock[0]=.05f;
+            for(int k=0;k<900&&!showResult;k++){stage.CancelScene();yield return Drawn;}
+            Verify(showResult,"the first match ends");
+            seedForTest=8101;yield return Drawn;
+            yield return Press("ĐẤU LẠI");yield return Drawn;
+            Verify(page==Place.Toss&&toss.side<0,"a rematch throws the coin again");
+            yield return Press(CoinSides[0]);yield return Drawn;
+            yield return Press("Bỏ qua   [Space]");yield return Drawn;
+            Verify(CoinLanded&&toss.chooser==1&&!controls.Exists(c=>c.label=="ĐI TRƯỚC"),"the machine chooses");Snap("rival-choice");
+            while(toss!=null&&toss.first<0)yield return Drawn;
+            Verify(toss!=null&&toss.first==0,"the machine goes second");yield return Drawn;Snap("rival-order");
+            yield return TossEnds(0);
+            // Story chapters keep the order they were written with.
+            Home();StartGame(0,true);yield return Drawn;
+            Verify(page!=Place.Toss,"a chapter has no toss");
+            Home();
+            // With less motion the coin does not fly.
+            profile.reduced=true;OpenToss(()=>StartGame(-1,true));yield return Drawn;
+            yield return Press(CoinSides[1]);yield return Drawn;
+            Verify(CoinLanded,"no flight with reduced motion");Snap("reduced");
+            Home();
+        }
+        IEnumerator TossEnds(int first)
+        {
+            for(int k=0;k<600&&page==Place.Toss;k++)yield return Drawn;
+            Verify(page==Place.Arena&&match.first==first&&Board.turn==1&&Board.active==first,"the chosen player begins");
+        }
+    }
+}

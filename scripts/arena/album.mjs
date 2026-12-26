@@ -6,6 +6,7 @@ import {retirePictures} from './picture-output.mjs';
 import {pictures,writeCredits} from './credits.mjs';
 import {plan} from '../../experiments/rooms/cost/plan.mjs';
 import {labels,reviews,samePicture,printAliases} from './review.mjs';
+import {clan,renamed,search} from './names.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const source=join(root,'arena/out/guide');
@@ -32,13 +33,29 @@ if(!player)retirePictures('guide',catalog.map(c=>c.original.code),new Set(lib.ca
 for(const c of lib.cards){
   const row=reviews[c.original.code];
   c.meme=row.meme;
+  c.clan=clan(c);
   if (printAliases[c.original.code]) c.alias=printAliases[c.original.code];
   c.matched=row.status==='confirmed'&&row.art==='match';
 }
 lib.prints=player?'MemeDuel_Data/StreamingAssets/Print/':'cards/';
-lib.aliases=read('arena/data/search.txt').trim().split(/\r?\n/).map(line=>line.split('|'));
-lib.pictures=pictures(lib.cards,assets);
-lib.drills=Object.fromEntries(JSON.parse(read('arena/data/practice.json')).clips.map(({key,label,tip,codes})=>[key,{label,tip,codes}]));
+// The page shows the summon names of the app. Its table is the only place that holds them.
+for(const c of lib.cards){
+  const rule=()=>[c.original.name,c.title,c.text,c.role,c.family_name,...c.labels].filter(Boolean).join(' '),before=rule(),name=c.original.name;
+  c.original.name=renamed(name);
+  if(c.original.name!==name)c.former=name;
+  for(const key of ['title','text','role','family_name','theme'])c[key]=renamed(c[key]);
+  c.labels=c.labels.map(renamed);
+  c.original.reference=renamed(c.original.reference);
+  if(before!==rule())c.before=before;
+}
+for(const deck of lib.ready)deck.name=renamed(deck.name);
+for(const row of [...lib.plans,...lib.curated.map(c=>c.plan)])
+  if(row)for(const key of ['plan','backup'])row[key]=renamed(row[key]);
+// The new names go first. "Net speed" and "prop spell" contain an old word.
+lib.aliases=['gif|Meme GIF|gif','still|Meme tĩnh|still meme'].concat(search,read('arena/data/search.txt').trim().split(/\r?\n/)).map(line=>line.split('|'));
+lib.pictures=pictures(catalog,assets);
+for(const code of lib.heldCodes)delete lib.pictures[code];
+lib.drills=Object.fromEntries(JSON.parse(read('arena/data/practice.json')).clips.map(({key,label,codes})=>[key,{label:renamed(label),tip:`Đưa ${renamed(label)} ra sân ngay lượt đầu.`,codes}]));
 for(const c of lib.cards){
   const name=c.original.code+'.jpg';
   const from=join(assets,'Print',name);
@@ -52,10 +69,8 @@ for(const name of ['mark.png','meme-duel.svg'])copyFileSync(join(source,'Brand',
 for(const name of ['Apache-2.0.txt','GFDL-1.2.txt'])copyFileSync(join(root,'docs/rust/credit',name),join(out,'Licenses',name));
 if(player) {
   // Keep the teaching material offline. Links to source code are for contributors.
-  const rules=read('docs/rust/LUAT.md').replace('[quy ước riêng](REFRAME-CARDS.md)','quy ước riêng');
-  const hints=read('docs/rust/GOI-Y-CHUONG.md').replace(/## Kiểm tra bản ghi[\s\S]*?(?=^## )/m,'');
+  const rules=read('docs/rust/LUAT.md').replace(/ Bản chi tiết từng điều.*/,'');
   writeFileSync(join(out,'LUAT.md'),rules);
-  writeFileSync(join(out,'GOI-Y-CHUONG.md'),hints);
 }
 const css=read('arena/print/guide.css');
 const data=JSON.stringify(lib).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
@@ -68,8 +83,11 @@ const {batch,rows}=JSON.parse(read('arena/data/art-inbox.json'));
 const inbox=new Map(rows.filter(r=>r.category!=='reserved').map(r=>[r.code,r]));
 const references=catalog.map(c=>{
   const code=c.original.code;
-  const request=c.original.held ? null : inbox.get(code);
-  return {...reviews[code],code,alias:printAliases[code]??'',group:c.family_name||c.theme||c.original.family,
+  const request=lib.heldCodes.includes(code) ? null : inbox.get(code);
+  // Exported comments are matched by the reviewed name, so the new one stands beside it.
+  // Lá đã cất không còn mặt in trong trang, chỉ giữ hồ sơ.
+  const put=lib.heldCodes.includes(code)?{status:'held',art:'held'}:null;
+  return {...reviews[code],...put,code,note:/Dung Hợp|phép trang bị/.test(reviews[code].note)?renamed(reviews[code].note):reviews[code].note,shown:renamed(reviews[code].name),alias:printAliases[code]??'',group:renamed(c.family_name||c.theme||c.original.family),
     ticket:request?batch+' / '+request.no:'',need:request?.need,
     origin:lib.pictures[code]?.page||''};
 });
@@ -82,4 +100,4 @@ writeFileSync(join(out,'Doi-chieu-meme.html'),detail);
 const help=inject(inject(read('arena/print/quickstart.html'),'/*__GUIDE__*/',css),'{{PLAYABLE}}',String(lib.cards.length));
 writeFileSync(join(out,'Choi-ngay.html'),help);
 writeFileSync(join(out,'Phong-ban.html'),plan());
-console.log('Kho bài · '+lib.cards.length+' lá · '+lib.decks.length+' bộ mẫu và '+lib.curated.length+' bộ đủ ảnh · '+(player?'Windows':'Bản xem riêng'));
+console.log('Kho bài · '+lib.cards.length+' lá · '+(lib.ready.length-lib.curated.length)+' bộ mẫu và '+lib.curated.length+' bộ đủ ảnh · '+(player?'Windows':'Bản xem riêng'));

@@ -14,7 +14,7 @@ In [Meme Duel Studio](../../../studio/README.en.md) kannst du Vorlagen bearbeite
 
 ### Zuerst das ursprüngliche Meme prüfen
 
-Suche sowohl nach dem früheren Kartennamen als auch nach dem international gebräuchlichen Namen des Memes. **Kẻ Nhảy Múa** findet X1–X6. Bei **Ricardo Milos** erscheint zusätzlich US18. Wenn du eine Umbenennung vorschlägst, behalte die Karten-ID und das Bild bei. Achte darauf, dass alte Partien weiterhin abgespielt werden können. Nimm den ursprünglichen Titel in die [Liste der Suchbegriffe](../../../arena/data/print-aliases.json) auf. Prüfe die Suche mit und ohne diakritische Zeichen sowie mit jedem einzelnen Code.
+Suche sowohl nach dem früheren Kartennamen als auch nach dem international gebräuchlichen Namen des Memes. **Kẻ Nhảy Múa** findet X1–X5. Bei **Ricardo Milos** erscheint zusätzlich US18. Wenn du eine Umbenennung vorschlägst, behalte die Karten-ID und das Bild bei. Achte darauf, dass alte Partien weiterhin abgespielt werden können. Nimm den ursprünglichen Titel in die [Liste der Suchbegriffe](../../../arena/data/print-aliases.json) auf. Prüfe die Suche mit und ohne diakritische Zeichen sowie mit jedem einzelnen Code.
 
 Gib eine Quelle für das Original und ein Beispiel für die Weiterverwendung durch die Community an. Nenne bei Videos die Zeitmarke. Beschreibe, welches unverwechselbare Detail sichtbar bleiben muss. Lass das Bildfeld frei, solange die passende Datei fehlt. Mit dem [Werkzeug zum Sammeln nach Nummern](../../../docs/rust/NHAN-ANH.md) kannst du mehrere Originale bündeln. Beim lokalen ZIP-Export und bei der Bearbeitung in Studio bleiben die Dateien auf deinem Rechner.
 
@@ -43,9 +43,9 @@ Erstelle deinen Branch auf Grundlage des neuesten Stands von `main` und wähle f
 
 | Bereich | Hier geht’s los |
 |---|---|
-| Effekte, Kartentypen und Kosten | [Zuordnung der Effekte](../../../arena/data/rules.tsv), [Fähigkeiten](../../../arena/core/src/skills.rs), [Auflösung](../../../arena/core/src/resolve.rs). Teste zulässige und abgelehnte Aktionen sowie mögliche Reaktionen. |
+| Effekte, Kartentypen und Kosten | [Zuordnung der Effekte](../../../arena/data/rules.tsv), [Fähigkeiten](../../../arena/data/effects.jsonl), [Auflösung](../../../arena/core/src/duel/ops.rs). Teste zulässige und abgelehnte Aktionen sowie mögliche Reaktionen. |
 | Vorgefertigte Decks und Bots | [Decks](../../../arena/data/presets.json), [Strategien](../../../arena/data/strategy.tsv), [Funktionsweise der Bots](../../../docs/rust/BOT.md). Verwende für Vergleiche dieselben Gegner, Seeds und Startreihenfolgen. |
-| Partien, Spielstände und Netzwerk | [Individuelle Spielansichten](../../../arena/core/src/view.rs), [Raummodell](../../../arena/room/README.md). Halte die Regeln deterministisch. Bots und über das Netzwerk verbundene Spieler dürfen jeweils nur die eigene Hand sehen. |
+| Partien, Spielstände und Netzwerk | [Individuelle Spielansichten](../../../arena/core/src/duel/view.rs), [Raummodell](../../../arena/room/README.md). Halte die Regeln deterministisch. Bots und über das Netzwerk verbundene Spieler dürfen jeweils nur die eigene Hand sehen. |
 | Darstellung | [Spielclient](../../../unity/MemeDuel/Assets/Scripts/Client/), [2D-Illustrationen](../../../unity/MemeDuel/Assets/Scripts/Illustrations/). Teste kleine Fenster, reduzierte Bewegung und stummgeschalteten Ton. Entferne personenbezogene Daten aus Bildschirmfotos. |
 | Web | [Quellcode](../../../src/), [Tests](../../../tests/). Nutze den strikten Modus von TypeScript. Die Regeln in `src/engine/` müssen unabhängig von DOM, Netzwerk und `Math.random` bleiben. |
 
@@ -55,7 +55,7 @@ Führe die passenden Prüfungen im Stammverzeichnis des Repositorys aus. Für di
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Für die Prüfung der gemeinsamen Daten und der Webversion brauchst du Node.js ab Version 24. Für die Bildtests müssen außerdem `ffmpeg` und `ffprobe` über `PATH` erreichbar sein.

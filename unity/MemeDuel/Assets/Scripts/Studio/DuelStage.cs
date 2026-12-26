@@ -14,7 +14,9 @@ namespace MemeDuel
         public Transform rim;
         public Renderer pad,face,shadow;
         public Renderer[] stack;
-        public bool occupied,guard,concealed,shown,glowing,pointed;
+        public bool occupied,guard,concealed,glowing,pointed,effect;
+        // On the stone: a soft light around the place, and a tint inside it.
+        public Renderer halo,fill;
         public int look=-9;
         public float lift,yaw;
     }
@@ -22,7 +24,7 @@ namespace MemeDuel
     {
         public static Color C(int rgb,float a=1) => new Color(((rgb>>16)&255)/255f,((rgb>>8)&255)/255f,(rgb&255)/255f,a);
         public static Color Alpha(Color c,float a) { c.a=a;return c; }
-        public static readonly Color Ink=C(0x070f2b),Ivory=C(0xfff9ea),Mint=C(0x54ffbd),Rose=C(0xff3978),
+        public static readonly Color Ink=C(0x070f2b),Ivory=C(0xfff9ea),Mint=C(0x54ffbd),EffectLight=C(0xffd21f),Rose=C(0xff3978),
             Sun=C(0xffe339),Blue=C(0x3757ff),Pale=C(0xbbcaed),Steel=C(0x536588),Sky=C(0x68dbff),
             Paper=C(0xf5f6ff),Violet=C(0xc696ff),Night=C(0x0c1639),Fade=C(0x08102c,.92f);
         public static Color Team(int n) => n==0 ? Mint : Rose;
@@ -35,12 +37,15 @@ namespace MemeDuel
     // Camera, visible zones and the two isolated exhibits are expressed in the same metre scale.
     internal sealed partial class DuelStage
     {
-        public const float W=1.008f,D=1.622f;
+        public const float W=1.109f,D=1.622f;
         readonly Transform root,arena,dressing,room;
         readonly Prints prints;
         readonly Library db;
         readonly Renderer[] halfFields=new Renderer[2];
         readonly int[] fieldSkin=new int[2];
+        // What the near seat chose apart from its field. Set these before Dress.
+        // shortcut: the rival's follow their field, send them once the LAN protocol has room for both.
+        public int stand,ring;
         readonly Renderer cove;
         public int FieldSkin(int seat)=>fieldSkin[seat];
         readonly MaterialPropertyBlock[] mats={new MaterialPropertyBlock(),new MaterialPropertyBlock()};
@@ -68,8 +73,8 @@ namespace MemeDuel
         public static readonly string[] Names=DuelFamiliar.Names;
         public static readonly string[] Motions={"summon","extra","attack","damage","heal","trap","win","lose","tap"};
         public static readonly string[] Styles={"Dung hợp","Đồng bộ","Xyz","Nghi lễ","Link","Con lắc","Cao cấp"};
-        public static readonly Color[] StylesColor={Swatch.C(0xcb88ff),Swatch.Mint,Swatch.C(0xffbe39),Swatch.Sky,Swatch.C(0x6e9aff),Swatch.C(0xff628f),Swatch.Sun};
-        float clock;
+        public static Color[] StylesColor=>SummonNames.Title;
+        internal float clock;
         public DuelStage(Transform holder,Library db,Prints prints)
         {
             this.prints=prints; this.db=db;
@@ -99,26 +104,43 @@ namespace MemeDuel
             for(int side=0;side<2;side++){
                 float sign=side==0?1:-1;
                 // Keep each dock below its own meter and clear of every playable zone.
-                var pos=side==0?new Vector3(-6.94f,.085f,-4.32f):new Vector3(7.59f,.085f,2.08f);
-                var dock=podiums[side]=Node("Seat",dressing,pos).transform;
-                platforms[side]=new Pedestal(dock);
+                var dock=podiums[side]=Node("Seat",dressing,Docks[side]).transform;
+                dock.localScale=Vector3.one*(Stone?.74f:.88f);
+                platforms[side]=new Pedestal(dock,Stone);
                 Aura(dock,new Vector3(0,.282f,0),1.54f,1.26f,Swatch.C(0x010216,.85f),1);
                 for(int k=0;k<5;k++){
-                    Slot(Zone.Unit,side,k,(k-2)*1.61f,-sign*1.825f);
-                    Slot(Zone.Back,side,k,(k-2)*1.61f,-sign*3.655f);
+                    Slot(Zone.Unit,side,k,(k-2)*Column,-sign*UnitRow);
+                    Slot(Zone.Back,side,k,(k-2)*Column,-sign*BackRow);
                 }
-                Slot(Zone.Deck,side,0,4.91f*sign,-3.655f*sign);
-                Slot(Zone.Grave,side,0,4.91f*sign,-1.825f*sign);
-                Slot(Zone.Extra,side,0,-4.91f*sign,-3.655f*sign);
-                Slot(Zone.Ground,side,0,-4.91f*sign,-1.825f*sign);
+                void Pile(Zone zone,Vector2 stone,float x,float z){
+                    var at=Stone?stone:new Vector2(x,z);
+                    Slot(zone,side,0,at.x*sign,at.y*sign);
+                }
+                Pile(Zone.Deck,MainPile,PileX,-BackRow);
+                Pile(Zone.Grave,Pit,PileX,-UnitRow);
+                Pile(Zone.Extra,SidePile,-PileX,-BackRow);
+                Pile(Zone.Ground,Ground,-PileX,-UnitRow);
             }
-            Slot(Zone.Unit,0,5,-1.61f,0);
-            Slot(Zone.Unit,0,6,1.61f,0);
+            Slot(Zone.Unit,0,5,-Column,0);
+            Slot(Zone.Unit,0,6,Column,0);
+            if(Stone)LayStone();
             CutSurface();
             BuildRig();
             BuildStudio();
             SetMode(false,false);
             LookBase();
+        }
+        // The top of a modelled stand is .12 m high; a companion's feet are .285 above its dock.
+        static readonly Vector3[] StoneDocks={new Vector3(MateX,.27f,MateZ),new Vector3(-MateX,.27f,-MateZ)};
+        static readonly Vector3[] Docks={new Vector3(-6.80f,.085f,-3.99f),new Vector3(7.08f,.085f,2.2f)},
+            CornerDocks={new Vector3(-6.64f,.085f,-3.08f),new Vector3(6.95f,.085f,1.54f)};
+        // In a duel the near meter lies under its companion instead of above it.
+        public void DockCorners(bool corners)
+        {
+            var spots=Stone?StoneDocks:corners?CornerDocks:Docks;
+            if(sunk.Count>0||podiums[0].localPosition==spots[0])return;
+            for(int n=0;n<2;n++)podiums[n].localPosition=spots[n];
+            BindPropShadow();
         }
         DuelFamiliar NewMate(int id,Transform anchor,Vector3 at)
         {
@@ -147,12 +169,13 @@ namespace MemeDuel
             var actor=bench[side,id];
             if(!actor){
                 actor=bench[side,id]=NewMate(id,podiums[side],new Vector3(0,.285f,0));
-                actor.transform.localScale=Vector3.one*(side==0?.98f:1.10f);
-                actor.transform.localRotation=Quaternion.Euler(0,side==0?-21:21,0);
+                // The same companion, on the smaller pedestal that fits next to the piles.
+                actor.transform.localScale=Vector3.one*((side==0?.98f:1.10f)*(Stone?1.19f:1));
+                actor.transform.localRotation=Quaternion.Euler(0,(side==0?-21:21)*(Stone?.2f:1),0);
             }
             pets[side]=actor;
             actor.gameObject.SetActive(true);
-            actor.SetLookElevation(60);
+            actor.SetLookElevation(Tilt);
             actor.SetReducedMotion(reduced);
             actor.React("idle");
             return true;
@@ -166,12 +189,12 @@ namespace MemeDuel
         }
         void Slot(Zone zone,int side,int index,float x,float z)
         {
-            var p=new Vector3(x,.014f,z);
+            var p=new Vector3(x,.014f+(Stone&&(zone==Zone.Deck||zone==Zone.Extra)?PlinthTop:0),z);
             var s=new Station {zone=zone,side=side,index=index,at=p};
             bool pile=zone==Zone.Deck||zone==Zone.Grave||zone==Zone.Extra;
             bool unit=zone==Zone.Unit;
             s.rim=Add("Slot",dressing,p,Color.white);
-            var shape=unit||zone==Zone.Back?UnitRim:Vector3.one;
+            var shape=unit||zone==Zone.Back?UnitRim:PileRim;
             s.rim.localScale=shape;
             s.pad=Aura(dressing,p,1.144f*shape.x,1.724f*shape.z,Swatch.C(0x38559a,.4f),0);
             s.shadow=Aura(dressing,p+new Vector3(.025f,.03f,-.035f),W+.109f,D+.099f,Swatch.C(0x02030a,.97f),0);
@@ -183,17 +206,20 @@ namespace MemeDuel
                 s.stack[i].enabled=false;
             }
             slots.Add(s);
+            if(Stone)Settle(s);
             Light(s,false,false);
         }
-        public void Light(Station s,bool glowing,bool pointed)
+        // The light of a card with an effect to use differs from the one of a card that only moves.
+        public void Light(Station s,bool glowing,bool pointed,bool effect=false)
         {
             int faceSkin=s.zone==Zone.Unit&&s.index>=5?0:fieldSkin[s.side];
-            int mark=(glowing?2:0)+(pointed?1:0)+s.side*4+faceSkin*10;
+            int mark=(glowing?2:0)+(pointed?1:0)+s.side*4+(s.occupied?8:0)+faceSkin*16+(effect?1<<12:0);
             if(s.look==mark)return;
-            s.look=mark;s.glowing=glowing;s.pointed=pointed;
+            s.look=mark;s.glowing=glowing;s.pointed=pointed;s.effect=effect;
+            if(Stone){LightStone(s,glowing,pointed);return;}
             Color tone=s.zone==Zone.Unit && s.index>=5?Swatch.Sky:Swatch.Team(s.side);
             Color idle=Swatch.C(faceSkin switch{1=>0xe1bf7a,2=>0x8ee7d5,3=>0xd4b3fa,_=>0x8ca1cc});
-            Color led=pointed?Swatch.Sun:glowing?Swatch.Mint:Color.Lerp(idle,tone,.27f);
+            Color led=pointed?Swatch.Sun:glowing?effect?Swatch.EffectLight:Swatch.Mint:Color.Lerp(Swatch.Night,Color.Lerp(idle,tone,.27f),s.occupied?.85f:.63f);
             Beam(s.rim,led);
             var quiet=faceSkin switch{
                 1=>Swatch.C(0x1d1723,.50f),2=>Swatch.C(0x052539,.42f),3=>Swatch.C(0x1b1244,.44f),
@@ -223,6 +249,9 @@ namespace MemeDuel
         public void Dress(int skin,int mine,int rival,bool reduce,int otherSkin=-1)
         {
             if(otherSkin<0)otherSkin=skin;
+            // Across the network someone may play on a table this printed field does not have.
+            if(!Stone){skin=SafePrint(skin);otherSkin=SafePrint(otherSkin);}
+            else{skin=StoneArt.Shown(skin);otherSkin=StoneArt.Shown(otherSkin);}
             reduced=reduce;
             if(cove){
                 coveLight.SetFloat("_LanternNear",skin);
@@ -233,13 +262,14 @@ namespace MemeDuel
             }
             bool refresh=fieldSkin[0]!=skin||fieldSkin[1]!=otherSkin||shade==null;
             Decorate(skin,otherSkin);
+            if(Stone){LayTable(0,skin,ring,stand);LayTable(1,otherSkin,otherSkin,otherSkin);}
             SetField(0,skin,skin!=otherSkin);
             SetField(1,otherSkin,skin!=otherSkin);
             if(IsDuel){
                 refresh|=SeatMate(0,mine);
                 refresh|=SeatMate(1,rival);
             }
-            foreach(var s in slots)Light(s,s.glowing,s.pointed);
+            foreach(var s in slots)Light(s,s.glowing,s.pointed,s.effect);
             if(IsStudio)RefreshWardrobe();
             else if(refresh)BindPropShadow();
         }
@@ -267,42 +297,50 @@ namespace MemeDuel
         }
         void LookBase()
         {
-            MateLook(60);
-            Look(new Vector3(0,0,-.58f),21.15f,60,0,29.85f);
+            MateLook(Tilt);
+            if(Stone)Look(Vector3.back*.441f,23.9f,Tilt,0,Lens);
+            else Look(Vector3.back*.684f,23.703f,Tilt,0,Lens);
         }
 
         public void State(Board prompt)
         {
             ClearPreview();
+            // Boards of the scene itself come from Play. Any other is a jump, and nothing falls after a jump.
+            feeding&=prompt==goalView||prompt==previousView;
+            if(prompt!=ended)ended=null;
+            if(ended==null)Rebuild();
             ShowWear(prompt);
             foreach(var s in slots){
                 if(s.zone==Zone.Unit&&s.index>=5)
                     s.side=prompt.sides[1].units[s.index].id!=-2?1:0;
                 ShowZone(s,prompt.sides[s.side]);
             }
+            if(ended!=null){ClearLoser();if(!Finale)Collapse(EndLength);}
         }
         void ShowZone(Station s,Side p)
         {
             int j=s.index;
             int id=-2,count=0,layers=0;
-            s.concealed=s.guard=s.shown=false;
+            s.concealed=s.guard=false;
             switch(s.zone){
                 case Zone.Unit:
                     var u=p.units[j];id=u.id;s.guard=u.guard;s.concealed=u.hidden;count=u.overlay.Length;
                     layers=s.concealed?0:Math.Min(count,3);break;
                 case Zone.Back:
-                    var t=p.supports[j];id=t.id;s.concealed=t.hidden;s.shown=t.exposed;break;
+                    var t=p.supports[j];id=t.id;s.concealed=t.hidden;break;
                 case Zone.Ground:id=p.ground;break;
                 case Zone.Deck:count=p.deck;id=count>0?-1:-2;break;
                 case Zone.Grave:count=p.grave.Length;id=count>0?p.grave[count-1]:-2;break;
-                case Zone.Extra:count=p.extra.Length+p.high.Length;id=count==0?-2:p.high.Length>0?p.high[p.high.Length-1]:-1;break;
+                case Zone.Extra:count=p.extra.Length;id=count==0?-2:-1;break;
             }
             if(s.zone==Zone.Deck||s.zone==Zone.Extra||s.zone==Zone.Grave)
                 layers=Math.Min(6,Math.Max(0,count-1));
+            // Only the top card shows at the bottom of a pit. A deck is a block of its own.
+            if(Stone&&s.zone!=Zone.Unit)layers=0;
             s.id=id;s.count=count;s.occupied=id!=-2;
             s.shadow.enabled=s.face.enabled=s.occupied;
-            s.yaw=(s.side==1?180:0)+(s.guard?90:0);
-            s.lift=.066f+layers*.022f;
+            s.yaw=(s.side==1?180:0)+(s.guard?90:0)+Lean(s);
+            s.lift=!Stone||s.zone!=Zone.Grave&&s.zone!=Zone.Deck&&s.zone!=Zone.Extra?Rest+layers*.022f:s.zone==Zone.Grave?.04f-PitDepth:Thickness(s)+.004f;
             s.face.transform.localRotation=s.shadow.transform.localRotation=Quaternion.Euler(0,s.yaw,0);
             float size=CardSize(s);
             s.face.transform.localScale=new Vector3(W*size,1,D*size);
@@ -315,12 +353,16 @@ namespace MemeDuel
                 var overlay=s.zone==Zone.Unit;
                 renderer.transform.localScale=s.face.transform.localScale;
                 renderer.transform.localPosition=s.at+new Vector3(overlay?(s.guard?-.009f:-.041f)*(n+1):.006f*(n-2),
-                    .045f+n*.022f,overlay?(s.guard?.041f:.015f)*(n+1):-.009f*(n-2));
+                    .045f+Rest-.066f+n*.022f,overlay?(s.guard?.041f:.015f)*(n+1):-.009f*(n-2));
                 renderer.transform.localRotation=Quaternion.Euler(0,s.yaw+(overlay?(s.guard?.5f:1.8f)*(n+1):0),0);
                 Tint(renderer,Swatch.C(n%2==0?0x8391b5:0xd7e0eb),prints.Get(overlay?p.units[j].overlay[n]:-1));
             }
+            if(Stone&&s.occupied&&(s.zone==Zone.Deck||s.zone==Zone.Extra))StackBlock(s);
             Light(s,false,false);
             if(s.occupied)prints.TintFace(s.face,s.concealed?-1:id);
+            if(s.zone!=Zone.Grave||!Stone)return;
+            (mouths[s.side]??=new Mouth()).pile=p.grave;
+            if(Swallows(s.side))s.face.enabled=s.shadow.enabled=false;
         }
         public void Tick(float dt)
         {
@@ -340,13 +382,16 @@ namespace MemeDuel
                 }
                 cove.SetPropertyBlock(coveLight);
             }
-            foreach(var s in slots)if(s.occupied){
-                var target=s.at+Vector3.up*(s.lift+(s.pointed?.12f:0));
+            if(album>=0&&!ViewingItem)FillAlbum();
+            if(!badges[0,petKinds[0]])TakeBadge(0);else if(!badges[1,petKinds[1]])TakeBadge(1);
+            foreach(var s in slots)if(s.occupied&&!(s.zone==Zone.Grave&&Swallows(s.side))){
+                var target=s.at+Vector3.up*(s.lift+(s.pointed&&s!=destination?.12f:0));
                 s.face.transform.localPosition=Vector3.Lerp(s.face.transform.localPosition,target,reduced?1:1-Mathf.Exp(-dt*16));
                 prints.TintFace(s.face,s.concealed?-1:s.id);
             }
             for(int i=0;i<2;i++)platforms[i].Tick(dt,reduced);
             Motion(dt);
+            Swallow(dt);
             RollWear();
         }
     }

@@ -1,5 +1,7 @@
 # Phong Ấn và cơ hội gom đủ sáu mảnh
 
+> **Số đo của luật cũ.** Lõi và các chương trình đo trong bài đã xoá ở bước 30. Muốn chạy lại thì dùng commit `451d2438`.
+
 **Đối chiếu ngày 16/12** sau khi tạm rút bốn mã và cập nhật Tập sự nằm ở [bảng 34 đối thủ](DOI-CHIEU-BOT.md). Các con số dưới đây được giữ để so với bản cũ.
 
 **Bộ mẫu v2.1 · Luật v2 · Đo ngày 15/12/2026.** Gặp đủ 34 đối thủ ở mức Chiến thuật, Phong Ấn thắng nhờ gom đủ sáu mảnh trong **48,49%** tổng số ván, tăng từ **42,93%**. Tỉ lệ thắng bằng mọi cách tăng từ **48,12% lên 51,03%**. Mỗi phương án được kiểm trên cùng 34.816 ván.
@@ -8,11 +10,11 @@ Lần đo này diễn ra trước khi tạm rút bốn mã. Phong Ấn giữ ngu
 
 ## Cách giữ mảnh
 
-- **Tay bài.** [Lõi Rust](../../arena/core/src/resolve.rs) cộng các mã X1 đến X6 khác nhau trên tay và các quái Phong Ấn ngửa trên sân của cùng một người. Bạn có thể giữ cả sáu trên tay, hoặc giữ một mảnh trên tay và năm mảnh ngửa trên sân. Quái úp, lá dưới quái Xyz, trong mộ hoặc đã bị loại đều không tính.
+- **Tay bài.** Lõi Rust cộng các mã X1 đến X6 khác nhau trên tay và các quái Phong Ấn ngửa trên sân của cùng một người. Bạn có thể giữ cả sáu trên tay, hoặc giữ một mảnh trên tay và năm mảnh ngửa trên sân. Quái úp, lá dưới quái Xyz, trong mộ hoặc đã bị loại đều không tính.
 - **Thời điểm.** Máy kiểm sau lần rút đầu ván và sau mỗi lệnh khi chuỗi phản ứng đã giải quyết xong. Chỉ khi kết lượt với hơn sáu lá trên tay mới phải bỏ từng lá đến khi còn sáu. Nếu đã đủ mã sau khi rút, bạn có thể thắng ngay cả khi đang cầm tám lá.
 - **Tìm hay lấy lại.** Gọi ngửa một mảnh để tìm một mảnh khác trong bộ. Dùng Lương về để rút một lá và có thêm lượt gọi thường nếu chưa nhận lượt gọi thêm. Mảnh đã xuống mộ thì dùng Press F lấy về tay. Thức Tỉnh Đê đưa mảnh về sân ở thế thủ, bỏ qua hiệu ứng tìm bài nhưng vẫn tính mảnh ngửa.
 - **Phản ứng.** Nếu đối thủ đang có mảnh ngửa, trả mảnh đó về tay họ vẫn giữ nguyên số mã đang được tính. Phá quái hoặc lật úp nó sẽ giảm số mảnh đang tính. Hãy chừa cách xử lý khi họ gọi lại quái từ mộ.
-- **Kết quả.** Cạn bộ khi phải rút tiếp, hoặc LP về 0, có thể kết thúc ván trước lần kiểm đủ sáu mã. Giao diện xem lại cần dùng người thắng và lý do kết thúc. [Góc nhìn của đối thủ](../../arena/core/src/view.rs) vẫn ẩn tên lá trên tay, kể cả lúc thắng.
+- **Kết quả.** Cạn bộ khi phải rút tiếp, hoặc LP về 0, có thể kết thúc ván trước lần kiểm đủ sáu mã. Giao diện xem lại cần dùng người thắng và lý do kết thúc. Góc nhìn của đối thủ vẫn ẩn tên lá trên tay, kể cả lúc thắng.
 
 ## Vì sao đổi một lá
 
@@ -24,7 +26,7 @@ Fainting Goats có 1.000 thủ gốc, thấp hơn 200 so với Chằm Zn. Khi c�
 
 ## Đối chứng cùng tay bài
 
-[Chương trình Rust](../../arena/core/examples/seal_match.rs) dựng bản cũ bằng cách trả TG-03 về đúng vị trí trong bộ nhớ. Mỗi seed dùng cùng hai bộ, ghế và thứ tự xào ở cả hai phương án. Mỗi bên được đi trước một lần. Bot chỉ nhận góc nhìn của bên đang hành động. Số ván ở bảng dưới tính **cho từng phương án**. Mẫu số của cả hai tỉ lệ là tất cả các ván, kể cả hòa.
+Chương trình Rust dựng bản cũ bằng cách trả TG-03 về đúng vị trí trong bộ nhớ. Mỗi seed dùng cùng hai bộ, ghế và thứ tự xào ở cả hai phương án. Mỗi bên được đi trước một lần. Bot chỉ nhận góc nhìn của bên đang hành động. Số ván ở bảng dưới tính **cho từng phương án**. Mẫu số của cả hai tỉ lệ là tất cả các ván, kể cả hòa.
 
 | Lịch đo | Mức hai bên | Ghế Phong Ấn | Số ván | Thắng đủ sáu, TG-03 → N15 | Thắng chung, TG-03 → N15 |
 |---|---|---:|---:|---:|---:|
@@ -77,4 +79,4 @@ cargo run --locked --release -p meme-duel-core --example seal_match -- 192 73386
 cargo run --locked --release -p meme-duel-core --example seal_match -- 192 733869299 3 1 3 --novice-set
 ```
 
-Các [kiểm thử Rust](../../arena/core/src/tests.rs) bao gồm trường hợp thắng từ lần rút mở màn ở cả hai ghế, đủ sáu trước khi giảm tay, bẫy bị chặn hoặc kích hoạt thành công, cạn bộ ở lần rút thứ hai và Fainting Goats bị phá giúp thắng trong lượt đối thủ. Bản ghi vẫn dùng `RULESET = 2`. [Chương 8](GOI-Y-CHUONG.md) giữ seed 543 và đổi đoạn cuối để khớp lựa chọn của máy với bộ mẫu mới.
+Các kiểm thử Rust bao gồm trường hợp thắng từ lần rút mở màn ở cả hai ghế, đủ sáu trước khi giảm tay, bẫy bị chặn hoặc kích hoạt thành công, cạn bộ ở lần rút thứ hai và Fainting Goats bị phá giúp thắng trong lượt đối thủ. Bản ghi vẫn dùng `RULESET = 2`.

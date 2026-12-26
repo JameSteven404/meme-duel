@@ -9,12 +9,13 @@ namespace MemeDuel
         Overlay languageParent;
         void LanguageButton(Rect r)
         {
+            Place(r,"Ngôn ngữ");
             bool hot=Hot(r);
-            Border(r,hot?C(0x20375c):Card,hot?Ivory:Thin,9);
-            Text(R(r.x+12,r.y,51,r.height),DuelLanguage.Code.ToUpperInvariant(),12,Mint,Face.Bold,
+            Border(r,hot?C(0x2b3769):Card,hot?Ivory:Thin,4,2);
+            Text(R(r.x+12,r.y,51,r.height),DuelLanguage.Code.ToUpperInvariant(),14,Mint,Face.Bold,
                 TextAnchor.MiddleCenter,false,10,true);
             Box(R(r.x+68,r.y+11,1,r.height-22),Thin);
-            Text(R(r.x+79,r.y,r.width-105,r.height),DuelLanguage.Names[DuelLanguage.Current],15,Ivory,Face.Bold,
+            Text(R(r.x+79,r.y,r.width-105,r.height),DuelLanguage.Names[DuelLanguage.Current],16,Ivory,Face.Bold,
                 TextAnchor.MiddleLeft,false,11,true);
             Chevron(new Vector2(r.xMax-15,r.center.y),1,Mint,6);
             if(!Hit(r,"Ngôn ngữ"))return;
@@ -29,12 +30,12 @@ namespace MemeDuel
         }
         void Languages()
         {
-            Sheet(R(338,107,924,686),"NGÔN NGỮ");
+            Sheet(R(336,104,928,688),"NGÔN NGỮ");
             for(int i=0;i<DuelLanguage.Codes.Length;i++){
                 bool active=i==DuelLanguage.Current;
-                var box=R(379+431*(i%2),224+89*(i/2),411,72);
+                var box=R(384+424*(i%2),216+88*(i/2),408,72);
                 bool hot=Hot(box);
-                Border(box,active?C(0x123947):hot?C(0x20375c):Card,active?Mint:hot?Ivory:Thin,10,active?2:1);
+                Border(box,active?Band:hot?Lit:Card,active?Mint:hot?Ivory:Thin,10,active?2:1);
                 if(active)Box(R(box.x+2,box.y+18,4,36),Mint,2);
                 Text(R(box.x+22,box.y,295,72),DuelLanguage.Names[i],22,active?Mint:Ivory,Face.Bold,TextAnchor.MiddleLeft,false,15,true);
                 Text(R(box.x+316,box.y,74,72),DuelLanguage.Codes[i].ToUpperInvariant(),15,active?Mint:Pale,
@@ -49,7 +50,7 @@ namespace MemeDuel
                 LeaveLanguages();
                 return;
             }
-            if(Button(R(810,669,411,72),"Quay lại",null,true,19))LeaveLanguages();
+            if(Button(R(808,656,408,72),"Quay lại",null,true,19))LeaveLanguages();
         }
     }
 }

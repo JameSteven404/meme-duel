@@ -12,13 +12,13 @@ Invoca a Mèo “Hả?” para que traiga al campo a Mèo Xoay Vòng Vòng. Usa 
 
 Extrae todo el archivo ZIP para Windows y abre **MemeDuel.exe** en la carpeta extraída. En la parte superior del menú principal, selecciona **VI · Tiếng Việt** y luego **Español (Latinoamérica)**. El juego guarda tu elección.
 
-**¿Es tu primera partida?** En el menú principal de la versión para Windows, elige **CÓMO JUGAR**. Las [15 lecciones con 39 pasos prácticos](../../../docs/rust/HUONG-DAN-CHOI.md) se dividen en tres niveles llamados **Fundamentos**, **Combos** y **Avanzado**. Si te equivocas, puedes volver a intentarlo. Presiona `H` para mostrar u ocultar las pistas y `Esc` para volver a la lista de lecciones. El juego recuerda en qué paso te quedaste.
+**¿Es tu primera partida?** En el menú principal de la versión para Windows, elige **CÓMO JUGAR**. Las [15 lecciones con 50 pasos prácticos](../../../docs/rust/HUONG-DAN-CHOI.md) se dividen en tres niveles llamados **Fundamentos**, **Combos** y **Avanzado**. Si te equivocas, puedes volver a intentarlo. Presiona `H` para mostrar u ocultar las pistas y `Esc` para volver a la lista de lecciones. El juego recuerda en qué paso te quedaste.
 
-La rama `main` incluye **929 cartas jugables**, 35 mazos iniciales, [cuatro mazos adicionales con imágenes verificadas disponibles en el equipo](../../../docs/rust/BON-BO.md), tres niveles de dificultad de la IA y ocho episodios del modo historia. Cada carta de la colección tiene una repetición que muestra una jugada válida, incluso si todavía falta la imagen. El índice de consulta conserva los códigos de cuatro cartas retiradas, lo que suma 933 registros.
+La rama `main` incluye **881 cartas jugables**, 35 mazos iniciales, [cuatro mazos adicionales con imágenes verificadas disponibles en el equipo](../../../docs/rust/BON-BO.md), tres niveles de dificultad de la IA y ocho episodios del modo historia. En la colección, 841 de ellas tienen una repetición que muestra una jugada válida, incluso si todavía falta la imagen. El índice de consulta también conserva los nombres y las imágenes de 52 cartas que están fuera de juego, lo que suma 933 registros.
 
 En la versión de Windows, abre **Kho bài → Phóng to → Xem trên sân** (**Catálogo de cartas → Ampliar → Ver en el campo**) para ver una repetición. En **Kho bài → Gốc meme** (**Catálogo de cartas → Origen del meme**), busca el nombre original del meme para ver qué elementos lo vinculan con la carta. Elige **Đấu tự do → Học cách đánh** (**Duelo libre → Practicar con el deck**) para practicar las primeras jugadas con un mazo o **Chơi cốt truyện** (**Modo historia**) para seguir la historia. Presiona `H` para ver una sugerencia y `Enter` para confirmarla.
 
-En **Xem triệu hồi** (**Galería de invocaciones**) encontrarás 19 escenas de partidas reales. Las invocaciones muestran la carta o su ilustración en 2D.
+En **Xem triệu hồi** (**Galería de invocaciones**) encontrarás 14 escenas de partidas reales. Las invocaciones muestran la carta o su ilustración en 2D.
 
 En [Compañeros](../../../docs/rust/LINH-THU.md) puedes elegir entre ocho compañeros en 3D. Encontrarás a los primeros cuatro en **Originales** y a los otros cuatro en **Sets de campo**. Elige **Usar todo el set** o combina cualquier compañero con el campo que quieras. En cada mitad del campo en 3D, el tema elegido determina cuál de las cuatro bases aparece.
 
@@ -26,13 +26,13 @@ Juega contra la IA en tu equipo o usa [Đấu với bạn](../../../docs/rust/LA
 
 Abre **Doi-chieu-meme.html** en la carpeta del ejecutable de Windows para comparar una carta con las [fuentes del meme](../../../arena/data/meme-review.json). La página indica por separado si se verificó la identidad del meme y qué tan bien coincide la imagen. En el juego para Windows, usa **Xem triệu hồi → Clip X1 của bạn** (**Galería de invocaciones → Tu clip X1**) para [previsualizar tu propio MP4 de X1 y marcar el momento del impacto](../../../docs/rust/CLIP-X1.md) durante esa sesión. Abre **Gom-anh.html** para organizar las imágenes de reemplazo por número o preparar un solo ZIP. Ninguna de las dos páginas envía archivos a un servidor.
 
-Ejecuta `node scripts/arena/balance-book.mjs` y abre `arena/out/guide/Can-bang.html` para consultar la [comparación de los 35 mazos](../../../docs/rust/DOI-CHIEU-BOT.md). Puedes filtrar por rival, comparar los niveles de los bots o ver cómo cambia el porcentaje de victorias al reunir las seis piezas si reemplazas una sola carta. El visor funciona sin conexión. Tanto el visor como las notas están en vietnamita.
+Ejecuta `node scripts/arena/balance-book.mjs` y abre `arena/out/guide/Can-bang.html` para consultar la [comparación de los 35 mazos](../../../docs/rust/DOI-CHIEU-BOT.md). Puedes filtrar por rival, comparar los niveles de los bots o ver cómo cambia el porcentaje de victorias al reunir las cinco piezas si reemplazas una sola carta. El visor funciona sin conexión. Tanto el visor como las notas están en vietnamita.
 
-### Encuentra las seis piezas originales
+### Encuentra las cinco piezas
 
-Busca **Kẻ Nhảy Múa** o **Vũ Công Người Brazil** para ver las cartas X1–X6 con sus nombres actuales. Si buscas **Ricardo Milos**, también aparecerá la carta de Equipo US18. Para ganar con las seis piezas, reúne los seis códigos distintos de X1 a X6 entre las cartas que tienes en la mano y las que están boca arriba en tu campo. Abre **Xem triệu hồi → Xem Phá Phong Ấn** (**Galería de invocaciones** → Ver «Rompe el sello») para volver a ver el desenlace con las seis cartas originales.
+Busca **Kẻ Nhảy Múa** o **Vũ Công Người Brazil** para ver las cartas X1–X5 con sus nombres actuales. Si buscas **Ricardo Milos**, también aparecerá la carta de Equipo US18. Ganas en cuanto tienes en la mano, al mismo tiempo, los cinco códigos de X1 a X5. Las cartas en el campo no cuentan. Abre **Xem triệu hồi → Xem Phá Phong Ấn** (**Galería de invocaciones** → Ver «Rompe el sello») para volver a ver el desenlace con las cinco cartas.
 
-El filtro **Đã khớp** (Coincidencia verificada) incluye 701 cartas activas con el meme verificado y una imagen que coincide. Otras 133 todavía necesitan una imagen. La [guía para enviar imágenes numeradas](../../../docs/rust/NHAN-ANH.md) explica cómo reunir los archivos originales y las notas sobre sus fuentes en un solo ZIP.
+El filtro **Đã khớp** (Coincidencia verificada) incluye 657 cartas activas con el meme verificado y una imagen que coincide. Otras 130 todavía necesitan una imagen. La [guía para enviar imágenes numeradas](../../../docs/rust/NHAN-ANH.md) explica cómo reunir los archivos originales y las notas sobre sus fuentes en un solo ZIP.
 
 ## Haz una propuesta
 
@@ -44,7 +44,7 @@ Para estas pruebas basta con la versión estable de Rust y Cargo.
 
 ```sh
 cargo test --locked -p meme-duel-core
-cargo run --locked --release -p meme-duel-core --example album_lines -- --check
+cargo run --locked --release -p meme-duel-core --example samples -- --check
 ```
 
 ## Compila el juego para Windows
@@ -64,7 +64,7 @@ Si instalaste Unity en otra ubicación, usa `-Unity 'path-to-Unity.exe'`. La opc
 
 | Área | Por dónde empezar |
 |---|---|
-| Jugadas válidas, efectos, privacidad e IA | [Núcleo en Rust](../../../arena/core/src/) · [Efectos](../../../arena/core/src/skills.rs) · [Información visible para cada jugador](../../../arena/core/src/view.rs) · [IA](../../../docs/rust/BOT.md) |
+| Jugadas válidas, efectos, privacidad e IA | [Núcleo en Rust](../../../arena/core/src/) · [Efectos](../../../arena/data/effects.jsonl) · [Información visible para cada jugador](../../../arena/core/src/duel/view.rs) · [IA](../../../docs/rust/BOT.md) |
 | Datos de las cartas, diseño de mazos y equilibrio | [Asignaciones](../../../arena/data/rules.tsv) · [Mazos](../../../arena/data/presets.json) · [Estrategias](../../../arena/data/strategy.tsv) · [Mediciones de referencia](../../../docs/rust/CAN-BANG.md) |
 | Cliente del juego | [Unity](../../../unity/MemeDuel/Assets/Scripts/) · [Blender](../../../arena/blender/) · [Identidad visual](../../../arena/brand/) |
 | Rendimiento y LAN | [Mediciones](../../../docs/rust/HIEU-NANG-KHO.md) · [Herramientas](../../../docs/rust/REFRAME-TOI-UU.md) · [LAN](../../../docs/rust/LAN.md) · [Salas por Internet](../../../docs/rust/CHOI-VOI-BAN.md) |

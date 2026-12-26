@@ -14,7 +14,7 @@ Con [Meme Duel Studio](../../../studio/README.en.md) puoi modificare un modello 
 
 ### Verifica prima il meme originale
 
-Cerca sia il nome stampato sulle versioni precedenti della carta sia quello con cui il meme è noto a livello internazionale. Con **Kẻ Nhảy Múa** trovi le carte X1–X6. Con **Ricardo Milos** trovi anche US18. Se proponi un cambio di nome, conserva l'identificativo della carta, l'immagine e la compatibilità con i replay. Aggiungi il titolo originale agli [alias di ricerca](../../../arena/data/print-aliases.json). Prova la ricerca con e senza segni diacritici e con i singoli codici.
+Cerca sia il nome stampato sulle versioni precedenti della carta sia quello con cui il meme è noto a livello internazionale. Con **Kẻ Nhảy Múa** trovi le carte X1–X5. Con **Ricardo Milos** trovi anche US18. Se proponi un cambio di nome, conserva l'identificativo della carta, l'immagine e la compatibilità con i replay. Aggiungi il titolo originale agli [alias di ricerca](../../../arena/data/print-aliases.json). Prova la ricerca con e senza segni diacritici e con i singoli codici.
 
 Indica una fonte del meme originale e un esempio di riutilizzo da parte della comunità. Per i video, specifica il minuto e il secondo. Descrivi il particolare che rende riconoscibile il meme e che va preservato. Lascia vuoto lo spazio per l'illustrazione finché non hai il file giusto. Puoi raccogliere più originali con lo [strumento per l'invio delle immagini numerate](../../../docs/rust/NHAN-ANH.md). Sia l'esportazione locale dello ZIP sia le modifiche in Studio mantengono i file sul tuo computer.
 
@@ -43,9 +43,9 @@ Crea un ramo a partire dalla versione più recente di `main` e scegli `main` com
 
 | Area | Da dove cominciare |
 |---|---|
-| Effetti, tipi e costi | [Assegnazioni](../../../arena/data/rules.tsv), [abilità](../../../arena/core/src/skills.rs), [risoluzione](../../../arena/core/src/resolve.rs). Verifica le mosse consentite, quelle rifiutate e quelle giocate in risposta. |
+| Effetti, tipi e costi | [Assegnazioni](../../../arena/data/rules.tsv), [abilità](../../../arena/data/effects.jsonl), [risoluzione](../../../arena/core/src/duel/ops.rs). Verifica le mosse consentite, quelle rifiutate e quelle giocate in risposta. |
 | Mazzi predefiniti e bot | [Mazzi](../../../arena/data/presets.json), [strategia](../../../arena/data/strategy.tsv), [logica dei bot](../../../docs/rust/BOT.md). Riutilizza gli stessi avversari e gli stessi seed. Mantieni lo stesso ordine di gioco in ogni partita. |
-| Partite, salvataggi e rete | [Informazioni visibili a ciascun giocatore](../../../arena/core/src/view.rs), [modello della stanza](../../../arena/room/README.md). Mantieni le regole deterministiche. Ogni bot e ogni giocatore remoto può vedere soltanto la propria mano. |
+| Partite, salvataggi e rete | [Informazioni visibili a ciascun giocatore](../../../arena/core/src/duel/view.rs), [modello della stanza](../../../arena/room/README.md). Mantieni le regole deterministiche. Ogni bot e ogni giocatore remoto può vedere soltanto la propria mano. |
 | Presentazione | [Client](../../../unity/MemeDuel/Assets/Scripts/Client/), [illustrazioni 2D](../../../unity/MemeDuel/Assets/Scripts/Illustrations/). Prova il gioco in finestre piccole, con le animazioni ridotte e con l'audio disattivato. Rimuovi i dati personali dalle schermate. |
 | Web | [Sorgenti](../../../src/), [test](../../../tests/). Usa TypeScript in modalità rigorosa. Mantieni le regole di `src/engine/` indipendenti dal DOM, dalla rete e da `Math.random`. |
 
@@ -55,7 +55,7 @@ Esegui le verifiche pertinenti dalla radice del repository. Per lavorare sulle r
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 I controlli sui dati condivisi e sulla versione web richiedono Node.js 24 o successivo. Per i test sulle immagini servono anche `ffmpeg` e `ffprobe` nel PATH.

@@ -14,7 +14,7 @@ Une réplique, un contre-exemple à une règle ou une carte entièrement nouvell
 
 ### Vérifier d’abord le mème d’origine
 
-Recherchez l’ancien nom imprimé sur la carte ainsi que le nom courant du mème à l’international. **Kẻ Nhảy Múa** permet de retrouver X1–X6. Avec **Ricardo Milos**, les résultats incluent aussi US18. Si vous renommez une carte, conservez son identifiant et son image, et vérifiez que les anciennes parties peuvent toujours être rejouées. Ajoutez le titre d’origine aux [alias de recherche](../../../arena/data/print-aliases.json). Testez la recherche avec et sans accents, puis avec chaque code.
+Recherchez l’ancien nom imprimé sur la carte ainsi que le nom courant du mème à l’international. **Kẻ Nhảy Múa** permet de retrouver X1–X5. Avec **Ricardo Milos**, les résultats incluent aussi US18. Si vous renommez une carte, conservez son identifiant et son image, et vérifiez que les anciennes parties peuvent toujours être rejouées. Ajoutez le titre d’origine aux [alias de recherche](../../../arena/data/print-aliases.json). Testez la recherche avec et sans accents, puis avec chaque code.
 
 Joignez une source pour l’original et un exemple de reprise par la communauté. Pour une vidéo, indiquez le repère temporel. Précisez quel détail permet de reconnaître le mème et doit rester visible. Tant que vous n’avez pas le bon fichier, laissez l’emplacement de l’illustration vide. L’[outil de collecte par numéro](../../../docs/rust/NHAN-ANH.md) permet de regrouper plusieurs originaux. L’export du ZIP et les modifications effectuées dans Studio laissent les fichiers sur votre ordinateur.
 
@@ -43,9 +43,9 @@ Créez une branche à partir de la dernière version de `main` et choisissez `ma
 
 | Domaine | Par où commencer |
 |---|---|
-| Effets, types et coûts | [Attribution des effets](../../../arena/data/rules.tsv), [capacités](../../../arena/core/src/skills.rs), [résolution](../../../arena/core/src/resolve.rs). Testez les actions autorisées, celles qui doivent être refusées et les réponses possibles. |
+| Effets, types et coûts | [Attribution des effets](../../../arena/data/rules.tsv), [capacités](../../../arena/data/effects.jsonl), [résolution](../../../arena/core/src/duel/ops.rs). Testez les actions autorisées, celles qui doivent être refusées et les réponses possibles. |
 | Decks de départ et IA | [Decks](../../../arena/data/presets.json), [stratégies](../../../arena/data/strategy.tsv), [conception de l’IA](../../../docs/rust/BOT.md). Gardez les mêmes adversaires, les mêmes seeds et le même ordre de jeu pour les comparaisons. |
-| Parties, sauvegardes et réseau | [Vue propre à chaque joueur](../../../arena/core/src/view.rs), [modèle de salon](../../../arena/room/README.md). Les règles doivent rester déterministes. Chaque joueur à distance et chaque IA ne doivent avoir accès qu’à leur propre main. |
+| Parties, sauvegardes et réseau | [Vue propre à chaque joueur](../../../arena/core/src/duel/view.rs), [modèle de salon](../../../arena/room/README.md). Les règles doivent rester déterministes. Chaque joueur à distance et chaque IA ne doivent avoir accès qu’à leur propre main. |
 | Présentation | [Client](../../../unity/MemeDuel/Assets/Scripts/Client/), [illustrations 2D](../../../unity/MemeDuel/Assets/Scripts/Illustrations/). Testez le jeu dans une petite fenêtre, avec les animations réduites et avec le son coupé. Retirez les données personnelles des captures d’écran. |
 | Web | [Sources](../../../src/), [tests](../../../tests/). Utilisez TypeScript en mode strict. Les règles de `src/engine/` doivent rester indépendantes du DOM, du réseau et de `Math.random`. |
 
@@ -55,7 +55,7 @@ Lancez les vérifications pertinentes depuis la racine du dépôt. Pour travaill
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Les vérifications des données partagées et de la version web nécessitent Node.js 24 ou une version ultérieure. Pour les tests d’images, `ffmpeg` et `ffprobe` doivent également être accessibles via `PATH`.

@@ -20,7 +20,7 @@ namespace MemeDuel
     [Serializable] internal sealed class Entry
     {
         public PrintInfo original;
-        public string skill, family_name, kind, aim, style, route, theme, role, recipe, title, text;
+        public string family_name, kind, style, theme, role, title, text, words;
         public int atk, def, level, speed, scale;
         public bool extra, tuner;
         public string[] labels;
@@ -29,7 +29,7 @@ namespace MemeDuel
         // Keep the same three alternatives, including the neutral exception, as Card::related.
         public string Connection(Entry other)
         {
-            if(theme==other.theme)return "Chủ đề " + theme;
+            if(theme!="Trung lập"&&theme==other.theme)return "Chủ đề " + theme;
             if(original.family!="trung-lap"&&original.family==other.original.family)return "Hệ " + family_name;
             if(original.tags==null||other.original.tags==null)return null;
             for(int i=0;i<original.tags.Length;i++){
@@ -40,6 +40,9 @@ namespace MemeDuel
             return null;
         }
         public string Name => original.name;
+        // The printed name before the rename, for the album search. Decks and tapes store IDs, never names.
+        [NonSerialized] public string former;
+        public string Net => DuelLanguage.Exact("Tốc độ")+" "+(speed+2)+"G";
         public string Kind => kind=="monster" ? "Quái" : kind=="trap" ? "Bẫy" : "Phép";
     }
     [Serializable] internal sealed class Deck
@@ -55,7 +58,8 @@ namespace MemeDuel
         public int version;
         public Entry[] cards;
         public int Playable { get; private set; }
-        public Deck[] decks;
+        public Deck[] decks,ready;
+        public int[] prints;
         public Plan[] plans;
         public Curated[] curated;
         // Only free matches and LAN use the combined list. Story, deck editor and
@@ -63,6 +67,8 @@ namespace MemeDuel
         public int PlayCount=>decks.Length+curated.Length;
         public bool IsCurated(int index)=>index>=decks.Length&&index<PlayCount;
         public Deck PlayDeck(int index)=>IsCurated(index)?curated[index-decks.Length].deck:decks[index];
+        // Some decks hold other cards by the new rules.
+        Deck Ready(Deck old)=>Array.Find(ready,d=>d.id==old.id)??throw new InvalidOperationException("Thiếu bộ "+old.name+" cho luật mới.");
         public Plan PlayPlan(int index)=>IsCurated(index)?curated[index-decks.Length].plan:plans[index];
         public int PlayIndex(string id)
         {
@@ -80,8 +86,13 @@ namespace MemeDuel
         {
             ids=new Dictionary<string,int>(StringComparer.Ordinal);
             if(curated==null||curated.Length==0)throw new InvalidOperationException("Thiếu bộ chọn lọc. Hãy kiểm tra bản cài đặt.");
+            decks=Array.ConvertAll(decks,Ready);
+            foreach(var row in curated)row.deck=Ready(row.deck);
             Playable=0;
+            // A card without a rule yet is put away: its name and picture stay.
+            var ruled=new HashSet<int>(prints);
             for (int n=0;n<cards.Length;n++) {
+                cards[n].original.held|=!ruled.Contains(n);
                 if(!cards[n].original.held)Playable++;
                 ids[cards[n].original.id]=n;
                 ids[cards[n].original.code]=n;
@@ -94,18 +105,24 @@ namespace MemeDuel
     [Serializable] internal struct Move
     {
         public string verb;
-        public int from, to, side, a, b, via;
-        public bool guard, reserve;
-        public ulong material;
+        public bool guard;
     }
     [Serializable] internal sealed class Tape
     {
+        public const int Current=3;
         public int version, first;
         public ulong seed;
         public Deck[] decks;
-        public Move[] moves;
+        // The number of each answer, and a mark of the cards the match was played with.
+        public string data;
+        public bool decoy;
+        // Whoever had to answer after the last of them ran out of time.
+        public bool late;
+        public int[] picks;
+        // Below zero when there is nothing to play: no answers, or a file of the rules before these.
+        public int Length=>version==Current&&picks!=null?picks.Length:-1;
     }
-    [Serializable] internal sealed class Moment { public string key,label,tip; public string[] hints,codes,shown; public int step,level; public Tape tape; }
+    [Serializable] internal sealed class Moment { public string key,label,goal; public string[] codes,shown; public int step; public Tape tape; }
     [Serializable] internal sealed class Highlights { public Moment[] clips; }
     [Serializable] internal sealed class Episode
     {
@@ -117,34 +134,40 @@ namespace MemeDuel
     [Serializable] internal struct Offering { public int id,slot; }
     [Serializable] internal struct Cue
     {
-        public string kind,text,entry;
+        public string kind,text,entry,way;
         public Offering[] paid;
         public int side,slot,id,n,dest,target;
     }
-    [Serializable] internal struct StatMod { public int id,atk,def; }
+    // What acts on a monster or a player, in words. A negative id: an effect that has already resolved.
+    [Serializable] internal struct Mark { public int id; public string text,words; public string Told=>DuelLanguage.Sentence(text,words); }
     [Serializable] internal struct Fighter
     {
         public int id,atk,def;
-        public bool guard,hidden,used,spent,shield,muted,frozen,pierce;
-        public StatMod[] mods;
+        public bool guard,hidden,used,muted;
+        public Mark[] marks;
         public int[] overlay;
     }
-    [Serializable] internal struct Support { public int id,bound; public bool hidden,exposed; }
+    [Serializable] internal struct Support { public int id; public bool hidden; }
     [Serializable] internal sealed class Side
     {
         public int lp,deck,normal,ground;
-        public int[] hand,extra,grave,@out,high;
-        public bool locked;
+        public int[] hand,extra,grave,@out;
+        public Mark[] bans;
         public Fighter[] units;
         public Support[] supports;
     }
-    [Serializable] internal struct ChainLink { public int side,id,from,to,target; public string verb; }
+    [Serializable] internal struct ChainLink
+    {
+        public int side,id,from;
+        // The effect being used, in the words of its card.
+        public string verb,text,words;
+        public string Said=>string.IsNullOrEmpty(text)?"":DuelLanguage.Sentence(text,words);
+    }
     [Serializable] internal struct ResolvedLink { public ChainLink link; public string outcome; public int cause; }
     [Serializable] internal sealed class Board
     {
         public int rev,turn,active,actor,winner;
         public string phase,reason;
-        public bool pendulum;
         public Side[] sides;
         public ChainLink[] chain;
         public ResolvedLink[] resolution;
@@ -156,12 +179,17 @@ namespace MemeDuel
     {
         public Board state;
         public int hint;
-        public int[] source,via;
+        // Only a lesson: the step now asked for, and whether the hint is an answer the player need not see.
+        public int step;
+        public bool auto;
+        // Only a replay: how many of the events the player has already seen.
+        public int told;
+        [NonSerialized] public Position view;
     }
     [Serializable] internal class Failure { public string error; }
 #pragma warning restore CS0649
 
-    internal static class Engine
+    internal static partial class Engine
     {
         [DllImport("meme_duel_core", CallingConvention=CallingConvention.Cdecl)]
         static extern IntPtr md_request([In] byte[] request);
@@ -180,18 +208,23 @@ namespace MemeDuel
                 throw new InvalidOperationException(JsonUtility.FromJson<Failure>(response).error);
             return response;
         }
-        static Packet Run(string data) => JsonUtility.FromJson<Packet>(Send(data));
+        static Packet Run(string data) => Read(Send(data));
         internal static string LibraryJson()=>Send("{\"op\":\"library\"}");
         public static Library Load()
         {
             var db=JsonUtility.FromJson<Library>(LibraryJson());
-            db.Index();
+            db.Index();library=db;Pool();
+            foreach(var card in db.cards){
+                string name=SummonNames.Apply(0,card.Name,card.Name);
+                if(name!=card.Name){card.former=card.Name;card.original.name=name;}
+            }
             return db;
         }
-        public static void Validate(Deck deck) => Send("{\"op\":\"validate\",\"deck\":"+JsonUtility.ToJson(deck)+"}");
+        public static void Validate(Deck deck) =>
+            Send("{\"op\":\"validate\",\"rules\":3,\"deck\":"+JsonUtility.ToJson(deck)+"}");
         public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom)
         {
-            var payload="{\"op\":\"start\",\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
+            var payload="{\"op\":\"start\",\"rules\":3,\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
                 "\",\"seed\":"+seed+",\"first\":"+first;
             if(custom!=null)payload+=",\"custom\":"+JsonUtility.ToJson(custom);
             return Run(payload+"}");
@@ -199,8 +232,10 @@ namespace MemeDuel
         public static Packet Play(int rev,int index) => Run("{\"op\":\"play\",\"rev\":"+rev+",\"index\":"+index+"}");
         public static Packet Bot(int rev,int level) => Run("{\"op\":\"bot\",\"rev\":"+rev+",\"level\":"+level+"}");
         public static string Save() => Send("{\"op\":\"save\"}");
-        public static Packet Resume(Tape tape) => Run("{\"op\":\"resume\",\"tape\":"+JsonUtility.ToJson(tape)+"}");
-        public static Packet Review(Tape tape,int step) => Run("{\"op\":\"review\",\"step\":"+step+",\"tape\":"+JsonUtility.ToJson(tape)+"}");
+        public static Packet Resume(Tape tape) => Run("{\"op\":\"resume\",\"tape\":"+Wire(tape)+"}");
+        // `by` walks on from that step, or back, to the nearest one that changed the table.
+        public static Packet Review(Tape tape,int step,int by=0) =>
+            Run("{\"op\":\"review\",\"step\":"+step+",\"by\":"+by+",\"tape\":"+Wire(tape)+"}");
     }
 
     // Hand and catalogue textures are streamed on demand. Give visible 3D meshes a pin for
@@ -226,7 +261,7 @@ namespace MemeDuel
                 foreach(string code in index.expanded??Array.Empty<string>())expanded.Add(db.Id(code));
                 foreach(string code in index.light??Array.Empty<string>())light.Add(db.Id(code));
             }
-            ReadFrames();
+            ReadFrames();FindClips();
         }
         public bool LightBackground(int id)=>light.Contains(id);
         public bool Pending(int id)=>id>=0&&pending.Contains(id)&&!Customized(id);

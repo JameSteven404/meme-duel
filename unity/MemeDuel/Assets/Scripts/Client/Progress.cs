@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -19,57 +20,38 @@ namespace MemeDuel
             }
             player.music=float.IsFinite(player.music)?Mathf.Clamp01(player.music):.38f;
             player.effects=float.IsFinite(player.effects)?Mathf.Clamp01(player.effects):.68f;
-            var deck=player.custom;
-            // Unity writes null inline class fields as an empty instance. A stock deck
-            // must survive a cold restart without being treated as a corrupt custom one.
-            if(deck!=null){
-                if(string.IsNullOrEmpty(deck.id)&&string.IsNullOrEmpty(deck.name)&&
-                   (deck.main?.Length??0)==0&&(deck.extra?.Length??0)==0)player.custom=null;
-                else try{Engine.Validate(deck);}
-                    catch(Exception e){Journal.Protect("player");player.custom=null;Tell(e.Message);}
+            // JsonUtility materializes an inline null deck as an empty object.
+            // Normalize both halves before the editor or the lobby sees them.
+            Deck Validated(Deck deck)
+            {
+                if(deck==null||string.IsNullOrEmpty(deck.id)&&string.IsNullOrEmpty(deck.name)&&
+                   (deck.main?.Length??0)==0&&(deck.extra?.Length??0)==0)return null;
+                try{Engine.Validate(deck);return deck;}
+                catch(Exception e){Journal.Protect("player");Tell(e.Message);return null;}
             }
+            player.custom=Validated(player.custom);
+            player.parked=Validated(player.parked);
             return player;
         }
         bool profileDirty;
         string saveIssue;
-
-        // Draws used by the earlier desktop builds. Preserve an unfinished
-        // hand exactly as dealt. Lesson() only uses coaching text if the deck,
-        // seed and entire prefix still match the current recording.
-        static readonly HashSet<(int episode,ulong seed)> previousChapters=new HashSet<(int,ulong)>{
-            (0,981),(1,424),(2,742),(3,959),(4,1302),(5,422),(6,484),(7,543),
-            // Five guided replays replaced after reviewing the visible artwork.
-            (0,1105460390),(2,32743121),(3,155602),(4,14113629),(6,1830177)
-        };
-        static readonly HashSet<(string key,ulong seed)> previousDrills=new HashSet<(string,ulong)>{
-            ("ca-khia",3),("toang",135),("meo",105),("sinh-vien",11),("trieu-dinh",64),
-            ("mixi",54),("mixi",19705),("ckg",5),("ngot",41),("f1",4),("chiikawa",20),("sekai",147),
-            ("500bro",0),("one-piece",9),("vtuber",23),("bong-da",23),("cs",6),
-            ("khoi",58),("murica",20),("lol",45),("reels",17),
-            ("ca-khia",49091),("toang",13091),("doraemon",152),("f1",102),("chiikawa",822),("genshin",12),
-            ("brainrot",135),("sinh-vien",17255074),("sekai",556)
-        };
 
         // Validate the slot as well as the moves. A copied or stale practice file
         // must never cause the next autosave to use a different game mode.
         bool CompatibleSlot(string file,MatchFile m)
         {
             var t=m.tape;
-            if(t?.moves==null||t.decks?.Length!=2||t.decks[0]==null||t.decks[1]==null||
+            if(t==null||t.Length<0||t.decks?.Length!=2||t.decks[0]==null||t.decks[1]==null||
                 t.first!=m.first||m.level<0||m.level>3||!m.KnownCompanions||
                 m.answer<0||m.answer>2||m.episode< -1||m.episode>=season.episodes.Length)return false;
             if(m.episode>=0){
                 var ep=season.episodes[m.episode];
                 return file=="chapter"&&string.IsNullOrEmpty(m.practice)&&t.first==0&&ep.away==t.decks[1].id&&
-                    ((ulong)ep.seed==t.seed||previousChapters.Contains((m.episode,t.seed)))&&
                     (m.episode!=0||t.decks[0].id=="meo");
             }
             if(string.IsNullOrEmpty(m.practice))return file=="table";
             int index=db.Preset(m.practice);
-            var line=practice.clips[index];
-            return line.key==m.practice&&file==PracticeFile(index)&&t.first==0&&t.decks[0].id==m.practice&&
-                t.decks[1].id==line.tape.decks[1].id&&
-                (FindDrill(line,t.seed)!=null||previousDrills.Contains((line.key,t.seed)));
+            return db.decks[index].id==m.practice&&file==PracticeFile(index)&&t.first==0&&t.decks[0].id==m.practice;
         }
 
         MatchFile ReadMatch(string file,out Board final)
@@ -77,7 +59,7 @@ namespace MemeDuel
             Board state=null;
             var result=Journal.Read<MatchFile>(file,saved=>{
                 if(!CompatibleSlot(file,saved))return false;
-                state=Engine.Review(saved.tape,saved.tape.moves.Length).state;
+                state=Engine.Review(saved.tape,saved.tape.Length).state;
                 return true;
             });
             final=state;
@@ -110,12 +92,79 @@ namespace MemeDuel
             }catch(Exception){Tell("Chưa đọc được ván cốt truyện cũ. Tệp này sẽ được giữ riêng.");}
         }
 
+        // The profile as this window last loaded or saved it. Another window may
+        // have written since, so commit only what changed here.
+        Profile committed;
+        // Keep both players and the format together. A setup change must
+        // not replace a personal deck edited in a different window.
+        static readonly string[] deckChoice={"home","away","preferVerified","verifiedHome","verifiedAway"};
+        static readonly string[] privateDeck={"custom","parked"};
+        sealed class DeckConflict:Exception{}
+        static bool SameSlot(Profile a,Profile b)=>
+            JsonUtility.ToJson(a.custom)==JsonUtility.ToJson(b.custom)&&
+            JsonUtility.ToJson(a.parked)==JsonUtility.ToJson(b.parked);
+        static readonly string[] lessonPlace={"lastLesson","nextExercise"};
+        // skin counts within the kind of field that neon names.
+        static readonly string[] fieldChoice={"neon","skin","print"};
+        // Unity stores null strings, arrays and decks as empty ones. Compare like with like.
+        static Profile Copy(Profile p)=>JsonUtility.FromJson<Profile>(JsonUtility.ToJson(p));
+
+        Profile ProfileForDisk()
+        {
+            if(committed==null||Journal.NeedsRecovery("player"))return profile;
+            Profile disk;
+            try{disk=Journal.Read<Profile>("player");}catch(Exception){return profile;}
+            return disk==null?profile:MergeProfile(committed,Copy(profile),Copy(disk));
+        }
+
+        static Profile MergeProfile(Profile before,Profile mine,Profile disk)
+        {
+            // Neither window has permission to discard a different edit made
+            // after it opened the slot. Leave the draft open for Save a copy.
+            if(!SameSlot(before,mine)&&!SameSlot(before,disk)&&!SameSlot(mine,disk))throw new DeckConflict();
+            var fields=typeof(Profile).GetFields();
+            bool Changed(string name)
+            {
+                var field=typeof(Profile).GetField(name);
+                object a=field.GetValue(before),b=field.GetValue(mine);
+                return a is Deck?JsonUtility.ToJson(a)!=JsonUtility.ToJson(b):!Equals(a,b);
+            }
+            var set=new[]{deckChoice,privateDeck,lessonPlace,fieldChoice}.Where(names=>names.Any(Changed)).SelectMany(names=>names).ToArray();
+            foreach(var field in fields){
+                object a=field.GetValue(before),b=field.GetValue(mine),c=field.GetValue(disk);
+                switch(field.Name){
+                    case "completed":case "answered":case "choiceFlags":
+                        // One bit per chapter.
+                        field.SetValue(disk,(int)c&~((int)a&~(int)b)|(int)b&~(int)a);
+                        break;
+                    case "unlocked":
+                        if((int)b!=(int)a)field.SetValue(disk,(int)b<(int)a?b:Math.Max((int)b,(int)c));
+                        break;
+                    case "bookmarks":
+                        disk.bookmarks=MergeSteps((StudyMark[])a,(StudyMark[])b,(StudyMark[])c);
+                        break;
+                    case "learned":case "lessonsDone":
+                        string[] was=(string[])a,now=(string[])b;
+                        field.SetValue(disk,((string[])c).Except(was.Except(now)).Union(now.Except(was)).ToArray());
+                        break;
+                    default:
+                        if(set.Contains(field.Name)||Changed(field.Name))field.SetValue(disk,b);
+                        break;
+                }
+            }
+            return disk;
+        }
+
         bool SaveProfile()
         {
             profileDirty=true;
             try{
-                Journal.Store("player",profile);
+                using(Journal.Lock("player"))Journal.Store("player",ProfileForDisk());
+                committed=Copy(profile);
                 profileDirty=false;return true;
+            }catch(DeckConflict){
+                Tell("Bộ bài đã đổi ở cửa sổ khác. Hãy lưu bản sao rồi mở lại game.",7);
+                return false;
             }catch(Exception e){Tell("Không lưu được hồ sơ. "+e.Message);return false;}
         }
 
@@ -124,8 +173,8 @@ namespace MemeDuel
         Task moveSave;
         void CaptureMove()
         {
-            match.tape=JsonUtility.FromJson<Tape>(Engine.Save());
-            if(match.tape.moves.Length!=Board.rev||!CompatibleSlot(ActiveFile,match))
+            match.tape=Engine.Recorded();
+            if(match.tape.Length!=Board.rev||!CompatibleSlot(ActiveFile,match))
                 throw new InvalidDataException("Bản ghi chưa khớp với ván đang mở.");
         }
         void SaveFailed(Exception error)
@@ -150,6 +199,7 @@ namespace MemeDuel
         }
         void SaveMove()
         {
+            if(studying)return;
             if(Board.Over||profileDirty||Journal.NeedsRecovery(ActiveFile)){
                 SaveGame();
                 return;
@@ -164,7 +214,7 @@ namespace MemeDuel
         bool SaveGame()
         {
             FinishMoveSave();
-            if(page==Place.Guided||isReview||NetworkMatch||match==null||packet==null)return false;
+            if(isReview||NetworkMatch||studying||match==null||packet==null)return false;
             needsSave=true;
             try{
                 CaptureMove();
@@ -212,18 +262,18 @@ namespace MemeDuel
             // Respect the saved lists even if the player has since changed a preset
             // or deleted a local deck from the collection. A rematch gets a fresh draw.
             var last=match.tape;
-            var initial=new Tape{version=last.version,first=last.first,decks=last.decks,
+            int turn=shuffle?opener:last.first;
+            var initial=new Tape{version=last.version,first=turn,decks=last.decks,
                 seed=shuffle?(uint)(DateTime.UtcNow.Ticks^(DateTime.UtcNow.Ticks>>32)):last.seed,
-                moves=Array.Empty<Move>()};
+                data=last.data,decoy=last.decoy,picks=Array.Empty<int>()};
             try{
                 var first=Engine.Resume(initial);
                 match=new MatchFile{episode=match.episode,answer=match.answer,practice=match.practice,
-                    home=match.home,away=match.away,level=match.level,mine=match.mine,rival=match.rival,first=match.first,
+                    home=match.home,away=match.away,level=match.level,mine=match.mine,rival=match.rival,first=turn,
                     nearBoard=match.nearBoard,farBoard=match.farBoard};
                 OpenMatch(first,false);
                 SaveGame();
-                if(Training&&Lesson()!=null)Hint();
-                else if(episode==0&&profile.coach)Hint(true);
+                if(episode==0&&profile.coach)Hint();
                 BeginDeal();audioBus.Cue("start");
             }catch(Exception e){Tell("Chưa thể đấu lại. "+e.Message);}
         }

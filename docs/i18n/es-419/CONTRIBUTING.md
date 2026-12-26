@@ -14,7 +14,7 @@ Con [Meme Duel Studio](../../../studio/README.en.md) puedes modificar una planti
 
 ### Verifica primero el meme original
 
-Busca tanto el nombre que figuraba en las primeras versiones de la carta como el nombre más conocido del meme a nivel internacional. **Kẻ Nhảy Múa** encuentra las cartas X1–X6. **Ricardo Milos** también encuentra US18. Si propones un cambio de nombre, conserva el identificador, la imagen y la compatibilidad con las repeticiones. Agrega el título original a los [alias de búsqueda](../../../arena/data/print-aliases.json). Prueba las búsquedas con y sin signos diacríticos y por el código de cada carta.
+Busca tanto el nombre que figuraba en las primeras versiones de la carta como el nombre más conocido del meme a nivel internacional. **Kẻ Nhảy Múa** encuentra las cartas X1–X5. **Ricardo Milos** también encuentra US18. Si propones un cambio de nombre, conserva el identificador, la imagen y la compatibilidad con las repeticiones. Agrega el título original a los [alias de búsqueda](../../../arena/data/print-aliases.json). Prueba las búsquedas con y sin signos diacríticos y por el código de cada carta.
 
 Incluye una fuente del meme original y un ejemplo de cómo lo ha reutilizado la comunidad. Si es un video, indica el minuto y el segundo. Señala el detalle que permite reconocer el meme y que debe conservarse. Deja vacío el espacio de la ilustración hasta que esté disponible el archivo correcto. Puedes reunir varios originales con la [herramienta para enviar imágenes numeradas](../../../docs/rust/NHAN-ANH.md). Tanto al exportar el ZIP localmente como al editar en Studio, los archivos permanecen en tu computadora.
 
@@ -43,9 +43,9 @@ Crea una rama a partir de la última versión de `main` y elige `main` como rama
 
 | Área | Por dónde empezar |
 |---|---|
-| Efectos, tipos y costos | [Asignaciones](../../../arena/data/rules.tsv), [habilidades](../../../arena/core/src/skills.rs), [resolución](../../../arena/core/src/resolve.rs). Prueba las jugadas válidas, las rechazadas y las respuestas. |
+| Efectos, tipos y costos | [Asignaciones](../../../arena/data/rules.tsv), [habilidades](../../../arena/data/effects.jsonl), [resolución](../../../arena/core/src/duel/ops.rs). Prueba las jugadas válidas, las rechazadas y las respuestas. |
 | Mazos prediseñados y bots | [Mazos](../../../arena/data/presets.json), [estrategia](../../../arena/data/strategy.tsv), [diseño de los bots](../../../docs/rust/BOT.md). Usa los mismos rivales y las mismas semillas. Respeta quién empieza en cada partida. |
-| Partidas, guardado y red | [Información visible para cada jugador](../../../arena/core/src/view.rs), [modelo de sala](../../../arena/room/README.md). Mantén el comportamiento determinista de las reglas. Cada bot y cada jugador remoto solo puede ver su propia mano. |
+| Partidas, guardado y red | [Información visible para cada jugador](../../../arena/core/src/duel/view.rs), [modelo de sala](../../../arena/room/README.md). Mantén el comportamiento determinista de las reglas. Cada bot y cada jugador remoto solo puede ver su propia mano. |
 | Presentación | [Cliente](../../../unity/MemeDuel/Assets/Scripts/Client/), [ilustraciones en 2D](../../../unity/MemeDuel/Assets/Scripts/Illustrations/). Prueba con ventanas pequeñas, movimiento reducido y sonido desactivado. Elimina los datos personales de las capturas de pantalla. |
 | Web | [Código fuente](../../../src/), [pruebas](../../../tests/). Usa TypeScript en modo estricto. Mantén las reglas de `src/engine/` independientes del DOM, de la red y de `Math.random`. |
 
@@ -55,7 +55,7 @@ Ejecuta las pruebas que correspondan desde la raíz del repositorio. Para trabaj
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Las pruebas de los datos compartidos y de la versión web requieren Node.js 24 o posterior. Las pruebas de imágenes también necesitan que `ffmpeg` y `ffprobe` estén en PATH.

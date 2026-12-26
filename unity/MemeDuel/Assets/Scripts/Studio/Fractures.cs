@@ -27,7 +27,7 @@ namespace MemeDuel
         void CutSurface()
         {
             if(wounds)return;
-            wounds=ImpactGeometry.Wounds();
+            wounds=ImpactGeometry.Wounds(Stone?(System.Predicate<Vector3>)Spared:null);
             var enamel=Paint("Fracture","enamel",Rose);
             for(int side=0;side<2;side++){
                 var s=scars[side]=Bind(Node("Wear "+side,dressing,new Vector3(0,.007f,0)),wounds,enamel);
@@ -54,7 +54,8 @@ namespace MemeDuel
             s.enabled=life<8000;
             if(!s.enabled)return;
             float sign=side==0?-1:1;
-            float lost=Wear(side);
+            // Dark cracks are far stronger on pale stone: let them cover less of it.
+            float lost=Wear(side)*(Stone?.25f:1);
             fractureBlock.Clear();
             fractureBlock.SetColor(Energy,C(0xff5226));
             fractureBlock.SetVector(Placement,new Vector4(0,0,sign,sign));

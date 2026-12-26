@@ -41,13 +41,13 @@ Mỗi nửa có một công trình góc, hai vật nhỏ, hai món gắn bệ v�
 | 2 · Vịnh san hô | Mặt sân xanh ngọc có vệt sáng nước, rạn san hô nổi ở mép. | Guồng nước quay, rương báu hé nắp, cua vẫy càng và ngọc trai nảy lên. |
 | 3 · Trạm quỹ đạo | Bản đồ sao tím, trạm nổi bên rìa và hành tinh có vành. | Hai vòng cổng sao xoay ngược chiều nhau. Tên lửa rời bệ rồi hạ xuống, đĩa bay nghiêng và ăng-ten xoay. |
 
-Trong **Linh thú → Xem thử sân**, hàng trên chọn **Sân đối thủ** để xem thử, hàng dưới chọn **Sân của bạn**. Bấm **Dùng sân này** để lưu hàng dưới. [Hồ sơ](../../unity/MemeDuel/Assets/Scripts/Client/PlayerSettings.cs), [bàn đấu](../../unity/MemeDuel/Assets/Scripts/Client/DuelClient.cs), [kết nối Unity](../../unity/MemeDuel/Assets/Scripts/Network/LanMatch.cs) và [kiểm tra dữ liệu phòng Rust](../../arena/lan/src/protocol.rs) dùng các mã 0–3. Cả hai máy cần bản hỗ trợ bốn sân nếu một người chọn mã 2 hoặc 3.
+Trong **Linh thú → Xem thử sân**, hàng trên chọn **Sân đối thủ** để xem thử, thẻ **Sân in** ở cột phải chọn sân của bạn và lưu ngay. [Hồ sơ](../../unity/MemeDuel/Assets/Scripts/Client/PlayerSettings.cs), [bàn đấu](../../unity/MemeDuel/Assets/Scripts/Client/DuelClient.cs), [kết nối Unity](../../unity/MemeDuel/Assets/Scripts/Network/LanMatch.cs) và [kiểm tra dữ liệu phòng Rust](../../arena/lan/src/protocol.rs) dùng các mã 0–3. Cả hai máy cần bản hỗ trợ bốn sân nếu một người chọn mã 2 hoặc 3.
 
 ## Kiểm tra từ góc mái người chơi đã chỉ ra
 
 1. Chọn **Phố đèn lồng** ở hàng trên để đặt mái hiên đúng góc trên trái. Bấm vào mái rồi bấm **Xem gần**. Kéo ngang để nhìn cột, phía sau và phần mái chìa ra trên đèn. Nhấn **Phát lại** hoặc phím cách khi đang nhìn ngang. Có thể thử cả 12 món hiện diện bằng hai phím mũi tên.
 2. Về lại màn chọn sân và chọn **Góc thấp**. Kiểm tra bóng của mái và vị trí tương đối giữa các vật ở xa và gần. Có thể kéo xoay cả bàn. **Home** đặt lại góc máy.
-3. Trong trận, bấm ngay vào vật hoặc chọn **Góc toàn sân** ở góc dưới trái để thu bảng phụ. **Trở về sân** hiện lại các bảng. Đang kéo lá, chọn mục tiêu, xem lại hoặc đáp trả thì thao tác với bài được ưu tiên.
+3. Trong trận, bấm ngay vào vật hoặc chọn **Tạm dừng → Góc toàn sân** để thu bảng phụ. **Trở về sân** hiện lại các bảng. Đang kéo lá, chọn mục tiêu, xem lại hoặc đáp trả thì thao tác với bài được ưu tiên.
 
 [FieldScenery](../../unity/MemeDuel/Assets/Scripts/Studio/FieldScenery.cs) đặt từng vật và ghép dãy nhà. [FieldInput](../../unity/MemeDuel/Assets/Scripts/Client/FieldInput.cs) xác nhận lần nhấn và thả trên cùng một món, cùng đoạn viền. [PropMotion](../../unity/MemeDuel/Assets/Scripts/Studio/PropMotion.cs) điều khiển từng khớp. [Hướng dẫn Blender](BLENDER-SAN-DAU.md) chỉ cách sửa và kiểm tra 24 mô hình.
 

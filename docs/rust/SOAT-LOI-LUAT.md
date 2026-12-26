@@ -1,0 +1,45 @@
+# Soát lõi luật, 25/12/2026
+
+Hướng của chủ dự án: luật theo Master Duel. Master Duel theo bản luật OCG của Konami, nên thứ tự nguồn là:
+trả lời chính thức của Konami, rồi ocgcore khi Konami chưa trả lời. Đã sửa 24 lỗi lõi chơi khác Konami,
+phép thử ở `defects.rs` và `rules.rs` trong `arena/core/src/duel/tests/`. T009 và T142 giữ theo Konami.
+
+## Còn lại
+
+- Phép trang bị bị vô hiệu hiệu ứng thì ở lại sân hay xuống Mộ (NEG-3): chưa thấy câu trả lời của Konami, lõi đang cho xuống Mộ.
+- "Làm A, đồng thời rút N" (nối bằng `also`) khi bộ bài không đủ: hai nguồn nói ngược nhau (WIN-6, TRG-23), lõi đang cho kích hoạt.
+- Chưa lá thật nào dùng: hai bước gây sát thương hoặc rút cùng lúc cho hai bên thì bên đứng trước thua thay vì hoà (WIN-2, WIN-7);
+  "A và rút N" khi bộ bài vừa hụt (WIN-6, TRG-22); lá có lượt kích hoạt bị vô hiệu vẫn tính là rời sân (NEG-2);
+  "xuống Mộ vì làm nguyên liệu" sau lượt gọi bị vô hiệu (NEG-9).
+
+## Phép thử soát còn đỏ, chưa lá thật nào đụng tới (dò cả 885 lá)
+
+- Rút: phí lấy từ bộ bài chưa được tính trước; bộ bài đối thủ thiếu lại chặn kích hoạt (WIN-6).
+  Lá rút kèm điều kiện đã đúng sẵn thì 81 lá có, nhưng cả 81 nối bằng `also`, nên chờ chung câu hỏi `also` ở trên.
+- Hai quái mượn hết hạn cùng lúc khi sân đầy thì một con xuống Mộ (CTRL-2): chưa lá nào mượn quái.
+- "Đã chiến đấu" vẫn tính khi chưa tính sát thương (DMG-13): chưa lá nào dùng sự kiện đó.
+- Nguyên liệu rời sân làm lệnh cấm gọi bật lên mà lõi vẫn cho gọi (SUM-13): chưa lá nào cấm bằng hiệu ứng duy trì.
+- Nguyên liệu úp tính cấp đã đổi (SUM-23): chưa lá nào đổi cấp bằng hiệu ứng duy trì.
+- Các phép còn lại đòi thứ bộ kiểm lá đã từ chối, hoặc mong đợi sai (BAT-20, DMG-16: quái chết cùng lúc thì không được kích).
+
+## Lõi luật Master Duel trên GitHub, tra ngày 25/12/2026
+
+- Lõi thật của Master Duel là `duel.dll` của Konami, không công khai. [YgoMaster](https://github.com/pixeltris/YgoMaster) chỉ gọi lại tệp đó từ bản game đã cài.
+- [MDPro3](https://github.com/SethPDA/MDPro3) chỉ mượn hình của Master Duel, luật vẫn là lõi YGOPro.
+- [ygopro-core-rust](https://github.com/tsoj/ygopro-core-rust): ocgcore viết lại bằng Rust, đủ 13.541 lá. Giấy phép AGPL-3.0, trùng giấy phép của kho này. Nó cho cùng kết quả với ocgcore đang dùng để đối chiếu, nên thay lõi không làm luật giống Master Duel hơn, mà phải viết lại 885 lá.
+
+## Soát tiếp ngày 26/12/2026
+
+- Đã soát mã lõi cả 18 nhóm luật. Phép thử soát cũ chạy lại trên lõi mới: 542 đạt, 47 đỏ, mọi ca đỏ đều thuộc các mục ở trên hoặc phép thử đã cũ.
+- Sửa: trang bị mất quái và quái mượn không còn ô để về là bị phá theo luật, không phải bởi hiệu ứng (ST-11, CTRL-2, [DB 6134](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=6134&request_locale=ja), [DB 20771](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=20771&request_locale=ja)).
+- Sửa: "gấp đôi công gốc" đọc công gốc đang có, không đọc số in trên lá (ATK-9, [DB 22612](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22612&request_locale=ja)). Chưa lá nào gặp cảnh này.
+- Đã đọc câu trả lời của Konami cho WIN, FET, TRG, OPT, MOVE, TOK, CNT, CTRL, POS, FLIP, SUM, ZONE, REV, ST, ATK, INFO, và các trang sách luật được dẫn. Ngoài hai lỗi đã sửa ở trên, không thấy chỗ nào lõi chơi khác.
+- Sách luật trang 51 in thiếu: quái về bộ bài phụ thì hiệu ứng "khi lá này rời sân" của chính nó cũng không kích hoạt. [Konami đính chính năm 2021](https://www.yugioh-card.com/en/play/2021_rules_update/), lõi theo bản đính chính (MOVE-6).
+- Trình kiểm lá nay từ chối: cho đánh nhiều lần bằng hiệu ứng kích hoạt (RES-4), gắn nguyên liệu từ bộ bài, hai lần gây sát thương cùng lúc (WIN-2), rút bài nối bằng `and` (WIN-5), quái Xyz không ghi cấp nguyên liệu (SUM-50). Chưa lá nào dùng các kiểu này.
+- Chưa có cơ chế nên chưa có gì để thử: bỏ qua End Phase (TURN-14), phép thường ở lại sân (ST-14), bẫy hoá quái (ST-17), quái nằm ở ô phép (ST-18), trục xuất úp (INFO-8), hiệu ứng tự gọi Synchro hay Link (MOVE-12).
+- Nguyên liệu Fusion xuống Mộ chưa tính là "bởi hiệu ứng" (SUM-25): chưa lá nào chờ sự kiện đó.
+
+## Chưa soát
+
+- Năm câu trả lời của Konami về bẫy duy trì lật lên rồi dùng hiệu ứng ngay (ST-16: DB 15435, 14557, 15752, 22345, 8401) chưa tải được để đọc.
+- Các luật đánh dấu [C] dựa vào bài của cộng đồng, không phải Konami: chưa đối chiếu lại với bài gốc.

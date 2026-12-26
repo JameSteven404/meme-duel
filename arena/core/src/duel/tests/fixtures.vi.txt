@@ -1,0 +1,208 @@
+V3	
+V4	
+V4B	
+V6	
+V8	
+W4	
+Z4	
+T2	
+IF4	Nếu lá này được gọi thường hoặc gọi đặc biệt: bạn có thể rút 1 lá.
+WHEN4	Khi lá này được gọi thường hoặc gọi đặc biệt: bạn có thể rút 1 lá.
+MUST4	Nếu lá này được gọi thường hoặc gọi đặc biệt: hồi 300 LP.
+GYIF	Nếu lá này bị đưa xuống mộ: bạn có thể rút 1 lá.
+GYWHEN	Khi lá này bị đưa xuống mộ: bạn có thể rút 1 lá.
+GYMUST	Nếu lá này bị đưa xuống mộ: hồi 200 LP.
+IGN	Mỗi lượt 1 lần: hồi 500 LP.
+HARD	Hồi 500 LP. Chỉ dùng hiệu ứng này của "HARD" 1 lần mỗi lượt.
+VEIL	(Nhanh, từ tay) Trong lượt của đối thủ, trong pha Chính: đưa lá này xuống mộ; chọn 1 quái ngửa của đối thủ; mục tiêu đó bị vô hiệu hiệu ứng tới cuối lượt này.
+ASH	(Nhanh, từ tay) Khi một người chơi kích hoạt hiệu ứng có rút bài hoặc thêm lá từ bộ bài lên tay: bỏ lá này; vô hiệu hiệu ứng đó. Chỉ dùng hiệu ứng này của "ASH" 1 lần mỗi lượt.
+HANDWATCH	(Từ tay) Khi một quái được gọi thường: bạn có thể gọi đặc biệt lá này.
+GUARD	(Nhanh) Mỗi lượt 1 lần, khi một người chơi kích hoạt lá hoặc hiệu ứng: vô hiệu kích hoạt đó, nếu làm được thì phá lá đó.
+FLIPKILL	LẬT: chọn 1 quái trên sân; phá mục tiêu đó.
+PIERCE	Xuyên thủ.
+FLOAT	Nếu lá này bị phá trong giao tranh: bạn có thể gọi đặc biệt 1 quái cấp 4 từ bộ bài.
+HANDSS	Nếu bạn không có quái và đối thủ có quái: bạn có thể gọi đặc biệt lá này từ tay.
+BOSS	Không gọi thường hay úp được. Lần đầu phải gọi đặc biệt từ tay bằng cách loại bỏ 1 quái trong mộ của bạn.
+FUS6	1 "V3" + 1 "V4"
+RIT6	
+SYN6	1 quái Tuner + 1 quái không phải Tuner trở lên
+XYZ4	2 quái cấp 4 / Mỗi lượt 1 lần: tháo 1 nguyên liệu của lá này; rút 1 lá.
+LINK1	1 quái
+LINK2	2 quái
+LINK3	2 tới 3 quái
+LINK2E	2 quái có hiệu ứng
+DRAW2	Rút 2 lá.
+WIPE	Phá mọi quái trên sân.
+BURN	Gây 1000 sát thương.
+BOTHBURN	Cả hai chịu 1000 sát thương.
+SEARCHDRAW	Thêm 1 quái cấp 4 từ bộ bài lên tay, rồi rút 1 lá.
+SUMMDRAW	Gọi đặc biệt 1 quái cấp 4 từ tay, rồi rút 1 lá.
+REVIVE	Chọn 1 quái trong mộ của bất kỳ ai; gọi đặc biệt mục tiêu đó.
+TAKE	Chọn 1 quái của đối thủ; chiếm quyền điều khiển mục tiêu đó tới pha Kết thúc.
+FUSE	Gọi Dung hợp 1 quái, dùng nguyên liệu trên tay hoặc trên sân.
+RITE	Gọi Nghi lễ 1 "RIT6" trên tay, hiến tế quái trên tay hoặc trên sân có tổng cấp bằng hoặc hơn cấp của nó.
+TOKEN	
+TOKENS	Gọi đặc biệt 2 token "TOKEN".
+SHOT	Chọn 1 lá phép, bẫy khác trên sân; phá mục tiêu đó.
+UP	Chọn 1 quái ngửa trên sân; mục tiêu đó được +1000 công tới cuối lượt này.
+DOWN	Chọn 1 quái ngửa trên sân; mục tiêu đó mất 800 công tới cuối lượt này.
+CHALICE	Chọn 1 quái ngửa trên sân; mục tiêu đó được +400 công và bị vô hiệu hiệu ứng tới cuối lượt này.
+BOOK	Chọn 1 quái ngửa trên sân; úp mục tiêu đó xuống.
+BLINK	Chọn 1 quái trên sân; loại bỏ mục tiêu đó, rồi đưa lá đó trở lại sân.
+EQ	Chỉ trang bị cho quái ngửa trên sân. Quái được trang bị được +700 công.
+DOUBLE	Chỉ trang bị cho quái ngửa trên sân. Quái được trang bị có công gấp 2 lần công gốc.
+FIELD	Mọi quái trên sân được +300 công.
+HALF	Mọi quái của đối thủ bị giảm nửa công.
+ENTRY	Hồi 1000 LP. Mọi quái của bạn được +200 công.
+TD1	Rút 1 lá.
+LIM	Hồi 400 LP. Mỗi lượt chỉ kích hoạt 1 lá "LIM".
+TRAPHOLE	Khi một quái có công 1000 trở lên của đối thủ được gọi thường hoặc gọi lật: chọn quái đó; phá mục tiêu đó.
+TORRENT	Khi một quái được gọi: phá mọi quái trên sân.
+MIRROR	Khi một quái của đối thủ tuyên bố tấn công: phá mọi quái ở thế công của đối thủ.
+STOPATK	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó.
+CALL	Chọn 1 quái trong mộ của bạn; gọi đặc biệt mục tiêu đó ở thế công.
+DRAIN	Trả 1000 LP để kích hoạt lá này. Mọi quái ngửa trên sân bị vô hiệu hiệu ứng.
+NOPE	Khi một người chơi kích hoạt lá hoặc hiệu ứng: vô hiệu kích hoạt đó, nếu làm được thì phá lá đó.
+SOLEMN	Khi một người chơi sắp gọi quái: trả nửa LP; vô hiệu lượt gọi đó, nếu làm được thì phá quái đó.
+XCOUNT	Nếu một quái bị phá từ sân: đặt 1 dấu Dấu lên lá này.
+XBATH	Loại bỏ mọi lá trong mộ của cả hai.
+XMUTE	Khi một người chơi kích hoạt bẫy: vô hiệu hiệu ứng đó.
+XBOUNCE	Chọn 1 quái của bạn; trả mục tiêu đó lên tay.
+XAFTER	Nếu lá này giao tranh, sau khi tính sát thương: rút 1 lá.
+XSTART	Nếu lá này giao tranh, lúc đòn đánh bắt đầu: bạn có thể chọn 1 quái của đối thủ; phá mục tiêu đó.
+XDOWN	Úp mọi quái trên sân xuống.
+XTWICE	Chọn 1 quái ngửa trên sân; mục tiêu đó có công gấp 2 lần công gốc tới cuối lượt này.
+XHALVE	Chọn 1 quái ngửa trên sân; mục tiêu đó bị giảm nửa công tới cuối lượt này.
+XLOADED	1 quái Tuner + 1 quái không phải Tuner trở lên / Mỗi lượt chỉ gọi đặc biệt 1 lá "T065".
+XLOOP	Nếu lá này được gọi: loại bỏ lá này. (Từ khu loại) Nếu lá này bị loại bỏ: gọi đặc biệt lá này ở thế công.
+XENDMAY	Trong pha Kết thúc: bạn có thể rút 1 lá.
+XENDMUST	Trong pha Kết thúc: hồi 300 LP.
+XPAY	Nếu lá này được gọi thường không hiến tế: bạn có thể bỏ 1 lá trên tay; hồi 500 LP.
+XTRIB	Hiến tế lá này; rút 2 lá.
+XMINE	Nếu một quái của bạn bị phá: bạn có thể rút 1 lá.
+XREV	Nếu lá này bị đối thủ phá: bạn có thể rút 1 lá.
+XWIN1	(Từ tay) Nếu bạn có "T150B" trên tay: bạn thắng.
+XWIN2	
+XHIDE	Không bị chọn để đánh.
+XDIRECT	Đánh trực tiếp được.
+XSPIN	Chọn 1 quái ngửa trên sân; đổi thế của mục tiêu đó.
+XWARD	(Nhanh) Mỗi lượt 1 lần, khi đối thủ sắp gọi quái: vô hiệu lượt gọi đó.
+XRISE	Chọn 1 quái úp trên sân; chuyển mục tiêu đó sang thế công ngửa.
+XLEFT	Nếu lá này rời sân: bạn có thể rút 1 lá.
+XSEE	Nếu một quái rời sân: hồi 300 LP.
+XTUCK	Chọn 1 quái trên sân; xáo mục tiêu đó vào bộ bài.
+XEACH	Mỗi người bỏ 1 lá trên tay.
+XGRAB	Chiếm quyền điều khiển 1 quái ngửa của đối thủ tới pha Kết thúc.
+Plain	
+Draw	Nếu lá này được gọi: bạn có thể rút 1 lá.
+Recruit	Nếu lá này được gọi: bạn có thể thêm 1 quái T cấp 4 trở xuống từ bộ bài lên tay, trừ "Recruit".
+Scout	Nếu lá này được gọi: bạn có thể thêm 1 lá phép, bẫy từ bộ bài lên tay.
+Backup	Nếu lá này được gọi: bạn có thể chọn 1 quái khác trong mộ của bạn; thêm mục tiêu đó lên tay.
+Cache	Nếu lá này được gọi: bạn có thể chọn 1 lá phép, bẫy trong mộ của bạn; thêm mục tiêu đó lên tay.
+Signal	Nếu lá này được gọi: bạn có thể gọi thường thêm 1 lần trong lượt này. Chỉ dùng hiệu ứng này của "Signal" 1 lần mỗi lượt.
+Rally	Mọi quái ngửa khác của bạn được +300 công.
+Squad	Được +300 công với mỗi quái ngửa khác của bạn.
+Viral	Nếu lá này phá một quái trong giao tranh: bạn có thể khiến lá này được +500 công.
+Guard	Buộc đối thủ phải đánh nó trước.
+Ward	Nếu lá này được gọi: bạn có thể khiến lá này thoát lần bị phá kế tiếp.
+Ghost	Không bị đối thủ chọn làm mục tiêu.
+Leech	Nếu đối thủ chịu sát thương trong giao tranh do lá này: bạn có thể hồi 600 LP.
+Last	Nếu lá này bị phá: bạn có thể gây 700 sát thương.
+Legacy	Nếu lá này bị phá: bạn có thể rút 1 lá.
+Repost	Nếu lá này bị phá: bạn có thể thêm lá này lên tay. Chỉ dùng hiệu ứng này của "Repost" 1 lần mỗi ván.
+Chill	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; mục tiêu đó không tấn công được tới hết lượt kế tiếp của đối thủ.
+Burn	Nếu lá này được gọi: bạn có thể gây 500 sát thương.
+Heal	Nếu lá này được gọi: bạn có thể hồi 900 LP.
+Thorns	Nếu lá này bị chọn để đánh: bạn có thể gây 400 sát thương.
+Double	Đánh được 2 lần mỗi lượt.
+Comeback	Nếu bạn ít LP hơn đối thủ: lá này được +700 công.
+Triple	Nếu lá này tuyên bố tấn công: bạn có thể tung đồng xu, ngửa thì lá này được +500 công tới hết đòn đánh này, sấp thì không có gì.
+Highroll	Nếu lá này được gọi: bạn có thể tung đồng xu, ngửa thì rút 1 lá, sấp thì lá này được +600 công.
+Mute	Nếu lá này được gọi: bạn có thể khiến đối thủ không được kích hoạt lá bẫy trên sân tới cuối lượt này.
+Reveal	Nếu lá này được gọi: bạn có thể lật cho cả hai xem mọi lá phép, bẫy úp của đối thủ trên sân, đồng thời rút 1 lá.
+Pop	Nếu lá này được gọi: bạn có thể chọn 1 lá phép, bẫy của đối thủ trên sân; phá mục tiêu đó.
+Copy	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; lá này có công bằng công của mục tiêu đó.
+Pivot	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; đổi thế của mục tiêu đó.
+Focus	Trong pha Chờ của bạn: lá này được +250 công.
+Swarm	Nếu lá này được gọi: bạn có thể gọi đặc biệt 1 quái T có công 1200 trở xuống từ bộ bài, trừ "Swarm". Chỉ dùng hiệu ứng này của "Swarm" 1 lần mỗi lượt.
+Drain	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; mục tiêu đó mất 500 công.
+Pierce	Xuyên thủ.
+Solo	Nếu bạn không có quái khác: lá này được +500 công.
+Pact	Nếu bạn có quái T ngửa khác: lá này được +500 công và được +500 thủ.
+Phoenix	Nếu lá này được gọi: bạn có thể chọn 1 quái có công 1400 trở xuống trong mộ của bạn; gọi đặc biệt mục tiêu đó ở thế thủ.
+Trade	Nếu lá này bị phá: bạn có thể chọn 1 quái ngửa có công 1800 trở xuống của đối thủ; phá mục tiêu đó.
+Trend	Được +200 công với mỗi lá trên tay.
+Swerve	Nếu lá này được gọi: bạn có thể chọn 1 quái ngửa của đối thủ; trả mục tiêu đó lên tay.
+Boast	Nếu lá này được gọi: bạn có thể chịu 400 sát thương và lá này được +800 công.
+Archive	(Từ tay) Nếu bạn có "Draw" trên tay hoặc trên sân và có "Burn" trên tay hoặc trên sân và có "Heal" trên tay hoặc trên sân và có "Last" trên tay hoặc trên sân và có "Legacy" trên tay hoặc trên sân: bạn thắng.
+Rite	Gọi Nghi lễ 1 quái T trên tay, hiến tế quái trên tay hoặc trên sân có tổng cấp bằng hoặc hơn cấp của nó.
+Merge	Gọi Dung hợp 1 quái, dùng nguyên liệu trên tay hoặc trên sân.
+Eclipse	Chọn 1 quái ngửa của đối thủ; úp mục tiêu đó xuống.
+Exile	Trả 800 LP; chọn 1 quái ngửa của đối thủ; loại bỏ mục tiêu đó.
+Boost	Chọn 1 quái ngửa của bạn; mục tiêu đó được +900 công tới cuối lượt này.
+Charge	Chọn 1 quái ngửa của bạn; mục tiêu đó được +450 công và được +450 thủ.
+Team	Mọi quái ngửa của bạn được +400 công tới cuối lượt này.
+Shell	Chọn 1 quái ngửa của bạn; mục tiêu đó thoát lần bị phá kế tiếp.
+HealUp	Hồi 1400 LP.
+Ping	Gây 700 sát thương.
+Payback	Nếu bạn ít LP hơn đối thủ: gây 1000 sát thương.
+Filter	Bỏ 1 lá khác trên tay; rút 2 lá.
+Gather	Thêm 1 quái T cấp 4 trở xuống từ bộ bài lên tay.
+Collect	Thêm 1 lá phép, bẫy từ bộ bài lên tay, trừ "Collect".
+Recover	Chọn 1 quái trong mộ của bạn; thêm mục tiêu đó lên tay.
+Replay	Chọn 1 lá phép, bẫy khác trong mộ của bạn; thêm mục tiêu đó lên tay.
+Raise	Chọn 1 quái có công 1700 trở xuống trong mộ của bạn; gọi đặc biệt mục tiêu đó ở thế thủ.
+Return	Chọn 1 quái ngửa của đối thủ; trả mục tiêu đó lên tay.
+Erase	Chọn 1 quái ngửa có công 2000 trở xuống của đối thủ; phá mục tiêu đó.
+Crash	Chọn 1 quái ngửa của bạn và 1 quái ngửa của đối thủ; phá mục tiêu đó, nếu làm được thì phá mục tiêu thứ hai.
+Block	Chọn 1 quái ngửa của đối thủ; mục tiêu đó mất 500 công và bị vô hiệu hiệu ứng tới cuối lượt này.
+Jam	Chọn 1 quái ngửa của đối thủ; chuyển mục tiêu đó sang thế thủ ngửa, đồng thời mục tiêu đó không tấn công được tới hết lượt kế tiếp của đối thủ.
+Swap	Chọn 1 quái ngửa trên sân; mục tiêu đó bị đổi công với thủ và đổi thế của mục tiêu đó.
+Clean	Chọn 1 lá phép, bẫy của đối thủ trên sân; phá mục tiêu đó, nếu làm được thì rút 1 lá.
+Quiet	Đối thủ không được kích hoạt lá bẫy trên sân tới cuối lượt này, đồng thời rút 1 lá.
+RevealAll	Lật cho cả hai xem mọi lá phép, bẫy úp của đối thủ trên sân, đồng thời rút 1 lá.
+Reload	Rút 1 lá, đồng thời được gọi thường thêm 1 lần trong lượt này. Mỗi lượt chỉ kích hoạt 1 lá "Reload".
+Gamble	Tung đồng xu, ngửa thì rút 2 lá, sấp thì rút 1 lá, đồng thời bạn chịu 300 sát thương.
+Revenge	Trả 600 LP; chọn 1 quái ngửa của bạn; mục tiêu đó được +1200 công và xuyên thủ tới cuối lượt này.
+Weak	Chọn 1 quái ngửa của đối thủ; mục tiêu đó mất 700 công và mất 700 thủ.
+DrainLife	Gây 450 sát thương và hồi 450 LP.
+Wind	Chọn 1 quái ngửa của bạn; trả mục tiêu đó lên tay, nếu làm được thì rút 1 lá.
+Fresh	Xáo mọi lá trên tay vào bộ bài, rồi rút 1 lá với mỗi lá đó, đồng thời rút 1 lá.
+Hype	Rút 1 lá, đồng thời mọi quái T ngửa của bạn được +350 công tới cuối lượt này.
+Intercept	Khi đối thủ sắp gọi đặc biệt quái: vô hiệu lượt gọi đó.
+Nope	Khi đối thủ kích hoạt phép: vô hiệu kích hoạt đó, nếu làm được thì rút 1 lá.
+Deny	Khi đối thủ sắp gọi quái: trả 600 LP; vô hiệu lượt gọi đó.
+Parry	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì rút 1 lá.
+Reflect	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì gây sát thương bằng nửa công của quái đó.
+Snare	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì chuyển quái đó sang thế thủ ngửa, đồng thời quái đó không tấn công được tới hết lượt kế tiếp của đối thủ.
+Kick	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì trả quái đó lên tay.
+Ambush	Khi một quái có công 2100 trở xuống của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì phá quái đó.
+Rescue	Khi một quái của đối thủ tuyên bố tấn công: chọn 1 quái có công 1700 trở xuống trong mộ của bạn; chặn đòn đánh đó, nếu làm được thì gọi đặc biệt mục tiêu đó ở thế thủ.
+Counter	Khi đối thủ kích hoạt phép hoặc bẫy: vô hiệu kích hoạt đó.
+Surprise	Khi một quái của đối thủ được gọi thường hoặc gọi đặc biệt: gây 600 sát thương, đồng thời rút 1 lá. Hoặc khi đối thủ kích hoạt phép: gây 600 sát thương, đồng thời rút 1 lá.
+Clap	Khi một quái của đối thủ được gọi thường hoặc gọi đặc biệt: hồi 700 LP, đồng thời rút 1 lá. Hoặc khi đối thủ kích hoạt phép: hồi 700 LP, đồng thời rút 1 lá. Hoặc khi một quái của đối thủ tuyên bố tấn công: hồi 700 LP, đồng thời rút 1 lá.
+Silence	Khi đối thủ sắp gọi quái: trả 800 LP; vô hiệu lượt gọi đó. Hoặc khi đối thủ kích hoạt lá hoặc hiệu ứng: trả 800 LP; vô hiệu kích hoạt đó. Hoặc khi một quái của đối thủ tuyên bố tấn công: trả 800 LP; chặn đòn đánh đó.
+Shrink	Khi một quái của đối thủ được gọi thường hoặc gọi đặc biệt: chuyển quái đó sang thế thủ ngửa, đồng thời quái đó mất 500 công và bị vô hiệu hiệu ứng tới cuối lượt này.
+Troll	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì kết thúc giao tranh.
+rBase	
+rRelay	Mỗi lượt chỉ gọi đặc biệt 1 lá "rRelay". Nếu bạn có quái T ngửa, trừ "rRelay": bạn có thể gọi đặc biệt lá này từ tay.
+rChase	Mỗi lượt chỉ gọi đặc biệt 1 lá "rChase". Nếu bạn không có quái và đối thủ có quái: bạn có thể gọi đặc biệt lá này từ tay.
+rReturnee	Mỗi lượt chỉ gọi đặc biệt 1 lá "rReturnee". Bạn có thể gọi đặc biệt lá này từ tay bằng cách loại bỏ 1 quái T trong mộ của bạn.
+rPair	Nếu lá này được gọi thường hoặc gọi lật: bạn có thể gọi đặc biệt 1 quái T cấp 4 trở xuống từ tay, trừ "rPair".
+rMemo	Nếu lá này được dùng làm nguyên liệu hoặc vật hiến tế: bạn có thể rút 1 lá. Chỉ dùng hiệu ứng này của "rMemo" 1 lần mỗi lượt.
+rBoostHost	Nếu lá này trên sân được dùng làm nguyên liệu để gọi đặc biệt: bạn có thể khiến quái vừa gọi được +300 công.
+rCover	Nếu bạn có lá phép, bẫy trên sân: lá này được +500 thủ.
+rCross	Nếu bạn có quái T ngửa khác, trừ "rCross": lá này được +500 công và được +500 thủ.
+rKin	Nếu bạn có quái T ngửa khác: lá này được +300 công.
+rHeritage	Nếu lá này bị phá: bạn có thể thêm 1 quái T cấp 4 trở xuống từ bộ bài lên tay, trừ "rHeritage". Chỉ dùng hiệu ứng này của "rHeritage" 1 lần mỗi lượt.
+rRival	Nếu số quái của đối thủ nhiều hơn số quái của bạn: lá này được +500 công.
+rFinish	Nếu đối thủ còn 3000 LP trở xuống: lá này được +400 công.
+rSalvage	Nếu lá này phá một quái trong giao tranh: bạn có thể chọn 1 lá phép, bẫy T trong mộ của bạn; thêm mục tiêu đó lên tay. Chỉ dùng hiệu ứng này của "rSalvage" 1 lần mỗi lượt.
+rLeader	Mọi quái T ngửa khác của bạn được +300 công.
+rBackbeat	Được +250 công với mỗi lá phép, bẫy của bạn trên sân.
+rCrowd	Nếu lá này được gọi và bạn có quái T ngửa khác: bạn có thể khiến mọi quái T ngửa khác của bạn được +300 công tới cuối lượt này.
+rSip	Nếu lá này được gọi và bạn có quái T ngửa khác: bạn có thể hồi 500 LP.
+rSting	Nếu lá này được gọi và bạn có quái T ngửa khác: bạn có thể gây 300 sát thương.
+rPassOn	Nếu lá này được gọi và bạn có quái T ngửa khác: bạn có thể chọn 1 quái T cấp 3 trở xuống trong mộ của bạn; thêm mục tiêu đó lên tay.
+rCrossDraw	Nếu lá này được gọi và bạn có quái T ngửa khác, trừ "rCrossDraw": bạn có thể rút 1 lá. Chỉ dùng hiệu ứng này của "rCrossDraw" 1 lần mỗi lượt.
+rHand	Hồi 500 LP. Hoặc (từ tay) nếu bạn không có quái: hồi 500 LP.

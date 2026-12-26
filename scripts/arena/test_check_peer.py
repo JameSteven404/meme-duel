@@ -1,6 +1,5 @@
 """Offline tests. No sockets, Windows APIs, processes or room credentials required."""
 import copy
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -13,16 +12,15 @@ from check_peer import ProbeError, address, compare, main, redact, windows_host
 
 
 def records(seat=0):
-    first = dict(kind="step", seat=seat, rev=0, resumed=False, hash="1" * 24, unity="A" * 64)
-    second = dict(first, rev=1, hash="2" * 24, unity="B" * 64)
-    trace = hashlib.blake2s((first["hash"] + second["hash"]).encode()).hexdigest()
+    first = dict(kind="step", seat=seat, serial=0, resumed=False, asked=seat == 0, position="A" * 64)
+    second = dict(first, serial=1, asked=seat == 1, position="B" * 64)
     return [
         dict(kind="hosting", port=12233, invite="private"),
         dict(first, extra="private"),
         dict(kind="reconnecting"),
         dict(first, resumed=True),
         second,
-        dict(kind="complete", seat=seat, winner=0, trace=trace, moves=1, reconnects=1),
+        dict(kind="complete", seat=seat, winner=0, moves=1, reconnects=1),
     ]
 
 
@@ -78,9 +76,9 @@ class PeerTests(unittest.TestCase):
         self.assertEqual(summary(records()), summary(rows))
 
     def test_reject_partial_and_inconsistent_matches(self):
-        for i, field, bad in [(1, "seat", 1), (1, "rev", 1), (3, "unity", "C" * 64),
-                              (3, "resumed", False), (4, "rev", 3), (4, "hash", "b" * 24),
-                              (5, "reconnects", 0), (5, "moves", 2), (5, "winner", -2)]:
+        for i, field, bad in [(1, "seat", 1), (1, "serial", 1), (3, "position", "C" * 64),
+                              (3, "resumed", False), (4, "serial", 3), (4, "position", "b" * 24),
+                              (4, "asked", 1), (5, "reconnects", 0), (5, "winner", -2)]:
             with self.subTest(i=i, field=field):
                 rows = records()
                 rows[i][field] = bad
@@ -93,14 +91,26 @@ class PeerTests(unittest.TestCase):
         left = summary(records())
         right = summary(records(1), 1)
         changed = copy.deepcopy(right)
-        changed["steps"][1] = "2" * 24 + " " + "F" * 64
-        with self.assertRaisesRegex(ProbeError, "revision 1"):
+        changed["steps"][1] = "F" * 64 + " 1"
+        with self.assertRaisesRegex(ProbeError, "packet 1"):
             compare(left, changed, 1)
         for bad in (left, dict(right, winner=1), dict(right, reconnects=0)):
             with self.assertRaises(ProbeError):
                 compare(left, bad, 0)
         with self.assertRaises(ProbeError):
             compare(left, right, 2)
+
+    def test_a_seat_may_hear_more_than_the_other_but_never_in_another_order(self):
+        left, right = summary(records()), summary(records(1), 1)
+        halfway = copy.deepcopy(left)
+        halfway["steps"].insert(1, "C" * 64 + " 0")
+        with redirect_stdout(io.StringIO()) as out:
+            compare(halfway, right, 1)
+        self.assertIn("PASS 2 shared", out.getvalue())
+        swapped = copy.deepcopy(left)
+        swapped["steps"] = ["B" * 64 + " 1", "A" * 64 + " 1", "B" * 64 + " 0"]
+        with self.assertRaisesRegex(ProbeError, "packet 1"):
+            compare(swapped, right, 1)
 
     @patch("check_peer.subprocess.run")
     def test_mirrored_and_nat_choose_different_bind_addresses(self, run):

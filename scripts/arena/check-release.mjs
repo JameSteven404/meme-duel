@@ -2,11 +2,12 @@
 // imports it, then compare all bytes that will be visible to the player.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdirSync,readFileSync,lstatSync,readdirSync,realpathSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,lstatSync,readdirSync,realpathSync,rmSync,writeFileSync} from 'node:fs';
 import {join,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {checkBuildPaths} from './build-paths.mjs';
 import {subjectBytes} from './foil/pack.mjs';
+import {convert,original} from './motion.mjs';
 
 const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
 const assets=join(root,'unity/MemeDuel/Assets');
@@ -16,7 +17,8 @@ const data=(name)=>read(join(root,'arena/data',name+'.json'));
 const hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 const [step,pkg,...extra]=process.argv.slice(2);
 const onlineBeta=step==='player' && extra[0]==='--online-beta';
-if(onlineBeta)extra.shift();
+const vcRuntime=onlineBeta || (step==='player' && extra[0]==='--vc-runtime');
+if(vcRuntime)extra.shift();
 assert(!extra.length && ['stage','player'].includes(step) && /^Release-[a-f0-9]{32}$/.test(pkg),'Tên bản dựng không hợp lệ.');
 const releases=join(out,'Releases');
 const build=join(releases,pkg);
@@ -63,16 +65,43 @@ if(step==='stage'){
     // must not be replaced with the corresponding raw originals.
     if(originals[code])names.set('Source/'+code+'.webp',null);
   }
+  // The clips stay out of git. One that is recorded must be there, a GIF meme without a record rocks its print.
+  // A trial clip has no permission yet, so it must not be there.
+  const clips=Object.entries(data('motion')).filter(([,clip])=>!clip.trial);
+  for(const [code] of clips)names.set('Motion/'+code+'.mjpg',null);
+  // Both free and LAN duels load the same three tracked coin textures.
+  // Pin each file before Unity runs and reject any extra entry in Toss.
+  for(const image of ['face0','face1','spin'])names.set('Toss/'+image+'.png',null);
+  // The five tables with their stands and pits, arena/blender/field.
+  for(const [i,field] of ['meme','sandstone','slate','jade','cement'].entries()){
+    for(const end of ['.rel','-near.jpg','-far.jpg'])names.set('Field/'+field+end,null);
+    for(const kind of ['table','stand','ring'])names.set('Field/photo-'+kind+i+'.jpg',null);
+    for(const seat of ['near','far']){
+      names.set('Field/stand'+i+'-'+seat+'.piece',null);
+      names.set('Field/ring'+i+'-'+seat+'.piece',null);
+      // The mouth of the cat, from shut to open.
+      if(i===0)for(let k=0;k<4;k++)names.set('Field/ring0-'+seat+'-'+k+'.piece',null);
+    }
+  }
+  for(const [name,digest] of Object.entries(read(join(root,'arena/assets/sounds.json'))))names.set('Sound/'+name,digest);
   const paths=collect(join(assets,'StreamingAssets'),true);
+  const more=[...paths.keys()].filter(name=>!names.has(name));
+  assert(!more.length,'Tệp thừa trong StreamingAssets '+more.join(', '));
   const media={};
   for(const [name,path] of paths) {
-    assert(names.has(name),'Tệp thừa trong StreamingAssets '+name);
     const digest=hash(path);
-    if(names.get(name))assert.equal(digest,names.get(name),'JPEG đã thay đổi '+name);
+    if(names.get(name))assert.equal(digest,names.get(name),'Tệp đã thay đổi '+name);
     media[name]=digest;
     names.delete(name);
   }
-  assert.equal(names.size,0,'Thiếu tệp '+[...names.keys()].slice(0,5).join(', '));
+  assert.equal(names.size,0,'Thiếu tệp '+[...names.keys()].slice(0,5).join(', ')+([...names.keys()].some(name=>name.startsWith('Motion/'))?'. Đặt clip gốc vào arena/local/motion rồi chạy node scripts/arena/motion.mjs':''));
+  // An older clip can still lie under a code whose record is new, so make each one again from its original.
+  const again=join(build,'clip.mjpg');
+  for(const [code,clip] of clips){
+    convert(original(join(root,'arena/local/motion'),code),again,clip);
+    assert.equal(hash(again),media['Motion/'+code+'.mjpg'],'Clip '+code+' khác tệp gốc. Chạy lại node scripts/arena/motion.mjs');
+    rmSync(again);
+  }
   assert(subjectBytes.equals(readFileSync(join(assets,'Resources/GameArt/subjects.bytes'))),'Mặt nạ chưa khớp với ảnh công khai.');
   // A movie put in Resources would be packed into sharedassets by Unity.
   for(const name of collect(join(assets,'Resources'),true).keys()){
@@ -87,8 +116,8 @@ if(step==='stage'){
     'MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll','MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll',
     'Bo-bai.html','Choi-ngay.html','Can-bo-sung-anh.csv','Can-bo-sung-anh.html','Danh-sach-anh.csv',
     'Doi-chieu-meme.html','Gom-anh.html','Nguon-anh.html','Phong-ban.html','Thu-muc-anh.zip',
-    'LUAT.md','CHOI-NGAY.md','GOI-Y-CHUONG.md',
-    ...['Apache-2.0.txt','barlowcondensed-OFL.txt','bevietnampro-OFL.txt','CJK-OFL.txt','GFDL-1.2.txt','LICENSE.txt'].map(f=>'Licenses/'+f),
+    'LUAT.md','CHOI-NGAY.md',
+    ...['AM-THANH.txt','Apache-2.0.txt','barlowcondensed-OFL.txt','bevietnampro-OFL.txt','CJK-OFL.txt','GFDL-1.2.txt','LICENSE.txt'].map(f=>'Licenses/'+f),
     ...['BarlowCondensed-BlackItalic.ttf','barlowcondensed-OFL.txt','BeVietnamPro-ExtraBold.ttf',
       'BeVietnamPro-Medium.ttf','bevietnampro-OFL.txt','mark.png','meme-duel.svg'].map(f=>'cards/'+f),
     ...['clip','core','image','lan'].map(k=>'MemeDuel_Data/Plugins/x86_64/meme_duel_'+k+'.dll'),
@@ -97,8 +126,9 @@ if(step==='stage'){
     ...['app.info','boot.config','globalgamemanagers','level0','RuntimeInitializeOnLoads.json','ScriptingAssemblies.json',
         'globalgamemanagers.assets','resources.assets','sharedassets0.assets'].map(k=>'MemeDuel_Data/'+k)
   ]);
+  if(vcRuntime) required.add('vcruntime140.dll');
   if(onlineBeta) {
-    for(const f of ['vcruntime140.dll','iroh-tunnel.exe','INTERNET-BETA.md','PLAYTEST.html']) required.add(f);
+    for(const f of ['iroh-tunnel.exe','INTERNET-BETA.md','PLAYTEST.html']) required.add(f);
   }
   const runtime=[
     /^MemeDuel_Data\/Managed\/[A-Za-z0-9_.-]+\.dll$/,

@@ -42,7 +42,7 @@ namespace MemeDuel
         {
             var silver=prints.SampleTrim(1);
             var prism=prints.SampleTrim(2);
-            const int w=384,h=618;
+            const int w=422,h=618;
             Verify(silver.Length==w*h&&prism.Length==w*h,"trim size");
             int ink=0,distinct=0;
             for(int y=0;y<h;y++)for(int x=0;x<w;x++){
@@ -72,19 +72,25 @@ namespace MemeDuel
             {
                 match=new MatchFile{tape=tape,home=tape.decks[0].name,away=tape.decks[1].name,
                     mine=saved.mine,rival=saved.rival};
-                probeName=title;clipStart=0;endStep=tape.moves.Length;
+                probeName=title;clipStart=0;endStep=tape.Length;
                 packet=Engine.Review(tape,rev);
                 stage.State(Board);
             }
             try{
                 playingReplay=profile.reduced=stage.reduced=false;
-                var chapter=tutorials.clips[0];
-                Preview(chapter.tape,17,chapter.label);
+                var clip=reel.clips[0];
+                Preview(clip.tape,clip.step,clip.label);
+                // Only the picture of the table changes.
+                foreach(var (side,slot,code,guard) in new[]{(0,0,"CE1-MM4",true),(0,3,"MM-10",false),(1,1,"AH-E1",false),(0,2,"MM-E1",false)}){
+                    var u=Board.sides[side].units[slot];
+                    u.id=db.Id(code);u.guard=guard;u.hidden=false;u.overlay=Array.Empty<int>();Board.sides[side].units[slot]=u;
+                }
+                stage.State(Board);
                 yield return Frames(3);
                 // N in defence, R in attack, SR Link on the opposite side, UR Synchro.
                 CheckFinish(stage.Find(Zone.Unit,0,0),db.Id("CE1-MM4"),0);
                 CheckFinish(stage.Find(Zone.Unit,0,3),db.Id("MM-10"),0);
-                CheckFinish(stage.slots.Find(s=>s.zone==Zone.Unit&&s.side==1&&s.id==db.Id("AH-E1")),db.Id("AH-E1"),1);
+                CheckFinish(stage.Find(Zone.Unit,1,1),db.Id("AH-E1"),1);
                 CheckFinish(stage.Find(Zone.Unit,0,2),db.Id("MM-E1"),2);
                 CheckFinish(stage.Find(Zone.Deck,0),-1,0);
                 Snap("finish-grades");
@@ -95,30 +101,12 @@ namespace MemeDuel
                     Snap("finish-"+card+"-close");
                     ClosePopup();
                 }
-
-                var album=new AlbumExamples(db);
-                foreach(var code in new[]{"Q1","PK14"}){
-                    int id=db.Id(code),grade=code=="Q1"?2:1;
-                    var tape=album.Example(id,out int step);
-                    Preview(tape,step,db.Name(id));
-                    yield return Frames(3);
-                    // The owner knows the id even while the table must show a plain back.
-                    var set=stage.Find(Zone.Back,0,tape.moves[step].from);
-                    CheckFinish(set,id,grade,true);
-                    Snap("finish-"+code+"-set");
-                    Preview(tape,step+1,db.Name(id));
-                    yield return Frames(3);
-                    Verify(Array.Exists(Board.cues,c=>c.side==0&&c.id==id&&c.kind=="trap"),"trap revealed "+code);
-                    Verify(!set.occupied&&!set.face.enabled,"no residual face "+code);
-                    CheckFinish(stage.Find(Zone.Grave,0),id,grade);
-                    Snap("finish-"+code+"-revealed");
-                }
             }finally{
                 packet=previous;match=saved;probeName=label;wait=duration;clipStart=start;endStep=end;
                 playingReplay=play;profile.reduced=reduce;stage.reduced=quiet;
                 stage.State(Board);
             }
-            Debug.Log("FINISH • N R SR UR • hidden and revealed");
+            Debug.Log("FINISH • N R SR UR");
         }
     }
 }

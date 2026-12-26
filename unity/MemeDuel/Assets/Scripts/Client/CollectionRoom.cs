@@ -19,19 +19,20 @@ namespace MemeDuel
         }
 
         enum Window { None, Inspect, Filter, Shelf, Confirm, Sample }
+        enum DeckShelf { Stock, Reviewed, Saved }
         enum ArtFilter { All, Pending, Expanded, Animated, Verified }
         const string FileKey = "collection";
         const string SearchField = "collection-search", NameField = "collection-name";
-        const int DeckRows = 7, ShelfSize = 9, MaxName = 48;
+        const int ShelfSize = 9, MaxName = 48;
         const float Ratio = 708f / 440f;
-        static readonly Color Backdrop = C(0x070e25), Slab = C(0x101e43), Rail = C(0x2a426f),
+        static readonly Color Slab = Panel, Rail = Thin,
             Warning = C(0xff91ae), Candy = C(0xff79af);
-        static readonly string[] Tabs = { "Tất cả", "Quái", "Phép", "Bẫy", "Bộ phụ", "Trong bộ" };
+        static readonly string[] Tabs = { "Tất cả", Clans.Still, Clans.Moving, "Phép", "Bẫy", "Bộ phụ", "Trong bộ" };
         static readonly string[] Orders = { "Ưu tiên bộ", "Tên A–Z", "Theo mã", "Công cao", "Cấp cao" };
         static readonly string[] Types = {
-            "Tất cả", "Quái thường", "Hiệu ứng", "Tuner", "Pendulum", "Nghi lễ",
-            "Dung hợp", "Đồng bộ", "Xyz", "Link", "Phép nhanh", "Trang bị",
-            "Phép sân", "Liên tục", "Phản công", "Phép thường", "Bẫy thường"
+            "Tất cả", "Quái thường", "Hiệu ứng", "Tuner", "Nghi lễ",
+            "Dung hợp", "Đồng bộ", "Xyz", "Link", "Phép nhanh", "Phép trang bị",
+            "Phép sân", "Liên tục", "Bẫy phản công", "Phép thường", "Bẫy thường"
         };
 
         readonly Library db;
@@ -39,12 +40,13 @@ namespace MemeDuel
         readonly string[] names, codes, index;
         readonly string[] themes, roles;
         readonly Dictionary<string,string> exact = new Dictionary<string,string>();
-        readonly List<(string words, string token)> aliases = new List<(string, string)>();
+        readonly List<(string words, string token, string typed)> aliases = new List<(string, string, string)>();
         readonly int[] counts, priority, sortRank;
         readonly List<int> results;
         readonly List<int> main = new List<int>(), extra = new List<int>();
         readonly List<Deck> slots = new List<Deck>(), undo = new List<Deck>();
         readonly Dictionary<Deck, string> shelfIssues = new Dictionary<Deck, string>();
+        readonly Dictionary<Deck, (int cover, int pending)> shelfArt = new Dictionary<Deck, (int, int)>();
         readonly HashSet<int> pins = new HashSet<int>();
         readonly Dictionary<(string, int, int, bool), string> captions = new Dictionary<(string, int, int, bool), string>();
         readonly Dictionary<int, float> ellipsisWidths = new Dictionary<int, float>();
@@ -55,8 +57,11 @@ namespace MemeDuel
         string confirmTitle, confirmBody, confirmButton;
         string query = "", notice, issue;
         float noticeUntil;
-        bool warning, readOnly, isEditor, onExtra, onShelf, fromDeck, flipped, dirty, blur;
-        int page, deckPage, shelfPage, selected = -1;
+        bool warning, readOnly, isEditor, onExtra, fromDeck, flipped, dirty, blur;
+        bool focusSearch, searchFocused;
+        DeckShelf shelf;
+        bool allowReviewed;
+        int page, shelfPage, selected = -1, deckPick = -1;
         int tab, theme, role, type, order, monsters, spells, traps;
         bool pinsOnly, sourceVisible;
         int sourceSelection = -1;
@@ -113,21 +118,30 @@ namespace MemeDuel
                     string key = Fold(alias);
                     exact[key] = exact[key.Replace(" cua ", " ")] = "@id:" + codes[i];
                 }
+                if (c.former != null) exact[Fold(c.former)] = "@id:" + codes[i];
+                // A card put away offers no filter of its own.
+                if (c.original.held) continue;
                 groups.Add(c.theme);
                 jobs.Add(c.role);
             }
             themes = Options(groups);
             roles = Options(jobs);
-            foreach (var name in groups) exact[Fold(name)] = "@theme:" + name;
-            foreach (var name in jobs) exact[Fold(name)] = "@role:" + name;
+            // The word on the card finds the same cards as the old one.
+            foreach (var name in groups) exact[Fold(SummonNames.Apply(0, name, name))] = exact[Fold(name)] = "@theme:" + name;
+            foreach (var name in jobs) exact[Fold(SummonNames.Apply(0, name, name))] = exact[Fold(name)] = "@role:" + name;
             var words = Resources.Load<TextAsset>("GameArt/search");
             string search = words.text;
             Resources.UnloadAsset(words);
-            foreach (var row in search.Split('\n'))
+            // The clans come first, before "meme" alone is taken as a type.
+            foreach (var row in ("gif|" + Clans.Moving + "|gif\nstill|" + Clans.Still + "|still meme\n" + SummonNames.Search + "\n" + search).Split('\n'))
             {
                 string[] columns = row.Trim().Split('|');
-                for (int i=1; i<columns.Length; i++) aliases.Add((" " + Fold(columns[i]) + " ", " @" + columns[0] + " "));
+                for (int i=1; i<columns.Length; i++) aliases.Add((" " + Fold(columns[i]) + " ", " @" + columns[0] + " ", null));
             }
+            // Without its accents a short new word reads like an ordinary one ("đỉnh" and "định").
+            for (int i=0; i<aliases.Count; i++)
+                foreach (string word in new[] { "gắt", "lì", "đỉnh", "mạng" })
+                    if (aliases[i].words == " " + Fold(word) + " ") aliases[i] = (aliases[i].words, aliases[i].token, word);
         }
 
         int nextRule, rulesLocale = -1;
@@ -147,18 +161,41 @@ namespace MemeDuel
         string RuleText(int id)
         {
             if (index[id] != null) return index[id];
+            if (!checkedPack && (ruleRequest == null || ruleRequest.isDone))
+            {
+                checkedPack = true;
+                packed = AlbumIndex.Load(db, ruleRequest);
+                ruleRequest = null;
+            }
+            return index[id] = packed == null ? FoldCard(id) : packed[id];
+        }
+
+        string FoldCard(int id)
+        {
             Entry c = db.cards[id];
             var source = db.Evidence(id);
-            return index[id] = names[id] + " " + codes[id] + " " + FoldRule(string.Join(" ",
-                c.original.code, source.meme, source.alias, c.family_name, c.GroupNames, c.theme, c.role, c.title, c.text, c.recipe,
-                c.Kind, c.style, TypeLabel(c), c.tuner ? "tuner" : "", c.scale > 0 ? "pendulum con lắc" : ""));
+            string groups = c.GroupNames, typeLabel = TypeLabel(c);
+            return names[id] + " " + codes[id] + " " + FoldRule(string.Join(" ",
+                c.original.code, c.former, source.meme, source.alias, c.family_name, groups, c.theme, c.role, c.title, c.text, Shown(c.text),
+                Shown(c.title), Shown(c.role), Shown(c.theme), Shown(groups), Shown(typeLabel), c.Kind, c.style, typeLabel, c.tuner ? "tuner" : "", c.scale > 0 ? "pendulum con lắc" : ""));
+        }
+
+        // Reuse Vietnamese display substitutions across cards. Only the bundled
+        // catalogue reaches this cache, never queries or translated user text.
+        readonly Dictionary<string, string> searchLabels = new Dictionary<string, string>(StringComparer.Ordinal);
+        string Shown(string rule)
+        {
+            if (string.IsNullOrEmpty(rule)) return "";
+            if (searchLabels.TryGetValue(rule, out string shown)) return shown;
+            shown = SummonNames.Apply(0, rule, rule);
+            return searchLabels[rule] = shown == rule ? "" : shown;
         }
 
         string TranslatedRule(int id)
         {
             if (localRules[id] != null) return localRules[id];
             Entry c = db.cards[id];
-            return localRules[id] = FoldRule(string.Join(" ", DuelLanguage.Exact(c.text), DuelLanguage.Exact(c.recipe),
+            return localRules[id] = FoldRule(string.Join(" ", DuelLanguage.Exact(c.text),
                 DuelLanguage.Exact(c.title), DuelLanguage.Exact(c.theme), DuelLanguage.Exact(c.role)));
         }
 
@@ -248,25 +285,25 @@ namespace MemeDuel
                 case 1: return c.kind == "monster" && c.style == "normal";
                 case 2: return c.style == "effect";
                 case 3: return c.tuner;
-                case 4: return c.scale > 0;
-                case 5: return c.style == "ritual";
-                case 6: return c.style == "fusion";
-                case 7: return c.style == "synchro";
-                case 8: return c.style == "xyz";
-                case 9: return c.style == "link";
-                case 10: return c.style == "quickplay";
-                case 11: return c.style == "equip";
-                case 12: return c.style == "field";
-                case 13: return c.style == "continuous";
-                case 14: return c.style == "counter";
-                case 15: return c.style == "normal" && c.kind == "spell";
-                case 16: return c.style == "normal" && c.kind == "trap";
+                case 4: return c.style == "ritual";
+                case 5: return c.style == "fusion";
+                case 6: return c.style == "synchro";
+                case 7: return c.style == "xyz";
+                case 8: return c.style == "link";
+                case 9: return c.style == "quickplay";
+                case 10: return c.style == "equip";
+                case 11: return c.style == "field";
+                case 12: return c.style == "continuous";
+                case 13: return c.style == "counter";
+                case 14: return c.style == "normal" && c.kind == "spell";
+                case 15: return c.style == "normal" && c.kind == "trap";
                 default: return true;
             }
         }
 
-        public void Open(int preset, Deck custom, bool editing = false)
+        public void Open(int preset, Deck custom, bool editing = false, bool reviewed = false)
         {
+            if (!checkedPack && ruleRequest == null) ruleRequest = AlbumIndex.Request();
             modal = Window.None;
             sourceVisible = false;
             confirmed = null;
@@ -276,7 +313,8 @@ namespace MemeDuel
             CountArt();
             ResetFilters();
             LoadAlbum();
-            Deck start = db.decks[Mathf.Clamp(preset, 0, db.decks.Length - 1)];
+            allowReviewed = reviewed;
+            Deck start = db.PlayDeck(Mathf.Clamp(preset, 0, (reviewed ? db.PlayCount : db.decks.Length) - 1));
             if (custom != null)
             {
                 if (Compatible(custom)) start = custom;
@@ -285,9 +323,14 @@ namespace MemeDuel
             LoadDeck(start, editing);
         }
 
-        public bool Escape()
+        public bool Escape(bool fromKey = true)
         {
             blur = true;
+            if (fromKey && modal == Window.None && searchFocused)
+            {
+                focusSearch = searchFocused = false;
+                return true;
+            }
             if (modal == Window.Inspect && sourceVisible) { ShowSource(false); return true; }
             if (modal != Window.None)
             {
@@ -410,8 +453,8 @@ namespace MemeDuel
         string[] Keywords(string phrase)
         {
             if (phrase.Length==0) return Array.Empty<string>();
-            if (phrase=="ke nhay mua" || phrase=="vu cong nguoi brazil") return new[] { "@seal" };
-            // "Thắng" is a name. "Thang" alone is the scale filter.
+            if (phrase=="ke nhay mua" || phrase=="vu cong nguoi brazil" || phrase=="phong an" || phrase=="pha dao") return new[] { "@seal" };
+            // "Thắng" is a name. Without the accent, "thang" also finds "thằng" and "tháng".
             if (phrase=="thang" && query.Trim().Normalize().ToLowerInvariant()=="thắng")
                 return new[] { "@thangName" };
             string compact = phrase.Replace(" ", "");
@@ -419,7 +462,10 @@ namespace MemeDuel
             if (exact.TryGetValue(phrase, out var field)) return new[] { field };
             if (Array.IndexOf(names,phrase)>=0) return new[] { "@name:" + phrase };
             string q = " " + phrase + " ";
-            foreach (var alias in aliases) q = q.Replace(alias.words, alias.token);
+            string typed = query.Normalize().ToLowerInvariant();
+            foreach (var alias in aliases)
+                if (alias.typed == null || typed.Contains(alias.typed) || Regex.IsMatch(q, alias.words + @"\d"))
+                    q = q.Replace(alias.words, alias.token);
             return q.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
         }
 
@@ -436,12 +482,12 @@ namespace MemeDuel
                 case "@thangName": return c.Name.Normalize().ToLowerInvariant().Contains("thắng");
                 case "@extra": return c.extra;
                 case "@main": return !c.extra;
+                case "@gif": return Clans.Name(c) == Clans.Moving;
+                case "@still": return Clans.Name(c) == Clans.Still;
                 case "@tuner": return c.tuner;
-                case "@pendulum": return c.scale>0 && (number<0||number==c.scale);
                 case "@seal": return db.Evidence(id).SealPiece;
                 case "@monster": case "@spell": case "@trap": return token.Substring(1)==c.kind;
                 case "@speed": return number<0 || c.speed==number;
-                case "@scale": return c.scale>0 && (number<0||c.scale==number);
                 case "@level": return c.kind=="monster" && c.style!="xyz" && c.style!="link" && (number<0||c.level==number);
                 case "@rank": return c.style=="xyz" && (number<0||c.level==number);
                 case "@atk": return c.kind=="monster" && (number<0?RuleText(id).Contains("cong"):c.atk==number);
@@ -463,10 +509,10 @@ namespace MemeDuel
             if (artFilter == ArtFilter.Verified && !prints.Matched(id) ||
                 artFilter == ArtFilter.Pending && !prints.Pending(id) ||
                 artFilter == ArtFilter.Expanded && !prints.Expanded(id) ||
-                artFilter == ArtFilter.Animated && !SpotlightArt.Supports(db.cards[id].original.code)) return false;
-            if (tab == 1 && c.kind != "monster" || tab == 2 && c.kind != "spell" ||
-                tab == 3 && c.kind != "trap" || tab == 4 && !c.extra ||
-                tab == 5 && counts[id] == 0) return false;
+                artFilter == ArtFilter.Animated && !prints.ClipInstalled(id)) return false;
+            if ((tab == 1 || tab == 2) && Clans.Name(c) != Tabs[tab] || tab == 3 && c.kind != "spell" ||
+                tab == 4 && c.kind != "trap" || tab == 5 && !c.extra ||
+                tab == 6 && counts[id] == 0) return false;
             if (theme > 0 && c.theme != themes[theme] || role > 0 && c.role != roles[role] ||
                 !HasType(c, type)) return false;
             // An effect can literally say "destroy 1 monster" on a Spell.
@@ -476,7 +522,7 @@ namespace MemeDuel
             {
                 string word=tokens[i];
                 int value=-1;
-                if (i+1<tokens.Length && word[0]=='@' && word!="@monster" && word!="@spell" && word!="@trap" &&
+                if (i+1<tokens.Length && word[0]=='@' && word!="@monster" && word!="@spell" && word!="@trap" && word!="@gif" && word!="@still" &&
                     int.TryParse(tokens[i+1],NumberStyles.None,CultureInfo.InvariantCulture,out int n))
                 {
                     value=n;
@@ -490,6 +536,10 @@ namespace MemeDuel
         void Filter(bool keep = false)
         {
             string phrase = query.Length == 0 ? "" : FoldRule(query);
+            // The card says "Group x2", and recipes of larger groups quote the same words.
+            phrase = Regex.Replace(phrase, @"^((?:meme |quai )?(?:lap )?group) x(\d)$", "$1 $2");
+            // Speeds 1, 2 and 3 read "Mạng 3G, 4G, 5G".
+            phrase = Regex.Replace(phrase, @"\bmang ([345])g\b", found => "mang " + (found.Groups[1].Value[0] - '2'));
             string code = phrase.Replace(" ", "");
             var tokens = Keywords(phrase);
             if (tokens.Length != 0) SelectSearchLocale();
@@ -550,13 +600,10 @@ namespace MemeDuel
             selected = id;
             sourceVisible = false;
             fromDeck = deck;
+            if (deck) deckPick = id;
             flipped = false;
             int pos = Navigation.IndexOf(id);
-            if (pos >= 0)
-            {
-                if (deck) deckPage = pos / DeckRows;
-                else page = pos / Capacity;
-            }
+            if (pos >= 0 && !deck) page = pos / Capacity;
         }
 
         void Browse(int delta)
@@ -596,13 +643,15 @@ namespace MemeDuel
             foreach (var zone in new[] { next.main, next.extra })
                 for (int i = 0; i < zone.Length; i++)
                     zone[i] = db.cards[db.Id(zone[i])].original.id;
+            // A deck with a stock name opens under the name the shelf shows.
+            if (DuelLanguage.Native) next.name = DuelLanguage.DeckName(next.name);
             next.name = Clean(next.name ?? "", MaxName);
             isEditor = edit;
             saved = next.Copy();
             draft = next;
             dirty = false;
             onExtra = fromDeck = false;
-            deckPage = 0;
+            deckPick = -1;
             undo.Clear();
             CountDeck();
             Filter();            modal = Window.None;
@@ -634,7 +683,6 @@ namespace MemeDuel
             }
             for (int i = 0; i < main.Count; i++) priority[main[i]] = i;
             for (int i = 0; i < extra.Count; i++) priority[extra[i]] = i + main.Count;
-            deckPage = Math.Min(deckPage, Math.Max(0, (Rows.Count - 1) / DeckRows));
             issue = DeckIssue(draft);
         }
 
@@ -672,10 +720,11 @@ namespace MemeDuel
             dirty = draft.name != saved.name || !Same(draft.main, saved.main) || !Same(draft.extra, saved.extra);
         }
 
+        const int MainCapacity = 60;
         bool CanAdd(int id, bool exchange)
         {
             if (id < 0 || db.cards[id].original.held || counts[id] >= db.cards[id].original.limit) return false;
-            return exchange || (db.cards[id].extra ? draft.extra.Length < 15 : draft.main.Length < 40);
+            return exchange || (db.cards[id].extra ? draft.extra.Length < 15 : draft.main.Length < MainCapacity);
         }
 
         // Exchange is atomic and retains the card's original position in the list.
@@ -691,16 +740,17 @@ namespace MemeDuel
             if (undo.Count > 50) undo.RemoveAt(0);
             if (remove >= 0) data.RemoveAt(pos);
             if (add >= 0) data.Insert(pos, db.cards[add].original.id);
-            if (aux != onExtra) deckPage = 0;
             onExtra = aux;
+            int place = Math.Max(0, Rows.IndexOf(remove));
             if (aux) draft.extra = data.ToArray(); else draft.main = data.ToArray();
             CountDeck();
             Changed();
-            if (tab == 5) Filter(true);
+            if (tab == 6) Filter(true);
             if (fromDeck && (!Rows.Contains(selected) || add >= 0))
-                Select(add >= 0 ? add : Rows.Count > 0 ? Rows[Math.Min(deckPage * DeckRows, Rows.Count - 1)] : remove,
+                Select(add >= 0 ? add : Rows.Count > 0 ? Rows[Math.Min(place, Rows.Count - 1)] : remove,
                     add >= 0 || Rows.Count > 0);
-            if (add >= 0) deckPage = Rows.IndexOf(add) / DeckRows;
+            if (add >= 0) deckPick = add;
+            else if (counts[deckPick < 0 ? remove : deckPick] == 0) deckPick = Rows.Count > 0 ? Rows[Math.Min(place, Rows.Count - 1)] : -1;
             if (remove >= 0 && add >= 0)
                 Note(db.cards[remove].original.code + "   →   " + db.cards[add].original.code);
         }
@@ -722,7 +772,7 @@ namespace MemeDuel
         {
             string candidate = name;
             int n = 1;
-            while (slots.Exists(d => string.Equals(d.name, candidate, StringComparison.OrdinalIgnoreCase)))
+            while (slots.Exists(d => string.Equals(DuelLanguage.DeckName(d.name), DuelLanguage.DeckName(candidate), StringComparison.OrdinalIgnoreCase)))
             {
                 string suffix = " (" + (++n) + ")";
                 candidate = Clean(name, MaxName - suffix.Length).TrimEnd() + suffix;
@@ -735,7 +785,7 @@ namespace MemeDuel
             if (string.IsNullOrWhiteSpace(draft.name)) { Note("Nhập tên bộ trước khi lưu.", true); return; }
             int at = copy ? -1 : slots.FindIndex(d => d.id == draft.id);
             Deck old = at < 0 ? null : slots[at];
-            if (old != null && !replace && (old.name != saved.name ||
+            if (old != null && !replace && (DuelLanguage.DeckName(old.name) != DuelLanguage.DeckName(saved.name) ||
                 !Same(old.main, saved.main) || !Same(old.extra, saved.extra)))
             {
                 Ask("Ghi đè bản trong tủ?", "Bộ đã chọn và bộ trong tủ khác nhau. Chọn Hủy rồi Lưu bản sao để giữ cả hai.",
@@ -771,9 +821,10 @@ namespace MemeDuel
             Deck chosen = draft.Copy();
             chosen.name = chosen.name.Trim();
             // A preset ID tells the lobby to use the stock list, including the stock name.
-            Deck preset = Array.Find(db.decks, d => d.id == chosen.id);
+            int position = db.PlayIndex(chosen.id);
+            Deck preset = position >= 0 ? db.PlayDeck(position) : null;
             if (string.IsNullOrWhiteSpace(chosen.id) || preset != null &&
-                (chosen.name != preset.name || !Same(chosen.main, preset.main) || !Same(chosen.extra, preset.extra)))
+                (chosen.name != preset.name && chosen.name != DuelLanguage.DeckName(preset.name) || !Same(chosen.main, preset.main) || !Same(chosen.extra, preset.extra)))
                 chosen.id = NewId();
             try { Engine.Validate(chosen); }
             catch (Exception e) { Note(e.Message, true); return; }
@@ -804,14 +855,14 @@ namespace MemeDuel
                 order = 0;
                 LoadDeck(deck, true);
             }
-            if (dirty) Ask("Đổi bộ đang sửa?", "Mở bộ khác sẽ bỏ thay đổi chưa lưu trong “" + draft.name + "”.",
+            if (dirty) Ask("Đổi bộ đang sửa?", DuelLanguage.Keep("Mở bộ khác sẽ bỏ thay đổi chưa lưu trong “" + DuelLanguage.DeckName(draft.name) + "”."),
                 "Mở bộ khác", OpenDraft);
             else OpenDraft();
         }
 
         void DeleteSlot(Deck deck)
         {
-            Ask("Xóa bộ đã lưu?", "Xóa “" + deck.name + "” khỏi tủ bài trên máy này. Bộ bạn đã chọn để đấu vẫn được giữ.",
+            Ask("Xóa bộ đã lưu?", DuelLanguage.Keep("Xóa “" + DuelLanguage.DeckName(deck.name) + "” khỏi tủ bài trên máy này. Bộ bạn đã chọn để đấu vẫn được giữ."),
                 "Xóa bộ", () =>
                 {
                     int at = slots.IndexOf(deck);
@@ -831,7 +882,7 @@ namespace MemeDuel
         public void Draw(Action exit, Action<Deck> choose, Action<int> openFraming = null)
         {
             RefreshFraming();
-            if (blur) { GUI.FocusControl(null); blur = false; }
+            if (blur) { GUI.FocusControl(null); blur = focusSearch = searchFocused = false; }
             bool blocked = G.Block;
             if (!blocked) Keys();
             G.Block = blocked || modal != Window.None;
@@ -840,6 +891,8 @@ namespace MemeDuel
             Preview(openFraming);
             Gallery();
             if (isEditor) Editor(choose);
+            if (Event.current.type == EventType.Repaint)
+                searchFocused = !G.Block && GUI.GetNameOfFocusedControl() == SearchField;
             G.Block = blocked;
             if (modal != Window.None)
             {
@@ -856,7 +909,7 @@ namespace MemeDuel
             if (notice != null && Time.unscaledTime < noticeUntil)
             {
                 // Keep undo and all adjacent header actions live and fully visible.
-                var r = isEditor && modal == Window.None ? R(568, 14, 337, 60) : R(97, 12, affinity >= 0 ? 258 : 363, 63);
+                var r = modal != Window.None ? R(104, 854, 472, 40) : isEditor ? R(568, 24, 456, 64) : R(104, 24, affinity >= 0 ? 264 : 368, 64);
                 Border(r, Ink, warning ? Warning : Mint, 10, 2);
                 Text(Inset(r, 6), notice, 16, Ivory, Face.Bold, TextAnchor.MiddleCenter, true, 11);
             }
@@ -875,6 +928,12 @@ namespace MemeDuel
                 return;
             }
             if (modal != Window.None && modal != Window.Inspect) return;
+            if (e.keyCode == KeyCode.F && e.control && !e.alt)
+            {
+                if (modal == Window.None) focusSearch = true;
+                e.Use();
+                return;
+            }
             string field = GUI.GetNameOfFocusedControl();
             if (field == SearchField || field == NameField)
             {
@@ -911,30 +970,24 @@ namespace MemeDuel
 
         static void Background()
         {
-            Box(R(0, 0, 1600, 900), Backdrop);
-            Box(R(0, 0, 1600, 88), Night);
-            Box(R(0, 87, 1600, 2), Rail);
-            Box(R(0, 87, 470, 3), Mint);
-            if (Event.current.type != EventType.Repaint) return;
-            for (int i = 0; i < 13; i++)
-                Line(495 + i * 13, 0, 453 + i * 13, 87, Alpha(Sky, .11f - .007f * i), 7);
+            Picture(R(0, 0, 1600, 900), StoneArt.Wall());
+            Box(R(0, 0, 1600, 112), C(0x101629, .92f));
+            Box(R(0, 110, 1600, 2), Rail);
         }
 
         void Header(Action exit)
         {
-            var back = R(28, 20, 54, 49);
-            Border(back, Hot(back) ? Rail : Card, Hot(back) ? Mint : Thin, 9);
+            var back = R(48, 32, 48, 48);
+            bool hot = Hot(back);
+            Border(back, hot ? Lit : Card, hot ? Ivory : Thin, 4, 2);
             Chevron(back.center, -1, Ivory, 9);
-            if (Hit(back, "Quay lại") && !Escape()) exit();
-            Picture(R(100, 19, 51, 51), Tile("mark"));
-            Text(R(164, 7, 302, 69), isEditor ? "SỬA BỘ BÀI" : "KHO BÀI", 37, Ivory, Face.Smash);
+            if (Hit(back, "Quay lại") && !Escape(false)) exit();
+            Text(R(120, 28, 288, 56), isEditor ? "SỬA BỘ BÀI" : "KHO BÀI", 28, Ivory, Face.Bold);
             if (!isEditor)
             {
-                if (affinity < 0) Mid(R(360, 22, 102, 43), db.Playable + " LÁ", 18, Mint);
-                float left = affinity < 0 ? 470 : 566;
-                ArtFilters(R(left, 19, 967 - left, 48));
+                Text(R(144 + Mathf.Min(288, Width(DuelLanguage.Display("KHO BÀI"), 28, Face.Bold)), 34, 128, 48), db.Playable + " LÁ", 18, Pale, Face.Bold);
                 DrawSampleButton();
-                if (Button(R(1350, 19, 222, 48), "SỬA BỘ", Sun, true, 20, true))
+                if (Button(R(1352, 32, 200, 48), "SỬA BỘ", Sun, true, 20, true))
                 {
                     isEditor = true;
                     Filter(true);
@@ -942,19 +995,22 @@ namespace MemeDuel
             }
             else
             {
-                Right(R(570, 23, 326, 40), dirty ? "Chưa lưu thay đổi" : "Đang sửa trên bản riêng",
+                Right(R(568, 32, 456, 48), dirty ? "Chưa lưu thay đổi" : "Đang sửa trên bản riêng",
                     16, dirty ? Sun : Pale, Face.Plain);
-                if (Button(R(920, 19, 199, 48), "Hoàn tác", null, undo.Count > 0)) UndoEdit();
-                if (Button(R(1350, 19, 222, 48), "Lưu bản sao", null, !readOnly)) SaveSlot(true);
+                if (Button(R(1040, 32, 144, 48), "Hoàn tác", null, undo.Count > 0)) UndoEdit();
+                if (Button(R(1352, 32, 200, 48), "Lưu bản sao", null, !readOnly)) SaveSlot(true);
             }
-            if (affinity >= 0 && Button(R(365, 19, 193, 48), "Cùng " + db.cards[affinity].original.code + "  ×", Mint, true, 16))
+            if (affinity >= 0 && Button(R(568, 32, 176, 48), "Cùng " + db.cards[affinity].original.code + "  ×", Mint, true, 16))
             {
                 affinity = -1;
                 Filter(true);
             }
-            if (Button(R(1135, 19, 200, 48), "Tủ bộ bài"))
+            if (Button(R(1192, 32, 152, 48), "Tủ bộ bài"))
             {
-                onShelf = slots.Count > 0;
+                // Saves, private art and cropping may have changed since the last visit.
+                shelfArt.Clear();
+                shelf = slots.Count > 0 ? DeckShelf.Saved :
+                    allowReviewed && db.IsCurated(db.PlayIndex(draft.id)) ? DeckShelf.Reviewed : DeckShelf.Stock;
                 shelfPage = 0;
                 modal = Window.Shelf;
             }
@@ -974,13 +1030,6 @@ namespace MemeDuel
 
         string InputField(Rect r, string value, string control, string hint, int limit)
         {
-            int script = DuelLanguage.Script(value);
-            var searchStyle = inputStyles[script];
-            if (searchStyle == null)
-            {
-                inputStyles[script] = searchStyle = new GUIStyle(TextStyle(17, Face.Plain, TextAnchor.MiddleLeft, false, script));
-                searchStyle.normal.textColor = searchStyle.focused.textColor = Ivory;
-            }
             bool focused = !G.Block && GUI.GetNameOfFocusedControl() == control;
             Border(r, Night, focused ? Mint : Hot(r) ? Sky : Rail, 9, focused ? 2 : 1);
             bool search = control == SearchField;
@@ -992,14 +1041,44 @@ namespace MemeDuel
             }
             float start = search ? 43 : 12;
             Rect field = R(r.x + start, r.y + 4, r.width - start - (search ? 39 : 12), r.height - 8);
+            if (search && Hit(R(r.x, r.y, start, r.height), "Tìm kiếm")) focusSearch = true;
             if (G.Block) Text(field, value, 17, Ivory, verbatim: true);
             else
             {
+                int script = DuelLanguage.Script(value);
+                var searchStyle = inputStyles[script];
+                if (searchStyle == null)
+                {
+                    inputStyles[script] = searchStyle = new GUIStyle(TextStyle(17, Face.Plain, TextAnchor.MiddleLeft, false, script));
+                    searchStyle.normal.textColor = searchStyle.focused.textColor = Ivory;
+                }
                 GUI.SetNextControlName(control);
                 string input = GUI.TextField(field, value, limit, searchStyle);
                 if (input != value) value = Clean(input, limit);
+                if (search && focusSearch)
+                {
+                    GUI.FocusControl(control);
+                    focused = GUI.GetNameOfFocusedControl() == control;
+                    if (focused)
+                    {
+                        focusSearch = false;
+                        var editor = (TextEditor)GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl);
+                        editor.SelectAll();
+                    }
+                }
             }
-            if (!focused && string.IsNullOrEmpty(value)) Text(field, hint, 16, Pale, Face.Plain, TextAnchor.MiddleLeft, false, 13);
+            if (!focused && string.IsNullOrEmpty(value))
+            {
+                if (search && !isEditor)
+                {
+                    field.width -= 20;
+                    var shortcut = R(r.xMax - 54, r.y + 10, 46, 28);
+                    Border(shortcut, Card, Rail, 4);
+                    Mid(shortcut, "Ctrl+F", 12, Pale);
+                    if (Hit(shortcut, "Ctrl+F")) focusSearch = true;
+                }
+                Text(field, hint, 16, Pale, Face.Plain, TextAnchor.MiddleLeft, false, 13);
+            }
             if (search && value.Length > 0)
             {
                 Rect clear = R(r.xMax - 38, r.y + 4, 34, r.height - 8);
@@ -1015,18 +1094,14 @@ namespace MemeDuel
             Line(at.x + 6, at.y - 6, at.x - 6, at.y + 6, c, 2.6f);
         }
 
-        static string CardStats(Entry c)
+        static string CardStats(Entry c, string gap = "     ")
         {
-            string stats;
-            if (c.kind == "monster")
-            {
-                stats = (c.style == "xyz" ? "Hạng " : c.style == "link" ? "Link " : "Cấp ") + c.level +
-                    "     Công " + c.atk + (c.style == "link" ? "" : "     Thủ " + c.def);
-                if (c.tuner) stats += "     Tuner";
-                if (c.scale > 0) stats += "     Thang " + c.scale;
-            }
-            else stats = "Tốc độ " + c.speed;
-            return stats;
+            if (c.kind != "monster") return c.Net;
+            string stats = (c.style == "xyz" ? "Hạng " : c.style == "link" ? "Link " : "Cấp ") + c.level;
+            if (c.tuner) stats += "     Tuner";
+            if (c.scale > 0) stats += "     Thang " + c.scale;
+            // A narrow column keeps a number beside its name.
+            return stats + gap + "ATK " + c.atk + (c.style == "link" ? "" : "     DEF " + c.def);
         }
 
         static Color Tone(Entry c)
@@ -1044,7 +1119,10 @@ namespace MemeDuel
         {
             if (Event.current.type != EventType.Repaint) return;
             Box(R(rect.x + 4, rect.y + 7, rect.width, rect.height), C(0x010616, .72f), rect.width * .055f);
-            if(reference)Picture(rect,prints.Reference(id),null,rect.width*.055f);
+            if(reference){
+                Picture(rect,prints.MovingFace(id,false)??prints.Reference(id),null,rect.width*.055f);
+                if(DuelLanguage.Native)prints.DrawCardLanguage(rect,id);
+            }
             else prints.DrawFace(rect,id,rect.width*.055f);
         }
 
@@ -1149,7 +1227,7 @@ namespace MemeDuel
                 if (prints.Matched(i)) verifiedCount++;
                 if (prints.Pending(i)) pendingCount++;
                 if (prints.Expanded(i)) expandedCount++;
-                if (SpotlightArt.Supports(db.cards[i].original.code)) animatedCount++;
+                if (prints.ClipInstalled(i)) animatedCount++;
             }
         }
 
@@ -1170,17 +1248,19 @@ namespace MemeDuel
 
         void ArtFilters(Rect row)
         {
-            float width = (row.width - 24) / 4;
-            ArtOption(R(row.x, row.y, width, row.height), ArtFilter.Pending, "Chờ ảnh", pendingCount, Sun);
-            ArtOption(R(row.x + width + 8, row.y, width, row.height), ArtFilter.Expanded, "Mở rộng", expandedCount, Sky);
-            ArtOption(R(row.x + 2 * (width + 8), row.y, width, row.height), ArtFilter.Animated, "Tranh động", animatedCount, Mint);
-            ArtOption(R(row.x + 3 * (width + 8), row.y, width, row.height), ArtFilter.Verified, "Đã khớp", verifiedCount, Mint);
+            string pending = "Chờ ảnh  " + pendingCount, expanded = "Mở rộng  " + expandedCount,
+                animated = "Tranh động  " + animatedCount, verified = "Đã khớp  " + verifiedCount;
+            var (cells, size) = Spread(row, 16, pending, expanded, animated, verified);
+            ArtOption(cells[0], ArtFilter.Pending, pending, pendingCount, Sun, size);
+            ArtOption(cells[1], ArtFilter.Expanded, expanded, expandedCount, Sky, size);
+            ArtOption(cells[2], ArtFilter.Animated, animated, animatedCount, Mint, size);
+            ArtOption(cells[3], ArtFilter.Verified, verified, verifiedCount, Mint, size);
         }
 
-        void ArtOption(Rect r, ArtFilter option, string title, int count, Color color)
+        void ArtOption(Rect r, ArtFilter option, string title, int count, Color color, int size)
         {
             bool active = artFilter == option;
-            if (!Button(r, title + "  " + count, active ? color : (Color?)null, active || count > 0, 16)) return;
+            if (!Button(r, title, active ? color : (Color?)null, active || count > 0, size)) return;
             artFilter = active ? ArtFilter.All : option;
             Filter();
         }
@@ -1201,55 +1281,50 @@ namespace MemeDuel
 
         void Preview(Action<int> openFraming)
         {
-            float w = isEditor ? 346 : 442;
-            Rect panel = R(28, 108, w, 764);
-            Border(panel, Slab, Rail, 16);
-            NavigationBar(R(42, 120, w - 28, 36));
+            float w = isEditor ? 336 : 432;
+            Rect panel = R(48, 128, w, 720);
+            Border(panel, Slab, Rail, 6, 2);
+            NavigationBar(R(64, 136, w - 32, 40));
             if (selected < 0)
             {
-                float emptyWidth = isEditor ? 284 : 355;
-                var empty = R(panel.center.x - emptyWidth / 2, 166, emptyWidth, emptyWidth * Ratio);
+                float emptyWidth = isEditor ? 280 : 336;
+                var empty = R(panel.center.x - emptyWidth / 2, 184, emptyWidth, emptyWidth * Ratio);
                 Print(empty, -1);
-                Mid(R(40, empty.yMax + 20, w - 24, 40), "Chọn một lá để xem", 17, Pale);
+                Mid(R(64, empty.yMax + 16, w - 32, 40), "Chọn một lá để xem", 17, Pale);
                 return;
             }
-            float width = isEditor ? 158 : 205;
-            Rect image = R(44, 168, width, width * Ratio);
+            float width = isEditor ? 152 : 184;
+            Rect image = R(64, 184, width, width * Ratio);
             Entry c = db.cards[selected];
             if (Hot(image)) Box(Inset(image, -3), Tone(c), 19);
             Print(image, selected);
             if (Hit(image, "Phóng to " + c.original.code)) { flipped = false; modal = Window.Inspect; }
             PreviewDetails(image, panel, c);
-            float buttons = isEditor ? 695 : 812;
-            float half = (w - 46) / 2;
-            bool direct = !isEditor && examples != null && examples.Has(selected) && showExample != null;
-            float widthButton = direct ? 88 : (w - 54) / 3;
-            float x = 45;
-            if (direct)
+            float inner = w - 32;
+            // One row of three in the editor. The library adds the example and has two rows of two.
+            Rect Action(int n) => isEditor ? R(64 + (n - 1) * 104, 704, 96, 40) : R(64 + n % 2 * 204, 744 + n / 2 * 48, 196, 40);
+            bool direct = examples != null && examples.Has(selected) && showExample != null;
+            if (!isEditor && Button(Action(0), "Xem trên sân", direct ? Mint : (Color?)null, direct, 16))
             {
-                if (Button(R(x, buttons, 124, 42), "Xem trên sân", Sun, true, 15))
-                {
-                    flipped = false;
-                    modal = Window.Inspect;
-                    showExample(selected);
-                    return;
-                }
-                x += 130;
+                flipped = false;
+                modal = Window.Inspect;
+                showExample(selected);
+                return;
             }
-            float offset = widthButton + (direct ? 6 : 10);
-            if (Button(R(x, buttons, widthButton, 42), "Phóng to", null, true, 16)) { flipped = false; modal = Window.Inspect; }
-            FrameButton(R(x + offset, buttons, widthButton, 42), openFraming);
-            PinButton(R(x + 2 * offset, buttons, widthButton, 42));
+            if (Button(Action(1), "Phóng to", null, true, 16)) { flipped = false; modal = Window.Inspect; }
+            FrameButton(Action(2), openFraming);
+            PinButton(Action(3));
             if (isEditor && selected >= 0)
             {
-                Mid(R(44, 746, w - 32, 31),
-                    (db.cards[selected].extra ? "Bộ phụ" : "Bộ chính") + "   ·   Đã có " + counts[selected] + " bản", 16, Pale);
-                if (Button(R(45, 782, half, 44), "− Bớt", null, counts[selected] > 0)) Edit(selected, -1);
-                if (Button(R(57 + half, 782, half, 44), "+ Thêm", Mint, CanAdd(selected, false))) Edit(-1, selected);
-                if (selected < 0) return;
-                string message = CanAdd(selected, false) ? "Thêm vào đúng bộ của lá" :
+                float half = (inner - 8) / 2;
+                bool room = CanAdd(selected, false);
+                // One line says how many copies are in, or why another one does not fit.
+                string message = room || counts[selected] == 0 && db.cards[selected].original.held ?
+                    (db.cards[selected].extra ? "Bộ phụ" : "Bộ chính") + "   ·   Đã có " + counts[selected] + " bản" :
                     counts[selected] >= db.cards[selected].original.limit ? "Đủ số bản cho phép" : "Bộ đầy. Dùng nút Đổi bên phải";
-                Mid(R(41, 831, w - 26, 31), message, 14, Pale, Face.Plain, 11);
+                Text(R(64, 746, inner, 36), message, 16, room ? Pale : Sun, Face.Bold, TextAnchor.MiddleCenter, true, 11);
+                if (Button(R(64, 784, half, 48), "− Bớt", null, counts[selected] > 0)) Edit(selected, -1);
+                if (Button(R(72 + half, 784, half, 48), "+ Thêm", Mint, room)) Edit(-1, selected);
             }
         }
 
@@ -1261,36 +1336,38 @@ namespace MemeDuel
 
         void Gallery()
         {
-            float x = isEditor ? 394 : 492;
-            float width = isEditor ? 674 : 1080;
+            float x = isEditor ? 408 : 504;
+            float width = isEditor ? 656 : 1048;
             float end = x + width;
-            string q = InputField(R(x, 108, width - 409, 47), query, SearchField,
-                isEditor ? "Tên, mã, hiệu ứng" : "Tìm tên, mã, hệ hoặc hiệu ứng", 70);
+            // The narrow editor keeps the picture filters in the filter dialog.
+            float field = isEditor ? 256 : 264;
+            string q = InputField(R(x, 128, field, 48), query, SearchField, "Tên, mã, hiệu ứng", 70);
             if (q != query) { query = q; Filter(); }
-            if (Button(R(end - 397, 108, 138, 47), Orders[order], null, true, 16))
+            if (!isEditor) ArtFilters(R(x + field + 16, 128, 544, 48));
+            if (Button(isEditor ? R(end - 392, 128, 136, 48) : R(end - 136, 184, 136, 40), Orders[order], null, true, 16))
             {
                 order = (order + 1) % Orders.Length;
                 Filter();
             }
-            if (Button(R(end - 248, 108, 102, 47), FilterCount == 0 ? "Bộ lọc" : "Lọc (" + FilterCount + ")",
+            if (Button(isEditor ? R(end - 248, 128, 104, 48) : R(end - 208, 128, 88, 48), FilterCount == 0 ? "Bộ lọc" : "Lọc (" + FilterCount + ")",
                 FilterCount > 0 ? Sky : (Color?)null, true, 16)) modal = Window.Filter;
-            if (Button(R(end - 135, 108, 135, 47), "Đã ghim " + pins.Count, pinsOnly ? Sun : (Color?)null, true, 16))
+            if (Button(isEditor ? R(end - 136, 128, 136, 48) : R(end - 112, 128, 112, 48), "Đã ghim " + pins.Count, pinsOnly ? Sun : (Color?)null, true, 16))
             {
                 pinsOnly = !pinsOnly;
                 Filter();
             }
-            float slot = (width + 8) / Tabs.Length;
+            var (kinds, letters) = Spread(R(x, 184, width - (isEditor ? 0 : 152), 40), 16, Tabs);
             for (int i = 0; i < Tabs.Length; i++)
-                if (Tab(R(x + slot * i, 169, slot - 8, 40), Tabs[i], i == tab)) { tab = i; Filter(); }
+                if (Tab(kinds[i], Tabs[i], i == tab, letters)) { tab = i; Filter(); }
 
-            float cell = (width + 11) / Columns;
-            var area = R(x, 223, width, 580);
+            float cell = (width + 8) / Columns;
+            var area = R(x, 240, width, 552);
             int pages = Math.Max(1, (results.Count + Capacity - 1) / Capacity);
             SetPage(Scroll(area, page, pages));
             if (results.Count == 0)
             {
                 Border(area, Night, Rail, 13);
-                Picture(R(area.center.x - 38, 395, 76, 76), Tile("mark"));
+                Picture(R(area.center.x - 38, 400, 76, 76), Tile("mark"));
                 Mid(R(x, 481, width, 44), pinsOnly && pins.Count == 0 ? "Chưa ghim lá nào" : "Không tìm thấy lá phù hợp", 23, Ivory);
                 string hint = pinsOnly && pins.Count == 0 ? "Bỏ lọc Đã ghim rồi nhấn chuột phải vào lá yêu thích." :
                     "Thử tên ngắn hơn, mã lá hoặc bỏ bớt bộ lọc.";
@@ -1299,17 +1376,17 @@ namespace MemeDuel
             for (int k = 0; k < Capacity && page * Capacity + k < results.Count; k++)
             {
                 int id = results[page * Capacity + k];
-                Rect r = R(x + k % Columns * cell, 224 + k / Columns * 195, cell - 11, 184);
+                Rect r = R(x + k % Columns * cell, 240 + k / Columns * 187, cell - 8, 179);
                 TileCard(r, id);
             }
-            PrepareNextGrid((int)(cell - 11) - 13);
+            PrepareNextGrid((int)(cell - 8) - 13);
             float center = area.center.x;
             int lo = results.Count == 0 ? 0 : page * Capacity + 1;
             int hi = Math.Min((page + 1) * Capacity, results.Count);
-            Text(R(x, 819, width / 2 - 121, 43), lo + "–" + hi + "  /  " + results.Count + " lá", 16, Pale, Face.Bold);
-            SetPage(Page(R(center - 103, 818, 206, 43), page, pages));
+            Text(R(x, 808, width / 2 - 120, 40), lo + "–" + hi + "  /  " + results.Count + " lá", 16, Pale, Face.Bold);
+            SetPage(Page(R(center - 104, 808, 208, 40), page, pages));
             bool active = tab != 0 || FilterCount > 0 || pinsOnly || query.Length != 0;
-            if (Button(R(end - 152, 818, 152, 43), "Xóa bộ lọc", null, active, 15)) { ResetFilters(); Filter(); }
+            if (Button(R(end - 152, 808, 152, 40), "Xóa bộ lọc", null, active, 15)) { ResetFilters(); Filter(); }
         }
 
         int lastGrid = -1, lastPaint = -1, direction = 1, settled, nextThumb;
@@ -1322,7 +1399,7 @@ namespace MemeDuel
         void PrepareNextGrid(int width)
         {
             if (Event.current.type != EventType.Repaint || isEditor || G.Block ||
-                modal != Window.None || results.Count == 0 || 132 * G.Scale > 224) return;
+                modal != Window.None || results.Count == 0 || TileArt * G.Scale > 224) return;
             int frame = Time.frameCount;
             if (lastPaint == frame) return;
             int first = page * Capacity;
@@ -1355,38 +1432,51 @@ namespace MemeDuel
             for (int i = 0; i < 4 && nextThumb < end; i++)
             {
                 int id = results[nextThumb++];
-                prints.TryThumbnail(id, 132 * G.Scale, out _, true);
-                Caption(db.cards[id].Name, 14, width);
+                prints.TryThumbnail(id, TileArt * G.Scale, out _, true);
+                TileName(db.cards[id].Name, width, out _);
             }
         }
 
+        const float TileArt = 136;
+        // One line when the name fits, else two smaller ones.
+        string TileName(string name, int width, out bool two)
+        {
+            string line = Caption(name, 14, width);
+            two = line.EndsWith("…", StringComparison.Ordinal);
+            return two ? Caption(name, 13, width * 2 - 32) : line;
+        }
         void TileCard(Rect r, int id)
         {
             bool active = id == selected;
             bool hover = Hot(r);
             Entry c = db.cards[id];
-            Border(r, active ? C(0x183754) : hover ? Card : Slab,
-                active ? Mint : hover ? Sky : Rail, 10, active ? 3 : 1);
-            var art = R(r.center.x - 66, r.y + 7, 132, 132);
+            Border(r, active ? Band : hover ? Card : Slab,
+                active ? Mint : hover ? Sky : Rail, 6, 2);
+            var art = R(r.center.x - TileArt / 2, r.y + 4, TileArt, TileArt);
             Artwork(art, id);
             Box(R(art.x, art.yMax, art.width, 2), Tone(c));
-            Mid(R(r.x + 6, r.y + 142, r.width - 12, 21), Caption(c.Name, 14, (int)r.width - 13), 14, Ivory);
-            float edge = r.xMax - 11;
-            if (counts[id] != 0)
+            string name = TileName(c.Name, (int)r.width - 13, out bool two);
+            Text(R(r.x + 6, art.yMax + 3, r.width - 12, 33), name, two ? 13 : 15, Ivory, Face.Bold, TextAnchor.MiddleCenter, two, two ? 11 : 14);
+            // Code, copies and the state of the art sit in the corners of the picture. The name has the foot to itself.
+            void Tag(string text, Color ink, bool right, bool low)
             {
-                Right(R(edge - 26, r.y + 161, 26, 20), "×" + counts[id], 13, Mint);
-                edge -= 25;
+                float w = Width(text, 12, Face.Bold) + 12;
+                var tag = R(right ? art.xMax - w : art.x, low ? art.yMax - 20 : art.y, w, 20);
+                Box(tag, Alpha(Ink, .88f), 3);
+                Mid(tag, text, 12, ink);
             }
-            if (pins.Contains(id)) { Diamond(edge - 6, r.y + 171, 8, Sun); edge -= 17; }
+            // The stand-in for a missing picture already says its code and that the picture is missing.
+            bool standIn = prints.Pending(id) && !c.original.held;
+            if (!standIn) Tag(c.original.code, Tone(c), false, true);
+            if (counts[id] != 0) Tag("×" + counts[id], Mint, true, true);
             string status = ArtLabel(id);
-            if (status != null)
+            if (status != null && !(standIn && status == "Chờ ảnh")) Tag(status,
+                prints.PrivateArt(id) ? Sun : prints.Customized(id) ? Mint : prints.Pending(id) ? Sun : Sky, false, false);
+            if (pins.Contains(id))
             {
-                Right(R(edge - 51, r.y + 161, 51, 20), status, 11,
-                    prints.PrivateArt(id) ? Sun : prints.Customized(id) ? Mint : prints.Pending(id) ? Sun : Sky, Face.Bold, 10);
-                edge -= 54;
+                Box(R(art.xMax - 20, art.y, 20, 20), Alpha(Ink, .88f), 3);
+                Diamond(art.xMax - 10, art.y + 10, 8, Sun);
             }
-            Text(R(r.x + 10, r.y + 161, edge - r.x - 10, 20), c.original.code, 12, Tone(c),
-                Face.Bold, TextAnchor.MiddleLeft, false, 9);
             if (Hit(r, c.original.code))
             {
                 if (active) { flipped = false; modal = Window.Inspect; }
@@ -1402,48 +1492,96 @@ namespace MemeDuel
 
         void Editor(Action<Deck> choose)
         {
-            Border(R(1088, 108, 484, 764), Slab, Rail, 16);
-            string value = InputField(R(1104, 124, 264, 43), draft.name, NameField, "Tên bộ bài", MaxName);
+            Border(R(1088, 128, 464, 720), Slab, Rail, 6, 2);
+            const float x = 1104, w = 432;
+            string value = InputField(R(x, 144, 248, 48), draft.name, NameField, "Tên bộ bài", MaxName);
             if (value != draft.name) { draft.name = value; Changed(); }
-            if (Button(R(1380, 124, 176, 43), DrawFive, null, issue == null, 16)) DealSample();
-            if (Tab(R(1104, 179, 221, 42), "Bộ chính   " + draft.main.Length + "/40", !onExtra)) DeckTab(false);
-            if (Tab(R(1335, 179, 221, 42), "Bộ phụ   " + draft.extra.Length + "/15", onExtra)) DeckTab(true);
+            if (Button(R(x + 256, 144, 176, 48), DrawFive, null, issue == null, 16)) DealSample();
+            if (Tab(R(x, 200, 212, 40), "Bộ chính   " + draft.main.Length + "/" + MainCapacity, !onExtra)) DeckTab(false);
+            if (Tab(R(x + 220, 200, 212, 40), "Bộ phụ   " + draft.extra.Length + "/15", onExtra)) DeckTab(true);
             string summary = onExtra ? "Dung hợp   /   Đồng bộ   /   Xyz   /   Link" :
                 monsters + " Quái      " + spells + " Phép      " + traps + " Bẫy";
-            Mid(R(1104, 223, 452, 34), summary, 15, Pale, Face.Bold, 12);
+            Mid(R(x, 240, w, 32), summary, 15, Pale, Face.Bold, 12);
 
-            int pages = Math.Max(1, (Rows.Count + DeckRows - 1) / DeckRows);
-            var list = R(1104, 258, 452, 409);
-            deckPage = Scroll(list, deckPage, pages);
+            var grid = R(x, 272, w, 376);
+            if (DeckGrid(grid)) return;
             if (Rows.Count == 0)
             {
-                Border(list, Night, Rail, 11);
-                Mid(R(1116, 423, 428, 41), onExtra ? "Chưa có lá bộ phụ" : "Bắt đầu bằng lá bạn thích", 22, Ivory);
-                Mid(R(1116, 470, 428, 35), "Chọn lá trong kho rồi nhấn + Thêm.", 16, Pale, Face.Plain);
+                var note = R(x + 32, 400, w - 64, 112);
+                Border(note, Night, Rail, 6, 2);
+                Mid(R(note.x + 16, 416, note.width - 32, 40), onExtra ? "Chưa có lá bộ phụ" : "Bắt đầu bằng lá bạn thích", 22, Ivory);
+                Mid(R(note.x + 16, 456, note.width - 32, 40), "Chọn lá trong kho rồi nhấn + Thêm.", 16, Pale, Face.Plain);
             }
-            for (int k = 0; k < DeckRows && deckPage * DeckRows + k < Rows.Count; k++)
-            {
-                int id = Rows[deckPage * DeckRows + k];
-                if (DeckRow(R(1104, 258 + k * 59, 452, 53), id)) break;
-            }
-            deckPage = Page(R(1230, 677, 200, 35), deckPage, pages);
+            else if (DeckTools(R(x, 656, w, 48), Chosen)) return;
             bool named = !string.IsNullOrWhiteSpace(draft.name);
             bool ready = named && issue == null;
-            Mid(R(1105, 717, 450, 39), ready ? "Bộ hợp lệ" : named ? issue : "Nhập tên để lưu bộ",
+            Mid(R(x, 712, w, 32), ready ? "Bộ hợp lệ" : named ? issue : "Nhập tên để lưu bộ",
                 18, ready ? Mint : Warning, Face.Bold, 12);
             string hint = Rows.Count == 0 ? "Bạn có thể lưu bộ chưa đủ lá để sửa tiếp." :
                 selected >= 0 && db.cards[selected].extra != onExtra ?
-                "Chọn đúng bộ chính hoặc bộ phụ để đổi lá." : "Chọn lá trong kho, nhấn Đổi ở dòng cần thay.";
-            Mid(R(1105, 757, 450, 32), hint, 15, Pale, Face.Plain, 12);
-            if (Button(R(1104, 803, 194, 49), ready ? "Lưu bộ" : "Lưu nháp", null, named && !readOnly)) SaveSlot(false);
-            if (Button(R(1310, 803, 246, 49), "DÙNG BỘ NÀY", Mint, ready, 19, true)) Choose(choose);
+                "Chọn đúng bộ chính hoặc bộ phụ để đổi lá." : "Bấm lá trong bộ, bấm lá thay trong kho rồi nhấn Đổi.";
+            Mid(R(x, 744, w, 24), hint, 15, Pale, Face.Plain, 12);
+            if (Button(R(x, 784, 176, 48), ready ? "Lưu bộ" : "Lưu nháp", null, named && !readOnly)) SaveSlot(false);
+            if (Button(R(x + 184, 784, 248, 48), "DÙNG BỘ NÀY", Mint, ready, 19, true)) Choose(choose);
+        }
+
+        // The deck card the tools under the grid work on. Browsing the library does not change it.
+        int Chosen => deckPick >= 0 && counts[deckPick] > 0 && db.cards[deckPick].extra == onExtra ? deckPick : Rows[0];
+
+        // The whole deck at once, every copy its own tile. Empty places show how many are missing.
+        bool DeckGrid(Rect area)
+        {
+            int lines = onExtra ? 3 : 5, slots = onExtra ? 15 : 40;
+            int total = Math.Max(slots, onExtra ? draft.extra.Length : draft.main.Length);
+            int columns = (total + lines - 1) / lines;
+            float w = (area.width - (columns - 1) * 8) / columns, h = (area.height - (lines - 1) * 8) / lines;
+            Rect Place(int n) => R(area.x + n % columns * (w + 8), area.y + n / columns * (h + 8), w, h);
+            int at = 0;
+            foreach (int id in Rows)
+                for (int copy = counts[id]; copy > 0; copy--)
+                    if (DeckTile(Place(at++), id)) return true;
+            for (; at < slots; at++) Border(Place(at), Alpha(Night, .6f), Alpha(Rail, .5f), 4);
+            return false;
+        }
+
+        bool DeckTile(Rect r, int id)
+        {
+            Entry c = db.cards[id];
+            bool active = id == Chosen, hover = Hot(r);
+            Border(r, active ? Band : hover ? Card : Night, active ? Mint : hover ? Ivory : Alpha(Tone(c), .6f), 4, 2);
+            // A stand-in picture is too small to read here, so its code takes its place.
+            if (prints.Pending(id)) Mid(R(r.x + 2, r.y + 2, r.width - 4, r.width - 4), c.original.code, 13, Pale, Face.Bold, 9);
+            else Artwork(R(r.x + 2, r.y + 2, r.width - 4, r.width - 4), id);
+            Mid(R(r.x + 2, r.y + r.width - 2, r.width - 4, r.height - r.width), c.kind == "monster" ? c.atk.ToString() : c.kind == "spell" ? "Phép" : "Bẫy",
+                onExtra ? 18 : 15, Tone(c), Face.Count, 11);
+            if (Hit(r, "Xem " + c.original.code))
+            {
+                if (id == selected && fromDeck) { flipped = false; modal = Window.Inspect; }
+                else Select(id, true);
+            }
+            if (!Hit(r, null, false, 1)) return false;
+            Edit(id, -1);
+            return true;
+        }
+
+        bool DeckTools(Rect r, int id)
+        {
+            Entry c = db.cards[id];
+            Text(R(r.x, r.y, 208, 24), Caption(c.Name, 16, 206), 16, Ivory, Face.Bold);
+            Text(R(r.x, r.y + 24, 104, 24), c.original.code, 14, Tone(c), Face.Bold);
+            Right(R(r.x + 104, r.y + 24, 104, 24), "×" + counts[id] + " / " + c.original.limit, 14, Pale);
+            if (Button(R(r.xMax - 208, r.y, 48, 48), "−", null, true, 21)) { Edit(id, -1); return true; }
+            if (Button(R(r.xMax - 152, r.y, 48, 48), "+", null, CanAdd(id, false), 21)) { Edit(-1, id); return true; }
+            bool exchange = id != selected && CanAdd(selected, true) && db.cards[selected].extra == onExtra;
+            if (!Button(R(r.xMax - 96, r.y, 96, 48), "Đổi", exchange ? Sky : (Color?)null, exchange, 16)) return false;
+            Edit(id, selected);
+            return true;
         }
 
         void DeckTab(bool aux)
         {
             if (onExtra == aux) return;
             onExtra = aux;
-            deckPage = 0;
             if (fromDeck)
             {
                 if (Rows.Count > 0) Select(Rows[0], true);
@@ -1451,47 +1589,29 @@ namespace MemeDuel
             }
         }
 
-        bool DeckRow(Rect r, int id)
+        // A dialog here opens like every other dialog of the game: a title on a blue band.
+        static void Framed(Rect panel)
         {
-            Entry c = db.cards[id];
-            bool active = id == selected;
-            var left = R(r.x, r.y, 267, r.height);
-            Border(r, active ? C(0x153a50) : Hot(left) ? Card : Night, active ? Mint : Rail, 8);
-            Artwork(R(r.x + 7, r.y + 6, 41, 41), id);
-            Text(R(r.x + 59, r.y + 3, 204, 23), Caption(c.Name, 15, 203), 15, Ivory, Face.Bold);
-            Text(R(r.x + 59, r.y + 26, 121, 23), c.original.code, 14, Tone(c), Face.Bold);
-            Right(R(r.x + 164, r.y + 26, 89, 23), "×" + counts[id] + " / " + c.original.limit, 14, Pale);
-            if (Hit(left, "Xem " + c.original.code))
-            {
-                if (active && fromDeck) { flipped = false; modal = Window.Inspect; }
-                else Select(id, true);
-            }
-            if (Button(R(r.x + 267, r.y + 7, 39, 37), "−", null, true, 21)) { Edit(id, -1); return true; }
-            if (Button(R(r.x + 314, r.y + 7, 39, 37), "+", null, CanAdd(id, false), 21))
-            { Edit(-1, id); return true; }
-            bool exchange = id != selected && CanAdd(selected, true) && db.cards[selected].extra == onExtra;
-            if (!Button(R(r.x + 361, r.y + 7, 84, 37), "Đổi", exchange ? Sky : (Color?)null, exchange, 15)) return false;
-            Edit(id, selected);
-            return true;
+            Border(panel, Slab, Rail, 6, 2);
+            Box(R(panel.x + 2, panel.y + 2, panel.width - 4, 70), C(0x323e6f), 5);
         }
-
-
-        void CloseButton(Rect panel)
+        // The close button ends where the content ends.
+        void CloseButton(Rect panel, float right, float down = 13)
         {
-            var close = R(panel.xMax - 61, panel.y + 22, 40, 40);
+            var close = R(right - 48, panel.y + down, 48, 48);
             bool hover = Hot(close);
-            Border(close, hover ? Rail : Card, hover ? Mint : Thin, 8);
-            Cross(close.center, hover ? Mint : Ivory);
+            Border(close, hover ? Rail : Card, hover ? Mint : Thin, 6);
+            Mid(close, "×", 34, hover ? Mint : Ivory, Face.Bold);
             if (Hit(close, "Đóng") || !panel.Contains(Mouse) && Hit(R(0, 0, 1600, 900))) Escape();
         }
 
         void Inspect(Action<int> openFraming)
         {
             if (selected < 0) { modal = Window.None; return; }
-            var panel = R(172, 38, 1256, 824);
+            var panel = R(172, 38, 1256, 810);
             Border(panel, Slab, Rail, 20, 2);
-            if (!sourceVisible) NavigationBar(R(741, 82, 579, 43));
-            else Text(R(741, 82, 579, 43), "GỐC MEME", 26, Ivory, Face.Smash);
+            if (!sourceVisible) NavigationBar(R(742, 96, 556, 40));
+            else Text(R(742, 96, 556, 40), "GỐC MEME", 26, Ivory, Face.Smash);
             // Browsing another printed fragment must not switch the actual
             // selection or edit target outside the current filter.
             int displayed = sourceVisible ? sourceSelection : selected;
@@ -1507,21 +1627,21 @@ namespace MemeDuel
             bool pending = prints.Pending(displayed);
             string state = sourceVisible ? "Bản đi kèm" : prints.NeedsRepair(displayed) ? "Cần lưu lại" : customized ? (prints.IsPrivate(displayed) ? "Ảnh riêng" : "Đã căn") : pending ? "Chờ ảnh từ bạn" :
                 prints.Expanded(displayed) ? "Ảnh đã mở rộng" : "Ảnh gốc";
-            Text(R(205, 772, 177, 26), state + "  ·  " + c.original.code, 16,
+            Text(R(221, 772, 163, 26), state + "  ·  " + c.original.code, 16,
                 customized ? Mint : pending ? Sun : Sky, Face.Bold, TextAnchor.MiddleLeft, false, 12);
-            Text(R(205, 797, 177, 41), sourceVisible || flipped ? Caption(c.Name, 14, 175) : "Kéo nghiêng · Bấm lật", 14, Ivory, Face.Bold, TextAnchor.MiddleLeft,false,11);
-            if (!sourceVisible && Button(R(390, 778, 145, 46), "Gốc meme", null, true, 16))
+            Text(R(221, 797, 163, 41), sourceVisible || flipped ? Caption(c.Name, 14, 161) : "Kéo nghiêng · Bấm lật", 14, Ivory, Face.Bold, TextAnchor.MiddleLeft, true, 11);
+            if (!sourceVisible && Button(R(392, 776, 128, 48), "Gốc meme", null, true, 16))
             {
                 ShowSource(true);
                 return;
             }
-            if (!sourceVisible) FrameButton(R(545, 778, 130, 46), openFraming);
+            if (!sourceVisible) FrameButton(R(528, 776, 129, 48), openFraming);
             else
             {
-                Box(R(707, 85, 2, 730), Rail);
+                Box(R(707, 85, 2, 739), Rail);
                 var evidence = db.Evidence(displayed);
                 if (openSeal != null && evidence.SealPiece &&
-                    Button(R(390, 778, 284, 46), "Xem sáu lá và clip X1", Sun, true, 17, true))
+                    Button(R(392, 776, 265, 48), "Xem năm lá và clip X1", Sun, true, 17, true))
                 {
                     openSeal();
                     return;
@@ -1533,30 +1653,38 @@ namespace MemeDuel
                     flipped = false;
                     return;
                 }
-                if (Button(R(742, 776, 620, 46), "Về chi tiết lá", Mint, true, 17)) ShowSource(false);
-                CloseButton(panel);
+                if (Button(R(742, 776, 620, 48), "Về chi tiết lá", null, true, 17)) ShowSource(false);
+                CloseButton(panel, 1362, 54);
                 return;
             }
             Color accent = Tone(c);
             // Click the print to turn it over.
-            Box(R(707, 85, 2, 730), Rail);
+            Box(R(707, 85, 2, 739), Rail);
             Text(R(742, 140, 619, 104), c.Name, 36, Ivory, Face.Smash, TextAnchor.MiddleLeft, true, 22);
-            Text(R(743, 248, 193, 38), TypeLabel(c), 20, accent, Face.Bold, TextAnchor.MiddleLeft, false, 14);            // These shortcuts jump from a card directly to compatible themes or similar roles.
-            if (Trait(R(943, 247, 202, 39), "Chủ đề", c.theme, themes, true)) return;
-            if (Trait(R(1157, 247, 205, 39), "Vai trò", c.role, roles, false)) return;
-            Text(R(743, 290, 620, 36), CardStats(c), 19, Pale, Face.Bold, TextAnchor.MiddleLeft, false, 14);
-            Text(R(743, 326, 619, 33), c.GroupNames, 17, Mint, Face.Bold, TextAnchor.MiddleLeft, false, 12);
-            Box(R(742, 363, 619, 2), Rail);
-            enlargedRules.Draw(displayed, c, CurrentReaderScale);
-            Text(R(742, 728, 620, 36), (c.extra ? "Bộ phụ" : "Bộ chính") + "     /     Đang có " + counts[selected] +
+            // A short effect is set larger, and the room it still leaves goes between the groups.
+            float frame = enlargedRules.Fit(displayed, c, CurrentReaderScale), air = Mathf.Min(24, (340 - frame) / 4);
+            Text(R(742, 248 + air, 193, 38), Clans.Line(c, TypeLabel(c)), 20, accent, Face.Bold, TextAnchor.MiddleLeft, false, 13, true);
+            // These shortcuts jump from a card directly to compatible themes or similar roles.
+            if (Trait(R(943, 247 + air, 202, 39), "Chủ đề", c.theme, themes, true)) return;
+            if (Trait(R(1157, 247 + air, 205, 39), "Vai trò", c.role, roles, false)) return;
+            Text(R(742, 290 + air, 620, 36), CardStats(c), 19, Pale, Face.Bold, TextAnchor.MiddleLeft, false, 14);
+            Text(R(742, 326 + air, 620, 32), c.GroupNames, 17, Mint, Face.Bold, TextAnchor.MiddleLeft, false, 12);
+            float top = 364 + 2 * air;
+            Border(R(742, top, 620, frame + 16), Night, Rail, 6, 2);
+            enlargedRules.Draw(displayed, c, CurrentReaderScale, 2 * air);
+            Text(R(742, top + frame + 24 + air, 620, 36), (c.extra ? "Bộ phụ" : "Bộ chính") + "     /     Đang có " + counts[selected] +
                 " trên " + c.original.limit + " bản cho phép", 16, Pale, Face.Bold);
             bool playable = examples != null && examples.Has(selected) && showExample != null;
-            if (playable && Button(R(742, 776, 160, 46), "Xem trên sân", Sun, true, 16, true))
+            string leave = isEditor ? "Tiếp tục sửa" : "Về kho bài";
+            var (keys, letters) = playable ? Spread(R(742, 776, 620, 48), 16, "Xem trên sân", "Lá phối hợp", "Ghim lá", leave) :
+                Spread(R(742, 776, 620, 48), 16, "Lá phối hợp", "Ghim lá", leave);
+            int at = keys.Length - 3;
+            if (playable && Button(keys[0], "Xem trên sân", Sun, true, letters))
             {
                 showExample(selected);
                 return;
             }
-            if (Button(playable ? R(911, 776, 145, 46) : R(742, 776, 193, 46), "Lá phối hợp", Sky, true, 16))
+            if (Button(keys[at], "Lá phối hợp", null, true, letters))
             {
                 ResetFilters();
                 affinity = selected;
@@ -1564,16 +1692,16 @@ namespace MemeDuel
                 Filter();
                 return;
             }
-            PinButton(playable ? R(1065, 776, 111, 46) : R(948, 776, 177, 46));
-            if (Button(playable ? R(1185, 776, 177, 46) : R(1138, 776, 224, 46), isEditor ? "Tiếp tục sửa" : "Về kho bài", Mint, true, 17)) Escape();
-            CloseButton(panel);
+            PinButton(keys[at + 1]);
+            if (Button(keys[at + 2], leave, null, true, letters)) Escape();
+            CloseButton(panel, 1362, 54);
         }
 
         bool Trait(Rect r, string label, string value, string[] options, bool byTheme)
         {
             bool hover = Hot(r);
             Border(r, hover ? Rail : Night, hover ? Mint : Rail, 8);
-            Mid(R(r.x + 6, r.y, r.width - 30, r.height), label + " · " + value, 15, hover ? Mint : Pale, Face.Bold, 12);
+            Text(R(r.x + 12, r.y, r.width - 36, r.height), label + " · " + value, 15, hover ? Mint : Pale, Face.Bold, TextAnchor.MiddleCenter, true, 11);
             Chevron(new Vector2(r.xMax - 15, r.center.y), 1, hover ? Mint : Pale, 5);
             if (!Hit(r, "Lọc " + label + " " + value)) return false;
             int current = selected;
@@ -1588,87 +1716,149 @@ namespace MemeDuel
 
         void Filters()
         {
-            Rect panel = R(225, 76, 1150, 748);
-            Border(panel, Slab, Rail, 20, 2);
-            Text(R(265, 99, 650, 52), "BỘ LỌC", 32, Ivory, Face.Smash);
-            ArtFilters(R(425, 102, 575, 44));
-            Right(R(1010, 102, 270, 44), "Chọn một mục ở mỗi nhóm", 16, Pale, Face.Plain);
-            float y = OptionsGrid(170, "Chủ đề", themes, ref theme, 5);
-            y = OptionsGrid(y, "Vai trò trong bộ", roles, ref role, 5);
-            OptionsGrid(y, "Loại lá", Types, ref type, 6);
-            if (Button(R(265, 740, 197, 52), "Bỏ tất cả"))
+            Rect panel = R(48, 80, 1504, 744);
+            Framed(panel);
+            Text(R(88, 84, 160, 64), "BỘ LỌC", 26, Ivory, Face.Bold);
+            ArtFilters(R(264, 96, 736, 40));
+            Right(R(1008, 96, 440, 40), "Chọn một mục ở mỗi nhóm", 16, Pale, Face.Plain);
+            float y = OptionsGrid(156, "Chủ đề", themes, ref theme);
+            y = OptionsGrid(y, "Vai trò trong bộ", roles, ref role);
+            OptionsGrid(y, "Loại lá", Types, ref type);
+            if (Button(R(88, 752, 200, 48), "Bỏ tất cả"))
             {
                 ResetFilters();
                 Filter();
             }
-            Mid(R(475, 740, 543, 52), results.Count == 0 ? "Thử bỏ bớt điều kiện đang chọn" :
+            Mid(R(304, 752, 896, 48), results.Count == 0 ? "Thử bỏ bớt điều kiện đang chọn" :
                 "Kết hợp với ô tìm kiếm và thẻ đang mở", 16, Pale, Face.Plain, 12);
-            if (Button(R(1040, 740, 294, 52), "Xem " + results.Count + " lá", Mint, true, 18, true)) Escape();
-            CloseButton(panel);
+            if (Button(R(1216, 752, 296, 48), "Xem " + results.Count + " lá", Mint, true, 18, true)) Escape();
+            CloseButton(panel, 1512);
         }
 
-        float OptionsGrid(float y, string heading, string[] labels, ref int chosen, int cols)
+        float OptionsGrid(float y, string heading, string[] labels, ref int chosen)
         {
-            Text(R(265, y, 860, 36), heading, 20, Ivory, Face.Bold);
-            y += 46;
-            float pitch = 1080f / cols;
+            Text(R(88, y, 1424, 32), heading, 20, Ivory, Face.Bold);
+            y += 36;
+            const int cols = 8;
+            const float pitch = 1432f / cols;
             for (int i = 0; i < labels.Length; i++)
             {
-                Rect cell = R(265 + i % cols * pitch, y + i / cols * 48, pitch - 10, 39);
+                Rect cell = R(88 + i % cols * pitch, y + i / cols * 48, pitch - 8, 40);
                 if (Tab(cell, labels[i], chosen == i))
                 {
                     chosen = chosen == i ? 0 : i;
                     Filter();
                 }
             }
-            return y + ((labels.Length + cols - 1) / cols) * 48 + 26;
+            return y + ((labels.Length + cols - 1) / cols) * 48 + 16;
         }
 
 
         void Shelf()
         {
-            Rect panel = R(143, 73, 1314, 754);
-            Border(panel, Slab, Rail, 20, 2);
-            Text(R(182, 92, 430, 53), "TỦ BỘ BÀI", 32, Ivory, Face.Smash);
-            Right(R(683, 96, 684, 46), "Mở bộ để sửa hoặc chọn vào trận", 17, Pale, Face.Plain);
-            if (Tab(R(183, 164, 246, 48), "Bộ mẫu   " + db.decks.Length, !onShelf))
+            Rect panel = R(144, 72, 1312, 752);
+            Framed(panel);
+            Text(R(184, 76, 432, 64), "TỦ BỘ BÀI", 26, Ivory, Face.Bold);
+            Right(R(656, 88, 696, 40), "Mở bộ để sửa hoặc chọn vào trận", 17, Pale, Face.Plain);
+            if (Tab(R(184, 160, 248, 48), "Bộ mẫu   " + db.decks.Length, shelf == DeckShelf.Stock))
             {
-                onShelf = false;
+                shelf = DeckShelf.Stock;
                 shelfPage = 0;
             }
-            if (Tab(R(440, 164, 246, 48), "Đã lưu   " + slots.Count, onShelf))
+            if (Tab(R(440, 160, 248, 48), "Đã lưu   " + slots.Count, shelf == DeckShelf.Saved))
             {
-                onShelf = true;
+                shelf = DeckShelf.Saved;
                 shelfPage = 0;
             }
-            if (Button(R(1161, 164, 256, 47), "+   Tạo bộ trống", Sun))
+            if (allowReviewed && Tab(R(696, 160, 304, 48), db.curated.Length + " bộ đủ ảnh", shelf == DeckShelf.Reviewed))
+            {
+                shelf = DeckShelf.Reviewed;
+                shelfPage = 0;
+            }
+            if (Button(R(1160, 160, 256, 48), "+   Tạo bộ trống", Sun))
             {
                 RequestDeck(new Deck { id = NewId(), name = "Bộ của tôi", main = Array.Empty<string>(), extra = Array.Empty<string>() });
                 return;
             }
-            int total = onShelf ? slots.Count : db.decks.Length;
+            int total = shelf == DeckShelf.Saved ? slots.Count : shelf == DeckShelf.Reviewed ? db.curated.Length : db.decks.Length;
+            if (shelf == DeckShelf.Reviewed && total > 0 && total <= 4)
+            {
+                // With room for all four lists, show how each one plays before
+                // the player commits to leaving the editor or replacing a draft.
+                for (int i = 0; i < total; i++)
+                    if (ReviewedCard(R(184 + i % 2 * 624, 232 + i / 2 * 284, 608, 268), db.curated[i])) return;
+                CloseButton(panel, 1416);
+                return;
+            }
             int pages = Math.Max(1, (total + ShelfSize - 1) / ShelfSize);
-            var list = R(183, 234, 1234, 483);
+            var list = R(184, 232, 1232, 488);
             shelfPage = Scroll(list, shelfPage, pages);
             if (total == 0)
             {
                 Border(list, Night, Rail, 10);
-                Mid(R(183, 411, 1234, 64), "Chưa lưu bộ nào", 27, Ivory);
-                Mid(R(183, 477, 1234, 49), "Chọn bộ mẫu hoặc tạo bộ trống rồi lưu bản riêng vào đây.", 19, Pale, Face.Plain);
+                Mid(R(184, 408, 1232, 64), "Chưa lưu bộ nào", 27, Ivory);
+                Mid(R(184, 480, 1232, 48), "Chọn bộ mẫu hoặc tạo bộ trống rồi lưu bản riêng vào đây.", 19, Pale, Face.Plain);
             }
             for (int k = 0; k < ShelfSize && shelfPage * ShelfSize + k < total; k++)
             {
                 int i = shelfPage * ShelfSize + k;
-                Deck deck = onShelf ? slots[i] : db.decks[i];
-                if (ShelfCard(R(183 + k % 3 * 417, 234 + k / 3 * 166, 400, 149), deck)) return;
+                Deck deck = shelf == DeckShelf.Saved ? slots[i] : shelf == DeckShelf.Reviewed ? db.curated[i].deck : db.decks[i];
+                if (ShelfCard(R(184 + k % 3 * 416, 232 + k / 3 * 168, 400, 152), deck)) return;
             }
-            shelfPage = Page(R(686, 746, 228, 43), shelfPage, pages);
-            CloseButton(panel);
+            shelfPage = Page(R(688, 744, 224, 48), shelfPage, pages);
+            CloseButton(panel, 1416);
+        }
+
+        internal static Rect ReviewedPlan(Rect r) => R(r.x + 196, r.y + 106, r.width - 216, r.height - 118);
+
+        bool ReviewedCard(Rect r, Curated item)
+        {
+            var deck = item.deck;
+            bool active = draft.id == deck.id, hover = Hot(r);
+            Border(r, hover ? Card : Night, active ? Mint : hover ? Sky : Rail, 12, active ? 2 : 1);
+            float x = r.x + 20, left = r.x + 196;
+            Artwork(R(x, r.y + 20, 156, 156), db.Id(item.face));
+            var action = R(x, r.y + 192, 156, 52);
+            Box(action, active ? Mint : hover ? Sky : Card, 7);
+            var ink = active || hover ? Ink : Mint;
+            Text(R(x + 13, action.y, 116, 52), active ? "Đang mở" : "Mở bộ", 17, ink, Face.Bold, TextAnchor.MiddleLeft, false, 12);
+            Chevron(new Vector2(action.xMax - 16, action.center.y), 1, ink, 5);
+            var plan = ReviewedPlan(r);
+            Text(R(left, r.y + 13, plan.width, 44), DuelLanguage.DeckName(deck.name), 26, Ivory, Face.Bold, TextAnchor.MiddleLeft, false, 16, true);
+            Text(R(left, r.y + 56, plan.width, 34), item.plan.theme + "    /    " + deck.main.Length + " chính    /    " + deck.extra.Length + " phụ",
+                17, Pale, Face.Bold, TextAnchor.MiddleLeft, false, 12);
+            Box(R(left, r.y + 94, plan.width, 1), Rail);
+            Para(plan, item.plan.plan, 18, Ivory, Face.Plain, 14);
+            if (!Hit(r, "Mở bộ " + deck.name)) return false;
+            RequestDeck(deck);
+            return true;
+        }
+
+        (int cover, int pending) ShelfArt(Deck deck)
+        {
+            if (shelfArt.TryGetValue(deck, out var cached)) return cached;
+            int first = -1, cover = -1, pending = 0;
+            void Count(string[] cards)
+            {
+                foreach (string key in cards)
+                {
+                    int id = db.Id(key);
+                    if (id < 0) continue;
+                    if (first < 0) first = id;
+                    // Count copies in both zones, just like the deck totals.
+                    if (prints.Pending(id)) pending++;
+                    else if (cover < 0) cover = id;
+                }
+            }
+            Count(deck.main);
+            Count(deck.extra);
+            return shelfArt[deck] = (cover < 0 ? first : cover, pending);
         }
 
         bool ShelfCard(Rect r, Deck deck)
         {
-            int id = deck.main.Length > 0 ? db.Id(deck.main[0]) : deck.extra.Length > 0 ? db.Id(deck.extra[0]) : -1;
+            bool onShelf = shelf == DeckShelf.Saved;
+            var (id, pending) = ShelfArt(deck);
             bool active = draft.id == deck.id;
             bool hover = Hot(r);
             string reason = onShelf ? ShelfIssue(deck) : null;
@@ -1680,20 +1870,22 @@ namespace MemeDuel
             if (reason == null)
             {
                 float left = r.x + 149;
-                Text(R(left, r.y + 14, 231, 55), deck.name, 19, Ivory, Face.Bold, TextAnchor.UpperLeft, true, 12, true);
-                Text(R(left, r.y + 70, 233, 26), count, 15, Pale, Face.Plain);
+                Text(R(left, r.y + 12, 231, pending > 0 ? 42 : 55), DuelLanguage.DeckName(deck.name), 19, Ivory, Face.Bold, TextAnchor.UpperLeft, true, 12, true);
+                Text(R(left, r.y + (pending > 0 ? 54 : 70), 233, 24), count, 15, Pale, Face.Plain);
+                if (pending > 0)
+                    Text(R(left, r.y + 78, 233, 24), "Chờ ảnh  " + pending, 15, Sun, Face.Bold);
                 Text(R(left, r.y + 103, 134, 32), active ? "Đang mở" : "Mở bộ", 16, Mint, Face.Bold);
             }
             else
             {
-                Text(R(r.x + 92, r.y + 6, 294, 42), deck.name, 17, Ivory, Face.Bold, TextAnchor.MiddleLeft, true, 12, true);
+                Text(R(r.x + 92, r.y + 6, 294, 42), DuelLanguage.DeckName(deck.name), 17, Ivory, Face.Bold, TextAnchor.MiddleLeft, true, 12, true);
                 Text(R(r.x + 92, r.y + 49, 105, 25), deck.main.Length < 40 ? "Bản nháp" : "Cần sửa",
                     15, Sun, Face.Bold, TextAnchor.MiddleLeft, false, 11);
                 Right(R(r.x + 201, r.y + 49, 184, 25), count, 14, Pale, Face.Plain, 11);
                 Box(R(r.x + 14, r.y + 81, r.width - 28, 1), Rail);
                 Text(R(r.x + 14, r.y + 85, 295, 58), reason, 15, Warning, Face.Plain, TextAnchor.MiddleLeft, true, 11);
             }
-            if (onShelf && Button(R(r.xMax - 79, r.y + 99, 65, 35), "Xóa", null, !readOnly, 14))
+            if (onShelf && Button(R(r.xMax - 88, r.y + 96, 72, 40), "Xóa", null, !readOnly, 14))
             {
                 DeleteSlot(deck);
                 return true;
@@ -1706,12 +1898,12 @@ namespace MemeDuel
 
         void Confirm()
         {
-            Rect panel = R(451, 294, 698, 312);
-            Border(panel, Slab, Rail, 18, 2);
-            Text(R(487, 323, 615, 51), confirmTitle, 29, Ivory, Face.Smash);
-            Para(R(487, 393, 624, 100), confirmBody, 19, Pale, Face.Plain, 14);
-            if (Button(R(487, 517, 260, 52), "Hủy")) Escape();
-            if (Button(R(769, 517, 344, 52), confirmButton, Warning))
+            Rect panel = R(448, 296, 704, 312);
+            Framed(panel);
+            Text(R(488, 300, 616, 64), confirmTitle, 26, Ivory, Face.Bold);
+            Para(R(488, 392, 624, 104), confirmBody, 19, Pale, Face.Plain, 14);
+            if (Button(R(488, 520, 264, 48), "Hủy")) Escape();
+            if (Button(R(768, 520, 344, 48), confirmButton, Warning))
             {
                 var action = confirmed;
                 Escape();

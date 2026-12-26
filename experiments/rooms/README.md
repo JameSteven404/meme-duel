@@ -1,5 +1,7 @@
 # Phòng hai người chơi thử trên máy phát triển
 
+> **Chưa chuyển sang luật mới.** `worker.mjs` còn đọc gói của luật cũ, lõi phòng giờ chỉ nhận `rules: 3`. Muốn chạy lại các số dưới đây thì dùng commit `451d2438`.
+
 Bản Windows dùng [Rust LAN v2](../../arena/lan/README.md). Mục này dành cho thử nghiệm **phòng Internet v1 ở địa chỉ nội bộ 127.0.0.1**. Cả hai cùng gọi [lõi phòng](../../arena/room/src/lib.rs). Hai giao thức có bộ tính năng khác nhau. Xem [so sánh phương án và chi phí](../../docs/rust/CHOI-VOI-BAN.md).
 
 ## Dựng và thử
@@ -22,7 +24,6 @@ node cost/probe.mjs
 
 - `npm run wasm` dựng lại bảng ID, mô-đun Rust và dấu SHA-256 nhận dạng phiên bản. Dựng lại sau khi sửa luật. `npm run dev` mở máy chủ phát triển cục bộ, Ctrl+C để đóng. Bản thử chặn truy cập ra ngoài và yêu cầu đến từ trình duyệt. Nó không có giao diện cho người chơi. Các phép đo tự mở rồi đóng máy chủ riêng.
 - `npm test` kiểm hai ghế và quyền xem, gửi lại nước, hai bên rớt cùng lúc, khôi phục khi khởi động lại, tách phòng và hết hạn.
-- `node adapter/verify.mjs "đường-dẫn-Unity/Editor/Data"` dùng Mono trong Unity để đọc và so kết quả trên Windows. Cần `arena/out/guide/library.json` do bản dựng game tạo. Không mở trình biên tập. [Mã thử](adapter/verify.mjs) kiểm cả các góc nhìn sau khi đảo ghế.
 - `node cost/verify.mjs` kiểm công thức bằng Node. `node cost/probe.mjs` đo hai ván từ bộ cố định bằng cách gắn bộ đếm vào một bản Worker dùng riêng cho kiểm thử. Sau khi dựng hướng dẫn bằng `node scripts/arena/album.mjs` từ gốc kho, chạy `node experiments/rooms/cost/screen.mjs` để kiểm bảng chi phí ngoại tuyến. Phép kiểm màn hình dùng Playwright trong dự án chính.
 
 ## Quy tắc của phòng thử

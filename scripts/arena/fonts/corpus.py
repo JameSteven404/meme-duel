@@ -34,18 +34,21 @@ def inventory():
         raise ValueError("Unity scripts missing")
     files.extend(DATA / name for name in (
         "source.json", "art-inbox.json", "print-aliases.json",
-        "academy.json", "practice.json", "showcase.json", "tutorials.json",
-        "presets.json", "rules.tsv", "strategy.tsv", "tags.json",
+        "academy.json", "practice.json", "showcase.json",
+        "decks.json", "effects.jsonl", "strategy.tsv", "tags.json",
     ))
+    # The words between names and numbers on a card.
+    files.extend(REPO / "arena/core/src/duel" / name for name in ("text.rs", "face.rs"))
     for path in files:
         shared.update(read(path))
+    shared.discard(ord("␠"))  # Marks a space in the rules of SummonNames.cs. It is never drawn.
     # MemeSource.Draw shows the notes and names. Full URLs and individual
     # photographer credits live in the separately rendered HTML guide.
     for review in read_json(DATA / "meme-review.json").values():
         shared.update(characters(review["meme"] + " " + review["note"]))
 
-    # Match the messages tables and per-locale Academy files in languages.mjs.
-    regional = {r: read(I18N / lang / "academy.json") for r, lang in LANG.items()}
+    # Match the messages tables in languages.mjs.
+    regional = {r: set() for r in LANG}
     columns = read_json(I18N / "common.json")["locales"]
     for path in sorted(I18N.glob("*.json")):
         table = read_json(path)
@@ -59,4 +62,7 @@ def inventory():
             shared.update(characters(row[columns.index("vi")]))
             for role, language in LANG.items():
                 regional[role].update(characters(row[columns.index(language)]))
+    for row in read_json(DATA / "card-words.json")["phrases"].values():
+        for role, language in LANG.items():
+            regional[role].update(characters(row[columns.index(language)]))
     return {role: shared | chars for role, chars in regional.items()}
