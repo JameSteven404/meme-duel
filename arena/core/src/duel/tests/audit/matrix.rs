@@ -223,7 +223,7 @@ impl Coverage {
         let Ok(path) = std::env::var("MEME_AUDIT_MATRIX") else {
             return;
         };
-        let tested = contract::all_cells();
+        let (tested, accepts) = contract::all_cells();
         let total = TIMES.len() * TAGS.len() * (PLACES.len() + 1) * 2;
         let seen = self.0.len();
         let mut doc = format!(
@@ -232,13 +232,15 @@ impl Coverage {
             Mỗi cặp là bên đang lượt / bên kia. Số là hạt nhỏ nhất tái hiện trong kho thật, kể cả số 0. \
             K là phép thử riêng về cách nhận và truyền sự kiện, chưa chứng minh có thể đi tới đó trong ván. \
             Mọi ô có số cũng chạy phép thử riêng. [Cách đọc và tái hiện](C2-SOAT-CHEO.md).\n\n\
+            Trong {tested} ô thử riêng ở cả hai ghế, {accepts} ô có ít nhất một điều kiện được `hears` nhận. \
+            {} ô còn lại chỉ kiểm từ chối ở hàm này. Mọi ô đã thử đều kiểm thông tin hiển thị của hai bên.\n\n\
             Chặng lấy khi ghi sự kiện. Vùng và bên lấy theo vị trí lá ngay sau sự kiện. \
             Với Lp, bên là người đổi điểm, vùng là chỗ lá gây ra. Shuffled dùng chủ bộ bài. \
             Enter dùng người đang lượt. Dấu ∅ là sự kiện không kèm lá, khác với Void.\n\n\
             | Mã | Vì sao không xảy ra trong lõi này |\n| --- | --- |\n\
             | C | Enter và Shuffled không mang lá. |\n\
             | N | Nơi phát cần có lá. Mọi lần đổi LP đang dùng đều có nguồn. |\n\
-            | M | Chỉ xảy ra với quái ở vùng quái. |\n\
+            | M | Với kho hiện tại, chỉ xảy ra với quái ở vùng quái. |\n\
             | S | Úp bài xuống sân cần vùng quái, phép bẫy hoặc sân. |\n\
             | L | Người đang lượt đổi chặng, úp bài và tấn công. Chỉ quái bên kia là đích của đòn. |\n\
             | P | Lệnh úp bài chỉ có ở Main1 và Main2. |\n\
@@ -246,7 +248,7 @@ impl Coverage {
             | D | Fight chỉ ghi trong năm nhịp sát thương. |\n\
             | B | Beat chỉ có lúc dọn quái đã thua, kể cả khi hiệu ứng dừng giao chiến sau tính sát thương. |\n\
             | T | TurnEnd chỉ sửa tay, hết hạn hiệu ứng, trả quái, dọn sân và chuyển lượt. Không mở chuỗi. |\n\n",
-            tested - seen, total - tested
+            tested - seen, total - tested, tested - accepts
         );
         for tag in TAGS {
             writeln!(doc, "## {tag:?}\n").unwrap();

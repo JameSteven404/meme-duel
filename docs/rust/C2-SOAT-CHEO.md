@@ -87,10 +87,13 @@ Mẫu 15.210 ván gồm toàn bộ 39 × 39 cặp bộ có thứ tự, đổi ng
 
 [Bộ kiểm lựa chọn](../../arena/core/src/duel/tests/audit/choices.rs) xét mọi mục trước khi bốc, gồm loại lệnh, ghế, lá, vùng, chặng, mục tiêu, nguyên liệu, phí và vị trí. Có tái sử dụng bộ lọc của lõi nên chưa thể loại trừ lỗi chung giữa việc tạo và kiểm phương án. Sau mỗi bước, đối chiếu vị trí, chủ gốc và mã từng lá, mọi lá sinh thêm phải là token. Tại câu sau ba nước, thử gửi hai chỉ số sai rồi phát lại. Cuối ván thử đi tiếp và so lại băng qua JSON, hai trạng thái bàn, câu đang hỏi, lịch sử và hai góc nhìn.
 
+Với lá có nhiều nhóm chọn, phép rà tổng quát có thể nhận một lá hợp lệ cho nhóm khác của cùng nguồn. [Hai phép thử theo nhóm](../../arena/core/src/duel/tests/audit/groups.rs) kiểm riêng danh sách phương án trước khi chọn và vùng của từng bản sau khi giải. N19 phải chọn quái ngửa bên mình rồi tới quái bên kia. Hai hiệu ứng của 5B9 lấy từ bộ lên tay hoặc gọi từ tay lên sân. Mỗi bài thử có tám nhánh trên hai ghế, dùng các bản cùng tên để phát hiện nhầm vị trí. Chưa kiểm tách nhóm như vậy cho mọi lá.
+
 [Ma trận](C2-MA-TRAN.md) gồm 18 loại sự kiện × 15 chặng × 11 giá trị vùng (10 vùng và trường hợp không có lá) × 2 bên. Ghi chặng ngay lúc phát sự kiện bằng trường chỉ có trong bản thử. Với sự kiện chuyển lá, còn kiểm cả vùng đi và vùng đến.
 
 - **574 ô** đã gặp trong ván, có hạt nhỏ nhất để tái hiện và kiểm sự kiện hiển thị từ hai phía. Cả 18 loại sự kiện đều có ví dụ thật. Bảng dùng 232 hạt khác nhau. Chạy riêng từng hạt cũng đạt 232/232.
-- **1.837 ô K** chỉ có phép thử riêng. [Bộ thử đầu nhận](../../arena/core/src/duel/tests/audit/matrix/contract.rs) đưa sự kiện vào lõi, kiểm nhận đúng và từ chối sai cho cả hai phía, kiểm dữ liệu góc nhìn, không giả định có thể đi đến ô đó bằng một lá hiện tại. Cả 574 ô có hạt cũng qua bước này. Có phép thử riêng cho tốc độ kích hoạt, lá vừa úp và năm nhịp sát thương.
+- **1.837 ô K** chỉ có phép thử riêng. [Bộ thử đầu nhận](../../arena/core/src/duel/tests/audit/matrix/contract.rs) đưa sự kiện vào lõi, kiểm hiển thị từ hai phía và đổi ghế đi trước. Cả 574 ô có hạt cũng qua bước này. Trong 2.411 ô đó, 782 ô có ít nhất một điều kiện khớp trong `hears`, 1.629 ô chỉ kiểm các điều kiện phải bỏ qua tại hàm này. Cùng một ô phải cho kết luận khớp hay không như nhau khi đảo ghế và điều kiện sở hữu. Không suy ra một lá hiện có đi tới được mọi ô K.
+- Ba cửa riêng có ca thử hai ghế trong cùng tệp. Kiểm mắt xích trên cùng khi đổi từ phép sang bẫy, khoảnh khắc còn vô hiệu được lượt gọi, và quyền mở hiệu ứng cuối lượt khi đang mở chặng, chuẩn bị đóng, đã dùng hoặc đang có chuỗi. Đây là các tình huống độc lập, không tính thêm ô có hạt. Có phép thử riêng cho tốc độ kích hoạt, lá vừa úp và năm nhịp sát thương.
 - **3.529 ô bị loại** có lý do ngay trong bảng. Nếu một ván đi đến ô bị loại, phép thử báo lỗi kèm hạt. Không loại chỉ vì chưa gặp.
 
 ### Lặp tài nguyên và khóa đối thủ
@@ -107,10 +110,10 @@ Quét các nhánh hiệu ứng của 885 dòng được 16 lệnh `Lock`, đều
 
 ## Chạy lại
 
-Từ thư mục gốc, trong phiên PowerShell mới có Cargo và bộ công cụ của dự án. Mỗi phép thử dùng dữ liệu trong kho, không đọc hồ sơ người chơi. Lệnh đầu chạy nhóm thường gồm sáu ván ngẫu nhiên. Phép đo dài và phép dò mở đầu cần chạy riêng. Tên tệp ma trận trỏ tới tệp tạm, chỉ thay bản trong tài liệu sau khi so kết quả.
+Từ thư mục gốc, trong phiên PowerShell mới có Cargo và bộ công cụ của dự án. Mỗi phép thử dùng dữ liệu trong kho, không đọc hồ sơ người chơi. Lệnh đầu chạy các kiểm thử thư viện không đánh dấu bỏ qua, gồm sáu ván ngẫu nhiên của bộ soát. Dùng môi trường mặc định, không đặt `MEME_POOL` hay biến `MEME_AUDIT_*` trước lệnh đó. Phép đo dài và phép dò mở đầu cần chạy riêng. Tên tệp ma trận trỏ tới tệp tạm, chỉ thay bản trong tài liệu sau khi so kết quả.
 
 ```powershell
-cargo test --locked -p meme-duel-core --lib -- duel::tests::defects::lost_target duel::pool::meme bridge::tests::custom_decks duel::tests::audit
+cargo test --locked -p meme-duel-core --lib
 
 $env:RUST_TEST_THREADS = '1'
 $env:MEME_AUDIT_DUELS = '22815'
