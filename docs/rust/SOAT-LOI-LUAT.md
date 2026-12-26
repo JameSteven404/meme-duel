@@ -6,7 +6,7 @@ phép thử ở `defects.rs` và `rules.rs` trong `arena/core/src/duel/tests/`. 
 
 ## Còn lại
 
-- Phép trang bị bị vô hiệu hiệu ứng thì ở lại sân hay xuống Mộ (NEG-3): chưa thấy câu trả lời của Konami, lõi đang cho xuống Mộ.
+- Phép trang bị bị vô hiệu hiệu ứng thì ở lại sân hay xuống Mộ (NEG-3): xuống Mộ, theo ocgcore vì Konami chưa trả lời. Lõi đang làm đúng.
 - "Làm A, đồng thời rút N" (nối bằng `also`) khi bộ bài không đủ: hai nguồn nói ngược nhau (WIN-6, TRG-23), lõi đang cho kích hoạt.
 - Chưa lá thật nào dùng: hai bước gây sát thương hoặc rút cùng lúc cho hai bên thì bên đứng trước thua thay vì hoà (WIN-2, WIN-7);
   "A và rút N" khi bộ bài vừa hụt (WIN-6, TRG-22); lá có lượt kích hoạt bị vô hiệu vẫn tính là rời sân (NEG-2);

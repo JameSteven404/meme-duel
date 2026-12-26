@@ -345,3 +345,96 @@ fn opening_pressure() {
         }
     }
 }
+
+#[test]
+#[ignore]
+fn draw_loop_options() {
+    let count: u64 = std::env::var("MEME_AUDIT_OPENINGS").map_or(1_950, |s| s.parse().unwrap());
+    let book = crate::catalog();
+    let rivals: Vec<_> = pool()
+        .decks
+        .iter()
+        .map(|d| pool().deck(d).unwrap())
+        .collect();
+    let piece = |c: &str| matches!(c, "X1" | "X2" | "X3" | "X4" | "X5");
+    for line in std::env::var("MEME_RUSH").unwrap().lines() {
+        let (name, list) = line.split_once('=').unwrap();
+        let main = list
+            .split_whitespace()
+            .flat_map(|w| {
+                let (c, n) = w.split_once('*').unwrap_or((w, "1"));
+                let card = crate::card(book.code(c).unwrap());
+                std::iter::repeat_n(
+                    card.id.clone(),
+                    if pool()
+                        .deck(&Deck {
+                            main: vec![card.id.clone()],
+                            ..Deck::default()
+                        })
+                        .unwrap_err()
+                        .contains("chờ xác nhận")
+                    {
+                        0
+                    } else {
+                        n.parse::<usize>().unwrap().min(card.limit)
+                    },
+                )
+            })
+            .take(40)
+            .collect();
+        let attack = pool()
+            .deck(&Deck {
+                main,
+                ..Deck::default()
+            })
+            .unwrap();
+        let (mut wins, mut acts) = (0, 0);
+        for seed in 0..count {
+            let first = (seed % 2) as Seat;
+            let mut decks = [attack.clone(), rivals[seed as usize % rivals.len()].clone()];
+            if first == 1 {
+                decks.swap(0, 1);
+            }
+            let mut d = Duel::start(&pool().rules, &decks, seed, first, false);
+            while let Some(p) = &d.ask {
+                if d.live.turn != 1 {
+                    break;
+                }
+                assert!(d.moves.len() < 900);
+                let find = |a| p.opts.iter().position(|o| o.act == a);
+                let code = |o: &Opt| {
+                    o.card
+                        .map(|u| d.live.row(u).code.clone())
+                        .unwrap_or_default()
+                };
+                let i = if p.seat != first {
+                    find(Act::Activate).or(find(Act::Pass))
+                } else if p.ask == Ask::Act && d.live.stage == Stage::Main1 {
+                    // Gọi quái trước để thoả điều kiện, rồi rút hết mức. Mảnh thì luôn giữ trên tay.
+                    let s = p
+                        .opts
+                        .iter()
+                        .position(|o| o.act == Act::Summon && !piece(&code(o)));
+                    let Some(i) = s.or(find(Act::Activate)) else {
+                        break;
+                    };
+                    acts += usize::from(p.opts[i].act == Act::Activate);
+                    Some(i)
+                } else {
+                    p.opts
+                        .iter()
+                        .position(|o| o.act == Act::Card && !piece(&code(o)))
+                        .or(find(Act::Pass))
+                };
+                d.play(i.unwrap_or(0)).unwrap();
+            }
+            wins +=
+                usize::from(d.base.turn == 1 && d.base.over.is_some_and(|(w, _)| w == first as i8));
+        }
+        println!(
+            "KQ {name}: {wins}/{count} = {:.1}% · {:.1} phép/ván",
+            100.0 * wins as f64 / count as f64,
+            acts as f64 / count as f64
+        );
+    }
+}
