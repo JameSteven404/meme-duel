@@ -126,11 +126,13 @@ namespace MemeDuel
             yield return Press("Quay lại");
             yield return Press("DÙNG BỘ NÀY");
             Verify(page==Place.Setup&&!curatedMatch&&profile.custom?.main.Length==41,"activate without a separate shelf entry");
+            Verify(localNotice,"deck confirmation belongs to this setup");
             Mark("Đổi bộ mẫu mà vẫn giữ bộ tự chọn");
             string edited=JsonUtility.ToJson(profile.custom);
             yield return Observe("my-deck",66);
             yield return Press("deck 1");
             Verify(profile.custom==null&&JsonUtility.ToJson(ReadProfile().parked)==edited,"one preset click keeps all 41 cards");
+            Verify(!(localNotice&&HasToast),"previous deck name hidden after switching");
             yield return Observe("stock",65);
             yield return Press("Học cách đánh");
             Verify(overlay==Overlay.Training,"opening practice");
@@ -142,6 +144,7 @@ namespace MemeDuel
             yield return Observe("restored",62);
             yield return HitPoint(Control("Trước",0),"Trước");
             yield return Press("Linh thú");
+            Verify(!(localNotice&&HasToast),"no previous deck notice in the companion room");
             Mark("Linh thú · Chọn bạn đồng hành");
             yield return Observe("mascots",70);
             yield return Press("Thử Yuzu");

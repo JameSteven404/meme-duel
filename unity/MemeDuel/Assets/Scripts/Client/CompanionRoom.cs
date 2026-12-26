@@ -37,7 +37,7 @@ namespace MemeDuel
             profile.familiar=i;
             CueMate(i,"win");
             Apply();if(!SaveProfile())return;
-            Tell(full?"Đã trang bị cả sân và linh thú.":"Đã chọn "+Names[i]+".",2.25f);
+            Tell(full?"Đã trang bị cả sân và linh thú.":"Đã chọn "+Names[i]+".",2.25f,local:true);
         }
         void TryStand(int i)
         {

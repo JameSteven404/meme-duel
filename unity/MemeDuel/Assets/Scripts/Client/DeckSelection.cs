@@ -96,7 +96,11 @@ namespace MemeDuel
                     Right(R(row.xMax-166,row.y+17,143,36),settingsAway?"Bạn":"Máy",16,settingsAway?Mint:Rose);
                 }
                 if(Hit(row,"Chọn "+item.deck.name)){
-                    if(settingsAway)pickAway=i;else pickHome=i;
+                    if(settingsAway)pickAway=i;
+                    else{
+                        if(pickHome!=i&&localNotice)toastEnd=0;
+                        pickHome=i;
+                    }
                 }
             }
             Box(R(48,732,640,116),C(0x101f40),11);
