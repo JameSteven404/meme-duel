@@ -13,6 +13,9 @@ namespace MemeDuel
     {
         // CracksAt: the ground starts to give. FallsAt: the first piece goes, the last one StoneArt.FallSpread later.
         const float CracksAt=.80f,FallsAt=1.42f,WordAt=2.62f,EndLength=4.9f,Ruin=1.1f,Drop=12,Sinking=1.25f;
+        const float WordLength=EndLength-WordAt;
+        internal float ResultWordAt=>strike.Last?StrikeTiming.VerdictAt:WordAt;
+        float RuinTime=>strike.Last?StrikeTiming.RuinTime(OutroTime,FallsAt,FallsAt+StoneArt.FallSpread+Sinking):OutroTime;
         // The sound of the collapse has its big fall this far in.
         const float QuakeLead=.60f;
         internal const float EndShade=.40f;
@@ -47,10 +50,11 @@ namespace MemeDuel
         // The cards of the losing side go first, from the middle of the row outwards.
         void EndingBeat()
         {
-            float t=OutroTime;
+            float t=RuinTime;
             var blow=tremors[0];
             foreach(var next in tremors)if(t>=next.at)blow=next;
             Shock(t-blow.at,blow.power*Shake,Vector3.forward);
+            CarryBlow(StrikeAge,strikeUnit);
             foreach(var s in slots){
                 // The cat in the pit keeps its cards in its mouth.
                 if(!s.occupied||!Gone(s.side)||s.zone==Zone.Grave&&Swallows(s.side))continue;
@@ -67,9 +71,13 @@ namespace MemeDuel
             }
             for(int seat=0;seat<2;seat++)if(Gone(seat))BreakHand(seat,t);
             SweepShards();
-            if(!quaked&&t>=FallsAt-QuakeLead){quaked=true;sound?.Cue("quake");}
+            float quake=(strike.Last?StrikeTiming.CollapseAt:FallsAt)-QuakeLead;
+            if(!quaked&&OutroTime>=quake){quaked=true;sound?.Cue("quake");}
             Collapse(t);
-            if(worded||t<WordAt)return;
+            if(strike.Last&&sound!=null)
+                sound.ResultBreath=OutroTime<ResultWordAt?
+                    Ease(StrikeTiming.StillAt-.72f,StrikeTiming.StillAt,OutroTime):0;
+            if(worded||OutroTime<ResultWordAt)return;
             worded=true;announced=goalView;
             for(int side=0;side<2;side++)if(!Gone(side))pets[side].React("win");
             sound?.Cue(DuelAudio.ResultCue(goalView.winner));
@@ -101,7 +109,7 @@ namespace MemeDuel
         {
             if(!Gone(seat))return StoneArt.Pieces;
             int n=0;
-            for(int i=0;i<StoneArt.Pieces;i++)if(closing&&Finale&&OutroTime<FallsAt+StoneArt.WaitOf(seat,i))n++;
+            for(int i=0;i<StoneArt.Pieces;i++)if(closing&&Finale&&RuinTime<FallsAt+StoneArt.WaitOf(seat,i))n++;
             return n;
         }
         internal bool TableGone(int seat)=>!table[seat].enabled&&podiums[seat].localScale.x<.001f&&!scars[seat].enabled&&
@@ -190,23 +198,24 @@ namespace MemeDuel
             // Until its turn comes a card stays in the hand. From then on BreakHand has it.
             for(int seat=0;seat<2;seat++)if(Gone(seat)){
                 var hand=goalView.sides[seat].hand;
-                for(int i=0;i<hand.Length;i++)if(t<BreaksAt(hand.Length,i))
+                for(int i=0;i<hand.Length;i++)if(RuinTime<BreaksAt(hand.Length,i))
                     FlatPrint(hand[i],HandLayout.Bounds(seat,hand.Length,i,reviewHand),HandLayout.Angle(seat,hand.Length,i),1,Team(seat));
             }
             // Nothing covers the table while it falls. The light shade of the result comes in at the very end,
             // and a replay goes back to its table.
-            float last=Ease(EndLength-.45f,EndLength,t),leave=1-Ease(EndLength-.25f,EndLength,t);
+            float last=Ease(endingLength-.45f,endingLength,t),leave=1-Ease(endingLength-.25f,endingLength,t);
             if(!reviewHand)Box(R(0,0,1600,900),C(0x020617,EndShade*last));
-            float a=Ease(WordAt,WordAt+.12f,t)*leave;
+            float wordTime=ResultWordAt;
+            float a=Ease(wordTime,wordTime+.12f,t)*leave;
             if(a<=0)return;
             Color key=goalView.winner==0?Mint:goalView.winner==1?Rose:Sun;
             var centre=new Vector2(800,420);
             Box(R(0,300,1600,240),Alpha(Ink,.62f*a));
             Box(R(0,300,1600,5),Alpha(key,a));Box(R(0,535,1600,5),Alpha(key,a));
-            if(goalView.winner==0){hue=key;VictoryConfetti(centre,Mathf.InverseLerp(WordAt,WordAt+1.5f,t),a,720);}
+            if(goalView.winner==0){hue=key;VictoryConfetti(centre,Mathf.InverseLerp(wordTime,wordTime+1.5f,t),a,720);}
             var saved=GUI.matrix;
             // It lands from close up and keeps drifting a little.
-            float size=1+.7f*(1-Ease(WordAt,WordAt+.17f,t))+.04f*Mathf.InverseLerp(WordAt,EndLength,t);
+            float size=1+.7f*(1-Ease(wordTime,wordTime+.17f,t))+.04f*Mathf.InverseLerp(wordTime,endingLength,t);
             GUI.matrix=saved*Matrix4x4.TRS(centre,Quaternion.identity,new Vector3(size,size,1))*Matrix4x4.Translate(-centre);
             var word=goalView.winner==0?"BẠN THẮNG!":goalView.winner==1?"THUA RỒI":"HÒA";
             var area=Central(centre,1380,220);

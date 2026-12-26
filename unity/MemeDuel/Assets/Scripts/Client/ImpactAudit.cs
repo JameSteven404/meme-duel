@@ -44,23 +44,40 @@ namespace MemeDuel
         IEnumerator RecordProbe(Moment clip,string title,int hold=11)
         {
             int first=frame,openAt=-1,hitAt=-1;
+            int touch=-1,split=-1,tally=-1,digit=-1,still=-1,word=-1;
             Mark(title);
             OpenProbe(clip);
+            int left=Board.sides[0].lp,right=Board.sides[1].lp;
             yield return Drawn;
             for(int n=0;n<1800&&(playingReplay||stage.Busy||waitingForSeal);n++){
                 yield return Drawn;
                 // The player audit increments frame immediately after writing
                 // the JPEG and the corresponding PCM block.
-                if(!recording||stage.ImpactVoice==0)continue;
+                if(!recording)continue;
+                if(stage.Striking&&stage.StrikeAge>=0){
+                    if(touch<0)touch=frame-1;
+                    if(split<0&&stage.SplitHeard)split=frame-1;
+                    if(digit<0&&(left!=stage.Points(0,Board.sides[0].lp)||right!=stage.Points(1,Board.sides[1].lp)))digit=frame-1;
+                    if(tally<0&&stage.CounterTime>0&&(stage.LifeChange(0)!=0||stage.LifeChange(1)!=0))tally=frame-1;
+                }
+                if(stage.Finale&&touch>=0){
+                    if(still<0&&Board.winner>=0&&stage.TableGone(1-Board.winner))still=frame-1;
+                    if(word<0&&stage.Announced(Board))word=frame-1;
+                }
+                if(stage.ImpactVoice==0)continue;
                 if(openAt<0&&stage.LandsIn<=0)openAt=frame-1;
                 if(hitAt<0&&stage.SinceContact>=0){
                     hitAt=frame-1;
+                    Verify(!stage.HasChips&&(stage.ImpactVoice==8||!stage.HasCrater),
+                        "only top-weight tributes may fracture the board on a full arrival "+title);
                     Verify(openAt>=first&&openAt<hitAt,"visible reveal before contact "+title);
                     Debug.Log("ARRIVAL "+stage.Shot.way+" "+stage.SummonedCode+
                         " start="+first+" open="+openAt+" contact="+hitAt+" voice="+stage.ImpactVoice);
                 }
             }
             Verify(!stage.Busy&&!waitingForSeal&&Board.rev==endStep&&stage.AtRest,"record "+title);
+            if(touch>=0)Debug.Log("STRIKE start="+first+" contact="+touch+
+                " split="+split+" count="+tally+" digit="+digit+" still="+still+" word="+word);
             yield return Frames(Board.Over?Math.Max(24,hold):hold);
             probeName=null;
         }
@@ -72,8 +89,9 @@ namespace MemeDuel
             }
             profile.neon=true;profile.skin=0;profile.familiar=3;
             foreach(var (way,big,title) in callings)yield return RecordProbe(Arriving(way,big,title),title);
-            // Let the last syllable of the lost attack finish before the next cut.
-            foreach(var (what,mine,theirs,title) in fights)yield return RecordProbe(Fight(title,mine,theirs),title,what=="fight-lost"?38:11);
+            // The recoil now lets the comic tail finish. Leave a few frames
+            // before the next edit even if the last card entered a quick zone.
+            foreach(var (what,mine,theirs,title) in fights)yield return RecordProbe(Fight(title,mine,theirs),title,what=="fight-lost"?17:11);
             yield return ShootClip(Array.FindIndex(reel.clips,k=>k.key=="direct"));
             profile.familiar=0;
             yield return RecordProbe("hit-heavy","Mướp đỡ đòn nặng");
@@ -171,7 +189,8 @@ namespace MemeDuel
                 int crosses=0;
                 bool impact=false,warned=false;
                 int warnings=0;
-                for(int i=0;i<180&&stage.Busy;i++){
+                bool counted=false,quiet=false;
+                for(int i=0;i<720&&stage.Busy;i++){
                     stage.Tick(dt);
                     bool warning=stage.FinishWarning>.01f;
                     if(warning){
@@ -179,7 +198,16 @@ namespace MemeDuel
                         if(!warned)warnings++;
                     }
                     warned=warning;
+                    if(last&&stage.Finale&&stage.OutroTime>2.65f&&stage.OutroTime<3.85f){
+                        Verify(!stage.Announced(b)&&audioBus.ResultBreath>.99f&&stage.TableGone(seat),"pause before the result "+dt);
+                        quiet=true;
+                    }
                     if(!stage.DirectContact)continue;
+                    if(stage.CounterTime>0&&!counted){
+                        float begins=last?1.10f:1.20f;
+                        Verify(stage.StrikeAge>=begins&&stage.StrikeAge<begins+dt+.005f,"count follows the hit "+dt);
+                        counted=true;
+                    }
                     Verify(stage.FinishingStrike==last&&!warning,"final contact "+dt);
                     if(!impact){
                         Verify(stage.StrikeAge<=.027f&&stage.DefendingSeat==seat,"sampled impact "+dt);
@@ -189,6 +217,7 @@ namespace MemeDuel
                     impact=true;
                     peak=Mathf.Max(stage.PeakBoard,peak);
                 }
+                Verify(counted&&quiet==last&&!stage.Busy&&audioBus.ResultBreath==0,"complete result and release music "+dt);
                 Verify(crosses==1&&peak>.31f&&stage.AtRest&&stage.DefendingSeat<0,"coarse step "+dt);
                 Verify(warnings==(last?1:0)&&stage.FinishWarning==0,"finish only once "+dt);
             }
@@ -212,12 +241,16 @@ namespace MemeDuel
                     var from=stage.Find(Zone.Unit,hit.side,hit.slot).face.transform;var to=stage.Find(Zone.Unit,hit.dest,hit.target).face.transform;
                     Vector3 start=from.localPosition,still=default,seat=to.localPosition;
                     float back=0,gap=99,peak=0,thrown=0;
-                    int held=0;
+                    int held=0;float split=-1;
                     var way=(seat-start);way.y=0;way.Normalize();
                     for(int i=0;i<240&&stage.Busy;i++){
                         stage.Tick(dt);
                         if(!stage.Striking)continue;
                         Verify(stage.FinishWarning==0&&!stage.FinishingStrike,"ordinary fight "+what);
+                        if(sounds>0&&split<0){
+                            split=stage.StrikeAge;
+                            Verify(split>=1.099f&&split<1.105f+dt,"card breaks after the rebound "+what+" "+split);
+                        }
                         var flat=to.localPosition-from.localPosition;flat.y=0;
                         if(slams==0)back=Mathf.Max(back,-Vector3.Dot(from.localPosition-start,way));
                         else if(gap>98){gap=flat.magnitude;still=from.localPosition;Verify(stage.StrikeAge<=.027f,"the sound on the blow "+what+" "+dt);}
@@ -287,12 +320,24 @@ namespace MemeDuel
             foreach(var (what,mine,theirs,_) in fights){
                 var clip=Fight(what,mine,theirs);
                 OpenProbe(clip);
-                var marks=new[]{-.3f,-.12f,-.04f,0,.05f,.1f,.16f,.24f,.34f,.42f,.55f};
-                int shot=0;
-                for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
-                    yield return Drawn;
-                    if(stage.Striking&&shot<marks.Length&&stage.StrikeAge>=marks[shot])Snap(what+"-"+(shot++).ToString("00"));
-                }
+                var marks=mine||theirs?
+                    new[]{-.3f,-.12f,-.04f,0,.05f,.1f,.16f,.24f,.34f,.42f,.55f,.8f,.94f,1.066f,1.11f,1.25f,1.55f}:
+                    new[]{-.3f,-.12f,-.04f,0,.05f,.1f,.16f,.24f,.34f,.42f,.55f};
+                int shot=0,pops=0;
+                bool left=false,right=false;
+                var heard=audioBus.Heard;
+                audioBus.Heard=kind=>{heard?.Invoke(kind);if(kind=="pop")pops++;};
+                try{
+                    for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
+                        yield return Drawn;
+                        if(stage.Striking&&shot<marks.Length&&stage.StrikeAge>=marks[shot])Snap(what+"-"+(shot++).ToString("00"));
+                        left|=stage.Swallowing(0)>0;right|=stage.Swallowing(1)>0;
+                    }
+                    if(mine&&theirs&&stage.Swallows(0)&&stage.Swallows(1)){
+                        yield return Frames(24);
+                        Verify(left&&right&&pops==2,"two mouths, one open and one close "+pops);
+                    }
+                }finally{audioBus.Heard=heard;}
                 Verify(shot==marks.Length&&stage.AtRest,"filmed "+what);
                 FightContact(clip,what);
             }

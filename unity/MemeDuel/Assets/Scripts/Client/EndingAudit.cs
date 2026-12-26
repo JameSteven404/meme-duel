@@ -9,7 +9,7 @@ namespace MemeDuel
     // the table stays still for a moment, one word, and only then the reason with its buttons.
     internal sealed partial class DuelClient
     {
-        static readonly float[] endingMarks={.05f,.2f,.35f,.55f,.8f,1.1f,1.3f,1.5f,1.8f,2.1f,2.4f,2.65f,2.8f,3.3f,3.9f,4.7f};
+        static readonly float[] endingMarks={.05f,.2f,.35f,.55f,.8f,1.1f,1.3f,1.5f,1.8f,2.1f,2.4f,2.65f,2.8f,3.3f,3.9f,4.1f,4.7f,5.5f,6f};
         int CardsOf(int side)=>stage.slots.FindAll(s=>s.side==side&&s.occupied&&s.face.enabled).Count;
         // Watches from the last move to the result.
         IEnumerator WatchEnding(string name,int winner)
@@ -32,8 +32,11 @@ namespace MemeDuel
                     cards??=new[]{CardsOf(0),CardsOf(1)};
                     began=true;
                     if(shot<endingMarks.Length&&t>=endingMarks[shot])Snap("end-"+name+"-"+shot++);
-                    if(t<2.5f)Verify(!said.Contains(word),"the table first, then the word: "+name);
-                    if(t>2.8f&&t<4.5f){spoke=true;Verify(said.Contains(word),"the word of the end: "+name);}
+                    float expected=stage.ResultWordAt;
+                    if(t<expected-.08f)Verify(!said.Contains(word),"the table first, then the word: "+name);
+                    if(t>expected+.18f&&t<expected+1.9f){spoke=true;Verify(said.Contains(word),"the word of the end: "+name);}
+                    if(expected>3&&t>2.55f&&t<expected-.08f)
+                        Verify(winner>=0&&stage.TableGone(1-winner)&&audioBus.ResultBreath>.99f,"quiet before the word: "+name);
                     for(int side=0;side<2;side++){
                         int left=stage.PiecesLeft(side);
                         if(winner==side){

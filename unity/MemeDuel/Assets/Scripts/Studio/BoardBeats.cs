@@ -16,6 +16,7 @@ namespace MemeDuel
         readonly List<Removal> exits=new List<Removal>(10);
         Board goalView,previousView;
         float replyTime,replyLength,bodyLength,endingLength;
+        StrikeTiming strike;
         int currentLink;
         string deferredSound;
         bool broke,drawPhase,turnBanner,phaseBanner,sealVictory,deadly,beganOutro,wasReply;
@@ -32,7 +33,8 @@ namespace MemeDuel
         // whole contact window. The scene clock and the score keep running.
         bool sealContactFrame;
         public float OutroTime=>!Finale?0:sealVictory&&sealContactFrame?(float)SealSource.Hit:Elapsed-bodyLength;
-        public float ActionTime=>Busy&&!Responding&&touchAt>0?Mathf.Clamp01(Elapsed/touchAt):0;
+        public float ActionTime=>!Busy||Responding||touchAt<=0?0:
+            Direct&&strike.Full?strike.DirectPose(Elapsed,ArrivalAt):Mathf.Clamp01(Elapsed/touchAt);
         public bool Striking=>Busy&&!Responding&&!Finale&&Shot.kind=="attack";
         public bool PhaseStroke=>Busy&&!Responding&&!Finale&&(phaseBanner||turnBanner);
         public bool CoversPlayArea(Vector2 point)
@@ -71,6 +73,8 @@ namespace MemeDuel
             replies.Clear();
             ClearChainPlayback();
             replyTime=replyLength=bodyLength=endingLength=0;
+            strike=default;
+            if(sound!=null)sound.ResultBreath=0;
             deferredSound=null;beganOutro=sealVictory=closing=worded=quaked=deadly=turnBanner=phaseBanner=false;
             gaining[0]=gaining[1]=0;
         }
@@ -120,12 +124,19 @@ namespace MemeDuel
             if(replyLength>0)deferredSound=kind;
             else sound?.Cue(kind);
         }
+        float BannerSeconds(bool full)=>turnBanner?(full?1.34f:.49f):full?.78f:.28f;
         void TimeBeats(bool full)
         {
             if(!reduced){
-                if(Shot.kind=="attack")Duration=Direct?(full?(deadly?1.91f:1.54f):.79f):full?(deadly?1.70f:1.50f):.66f;
-                else if(turnBanner&&!dramatic)Duration=Mathf.Max(Duration,full?1.24f:.49f);
-                else if(phaseBanner&&!dramatic)Duration=Mathf.Max(Duration,full?.78f:.28f);
+                if(Shot.kind=="attack"){
+                    if(full){
+                        bool points=lifeFrom[0]!=lifeTo[0]||lifeFrom[1]!=lifeTo[1];
+                        bool last=deadly&&closing&&(uint)goalView.winner<2&&lifeFrom[1-goalView.winner]>0;
+                        strike=new StrikeTiming(Direct,last,exits.Exists(e=>e.kind=="break"),points);
+                        Duration=strike.Duration;
+                        if(last)endingLength=StrikeTiming.VerdictAt+WordLength;
+                    }else Duration=Direct?.79f:.66f;
+                }else if((turnBanner||phaseBanner)&&!dramatic)Duration=Mathf.Max(Duration,BannerSeconds(full));
                 else if(replyLength>0&&!wasReply)Duration=.10f;
                 else if(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")Duration=full?.92f:.43f;
                 else if(exits.Count>0)Duration=Mathf.Max(Duration,full?.78f:.4f);
@@ -229,7 +240,8 @@ namespace MemeDuel
             var c=Team(goalView.active);
             var title=turnBanner?(goalView.active==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ"):
                 goalView.phase=="encore"?"CHÍNH 2":goalView.phase=="battle"?"GIAO TRANH":
-                goalView.phase=="discard"?"DỌN TAY":"CHÍNH 1";
+                goalView.phase=="discard"?"DỌN TAY":goalView.phase=="draw"?"RÚT BÀI":
+                goalView.phase=="standby"?"CHỜ":goalView.phase=="end"?"KẾT THÚC":"CHÍNH 1";
             float a=BandOpacity;
             // A level band across the middle, with one line to read.
             Box(R(0,340,1600,104),C(0x101629,.95f*a));

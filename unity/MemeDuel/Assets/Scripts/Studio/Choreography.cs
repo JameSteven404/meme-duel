@@ -138,7 +138,11 @@ namespace MemeDuel
                 if(rank>priority){Shot=e;priority=rank;}
             }
             PrepareBeats(previous,goal,full);
-            if(priority==0){Duration=touchAt=.12f;FinishTiming();Swallow(0);return;}
+            if(priority==0){
+                // A phase change can be the entire public change, with no card cue.
+                Duration=touchAt=!reduced&&(phaseBanner||turnBanner)?BannerSeconds(full):.12f;
+                FinishTiming();Swallow(0);return;
+            }
             var c=Shot;
             bool enter=(c.kind=="extra"||c.kind=="summon") && c.id>=0;
             var style=c.id>=0?db.cards[c.id].style:"";
@@ -174,18 +178,18 @@ namespace MemeDuel
                     secondary.Add(place);
                     place.face.enabled=place.shadow.enabled=false;
                 }
-                if(full) Duration=(letGo!=null&&letGo==destination&&secondary.Count==0?.36f:.62f)+.07f*secondary.Count;
+                if(full) Duration=(letGo!=null&&letGo==destination&&secondary.Count==0?.36f:.56f)+.07f*secondary.Count;
                 // Ordinary summons keep the table in view. Only the first public arrival
                 // plays its clip as a scene, never an incidental partner.
                 playsClip=full&&prints.Plays(c.id);
                 if(playsClip&&!dramatic)Duration=CutIn+.07f*secondary.Count;
             }
             if(dramatic){
-                staging=SummonTiming.For(Channel,c.way=="special",playsClip);
                 MaterialVersion++;
-                Duration=staging.Contact;
                 hue=StylesColor[Channel];
                 Collect(previous,c);
+                staging=SummonTiming.For(Channel,c.way=="special",playsClip,gifts.Count);
+                Duration=staging.Contact;
                 if(destination!=null)destination.face.enabled=destination.shadow.enabled=false;
             }else{
                 if(destination!=null && destination.occupied && !reduced){
@@ -212,7 +216,7 @@ namespace MemeDuel
                     default:ScheduleSound("move");break;
                 }
             }
-            // A strike breaks the card on contact, including with motion off.
+            // With motion off, the compact attack fires its own break at contact.
             if(reduced&&c.kind!="attack"&&previous!=null&&Array.Exists(goal.cues,e=>e.kind=="break"))sound?.Cue("shatter");
             TimeBeats(full);
             // A chain that answers at once leaves no room for the cut-in.
@@ -247,7 +251,7 @@ namespace MemeDuel
             Elapsed+=dt;
             if(!reduced&&before<touchAt){
                 bool strikes=Shot.kind=="attack";
-                float moment=strikes?touchAt*HitAt:touchAt;
+                float moment=strikes?StrikePoint:touchAt;
                 if((strikes||force>=.46f)&&before<moment&&Elapsed>moment+.026f)
                     Elapsed=moment+.012f;
             }
@@ -271,7 +275,7 @@ namespace MemeDuel
                 if(!shown&&Elapsed>=staging.Accent){shown=true;if(Boss(Shot.id)&&metBosses.Add(Shot.id))sound?.Cue("boom");}
             }else{
                 if(!hit&&Shot.kind is "summon" or "extra"&&Elapsed>=touchAt-DuelAudio.SummonLead){hit=true;sound?.Cue(DuelAudio.Arrival(Shot.way,false));}
-                Normal(Mathf.Clamp01(Elapsed/touchAt));
+                Normal(ActionTime);
             }
         }
         void Normal(float p)

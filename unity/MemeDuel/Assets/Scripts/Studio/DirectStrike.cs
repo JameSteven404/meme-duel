@@ -15,7 +15,8 @@ namespace MemeDuel
         float drive;
         public bool Direct=>Shot.kind=="attack"&&Shot.target<0;
         public bool DirectContact=>Striking&&Direct&&collided;
-        public float StrikeAge=>Elapsed-touchAt*HitAt;
+        float StrikePoint=>strike.Full?strike.WindUp:touchAt*(Direct?ArrivalAt:FightAt);
+        public float StrikeAge=>Elapsed-StrikePoint;
         bool Connected=>Direct&&lifeTo[Shot.dest]<lifeFrom[Shot.dest];
         float Severity=>Connected?Mathf.Clamp01((lifeFrom[Shot.dest]-lifeTo[Shot.dest])/3200f):0;
         float Power=>Connected?(deadly?1.18f:.64f+.46f*Severity):.18f;
@@ -70,10 +71,11 @@ namespace MemeDuel
                 }
             }
             var age=StrikeAge;
-            float hold=(bodyLength-touchAt*ArrivalAt)*.955f;
+            float hold=Mathf.Min(bodyLength-StrikePoint,strike.Last?1.8f:.84f)*.955f;
             float speed=Mathf.Max(1,.69f/hold);
             if(Connected){
                 Shock(age*speed,power*Shake*(FinishingStrike||Shot.dest==0?1:.93f),strikeUnit);
+                CarryBlow(age,strikeUnit);
                 Widen(age,power,hold);
             }
             Spark(dst,Mathf.Clamp01(age/.39f),hue,FinishingStrike?14:Connected?8:3);
@@ -100,7 +102,7 @@ namespace MemeDuel
         {
             if(!DirectContact||!Connected)return;
             float time=StrikeAge;
-            float visible=Ease(.016f,.074f,time)*(1-Ease(.82f,.98f,ActionTime));
+            float visible=Ease(.016f,.074f,time)*(1-(strike.Full?Ease(.72f,1.06f,time):Ease(.82f,.98f,ActionTime)));
             if(visible<=0)return;
             bool local=Shot.dest==0;
             var point=new Vector2(local?268:1344,local?752:161);

@@ -12,6 +12,7 @@ if('ArrivalTest' -as [type]){
 }
 $files=@(
     (Join-Path $src 'Studio/SummonTiming.cs')
+    (Join-Path $src 'Studio/StrikeTiming.cs')
     (Join-Path $src 'Sound/LandingSound.cs')
     (Join-Path $src 'Sound/StrikeSound.cs')
     (Join-Path $PSScriptRoot 'ArrivalTest.cs')
@@ -21,4 +22,4 @@ $count=[ArrivalTest]::Check('')
 if($AudioRoot){
     if([ArrivalTest]::Check($AudioRoot) -ne $count){throw 'Wrong voice count'}
 }
-"PASS arrivals · $count gestures · 6 frame rates · 4 playback speeds · 9 battle voices · audio onsets and peaks"
+"PASS arrivals · $count gestures · phase, strikes and quiet verdict · 6 frame rates · 4 playback speeds · 9 battle voices · audio onsets and peaks"

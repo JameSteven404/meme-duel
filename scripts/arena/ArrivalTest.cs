@@ -87,13 +87,56 @@ public static class ArrivalTest
         Need(keys.Count==9,"complete set of battle voices");
     }
 
+    static void CheckStrikeTiming()
+    {
+        Need(!default(StrikeTiming).Full,"compact attacks have no extended timing");
+        foreach(bool direct in new[]{false,true})
+        foreach(bool last in new[]{false,true})
+        foreach(bool broken in new[]{false,true}){
+            var scene=new StrikeTiming(direct,last,broken,true);
+            Need(scene.Full&&scene.WindUp>.64f&&scene.WindUp<.87f,"anticipation");
+            Need(scene.CountAt>=1.09f&&scene.CountEnd+.06f<scene.Tail,"room to read the count");
+            if(broken)Need(StrikeTiming.Split+.66f<=scene.Tail,"room for broken cards");
+            float word=scene.Tail+StrikeTiming.VerdictAt;
+            if(last)Need(word>5.5f&&word<6.1f&&word-(scene.Tail+StrikeTiming.StillAt)>=1.49f,"quiet before result");
+            Near(scene.DirectPose(scene.WindUp,.46f),.46f,"pose reaches contact");
+            Near(scene.DirectPose(scene.Duration,.46f),1,"attacker is home");
+            foreach(float fps in new[]{12f,18f,24f,30f,60f,144f})
+            foreach(float speed in new[]{.5f,1,1.5f,2}){
+                float prev=0,ruin=0,dt=speed/fps;
+                bool hit=false,count=false;
+                for(float time=0;time<scene.Duration+StrikeTiming.VerdictAt;time+=dt){
+                    float pose=scene.DirectPose(time,.46f);
+                    Need(pose>=prev&&pose<=1,"pose moves forward");
+                    prev=pose;
+                    if(pose>=.46f)hit=true;
+                    if(time<scene.Duration&&time>=scene.WindUp+scene.CountAt)count=true;
+                    if(time<scene.Duration)continue;
+                    float progress=StrikeTiming.RuinTime(time-scene.Duration,1.42f,3.82f);
+                    Need(progress>=ruin&&progress<=3.82f,"collapse stays monotonic");
+                    ruin=progress;
+                }
+                Need(hit&&count&&ruin==3.82f,"all stages sampled");
+            }
+        }
+    }
+
     public static int Check(string folder)
     {
+        CheckStrikeTiming();
         var seen=new HashSet<int>();
         var frames=new HashSet<int>();
         for(int i=0;i<LandingSound.Count;i++){
             var cut=SummonTiming.For(Math.Min(i,6),i==6,false);
             var moving=SummonTiming.For(Math.Min(i,6),i==6,true);
+            for(int n=0;n<=8;n++){
+                var group=SummonTiming.For(Math.Min(i,6),i==6,false,n);
+                float extra=Math.Min(4,Math.Max(0,n-2))*.1f;
+                Near(group.Contact,cut.Contact+extra,"extra reading frames");
+                Near(group.Open,cut.Open+extra,"only the partner row is extended");
+                Near(group.ArtTime(group.Descent),3.048f,"aligned descent");
+                Near(SummonTiming.For(Math.Min(i,6),i==6,true,n).Contact,moving.Contact,"no clip drift");
+            }
             Need(seen.Add(cut.Voice)&&cut.Voice==i+1,"unique gestures");
             Need(frames.Add((int)Math.Round(cut.Contact*30)),"distinct contacts");
             Need(cut.Open>.96f&&cut.Read>=1.28f&&cut.Fall>=.4f,"lead, dwell and fall");
