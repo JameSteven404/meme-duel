@@ -288,7 +288,7 @@ namespace MemeDuel
                 var code=framer.code;
                 framer.Commit();
                 CloseFraming();
-                Tell(cleared?"Đã trả "+code+" về bản đi kèm.":"Đã lưu ảnh của "+code+" trên máy này.");
+                Tell(cleared?"Đã trả "+code+" về bản đi kèm.":"Đã lưu ảnh của "+code+" trên máy này.",local:true);
             }catch(Exception ex){Tell("Chưa lưu được ảnh. "+ex.Message);}
         }
         void TryFrame(Action change)

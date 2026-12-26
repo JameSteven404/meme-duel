@@ -192,8 +192,9 @@ namespace MemeDuel
             bool preview=!AllDecor&&!chosen&&which>=Sets.sets.Length;
             string sole=chosen?DuelLanguage.Display(OwnField)+"   ·   "+DuelLanguage.Display(StandName(StoneArt.Shown(profile.stand))):
                 preview?Names[which]:PetHint(which);
-            string action=chosen?"ĐANG ĐỒNG HÀNH":preview?"Chỉ xem thử":"CHỌN "+Names[which].ToUpperInvariant();
-            if(MateAction(R(1048,712,504,56),action,sole,preview?Pale:Mint,chosen||preview))
+            bool locked=!AllDecor&&!chosen&&!preview&&!Sets.Has(which,(int)ThemePart.Pet,wardrobeBook,profile.completed);
+            string action=chosen?"ĐANG ĐỒNG HÀNH":preview?"Chỉ xem thử":locked?"Xem cách mở":"CHỌN "+Names[which].ToUpperInvariant();
+            if(MateAction(R(1048,712,504,56),action,sole,preview?Pale:locked?Sun:Mint,chosen||preview))
                 Equip(which,false);
             if(Button(R(1264,792,288,56),"Đấu tự do",null,true,18,true)){GoSetup(wardrobeFromSetup?curatedMatch:OpenVerified);return;}
             if(!AllDecor){

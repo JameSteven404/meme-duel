@@ -89,7 +89,9 @@ namespace MemeDuel
                     break;
             }
         }
-        string ChapterLock(int level)=>DuelLanguage.Display("Thắng chương")+" "+level;
+        string ChapterLock(int level)=>DuelLanguage.Display("Thắng tập")+" "+level;
+        string EpisodeTerms(ThemeOrder order)=>order.episodes.Count<2?ChapterLock(order.requires):
+            DuelLanguage.Display("Thắng tập")+" "+string.Join(" + ",order.episodes);
         void ThemeRoom()
         {
             bool blocked=Block;
@@ -119,7 +121,7 @@ namespace MemeDuel
             ThemeBackdrop(R(48,216,760,428),themePick);
             Box(R(48,216,300,428),C(0x070d21,.85f));
             Racing(76,253,17,accent);
-            Text(R(119,231,214,44),"ĐI CÙNG BỘ BÀI",15,accent,Face.Bold,TextAnchor.MiddleLeft,false,12);
+            Text(R(119,231,214,44),"BỘ BÀI GỢI Ý",15,accent,Face.Bold,TextAnchor.MiddleLeft,false,12);
             var paired=db.PlayDeck(db.PlayIndex(set.deck));
             SummaryText(R(76,280,254,64),DuelLanguage.DeckName(paired.name),29,Ivory,Face.Bold,17,TextAnchor.MiddleLeft,true);
             if(Event.current.type==EventType.Repaint){
@@ -167,21 +169,25 @@ namespace MemeDuel
             bool ready=bundle||active;
             bool enabled=ready&&order.CanUse(themeLedger.balance);
             string key=bundle?"Dùng trọn bộ":"Dùng riêng món";
-            string info=!ready?"Chọn một món ở trên":order.requires>0?ChapterLock(order.requires):
+            string info=!ready?"Chọn một món ở trên":order.requires>0?EpisodeTerms(order):
                 order.Cost>0?(order.Cost>themeLedger.balance?"Chưa đủ Cá khô":"Mở và dùng"):
                 order.ApplyOnly?"Dùng cho bộ đang chọn":order.changes==0?"Đang dùng":bundle?"Đã có đủ":"Đã có";
             Border(row,active?C(0x23304c):C(0x10192f),active?tone:Thin,6,active?2:1);
             Rect available=R(row.x+20,row.y+9,row.width-365,62);
             Text(available,info,18,ready&&order.requires>0?Sun:Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12);
-            if(ready&&order.Cost>0&&order.requires==0)CostTag(R(row.xMax-348,row.y+5,95,70),order.Cost,enabled);
+            if(ready&&order.Cost>0)CostTag(R(row.xMax-348,row.y+5,95,70),order.Cost,order.Cost<=themeLedger.balance);
             if(Button(R(row.xMax-232,row.y+10,220,60),key,bundle?Sun:tone,enabled,19,true))PrepareOutfit(order.part);
         }
         void ConfirmOutfit()
         {
             var order=pendingOutfit;
             Box(R(0,0,1600,900),C(0x020615,.82f));
-            Border(R(500,250,600,400),Card,Thin,8,2);
-            Text(R(536,276,528,46),"Mở trang trí",29,Sun,Face.Bold);
+            Border(R(500,210,600,460),Card,Thin,8,2);
+            Text(R(536,230,528,46),"Mở trang trí",29,Sun,Face.Bold);
+            // The suggestion on the poster is independent of the target deck.
+            var target=DuelLanguage.DeckName(dressingFor.name);
+            Text(R(536,284,200,34),"ĐANG PHỐI CHO",15,Mint,Face.Bold,TextAnchor.MiddleLeft,false,11);
+            SummaryText(R(738,279,326,44),target,20,Ivory,Face.Bold,13,TextAnchor.MiddleRight,true);
             string title=order.part==ThemeSets.All?Sets.sets[order.style].title:PieceTitle(order.part,order.style);
             Text(R(536,334,528,48),order.part==ThemeSets.All?title:DuelLanguage.Display(pieceLabels[order.part])+"   ·   "+DuelLanguage.Display(title),23,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,15);
             Box(R(536,394,528,2),Thin);

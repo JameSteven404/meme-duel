@@ -95,7 +95,7 @@ namespace MemeDuel
             Verify(page==Place.Home,"return from collection");
             yield return Press("Linh thú");
             yield return Press("Thử Yuzu");
-            yield return Press("CHỌN YUZU");
+            yield return Press(DuelStage.AllDecor||Won(0)?"CHỌN YUZU":"Xem cách mở");
             int equipped=profile.familiar;
             if(DuelStage.AllDecor||Won(0))Verify(equipped==2,"use companion");
             else{

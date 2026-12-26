@@ -1906,8 +1906,8 @@ namespace MemeDuel
             Framed(panel);
             Text(R(488, 300, 616, 64), confirmTitle, 26, Ivory, Face.Bold);
             Para(R(488, 392, 624, 104), confirmBody, 19, Pale, Face.Plain, 14);
-            if (Button(R(488, 520, 264, 48), "Hủy")) Escape();
-            if (Button(R(768, 520, 344, 48), confirmButton, Warning))
+            if (Button(R(488, 520, 264, 48), "Hủy", Mint)) { Escape(); return; }
+            if (Button(R(768, 520, 344, 48), confirmButton))
             {
                 var action = confirmed;
                 Escape();

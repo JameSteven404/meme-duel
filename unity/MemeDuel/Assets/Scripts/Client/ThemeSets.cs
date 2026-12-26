@@ -78,7 +78,7 @@ namespace MemeDuel
                 if(part!=All&&part!=j)continue;
                 if(!Has(style,j,book,chapters)){
                     int level=item.chapter[j];
-                    if(level!=0){if(order.requires==0||level<order.requires)order.requires=level;}
+                    if(level!=0)order.episodes.Add(level);
                     else{order.prices.Add(item.Good(j),item.price[j]);order.Cost+=item.price[j];}
                 }
                 if(wearing[j]!=style)order.changes++;
@@ -91,7 +91,9 @@ namespace MemeDuel
     internal sealed class ThemeOrder
     {
         public (int revision,string stamp) version;
-        public int style,part,requires,changes;
+        public int style,part,changes;
+        public readonly SortedSet<int> episodes=new SortedSet<int>();
+        public int requires=>episodes.Count==0?0:episodes.Min;
         public bool ApplyOnly {get;internal set;}
         public int[] after;
         public readonly Dictionary<string,int> prices=new Dictionary<string,int>();

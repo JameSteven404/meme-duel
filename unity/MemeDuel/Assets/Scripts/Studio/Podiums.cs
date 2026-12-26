@@ -8,7 +8,7 @@ namespace MemeDuel
         // Skin IDs are stable save/network values. Wardrobe pack IDs follow
         // the four originals. Mounts belong to seats, never to a pet model.
         static readonly string[] dockMeshes={"ArcadeDock","SilkDock","CoralDock","OrbitDock"};
-        static readonly string[] dockNames={"Phím F","Bệ máy thùng","Trống hội","Bệ vỏ sò","Bệ quỹ đạo"};
+        static readonly string[] dockNames={"Bệ phím F","Bệ máy thùng","Trống hội","Bệ vỏ sò","Bệ quỹ đạo"};
         public static int PackPet(int style)=>DuelFamiliar.Originals+style;
         // The stand that belongs to a printed field. The first stand is the meme table's.
         public static int DockOf(int field)=>field+1;

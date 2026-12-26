@@ -377,6 +377,13 @@ internal static class CollectionTest
         Check(!catalog.Has(4,0,empty,0)&&bright.Cost>0&&!bright.CanUse(0)&&bright.CanUse(bright.Cost),"colourful field is earned, not required");
         var locked=catalog.Quote(2,ThemeSets.All,empty,0,plain);
         Check(locked.requires==1&&!locked.CanUse(int.MaxValue),"achievement cannot be bought");
+        for(int cleared=0;cleared<4;cleared++){
+            var q=catalog.Quote(2,ThemeSets.All,empty,cleared,plain);
+            var set=catalog.sets[2];
+            var left=set.chapter.Where(n=>n>0&&(cleared&(1<<(n-1)))==0).Distinct().OrderBy(n=>n);
+            Check(q.episodes.SequenceEqual(left)&&q.Cost==set.price.Sum(),"full terms include price and every unfinished episode");
+            Check(q.CanUse(q.Cost)==!left.Any(),"nothing bypasses the other episode");
+        }
         Check(catalog.Quote(2,ThemeSets.All,empty,1,plain).requires==2,"second milestone still locked");
         Check(catalog.Quote(2,ThemeSets.All,empty,3,plain).requires==0,"both chapter bits");
         for(int style=1;style<catalog.sets.Length;style++){

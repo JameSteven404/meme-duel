@@ -162,7 +162,9 @@ namespace MemeDuel
                 }
             }else if(s.zone==Zone.Ground){
                 if(over)StoneName(r,"PHÉP SÂN");
-            }else{
+            }else if(s.zone==Zone.Grave){
+                // Occupied supports have their own printed face or back.
+                // Draw the grave label and the banished count once per seat.
                 // The number grows as each card goes down.
                 int down=s.count-stage.Swallowing(s.side);
                 if(down>0)Outlined(R(r.xMax-42,r.yMax-36,44,32),down.ToString(),28,can?Mint:Color.white,Face.Count,TextAnchor.MiddleCenter,0,2.4f);
