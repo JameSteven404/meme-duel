@@ -526,3 +526,108 @@ fn material_under_an_xyz_monster_has_no_effects() {
         assert_eq!(d.may_use(m), speaks, "{boss}");
     }
 }
+
+fn use_second_effect(d: &mut Duel, u: Uid) {
+    let i = d
+        .q()
+        .opts
+        .iter()
+        .position(|o| o.act == Act::Activate && o.card == Some(u) && o.n == 1)
+        .unwrap();
+    d.play(i).unwrap();
+}
+
+/// ST-13, ST-16. Dù dùng khi lật hay từ sân đã ngửa, bẫy duy trì bị
+/// phá trước khi giải không phá lại và không rút ở vế độc lập.
+#[test]
+fn lasting_needs_its_source_even_when_already_face_up() {
+    for me in [0, 1] {
+        for first_up in [false, true] {
+            for reply_up in [false, true] {
+                let mut s = bench(all(), "TG-08", 3, me);
+                let trap = |s: &mut State, who, up| {
+                    if up {
+                        s.open(who, "LL17")
+                    } else {
+                        s.set(who, "LL17")
+                    }
+                };
+                let a = trap(&mut s, me, first_up);
+                let b = trap(&mut s, 1 - me, reply_up);
+                let mut d = s.clone().duel();
+                for u in [a, b] {
+                    use_second_effect(&mut d, u);
+                }
+                d.calm();
+                assert_eq!(d.zone(a), Zone::Grave);
+                assert_eq!(
+                    d.zone(b),
+                    Zone::Support,
+                    "ngửa sẵn {first_up}, đáp ngửa sẵn {reply_up}"
+                );
+                assert!(d.live.c(b).up);
+                assert!(d.live.p[me as usize].hand.is_empty());
+                assert_eq!(d.live.p[(1 - me) as usize].hand.len(), 1);
+                let resolved: Vec<_> = d
+                    .past
+                    .iter()
+                    .filter_map(|n| match n.fact {
+                        Fact::Resolved { link, end } => Some((link, end)),
+                        _ => None,
+                    })
+                    .collect();
+                assert_eq!(resolved, [(2, Fate::Applied), (1, Fate::Lost)]);
+                let mut again = s.duel();
+                for &i in &d.moves {
+                    again.play(i as usize).unwrap();
+                }
+                for seat in [0, 1] {
+                    assert_eq!(again.view(seat), d.view(seat));
+                }
+            }
+        }
+    }
+}
+
+/// ST-13. Thử cùng một thế bài hai lần, chỉ đổi việc đối thủ có phá nguồn hay không.
+#[test]
+fn face_up_spell_effects_also_need_the_source() {
+    for me in [0, 1] {
+        for code in ["AH-17", "AH-18"] {
+            for remove in [false, true] {
+                let mut s = bench(all(), "TG-08", 3, me);
+                let source = s.open(me, code);
+                let trap = s.set(1 - me, "LL17");
+                let unit = s.unit(1 - me, "PT1");
+                let mut d = s.duel();
+                use_second_effect(&mut d, source);
+                assert!(!d.live.chain[0].whole);
+                if remove {
+                    use_second_effect(&mut d, trap);
+                }
+                d.calm();
+                assert_eq!(d.zone(source) == Zone::Grave, remove);
+                assert_eq!(d.live.c(unit).guard, !remove && code == "AH-18");
+                assert_eq!(
+                    d.live.p[me as usize].hand.len(),
+                    usize::from(!remove && code == "AH-17")
+                );
+                assert_eq!(d.live.p[(1 - me) as usize].hand.len(), usize::from(remove));
+            }
+        }
+    }
+}
+
+/// Phá một phép thường không vô hiệu hiệu ứng rút của nó.
+#[test]
+fn ordinary_draw_still_resolves_after_destruction() {
+    for me in [0, 1] {
+        let mut s = bench(made(""), "V6", 3, me);
+        let a = s.hand(me, "DRAW2");
+        let b = s.set(1 - me, "SHOT");
+        let mut d = s.duel();
+        d.use_(a).use_(b).calm();
+        assert_eq!(d.zone(a), Zone::Grave);
+        assert_eq!(d.live.p[me as usize].hand.len(), 2);
+    }
+}

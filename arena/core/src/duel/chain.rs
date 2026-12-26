@@ -1042,8 +1042,9 @@ impl State {
         let row = &self.r.rows[l.print as usize];
         let e = &row.fx[l.effect as usize];
         let c = *self.c(l.src.uid);
-        // Lá ở lại sân phải còn đó; phép thường thì không cần (ST-13).
-        let gone = l.whole && row.ty.stays() && !self.here(l.src);
+        // ST-13 cũng áp dụng cho hiệu ứng của lá đã ngửa. Chỉ xét lúc
+        // kích hoạt lá hoặc dùng từ sân. Nguồn ghi nhận sau khi trả phí.
+        let gone = row.ty.stays() && (l.whole || on_field(l.from)) && !self.here(l.src);
         self.chain[i].done = true;
         let quiet = on_field(l.from)
             && self.here(l.src)
