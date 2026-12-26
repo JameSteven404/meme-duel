@@ -115,7 +115,34 @@ try{
     }
     await visit('Bo-bai.html#deck=verified-phong-an');
     assert.equal(await page.locator('#preset').inputValue(),'verified-phong-an');
-    assert.ok(await page.locator('#shelf button[aria-label^=X1]').count());
+    const hash=()=>new URL(page.url()).hash;
+    const inDeck=async id=>{
+        await page.waitForFunction(d=>!document.querySelector('#dialog').open&&location.hash==='#deck='+d,id);
+        assert.equal(await page.locator('#preset').inputValue(),id);
+        assert.equal(await count(),decks.find(row=>row[0]===id)[1]);
+    };
+    const x1='#shelf button[aria-label^="X1 "]';
+    await clicked(x1);
+    assert.equal(hash(),'#X1');
+    await page.reload();
+    assert.ok(await page.locator('#dialog').isVisible());
+    await page.keyboard.press('Escape');
+    await inDeck('verified-phong-an');
+    await page.selectOption('#preset','verified-dau-do');
+    await inDeck('verified-dau-do');
+    await page.reload();
+    await inDeck('verified-dau-do');
+    await clicked('#reset');
+    assert.equal(hash(),'');
+    await page.reload();
+    assert.equal(await count(),available.length);
+    await visit('Bo-bai.html#MM-01');
+    await page.locator('#dialog[open]').waitFor();
+    await visit('Bo-bai.html#deck=verified-phong-an');
+    await inDeck('verified-phong-an');
+    await clicked(x1);
+    await clicked('#text .deckChoice[data-deck="verified-phong-an"]');
+    await inDeck('verified-phong-an');
     await clicked('#reset');
     await page.selectOption('#art','matched');
     assert.equal(await count(),available.filter(({code})=>{const r=config('meme-review')[code];return r.status==='confirmed'&&r.art==='match';}).length);
