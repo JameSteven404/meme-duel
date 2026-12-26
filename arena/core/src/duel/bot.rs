@@ -101,8 +101,22 @@ fn playable(p: &Prompt) -> impl DoubleEndedIterator<Item = usize> + '_ {
 
 /// So ba nhánh trên cùng một bộ giả đến hết lượt sau. Không đo đồng hồ trong khi chọn.
 fn ahead(d: &Duel, p: &Prompt, best: &[(i32, usize)]) -> Option<usize> {
+    let seed = (u64::from(d.live.turn) << 32) | u64::from(d.rev(p.seat));
+    let first = forecast(d, p, best, seed)?;
+    let at = (0..best.len()).rev().max_by_key(|&i| first[i])?;
+    if at == 0 {
+        return Some(best[0].1);
+    }
+    // Chỉ tốn thêm hai nhánh nếu lần thử đầu định đổi nước. Đối chiếu
+    // với một bộ giả độc lập để giảm lệ thuộc vào một tay bài may rủi.
+    let pair = [best[0], best[at]];
+    let other = forecast(d, p, &pair, seed | (1 << 63))?;
+    let take = first[at] + other[1] > first[0] + other[0];
+    Some(pair[usize::from(take)].1)
+}
+
+fn forecast(d: &Duel, p: &Prompt, best: &[(i32, usize)], seed: u64) -> Option<[i32; TOP]> {
     let me = p.seat;
-    let seed = (u64::from(d.live.turn) << 32) | u64::from(d.rev(me));
     let base = imagine(&d.base, me, seed);
     let mut live = base.clone();
     let Err(Halt::Ask(q)) = live.step() else {
@@ -112,8 +126,8 @@ fn ahead(d: &Duel, p: &Prompt, best: &[(i32, usize)]) -> Option<usize> {
         return None;
     }
     // Nếu thiếu một nước hoặc một nhánh quá dài, bỏ toàn bộ phép so, tránh ưu ái nhánh ngắn.
-    let mut winner = (i32::MIN, best[0].1);
-    for &(_, i) in best {
+    let mut scores = [i32::MIN; TOP];
+    for (rank, &(_, i)) in best.iter().enumerate() {
         // Khi tìm bài, View hiển thị tên lá chứ không hiện vị trí trong bộ.
         // Trong bộ giả cùng lá có thể nằm ở một Uid khác.
         let shown = p.opts[i];
@@ -129,12 +143,9 @@ fn ahead(d: &Duel, p: &Prompt, best: &[(i32, usize)]) -> Option<usize> {
             }
             *o == shown
         })?;
-        let score = rollout(base.clone(), at, me)? + if i == best[0].1 { MARGIN } else { 0 };
-        if score > winner.0 {
-            winner = (score, i);
-        }
+        scores[rank] = rollout(base.clone(), at, me)? + if rank == 0 { MARGIN } else { 0 };
     }
-    Some(winner.1)
+    Some(scores)
 }
 
 /// Vẫn dùng State::step như Duel::run. Bàn giả không ghi băng, nhật ký cả ván hay ảnh cho ghế kia.
@@ -149,7 +160,7 @@ fn rollout(mut base: State, first: usize, me: Seat) -> Option<i32> {
             Err(Halt::Ask(p)) => {
                 left = left.checked_sub(1)?;
                 let _cold = live.freeze();
-                let pick = Mind::new(&live, p.seat).greedy(&p)?;
+                let pick = Mind::new(&live, p.seat).simulated_choice(&p)?;
                 base.answers.push(pick as u16);
             }
             Err(Halt::Over) => return Some(value(&live, me)),
@@ -203,6 +214,35 @@ impl<'a> Mind<'a> {
     fn greedy(&self, p: &Prompt) -> Option<usize> {
         playable(p).rev().max_by_key(|i| self.score(p, &p.opts[*i]))
     }
+    // Trong mô phỏng, thứ tự duyệt lá theo Uid có thể đổi sau một lần
+    // rút hay gửi vào Mộ. Giữ thứ tự các loại hành động, chỉ phá hòa
+    // giữa các lá cùng hành động bằng vị trí và mặt lá trên bàn giả.
+    fn simulated_choice(&self, p: &Prompt) -> Option<usize> {
+        let key = |o: &Opt| {
+            o.card.map(|u| {
+                let spot = self.s.spot(u);
+                (
+                    spot.seat,
+                    spot.zone as u8,
+                    spot.slot,
+                    self.s.c(u).print,
+                    o.n,
+                )
+            })
+        };
+        playable(p)
+            .map(|i| (i, self.score(p, &p.opts[i])))
+            .reduce(|best, next| {
+                let (a, b) = (&p.opts[best.0], &p.opts[next.0]);
+                if next.1 > best.1 || (next.1 == best.1 && a.act == b.act && key(b) < key(a)) {
+                    next
+                } else {
+                    best
+                }
+            })
+            .map(|(i, _)| i)
+    }
+
     /// Dùng đòn vừa đủ để dọn quái, chừa đòn mạnh đánh thẳng.
     /// Còn lá úp hoặc luật chọn đích đặc biệt thì để lõi chơi thử.
     fn finish(&self, p: &Prompt) -> Option<usize> {
@@ -619,7 +659,9 @@ impl<'a> Mind<'a> {
                 all.map_or(0, |all| self.run(&all[o.n as usize], e, &cx))
             }),
             Ask::Stance => {
-                let row = p.source.map(|u| self.s.row(u));
+                // Nếu nguồn còn kín trong bộ, chỉ số của mặt giả không
+                // cho biết nên chọn thế nào. Dùng mặc định như khi thiếu nguồn.
+                let row = p.source.filter(|&u| self.known(u)).map(|u| self.s.row(u));
                 let weak = row.is_some_and(|r| r.def > r.atk && self.threat() > r.atk);
                 i32::from((o.n == 1) == weak)
             }

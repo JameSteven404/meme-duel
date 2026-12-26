@@ -599,19 +599,30 @@ fn project(s: &State, seat: Seat, seed: u64, prompt: Option<&Prompt>) -> State {
     for (u, print) in mine().zip(prints) {
         w.m(u).print = print;
     }
-    // Đoán hệ từ một lá công khai. Nếu chưa có gì lộ, lấy mẫu từ cả kho luật.
-    let theme = s
+    // Đoán theo các hệ xuất hiện nhiều nhất trong những lá đã lộ.
+    // Khi hòa, lấy cả các hệ dẫn đầu. Khi chưa thấy lá nào, dùng cả kho.
+    // Chọn lá có Uid nhỏ nhất sẽ làm dự đoán phụ thuộc thứ tự cấp mã.
+    let mut themes: Vec<_> = s
         .everyone()
-        .filter(|u| s.c(*u).owner != seat && s.public(*u))
-        .map(|u| &s.row(u).theme)
-        .find(|t| !t.is_empty());
+        .filter(|&u| s.c(u).owner != seat && s.c(u).zone != Zone::Void && s.public(u))
+        .map(|u| s.row(u))
+        .filter(|row| row.ty != Type::Token && !row.theme.is_empty())
+        .map(|row| row.theme.as_str())
+        .collect();
+    themes.sort_unstable();
+    let groups = || themes.chunk_by(|a, b| a == b);
+    let most = groups().map(|group| group.len()).max().unwrap_or(0);
+    let leaders: Vec<_> = groups()
+        .filter(|group| group.len() == most)
+        .map(|group| group[0])
+        .collect();
     // Lần lượt là tay hoặc bộ chính, bộ phụ, ô sân, hàng quái và hàng hỗ trợ.
     let mut choices = <[Vec<Print>; 5]>::default();
     let mut fallback = [None; 5];
     for (i, row) in s.r.rows.iter().enumerate() {
         let mut add = |k: usize| {
             fallback[k].get_or_insert(i as Print);
-            if theme.is_none_or(|t| *t == row.theme) {
+            if leaders.is_empty() || leaders.contains(&row.theme.as_str()) {
                 choices[k].push(i as Print);
             }
         };
@@ -635,7 +646,27 @@ fn project(s: &State, seat: Seat, seed: u64, prompt: Option<&Prompt>) -> State {
                 .position(|r| r.ty.class() == Class::Spell && r.ty != Type::Field)
                 .map(|i| i as Print);
     }
-    for u in s.everyone().filter(|u| s.c(*u).ctrl != seat && dark(u)) {
+    // Cùng góc nhìn phải cho cùng mẫu. Nếu rải mặt giả theo Uid xuyên
+    // các vùng, chỉ việc đổi số giữa tay và bộ đối thủ cũng đổi dự đoán.
+    // Giữ Uid thật cho các liên kết, nhưng chia mẫu theo vùng và ô công khai.
+    let mut hidden: Vec<_> = s
+        .everyone()
+        .filter(|u| s.c(*u).ctrl != seat && dark(u))
+        .collect();
+    hidden.sort_unstable_by_key(|&u| {
+        let c = s.c(u);
+        let (zone, slot) = match c.zone {
+            Zone::Deck => (0, 0),
+            Zone::Hand => (1, 0),
+            Zone::Extra => (2, 0),
+            Zone::Ground => (3, c.slot),
+            Zone::Monster => (4, c.slot),
+            Zone::Support => (5, c.slot),
+            _ => (6, 0),
+        };
+        (zone, slot, u.0)
+    });
+    for u in hidden {
         let k = match s.c(u).zone {
             Zone::Extra => 1,
             Zone::Ground => 2,
