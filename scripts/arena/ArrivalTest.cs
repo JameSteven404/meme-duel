@@ -48,6 +48,16 @@ public static class ArrivalTest
     static void StrikeTests(string folder)
     {
         var keys=new HashSet<string>();
+        var horn=Source(folder,1,"m-coi");
+        var answer=StrikeSound.Answer(horn,Rate);
+        Need(answer.Length>0&&StrikeTiming.HornAt+answer.Length/(2f*Rate)<new StrikeTiming(true,true,true,true).CountAt,
+            "the last blow and counter have their own windows");
+        for(int n=0;n<answer.Length;n++){
+            if(n<2*Rate*.37f)Near(answer[n],horn[n]*.46f,"reduced horn onset");
+            Need(Math.Abs(answer[n])<=Math.Abs(horn[n])*.46f+.00001f,"no boost on the tail");
+        }
+        Near(answer[answer.Length-2],0,"left tail");
+        Near(answer[answer.Length-1],0,"right tail");
         float lastDuck=0;
         var tailEnergy=new double[2];
         for(int v=StrikeSound.Card;v<=StrikeSound.Final;v++){

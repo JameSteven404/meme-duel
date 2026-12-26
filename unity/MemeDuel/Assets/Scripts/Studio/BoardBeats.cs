@@ -83,6 +83,9 @@ namespace MemeDuel
         void PrepareBeats(Board before,Board next,bool full)
         {
             PrepareCounters();
+            // A replay may start the very same Board instance a second time.
+            // Keep the verdict through a skip, only reset it on a fresh take.
+            announced=null;
             previousView=before;goalView=next;
             for(int side=0;side<2;side++){
                 lifeTo[side]=next.sides[side].lp;
@@ -190,6 +193,7 @@ namespace MemeDuel
             CancelScene();
             State(b);
             Shot=default;Damage=0;hit=dramatic=simpleFly=false;
+            announced=null;
             previousView=null;goalView=b;
             for(int i=0;i<2;i++)lifeFrom[i]=lifeTo[i]=b.sides[i].lp;
             bodyLength=Elapsed=touchAt=0;

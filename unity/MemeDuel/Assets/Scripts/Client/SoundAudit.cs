@@ -239,13 +239,14 @@ namespace MemeDuel
             foreach(string key in new[]{"hit-heavy","hit-final","heal"}){
                 heard.Clear();profile.familiar=0;
                 OpenProbe(key);
-                int launched=-1,cued=-1,met=-1,points=-1,n=0;
+                int launched=-1,cued=-1,met=-1,points=-1,horn=-1,n=0;
                 for(;n<1350&&(playingReplay||stage.Busy);n++){
                     int before=heard.Count;
                     yield return Drawn;
                     for(int i=before;i<heard.Count;i++){
                         if(heard[i]=="attack")launched=n;
                         if(heard[i]=="damage")points=n;
+                        if(heard[i]=="horn")horn=n;
                         if(heard[i] is "directHit" or "finishHit")cued=n;
                     }
                     if(met<0&&stage.DirectContact)met=n;
@@ -270,7 +271,11 @@ namespace MemeDuel
                 Verify(heard.FindAll(k=>k=="finishHit").Count==(last?1:0)&&
                     heard.FindAll(k=>k=="directHit").Count==(last?0:1),"one battle voice "+all);
                 Verify(heard.Contains("horn")==last&&heard.Contains("quake")==last&&heard.Contains("lose")==last,"only the last blow is a finish: "+all);
-                if(last)Verify(audioBus.Playing==Tune.Duel,"calm after the end");
+                if(last){
+                    Verify(heard.FindAll(k=>k=="horn").Count==1&&Math.Abs(horn-met-9)<=1&&points-horn>=21,
+                        "one short answer between impact and count "+met+"/"+horn+"/"+points);
+                    Verify(audioBus.Playing==Tune.Duel,"calm after the end");
+                }
             }
             // Each way to summon, filmed on its own: one voice, the right one, and its blow falls when the card lands.
             foreach(var (way,big,title) in callings){

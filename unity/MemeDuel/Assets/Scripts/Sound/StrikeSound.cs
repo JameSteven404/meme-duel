@@ -37,6 +37,23 @@ namespace MemeDuel
         internal static string Stem(int voice)=>voice==Card?"trung":"danh-thang";
         internal static string Key(int voice,int take)=>"strike "+voice+"-"+take;
 
+        // From the approved horn. Keep both short calls and fade out the
+        // sustained note. No pitch shift or stretching at the scene boundary.
+        internal static float[] Answer(float[] stereo,int rate)
+        {
+            const float gain=.46f;
+            int end=Math.Min(stereo.Length/2,(int)(rate*.70f));
+            int start=Math.Min(end-1,(int)(rate*.39f));
+            var output=new float[end*2];
+            for(int f=0;f<end;f++){
+                float x=Math.Max(0,f-start)/(float)Math.Max(1,end-1-start);
+                float level=gain*(1-x*x*(3-2*x));
+                output[2*f]=stereo[2*f]*level;
+                output[2*f+1]=stereo[2*f+1]*level;
+            }
+            return output;
+        }
+
         internal static float[] Render(float[] stereo,int rate,int voice)
         {
             if(rate<=0||stereo==null||stereo.Length<2||(stereo.Length&1)!=0)

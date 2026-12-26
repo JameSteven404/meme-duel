@@ -7,7 +7,7 @@ namespace MemeDuel
     internal sealed partial class DuelStage
     {
         Material hitInk;
-        bool lifeHit,countHeard;
+        bool lifeHit,countHeard,quipChecked;
         float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:touchAt*.5f;
         float Remaining=>Mathf.Max(.04f,bodyLength-ImpactTime);
         public float PointFeedback=>!Busy||Responding||Finale?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
@@ -38,7 +38,7 @@ namespace MemeDuel
         }
         void PrepareCounters()
         {
-            lifeHit=countHeard=launched=swung=collided=false;drive=blow=0;
+            lifeHit=countHeard=quipChecked=launched=swung=collided=false;drive=blow=0;
         }
         void Counters()
         {
@@ -58,11 +58,14 @@ namespace MemeDuel
                 if(lifeTo[0]<lifeFrom[0]||lifeTo[1]<lifeFrom[1])sound?.Cue("damage");
                 if(lifeTo[0]>lifeFrom[0]||lifeTo[1]>lifeFrom[1])sound?.Cue("heal");
             }
-            if(lifeHit)return;
-            lifeHit=true;
-            ReactToPoints();
-            // A joke belongs to the last blow, a comeback from far behind, or an attack that hurts its own side.
-            if((lifeTo[0]<=0)!=(lifeTo[1]<=0))sound?.Cue("horn");
+            if(!lifeHit){lifeHit=true;ReactToPoints();}
+            if(quipChecked)return;
+            bool lost=(lifeTo[0]<=0)!=(lifeTo[1]<=0);
+            // The full hit needs its own attack. A short answer fits between
+            // the companion's reaction and the first click of the counter.
+            if(lost&&strike.Last&&StrikeAge<StrikeTiming.HornAt)return;
+            quipChecked=true;
+            if(lost)sound?.Cue("horn",strike.Last?StrikeSound.Final:0);
             else if(Overtakes(0)||Overtakes(1))sound?.Cue("boom");
             else if(Shot.kind=="attack"&&lifeTo[Shot.side]<lifeFrom[Shot.side])sound?.Cue("trombone");
         }
