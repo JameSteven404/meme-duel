@@ -820,6 +820,9 @@ namespace MemeDuel
             Verify(openedWith==roomDeck,"accepted deck choice");
             Snap("dealt");
             Verify(Mathf.CeilToInt(RoomSeconds(7000))==7&&Mathf.CeilToInt(RoomSeconds(7001))==8,"whole seconds on a stopped clock");
+            float lastWarning=1.1f;
+            Verify(ClockWarning(ref lastWarning,1)&&!ClockWarning(ref lastWarning,1.01f)&&!ClockWarning(ref lastWarning,1)&&
+                ClockWarning(ref lastWarning,0)&&!ClockWarning(ref lastWarning,0),"one warning per second across sync and zero");
             Verify(Timed&&ClockLeft(0) is >200 and <=FullClock&&ClockLeft(1) is >200 and <=FullClock&&roomTicking==Board.actor,
                 "the room clock "+(match.clock==null?"is missing":ClockLeft(0)+" / "+ClockLeft(1)+" for "+roomTicking)+
                 " owner="+Board.active+" asked="+Board.actor+" rev="+Board.rev+" serial="+roomSerial);
