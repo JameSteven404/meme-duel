@@ -692,10 +692,11 @@ namespace MemeDuel
             dirty = draft.name != saved.name || !Same(draft.main, saved.main) || !Same(draft.extra, saved.extra);
         }
 
+        const int MainCapacity = 60;
         bool CanAdd(int id, bool exchange)
         {
             if (id < 0 || db.cards[id].original.held || counts[id] >= db.cards[id].original.limit) return false;
-            return exchange || (db.cards[id].extra ? draft.extra.Length < 15 : draft.main.Length < 40);
+            return exchange || (db.cards[id].extra ? draft.extra.Length < 15 : draft.main.Length < MainCapacity);
         }
 
         // Exchange is atomic and retains the card's original position in the list.
@@ -1433,7 +1434,7 @@ namespace MemeDuel
             string value = InputField(R(x, 144, 248, 48), draft.name, NameField, "Tên bộ bài", MaxName);
             if (value != draft.name) { draft.name = value; Changed(); }
             if (Button(R(x + 256, 144, 176, 48), DrawFive, null, issue == null, 16)) DealSample();
-            if (Tab(R(x, 200, 212, 40), "Bộ chính   " + draft.main.Length + "/40", !onExtra)) DeckTab(false);
+            if (Tab(R(x, 200, 212, 40), "Bộ chính   " + draft.main.Length + "/" + MainCapacity, !onExtra)) DeckTab(false);
             if (Tab(R(x + 220, 200, 212, 40), "Bộ phụ   " + draft.extra.Length + "/15", onExtra)) DeckTab(true);
             string summary = onExtra ? "Dung hợp   /   Đồng bộ   /   Xyz   /   Link" :
                 monsters + " Quái      " + spells + " Phép      " + traps + " Bẫy";

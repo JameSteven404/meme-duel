@@ -25,11 +25,31 @@ namespace MemeDuel
         internal int SampleCard=>sample[sampleAt];
         internal void ReadForTest(int id)=>Select(id,false);
 
+        void CheckMainCapacity()
+        {
+            if(draft.main.Length!=40)throw new InvalidOperationException("Expected a 40-card starter");
+            for(int size=41;size<=61;size++){
+                int id=0;
+                while(id<db.cards.Length&&(db.cards[id].extra||counts[id]!=0||!CanAdd(id,true)))id++;
+                if(id==db.cards.Length)throw new InvalidOperationException("No eligible main card");
+                Edit(-1,id);
+                if(draft.main.Length!=Math.Min(size,60)||issue!=null)
+                    throw new InvalidOperationException("Main deck edit "+size+": "+issue);
+                if(size==61){
+                    Edit(db.Id(draft.main[0]),id);
+                    if(draft.main.Length!=60||counts[id]!=1||issue!=null)
+                        throw new InvalidOperationException("Exchange at 60: "+issue);
+                }
+            }
+        }
+
         // This deliberately invalid shelf never sees the player's slots or Journal.
         internal CollectionRoom TestShelf()
         {
             var room=new CollectionRoom(db,prints,examples,showExample,openSeal){readOnly=true,onShelf=true};
             room.CountArt();
+            room.LoadDeck(draft,true);
+            room.CheckMainCapacity();
             room.LoadDeck(draft,true);
             Deck Copy(string suffix)
             {
