@@ -22,6 +22,7 @@ Game thẻ bài meme cho Windows: Unity 6000.3.30f1 (giao diện) gọi lõi lu�
 | Cất ảnh đã chọn | `python scripts/memes/find.py take <tệp chọn>` | xử lý dòng bị từ chối |
 | Kiểm kho ảnh | `python scripts/memes/store.py check` | đọc dòng cuối |
 | Kiểm bản nháp lá mới | `python scripts/memes/draft.py` | sửa dòng HỎNG |
+| Xuất phim từ lần quay QA có âm và mốc cảnh | `node scripts/review/reel.mjs <thư-mục-movie> <tệp-mới.mp4>` | kiểm mốc, xem và nghe bản xuất |
 
 - Làm một việc giống nhau tới lần thứ ba thì viết script, kèm một phép thử, rồi thêm vào bảng này.
 - Script in ngắn khi đạt và in đúng chỗ hỏng khi lỗi. Nhật ký dài ghi ra tệp, đừng đổ vào cuộc trò chuyện.
