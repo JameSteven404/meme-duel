@@ -64,9 +64,17 @@ namespace MemeDuel
                 public float pan;
                 public bool follows;
 
-                public void Add(float[] block, int length, float gain, float speed)
+                public readonly float[] tail = new float[2 * CutSamples];
+                public float lastGain;
+
+                public void Add(float[] block, int length, float gain, float speed, bool smoothGain)
                 {
+                    float previous = lastGain;
+                    lastGain = 0f;
                     if (pcm == null || speed == 0) return;
+                    // Play resets at to zero. Keep a new attack intact, even during a gain change.
+                    bool rise = smoothGain && at > 0 && previous < gain;
+                    int first = Math.Max(0, length - tail.Length);
                     int end = pcm.Length / 2;
                     float left = gain * (1 - Mathf.Max(0, pan)), right = gain * (1 + Mathf.Min(0, pan));
                     for (int i = 0; i < length && at < end; i += 2, at += speed)
@@ -79,10 +87,18 @@ namespace MemeDuel
                             l += (pcm[p+2] - l) * f;
                             r += (pcm[p+3] - r) * f;
                         }
-                        block[i] += left * l;
-                        block[i+1] += right * r;
+                        l *= left; r *= right;
+                        if (rise && i < 2 * CutSamples)
+                        {
+                            float w = Mathf.Lerp(previous / gain, 1f, CutRamp(i, length));
+                            l *= w; r *= w;
+                        }
+                        block[i] += l;
+                        block[i+1] += r;
+                        if (i >= first) { tail[i-first] = l; tail[i-first+1] = r; }
                     }
                     if (at >= end) pcm = null;
+                    else lastGain = gain;
                 }
             }
 
@@ -97,6 +113,53 @@ namespace MemeDuel
             long frames, samples, nextJokeSample;
             const int EdgeSamples = Rate / 200;
             int audibleSamples = EdgeSamples;
+            const int CutSamples = 3 * Rate / 1000;
+            readonly float[] musicTail = new float[2 * CutSamples];
+            float lastMusicGain;
+            int lastLength, lastRampStart;
+
+            // Interleaved stereo. A block shorter than 3 ms gets a shorter ramp.
+            static float CutRamp(int offset, int length)
+            {
+                int n = Math.Min(length / 2, CutSamples);
+                float x = n > 1 ? (offset / 2) / (float)(n - 1) : 1f;
+                return x * x * (3f - 2f * x);
+            }
+
+            // The previous block is still available before the limiter. Reduce just the
+            // contribution of a stopped, replaced or quieter voice, leaving the other
+            // voices in place. Master mute keeps its own 5 ms ramp.
+            void FadeInterruptedSources(DuelAudio owner)
+            {
+                int count = Math.Min(lastLength, musicTail.Length), first = lastLength - count;
+                bool changed = false;
+                void Fade(float[] tail, float before, float after)
+                {
+                    if (after >= before) return;
+                    changed = true;
+                    float amount = 1f - after / before;
+                    for (int i = 0; i < count; i += 2)
+                    {
+                        float w = amount * CutRamp(i, count);
+                        int age = lastRampStart + (first + i) / 2;
+                        if (age < EdgeSamples) w *= age / (float)EdgeSamples;
+                        block[first+i] -= tail[i] * w;
+                        block[first+i+1] -= tail[i+1] * w;
+                    }
+                }
+                Fade(musicTail, lastMusicGain, owner.musicGain);
+                foreach (var pair in voices)
+                {
+                    var v = pair.Value;
+                    bool continuing = v.pcm != null && v.at > 0 && !(v.follows && owner.paused);
+                    float gain = pair.Key == owner.cadence ? owner.musicGain : owner.fxGain;
+                    Fade(v.tail, v.lastGain, continuing ? gain : 0);
+                }
+                if (!changed) return;
+                // Re-encode before overwriting the previous block, including the limiter.
+                Encode(lastLength, first);
+                Buffer.BlockCopy(encoded, 2 * first, wave.GetBuffer(), checked((int)wave.Length) - 2 * count, 2 * count);
+            }
 
             public FrameMixer(int fps, float[][] tracks)
             {
@@ -148,10 +211,16 @@ namespace MemeDuel
                 int length = checked((int)(end - samples) * 2);
                 if (owner.started)
                 {
+                    bool muted = owner.musicGain == 0f && owner.fxGain == 0f;
+                    bool transition = lastLength > 0 && audibleSamples > 0 && !muted;
+                    if (transition) FadeInterruptedSources(owner);
+                    bool rise = transition && lastMusicGain < owner.musicGain;
                     for (int i = 0; i < length; i += 2)
                     {
                         owner.AdvanceMix(1f / Rate);
-                        float gain = owner.musicGain * owner.duck * owner.fade;
+                        float music = rise && i < 2 * CutSamples
+                            ? Mathf.Lerp(lastMusicGain, owner.musicGain, CutRamp(i, length)) : owner.musicGain;
+                        float gain = music * owner.duck * owner.fade;
                         block[i] = block[i+1] = 0f;
                         for (int t = 0; t < tracks.Length; t++)
                         {
@@ -164,15 +233,21 @@ namespace MemeDuel
                         }
                         samples++;
                     }
+                    int keep = Math.Min(length, musicTail.Length);
+                    Array.Copy(block, length-keep, musicTail, 0, keep);
+                    lastMusicGain = owner.musicGain;
+                    lastLength = length;
+                    lastRampStart = audibleSamples;
                     float speed = owner.paused ? 0f : owner.speed;
                     foreach (var pair in voices)
                         pair.Value.Add(block, length, pair.Key == owner.cadence ? owner.musicGain : owner.fxGain,
-                            pair.Value.follows ? speed : 1f);
-                    SmoothMute(owner.musicGain == 0f && owner.fxGain == 0f, length);
+                            pair.Value.follows ? speed : 1f, transition);
+                    SmoothMute(muted, length);
                     Encode(length);
                 }
                 else
                 {
+                    lastLength = 0;
                     Array.Clear(encoded, 0, length * 2);
                     samples = end;
                 }
@@ -181,9 +256,9 @@ namespace MemeDuel
 
             // A linked soft knee preserves stereo placement and the original level
             // below 0.70. Even coincident hits stay under 0.88 of full scale.
-            void Encode(int length)
+            void Encode(int length, int first = 0)
             {
-                for (int i = 0; i < length; i += 2)
+                for (int i = first; i < length; i += 2)
                 {
                     float left = block[i], right = block[i+1];
                     float peak = Math.Max(Math.Abs(left), Math.Abs(right));

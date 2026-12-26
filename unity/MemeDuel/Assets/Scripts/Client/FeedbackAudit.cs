@@ -9,6 +9,19 @@ namespace MemeDuel
     // Neither an impossible hand nor a made-up chain enters the film.
     internal sealed partial class DuelClient
     {
+        // Use the same bar, save and replay path as a player. The control
+        // covers a 10 px hit margin at each end of the visible track.
+        IEnumerator AuditionMusic(int percent)
+        {
+            var levels=controls.FindAll(c=>c.label=="Âm lượng");
+            Verify(levels.Count==3&&settingsTab==0,"all audio faders visible");
+            var grip=levels[1].rect;
+            var target=new Vector2(grip.x+10+(grip.width-20)*percent/100f,grip.center.y);
+            yield return HitPointForFilm(target,"music "+percent);
+            yield return Frames(recording?36:3);
+            Verify(profile.music==percent/100f&&ReadProfile().music==profile.music,"music fader persists "+percent);
+        }
+
         IEnumerator FeedbackTour()
         {
             Verify(isAudit&&page==Place.Home,"private test profile");
@@ -42,7 +55,7 @@ namespace MemeDuel
             foreach(var label in previewLabels){
                 yield return Demonstrate(label);
                 Verify(audioBus.PreviewPlaying&&previewLabels[previewIndex]==label,"preview "+label);
-                yield return Observe("sample-"+previewIndex,29);
+                yield return Observe("sample-"+previewIndex,43);
             }
             Mark("Điều chỉnh · Giữ mức riêng cho từng kênh");
             yield return Demonstrate("Hiệu ứng âm thanh");
@@ -60,7 +73,26 @@ namespace MemeDuel
             SettingsKey(KeyCode.M);
             Verify(!profile.muted&&profile.effects==saved,"mute retains the level");
             AdjustVolume(2,level,true);
-            yield return Frames(recording?23:4);
+            yield return Frames(recording?50:4);
+            int music=Mathf.RoundToInt(profile.music*100);
+            Verify(music>0,"audition starts with music");
+            Mark("Hạ nhạc nền về 0% · Giữ nguyên tiếng hiệu ứng");
+            yield return AuditionMusic(0);
+            Verify(!profile.muted&&profile.effects==level/100f,"music alone is silent");
+            for(int i=0;i<previewLabels.Length;i++){
+                Mark("Chỉ nghe hiệu ứng · "+previewLabels[i]);
+                yield return Demonstrate(previewLabels[i]);
+                Verify(audioBus.PreviewPlaying&&previewIndex==i,"isolated sample "+i);
+                yield return Observe("dry-"+i,54);
+            }
+            Mark("Tắt tiếng · Mở lại vẫn giữ mức nhạc 0%");
+            yield return Demonstrate("Tắt tiếng");
+            Verify(profile.muted&&!audioBus.PreviewPlaying&&!controls.Exists(c=>c.label=="Lật bài"),"mute disables auditions");
+            yield return Observe("silent",48);
+            yield return Demonstrate("Nghe");
+            Verify(!profile.muted&&profile.music==0&&!audioBus.PreviewPlaying&&profile.effects==level/100f,
+                "unmute does not replay a sample or change a fader");
+            yield return Frames(recording?35:3);
             yield return Demonstrate("Đã xong");
             yield return Frames(recording?26:3);
 
@@ -73,7 +105,10 @@ namespace MemeDuel
             yield return Demonstrate("Âm thanh");
             yield return Demonstrate("Triệu hồi");
             Verify(audioBus.Paused&&audioBus.PreviewPlaying&&Board.rev==initial,"preview above a frozen match");
-            yield return Observe("audition",39);
+            yield return Observe("audition",47);
+            Mark("Bật lại nhạc · Tiếp tục đúng nước đang chờ");
+            yield return AuditionMusic(music);
+            Verify(audioBus.Paused&&Board.rev==initial,"no move while editing in pause");
             yield return Demonstrate("Đã xong");
             Verify(!audioBus.PreviewPlaying&&overlay==Overlay.Pause,"close only the preview");
             yield return Demonstrate("TIẾP TỤC");
@@ -116,6 +151,7 @@ namespace MemeDuel
             yield return Frames(recording?23:4);
             DecisionKey(KeyCode.Return);
             Verify(LastAnswer(asked)==answer,"the inspected choice reached the engine once");
+            if(recording)yield return Decided();
             yield return Observe("sent",46);
 
             yield return HoldArrival();

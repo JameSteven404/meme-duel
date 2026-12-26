@@ -125,10 +125,35 @@ namespace MemeDuel
             yield return Decided();
             var guard=Board.sides[0].units[3];
             Verify(guard.id==mine&&guard.guard&&guard.hidden,"set where it was let go");Snap("guard");
+            yield return CheckDropKeys();
             yield return SpellDrops();
             yield return AttackDrops();
             yield return ExtraDrop();
             Debug.Log("Drag checks • click, release, cancel, set, summon, spell, attack, direct, extra");
+        }
+        IEnumerator CheckDropKeys()
+        {
+            yield return OpeningHand();
+            int mine=Board.sides[0].hand[0],rev=Board.rev;
+            yield return Drop(CardPoint(0),PlaceOf(Zone.Unit,0,2));
+            int set=Offered("set");
+            DropCursor(pendingDrop.options.IndexOf(set)-1);
+            // Let the sound of opening the choice finish before the first key.
+            float ready=uiTime+FocusGap+.04f;
+            while(uiTime<ready)yield return Drawn;
+            int focus=0,taps=0;
+            void Heard(string cue){if(cue=="hover")focus++;if(cue=="tap")taps++;}
+            audioBus.Heard+=Heard;
+            try{
+                ChoiceKey(KeyCode.RightArrow);
+                Verify(pendingDrop.action==set&&Board.rev==rev&&focus==1&&taps==0,"focus one drop action by key");
+                yield return Drawn;
+                ChoiceKey(KeyCode.Return);
+                Verify(pendingDrop==null&&taps==1,"one keyboard drop confirmation");
+            }finally{audioBus.Heard-=Heard;}
+            yield return Decided();
+            var guard=Board.sides[0].units[2];
+            Verify(guard.id==mine&&guard.guard&&guard.hidden,"set in the chosen slot by key");
         }
         // One spell, one free cell of the back row: played there, set there, or played from the open middle.
         IEnumerator SpellDrops()

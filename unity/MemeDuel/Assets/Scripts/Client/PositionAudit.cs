@@ -119,11 +119,14 @@ namespace MemeDuel
             if(stage.Cutting)yield return NewTable();
             yield return Drawn;yield return Drawn;
         }
-        // Lets the machine and every answer that needs no choice go by, without their films.
+        // Test assertions can skip the animation. A recorded move must play
+        // to the next decision, including its chain and sound tails.
         IEnumerator Decided()
         {
             for(int k=0;k<1200;k++){
-                stage.CancelScene();wait=0;yield return Drawn;
+                if(!recording){stage.CancelScene();wait=0;}
+                yield return Drawn;
+                if(recording&&(waiting||waitingForSeal))continue;
                 if(Board.Over||canPlay&&Planned<0&&SkippedReply<0&&moveSave==null){yield return Drawn;yield break;}
             }
             throw new Exception("No decision after rev "+Board.rev);
