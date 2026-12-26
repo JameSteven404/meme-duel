@@ -64,7 +64,7 @@ namespace MemeDuel
                 Tint(m.face[k],Color.white,now.faces[k].print);
             }
             // Whole at once: behind an open menu nothing else moves.
-            m.shown=now.faces==null?-1:0;m.gape=0;m.bites.Clear();
+            m.shown=now.faces==null?-1:0;m.gape=m.peek=0;m.bites.Clear();m.fed=m.quiet=false;
             foreach(var c in m.card)if(c)c.enabled=false;
             // A cat that has just been chosen says hello.
             m.until=live&&now.faces!=null?clock+.45f:0;
@@ -89,6 +89,23 @@ namespace MemeDuel
             var x=Vector3.right*(W*PoiseSize*.5f);var z=Vector3.forward*(D*PoiseSize*.5f);
             var r=Projected(ToUI(at-x+z),ToUI(at+x+z),ToUI(at+x-z),ToUI(at-x-z));
             return new Pose(r.center,r.size,seat*180,false);
+        }
+        // A seek or a new table can interrupt the last bite of the old
+        // board. Discard that bite and its pending close together. Adjacent
+        // moves in a continuous match still finish their own animation.
+        void ResetFeeding()
+        {
+            feeding=false;
+            foreach(var m in mouths){
+                if(m==null)continue;
+                m.bites.Clear();m.known=null;
+                m.gape=m.peek=m.until=0;
+                m.fed=m.quiet=false;
+                foreach(var card in m.card)if(card)card.enabled=false;
+                if(m.shown<=0)continue;
+                for(int i=0;i<Faces;i++)if(m.face[i])m.face[i].enabled=i==0;
+                m.shown=0;
+            }
         }
         void Swallow(float dt)
         {

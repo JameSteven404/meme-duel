@@ -44,6 +44,13 @@ namespace MemeDuel
         {
             if(Elapsed<ImpactTime)return;
             if(reduced&&Connected)DefendAt(StrikeAge);
+            if(!lifeHit&&reduced&&Shot.kind=="attack"){
+                // The 230 ms swish peak would arrive after the entire 220 ms
+                // reduced scene. The approved hit starts immediately instead.
+                sound?.Cue("slam");
+                if(previousView!=null&&System.Array.Exists(goalView.cues,e=>e.kind=="break"))
+                    sound?.Cue("shatter");
+            }
             // The click of the counter has a separate clock from the blow.
             // A full take starts its first sample on the first changing digit.
             if(!countHeard&&(!strike.Full||StrikeAge>=strike.CountAt)){
@@ -53,13 +60,6 @@ namespace MemeDuel
             }
             if(lifeHit)return;
             lifeHit=true;
-            if(reduced&&Shot.kind=="attack"){
-                // The 230 ms swish peak would arrive after the entire 220 ms
-                // reduced scene. The approved hit starts immediately instead.
-                sound?.Cue("slam");
-                if(previousView!=null&&System.Array.Exists(goalView.cues,e=>e.kind=="break"))
-                    sound?.Cue("shatter");
-            }
             ReactToPoints();
             // A joke belongs to the last blow, a comeback from far behind, or an attack that hurts its own side.
             if((lifeTo[0]<=0)!=(lifeTo[1]<=0))sound?.Cue("horn");
