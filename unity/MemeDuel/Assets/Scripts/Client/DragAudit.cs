@@ -107,7 +107,7 @@ namespace MemeDuel
             yield return Drop(pos,dst);
             yield return HitPoint(PlaceOf(Zone.Unit,0,4),"change destination");
             Verify(Untouched()&&pendingDrop.goal.at==stage.Find(Zone.Unit,0,4),"new cell before accepting");
-            yield return HitPoint(ReaderFrame.min+new Vector2(4,350),"card text beside the choice");
+            yield return HitPoint(new Vector2(ReaderFrame.center.x,ReaderFrame.yMax-18),"card text beside the choice");
             Verify(Untouched(),"the reader does not play the card");
             if(overlay!=Overlay.None)yield return Press("Quay lại");
             CancelChoice(false);yield return Drawn;

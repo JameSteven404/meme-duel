@@ -93,11 +93,13 @@ namespace MemeDuel
                         issues.Add("split Unicode character on page "+(n+1));
                 }
                 if(string.Concat(reader.parts)!=text)issues.Add("text changed across pages");
+                if(reader.PageHeight<68||reader.PageHeight>ReaderHeight||pages>1&&reader.PageHeight!=ReaderHeight)
+                    issues.Add("invalid reader height "+reader.PageHeight);
                 bool badPages=issues.Count!=beforePages;
                 if(issues.Count==0)complete++;
 
                 int readerSize=0,tallest=0;
-                var area=new Rect(0,0,ReaderWidth,ReaderHeight);
+                var area=new Rect(0,0,ReaderWidth,reader.PageHeight);
                 for(int n=0;n<pages;n++){
                     var page=Measure("page "+(n+1),reader.parts[n],(area,reader.size,0));
                     readerSize=Minimum(readerSize,page.size);
@@ -201,7 +203,7 @@ namespace MemeDuel
 
             string shown=null,styleError=null;
             G.Drawn=(_,text,area,style)=>{
-                if(G.Block||area.width!=ReaderWidth||area.height!=ReaderHeight)return;
+                if(G.Block||area.width!=ReaderWidth||area.height!=readerHeight)return;
                 shown=style.fontSize==24?text:null;
                 styleError??=fonts.Error(style,text);
             };
@@ -355,7 +357,7 @@ namespace MemeDuel
             try{
                 yield return ReaderHover(fonts);
                 foreach(var (code,locale,scale) in new[]{("AE-20","vi",0),("VC20","vi",0),("MM-01","vi",0),("Q15","vi",0),
-                    ("LK-E5","de",2),("GS6","fr",2),("MM-01","ja",1)}){
+                    ("LK-E5","de",2),("GS6","fr",2),("MM-01","ja",1),("TG-09","vi",0)}){
                     int id=db.Id(code);
                     Verify(id>=0&&DuelLanguage.Select(locale),"reader sample "+locale+" "+code);
                     var card=db.cards[id];
@@ -365,7 +367,7 @@ namespace MemeDuel
                     GUIReset();selectedId=id;profile.readerScale=scale;
                     G.Drawn=(_,text,area,style)=>{
                         if(G.Block)return;
-                        if(overlay==Overlay.None&&area.width==ReaderWidth&&area.height==ReaderHeight&&
+                        if(overlay==Overlay.None&&area.width==ReaderWidth&&area.height==reader.PageHeight&&
                             text==reader.parts[reader.at]){
                             shown=reader.at;shownSize=style.fontSize;
                             styleError??=fonts.Error(style,text);
@@ -381,6 +383,10 @@ namespace MemeDuel
                     yield return Frames(3);
                     int pages=reader.parts.Count;
                     Verify(reader.id==id&&reader.language==DuelLanguage.Current&&pages>0,key);
+                    Verify(ReaderFrame.height==178+reader.PageHeight&&reader.PageHeight<=ReaderHeight&&
+                        (pages==1||reader.PageHeight==ReaderHeight),key+" frame follows measured text");
+                    if(code=="TG-09")Verify(ReaderFrame.yMax+7<stage.DefendedUI(0).y-80,
+                        key+" a short page leaves room for the companion");
                     for(int n=0;n<pages;n++){
                         if(n>0)yield return Press("Sau",0);
                         Verify(styleError==null,key+" "+styleError);

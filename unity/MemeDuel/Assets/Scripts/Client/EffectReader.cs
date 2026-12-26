@@ -70,6 +70,7 @@ namespace MemeDuel
             string source;
             public int Start{get{int n=0;for(int i=0;i<at;i++)n+=parts[i].Length;return n;}}
             public int size {get;private set;}
+            public float PageHeight {get;private set;}
             public void Load(int cardId,Entry card,int scale)
             {
                 int nextSize=ReaderPointSize(scale);
@@ -81,6 +82,7 @@ namespace MemeDuel
                 if(!same)sought.Clear();
                 cut=true;
                 language=DuelLanguage.Current;id=cardId;source=card.text;size=nextSize;parts.Clear();at=0;
+                PageHeight=height;
                 Append(DuelLanguage.Exact(card.text));
                 if(parts.Count==0)parts.Add("");
                 while(at+1<parts.Count&&offset>=parts[at].Length){
@@ -88,18 +90,26 @@ namespace MemeDuel
                     at++;
                 }
             }
-            bool Fits(string text)
+            float TextHeight(string text)
             {
                 // Measure precisely what ReadOnBoard will draw. A page may use
                 // a different font from the complete localized effect.
                 measure.text=text;
                 var style=TextStyle(size,Face.Plain,TextAnchor.UpperLeft,true,DuelLanguage.Script(text));
-                return style.CalcHeight(measure,width)<=height-2;
+                return style.CalcHeight(measure,width);
             }
+            bool Fits(string text)=>TextHeight(text)<=height-2;
             void Append(string s)
             {
                 while(s.Length>0){
-                    if(Fits(s)){parts.Add(s);break;}
+                    float used=TextHeight(s);
+                    if(used<=height-2){
+                        // A short description can leave the companion in view. A
+                        // multipage card keeps its targets still on the last page.
+                        if(parts.Count==0)PageHeight=Mathf.Min(height,Mathf.Max(68,Mathf.Ceil(used)+8));
+                        parts.Add(s);
+                        break;
+                    }
                     int lo=1,hi=s.Length;
                     while(hi>lo+1){
                         int mid=(lo+hi)/2;
@@ -139,7 +149,9 @@ namespace MemeDuel
         readonly RulesPages reader=new RulesPages(),previewPages=new RulesPages();
         // Between the menu button and the refusals, left of every pile: a page never hides a place
         // or takes its click.
-        static readonly Rect ReaderFrame=R(12,88,232,368);
+        // Share the drawn bounds with hover, scroll, inspect and drop handling.
+        float readerHeight=ReaderHeight;
+        Rect ReaderFrame=>R(12,88,232,178+readerHeight);
         Board readerBoard;
         (Zone zone,int side,int index,int id,bool hint) readerSelection;
         (int id,int unit,int side) preview=(-2,-1,0);
@@ -258,6 +270,7 @@ namespace MemeDuel
             int side=pinned?selectedSide:owner;
             pages.Seek(UsableEffects(id,side,index),SpentEffects(id,side,index,pinned?selectedZone:zone));
             bool many=pages.parts.Count>1,monster=c.kind=="monster";
+            readerHeight=pages.PageHeight;
             var frame=ReaderFrame;
             float x=frame.x,y=frame.y,w=frame.width;
             if(many)pages.at=Scroll(frame,pages.at,pages.parts.Count);
@@ -319,7 +332,7 @@ namespace MemeDuel
             if(room>0)Text(R(band.xMax-room-8,band.y,room,28),note,16,status!=null?RoseText:Sun,Face.Bold,TextAnchor.MiddleRight,false,11);
             var body=R(x+4,band.yMax,w-8,frame.yMax-band.yMax-3);
             if(Hot(body))Box(body,C(0x19244a),4);
-            Marked(R(x+12,band.yMax+6,ReaderWidth,ReaderHeight),pages.parts[pages.at],pages.size,Ivory,EffectLight,pages.lit,pages.Start);
+            Marked(R(x+12,band.yMax+6,ReaderWidth,readerHeight),pages.parts[pages.at],pages.size,Ivory,EffectLight,pages.lit,pages.Start);
             // The words open the whole card, as the picture does.
             if(Hit(body,"Đọc toàn bộ")||Hit(frame,null,true,1))Inspect(id);
         }
