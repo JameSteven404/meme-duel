@@ -61,15 +61,31 @@ namespace MemeDuel
             d.cursor=(next+d.options.Count)%d.options.Count;
             d.action=d.options[d.cursor];
         }
+        static readonly KeyCode[] dropKeys={
+            KeyCode.Escape,KeyCode.Return,KeyCode.KeypadEnter,KeyCode.LeftArrow,
+            KeyCode.UpArrow,KeyCode.RightArrow,KeyCode.DownArrow,KeyCode.Tab
+        };
         bool ChoiceKeys()
+        {
+            if(pendingDrop==null)return false;
+            foreach(var key in dropKeys)if(Input.GetKeyDown(key))return ChoiceKey(key);
+            return ChoiceKey(KeyCode.None);
+        }
+        bool ChoiceKey(KeyCode key)
         {
             var d=pendingDrop;
             if(d==null||overlay==Overlay.Inspect)return false;
             if(!DropValid(d))CancelChoice(false);
-            else if(Input.GetKeyDown(KeyCode.Escape))CancelChoice(true);
-            else if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter))CommitChoice(d.cursor);
-            else if(Input.GetKeyDown(KeyCode.LeftArrow)||Input.GetKeyDown(KeyCode.UpArrow))DropCursor(d.cursor-1);
-            else if(Input.GetKeyDown(KeyCode.RightArrow)||Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.Tab))DropCursor(d.cursor+1);
+            else if(key==KeyCode.Escape)CancelChoice(true);
+            else if(key==KeyCode.Return||key==KeyCode.KeypadEnter){
+                // Pointer confirmations already sound in G.Hit.
+                G.Touch?.Invoke();
+                CommitChoice(d.cursor);
+            }else if(key!=KeyCode.None){
+                int before=d.cursor;
+                DropCursor(before+(key==KeyCode.LeftArrow||key==KeyCode.UpArrow?-1:1));
+                if(d.cursor!=before)FeedbackFocus();
+            }
             return true;
         }
         void TrackChoice()
