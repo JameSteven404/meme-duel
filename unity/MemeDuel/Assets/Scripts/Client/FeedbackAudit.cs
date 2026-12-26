@@ -19,7 +19,10 @@ namespace MemeDuel
             var target=new Vector2(grip.x+10+(grip.width-20)*percent/100f,grip.center.y);
             yield return HitPointForFilm(target,"music "+percent);
             yield return Frames(recording?36:3);
-            Verify(profile.music==percent/100f&&ReadProfile().music==profile.music,"music fader persists "+percent);
+            var stored=ReadProfile();
+            Verify(Mathf.RoundToInt(profile.music*100)==percent&&stored.music==profile.music&&
+                stored.effects==profile.effects&&stored.muted==profile.muted,
+                $"music fader {percent}: {stored.music:R}/{profile.music:R}, fx {stored.effects:R}/{profile.effects:R}");
         }
 
         IEnumerator FeedbackTour()
@@ -60,7 +63,10 @@ namespace MemeDuel
             Mark("Điều chỉnh · Giữ mức riêng cho từng kênh");
             yield return Demonstrate("Hiệu ứng âm thanh");
             Verify(volumeFocus==2,"click the effects value");
-            int level=Mathf.RoundToInt(profile.effects*100);
+            // Compare the unedited channel to the value the player actually
+            // heard. A temporary int / 100f can have excess precision on Mono.
+            float originalEffects=profile.effects;
+            int level=Mathf.RoundToInt(originalEffects*100);
             SettingsKey(KeyCode.LeftArrow);EndVolumeDrag(true);
             yield return Observe("coarse",39);
             SettingsKey(KeyCode.RightArrow,true);EndVolumeDrag(true);
@@ -78,7 +84,8 @@ namespace MemeDuel
             Verify(music>0,"audition starts with music");
             Mark("Hạ nhạc nền về 0% · Giữ nguyên tiếng hiệu ứng");
             yield return AuditionMusic(0);
-            Verify(!profile.muted&&profile.effects==level/100f,"music alone is silent");
+            Verify(!profile.muted&&profile.music==0&&profile.effects==originalEffects,
+                $"only music off: mute {profile.muted}, music {profile.music:R}, fx {profile.effects:R}/{originalEffects:R}");
             for(int i=0;i<previewLabels.Length;i++){
                 Mark("Chỉ nghe hiệu ứng · "+previewLabels[i]);
                 yield return Demonstrate(previewLabels[i]);
@@ -90,7 +97,7 @@ namespace MemeDuel
             Verify(profile.muted&&!audioBus.PreviewPlaying&&!controls.Exists(c=>c.label=="Lật bài"),"mute disables auditions");
             yield return Observe("silent",48);
             yield return Demonstrate("Nghe");
-            Verify(!profile.muted&&profile.music==0&&!audioBus.PreviewPlaying&&profile.effects==level/100f,
+            Verify(!profile.muted&&profile.music==0&&!audioBus.PreviewPlaying&&profile.effects==originalEffects,
                 "unmute does not replay a sample or change a fader");
             yield return Frames(recording?35:3);
             yield return Demonstrate("Đã xong");
