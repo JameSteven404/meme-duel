@@ -15,8 +15,10 @@ namespace MemeDuel
             Verify(page==Place.Home&&G.Scale>0&&libraryRoom==null,"cold home");
             var clock=System.Diagnostics.Stopwatch.StartNew();
             OpenLibrary(false);
+            libraryRoom.WatchFirstGrid();
             yield return Drawn;
             double opened=clock.Elapsed.TotalMilliseconds;
+            libraryRoom.LogFirstGrid();
             Verify(page==Place.Library&&libraryRoom.PerformanceCheck(0,new bool[db.cards.Length])==18,"first shelf visible");
             libraryRoom.CheckFirstShelf();
             clock.Restart();
@@ -80,8 +82,10 @@ namespace MemeDuel
                 // caption generation, file I/O, JPEG decode, upload and eviction.
                 log.Begin();
                 OpenLibrary(false);
+                libraryRoom.WatchFirstGrid();
                 yield return Drawn;
                 log.End("library_open",1);
+                libraryRoom.LogFirstGrid();
                 int pages=libraryRoom.PerformancePages;
                 var seen=new bool[db.cards.Length];
                 for(int pass=0;pass<2;pass++){
@@ -256,6 +260,49 @@ namespace MemeDuel
 
     internal sealed partial class CollectionRoom
     {
+        // The first pager timing includes layout, IMGUI drawing and a
+        // presentation wait. Record boundaries without logging mid-frame.
+        Action<string> gridProbe;
+        readonly struct GridStamp
+        {
+            internal readonly string name;
+            internal readonly long time;
+            internal readonly int gc;
+            internal GridStamp(string part)
+            {
+                name=part;
+                time=System.Diagnostics.Stopwatch.GetTimestamp();
+                gc=GC.CollectionCount(0);
+            }
+        }
+        GridStamp[] firstGrid;
+        int stampCount;
+        internal void WatchFirstGrid()
+        {
+            firstGrid=new GridStamp[9];
+            stampCount=0;
+            firstGrid[stampCount++]=new GridStamp("ready");
+            gridProbe=part=>{
+                if(Event.current.type==EventType.Repaint&&stampCount<firstGrid.Length-1)
+                    firstGrid[stampCount++]=new GridStamp(part);
+            };
+        }
+        internal void LogFirstGrid()
+        {
+            gridProbe=null;
+            firstGrid[stampCount++]=new GridStamp("present");
+            if(stampCount!=firstGrid.Length)throw new InvalidOperationException("Incomplete gallery drawing trace");
+            var text=new System.Text.StringBuilder("Gallery paint (ms/gc)");
+            for(int i=1;i<stampCount;i++)
+            {
+                var row=firstGrid[i];
+                double ms=(row.time-firstGrid[i-1].time)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+                text.Append(FormattableString.Invariant($" • {row.name} {ms:0.00}/{row.gc-firstGrid[i-1].gc}"));
+            }
+            Debug.Log(text.ToString());
+            firstGrid=null;
+        }
+
         internal bool EditingSearch=>searchFocused;
         internal void SendFindKey()
         {
