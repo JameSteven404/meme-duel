@@ -21,8 +21,11 @@ pub fn card_say(r: &Row, rows: &[Row]) -> Say {
     if let Some(w) = &r.own_way {
         out.extend(vi.own_way(w))
     }
+    // Chỉ gộp trên mặt in. Lõi vẫn giữ từng nguồn và từng dòng trong bảng trạng thái.
+    let total = same_bonus(&r.fx);
+    let effects = total.as_ref().map_or(r.fx.as_slice(), std::slice::from_ref);
     let mut first = true;
-    for e in &r.fx {
+    for e in effects {
         let mut lines = if e.kind == Kind::Static {
             vi.lasting(e)
         } else {
@@ -44,6 +47,32 @@ pub fn card_say(r: &Row, rows: &[Row]) -> Say {
         (_, true) => needs,
         _ => say(K::card, [needs, line(out)]),
     }
+}
+
+/// Hai nguồn tăng công cố định cho đúng cùng một nhóm. Không gộp hai lần
+/// đặt lại chỉ số, thao tác kích hoạt, hay hai nhóm có bộ lọc tộc khác nhau.
+fn same_bonus(effects: &[Effect]) -> Option<Effect> {
+    let [a, b] = effects else { return None };
+    if a.kind != Kind::Static || !a.cond.is_empty() || !a.from.is_empty() || a != b {
+        return None;
+    }
+    let mut total = a.clone();
+    let [Item::Op(Op::Give {
+        to: Sel::All(_),
+        give,
+        until: None,
+    })] = total.run.as_mut_slice()
+    else {
+        return None;
+    };
+    let [Give::Atk(Num::N(n))] = give.as_mut_slice() else {
+        return None;
+    };
+    if *n <= 0 {
+        return None;
+    }
+    *n = n.checked_mul(2)?;
+    Some(total)
 }
 
 fn cap(s: Say) -> Say {
