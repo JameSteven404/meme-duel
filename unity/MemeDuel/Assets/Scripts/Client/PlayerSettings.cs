@@ -15,7 +15,7 @@ namespace MemeDuel
         static readonly string[] readerLabels={"Thường","Lớn","Rất lớn"};
         static int ReaderPointSize(int index)=>18+3*Mathf.Clamp(index,0,2);
         int settingsTab,volumeDrag=-1;
-        int SettingsRows=>settingsTab==2?7:5;
+        int SettingsRows=>settingsTab==2?7:settingsTab==0?6:5;
         bool resetPending,displayPreview,previewFullscreen,restoreFullscreen;
         int previewWidth;
         Vector2Int restorePixels,shortcutWindow;
@@ -268,6 +268,7 @@ namespace MemeDuel
             bool audible=!profile.muted&&profile.master>0&&profile.effects>0;
             if(Button(R(area.x,area.y,300,48),"Lật bài",null,audible))audioBus.Cue("flip");
             if(Button(R(area.x+308,area.y,300,48),"Triệu hồi",null,audible))audioBus.Cue("summon");
+            Mid(SettingsRow(5,"Nguồn âm thanh"),"Nhạc: ACE Music. Nhạc cụ trong tiếng động: MS Basic (MuseScore)",18,Sky,Face.Plain,14);
             if(profile.muted)return "Đang tắt tiếng. Chọn Nghe để dùng lại các mức âm lượng trên.";
             if(!audible)return "Tăng âm lượng tổng và hiệu ứng để nghe thử.";
             return "Kéo thanh âm lượng để chỉnh từng mức. Dùng hai nút mũi tên để thay đổi mỗi lần 5%.";

@@ -376,6 +376,32 @@
    "Sauvegarde automatique",
    "Automatisches Speichern",
    "Salvataggio automatico"
+  ],
+  "music-source": [
+   "Nguồn âm thanh",
+   "Audio credits",
+   "サウンドの出典",
+   "사운드 출처",
+   "音频来源",
+   "音訊來源",
+   "Créditos de audio",
+   "Créditos de áudio",
+   "Crédits audio",
+   "Audio-Credits",
+   "Crediti audio"
+  ],
+  "music-credit": [
+   "Nhạc: ACE Music. Nhạc cụ trong tiếng động: MS Basic (MuseScore)",
+   "Music: ACE Music. Instruments in sound effects: MS Basic (MuseScore)",
+   "音楽：ACE Music。効果音の楽音：MS Basic（MuseScore）",
+   "음악: ACE Music. 효과음의 악기 소리: MS Basic(MuseScore)",
+   "音乐：ACE Music。音效中的乐器：MS Basic（MuseScore）",
+   "音樂：ACE Music。音效中的樂器：MS Basic（MuseScore）",
+   "Música: ACE Music. Instrumentos de los efectos: MS Basic (MuseScore)",
+   "Música: ACE Music. Instrumentos dos efeitos: MS Basic (MuseScore)",
+   "Musique : ACE Music. Instruments des effets : MS Basic (MuseScore)",
+   "Musik: ACE Music. Instrumente der Effekte: MS Basic (MuseScore)",
+   "Musica: ACE Music. Strumenti degli effetti: MS Basic (MuseScore)"
   ]
  }
 }

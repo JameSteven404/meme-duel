@@ -99,6 +99,8 @@ try {
         node scripts/arena/story.mjs
         Assert-DuelSuccess 'Season'
     }
+    node scripts/arena/audio.mjs
+    Assert-DuelSuccess 'Approved sounds'
     node scripts/arena/foil/pack.mjs --unity
     Assert-DuelSuccess 'Foil masks'
     node scripts/arena/languages.mjs --unity
@@ -172,6 +174,7 @@ try {
     foreach ($ofl in Get-ChildItem -File 'arena\assets\fonts\*OFL.txt'){
         Copy-DuelFile $ofl.FullName (Join-Path $legal $ofl.Name)
     }
+    Copy-DuelFile 'arena\assets\AM-THANH.txt' (Join-Path $legal 'AM-THANH.txt')
     if (Test-Path -LiteralPath 'LICENSE') {Copy-DuelFile 'LICENSE' (Join-Path $legal 'LICENSE.txt')}
     if (Test-Path -LiteralPath 'docs\rust\CHOI-NGAY.md') {Copy-DuelFile 'docs\rust\CHOI-NGAY.md' (Join-Path $win 'CHOI-NGAY.md')}
     if (!$SkipPrint -or $ReleaseZip) {

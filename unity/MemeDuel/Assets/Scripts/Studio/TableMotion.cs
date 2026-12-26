@@ -89,7 +89,7 @@ namespace MemeDuel
             contact=true;
             destination.face.enabled=destination.shadow.enabled=true;
             foreach(var slot in secondary)slot.face.enabled=slot.shadow.enabled=slot.occupied;
-            sound?.Cue(force>=.76f?"quake":force>=.46f?"slam":"land");
+            if(dramatic)sound?.Cue("slam"); // The sound of an ordinary summon already holds its landing.
             if(force>=.46f)CrackAt(destination.at,force,hue);
             MakeWave(destination.at,Impulse,destination);
         }

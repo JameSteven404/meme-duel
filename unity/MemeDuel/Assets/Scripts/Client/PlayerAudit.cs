@@ -38,7 +38,7 @@ namespace MemeDuel
         {
             if(!isAudit)return;
             Debug.Log("Audit • "+audit+" • "+scenario);
-            if(scenario=="companions"||scenario=="ornaments"||scenario=="movie"||scenario=="chain"||scenario=="impact"||scenario=="festival"||scenario=="clip")Time.captureFramerate=30;
+            if(scenario=="companions"||scenario=="ornaments"||scenario=="movie"||scenario=="chain"||scenario=="impact"||scenario=="festival"||scenario=="sounds"||scenario=="clip")Time.captureFramerate=30;
             else if(scenario=="click")Time.captureFramerate=24;
             else if(scenario=="motion"||scenario=="clan"||scenario=="popcat")Time.captureFramerate=60;
             StartCoroutine(AuditGuard());
@@ -114,6 +114,7 @@ namespace MemeDuel
             if(scenario=="rarity"){yield return RarityTest();yield break;}
             if(scenario=="clock"){yield return ClockTest();yield break;}
             if(scenario=="ending"){yield return EndingTest();yield break;}
+            if(scenario=="sounds"){yield return SoundTest();yield break;}
             if(scenario=="toss"){yield return TossTest();yield break;}
             if(scenario=="foils"){yield return FoilReel(false);yield break;}
             if(scenario=="academy"){yield return AcademyTest();yield break;}

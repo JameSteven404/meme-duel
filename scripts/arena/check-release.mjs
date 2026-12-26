@@ -80,13 +80,14 @@ if(step==='stage'){
       if(i===0)for(let k=0;k<4;k++)names.set('Field/ring0-'+seat+'-'+k+'.piece',null);
     }
   }
+  for(const [name,digest] of Object.entries(read(join(root,'arena/assets/sounds.json'))))names.set('Sound/'+name,digest);
   const paths=collect(join(assets,'StreamingAssets'),true);
   const more=[...paths.keys()].filter(name=>!names.has(name));
   assert(!more.length,'Tệp thừa trong StreamingAssets '+more.join(', '));
   const media={};
   for(const [name,path] of paths) {
     const digest=hash(path);
-    if(names.get(name))assert.equal(digest,names.get(name),'JPEG đã thay đổi '+name);
+    if(names.get(name))assert.equal(digest,names.get(name),'Tệp đã thay đổi '+name);
     media[name]=digest;
     names.delete(name);
   }
@@ -113,7 +114,7 @@ if(step==='stage'){
     'Bo-bai.html','Choi-ngay.html','Can-bo-sung-anh.csv','Can-bo-sung-anh.html','Danh-sach-anh.csv',
     'Doi-chieu-meme.html','Gom-anh.html','Nguon-anh.html','Phong-ban.html','Thu-muc-anh.zip',
     'LUAT.md','CHOI-NGAY.md',
-    ...['Apache-2.0.txt','barlowcondensed-OFL.txt','bevietnampro-OFL.txt','CJK-OFL.txt','GFDL-1.2.txt','LICENSE.txt'].map(f=>'Licenses/'+f),
+    ...['AM-THANH.txt','Apache-2.0.txt','barlowcondensed-OFL.txt','bevietnampro-OFL.txt','CJK-OFL.txt','GFDL-1.2.txt','LICENSE.txt'].map(f=>'Licenses/'+f),
     ...['BarlowCondensed-BlackItalic.ttf','barlowcondensed-OFL.txt','BeVietnamPro-ExtraBold.ttf',
       'BeVietnamPro-Medium.ttf','bevietnampro-OFL.txt','mark.png','meme-duel.svg'].map(f=>'cards/'+f),
     ...['clip','core','image','lan'].map(k=>'MemeDuel_Data/Plugins/x86_64/meme_duel_'+k+'.dll'),

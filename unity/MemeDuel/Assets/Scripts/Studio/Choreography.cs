@@ -37,7 +37,10 @@ namespace MemeDuel
         public int Damage {get;private set;}
         public int Hurt {get;private set;}
         public float Fraction=>Duration>0?Mathf.Clamp01(Elapsed/Duration):1;
-        bool dramatic,hit,simpleFly,reviewHand;
+        bool dramatic,hit,shown,simpleFly,reviewHand;
+        // The cards that open with a boom, once each in a match.
+        readonly System.Collections.Generic.HashSet<int> metBosses=new System.Collections.Generic.HashSet<int>();
+        bool Boss(int id)=>id>=0&&(db.cards[id].atk>=3000||db.cards[id].level>=8);
         Station destination;
         Vector3 src,dst;
         Color hue;
@@ -114,7 +117,7 @@ namespace MemeDuel
             reviewHand=review;
             State(goal);
             feeding=previous!=null;
-            Shot=default;Damage=0;hit=false;dramatic=false;simpleFly=false;
+            Shot=default;Damage=0;hit=shown=false;dramatic=false;simpleFly=false;
             Hurt=0;int priority=0;
             bool delayActors=!reduced&&previous!=null&&goal.resolution?.Length>0;
             foreach(var e in goal.cues){
@@ -177,7 +180,6 @@ namespace MemeDuel
                 hue=StylesColor[Channel];
                 Collect(previous,c);
                 if(destination!=null)destination.face.enabled=destination.shadow.enabled=false;
-                ScheduleSound("charge");
             }else{
                 if(destination!=null && destination.occupied && !reduced){
                     simpleFly=true;
@@ -190,15 +192,20 @@ namespace MemeDuel
                 }
                 switch(c.kind){
                     case "trap":case "cancel": ScheduleSound("trap");break;
-                    case "summon":case "extra": ScheduleSound("summon");break;
+                    case "summon":case "extra":break; // Timed to the landing in Motion.
                     case "turn":ScheduleSound("turn");break;
-                    case "attack":ScheduleSound(Direct&&!reduced?"coil":"attack");break;
+                    case "attack":ScheduleSound("attack");break;
                     case "spell":ScheduleSound("chain");break;
-                    case "set":case "flip":case "turncard":ScheduleSound("flip");break;
+                    case "set":case "setunit":case "flip":case "turncard":ScheduleSound("flip");break;
                     case "draw":ScheduleSound("draw");break;
+                    case "roll":ScheduleSound("coinland");break;
+                    // The chain, the counter and the breaking card sound by themselves.
+                    case "effect":case "damage":case "heal":case "break":break;
                     default:ScheduleSound("move");break;
                 }
             }
+            // Reduced effects never queue the break itself.
+            if(reduced&&previous!=null&&Array.Exists(goal.cues,e=>e.kind=="break"))sound?.Cue("shatter");
             TimeBeats(full);
             // A chain that answers at once leaves no room for the cut-in.
             playsClip&=dramatic||Duration>=CutIn;
@@ -249,9 +256,12 @@ namespace MemeDuel
             if(force>0 && Elapsed>=touchAt){Landing(Elapsed-touchAt);return;}
             if(dramatic){
                 if(heldPiles!=0&&Elapsed>=.45f)UpdateGraves();
-                if(!swung&&force>=.46f&&Elapsed>=touchAt-.224f){swung=true;sound?.Cue("drop");}
-                if(!hit&&Elapsed>=Charge){sound?.Cue("impact",Channel);hit=true;}
-            }else Normal(Mathf.Clamp01(Elapsed/touchAt));
+                if(!hit&&Elapsed>=Charge-DuelAudio.BossLead){hit=true;sound?.Cue("boss");}
+                if(!shown&&Elapsed>=Charge+.5f){shown=true;if(Boss(Shot.id)&&metBosses.Add(Shot.id))sound?.Cue("boom");}
+            }else{
+                if(!hit&&Shot.kind is "summon" or "extra"&&Elapsed>=touchAt-DuelAudio.SummonLead){hit=true;sound?.Cue("summon");}
+                Normal(Mathf.Clamp01(Elapsed/touchAt));
+            }
         }
         void Normal(float p)
         {

@@ -19,12 +19,7 @@ namespace MemeDuel
             if (bus == null) throw new InvalidOperationException("DuelAudio has not been initialised.");
 
             ResetPlayback();
-            // Reuse the worker's original PCM if Unity hasn't consumed it yet. Rebuilding
-            // a warm track also works with audio disabled and never reads back a device.
-            var tracks = music != null ? music.GetAwaiter().GetResult() : new[] {
-                Score.Track(false, CancellationToken.None), Score.Track(true, CancellationToken.None)
-            };
-            capture = new FrameMixer(fps, tracks);
+            capture = new FrameMixer(fps, Array.ConvertAll(Songs, name => Load(folder, name)));
         }
 
         /// <summary>Commit exactly one frame, including all cues received since the previous call.</summary>
@@ -35,7 +30,7 @@ namespace MemeDuel
             capture.Append(this);
         }
 
-        /// <summary>Finish the last committed frame and write little-endian 24 kHz stereo PCM16.</summary>
+        /// <summary>Finish the last committed frame and write little-endian 48 kHz stereo PCM16.</summary>
         public void EndCapture(string wavPath)
         {
             if (capture == null) throw new InvalidOperationException("Call BeginCapture first.");
@@ -50,14 +45,14 @@ namespace MemeDuel
 
         void ResetPlayback()
         {
-            lobby.Stop();
-            duel.Stop();
+            foreach (var s in songs) s.Stop();
             StopEffects();
             started = false;
-            mix = inBattle ? 1f : 0f;
+            for (int i = 0; i < level.Length; i++) level[i] = i == (int)Playing ? 1f : 0f;
             fade = 0f;
             duck = 1f;
             next = 0;
+            turns.Clear();
             nextHover = nextTap = 0f;
         }
 
@@ -68,7 +63,7 @@ namespace MemeDuel
             sealed class Cursor
             {
                 public float[] pcm;
-                public double at, pitch;
+                public int at;
                 public float pan;
 
                 public void Add(float[] block, int length, float gain)
@@ -76,34 +71,30 @@ namespace MemeDuel
                     if (pcm == null) return;
                     int end = pcm.Length / 2;
                     float left=gain*(1-Mathf.Max(0,pan)),right=gain*(1+Mathf.Min(0,pan));
-                    for (int i = 0; i < length; i += 2)
+                    for (int i = 0; i < length; i += 2, at++)
                     {
-                        int index = (int)at;
-                        if (index >= end) { pcm = null; break; }
-                        float u = (float)(at - index);
-                        int a = index * 2;
-                        int b = index + 1 < end ? a + 2 : a;
-                        block[i] += left * (pcm[a] + (pcm[b] - pcm[a]) * u);
-                        block[i+1] += right * (pcm[a+1] + (pcm[b+1] - pcm[a+1]) * u);
-                        at += pitch;
+                        if (at >= end) { pcm = null; break; }
+                        block[i] += left * pcm[at * 2];
+                        block[i+1] += right * pcm[at * 2 + 1];
                     }
                 }
             }
 
             readonly Dictionary<AudioSource, Cursor> voices = new Dictionary<AudioSource, Cursor>(Voices + 3);
-            readonly Dictionary<(string, int), float[]> sounds = new Dictionary<(string, int), float[]>();
-            readonly float[] menu, match, block;
+            readonly Dictionary<string, float[]> sounds = new Dictionary<string, float[]>();
+            readonly float[][] tracks;
+            readonly int[] position;
+            readonly float[] block;
             readonly int fps;
             readonly byte[] encoded;
             readonly MemoryStream wave = new MemoryStream();
             long frames, samples;
-            int position;
 
             public FrameMixer(int fps, float[][] tracks)
             {
                 this.fps = fps;
-                menu = tracks[0];
-                match = tracks[1];
+                this.tracks = tracks;
+                position = new int[tracks.Length];
                 block = new float[2 * ((Rate + fps - 1) / fps)];
                 encoded = new byte[block.Length * 2];
                 Rewind();
@@ -111,23 +102,19 @@ namespace MemeDuel
 
             public float Seconds => (float)((double)samples / Rate);
 
-            public void Rewind() => position = -(int)(Rate * DownbeatDelay);
+            public void Rewind() => Array.Fill(position, -(int)(Rate * DownbeatDelay));
 
-            public float[] Sound(string kind, int variant)
+            public float[] Sound(string folder, string name)
             {
-                var key = (kind, variant);
-                if (sounds.TryGetValue(key, out var pcm)) return pcm;
-                pcm = Score.Sound(kind, variant);
-                if (pcm != null) sounds.Add(key, pcm);
+                if (!sounds.TryGetValue(name, out var pcm)) sounds.Add(name, pcm = Load(folder, name));
                 return pcm;
             }
 
-            public void Play(AudioSource source, float[] pcm, float pitch)
+            public void Play(AudioSource source, float[] pcm)
             {
                 if (!voices.TryGetValue(source, out var voice))
                     voices.Add(source, voice = new Cursor());
                 voice.pcm = pcm;
-                voice.pitch = pitch;
                 voice.pan=source.panStereo;
                 voice.at = 0;
             }
@@ -145,17 +132,24 @@ namespace MemeDuel
                 int length = checked((int)(end - samples) * 2);
                 if (owner.started)
                 {
-                    float goal = owner.inBattle ? 1f : 0f;
                     for (int i = 0; i < length; i += 2)
                     {
                         float damp = owner.Underscore(Seconds);
-                        owner.AdvanceMix(1f / Rate, goal, damp);
+                        owner.AdvanceMix(1f / Rate, damp);
                         float gain = owner.musicGain * owner.duck * owner.fade;
-                        float a = gain * (1f - owner.mix), b = gain * owner.mix;
-                        int p = position * 2;
-                        block[i] = p < 0 ? 0f : menu[p] * a + match[p] * b;
-                        block[i+1] = p < 0 ? 0f : menu[p+1] * a + match[p+1] * b;
-                        if (++position == menu.Length / 2) position = 0;
+                        block[i] = block[i+1] = 0f;
+                        for (int t = 0; t < tracks.Length; t++)
+                        {
+                            float a = gain * owner.level[t];
+                            if (a <= 0f && owner.level[t] <= 0f) { if (position[t] > 0) position[t] = 0; continue; }
+                            int p = position[t] * 2;
+                            if (p >= 0)
+                            {
+                                block[i] += tracks[t][p] * a;
+                                block[i+1] += tracks[t][p+1] * a;
+                            }
+                            if (++position[t] * 2 == tracks[t].Length) position[t] = 0;
+                        }
                         samples++;
                     }
                     foreach (var pair in voices) pair.Value.Add(block,length,pair.Key==owner.cadence?owner.musicGain:owner.fxGain);
@@ -197,7 +191,7 @@ namespace MemeDuel
 
             static int ReadSample(byte[] data, int j) => unchecked((short)(data[j] | data[j+1] << 8));
 
-            // A hot stack of short noise bursts may peak between 24 kHz samples.
+            // A hot stack of short noise bursts may peak between samples.
             // Check three fractional phases with a Hann-windowed sinc, then trim both
             // channels by one fixed gain. Normal takes pass through bit-for-bit.
             const int Taps = 24;

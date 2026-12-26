@@ -210,7 +210,7 @@ namespace MemeDuel
             if(onField||next==Place.Mascots)UseField(!Printed);
             stage.SetMode(onField,next==Place.Mascots||next==Place.Lines);
             audioBus.EndProps();
-            audioBus.SetBattle(onField);
+            audioBus.SetBattle(next==Place.Arena);
         }
         void Home(){FinishMoveSave();StopRoom();SaveProfile();stage.CancelScene();episode=-1;match=null;isReview=false;Change(Place.Home);}
         bool arenaNotice,toastOnResult;
@@ -232,7 +232,7 @@ namespace MemeDuel
             try{
                 if(moveSave!=null&&moveSave.IsCompleted)FinishMoveSave();
                 if(w!=Screen.width||h!=Screen.height){FinishDrag();w=Screen.width;h=Screen.height;stage.Resize(w/(float)Math.Max(1,h));}
-                bool fixedStep=recording||isAudit&&(scenario=="motion"||scenario=="popcat"||scenario=="chain"||scenario=="foils"||scenario=="ornaments"||scenario=="festival"||scenario=="impact"||scenario=="clip");
+                bool fixedStep=recording||isAudit&&(scenario=="motion"||scenario=="popcat"||scenario=="chain"||scenario=="foils"||scenario=="ornaments"||scenario=="festival"||scenario=="impact"||scenario=="sounds"||scenario=="clip");
                 var dt=fixedStep?1f/(scenario=="motion"||scenario=="popcat"?60:movieRate):Mathf.Min(.085f,Time.unscaledDeltaTime);
                 uiTime+=dt;transition+=dt;
                 prints.LightTick(uiTime,dt,profile.reduced,!profile.reduced&&!profile.stillCards);
@@ -268,11 +268,19 @@ namespace MemeDuel
                 TickClock(dt);
                 audioBus.SetPlayback(page==Place.Arena&&(overlay!=Overlay.None||isReview&&replayFrozen),
                     page==Place.Arena&&isReview?rate:1,stage.OutroTime);
+                if(page==Place.Arena)FollowMusic();
                 stage.MixClip(page==Place.Arena&&!(isReview&&replayFrozen)?LocalClipVolume:0);
                 if(isAudit)AuditUpdate(dt);
             }catch(Exception e){Fatal(e);}
         }
         float LocalClipVolume=>overlay==Overlay.None&&!recording&&(isAudit?scenario=="clipaudio":Application.isFocused)?audioBus.ClipGain:0;
+        // The last match of the season is the boss. The calm song returns once the ending has played.
+        void FollowMusic()
+        {
+            if(Board.Over){if(!stage.Busy)audioBus.Playing=DuelAudio.Tune.Duel;return;}
+            int low=Mathf.Min(stage.Points(0,Board.sides[0].lp),stage.Points(1,Board.sides[1].lp));
+            audioBus.Playing=DuelAudio.TuneFor(match.episode==season.episodes.Length-1,low,audioBus.Playing);
+        }
         void LateUpdate()
         {
             prints?.Trim();

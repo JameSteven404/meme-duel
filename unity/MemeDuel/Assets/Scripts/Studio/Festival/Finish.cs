@@ -63,10 +63,10 @@ namespace MemeDuel
         void SealBeat()
         {
             float t=OutroTime;
-            if(t<8)return;
-            if(!clinched){
+            if(!clinched&&t>=8-DuelAudio.HitLead){
                 clinched=true;sound?.Cue("finishHit");
             }
+            if(t<8)return;
             Shock(t-8,Shake*1.26f,Vector3.forward);
         }
         // The reveal is a property of the adjudicated win. Draw the same

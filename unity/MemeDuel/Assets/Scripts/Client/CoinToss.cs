@@ -29,6 +29,8 @@ namespace MemeDuel
         // Who has the first turn in the next free match.
         int opener;
         const float CoinFlight=2.1f,CoinRest=.7f,MachineThinks=.8f,OrderShown=1.3f;
+        // The first clink in the file comes .06 s after its start, as the coin meets the table.
+        const float CoinHeard=CoinFlight*.86f-.06f;
         const int CoinSteps=32,CoinRow=8,CoinTurns=5;
         static readonly string[] CoinSides={"Mặt mèo","Đuôi mèo"};
         readonly Texture2D[] coin=new Texture2D[3];
@@ -51,8 +53,9 @@ namespace MemeDuel
             toss.mine=side;
             toss.side=isAudit&&seedForTest.HasValue?(int)(seedForTest.Value&1):new System.Random().Next(2);
             toss.chooser=toss.side==side?0:1;
-            audioBus.Cue("rush");
+            ThrowSound();
         }
+        void ThrowSound()=>audioBus.Cue(profile.reduced?"coinland":"coin");
         void TakeOrder(int first)
         {
             if(toss.Online&&toss.chooser==0&&!toss.sent){toss.sent=lan!=null&&lan.Order(toss.round,first==0);return;}
@@ -69,7 +72,7 @@ namespace MemeDuel
             if(e.stage!="order"||toss.side>=0)return;
             toss.mine=e.faces[roomSeat];toss.side=e.side;toss.chooser=e.chooser==roomSeat?0:1;
             // Coming back to the room shows how it fell at once.
-            if(e.resumed)toss.age=CoinFlight;else audioBus.Cue("rush");
+            if(e.resumed)toss.age=CoinFlight;else ThrowSound();
         }
         // The next packet waits until the coin has landed, and the first hand until everyone saw who begins.
         bool TossHolds(LanTransport.Event next)
@@ -83,15 +86,16 @@ namespace MemeDuel
         void SkipCoin()
         {
             if(toss==null||toss.side<0||CoinLanded)return;
-            toss.age=CoinFlight;audioBus.Cue("land");
+            if(toss.age<CoinHeard)audioBus.Cue("coinland");
+            toss.age=CoinFlight;
         }
         void TickToss(float dt)
         {
             if(toss==null||toss.side<0)return;
-            bool flying=!CoinLanded;
+            float before=toss.age;
             toss.age+=dt;
+            if(!profile.reduced&&before<CoinHeard&&toss.age>=CoinHeard)audioBus.Cue("coinland");
             if(!CoinLanded)return;
-            if(flying)audioBus.Cue("land");
             if(toss.first<0){
                 // In 21,864 duels between machines the second player won 54%, so the machine goes second.
                 if(!toss.Online&&toss.chooser==1&&toss.age>(profile.reduced?0:CoinFlight)+CoinRest+MachineThinks)TakeOrder(0);

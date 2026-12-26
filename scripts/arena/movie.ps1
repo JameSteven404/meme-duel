@@ -37,7 +37,7 @@ try {
     if(!(Select-String -LiteralPath 'player.log' -Encoding UTF8 -Pattern "Movie PASS.*$Take.* $frames frames" -Quiet)){throw 'Take mismatch'}
     if((Get-ChildItem -File -Filter '?????.jpg').Count -ne $frames){throw 'Missing frames'}
     $sound=& ffprobe -v error -of json -show_streams audio.wav | ConvertFrom-Json
-    if($sound.streams[0].duration_ts -ne $frames*800 -or $sound.streams[0].channels -ne 2 -or $sound.streams[0].sample_rate -ne 24000){
+    if($sound.streams[0].duration_ts -ne $frames*1600 -or $sound.streams[0].channels -ne 2 -or $sound.streams[0].sample_rate -ne 48000){
         throw 'PCM and picture lengths disagree'
     }
     $lines=@(Get-Content -LiteralPath 'chapters.tsv' -Encoding UTF8)

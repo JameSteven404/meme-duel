@@ -1,0 +1,81 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace MemeDuel
+{
+    // The sounds and songs that the owner listened to and approved. scripts/arena/audio.mjs brings them
+    // from the private store. A cue without a file is still played by the small synthesizer.
+    public sealed partial class DuelAudio
+    {
+        internal enum Tune { Menu, Duel, Tense, Boss }
+        static readonly string[] Songs = { "nhac-sanh", "nhac-tran", "nhac-cang", "nhac-boss" };
+        // How long after its start each file lands its blow.
+        internal const float HitLead = .19f, SummonLead = .22f, BossLead = .96f;
+        const float JokeGap = 8f;
+        static readonly Dictionary<string, (string file, int takes)> Files = new Dictionary<string, (string, int)>
+        {
+            { "tap", ("nut", 3) }, { "skip", ("nut", 3) }, { "draw", ("rut", 3) }, { "move", ("rut", 3) },
+            { "flip", ("up", 3) }, { "shatter", ("la-vo", 3) }, { "summon", ("goi", 2) }, { "boss", ("goi-boss", 1) },
+            { "chain", ("hieu-ung", 2) }, { "trap", ("hieu-ung", 2) }, { "succeed", ("giai", 1) }, { "negated", ("vo-hieu", 1) },
+            { "attack", ("lao", 2) }, { "slam", ("trung", 3) }, { "directHit", ("danh-thang", 2) }, { "finishHit", ("danh-thang", 2) },
+            { "damage", ("mat-diem", 1) }, { "heal", ("hoi-diem", 1) }, { "coin", ("tung-xu", 1) }, { "coinland", ("xu-roi", 1) },
+            { "turn", ("den-luot", 1) }, { "clock", ("sap-het-gio", 1) }, { "quake", ("san-sup", 1) },
+            { "win", ("thang", 1) }, { "lose", ("thua", 1) }, { "tie", ("hoa", 1) },
+            { "boom", ("m-doong", 1) }, { "horn", ("m-coi", 1) }, { "scratch", ("m-xuoc", 1) }, { "trombone", ("m-quac", 1) }
+        };
+
+        // Points rarely come back, so a small gain does not send the calm song in and out.
+        internal static Tune TuneFor(bool boss, int lowest, Tune now) => boss ? Tune.Boss :
+            lowest <= 2000 || now == Tune.Tense && lowest <= 3000 ? Tune.Tense : Tune.Duel;
+
+        readonly Dictionary<string, int> turns = new Dictionary<string, int>();
+        // Every take of an approved sound plays in turn.
+        string Pick(string kind, int variant)
+        {
+            if (kind == "linkup") return "chuoi-" + (Mathf.Clamp(variant, 0, 3) + 1) + "-1";
+            if (kind == "companion" && variant == 0) return "m-meo-1";
+            if (Files.TryGetValue(kind, out var f)) {
+                turns.TryGetValue(f.file, out int turn);
+                turns[f.file] = turn + 1;
+                return f.file + "-" + (turn % f.takes + 1);
+            }
+            int count = Variants(kind);
+            return count == 0 ? null : kind + " " + Mathf.Clamp(variant, 0, count - 1);
+        }
+
+        static IEnumerable<string> Everything()
+        {
+            foreach (var f in Files.Values) for (int i = 1; i <= f.takes; i++) yield return f.file + "-" + i;
+            for (int i = 1; i <= 4; i++) yield return "chuoi-" + i + "-1";
+            yield return "m-meo-1";
+            foreach (var kind in Synthesized) for (int v = 0; v < Variants(kind); v++) yield return kind + " " + v;
+            foreach (var song in Songs) yield return song;
+        }
+
+        static float[] Load(string folder, string name)
+        {
+            int gap = name.IndexOf(' ');
+            return gap < 0 ? Read(Path.Combine(folder, name + ".wav")) : Score.Render(name.Substring(0, gap), int.Parse(name.Substring(gap + 1)));
+        }
+
+        // Only the plain 48 kHz, 16-bit files written by the packing script.
+        static float[] Read(string path)
+        {
+            // A lost file costs its own sound, never the match.
+            if (!File.Exists(path))
+            {
+                Debug.LogError("Missing sound " + path);
+                return new float[Rate / 5];
+            }
+            var bytes = File.ReadAllBytes(path);
+            int channels = bytes.Length > 44 ? BitConverter.ToInt16(bytes, 22) : 0;
+            if (channels < 1 || channels > 2 || BitConverter.ToInt32(bytes, 24) != Rate || BitConverter.ToInt16(bytes, 34) != 16)
+                throw new InvalidDataException("Unexpected sound file " + path);
+            var pcm = new float[(bytes.Length - 44) / 2 / channels * 2];
+            for (int i = 0; i < pcm.Length; i++) pcm[i] = BitConverter.ToInt16(bytes, 44 + 2 * (channels == 2 ? i : i / 2)) / 32768f;
+            return pcm;
+        }
+    }
+}

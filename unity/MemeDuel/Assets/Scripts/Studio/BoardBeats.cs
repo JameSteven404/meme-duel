@@ -18,7 +18,7 @@ namespace MemeDuel
         float replyTime,replyLength,bodyLength,endingLength;
         int currentLink;
         string deferredSound;
-        bool drawPhase,turnBanner,phaseBanner,sealVictory,deadly,beganOutro,wasReply;
+        bool broke,drawPhase,turnBanner,phaseBanner,sealVictory,deadly,beganOutro,wasReply;
         readonly int[] gaining=new int[2];
         public bool Responding => Busy && replyTime<replyLength;
         public float BeatProgress=>Responding?replyTime/replyLength:Finale?OutroTime/endingLength:Mathf.Clamp01(Elapsed/Mathf.Max(.01f,touchAt));
@@ -67,7 +67,7 @@ namespace MemeDuel
             previousView=goalView=null;
             attacker=defender=null;
             heldPiles=0;
-            exits.Clear();
+            exits.Clear();broke=false;
             replies.Clear();
             ClearChainPlayback();
             replyTime=replyLength=bodyLength=endingLength=0;
@@ -118,7 +118,7 @@ namespace MemeDuel
         void ScheduleSound(string kind)
         {
             if(replyLength>0)deferredSound=kind;
-            else sound?.Cue(kind,kind=="charge"?Channel:0);
+            else sound?.Cue(kind);
         }
         void TimeBeats(bool full)
         {
@@ -149,7 +149,7 @@ namespace MemeDuel
         void ScheduleAfterReply()
         {
             if(deferredSound!="trap" && deferredSound!="chain")
-                sound?.Cue(deferredSound,deferredSound=="charge"?Channel:0);
+                sound?.Cue(deferredSound);
             deferredSound=null;
         }
         // Winning on the initial draw has no preceding command, including in LAN.

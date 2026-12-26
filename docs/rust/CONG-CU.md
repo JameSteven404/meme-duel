@@ -36,7 +36,7 @@ Claude và Codex đều đọc thẳng, không cần cài vào app:
 
 Chạy bằng `E:\MemeDuel\tools\venv-audio\Scripts\python.exe`. Script kiểm công cụ đã đặt sẵn `MUSIC_SKILL_CONFIG`.
 
-Nhạc từ ACE Music: giấy phép cho dùng khi doanh thu dưới 500.000 USD mỗi năm, và không được lấy nhạc đó đi huấn luyện AI khác. Ghi "ACE Music" trong phần ghi công của game.
+Nhạc từ ACE Music: giấy phép cho dùng khi doanh thu dưới 500.000 USD mỗi năm, và không được lấy nhạc đó đi huấn luyện AI khác. Ghi "ACE Music" trong phần ghi công của game. Tiếng nào phát lúc nào và cách đổi một tiếng: [AM-THANH.md](AM-THANH.md).
 
 ## Unity
 

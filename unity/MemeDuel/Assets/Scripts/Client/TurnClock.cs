@@ -63,7 +63,7 @@ namespace MemeDuel
         }
         void WarnLast(float before,float left)
         {
-            if(left<LastSeconds&&Mathf.CeilToInt(left)<Mathf.CeilToInt(before))audioBus.Cue("tick");
+            if(left<LastSeconds&&Mathf.CeilToInt(left)<Mathf.CeilToInt(before))audioBus.Cue("clock");
         }
         void TickClock(float dt)
         {

@@ -105,6 +105,7 @@ namespace MemeDuel
         {
             if(attacker==null)return;
             if(Direct){DirectMotion(p);return;}
+            if(!collided&&p>=.5f){collided=true;sound?.Cue("slam");}
             float bend=Throb(p,0,.26f,.47f);
             float jab=Throb(p,.28f,.50f,.89f);
             float tip=Throb(p,.42f,.52f,.77f);
@@ -151,6 +152,7 @@ namespace MemeDuel
         }
         void RemoveMotion(float p)
         {
+            if(!broke&&p>=.515f&&exits.Exists(e=>e.kind=="break")){broke=true;sound?.Cue("shatter");}
             foreach(var e in exits){
                 if(e.zone==destination||secondary.Contains(e.zone))continue;
                 float t=Mathf.InverseLerp(.515f,.951f,p);

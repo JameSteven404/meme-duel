@@ -66,7 +66,7 @@ namespace MemeDuel
         }
         public void ResetCompanions()
         {
-            EndContact();
+            EndContact();metBosses.Clear();
             foreach(var p in pets)if(p)p.React("idle");
         }
         void ReactToPoints()

@@ -19,6 +19,8 @@ namespace MemeDuel
             Back();yield return Drawn;
             Verify(page==Place.Setup&&toss==null&&match==null,"back to the lobby without a match");
             yield return Press("VÀO TRẬN");yield return Drawn;
+            var clinks=new System.Collections.Generic.List<float>();
+            audioBus.Heard=cue=>{if(cue=="coinland")clinks.Add(toss.age);};
             yield return Press(CoinSides[0]);
             Verify(toss.side==0&&toss.chooser==0&&!CoinLanded,"this player's side lands up");
             foreach(float at in new[]{.25f,.75f,1.25f,1.9f}){
@@ -28,6 +30,8 @@ namespace MemeDuel
             }
             while(!CoinLanded)yield return Drawn;
             yield return new WaitForSecondsRealtime(2);
+            // The coin meets the table .86 of the way, and the clink is .06 s into its file.
+            Verify(clinks.Count==1&&clinks[0]>=1.74f&&clinks[0]<1.84f,"one clink as the coin lands "+string.Join(" ",clinks));audioBus.Heard=null;
             Verify(page==Place.Toss&&toss.first<0,"the coin waits for this player");yield return Drawn;Snap("choice");yield return Drawn;
             yield return Press("ĐI SAU");yield return Drawn;
             Verify(toss.first==1,"going second");Snap("order");

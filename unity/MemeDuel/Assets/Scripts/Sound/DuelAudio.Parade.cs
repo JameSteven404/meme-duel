@@ -16,9 +16,9 @@ namespace MemeDuel
         void TimelineSources()
         {
             parade=Source();cadence=Source();companion=Source();
-            timed=new AudioSource[7+props.Length];
-            new[]{charge,impact,body,meter,companion,parade,cadence}.CopyTo(timed,0);
-            props.CopyTo(timed,7);
+            timed=new AudioSource[8+props.Length];
+            new[]{links,arrival,body,meter,joke,companion,parade,cadence}.CopyTo(timed,0);
+            props.CopyTo(timed,8);
         }
 
         public void BeginSealScore()

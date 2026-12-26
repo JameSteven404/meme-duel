@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('smoke','toss','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','long','framing','chain','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','festival','curated','clip','clipaudio','clock','ending')][string] $Scenario='smoke',
+    [ValidateSet('smoke','toss','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','long','framing','chain','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','festival','curated','clip','clipaudio','clock','ending','sounds')][string] $Scenario='smoke',
     [string] $Label,
     [int] $Width=1600, [int] $Height=900,
     [string] $Player,
@@ -53,8 +53,8 @@ $flags=@('-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Heigh
 # The stone field is the default. These scenarios look at the older neon fields.
 if ($NeonField -or (!$StoneField -and $Scenario -in 'ornaments','fieldstress','companions')) { $flags+='-neonField' }
 else { $flags+='-stoneField' }
-# Players are offered only the default field for now. These scenarios test the fields that are put away.
-if ($NeonField -or $StoneField -or $Scenario -in 'stone','popcat','ornaments','fieldstress','companions','impact','festival','movie','long') { $flags+='-allDecor' }
+# Players are offered only the default field for now. These scenarios test the fields that are put away. A film shows what players see.
+if ($NeonField -or $StoneField -or $Scenario -in 'stone','popcat','ornaments','fieldstress','companions','impact','festival','long' -or ($Scenario -eq 'movie' -and $Take -in 'companions','ornaments')) { $flags+='-allDecor' }
 if ($Graphics -ne 'auto') { $flags=@("-force-$Graphics")+$flags }
 if ($FullArt) {
     if ($Scenario -ne 'lan') {throw 'Use -FullArt with the LAN scenario.'}

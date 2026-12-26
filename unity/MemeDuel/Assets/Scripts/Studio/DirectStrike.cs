@@ -37,8 +37,8 @@ namespace MemeDuel
             var rotation=Quaternion.AngleAxis(-22*brace+14*jab-10*recoil,strikeSide)
                 *Quaternion.Euler(0,turn-8*brace+3*jab,0);
             PlaceActing(attacker,Shot.id,here,rotation,1+.2f*brace+.119f*jab);
-            if(!swung&&p>=.314f){
-                swung=true;sound?.Cue("rush",Shot.side);
+            if(!swung&&Connected&&StrikeAge>=-DuelAudio.HitLead){
+                swung=true;sound?.Cue(deadly?"finishHit":"directHit");
             }
             float heat=take*(1-Ease(.352f,.47f,p));
             float size=.82f+2.18f*heat;
@@ -56,8 +56,6 @@ namespace MemeDuel
                 if(Connected){
                     CrackAt(dst,power,C(0xff3f2f),Shot.dest);
                     MakeWave(dst,Shake*power*1.25f,null,attacker);
-                    if(deadly)sound?.Cue("finishHit");
-                    else sound?.Cue("directHit",DuelAudio.Score.Pressure(lifeFrom[Shot.dest],lifeTo[Shot.dest]));
                     if(pets[Shot.dest]&&pets[Shot.dest].isActiveAndEnabled)
                         sound?.Cue("companion",petKinds[Shot.dest]);
                     platforms[Shot.dest].Tap();

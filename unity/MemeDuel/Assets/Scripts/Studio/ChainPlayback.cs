@@ -107,7 +107,6 @@ namespace MemeDuel
             linkPhase=beat.phase;
             resultSound=false;
             if(beat.phase==LinkPhase.Attach)sound?.Cue("linkup",currentLink);
-            else if(beat.phase==LinkPhase.Seal)sound?.Cue("resolve");
         }
         void RevealChainTable()
         {
@@ -147,7 +146,7 @@ namespace MemeDuel
                 resultSound=true;
                 string outcome=OutcomeAt(currentLink);
                 if(outcome=="applied")sound?.Cue("succeed");
-                else if(outcome=="negated")sound?.Cue("negated");
+                else if(outcome=="negated"){sound?.Cue("negated");if(Boss(replies[currentLink].id))sound?.Cue("scratch");}
                 else if(outcome=="lost")sound?.Cue("lost");
             }
             return true;
