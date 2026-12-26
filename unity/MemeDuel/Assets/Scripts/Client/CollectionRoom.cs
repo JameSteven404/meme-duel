@@ -925,6 +925,7 @@ namespace MemeDuel
 
         public void Draw(Action exit, Action<Deck> choose, Action<int> openFraming = null)
         {
+            gridProbe?.Invoke("layout");
             RefreshFraming();
             if (blur) { GUI.FocusControl(null); blur = focusSearch = searchFocused = false; }
             bool blocked = G.Block;
@@ -932,8 +933,11 @@ namespace MemeDuel
             G.Block = blocked || modal != Window.None;
             Background();
             Header(exit);
+            gridProbe?.Invoke("header");
             Preview(openFraming);
+            gridProbe?.Invoke("details");
             Gallery();
+            gridProbe?.Invoke("pager");
             if (isEditor) Editor(choose);
             if (Event.current.type == EventType.Repaint)
                 searchFocused = !G.Block && GUI.GetNameOfFocusedControl() == SearchField;
@@ -1342,6 +1346,7 @@ namespace MemeDuel
             Entry c = db.cards[selected];
             if (Hot(image)) Box(Inset(image, -3), Tone(c), 19);
             Print(image, selected);
+            gridProbe?.Invoke("print");
             if (Hit(image, "Phóng to " + c.original.code)) { flipped = false; modal = Window.Inspect; }
             PreviewDetails(image, panel, c);
             float inner = w - 32;
@@ -1422,7 +1427,9 @@ namespace MemeDuel
                 int id = results[page * Capacity + k];
                 Rect r = R(x + k % Columns * cell, 240 + k / Columns * 187, cell - 8, 179);
                 TileCard(r, id);
+                if (k == 0) gridProbe?.Invoke("tile1");
             }
+            gridProbe?.Invoke("tiles");
             PrepareNextGrid((int)(cell - 8) - 13);
             float center = area.center.x;
             int lo = results.Count == 0 ? 0 : page * Capacity + 1;
