@@ -119,3 +119,118 @@ fn procedures_and_costs_do_not_count_as_spells_sending_materials() {
     verify(&d, a, Why::Tribute, false);
     verify(&d, b, Why::Cost, false);
 }
+
+/// NEG-9, DB 23083. Vẫn rời sân, xuống Mộ và được tính hiến tế khi lượt gọi bị vô hiệu.
+#[test]
+fn negation_keeps_the_move_and_tribute_but_not_the_material_condition() {
+    for (action, code) in [
+        (Act::Summon, "V6"),
+        (Act::Link, "LINK2"),
+        (Act::Synchro, "SYN6"),
+    ] {
+        let tribute = action == Act::Summon;
+        for left in [false, true] {
+            for filtered in [false, true] {
+                let mut rows = book().rows.clone();
+                let mut w = Watch {
+                    this: true,
+                    ..Watch::default()
+                };
+                if filtered {
+                    w.why
+                        .push(if tribute { Via::Tribute } else { Via::Material });
+                }
+                rows[book().print("GYMUST") as usize].fx[0].on =
+                    Some(if left { On::Left(w) } else { On::ToGrave(w) });
+                let rules = Box::leak(Box::new(Rules::new(rows)));
+                for negate in [false, true] {
+                    let mut s = table();
+                    s.r = rules;
+                    let a = s.unit(0, "GYMUST");
+                    let boss = if tribute {
+                        s.hand(0, code)
+                    } else {
+                        s.unit(0, "T2");
+                        s.extra(0, code)
+                    };
+                    let deny = s.set(1, "SOLEMN");
+                    let mut d = s.duel();
+                    d.go(action, boss);
+                    if d.q().ask == Ask::Material {
+                        d.take(a);
+                    }
+                    if negate {
+                        d.use_(deny);
+                    }
+                    d.calm();
+                    assert_eq!(d.zone(a), Zone::Grave);
+                    assert_eq!(
+                        d.zone(boss),
+                        if negate { Zone::Grave } else { Zone::Monster }
+                    );
+                    let expected = if filtered && negate && !tribute {
+                        8000
+                    } else {
+                        8200
+                    };
+                    assert_eq!(
+                        d.lp(0),
+                        expected,
+                        "{action:?} left={left} filtered={filtered} negate={negate}"
+                    );
+                }
+            }
+        }
+    }
+}
+
+// Hiệu ứng nhanh theo dõi từ sân dùng danh sách sự kiện khác với trigger.
+#[test]
+fn negation_removes_material_from_the_fast_response_window() {
+    for filtered in [false, true] {
+        let mut rows = book().rows.clone();
+        let mut fx = rows[book().print("GYMUST") as usize].fx[0].clone();
+        fx.kind = Kind::Quick;
+        fx.must = false;
+        let mut w = Watch {
+            from: vec![Zone::Monster],
+            ..Watch::default()
+        };
+        if filtered {
+            w.why.push(Via::Material);
+        }
+        fx.on = Some(On::ToGrave(w));
+        rows[book().print("XWARD") as usize].fx[0] = fx;
+        let rules = Box::leak(Box::new(Rules::new(rows)));
+        for negate in [false, true] {
+            let mut s = table();
+            s.r = rules;
+            let observer = s.unit(1, "XWARD");
+            let a = s.unit(0, "T2");
+            s.unit(0, "V6");
+            let boss = s.extra(0, "LINK2");
+            let deny = negate.then(|| s.set(1, "SOLEMN"));
+            let mut d = s.duel();
+            d.go(Act::Link, boss);
+            if d.q().ask == Ask::Material {
+                d.take(a);
+            }
+            if let Some(deny) = deny {
+                d.use_(deny);
+            }
+            assert_eq!(
+                d.may_use(observer),
+                !filtered || !negate,
+                "filtered={filtered} negate={negate}"
+            );
+            assert!(d.past.iter().any(|n| n.card.is_some_and(|o| o.uid == a)
+                && matches!(
+                    n.fact,
+                    Fact::Moved {
+                        why: Why::Material,
+                        ..
+                    }
+                )));
+        }
+    }
+}
