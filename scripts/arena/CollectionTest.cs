@@ -112,7 +112,7 @@ internal static class CollectionTest
         Check(earned.stock.All(s=>s.Free==0)&&earned.Owned(ids["Q8"])>=2&&full.All.Total==rules.Count&&
             full.All.Collected==rules.Count&&full.All.Cards.Count(c=>c.id==ids["Q8"])==1,"shared code counts once even with bound copies");
         Check(full.ByClan.Values.All(p=>p.PoolComplete&&!p.ActiveComplete&&p.Cover==AlbumCover.CurrentPool)&&
-            full.All.PoolComplete&&!full.All.ActiveComplete&&full.Revision==earned.revision,"edition completion is not full library completion");
+            full.All.PoolComplete&&!full.All.ActiveComplete&&full.Version==earned.Version,"edition completion is not full library completion");
         var seal=full.ByFamily["phong-an"];
         Check(seal.Total==5&&seal.Shelved==1&&seal.OutsidePool==0&&seal.ActiveComplete&&seal.Cover==AlbumCover.AllActive&&
             !seal.Cards.Any(c=>c.id==ids["X6"]),"all active seal pieces, X6 shelved");
@@ -134,20 +134,20 @@ internal static class CollectionTest
         bank.Win("fixture",full.All.Cards.Where(c=>c.id!=item).Select(c=>c.id));
         for(int i=0;i<10&&bank.Read().balance<2*rules.Policy.price;i++)bank.Win("credit/"+i);
         var shiny=new AlbumBank(rules,new Roll{coat=9999});
-        bank.Open(pack,1,bank.Read().revision);
-        shiny.Open(pack,1,shiny.Read().revision);
+        bank.Open(pack,1,bank.Read().Version);
+        shiny.Open(pack,1,shiny.Read().Version);
         var both=bank.Read();
         var before=bank.Progress(both,cards);
         Check(before.All.PoolComplete&&both.stock.Count(s=>s.id==item)==2,"multiple finishes count as one slot");
-        bank.Salvage(item,"N",0,both.Stack(item,"N",0).Free,both.revision);
+        bank.Salvage(item,"N",0,both.Stack(item,"N",0).Free,both.Version);
         var one=shiny.Read();
         Check(shiny.Progress(one,cards).All.PoolComplete,"last finish still present");
-        shiny.Salvage(item,"N",1,one.Stack(item,"N",1).Free,one.revision);
+        shiny.Salvage(item,"N",1,one.Stack(item,"N",1).Free,one.Version);
         var none=bank.Read();
         var lost=bank.Progress(none,cards);
         Check(!lost.All.PoolComplete&&lost.All.Missing==1&&lost.ByClan[Clans.Moving].Cover==AlbumCover.Hidden&&
             before.All.PoolComplete&&lost.Revision==before.Revision+2,"salvaging final copy hides cover, history does not count");
-        bank.Craft(item,none.revision);
+        bank.Craft(item,none.Version);
         var again=shiny.Read();
         Check(shiny.Progress(again,cards).ByClan[Clans.Moving].PoolComplete&&again.balance==both.balance&&
             again.rewards.SequenceEqual(both.rewards)&&again.goods.SequenceEqual(both.goods)&&again.history.Count==both.history.Count,
@@ -223,6 +223,49 @@ internal static class CollectionTest
             Check(rules.Draw(p,policy.size-1,true,true,first).power=="UR","box guarantee");
         }
     }
+    static void RecoveredOrders(AlbumRules rules)
+    {
+        Reset("recovered-orders");
+        var a=new AlbumBank(rules,new First());
+        var b=new AlbumBank(rules,new First());
+        var policy=rules.Policy;
+        var pack=policy.packs.First(p=>p.common==policy.size);
+        var card=rules.Draw(pack,0,false,false,new First());
+        // A real schema-1 layout with no stamp. Every order below is affordable
+        // on both branches so a rejection cannot be caused by depleted stock.
+        var old=new AlbumLedger{revision=7,balance=policy.price*policy.box*2};
+        old.ink[0]=policy.craft;
+        old.Credit(card,true);old.Credit(card,false);
+        old.goods.Add("mat/1");old.rewards.Add("chapter/0");
+        using var json=JsonDocument.Parse(JsonUtility.ToJson(old));
+        var fields=json.RootElement.EnumerateObject().Where(p=>p.Name!="stamp").ToDictionary(p=>p.Name,p=>p.Value);
+        Journal.Store(AlbumBank.FileKey,JsonSerializer.Serialize(fields));
+        var original=a.Read();
+        Check(original.Version==(7,"")&&!File.Exists(SourcePath+".bak"),"old journal opens without a rewrite");
+        CheckSame(()=>Check(!a.Win("chapter/0"),"old receipt retained"),"no write for old receipt");
+        a.Open(pack.key,policy.box,original.Version);
+        var quote=a.Read();
+        Check(quote.promises.Contains(pack.key)&&quote.stamp.Length==32&&quote.stock.Sum(s=>s.bound)==1&&
+            quote.goods.SequenceEqual(old.goods)&&quote.rewards.SequenceEqual(old.rewards)&&quote.ink.SequenceEqual(old.ink),
+            "first write preserves legacy earnings and creates a stamp");
+        File.WriteAllText(SourcePath,"{bad");
+        Check(b.Win("fresh"),"other window recovers the old journal");
+        var recovered=b.Read();
+        Check(recovered.revision==quote.revision&&recovered.Version!=quote.Version&&!recovered.promises.Contains(pack.key),
+            "different recovery can reach the quoted revision without a promise");
+        var prices=new Dictionary<string,int>{{"pet/2",1}};
+        CheckSame(()=>{
+            Throws<InvalidOperationException>(()=>a.Open(pack.key,policy.box,quote.Version),"stale promised box");
+            Throws<InvalidOperationException>(()=>a.Unlock(prices,quote.Version),"stale outfit");
+            Throws<InvalidOperationException>(()=>a.Craft(card.id,quote.Version),"stale craft");
+            Throws<InvalidOperationException>(()=>a.Salvage(card.id,card.power,card.coat,1,quote.Version),"stale salvage");
+        },"no debit or stock change under an old confirmation");
+        var first=a.Open(pack.key,policy.box,recovered.Version);
+        var next=b.Open(pack.key,policy.box,b.Read().Version);
+        Check(!first.usedPromise&&first.nextPromise&&next.usedPromise&&next.cards.Last().power=="UR",
+            "fresh confirmations still earn and redeem the guarantee");
+    }
+
     static void Ledger(AlbumRules rules)
     {
         Reset("two-windows");
@@ -234,65 +277,71 @@ internal static class CollectionTest
         var sample=rules.Draw(plain,0,false,false,new First());
         var item=sample.id;
         Check(bank.Read().balance==0&&!File.Exists(SourcePath),"empty wallet");
-        Throws<InvalidOperationException>(()=>bank.Open(focus.key,1,0),"overspending before play");
+        Throws<InvalidOperationException>(()=>bank.Open(focus.key,1,bank.Read().Version),"overspending before play");
         Check(!File.Exists(SourcePath),"no empty file written");
         Check(bank.Win("chapter/0",new[]{item,item}),"earn once");
+        var version=bank.Read().Version;
         CheckSame(()=>{
             Check(!other.Win("chapter/0",new[]{item}),"no second payment");
             Throws<InvalidDataException>(()=>bank.Win("bad",new[]{item,"?"}),"missing grant");
-            Throws<InvalidOperationException>(()=>bank.Salvage(item,"N",0,1,1),"protected card");
-            Throws<InvalidOperationException>(()=>bank.Craft(item,1),"zero ink");
-            Throws<ArgumentOutOfRangeException>(()=>bank.Salvage(item,"N",0,-1,1),"negative count");
-            Throws<ArgumentOutOfRangeException>(()=>bank.Open(focus.key,2,1),"invalid order");
-            Throws<ArgumentException>(()=>bank.Open("?",1,1),"unknown pack");
-            Throws<OverflowException>(()=>bank.Unlock(new Dictionary<string,int>{{"a",int.MaxValue},{"b",1}},1),"overflow");
+            Throws<InvalidOperationException>(()=>bank.Salvage(item,"N",0,1,version),"protected card");
+            Throws<InvalidOperationException>(()=>bank.Craft(item,version),"zero ink");
+            Throws<ArgumentOutOfRangeException>(()=>bank.Salvage(item,"N",0,-1,version),"negative count");
+            Throws<ArgumentOutOfRangeException>(()=>bank.Open(focus.key,2,version),"invalid order");
+            Throws<ArgumentException>(()=>bank.Open("?",1,version),"unknown pack");
+            Throws<OverflowException>(()=>bank.Unlock(new Dictionary<string,int>{{"a",int.MaxValue},{"b",1}},version),"overflow");
         },"failures leave bytes untouched");
         var earned=other.Read();
         Check(earned.revision==1&&earned.Owned(item)==2&&earned.stock.Single().Free==0,"protected on reload");
         int reserve=policy.price*(policy.box*3+3);
         for(int i=0;bank.Read().balance<reserve;i++)bank.Win("free/"+i);
         var pre=bank.Read();
-        var a=bank.Open(focus.key,policy.box,pre.revision);
+        var a=bank.Open(focus.key,policy.box,pre.Version);
         Check(a.nextPromise&&!a.usedPromise&&a.cards.Length==policy.size*policy.box&&a.cards.Last().power=="SR","first dry box");
-        CheckSame(()=>Throws<InvalidOperationException>(()=>other.Open(plain.key,1,pre.revision),"stale request"),"no double spend");
-        var b=other.Open(focus.key,1,a.revision);
+        CheckSame(()=>Throws<InvalidOperationException>(()=>other.Open(plain.key,1,pre.Version),"stale request"),"no double spend");
+        var b=other.Open(focus.key,1,other.Read().Version);
         Check(!b.usedPromise&&b.nextPromise&&b.cards.All(c=>c.power=="UR"&&c.coat==2),"single UR leaves promise untouched");
-        var c=bank.Open(plain.key,policy.box,b.revision);
+        var c=bank.Open(plain.key,policy.box,bank.Read().Version);
         Check(!c.usedPromise&&c.nextPromise,"other banner independent");
-        var d=bank.Open(focus.key,policy.box,c.revision);
+        var d=bank.Open(focus.key,policy.box,bank.Read().Version);
         var reopened=other.Read();
         Check(d.usedPromise&&!d.nextPromise&&d.cards.Last().power=="UR"&&reopened.promises.SequenceEqual(new[]{plain.key}),"owed once");
         Check(reopened.balance==pre.balance-(3*policy.box+1)*policy.price&&
               reopened.stock.Sum(s=>s.count)==2+(3*policy.box+1)*policy.size&&reopened.history.Count==4,"stock matches receipts");
-        int rev=reopened.revision;
         int free=reopened.Stack(item,"N",0).Free;
-        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Salvage(item,"N",0,free+1,rev),"protected remainder"),"mix of bound and ordinary");
-        bank.Salvage(item,"N",0,3,rev++);
+        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Salvage(item,"N",0,free+1,reopened.Version),"protected remainder"),"mix of bound and ordinary");
+        bank.Salvage(item,"N",0,3,reopened.Version);
         string high=b.cards[0].id;
-        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Craft(high,rev),"wrong ink"),"ink locked to grade");
-        var made=bank.Craft(item,rev++);
+        var salvaged=bank.Read();
+        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Craft(high,salvaged.Version),"wrong ink"),"ink locked to grade");
+        var made=bank.Craft(item,salvaged.Version);
         var next=bank.Read();
         Check(next.ink.Sum()==0&&made.coat==0&&next.Stack(item,"N",0).bound==2&&next.Stack(item,"N",0).Free==free-2,"three for one");
-        bank.Salvage(high,"UR",2,1,rev++);
-        Check(bank.Read().ink[3]==policy.salvage[2],"highest finish");
+        bank.Salvage(high,"UR",2,1,next.Version);
+        var foil=bank.Read();
+        Check(foil.ink[3]==policy.salvage[2],"highest finish");
         var prices=new Dictionary<string,int>{{"mat/1",10},{"pet/2",20}};
-        Check(bank.Unlock(prices,rev++),"full set");
-        CheckSame(()=>Check(!other.Unlock(prices,rev),"owned goods"),"no duplicate price");
+        Check(bank.Unlock(prices,foil.Version),"full set");
+        var bought=other.Read();
+        CheckSame(()=>Check(!other.Unlock(prices,bought.Version),"owned goods"),"no duplicate price");
         prices["cover/1"]=5;
-        Check(other.Unlock(prices,rev++),"one missing piece");
+        Check(other.Unlock(prices,bought.Version),"one missing piece");
         Check(other.Read().balance==next.balance-35&&bank.Read().goods.Count==3,"pay only for the missing piece");
         var broken=bank.Read();
         broken.promises.Clear();Check(!broken.Valid(),"missing promise not silently accepted");
         broken=bank.Read();broken.stock.First().count=-3;Check(!broken.Valid(),"negative copies");
         broken=bank.Read();broken.history[1].cards[0].coat=4;Check(!broken.Valid(),"unknown finish");
+        broken=bank.Read();broken.stamp="bad";Check(!broken.Valid(),"malformed stamp");
+        var committed=bank.Read().Version;
+        Check(committed.revision==reopened.revision+5,"one revision per purchase, craft, or salvage");
         var attr=File.GetAttributes(SourcePath);
         try{
             File.SetAttributes(SourcePath,attr|FileAttributes.ReadOnly);
             CheckSame(()=>Throws<UnauthorizedAccessException>(()=>bank.Win("read-only"),"read-only disk"),"commit rolled back");
         }finally{File.SetAttributes(SourcePath,attr);}
-        Check(bank.Read().revision==rev,"no new revision on write failure");
+        Check(bank.Read().Version==committed,"no new version on write failure");
         File.WriteAllText(SourcePath,"{bad");
-        Check(bank.Read().revision==rev-1&&Journal.NeedsRecovery(AlbumBank.FileKey),"backup recovered");
+        Check(bank.Read().Version==bought.Version&&Journal.NeedsRecovery(AlbumBank.FileKey),"backup recovered");
         Check(bank.Win("after-recovery"),"commit backup safely");
         Check(Directory.GetFiles(Journal.Root,"collection.json.old-*").Length==1,"damaged bytes retained");
         File.WriteAllText(SourcePath,"{bad");File.WriteAllText(SourcePath+".bak","{bad backup");
@@ -325,6 +374,7 @@ internal static class CollectionTest
                 foreach(var code in d.GetProperty(side).EnumerateArray())Check(rules.Grade(Eligible(code.GetString()))>=0,"bound deck eligible");
         }
         Policy(rules,json,mapped);
+        RecoveredOrders(rules);
         Ledger(rules);
         Reset("race");
         var bank=new AlbumBank(rules,new First());

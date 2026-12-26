@@ -8,7 +8,6 @@ namespace MemeDuel
     internal sealed partial class DuelClient
     {
         AlbumBank bank;
-        readonly HashSet<string> creditedHere=new HashSet<string>();
         AlbumBank CardAlbum=>bank??(bank=new AlbumBank(ReadAlbumRules(),new System.Random()));
 
         AlbumRules ReadAlbumRules()
@@ -44,7 +43,6 @@ namespace MemeDuel
             bool chapter=game.episode>=0;
             if(chapter!=(file=="chapter"))return;
             string key=chapter?"chapter/"+game.episode:"duel/"+game.tape.seed.ToString("x16");
-            if(creditedHere.Contains(key))return;
             try{
                 var book=CardAlbum;
                 var prize=Array.Find(book.Rules.Policy.prizes,p=>p.episode==game.episode);
@@ -53,8 +51,9 @@ namespace MemeDuel
                     var deck=db.PlayDeck(db.PlayIndex(prize.deck));
                     gift=deck.main.Concat(deck.extra);
                 }
+                // A different window may have restored a backup that predates
+                // this win. Only the receipts read under the lock are current.
                 book.Win(key,gift);
-                creditedHere.Add(key);
             }catch(Exception e){
                 // Never turn an album error into a broken primary match save.
                 Debug.LogWarning("Sổ sưu tầm · "+e.Message);
