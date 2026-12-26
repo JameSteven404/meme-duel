@@ -185,8 +185,12 @@ namespace MemeDuel
             yield return Demonstrate("Về chi tiết lá");
             Verify(libraryRoom.Showing(id),"restore selected card");
             yield return Demonstrate("Về kho bài");
+            Mark("Bốn bộ đủ ảnh");
+            yield return Demonstrate("Tủ bộ bài");
+            Verify(libraryRoom.ReviewedShelf,"default free duel shelf");
+            yield return Frames(52);
+            yield return Demonstrate("Mở bộ "+db.curated[0].deck.name);
             Mark("Thêm lá thứ 41 vào bộ chính");
-            yield return Demonstrate("SỬA BỘ");
             yield return FilmSearch("SV-11");
             Verify(libraryRoom.ValidMovieDeck(40),"untouched starter");
             var starter=libraryRoom.Draft;
@@ -195,7 +199,7 @@ namespace MemeDuel
             yield return Frames(48);
             Mark("Thử tay đầu từ 41 lá");
             yield return Demonstrate("Rút thử 5 lá");
-            Verify(libraryRoom.ShowingSample(0),"legal draw from the edited deck");
+            Verify(libraryRoom.ShowingSample(0)&&libraryRoom.FullyIllustratedHand,"five illustrated cards from the edited deck");
             yield return Frames(54);
             yield return Demonstrate("sample/4");
             yield return Frames(42);

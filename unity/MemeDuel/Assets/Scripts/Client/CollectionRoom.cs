@@ -19,6 +19,7 @@ namespace MemeDuel
         }
 
         enum Window { None, Inspect, Filter, Shelf, Confirm, Sample }
+        enum DeckShelf { Stock, Reviewed, Saved }
         enum ArtFilter { All, Pending, Expanded, Animated, Verified }
         const string FileKey = "collection";
         const string SearchField = "collection-search", NameField = "collection-name";
@@ -55,7 +56,9 @@ namespace MemeDuel
         string confirmTitle, confirmBody, confirmButton;
         string query = "", notice, issue;
         float noticeUntil;
-        bool warning, readOnly, isEditor, onExtra, onShelf, fromDeck, flipped, dirty, blur;
+        bool warning, readOnly, isEditor, onExtra, fromDeck, flipped, dirty, blur;
+        DeckShelf shelf;
+        bool allowReviewed;
         int page, shelfPage, selected = -1, deckPick = -1;
         int tab, theme, role, type, order, monsters, spells, traps;
         bool pinsOnly, sourceVisible;
@@ -285,7 +288,7 @@ namespace MemeDuel
             }
         }
 
-        public void Open(int preset, Deck custom, bool editing = false)
+        public void Open(int preset, Deck custom, bool editing = false, bool reviewed = false)
         {
             modal = Window.None;
             sourceVisible = false;
@@ -296,7 +299,8 @@ namespace MemeDuel
             CountArt();
             ResetFilters();
             LoadAlbum();
-            Deck start = db.decks[Mathf.Clamp(preset, 0, db.decks.Length - 1)];
+            allowReviewed = reviewed;
+            Deck start = db.PlayDeck(Mathf.Clamp(preset, 0, (reviewed ? db.PlayCount : db.decks.Length) - 1));
             if (custom != null)
             {
                 if (Compatible(custom)) start = custom;
@@ -798,7 +802,8 @@ namespace MemeDuel
             Deck chosen = draft.Copy();
             chosen.name = chosen.name.Trim();
             // A preset ID tells the lobby to use the stock list, including the stock name.
-            Deck preset = Array.Find(db.decks, d => d.id == chosen.id);
+            int position = db.PlayIndex(chosen.id);
+            Deck preset = position >= 0 ? db.PlayDeck(position) : null;
             if (string.IsNullOrWhiteSpace(chosen.id) || preset != null &&
                 (chosen.name != preset.name && chosen.name != DuelLanguage.DeckName(preset.name) || !Same(chosen.main, preset.main) || !Same(chosen.extra, preset.extra)))
                 chosen.id = NewId();
@@ -975,7 +980,8 @@ namespace MemeDuel
             }
             if (Button(R(1192, 32, 152, 48), "Tủ bộ bài"))
             {
-                onShelf = slots.Count > 0;
+                shelf = slots.Count > 0 ? DeckShelf.Saved :
+                    allowReviewed && db.IsCurated(db.PlayIndex(draft.id)) ? DeckShelf.Reviewed : DeckShelf.Stock;
                 shelfPage = 0;
                 modal = Window.Shelf;
             }
@@ -1702,14 +1708,19 @@ namespace MemeDuel
             Framed(panel);
             Text(R(184, 76, 432, 64), "TỦ BỘ BÀI", 26, Ivory, Face.Bold);
             Right(R(656, 88, 696, 40), "Mở bộ để sửa hoặc chọn vào trận", 17, Pale, Face.Plain);
-            if (Tab(R(184, 160, 248, 48), "Bộ mẫu   " + db.decks.Length, !onShelf))
+            if (Tab(R(184, 160, 248, 48), "Bộ mẫu   " + db.decks.Length, shelf == DeckShelf.Stock))
             {
-                onShelf = false;
+                shelf = DeckShelf.Stock;
                 shelfPage = 0;
             }
-            if (Tab(R(440, 160, 248, 48), "Đã lưu   " + slots.Count, onShelf))
+            if (Tab(R(440, 160, 248, 48), "Đã lưu   " + slots.Count, shelf == DeckShelf.Saved))
             {
-                onShelf = true;
+                shelf = DeckShelf.Saved;
+                shelfPage = 0;
+            }
+            if (allowReviewed && Tab(R(696, 160, 304, 48), db.curated.Length + " bộ đủ ảnh", shelf == DeckShelf.Reviewed))
+            {
+                shelf = DeckShelf.Reviewed;
                 shelfPage = 0;
             }
             if (Button(R(1160, 160, 256, 48), "+   Tạo bộ trống", Sun))
@@ -1717,7 +1728,7 @@ namespace MemeDuel
                 RequestDeck(new Deck { id = NewId(), name = "Bộ của tôi", main = Array.Empty<string>(), extra = Array.Empty<string>() });
                 return;
             }
-            int total = onShelf ? slots.Count : db.decks.Length;
+            int total = shelf == DeckShelf.Saved ? slots.Count : shelf == DeckShelf.Reviewed ? db.curated.Length : db.decks.Length;
             int pages = Math.Max(1, (total + ShelfSize - 1) / ShelfSize);
             var list = R(184, 232, 1232, 488);
             shelfPage = Scroll(list, shelfPage, pages);
@@ -1730,7 +1741,7 @@ namespace MemeDuel
             for (int k = 0; k < ShelfSize && shelfPage * ShelfSize + k < total; k++)
             {
                 int i = shelfPage * ShelfSize + k;
-                Deck deck = onShelf ? slots[i] : db.decks[i];
+                Deck deck = shelf == DeckShelf.Saved ? slots[i] : shelf == DeckShelf.Reviewed ? db.curated[i].deck : db.decks[i];
                 if (ShelfCard(R(184 + k % 3 * 416, 232 + k / 3 * 168, 400, 152), deck)) return;
             }
             shelfPage = Page(R(688, 744, 224, 48), shelfPage, pages);
@@ -1739,6 +1750,7 @@ namespace MemeDuel
 
         bool ShelfCard(Rect r, Deck deck)
         {
+            bool onShelf = shelf == DeckShelf.Saved;
             int id = deck.main.Length > 0 ? db.Id(deck.main[0]) : deck.extra.Length > 0 ? db.Id(deck.extra[0]) : -1;
             bool active = draft.id == deck.id;
             bool hover = Hot(r);

@@ -3,9 +3,11 @@ import {existsSync, readFileSync, readdirSync, writeFileSync, renameSync, mkdtem
 import {dirname, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-export function chapters(done, rows, files) {
+export function chapters(done, rows, files, log='') {
   const pass = /^PASS movie (\d+)$/.exec(done.trim());
   if (!pass) throw Error('Chưa quay xong');
+  // Unity substitutes silence for an absent cue and can still write a complete WAV.
+  if (!files.includes('audio.wav') || /Missing sound /i.test(log)) throw Error('Bản quay thiếu âm thanh');
   const frames = Number(pass[1]);
   const names = new Set(files.filter(f => /^\d+\.jpg$/i.test(f)));
   if (!frames || frames !== names.size) throw Error('Sai số khung');
@@ -26,7 +28,8 @@ export function render(source, output) {
   if (existsSync(output) || !output.endsWith('.mp4')) throw Error('Chọn tên MP4 mới');
   if (existsSync(join(source,'failure.txt'))) throw Error('Kịch bản có lỗi');
   const read = name => readFileSync(join(source,name),'utf8');
-  const {frames,list} = chapters(read('done.txt'),read('chapters.tsv'),readdirSync(source));
+  const files=readdirSync(source);
+  const {frames,list} = chapters(read('done.txt'),read('chapters.tsv'),files,files.includes('player.log')?read('player.log'):'');
   const meta=[';FFMETADATA1'];
   list.forEach(({start,title},i) => meta.push('[CHAPTER]','TIMEBASE=1/30','START='+start,
     'END='+(list[i+1]?.start??frames),'title='+title.replace(/[\\;#=]/g,'\\$&')));
@@ -41,7 +44,7 @@ export function render(source, output) {
       '-c:a','aac','-b:a','224k','-movflags','+faststart',partial],{stdio:'inherit'});
     const info = JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-show_chapters','-of','json',partial]));
     const v=info.streams.find(s=>s.codec_type==='video'), a=info.streams.find(s=>s.codec_type==='audio');
-    if (+v?.nb_frames!==frames || !a || !(Math.abs(a.duration-frames/30)<1/30) ||
+    if (+v?.nb_frames!==frames || v.avg_frame_rate!=='30/1' || !a || !(Math.abs(a.duration-frames/30)<1/30) ||
       info.chapters.length!==list.length || info.chapters.some((c,i)=>c.tags.title!==list[i].title ||
         Math.abs(+c.start_time-list[i].start/30)>.001)) throw Error('Sai hình, âm hoặc mốc');
     renameSync(partial,output);

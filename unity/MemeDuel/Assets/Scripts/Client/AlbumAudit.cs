@@ -23,6 +23,26 @@ namespace MemeDuel
         }
 
         internal int SampleCard=>sample[sampleAt];
+        internal bool FullyIllustratedHand=>sample.Length==5&&Array.TrueForAll(sample,id=>!prints.Pending(id)&&prints.Matched(id));
+        internal bool ReviewedShelf=>modal==Window.Shelf&&shelf==DeckShelf.Reviewed;
+        internal bool MatchesDeck(Deck deck)=>draft.id==deck.id&&Same(draft.main,deck.main)&&Same(draft.extra,deck.extra);
+
+        internal void CheckReviewedEdit(Deck deck)
+        {
+            if(!MatchesDeck(deck)||HasDraft)throw new InvalidOperationException("Wrong reviewed list");
+            Deck selected=null;
+            Choose(d=>selected=d);
+            if(selected?.id!=deck.id)throw new InvalidOperationException("Unchanged reviewed deck lost its id");
+            int id=Array.FindIndex(db.cards,c=>!c.extra&&!c.original.held&&counts[db.Id(c.original.id)]==0&&CanAdd(db.Id(c.original.id),false));
+            if(id<0)throw new InvalidOperationException("No spare card for reviewed editor");
+            Edit(-1,id);
+            selected=null;
+            Choose(d=>selected=d);
+            if(selected==null||db.PlayIndex(selected.id)>=0||selected.main.Length!=41||deck.main.Length!=40)
+                throw new InvalidOperationException("Edited deck must be private");
+            UndoEdit();
+            if(!MatchesDeck(deck)||HasDraft)throw new InvalidOperationException("Original reviewed list changed");
+        }
         internal void ReadForTest(int id)=>Select(id,false);
         internal void SearchForMovie(string text)
         {
@@ -62,7 +82,7 @@ namespace MemeDuel
         // This deliberately invalid shelf never sees the player's slots or Journal.
         internal CollectionRoom TestShelf()
         {
-            var room=new CollectionRoom(db,prints,examples,showExample,openSeal){readOnly=true,onShelf=true};
+            var room=new CollectionRoom(db,prints,examples,showExample,openSeal){readOnly=true,shelf=DeckShelf.Saved};
             room.CountArt();
             room.LoadDeck(draft,true);
             Deck Copy(string suffix)
@@ -246,13 +266,25 @@ namespace MemeDuel
 
         IEnumerator AlbumTest()
         {
-            profile.home=db.Preset("meo");opener=0;seedForTest=981;
+            profile.home=db.Preset("meo");profile.preferVerified=true;pickHome=0;opener=0;seedForTest=981;
             StartGame(-1,true);EndDeal();Answer(Engine.Hint());FinishMoveSave();Home();
             var file=Journal.PathOf("table");
             string checkpoint=File.ReadAllText(file);
             string native=Engine.Save();
             OpenLibrary(true);
             yield return Drawn;yield return Drawn;
+            Verify(libraryRoom.MatchesDeck(db.curated[0].deck),"library follows the reviewed selection");
+            yield return Press("Tủ bộ bài");
+            Verify(libraryRoom.ReviewedShelf&&!controls.Exists(c=>c.label=="Xóa"),"reviewed presets are not saved slots");
+            Snap("reviewed-shelf");
+            yield return Press("Bộ mẫu   "+db.decks.Length);
+            Verify(!libraryRoom.ReviewedShelf,"stock presets remain accessible");
+            yield return Press(FullArtLabel);
+            yield return Press("Mở bộ "+db.curated[1].deck.name);
+            libraryRoom.CheckReviewedEdit(db.curated[1].deck);
+            yield return Press("Tủ bộ bài");
+            yield return Press("Mở bộ "+db.curated[0].deck.name);
+            Verify(libraryRoom.MatchesDeck(db.curated[0].deck),"restore reviewed cat deck");
             var draft=libraryRoom.Draft;
             yield return ShelfAndReaderTest();
             yield return SampleTest();

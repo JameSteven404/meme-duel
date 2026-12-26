@@ -21,7 +21,12 @@ namespace MemeDuel
                 libraryRoom=new CollectionRoom(db,prints,examples,ShowExample,OpenClipRoom);
                 if(clock!=null)indexMs=clock.Elapsed.TotalMilliseconds-examplesMs;
             }
-            libraryRoom.Open(profile.home,profile.custom,edit);
+            // A reviewed free duel and its stock namesake can have different
+            // cards. Test-draw the selected list. Story keeps its own presets.
+            bool reviewed=page!=Place.Chapters;
+            bool useReviewed=reviewed&&(page==Place.Setup?curatedMatch:OpenVerified);
+            int preset=useReviewed?db.decks.Length+pickHome:profile.home;
+            libraryRoom.Open(preset,profile.custom,edit,reviewed);
             Change(Place.Library);
             if(clock!=null)Debug.Log(FormattableString.Invariant(
                 $"Library setup (ms) • examples {examplesMs:0.0} • index {indexMs:0.0} • open {clock.Elapsed.TotalMilliseconds-examplesMs-indexMs:0.0}"));
@@ -32,12 +37,21 @@ namespace MemeDuel
             libraryRoom.CurrentReaderScale=profile.readerScale;
             libraryRoom.Draw(()=>Change(returnPlace),deck=>{
                 int previous=profile.home;var custom=profile.custom;
-                int pos=Array.FindIndex(db.decks,d=>d.id==deck.id);
-                if(pos>=0){profile.home=pos;profile.custom=null;}
+                int pos=db.PlayIndex(deck.id);
+                bool reviewed=db.IsCurated(pos),prefer=profile.preferVerified;
+                string previousVerified=profile.verifiedHome;
+                if(reviewed)profile.verifiedHome=deck.id;
+                else if(pos>=0){profile.home=pos;profile.custom=null;}
                 else profile.custom=deck.Copy();
-                if(!SaveProfile()){profile.home=previous;profile.custom=custom;return;}
+                if(returnPlace!=Place.Chapters)profile.preferVerified=reviewed;
+                if(!SaveProfile()){
+                    profile.home=previous;profile.custom=custom;
+                    profile.verifiedHome=previousVerified;profile.preferVerified=prefer;
+                    return;
+                }
+                if(reviewed)pickHome=pos-db.decks.Length;
                 Tell(DuelLanguage.Keep("Đã chọn bộ "+DuelLanguage.DeckName(deck.name)+"."));
-                if(returnPlace==Place.Chapters)Change(returnPlace);else GoSetup();
+                if(returnPlace==Place.Chapters)Change(returnPlace);else GoSetup(reviewed);
             },OpenFraming);
         }
         void Sheet(Rect r,string title,bool close=true,float titleWidth=0,bool verbatim=false)

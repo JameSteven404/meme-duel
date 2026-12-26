@@ -20,12 +20,11 @@ namespace MemeDuel
             {
                 // Replay accepts historical decks. Apply today's deck rules first.
                 Engine.Validate(draft);
-                // The first player already drew for turn at step zero. Seat zero
-                // goes second to show only the opening five, using the real deal.
+                // The starting player opens with five cards and skips the first draw.
                 // Review leaves the active MATCH and its random stream intact.
                 var tape = new Tape
                 {
-                    version = Tape.Current, first = 1, seed = unchecked(++sampleSeed),
+                    version = Tape.Current, first = 0, seed = unchecked(++sampleSeed),
                     decks = new[] { draft, db.decks[0] }, picks = Array.Empty<int>()
                 };
                 var hand = Engine.Review(tape, 0).state.sides[0].hand;
