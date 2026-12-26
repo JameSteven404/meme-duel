@@ -10,7 +10,7 @@ param(
     [switch] $FullArt,
     [switch] $StoneField,
     [switch] $NeonField,
-    [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments')][string] $Take='demo',
+    [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments','match','album')][string] $Take='demo',
     [ValidateRange(1,6)][int] $Rounds = 1,
     [ValidateSet('','play','late','early','edge','absent')][string] $ExpectFilm='',
     [ValidateSet('24','30','60','30000/1001','24000/1001','25','50','120','variable','variable-b')][string] $ClipRate='30',
@@ -229,8 +229,9 @@ $done=Join-Path $folder 'done.txt'
 $bad=@()
 $logs=@($log)
 if ($duo) { $logs+=Join-Path $guestFolder "player.log" }
+$fatalPlayerMessage='Exception|Shader error|Ignoring invalid matrix|(^|\s)Error:|Assertion failed|Could not load|MissingMethod|Missing sound '
 if ((Test-Path -LiteralPath $log)){
-    $bad=@(Select-String -LiteralPath $logs -Pattern 'Exception|Shader error|Ignoring invalid matrix|(^|\s)Error:|Assertion failed|Could not load|MissingMethod|Audit .*hero|Meme Duel.*Rust|LAN PASS|LAN round' -Encoding UTF8)
+    $bad=@(Select-String -LiteralPath $logs -Pattern ($fatalPlayerMessage+'|Audit .*hero|Meme Duel.*Rust|LAN PASS|LAN round') -Encoding UTF8)
     $bad | Select-Object -First 15 | ForEach-Object { Write-Output $_.Line }
 }
 if ($job.ExitCode -ne 0 -or !(Test-Path -LiteralPath $done)) {throw "QA failed ($($job.ExitCode)). Inspect $log"}
@@ -240,5 +241,5 @@ if ($CompanionLanguage) {
         throw 'The companion test fell back to another language or lost the mixed selection.'
     }
 }
-if ($bad | Where-Object {$_.Line -match 'Exception|Shader error|Ignoring invalid matrix|Assertion failed|Could not load|MissingMethod|(^|\s)Error:'}) {throw "Check errors in $log"}
+if ($bad | Where-Object {$_.Line -match $fatalPlayerMessage}) {throw "Check errors in $log"}
 Get-Content -LiteralPath $done
