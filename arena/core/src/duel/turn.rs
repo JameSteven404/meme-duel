@@ -392,7 +392,7 @@ impl State {
             // Trả về ô chính; hết chỗ thì bị phá (CTRL-1, CTRL-2).
             match self.gaps(l.back, Zone::Monster).first() {
                 Some(&slot) => self.hand_over(l.card.uid, l.back, slot),
-                None => self.mv(l.card.uid, Zone::Grave, 0, Why::ByEffect),
+                None => self.mv_by(l.card.uid, Zone::Grave, 0, Why::ByRule, None),
             }
         }
         self.settle();

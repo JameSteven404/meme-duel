@@ -148,6 +148,10 @@ fn shape(r: &Row, say: &mut impl FnMut(String)) {
     if r.needs.iter().any(|p| p.n[1] == 0 || p.n[0] > p.n[1]) {
         say("số nguyên liệu sai".into())
     }
+    // SUM-50: lõi chỉ xét `needs`, nên cấp phải ghi ở đó.
+    if r.ty == Type::Xyz && r.needs.iter().any(|p| p.of.level != Some([r.level; 2])) {
+        say("nguyên liệu Xyz phải ghi `level` đúng bằng Rank".into())
+    }
     if r.arrows.len()
         != if r.ty == Type::Link {
             r.level as usize
@@ -455,6 +459,15 @@ fn unbuilt(r: &Row, e: &Effect, say: &mut impl FnMut(&str)) {
                 pose: Some(Pose::Down | Pose::Swap),
                 ..
             } => say("chưa xây: gọi đặc biệt ở thế úp"),
+            // RES-4: chỉ kích hoạt được khi lượt này còn Battle Phase và quái đó còn đánh được.
+            Op::Give { give, .. }
+                if !still && give.iter().any(|g| matches!(g, Give::Attacks(_))) =>
+            {
+                say("chưa xây: cho đánh nhiều lần bằng hiệu ứng kích hoạt")
+            }
+            Op::Attach(Sel::Pick(p)) if p.of.at.contains(&Zone::Deck) => {
+                say("chưa xây: gắn lá lấy từ bộ bài")
+            }
             Op::Fuse { with, .. } | Op::RiteSummon { with, .. } if with.side != Side::Mine => {
                 say("nguyên liệu phải ghi `side` là `mine`")
             }
@@ -467,6 +480,18 @@ fn unbuilt(r: &Row, e: &Effect, say: &mut impl FnMut(&str)) {
             }
             _ => {}
         }
+    }
+    // WIN-2, WIN-5: hai việc cùng lúc phải xét thua chung một lần.
+    let at_once = |w: &[Item]| match w {
+        [Item::Op(a), Item::Join(j), Item::Op(b)] => {
+            let both = |f: fn(&Op) -> bool| f(a) && f(b);
+            matches!(j, Join::And | Join::Also) && both(|o| matches!(o, Op::Damage(_)))
+                || *j == Join::And && (matches!(a, Op::Draw(_)) || matches!(b, Op::Draw(_)))
+        }
+        _ => false,
+    };
+    if e.run.windows(3).any(at_once) {
+        say("chưa xây: hai lần gây sát thương cùng lúc, hoặc rút bài nối bằng `and`")
     }
     if run.iter().filter(|o| matches!(o, Op::Choose(_))).count() > 1 {
         say("chưa xây: hai lần chọn một trong một hiệu ứng")

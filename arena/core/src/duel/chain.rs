@@ -163,7 +163,7 @@ impl State {
             (
                 On::Destroyed(w),
                 Fact::Moved {
-                    why: why @ (Why::ByBattle | Why::ByEffect),
+                    why: why @ (Why::ByBattle | Why::ByEffect | Why::ByRule),
                     ..
                 },
             ) => saw(w, *why),

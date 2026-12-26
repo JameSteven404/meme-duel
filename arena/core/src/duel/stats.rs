@@ -559,7 +559,7 @@ impl State {
                     self.here(h) && self.c(h.uid).zone == Zone::Monster && self.c(h.uid).up
                 });
                 if !holds {
-                    self.mv(u, Zone::Grave, 0, Why::ByEffect);
+                    self.mv_by(u, Zone::Grave, 0, Why::ByRule, None);
                 }
             }
         }
