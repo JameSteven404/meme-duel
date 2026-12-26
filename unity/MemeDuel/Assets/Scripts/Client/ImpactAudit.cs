@@ -323,19 +323,30 @@ namespace MemeDuel
                 var marks=mine||theirs?
                     new[]{-.3f,-.12f,-.04f,0,.05f,.1f,.16f,.24f,.34f,.42f,.55f,.8f,.94f,1.066f,1.11f,1.25f,1.55f}:
                     new[]{-.3f,-.12f,-.04f,0,.05f,.1f,.16f,.24f,.34f,.42f,.55f};
-                int shot=0,pops=0;
+                int shot=0,pops=0,peakLeft=0,peakRight=0;
+                string beats="";
+                Verify(stage.Swallowing(0)+stage.Swallowing(1)==0&&stage.Gape(0)==0&&stage.Gape(1)==0,
+                    "fresh replay has no pending bite "+what);
                 bool left=false,right=false;
                 var heard=audioBus.Heard;
-                audioBus.Heard=kind=>{heard?.Invoke(kind);if(kind=="pop")pops++;};
+                audioBus.Heard=kind=>{
+                    heard?.Invoke(kind);
+                    if(kind!="pop")return;
+                    pops++;
+                    beats+=" "+stage.StrikeAge.ToString("F2")+"/"+stage.Swallowing(0)+"+"+stage.Swallowing(1);
+                };
                 try{
                     for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
                         yield return Drawn;
                         if(stage.Striking&&shot<marks.Length&&stage.StrikeAge>=marks[shot])Snap(what+"-"+(shot++).ToString("00"));
+                        peakLeft=Math.Max(peakLeft,stage.Swallowing(0));
+                        peakRight=Math.Max(peakRight,stage.Swallowing(1));
                         left|=stage.Swallowing(0)>0;right|=stage.Swallowing(1)>0;
                     }
                     if(mine&&theirs&&stage.Swallows(0)&&stage.Swallows(1)){
                         yield return Frames(24);
-                        Verify(left&&right&&pops==2,"two mouths, one open and one close "+pops);
+                        Verify(left&&right&&pops==2,"two mouths, one open and one close "+pops+
+                            " at"+beats+" queued "+peakLeft+"/"+peakRight);
                     }
                 }finally{audioBus.Heard=heard;}
                 Verify(shot==marks.Length&&stage.AtRest,"filmed "+what);
