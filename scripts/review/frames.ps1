@@ -36,7 +36,7 @@ $qa = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../arena/out/qa'))
 $source = [IO.Path]::GetFullPath((Join-Path $qa $Label))
 if ([IO.Path]::GetDirectoryName($source) -cne $qa) { throw 'Sai phạm vi QA' }
 Assert-LocalPath $source
-$dest = (Get-Item -LiteralPath $Destination -Force).FullName
+$dest = [IO.Path]::TrimEndingDirectorySeparator((Get-Item -LiteralPath $Destination -Force).FullName)
 Assert-LocalPath $dest
 if (![IO.Directory]::Exists($dest) -or $dest.Equals($qa, [StringComparison]::OrdinalIgnoreCase) -or
     $dest.StartsWith($qa + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
@@ -75,18 +75,38 @@ if ($RemoveFrames) { $action += ' rồi dọn JPG đã xác minh' }
 if (!$PSCmdlet.ShouldProcess($source, $action)) { return }
 Assert-Idle $source
 $hashes = @{}
-$zip = [IO.Compression.ZipFile]::Open($target, [IO.Compression.ZipArchiveMode]::Create)
+# A power cut cannot leave an unfinished archive under the final name.
+# Keep the staging file in the same folder for a no-overwrite rename.
+$partial = Join-Path $dest ('.' + $Label + '-' + [Guid]::NewGuid().ToString('N') + '.partial')
+if ([IO.Path]::GetDirectoryName($partial) -cne $dest -or [IO.Path]::GetDirectoryName($target) -cne $dest) {
+    throw 'Sai thư mục lưu'
+}
+$written = $false
+$output = [IO.File]::Open($partial, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
 try {
-    foreach ($file in $entries) {
-        Assert-Unchanged $file
-        $data = [IO.File]::ReadAllBytes($file.FullName)
-        $hashes[$file.Name] = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($data))
-        $entry = $zip.CreateEntry($file.Name, [IO.Compression.CompressionLevel]::NoCompression)
-        $entry.LastWriteTime = $file.LastWriteTimeUtc
-        $stream = $entry.Open()
-        try { $stream.Write($data, 0, $data.Length) } finally { $stream.Dispose() }
+    $zip = [IO.Compression.ZipArchive]::new($output, [IO.Compression.ZipArchiveMode]::Create, $true)
+    try {
+        foreach ($file in $entries) {
+            Assert-Unchanged $file
+            $data = [IO.File]::ReadAllBytes($file.FullName)
+            $hashes[$file.Name] = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($data))
+            $entry = $zip.CreateEntry($file.Name, [IO.Compression.CompressionLevel]::NoCompression)
+            $entry.LastWriteTime = $file.LastWriteTimeUtc
+            $stream = $entry.Open()
+            try { $stream.Write($data, 0, $data.Length) } finally { $stream.Dispose() }
+        }
+    } finally { $zip.Dispose() }
+    $output.Flush($true)
+    $written = $true
+} finally {
+    $output.Dispose()
+    if (!$written -and [IO.File]::Exists($partial)) {
+        Assert-LocalPath $partial
+        Remove-Item -LiteralPath $partial -ErrorAction Stop
     }
-} finally { $zip.Dispose() }
+}
+Assert-LocalPath $partial
+[IO.File]::Move($partial, $target, $false)
 Assert-LocalPath $target
 $backup = Get-Item -LiteralPath $target
 $zip = [IO.Compression.ZipFile]::OpenRead($target)
