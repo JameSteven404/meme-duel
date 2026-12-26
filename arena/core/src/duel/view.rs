@@ -562,47 +562,97 @@ impl Duel {
     }
 }
 
-/// Một ván có thể đang diễn ra theo những gì `seat` biết: lá kín được chia lại bằng `seed`, thay cả xúc xắc.
-/// Hai trạng thái chỉ khác cách xếp lá kín cho ra cùng một ván. Bot biết đối thủ mang những lá nào, không biết lá nào ở đâu.
+/// Ván giả cho bot. Không dùng bộ thật của đối thủ, thứ tự rút của cả hai hay xúc xắc của ván.
 pub fn imagine(s: &State, seat: Seat, seed: u64) -> State {
+    project(s, seat, seed, None)
+}
+
+/// Chấm ngay trên bản này để cả điều kiện, con số và phép lọc trong hiệu ứng cũng không thấy bài kín.
+pub(super) fn observed(s: &State, p: &Prompt) -> State {
+    project(s, p.seat, 0, Some(p))
+}
+
+fn project(s: &State, seat: Seat, seed: u64, prompt: Option<&Prompt>) -> State {
     let mut w = s.clone();
     let mut r = Rng(seed);
+    // Rút theo Uid trong deck. Chỉ tráo mặt lá mà giữ dãy Uid thật vẫn để lộ thứ tự rút.
+    for side in &mut w.p {
+        side.deck.sort_unstable_by_key(|u| u.0);
+        r.shuffle(&mut side.deck);
+    }
+    let foe = &mut w.p[1 - seat as usize];
+    foe.hand.sort_unstable_by_key(|u| u.0);
+    foe.extra.sort_unstable_by_key(|u| u.0);
     let dark = |u: &Uid| {
         let c = s.c(*u);
-        !s.public(*u) && (c.ctrl != seat || c.zone == Zone::Deck)
+        let mine = c.ctrl == seat && c.zone != Zone::Deck;
+        // Tên quái sắp triệu hồi và lá được phép chọn khi tìm trong bộ hiện trên View.
+        let named = s.summon.as_ref().is_some_and(|t| t.card.uid == *u)
+            || c.zone == Zone::Deck
+                && prompt.is_some_and(|p| p.opts.iter().any(|o| o.card == Some(*u)));
+        !mine && !named && !s.public(*u)
     };
-    for owner in 0..2 {
-        for extra in [false, true] {
-            let mut spots: Vec<Uid> = s
-                .everyone()
-                .filter(|u| s.c(*u).owner == owner && s.row(*u).ty.extra() == extra && dark(u))
-                .collect();
-            let mut prints: Vec<Print> = spots.iter().map(|u| s.c(*u).print).collect();
-            prints.sort_unstable();
-            r.shuffle(&mut prints);
-            // Lá úp trên sân thì ô đứng đã nói lên loại, nên chia trước. Lá úp ở hàng sau thường là bẫy.
-            spots.sort_by_key(|u| !on_field(s.c(*u).zone));
-            for u in spots {
-                let zone = s.c(u).zone;
-                let ty = |p: &Print| s.r.rows[*p as usize].ty;
-                let fits = |p: &Print| match zone {
-                    Zone::Monster => ty(p).class() == Class::Monster,
-                    Zone::Ground => ty(p) == Type::Field,
-                    Zone::Support => {
-                        !matches!(ty(p).class(), Class::Monster) && ty(p) != Type::Field
-                    }
-                    _ => true,
-                };
-                let waits = |p: &Print| ty(p).class() == Class::Trap || ty(p) == Type::Quick;
-                let trap = (zone == Zone::Support).then(|| prints.iter().position(waits));
-                let i = trap.flatten().or_else(|| prints.iter().position(fits));
-                w.m(u).print = prints.remove(i.expect("cách xếp thật luôn vừa"));
+    // Biết thành phần bộ của chính mình, chỉ giữ tên trên các lựa chọn đang hiện.
+    let mine = || s.everyone().filter(|u| s.c(*u).ctrl == seat && dark(u));
+    let mut prints: Vec<_> = mine().map(|u| s.c(u).print).collect();
+    prints.sort_unstable();
+    for (u, print) in mine().zip(prints) {
+        w.m(u).print = print;
+    }
+    // Đoán hệ từ một lá công khai. Nếu chưa có gì lộ, lấy mẫu từ cả kho luật.
+    let theme = s
+        .everyone()
+        .filter(|u| s.c(*u).owner != seat && s.public(*u))
+        .map(|u| &s.row(u).theme)
+        .find(|t| !t.is_empty());
+    // Lần lượt là tay hoặc bộ chính, bộ phụ, ô sân, hàng quái và hàng hỗ trợ.
+    let mut choices = <[Vec<Print>; 5]>::default();
+    let mut fallback = [None; 5];
+    for (i, row) in s.r.rows.iter().enumerate() {
+        let mut add = |k: usize| {
+            fallback[k].get_or_insert(i as Print);
+            if theme.is_none_or(|t| *t == row.theme) {
+                choices[k].push(i as Print);
+            }
+        };
+        if row.ty.extra() {
+            add(1);
+        } else if row.ty != Type::Token {
+            add(0);
+            match row.ty {
+                Type::Field => add(2),
+                ty if ty.class() == Class::Monster => add(3),
+                ty if ty.class() == Class::Trap || ty == Type::Quick => add(4),
+                _ => {}
             }
         }
     }
-    // Trigger đang chờ của lá kín là điều `seat` chưa biết, và số hiệu ứng của nó không còn khớp lá.
+    // Kho luật nhỏ có thể chỉ có phép thường để úp ở hàng sau.
+    if fallback[4].is_none() {
+        fallback[4] =
+            s.r.rows
+                .iter()
+                .position(|r| r.ty.class() == Class::Spell && r.ty != Type::Field)
+                .map(|i| i as Print);
+    }
+    for u in s.everyone().filter(|u| s.c(*u).ctrl != seat && dark(u)) {
+        let k = match s.c(u).zone {
+            Zone::Extra => 1,
+            Zone::Ground => 2,
+            Zone::Monster => 3,
+            Zone::Support => 4,
+            _ => 0,
+        };
+        let v = &choices[k];
+        w.m(u).print = v
+            .get(r.below(v.len()))
+            .copied()
+            .or(fallback[k])
+            .unwrap_or(0);
+    }
+    // Trigger đang chờ của lá kín có thể không tồn tại trên lá giả.
     w.pending.retain(|p| !dark(&p.src.uid));
     w.held.retain(|p| !dark(&p.src.uid));
-    w.rng = Rng(r.0);
+    w.rng = r;
     w
 }

@@ -1,5 +1,5 @@
-//! Bot tham lam (mục 6 của bản thiết kế): chấm từng lựa chọn bằng tổng điểm các lệnh trong hiệu ứng.
-//! Chỉ dùng điều ghế đó được biết; lá kín của đối thủ luôn được tính bằng một giá trị chung.
+//! Ba đối thủ dùng chung thang điểm cho các hiệu ứng và chỉ nhận những nước đi hợp lệ.
+//! Chấm lá kín theo giá trị chung. Khi thử trước, bot chỉ đoán từ những lá đã hiện.
 use super::data::*;
 use super::run::Duel;
 use super::state::*;
@@ -27,84 +27,143 @@ struct Mind<'a> {
     me: Seat,
 }
 
-/// Nhìn trước: số lựa chọn đứng đầu, số thế giới, số lượt chơi thử, và trần số bước cho một thế giới.
-/// Đã dò: nhiều thế giới hay nhiều lựa chọn hơn không thắng thêm, chỉ chậm thêm.
-const TOP: usize = 4;
-const WORLDS: u64 = 4;
-const TURNS: u16 = 2;
-const BUDGET: u32 = 1_000;
-/// Nước khác phải hơn nước của bot Thường chừng này thì mới đổi, vì vài thế giới thì điểm còn may rủi.
-const MARGIN: i32 = 200;
+// Số nhánh đầu được thử. Mọi nhánh cùng bộ giả và cùng hạn mức, không phụ thuộc đồng hồ máy.
+const TOP: usize = 3;
+const BUDGET: u32 = 460;
+const ANSWERS: usize = 68;
+const MARGIN: i32 = 160;
 
-/// Chọn một lựa chọn cho ghế đang được hỏi. Không bao giờ chọn `Back`.
-/// `level` 0 là Mới: cứ bốn câu thì có một câu chọn bừa. 1 là Thường. Từ 2 là Cao thủ: chơi thử tới hết lượt sau.
+/// Mã đã lưu trong hồ sơ: 3 Tập sự, 1 Chiến thuật, 2 Cao thủ, 0 hai chương đầu.
+/// Gợi ý dùng mã 1. Giữ cách xử lý cũ cho mã lớn hơn 3. Không trả lời Back.
 pub fn choose(d: &Duel, level: u8) -> Option<usize> {
     let p = d.ask.as_ref()?;
-    let _cold = d.live.freeze();
-    let real = |i: &usize| p.opts[*i].act != Act::Back;
-    let some: Vec<usize> = (0..p.opts.len()).filter(real).collect();
-    // Số câu đã trả lời là điều ai cũng biết, nên ván phát lại vẫn ra cùng nước đi.
-    let mut dice = Rng(d.moves.len() as u64);
+    let mut choices = playable(p);
+    let first = choices.next()?;
+    if choices.next().is_none() {
+        return Some(first);
+    }
+    // Dùng số câu của chính ghế này. Độ dài băng còn tính cả lựa chọn kín của đối thủ.
+    let mut dice = Rng(u64::from(d.rev(p.seat)));
     if level == 0 && dice.below(4) == 0 {
-        return Some(some[dice.below(some.len())]);
+        return playable(p).nth(dice.below(playable(p).count()));
     }
-    let m = Mind {
-        s: &d.live,
-        me: p.seat,
-    };
-    let score = |i: &usize| m.score(p, &p.opts[*i]);
-    if level >= 2 && some.len() > 1 && d.answers.is_empty() {
-        let mut best: Vec<(i32, usize)> = some.iter().map(|i| (score(i), *i)).collect();
-        best.sort_by_key(|(n, i)| (-n, *i));
+    if p.ask == Ask::Slot {
+        return Some(first);
+    }
+    let s = super::view::observed(&d.live, p);
+    let _cold = s.freeze();
+    let m = Mind { s: &s, me: p.seat };
+    if level == 3 {
+        // Tập sự chọn nước có lợi đầu tiên, không tối ưu thứ tự hay dựng chuỗi dài.
+        // Vẫn biết kết thúc ván khi có đòn thắng ngay.
+        let mut easy = None;
+        let mut fallback = (i32::MIN, first);
+        for i in playable(p) {
+            let score = m.score(p, &p.opts[i]);
+            if score >= WIN / 2 {
+                return Some(i);
+            }
+            if easy.is_none() && score > 1 {
+                easy = Some(i);
+            }
+            if score > fallback.0 {
+                fallback = (score, i);
+            }
+        }
+        return Some(easy.unwrap_or(fallback.1));
+    }
+    if level < 2 {
+        return m.greedy(p);
+    }
+    if let Some(i) = m.finish(p) {
+        return Some(i);
+    }
+    // Giữa một bước không phát lại câu trả lời cũ trên bộ giả.
+    if d.answers.is_empty() && p.ask != Ask::Stance {
+        let mut best: Vec<_> = playable(p).map(|i| (m.score(p, &p.opts[i]), i)).collect();
+        best.sort_unstable_by_key(|(n, i)| (-n, *i));
         best.truncate(TOP);
-        if best[0].0 < WIN / 2 {
-            return Some(ahead(d, p, &best));
+        let (score, top) = best[0];
+        if score >= WIN / 2 || p.ask == Ask::Respond && best[1].0 <= -250 {
+            return Some(top);
+        }
+        return Some(ahead(d, p, &best).unwrap_or(top));
+    }
+    m.greedy(p)
+}
+
+fn playable(p: &Prompt) -> impl DoubleEndedIterator<Item = usize> + '_ {
+    (0..p.opts.len()).filter(|i| p.opts[*i].act != Act::Back)
+}
+
+/// So ba nhánh trên cùng một bộ giả đến hết lượt sau. Không đo đồng hồ trong khi chọn.
+fn ahead(d: &Duel, p: &Prompt, best: &[(i32, usize)]) -> Option<usize> {
+    let me = p.seat;
+    let seed = (u64::from(d.live.turn) << 32) | u64::from(d.rev(me));
+    let base = imagine(&d.base, me, seed);
+    let mut live = base.clone();
+    let Err(Halt::Ask(q)) = live.step() else {
+        return None;
+    };
+    if q.seat != me || p.ask != q.ask {
+        return None;
+    }
+    // Nếu thiếu một nước hoặc một nhánh quá dài, bỏ toàn bộ phép so, tránh ưu ái nhánh ngắn.
+    let mut winner = (i32::MIN, best[0].1);
+    for &(_, i) in best {
+        // Khi tìm bài, View hiển thị tên lá chứ không hiện vị trí trong bộ.
+        // Trong bộ giả cùng lá có thể nằm ở một Uid khác.
+        let shown = p.opts[i];
+        let at = q.opts.iter().position(|o| {
+            if let (Some(from), Some(to)) = (shown.card, o.card) {
+                if d.live.c(from).zone == Zone::Deck {
+                    return live.c(to).zone == Zone::Deck
+                        && o.act == shown.act
+                        && o.n == shown.n
+                        && live.c(to).ctrl == d.live.c(from).ctrl
+                        && live.c(to).print == d.live.c(from).print;
+                }
+            }
+            *o == shown
+        })?;
+        let score = rollout(base.clone(), at, me)? + if i == best[0].1 { MARGIN } else { 0 };
+        if score > winner.0 {
+            winner = (score, i);
         }
     }
-    // Bằng điểm thì lấy lựa chọn đứng trước.
-    some.into_iter().rev().max_by_key(score)
+    Some(winner.1)
 }
-/// Chơi thử từng lựa chọn trong vài thế giới có thể xảy ra, cả hai bên đánh như bot Thường.
-fn ahead(d: &Duel, p: &Prompt, best: &[(i32, usize)]) -> usize {
-    let me = p.seat;
-    let mut sums = vec![0i64; best.len()];
-    sums[0] = i64::from(MARGIN) * WORLDS as i64;
-    let play = |world: u64| -> Option<Vec<i64>> {
-        // Hạt giống chỉ dựa vào số câu đã trả lời, không bao giờ vào xúc xắc thật.
-        let seed = (d.moves.len() as u64) << 8 | world;
-        let start = Duel::at(imagine(&d.base, me, seed));
-        let q = start.ask.as_ref().filter(|q| q.seat == me)?;
-        // Chỉ tính thế giới mà mọi lựa chọn đều được chơi hết, để so công bằng.
-        let spots: Option<Vec<usize>> = best
-            .iter()
-            .map(|(_, i)| q.opts.iter().position(|o| *o == p.opts[*i]))
-            .collect();
-        let mut left = BUDGET;
-        let mut got = vec![];
-        for at in spots? {
-            let mut t = start.clone();
-            let _ = t.play(at);
-            while t.ask.is_some() && t.live.turn < start.live.turn + TURNS && t.steps < left {
-                let Some(i) = choose(&t, 1) else { break };
-                let _ = t.play(i);
+
+/// Vẫn dùng State::step như Duel::run. Bàn giả không ghi băng, nhật ký cả ván hay ảnh cho ghế kia.
+fn rollout(mut base: State, first: usize, me: Seat) -> Option<i32> {
+    let until = base.turn.saturating_add(2);
+    base.answers.push(first as u16);
+    let mut live = base.clone();
+    let mut left = ANSWERS;
+    for _ in 0..BUDGET {
+        live.clone_from(&base);
+        match live.step() {
+            Err(Halt::Ask(p)) => {
+                left = left.checked_sub(1)?;
+                let _cold = live.freeze();
+                let pick = Mind {
+                    s: &live,
+                    me: p.seat,
+                }
+                .greedy(&p)?;
+                base.answers.push(pick as u16);
             }
-            left = left.saturating_sub(t.steps);
-            got.push(i64::from(value(&t.live, me)));
-        }
-        (left > 0).then_some(got)
-    };
-    // Mỗi thế giới một luồng: nước của máy chạy ngay trên luồng vẽ của Unity, chậm là khựng hình.
-    std::thread::scope(|on| {
-        let play = &play;
-        let jobs: Vec<_> = (0..WORLDS).map(|w| on.spawn(move || play(w))).collect();
-        for got in jobs.into_iter().filter_map(|j| j.join().expect("chơi thử")) {
-            for (sum, n) in sums.iter_mut().zip(got) {
-                *sum += n;
+            Err(Halt::Over) => return Some(value(&live, me)),
+            Ok(()) => {
+                if live.turn >= until {
+                    return Some(value(&live, me));
+                }
+                live.answers.clear();
+                std::mem::swap(&mut base, &mut live);
             }
         }
-    });
-    let top = (0..best.len()).rev().max_by_key(|k| sums[*k]);
-    best[top.unwrap_or(0)].1
+    }
+    None
 }
 /// Thế trận đáng bao nhiêu với `me`, trừ đi phần của đối thủ.
 fn value(s: &State, me: Seat) -> i32 {
@@ -115,6 +174,7 @@ fn value(s: &State, me: Seat) -> i32 {
             _ => -WIN,
         };
     }
+    let _cold = s.freeze();
     let side = |seat: Seat| {
         let m = Mind { s, me: seat };
         let units: i32 = s.units(seat).map(|u| m.worth(u)).sum();
@@ -123,22 +183,94 @@ fn value(s: &State, me: Seat) -> i32 {
             c.ctrl == seat && matches!(c.zone, Zone::Support | Zone::Ground)
         });
         let p = &s.p[seat as usize];
-        units + 500 * back.count() as i32 + 600 * p.hand.len() as i32 + p.lp / 2
+        units + 850 * back.count() as i32 + 800 * p.hand.len() as i32 + p.lp / 3
     };
     side(me) - side(1 - me)
 }
 
 impl Mind<'_> {
+    /// Bằng điểm thì lấy lựa chọn đứng trước.
+    fn greedy(&self, p: &Prompt) -> Option<usize> {
+        playable(p).rev().max_by_key(|i| self.score(p, &p.opts[*i]))
+    }
+    /// Dùng đòn vừa đủ để dọn quái, chừa đòn mạnh đánh thẳng.
+    /// Còn lá úp hoặc luật chọn đích đặc biệt thì để lõi chơi thử.
+    fn finish(&self, p: &Prompt) -> Option<usize> {
+        let s = self.s;
+        if s.active != self.me
+            || !matches!(p.ask, Ask::Act | Ask::Victim | Ask::Replay)
+            || s.field(1 - self.me).any(|u| !s.c(u).up)
+        {
+            return None;
+        }
+        let find = |act, card| p.opts.iter().position(|o| o.act == act && o.card == card);
+        let enter = find(Act::Go(Stage::BattleStart), None);
+        if enter.is_none() && s.stage != Stage::BattleStep {
+            return None;
+        }
+        let mut attackers: Vec<_> = s
+            .units(self.me)
+            .filter(|u| s.may_attack(*u))
+            .map(|u| (s.stats(u).atk, u))
+            .collect();
+        let lp = s.p[1 - self.me as usize].lp;
+        let mut damage: i32 = attackers.iter().map(|(atk, _)| atk).sum();
+        if damage < lp {
+            return None;
+        }
+        let mut blockers = vec![];
+        for u in s.units(1 - self.me) {
+            if !s.c(u).up
+                || s.has(u, |g| {
+                    matches!(
+                        g,
+                        Give::Lure
+                            | Give::Hidden
+                            | Give::Shield(By::Battle | By::Any)
+                            | Give::NoDestroy(By::Battle | By::Any)
+                    )
+                })
+            {
+                return None;
+            }
+            let v = s.stats(u);
+            blockers.push((if s.c(u).guard { v.def } else { v.atk }, u));
+        }
+        attackers.sort_by_key(|(atk, _)| *atk);
+        blockers.sort_by_key(|(atk, _)| -*atk);
+        let mut choice = None;
+        for (power, foe) in blockers {
+            let i = attackers.iter().position(|(atk, _)| *atk > power)?;
+            let (atk, from) = attackers.remove(i);
+            damage -= if s.c(foe).guard && !s.has(from, |g| *g == Give::Pierce) {
+                atk
+            } else {
+                power
+            };
+            if damage < lp {
+                return None;
+            }
+            if choice.is_none() {
+                if p.ask == Ask::Act {
+                    choice = find(Act::Attack, Some(from));
+                } else if p.source == Some(from) {
+                    choice = find(Act::Card, Some(foe));
+                }
+            }
+        }
+        enter.or(choice)
+    }
     fn known(&self, u: Uid) -> bool {
         let c = self.s.c(u);
         c.ctrl == self.me && c.zone != Zone::Deck || self.s.public(u)
     }
     /// Lá này đáng bao nhiêu khi nằm trên sân.
     fn worth(&self, u: Uid) -> i32 {
-        let (c, row) = (self.s.c(u), self.s.row(u));
+        let c = self.s.c(u);
         if !self.known(u) && !(c.zone == Zone::Deck && c.owner == self.me) {
             return BLIND;
         }
+        let row = self.s.row(u);
         if row.ty.class() != Class::Monster {
             return 800;
         }
@@ -184,6 +316,13 @@ impl Mind<'_> {
         let v = self.s.stats(x);
         if c.guard {
             return match atk - v.def {
+                n if n > 0 && self.s.has(u, |g| *g == Give::Pierce) => {
+                    if n >= lp {
+                        WIN
+                    } else {
+                        self.worth(x) + n / 2
+                    }
+                }
                 n if n > 0 => self.worth(x),
                 n => n - 1,
             };
@@ -486,10 +625,9 @@ impl Mind<'_> {
             };
         };
         let (row, c) = (self.s.row(u), self.s.c(u));
-        let threat = self.threat();
         let stands = || {
             let atk = self.s.stats(u).atk;
-            atk >= threat.max(1) || self.best_clash(u) > 0
+            atk >= self.threat().max(1) || self.best_clash(u) > 0
         };
         match o.act {
             Act::Activate => self.effect(self.me, u, o.n as usize) - 50,
@@ -500,7 +638,7 @@ impl Mind<'_> {
                     (_, 5..=6) => 1,
                     _ => 2,
                 };
-                let safe = if row.atk >= threat {
+                let safe = if row.atk >= self.threat() {
                     row.atk
                 } else {
                     row.atk / 2
@@ -546,6 +684,9 @@ impl Mind<'_> {
             .sum()
     }
     fn cheapest(&self, n: usize, of: &Filter) -> i32 {
+        if n == 0 {
+            return 0;
+        }
         let fits = |u: &Uid| self.s.suits(of, *u, self.me);
         let mut v: Vec<i32> = self
             .s

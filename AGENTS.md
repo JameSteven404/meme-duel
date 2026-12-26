@@ -16,6 +16,7 @@ Game thẻ bài meme cho Windows: Unity 6000.3.30f1 (giao diện) gọi lõi lu�
 | Việc | Lệnh | Agent chỉ cần |
 | --- | --- | --- |
 | Kiểm công cụ | `. .\scripts\tools\env.ps1` | đọc dòng cuối |
+| Đo ba mức máy | `cargo run --release --locked -p meme-duel-core --example bot_ladder -- 156 20261227 4 > arena/out/bot-ladder.json` | so tỷ lệ thắng, khoảng tin cậy và độ trễ theo [BOT-C3](docs/rust/BOT-C3.md) |
 | Soát lỗi trước khi commit | `node scripts/check.mjs` | đọc phần HỎNG, nếu có |
 | Tìm và tải ảnh, GIF | `python scripts/memes/find.py search <danh sách.tsv>` | nhìn tấm chọn, ghi số |
 | Cất ảnh chủ dự án lưu tay | `python scripts/memes/find.py drop <thư mục>` | xử lý dòng bị từ chối |

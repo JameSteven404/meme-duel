@@ -211,3 +211,170 @@ fn the_bot_does_not_remove_the_same_card_twice() {
         assert_ne!(mind(&d).1, Some(foe));
     }
 }
+
+/// Các số ghi nguyên trong hồ sơ người chơi và gói yêu cầu của Unity.
+#[test]
+fn apprentice_takes_the_first_good_summon_while_tactician_compares() {
+    let mut s = stage(3);
+    let small = s.hand(0, "CKG10");
+    let strong = s.hand(0, "TG-09");
+    let d = s.duel();
+    let selected = |level| d.q().opts[choose(&d, level).unwrap()];
+    assert_eq!(selected(3), Opt::card(Act::Summon, small));
+    assert_eq!(selected(1), Opt::card(Act::Summon, strong));
+    assert_eq!(selected(2), Opt::card(Act::Summon, strong));
+    assert_eq!(selected(255), selected(2));
+}
+
+#[test]
+fn even_a_different_secret_deck_cannot_change_the_decision() {
+    let mut s = stage(3);
+    s.hand(0, "CKG10");
+    s.hand(0, "TG-09");
+    s.unit(0, "5B5");
+    s.deck(0, "CKG10");
+    s.deck(0, "TG-09");
+    let wall = s.wall(1, "PK8", false);
+    let back = s.set(1, "LK-14");
+    let hidden = s.hand(1, "TG-09");
+    let extra = s.extra(1, "BD-E4");
+    let d = s.duel();
+    assert!(d.idle() && d.who() == 0);
+    let mut other = d.clone();
+    let extra_two = all()
+        .rows
+        .iter()
+        .find(|r| r.ty.extra() && r.code != "BD-E4")
+        .unwrap();
+    for board in [&mut other.live, &mut other.base] {
+        board.m(wall).print = all().print("TG-09");
+        board.m(back).print = all().print("CS16");
+        board.m(hidden).print = all().print("CKG10");
+        board.m(extra).print = all().print(&extra_two.code);
+        for u in board.p[1].deck.clone() {
+            board.m(u).print = all().print("5B5");
+        }
+        for side in &mut board.p {
+            side.deck.reverse();
+        }
+        board.rng = Rng(u64::MAX);
+    }
+    other.moves.extend([0, 1, 1]);
+    other.own[1] += 3;
+    assert_eq!(d.view(0), other.view(0));
+    assert_ne!(d.view(1), other.view(1));
+    assert_eq!(observed(&d.live, d.q()), observed(&other.live, other.q()));
+    for seed in 0..8 {
+        assert_eq!(imagine(&d.base, 0, seed), imagine(&other.base, 0, seed));
+    }
+    for level in 0..=3 {
+        assert_eq!(choose(&d, level), choose(&other, level), "mã {level}");
+    }
+}
+
+#[test]
+fn both_draw_piles_are_private_even_at_later_prompts() {
+    let mut checked = [0; 2];
+    for seed in 101..105 {
+        let mut r = Rng(seed);
+        let pair = [family(&mut r), family(&mut r)];
+        let mut d = Duel::start(all(), &pair, seed, (seed % 2) as Seat, false);
+        while let Some(p) = &d.ask {
+            let me = p.seat;
+            let mut other = d.clone();
+            for board in [&mut other.base, &mut other.live] {
+                for player in &mut board.p {
+                    r.shuffle(&mut player.deck);
+                }
+                board.rng = Rng(!board.rng.0);
+            }
+            other.moves.push(0);
+            other.own[1 - me as usize] += 1;
+            assert_eq!(d.view(me), other.view(me));
+            for level in 0..=3 {
+                assert_eq!(
+                    choose(&d, level),
+                    choose(&other, level),
+                    "seed {seed}, câu {}, mã {level}",
+                    d.moves.len()
+                );
+            }
+            checked[me as usize] += 1;
+            d.play(choose(&d, 1).unwrap()).unwrap();
+        }
+        assert_ne!(d.base.over.unwrap().1, Reason::Aborted);
+    }
+    assert!(checked.iter().all(|n| *n > 0));
+}
+
+#[test]
+fn a_visible_piercing_attack_ends_the_duel_first() {
+    let mut s = stage(3).at(Stage::BattleStep);
+    s.unit(0, "TG-09");
+    let pierce = s.unit(0, "5B5");
+    s.wall(1, "PT1", true);
+    s.p[1].lp = 800;
+    let mut d = s.duel();
+    for level in 1..=3 {
+        assert_eq!(
+            d.q().opts[choose(&d, level).unwrap()],
+            Opt::card(Act::Attack, pierce)
+        );
+    }
+    d.go(Act::Attack, pierce);
+    while d.ask.is_some() {
+        d.pass();
+    }
+    assert_eq!(d.base.over, Some((0, Reason::Lp)));
+}
+
+/// Quái nhỏ nhất không lọt vào ba nước có điểm cao nhất. Dùng nó phá tường
+/// giữ được 4.000 sát thương đánh thẳng, đủ kết thúc lượt này.
+#[test]
+fn expert_saves_the_heavy_hitters_for_direct_damage() {
+    let mut s = stage(3).at(Stage::BattleStep);
+    let first = s.unit(0, "TG-09");
+    s.unit(0, "TB19");
+    s.unit(0, "PT1");
+    let small = s.unit(0, "CKG10");
+    s.wall(1, "TL-02", true);
+    s.p[1].lp = 3900;
+    let mut d = s.duel();
+    assert_eq!(mind(&d), (Act::Attack, Some(first)));
+    assert_eq!(
+        d.q().opts[choose(&d, 2).unwrap()],
+        Opt::card(Act::Attack, small)
+    );
+    assert_eq!(choose(&d, 255), choose(&d, 2));
+    while d.ask.is_some() && d.live.turn == 3 {
+        d.play(choose(&d, 2).unwrap()).unwrap();
+    }
+    assert_eq!(d.base.over, Some((0, Reason::Lp)));
+}
+
+/// Cùng hai tên trong danh sách tìm bài nhưng Uid của chúng đổi chỗ. Người chơi
+/// và máy được biết tên, không được suy ra lá rút ngay sau đó từ vị trí trong bộ.
+#[test]
+fn search_compares_visible_names_and_ignores_internal_positions() {
+    let deal = |names: [&str; 3]| {
+        let mut s = super::play::table();
+        let source = s.hand(0, "SEARCHDRAW");
+        for name in names {
+            s.deck(0, name);
+        }
+        let mut d = s.duel();
+        d.use_(source);
+        assert_eq!(d.q().ask, Ask::Pick);
+        d
+    };
+    let a = deal(["V4", "V4B", "V4B"]);
+    let b = deal(["V4B", "V4", "V4B"]);
+    assert_eq!(a.view(0), b.view(0));
+    assert_ne!(a.q().opts, b.q().opts);
+    for level in 0..=3 {
+        assert_eq!(choose(&a, level), choose(&b, level));
+    }
+    for d in [a, b] {
+        assert_eq!(d.live.row(mind(&d).1.unwrap()).code, "V4B");
+    }
+}
