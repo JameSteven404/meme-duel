@@ -26,13 +26,14 @@ namespace MemeDuel
             overlay is not (Overlay.Pause or Overlay.Options or Overlay.Language or Overlay.Help or Overlay.ConfirmNew or Overlay.ConfirmQuit));
         void WindClock()
         {
-            clockTurn=Board.turn;
+            clockTurn=Board.turn;roomWarningSerial=-1;
             if(!isReview&&!NetworkMatch&&(match.clock==null||match.clock.Length!=2))match.clock=new[]{FullClock,FullClock};
         }
         // In a room the host keeps the time and alone decides who has lost on it. This only counts along
         // from the last packet, and tells the host when the player can see what is asked.
         int roomTicking=-1;
-        float roomFrom;
+        float roomFrom,roomWarningFrom;
+        int roomWarningSerial;
         bool roomSeen;
         // Multiplying by .001f can turn 7000 ms into 7.0000005, shown as 8.
         static float RoomSeconds(int ms)=>ms/1000f;
@@ -42,6 +43,9 @@ namespace MemeDuel
             match.clock=new[]{RoomSeconds(e.clock[roomSeat]),RoomSeconds(e.clock[1-roomSeat])};
             roomTicking=e.ticking<0?-1:e.ticking==roomSeat?0:1;
             roomFrom=e.arrived+RoomSeconds(e.grace);roomSeen=roomTicking!=0;
+            // A sync of the same question must neither lose a beat nor repeat it.
+            if(e.resumed||roomWarningSerial!=e.serial)roomWarningFrom=match.clock[0];
+            roomWarningSerial=e.serial;
         }
         bool RoomClockReady=>!LinkDown&&frames.Count==0;
         float RoomElapsed(float from)
@@ -73,9 +77,14 @@ namespace MemeDuel
             clockTurn=Board.turn;
             for(int k=0;k<2;k++)match.clock[k]=Mathf.Min(FullClock,match.clock[k]+(k==Board.active?OwnTurnGain:RivalTurnGain));
         }
-        void WarnLast(float before,float left)
+        static bool ClockWarning(ref float before,float left)
         {
-            if(left<LastSeconds&&Mathf.CeilToInt(left)<Mathf.CeilToInt(before))audioBus.Cue("clock");
+            // A sync can lift the displayed time slightly. Only sound a new low,
+            // including a single zero while waiting for the host's verdict.
+            if(left>=before)return false;
+            bool due=left<LastSeconds&&Mathf.CeilToInt(left)<Mathf.CeilToInt(before);
+            before=left;
+            return due;
         }
         void TickClock(float dt)
         {
@@ -86,13 +95,13 @@ namespace MemeDuel
                     roomSeen=lan.Seen(roomRound,roomSerial);
                     if(roomSeen)roomFrom=Mathf.Min(roomFrom,Time.realtimeSinceStartup);
                 }
-                if(roomTicking==0&&roomSeen){float now=ClockLeft(0);WarnLast(now+dt,now);}
+                if(roomTicking==0&&roomSeen&&ClockWarning(ref roomWarningFrom,ClockLeft(0)))audioBus.Cue("clock");
                 return;
             }
             int seat=Board.actor;
             if(!ClockRuns||(uint)seat>1)return;
             float before=match.clock[seat],left=match.clock[seat]=Mathf.Max(0,before-dt);
-            if(seat==0)WarnLast(before,left);
+            if(seat==0&&ClockWarning(ref before,left))audioBus.Cue("clock");
             if(left>0)return;
             if(overlay!=Overlay.None)ClosePopup();
             Observe(Engine.Expire(Board.rev,seat));
