@@ -18,6 +18,13 @@ const LAST_TURN: u16 = 14;
 const LONGEST: usize = 40;
 /// Số tay bài mở màn thử cho mỗi bộ.
 const OPENINGS: u64 = 400;
+/// Lượt tìm bổ sung: lá có trong bộ mà chưa có ví dụ được thử thêm từng đợt, có ví dụ rồi thì thôi.
+const HUNTS: usize = 8;
+const TRIES: usize = 32;
+/// Ván tìm bổ sung dài hơn chừng này câu trả lời thì bỏ.
+const HUNT_MOVES: usize = 240;
+/// Cao hơn mọi hạt giống của lượt chính, để ván tìm bổ sung không lặp lại ván đã chơi.
+const HUNT_SEED: u64 = 500_000;
 
 /// Băng của lõi, với tên mà lớp `Tape` bên Unity dùng cho dãy câu trả lời.
 #[derive(Serialize, Deserialize, Clone)]
@@ -61,6 +68,12 @@ struct Album {
 #[derive(Serialize, Deserialize, Clone)]
 struct Line {
     code: String,
+    /// Chỉ trong ví dụ này, thêm lá đang xem vào cuối bộ phụ của một bản sao.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    add_extra: bool,
+    /// Phép Dung hợp thêm vào cuối bộ chính, nếu bộ mượn chưa có phép này.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    support: String,
     home: String,
     away: String,
     data: String,
@@ -123,7 +136,29 @@ struct Scene {
     /// Thắng vì đủ bộ mảnh trên tay.
     sealed: bool,
 }
-fn play(decks: [Deck; 2], seed: u64, first: u8, level: u8, last: u16) -> (Match, Vec<Scene>) {
+impl Scene {
+    /// Cảnh này cho thấy lá `want` kiểu nào. Cảnh quá dài thì không tính.
+    fn how(&self, want: &str) -> Option<&str> {
+        let is = |id: i32| code(id) == want;
+        if self.to - self.from > LONGEST {
+            None
+        } else if self.worked.iter().any(|id| is(*id)) {
+            Some("effect")
+        } else {
+            let came = self.came.iter().find(|(id, _)| is(*id));
+            came.map(|(_, how)| how.as_str())
+        }
+    }
+}
+/// Có `focus` thì ghế 0 ưu tiên nước hợp lệ dùng lá đó, và ván dừng ngay khi có cảnh cho thấy nó.
+fn play(
+    decks: [Deck; 2],
+    seed: u64,
+    first: u8,
+    level: u8,
+    last: u16,
+    focus: Option<&str>,
+) -> (Match, Vec<Scene>) {
     let mut f = Match::start(decks, seed, first, false).expect("ván mẫu");
     let mut scenes = vec![];
     let blank = |from, v: &View| Scene {
@@ -145,11 +180,23 @@ fn play(decks: [Deck; 2], seed: u64, first: u8, level: u8, last: u16) -> (Match,
     let mut told = v.events.len();
     let mut chain: Vec<(i32, i8)> = vec![];
     let mut target = false;
-    while v.winner == -2 && v.turn <= last {
+    while v.winner == -2 && v.turn <= last && (focus.is_none() || f.duel.moves.len() < HUNT_MOVES) {
         if v.actor == 0 {
             told = 0;
         }
-        let pick = choose(&f.duel, level).expect("còn câu hỏi");
+        // `pick` là lúc chọn quái Dung hợp sắp gọi, hay lá sắp lấy từ bộ bài.
+        let mine =
+            v.actor == 0 && matches!(v.ask.kind.as_str(), "act" | "respond" | "trigger" | "pick");
+        let wanted = focus.filter(|_| mine).and_then(|want| {
+            v.actions.iter().position(|a| {
+                a.card.id >= 0
+                    && code(a.card.id) == want
+                    && !matches!(a.act.as_str(), "set" | "turn" | "attack")
+            })
+        });
+        let pick = wanted
+            .or_else(|| choose(&f.duel, level))
+            .expect("còn câu hỏi");
         f.duel.play(pick).expect("nước của bot");
         v = f.duel.view(0);
         for e in &v.events[told.min(v.events.len())..] {
@@ -187,7 +234,11 @@ fn play(decks: [Deck; 2], seed: u64, first: u8, level: u8, last: u16) -> (Match,
             now.to = f.duel.moves.len();
             now.won = v.winner == 0;
             now.sealed = now.won && v.reason == "win_card";
+            let hit = focus.is_some_and(|want| now.how(want).is_some());
             scenes.push(std::mem::replace(&mut now, blank(f.duel.moves.len(), &v)));
+            if hit {
+                break;
+            }
         }
     }
     (f, scenes)
@@ -204,6 +255,28 @@ fn cut(f: &Match, to: usize) -> Tape {
     let mut t = f.tape();
     t.moves.truncate(to);
     t
+}
+/// Hiệu ứng chạy trọn thì đáng xem hơn chỉ ra sân. Sau đó tới cảnh ngắn, rồi băng ngắn.
+fn cost(s: &Scene, how: &str) -> i64 {
+    let late = if how == "effect" { 0 } else { 100_000 };
+    late + (s.to - s.from) as i64 * 4 + s.to as i64
+}
+fn line(f: &Match, s: &Scene, want: &str, how: &str, seed: u64) -> Line {
+    let t = cut(f, s.to);
+    let [home, away] = t.decks;
+    Line {
+        code: want.into(),
+        add_extra: false,
+        support: String::new(),
+        home: home.id,
+        away: away.id,
+        data: t.data,
+        seed,
+        first: t.first,
+        step: s.from,
+        how: how.into(),
+        picks: t.moves,
+    }
 }
 /// Tủ khoảnh khắc: mỗi mục là một điều kiện trên cảnh, theo thứ tự bày ra trong game.
 const REEL: [&str; 14] = [
@@ -317,6 +390,120 @@ fn run<T: Send>(jobs: usize, work: impl Fn(usize) -> T + Sync) -> Vec<T> {
     done.sort_by_key(|(i, _)| *i);
     done.into_iter().map(|(_, out)| out).collect()
 }
+/// Lá đã cất đi vẫn còn dòng luật nhưng không có trong kho của người chơi.
+fn playable() -> impl Iterator<Item = &'static String> {
+    pool().rules.rows.iter().map(|r| &r.code).filter(|c| {
+        let id = meme_duel_core::catalog().code(c).expect("mã lá trong kho");
+        !meme_duel_core::card(id).held
+    })
+}
+
+/// Không sửa bộ mẫu. Giống như khi người chơi thêm một lá trong trình sửa bộ.
+fn with_extra(deck: &Deck, code: &str, support: &str) -> Option<Deck> {
+    if deck.extra.len() >= 15 || deck.extra.iter().any(|c| c == code) {
+        return None;
+    }
+    let mut example = deck.clone();
+    example.extra.push(code.into());
+    if !support.is_empty() {
+        example.main.push(support.into());
+    }
+    pool().deck(&example).ok()
+}
+
+/// Tìm thêm cho những lá có trong bộ mà lượt chính chưa gặp. Chỉ thêm tên còn thiếu, không đụng ví dụ đã có.
+fn hunt(lines: &mut Best<Line>, add_extra: bool) {
+    use meme_duel_core::duel::{Item, Op, Type};
+    let spells: Vec<&str> = pool()
+        .rules
+        .rows
+        .iter()
+        .filter(|r| {
+            r.ty == Type::Spell
+                && r.fx.iter().any(|fx| {
+                    fx.run
+                        .iter()
+                        .any(|item| matches!(item, Item::Op(Op::Fuse { .. })))
+                })
+        })
+        .map(|r| r.code.as_str())
+        .collect();
+    let decks = &pool().decks;
+    for pass in 0..HUNTS {
+        // Thử các bộ thật trước. Chỉ khi không thấy ví dụ nào mới thử mượn
+        // một bộ còn chỗ, thêm lá phụ, phép cần thiết và kiểm lại bằng luật xếp bài.
+        let mut todo = BTreeSet::new();
+        if add_extra {
+            for row in &pool().rules.rows {
+                if !row.ty.extra() || lines.contains_key(&row.code) {
+                    continue;
+                }
+                for (i, d) in decks.iter().enumerate() {
+                    let mut support = "";
+                    if row.ty == Type::Fusion
+                        && !d.main.iter().any(|c| spells.contains(&c.as_str()))
+                    {
+                        // Thử trước các bộ đã có nguyên liệu cùng chủ đề.
+                        if !d.main.iter().any(|c| {
+                            pool()
+                                .rules
+                                .find(c)
+                                .is_some_and(|ix| pool().rules.rows[ix as usize].theme == row.theme)
+                        }) {
+                            continue;
+                        }
+                        let Some(spell) = spells.first() else {
+                            continue;
+                        };
+                        support = *spell;
+                    }
+                    if with_extra(d, &row.code, support).is_some() {
+                        todo.insert((row.code.as_str(), i, support));
+                    }
+                }
+            }
+        } else {
+            for (i, d) in decks.iter().enumerate() {
+                for code in d.main.iter().chain(&d.extra) {
+                    if !lines.contains_key(code) {
+                        todo.insert((code.as_str(), i, ""));
+                    }
+                }
+            }
+        }
+        if todo.is_empty() {
+            break;
+        }
+        let todo: Vec<_> = todo.into_iter().collect();
+        let n = todo.len();
+        let tries = if add_extra { 8 } else { TRIES };
+        let found = run(n * tries, |job| {
+            let (want, home, support) = todo[job % n];
+            let round = pass * tries + job / n;
+            let away = (job % n + round * 7) % decks.len();
+            let seed = HUNT_SEED + (round * 97 + job % n) as u64;
+            let mine = if add_extra {
+                with_extra(&decks[home], want, support)?
+            } else {
+                decks[home].clone()
+            };
+            let pair = [mine, decks[away].clone()];
+            // Một phần ba số ván để bot đi bừa đôi chút, vì có lá bot Thường không bao giờ chịu dựng.
+            let level = u8::from(!round.is_multiple_of(3));
+            let (f, scenes) = play(pair, seed, (round % 2) as u8, level, LAST_TURN, Some(want));
+            let s = scenes.last()?;
+            let how = s.how(want)?;
+            let mut example = line(&f, s, want, how, seed);
+            example.add_extra = add_extra;
+            example.support = support.into();
+            Some(((cost(s, how), job), example))
+        });
+        for (rank, line) in found.into_iter().flatten() {
+            let key = line.code.clone();
+            offer(lines, &key, rank, || line);
+        }
+    }
+}
 fn album_and_reel() -> (Album, Clips) {
     let decks = &pool().decks;
     let n = decks.len();
@@ -325,31 +512,17 @@ fn album_and_reel() -> (Album, Clips) {
         let away = (home * 7 + round * 5 + 3) % n;
         let seed = 1 + job as u64 * 31;
         let pair = [decks[home].clone(), decks[away].clone()];
-        let (f, scenes) = play(pair, seed, (round % 2) as u8, 1, LAST_TURN);
+        let (f, scenes) = play(pair, seed, (round % 2) as u8, 1, LAST_TURN, None);
         let (mut lines, mut clips): (Best<Line>, Best<Clip>) = Default::default();
         for s in scenes {
             if s.to - s.from > LONGEST {
                 continue;
             }
-            // Hiệu ứng chạy trọn thì đáng xem hơn chỉ ra sân. Sau đó tới cảnh ngắn, rồi băng ngắn.
-            let cost = (s.to - s.from) as i64 * 4 + s.to as i64;
-            let mut seen: Vec<(i32, &str, i64)> =
-                s.worked.iter().map(|id| (*id, "effect", 0)).collect();
-            seen.extend(s.came.iter().map(|(id, how)| (*id, how.as_str(), 100_000)));
-            for (id, how, late) in seen {
-                offer(&mut lines, code(id), (late + cost, job), || {
-                    let t = cut(&f, s.to);
-                    Line {
-                        code: code(id).into(),
-                        home: decks[home].id.clone(),
-                        away: decks[away].id.clone(),
-                        data: t.data,
-                        seed,
-                        first: t.first,
-                        step: s.from,
-                        how: how.into(),
-                        picks: t.moves,
-                    }
+            let mut seen: Vec<(i32, &str)> = s.worked.iter().map(|id| (*id, "effect")).collect();
+            seen.extend(s.came.iter().map(|(id, how)| (*id, how.as_str())));
+            for (id, how) in seen {
+                offer(&mut lines, code(id), (cost(&s, how), job), || {
+                    line(&f, &s, code(id), how, seed)
                 });
             }
             for (key, score, label, face) in moments(&s) {
@@ -375,6 +548,8 @@ fn album_and_reel() -> (Album, Clips) {
             offer(&mut clips, &key, rank, || clip);
         }
     }
+    hunt(&mut lines, false);
+    hunt(&mut lines, true);
     let reel = REEL.iter().map(|k| {
         clips
             .remove(*k)
@@ -417,7 +592,7 @@ fn practice() -> Clips {
         for n in 0..OPENINGS {
             let away = ready(&presets[(i + 1 + n as usize % 5) % presets.len()].id);
             let pair = [ready(&presets[i].id), away];
-            let (f, scenes) = play(pair, 11 + n * 97, 0, 1, 1);
+            let (f, scenes) = play(pair, 11 + n * 97, 0, 1, 1, None);
             let row = |id: i32| &pool().rules.rows[id as usize];
             let mine: Vec<_> = scenes.iter().filter(|s| s.turn == 1).collect();
             let Some(end) = mine.iter().map(|s| s.to).max() else {
@@ -528,19 +703,31 @@ fn check() {
         assert!(seen, "{want}: ví dụ không có lá này");
         assert_eq!(f.duel.view(0), whole.duel.view(0));
     };
+    // Album bên Unity lặng lẽ bỏ dòng thứ hai của cùng một lá, nên phải chặn ở đây.
+    let mut codes = BTreeSet::new();
     for l in &album.lines {
+        assert!(codes.insert(&l.code), "{}: có hai ví dụ", l.code);
         let tape = Tape {
             version: TAPE,
             data: l.data.clone(),
             seed: l.seed,
             first: l.first,
-            decks: [deck(&l.home), deck(&l.away)],
+            decks: [
+                if l.add_extra {
+                    with_extra(&deck(&l.home), &l.code, &l.support).expect("bộ minh họa hợp lệ")
+                } else {
+                    deck(&l.home)
+                },
+                deck(&l.away),
+            ],
             decoy: false,
             moves: l.picks.clone(),
             late: false,
         };
         shows(tape, l.step, &l.code);
     }
+    let available: BTreeSet<_> = playable().collect();
+    assert_eq!(codes, available, "kho ví dụ và kho lá chơi được khác nhau");
     for name in ["showcase.json", "practice.json"] {
         for c in read::<Clips>(name).clips {
             shows(c.tape.tape(), c.step, &c.goal);
@@ -587,16 +774,13 @@ fn main() {
             c.goal
         );
     }
-    let rows = &pool().rules.rows;
-    let missing: Vec<_> = rows
-        .iter()
-        .map(|r| &r.code)
+    let missing: Vec<_> = playable()
         .filter(|c| !album.lines.iter().any(|l| l.code == **c))
         .collect();
     println!(
         "{} / {} lá có ví dụ. Thiếu: {missing:?}",
         album.lines.len(),
-        rows.len()
+        playable().count()
     );
     check();
 }
