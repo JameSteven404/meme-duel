@@ -52,9 +52,9 @@ namespace MemeDuel
                     return;
                 }
                 if(reviewed)pickHome=pos-db.decks.Length;
-                if(stored)Tell("Đã lưu vào tủ bài");
-                else Tell(DuelLanguage.Keep("Đã chọn bộ "+DuelLanguage.DeckName(deck.name)+"."));
                 if(returnPlace==Place.Chapters)Change(returnPlace);else GoSetup(reviewed);
+                if(stored)Tell("Đã lưu vào tủ bài",local:true);
+                else Tell(DuelLanguage.Keep("Đã chọn bộ "+DuelLanguage.DeckName(deck.name)+"."),local:true);
             },OpenFraming);
         }
         void Sheet(Rect r,string title,bool close=true,float titleWidth=0,bool verbatim=false)
