@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading.Tasks;
+using ThinkClock=System.Diagnostics.Stopwatch;
 using UnityEngine;
 using System.IO;
 
@@ -197,7 +199,31 @@ namespace MemeDuel
         [DllImport("meme_duel_core", CallingConvention=CallingConvention.Cdecl)]
         static extern void md_release(IntPtr result);
 
+        // The UI owns the single outstanding preparation. Every request
+        // which could observe, save or replace this table joins it first.
+        static Task<(string reply,long ticks)> pendingThought;
+        static BotFrameRecorder thoughtRecorder;
+
+        internal static void FinishThought()
+        {
+            var job=pendingThought;
+            if(job==null)return;
+            var record=thoughtRecorder;
+            pendingThought=null;
+            thoughtRecorder=null;
+            long begin=ThinkClock.GetTimestamp();
+            var result=job.GetAwaiter().GetResult();
+            record?.CompletedThought(result.ticks,ThinkClock.GetTimestamp()-begin);
+            CheckedResponse(result.reply);
+        }
         static string Send(string request,BotFrameRecorder probe=null)
+        {
+            FinishThought();
+            return CheckedResponse(InvokeCore(request,probe));
+        }
+        // This part uses only managed buffers and the native bridge. Keep
+        // JsonUtility and the QA recorder on the thread that sent the request.
+        static string InvokeCore(string request,BotFrameRecorder probe)
         {
             var bytes=Encoding.UTF8.GetBytes(request+'\0');
             probe?.BeginRequest();
@@ -207,6 +233,10 @@ namespace MemeDuel
             try { probe?.BeginDecode();response=Marshal.PtrToStringUTF8(pointer); }
             finally { md_release(pointer); }
             if(response==null)throw new InvalidDataException("Không đọc được phản hồi.");
+            return response;
+        }
+        static string CheckedResponse(string response)
+        {
             if(response.StartsWith("{\"error\"",StringComparison.Ordinal))
                 throw new InvalidOperationException(JsonUtility.FromJson<Failure>(response).error);
             return response;
@@ -235,8 +265,17 @@ namespace MemeDuel
         public static Packet Play(int rev,int index) => Run("{\"op\":\"play\",\"rev\":"+rev+",\"index\":"+index+"}");
         // Acknowledgement only. A move, the resulting state and the visible
         // events still arrive together through Bot at the original time.
-        internal static void Think(int rev,int level)=>
-            Send("{\"op\":\"think\",\"rev\":"+rev+",\"level\":"+level+"}");
+        internal static void Think(int rev,int level,BotFrameRecorder probe=null)
+        {
+            FinishThought();
+            string request="{\"op\":\"think\",\"rev\":"+rev+",\"level\":"+level+"}";
+            pendingThought=Task.Run(()=>{
+                long begin=ThinkClock.GetTimestamp();
+                string reply=InvokeCore(request,null);
+                return (reply,ThinkClock.GetTimestamp()-begin);
+            });
+            thoughtRecorder=probe;
+        }
         public static Packet Bot(int rev,int level)=>Bot(rev,level,null);
         internal static Packet Bot(int rev,int level,BotFrameRecorder probe)=>
             Run("{\"op\":\"bot\",\"rev\":"+rev+",\"level\":"+level+"}",probe);

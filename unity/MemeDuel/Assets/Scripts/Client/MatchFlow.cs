@@ -237,8 +237,11 @@ namespace MemeDuel
             if(Board.Over)wait=stage.Closing&&!isReview?0:.34f;
             if(isReview&&NextScene&&Board.rev==endStep)wait=Board.Over?1.95f:1.04f;
         }
-        // Keep the expensive first look at a position in its own idle
-        // update. No speculative play, no second thread or global timer.
+        // A scene can close before the scheduled bot move. Drain the
+        // native call while the plug-in is still loaded, even on early exit.
+        void OnDisable()=>Engine.FinishThought();
+
+        // Use the existing pause to prepare a choice. Only Bot applies it.
         void ConsiderBotChoice()
         {
             if(wait>.27f||wait<=.06f||isReview||NetworkMatch||studying||Training||
@@ -246,7 +249,7 @@ namespace MemeDuel
                stage.Busy||match?.level!=2||packet==null||packet.thought||Board.Over||Board.actor!=1||
                Timed&&match.clock[1]<1)return;
             botFrames?.BeginThought();
-            Engine.Think(Board.rev,match.level);
+            Engine.Think(Board.rev,match.level,botFrames);
             packet.thought=true;
             botFrames?.EndThought();
         }
