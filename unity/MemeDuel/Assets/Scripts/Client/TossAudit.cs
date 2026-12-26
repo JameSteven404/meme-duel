@@ -87,7 +87,24 @@ namespace MemeDuel
             yield return Frames(3);
             Verify(CoinLanded&&clinks.Count==1,"switching during flight lands it exactly once");
             audioBus.Heard=null;
+            CheckOrderEcho();
             Home();
+        }
+        void CheckOrderEcho()
+        {
+            var previous=toss;
+            var heard=audioBus.Heard;
+            int taps=0;
+            var state=new LanTransport.Event {kind="state",first=roomSeat};
+            try{
+                audioBus.Heard=cue=>{if(cue=="tap")taps++;};
+                toss=new Toss{round=1,side=0,age=CoinFlight,chooser=0,sent=true};
+                Verify(TossHolds(state)&&toss.first==0&&taps==0,"no second tap on the host's echo");
+                toss=new Toss{round=1,side=0,age=CoinFlight,chooser=1};
+                Verify(TossHolds(state)&&TossHolds(state)&&toss.first==0&&taps==1,"one tap for the rival's choice");
+                toss=new Toss{round=1,side=0,age=CoinFlight,chooser=0};
+                Verify(TossHolds(state)&&toss.first==0&&!toss.sent,"a timed-out order is shown without submitting it");
+            }finally{toss=previous;audioBus.Heard=heard;}
         }
         IEnumerator TossEnds(int first)
         {
