@@ -78,6 +78,63 @@ namespace MemeDuel
         }
     }
 
+    // A cover describes this snapshot. It never grants currency or unlocks an item.
+    internal enum AlbumCover { Unavailable, Hidden, CurrentPool, AllActive }
+
+    internal sealed class AlbumPage
+    {
+        public readonly IReadOnlyList<(string id,bool owned)> Cards;
+        public readonly int Collected,OutsidePool,Shelved;
+        public int Total=>Cards.Count;
+        public int Missing=>Total-Collected;
+        public int Active=>Total+OutsidePool;
+        public bool PoolComplete=>Total>0&&Missing==0;
+        public bool ActiveComplete=>PoolComplete&&OutsidePool==0;
+        public AlbumCover Cover=>Total==0?AlbumCover.Unavailable:!PoolComplete?AlbumCover.Hidden:
+            ActiveComplete?AlbumCover.AllActive:AlbumCover.CurrentPool;
+
+        internal AlbumPage(AlbumRules rules,HashSet<string> owned,IEnumerable<(string id,bool held)> members)
+        {
+            var slots=new List<(string id,bool owned)>();
+            foreach(var row in members){
+                if(row.held){Shelved++;continue;}
+                if(rules.Grade(row.id)<0){OutsidePool++;continue;}
+                bool have=owned.Contains(row.id);
+                slots.Add((row.id,have));
+                if(have)Collected++;
+            }
+            Cards=slots.AsReadOnly();
+        }
+    }
+
+    // Build on opening the album or on a revision change. The deck lists overlap,
+    // and the same card may live in multiple stacks with different grades or finishes.
+    internal sealed class AlbumProgress
+    {
+        public readonly int Revision;
+        public readonly AlbumPage All;
+        public readonly IReadOnlyDictionary<string,AlbumPage> ByFamily,ByClan;
+
+        internal AlbumProgress(AlbumRules rules,AlbumLedger book,IEnumerable<Entry> catalogue)
+        {
+            Revision=book.revision;
+            var owned=new HashSet<string>(book.stock.Where(s=>s.count>0).Select(s=>s.id),StringComparer.Ordinal);
+            var rows=catalogue.Select(c=>(c.original.id,c.original.family,c.original.held,clan:Clans.Name(c)))
+                .Distinct().ToArray();
+            var seen=new HashSet<string>(StringComparer.Ordinal);
+            AlbumRules.Require(rows.All(c=>AlbumRules.Key(c.id)&&AlbumRules.Key(c.family)&&seen.Add(c.id)),
+                "Thiếu mã, thiếu hệ hoặc một lá thuộc nhiều mục.");
+            AlbumPage Page(IEnumerable<(string id,string family,bool held,string clan)> group)=>
+                new AlbumPage(rules,owned,group.Select(c=>(c.id,c.held)));
+            All=Page(rows);
+            AlbumRules.Require(All.Total==rules.Count,"Một lá có bậc đã bị cất hoặc thiếu trong kho.");
+            ByFamily=rows.GroupBy(c=>c.family).ToDictionary(g=>g.Key,g=>Page(g),StringComparer.Ordinal);
+            // Spells and traps still have a family, but belong to neither meme clan.
+            ByClan=rows.Where(c=>c.clan!="").GroupBy(c=>c.clan)
+                .ToDictionary(g=>g.Key,g=>Page(g),StringComparer.Ordinal);
+        }
+    }
+
     // The save is the transaction boundary. Read from disk *after* acquiring the
     // same lock in every window. Never publish a change if Journal.Store fails.
     internal sealed class AlbumBank
@@ -95,6 +152,9 @@ namespace MemeDuel
         {
             using(Journal.Lock(FileKey))return Load();
         }
+        public AlbumProgress Progress(AlbumLedger snapshot,IEnumerable<Entry> catalogue)=>
+            new AlbumProgress(Rules,snapshot,catalogue);
+
         bool Change(int? expected,Func<AlbumLedger,bool> apply)
         {
             using(Journal.Lock(FileKey)){
