@@ -114,7 +114,7 @@ namespace MemeDuel
                 Border(t,on?Color.Lerp(Card,tone,.19f):Hot(t)?Lit:Card,on?tone:Thin,6,2);
                 Diamond(t.x+18,t.center.y,9,tone);
                 Text(R(t.x+31,t.y+1,t.width-39,54),list[i].title,18,on?tone:Ivory,Face.Bold,TextAnchor.MiddleLeft,true,13);
-                if(Hit(t,list[i].title)){themePick=i;chooseWhole=true;Block=blocked;return;}
+                if(Hit(t,list[i].title)){PickOutfit(i);Block=blocked;return;}
             }
             // Full-bleed static art and a tangible sample of the bundle.
             Border(R(46,214,764,432),Ink,accent,5,2);
@@ -154,7 +154,7 @@ namespace MemeDuel
                 else if(set.chapter[i]!=0)Right(where,ChapterLock(set.chapter[i]),16,Sun,Face.Bold,12);
                 else CostTag(R(row.x+556,row.y,104,68),set.price[i],set.price[i]<=themeLedger.balance);
                 Chevron(new Vector2(row.xMax-19,row.center.y),1,active?accent:Steel,6);
-                if(Hit(row,pieceLabels[i])){themePiece=i;chooseWhole=false;Block=blocked;return;}
+                if(Hit(row,pieceLabels[i])){PickOutfit(themePick,i);Block=blocked;return;}
             }
             Text(R(48,662,748,33),"Chỉ đổi trang trí, giữ nguyên bộ bài.",19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14);
             Text(R(48,698,762,35),"Thắng máy để kiếm Cá khô. Chỉ tính món còn thiếu.",16,Pale,Face.Plain,TextAnchor.MiddleLeft,true,12);

@@ -252,6 +252,15 @@ namespace MemeDuel
                 Tell(paid?"Đã mở món. Chưa lưu được cách phối.":"Sổ vừa đổi hoặc chưa lưu được. Hãy kiểm tra lại.",5);
             }
         }
+        // A receipt describes the previous selection. Keep recovery warnings
+        // visible even when the player is already looking at a different piece.
+        void PickOutfit(int style,int part=ThemeSets.All)
+        {
+            if(localNotice)toastEnd=0;
+            themePick=style;
+            chooseWhole=part==ThemeSets.All;
+            if(!chooseWhole)themePiece=part;
+        }
         void ThemeKeys()
         {
             bool Key(KeyCode k)=>Input.GetKeyDown(k);
@@ -265,13 +274,11 @@ namespace MemeDuel
             bool up=Key(KeyCode.UpArrow),down=Key(KeyCode.DownArrow);
             if(back||forward){
                 int count=Sets.sets.Length;
-                themePick=(themePick+(back?count-1:1))%count;
-                chooseWhole=true;
+                PickOutfit((themePick+(back?count-1:1))%count);
             }else if(up||down){
                 int n=ThemeSets.Keys.Length;
-                themePiece=chooseWhole?(up?n-1:0):(themePiece+(up?n-1:1))%n;
-                chooseWhole=false;
-            }else if(Key(KeyCode.Tab))chooseWhole=!chooseWhole;
+                PickOutfit(themePick,chooseWhole?(up?n-1:0):(themePiece+(up?n-1:1))%n);
+            }else if(Key(KeyCode.Tab))PickOutfit(themePick,chooseWhole?themePiece:ThemeSets.All);
             else return;
             FeedbackTap();
         }
