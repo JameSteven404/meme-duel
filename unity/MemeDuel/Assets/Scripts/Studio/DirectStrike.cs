@@ -74,7 +74,7 @@ namespace MemeDuel
                 Shock(age*speed,power*Shake,strikeUnit);
                 Widen(age,power,hold);
             }
-            Spark(dst,Mathf.Clamp01(age/.47f),hue,32);
+            Spark(dst,Mathf.Clamp01(age/.39f),hue,14);
         }
         void DirectGuide()
         {
@@ -87,11 +87,11 @@ namespace MemeDuel
             var warm=Color.Lerp(hue,Ivory,.46f);
             float begin=Ease(.03f,.25f,p);
             var end=Vector2.Lerp(a,b,begin);
-            DuelClient.Ribbon(a+v*58,end-v*58,DuelClient.Charge(Shot.side),p*260,visible);
-            for(int j=0;j<12;j++){
-                var d=Rot2(j*Tau/12f+p*.8f);
+            if((end-a).sqrMagnitude>13500)StrikePath(a+v*58,end-v*58,DuelClient.Charge(Shot.side),visible);
+            for(int j=0;j<4;j++){
+                var d=Rot2(j*Tau/4f+Mathf.PI*.25f);
                 float r=65+45*(1-begin);
-                Stroke(b+d*r,b+d*(r-(j%3==0?27:11)),Alpha(warm,visible*.96f),j%3==0?4:2);
+                Stroke(b+d*r,b+d*(r-16),Alpha(warm,visible*.81f),3);
             }
         }
         void DirectNumber()

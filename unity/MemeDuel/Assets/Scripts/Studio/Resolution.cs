@@ -203,7 +203,7 @@ namespace MemeDuel
             var centre=new Vector2(800,420);
             Box(R(0,300,1600,240),Alpha(Ink,.62f*a));
             Box(R(0,300,1600,5),Alpha(key,a));Box(R(0,535,1600,5),Alpha(key,a));
-            if(goalView.winner==0){hue=key;Stardust(centre,Mathf.InverseLerp(WordAt,WordAt+1.5f,t),a,720,false);}
+            if(goalView.winner==0){hue=key;VictoryConfetti(centre,Mathf.InverseLerp(WordAt,WordAt+1.5f,t),a,720);}
             var saved=GUI.matrix;
             // It lands from close up and keeps drifting a little.
             float size=1+.7f*(1-Ease(WordAt,WordAt+.17f,t))+.04f*Mathf.InverseLerp(WordAt,EndLength,t);

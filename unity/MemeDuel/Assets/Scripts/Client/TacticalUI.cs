@@ -132,10 +132,25 @@ namespace MemeDuel
         }
         // A strong card that is special summoned was not advanced for: the title says how it came.
         string SummonTitle=>"Triệu hồi "+(stage.Channel==6&&stage.Shot.way=="special"?"đặc biệt":Styles[stage.Channel]);
+        int materialNoteVersion=-1;
+        string materialNoteLanguage,materialNote;
+        DuelStage materialNoteStage;
+        string MaterialNames()
+        {
+            if(materialNoteStage==stage&&materialNoteVersion==stage.MaterialVersion&&materialNoteLanguage==DuelLanguage.Code)
+                return materialNote;
+            var materials=stage.Materials;
+            var names=new string[materials.Count];
+            for(int i=0;i<names.Length;i++)
+                names[i]=materials[i]<0?DuelLanguage.Exact("Lá úp"):db.Name(materials[i]);
+            materialNote=string.Join("    +    ",names);
+            materialNoteStage=stage;materialNoteVersion=stage.MaterialVersion;materialNoteLanguage=DuelLanguage.Code;
+            return materialNote;
+        }
         void SummonCaption()
         {
             var cue=stage.Shot;
-            int n=stage.Channel;float t=stage.Elapsed;
+            int n=stage.Channel;float t=stage.ArtClock;
             var accent=Color.Lerp(StylesColor[n],Ivory,n==4?.42f:.16f);
             var card=db.cards[cue.id];
             string rank=card.style=="link"?"LINK "+card.level:card.style=="xyz"?"HẠNG "+card.level:"CẤP "+card.level;
@@ -146,11 +161,8 @@ namespace MemeDuel
                 Border(rect,Fade,accent,8,2);
                 Mid(rect,SummonTitle.ToUpperInvariant(),25,accent,Face.Smash);
                 // Only visible faces contribute to the material readout.
-                var materials=stage.Materials;
-                var names=new System.Collections.Generic.List<string>(materials.Count);
-                foreach(int id in materials)names.Add(id<0?"Lá úp":db.Name(id));
-                if(names.Count>=2 && t<1.07f){
-                    string list=string.Join("    +    ",names);
+                if(stage.Materials.Count>=2&&t<1.07f){
+                    string list=MaterialNames();
                     float width=Mathf.Clamp(Width(list,20,Face.Bold)+86,336,1412);
                     HudAlpha=Mathf.Min(Mathf.Clamp01(t/.2f),Mathf.Clamp01((1.07f-t)/.15f));
                     var band=R(800-width*.5f,757,width,58);
@@ -169,7 +181,8 @@ namespace MemeDuel
                 Racing(x+20,y+34,14,accent);
                 Racing(x+span-53,y+34,14,accent);
                 Mid(R(x+62,y+6,span-124,64),card.Name,42,Ivory,Face.Smash,20);
-                var kind=card.style=="link"?rank:Styles[n].ToUpperInvariant()+"   /   "+rank;
+                var method=n==6&&cue.way=="special"?SummonTitle:Styles[n];
+                var kind=card.style=="link"?rank:method.ToUpperInvariant()+"   /   "+rank;
                 Mid(R(x+20,y+67,span-40,28),kind+"   /   "+card.original.code,17,accent,Face.Bold);
                 string value="ATK "+stage.LiveAttack;
                 if(card.style!="link")value+="      DEF "+stage.LiveGuard;

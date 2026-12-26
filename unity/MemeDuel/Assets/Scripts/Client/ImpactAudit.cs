@@ -41,14 +41,27 @@ namespace MemeDuel
             OpenMatch(initial,true);wait=.47f;
         }
         IEnumerator RecordProbe(string key,string title)=>RecordProbe(ProbeMoment(key),title);
-        IEnumerator RecordProbe(Moment clip,string title)
+        IEnumerator RecordProbe(Moment clip,string title,int hold=11)
         {
+            int first=frame,openAt=-1,hitAt=-1;
             Mark(title);
             OpenProbe(clip);
             yield return Drawn;
-            for(int n=0;n<1800&&(playingReplay||stage.Busy||waitingForSeal);n++)yield return Drawn;
+            for(int n=0;n<1800&&(playingReplay||stage.Busy||waitingForSeal);n++){
+                yield return Drawn;
+                // The player audit increments frame immediately after writing
+                // the JPEG and the corresponding PCM block.
+                if(!recording||stage.ImpactVoice==0)continue;
+                if(openAt<0&&stage.LandsIn<=0)openAt=frame-1;
+                if(hitAt<0&&stage.SinceContact>=0){
+                    hitAt=frame-1;
+                    Verify(openAt>=first&&openAt<hitAt,"visible reveal before contact "+title);
+                    Debug.Log("ARRIVAL "+stage.Shot.way+" "+stage.SummonedCode+
+                        " start="+first+" open="+openAt+" contact="+hitAt+" voice="+stage.ImpactVoice);
+                }
+            }
             Verify(!stage.Busy&&!waitingForSeal&&Board.rev==endStep&&stage.AtRest,"record "+title);
-            yield return Frames(Board.Over?24:11);
+            yield return Frames(Board.Over?Math.Max(24,hold):hold);
             probeName=null;
         }
         IEnumerator ImpactMovie(bool festival)
@@ -59,7 +72,8 @@ namespace MemeDuel
             }
             profile.neon=true;profile.skin=0;profile.familiar=3;
             foreach(var (way,big,title) in callings)yield return RecordProbe(Arriving(way,big,title),title);
-            foreach(var (what,mine,theirs,title) in fights)yield return RecordProbe(Fight(title,mine,theirs),title);
+            // Let the last syllable of the lost attack finish before the next cut.
+            foreach(var (what,mine,theirs,title) in fights)yield return RecordProbe(Fight(title,mine,theirs),title,what=="fight-lost"?38:11);
             yield return ShootClip(Array.FindIndex(reel.clips,k=>k.key=="direct"));
             profile.familiar=0;
             yield return RecordProbe("hit-heavy","Mướp đỡ đòn nặng");

@@ -8,8 +8,10 @@ namespace MemeDuel
 {
     internal sealed partial class DuelStage
     {
-        const float Charge=1.25f;
-        const float Reveal=2.34f;
+        SummonTiming staging;
+        internal float ArtClock=>dramatic?staging.ArtTime(Elapsed):Elapsed;
+        internal float LandingIn=>touchAt-Elapsed;
+        internal int ImpactVoice=>dramatic?staging.Voice:0;
         Transform rig;
         readonly List<Station> secondary=new List<Station>();
         readonly List<Cue> entries=new List<Cue>();
@@ -17,6 +19,7 @@ namespace MemeDuel
         public string SummonedCode=>Shot.id>=0?db.cards[Shot.id].original.code:null;
         public bool ShowsCard(int id)=>ShownId>=0 && ShownId==id;
         public IReadOnlyList<int> Materials=>gifts;
+        internal int MaterialVersion {get;private set;}
         public int ArrivalCount=>entries.Count;
         public bool PublicArrival=>entries.Count>0;
         public int LiveAttack { get; private set; }
@@ -30,7 +33,7 @@ namespace MemeDuel
         public float Elapsed {get;private set;}
         public float Duration {get;private set;}
         public bool Busy => Duration>0 && Elapsed<Duration;
-        internal float LandsIn=>(dramatic?Charge:touchAt)-Elapsed;
+        internal float LandsIn=>(dramatic?staging.Open:touchAt)-Elapsed;
         public bool PlannedSpotlight=>Busy&&dramatic;
         public bool Spotlight => PlannedSpotlight&&!contact&&!FullOverlay;
         public int Channel {get;private set;}
@@ -178,7 +181,9 @@ namespace MemeDuel
                 if(playsClip&&!dramatic)Duration=CutIn+.07f*secondary.Count;
             }
             if(dramatic){
-                Duration=Charge+Reveal;
+                staging=SummonTiming.For(Channel,c.way=="special",playsClip);
+                MaterialVersion++;
+                Duration=staging.Contact;
                 hue=StylesColor[Channel];
                 Collect(previous,c);
                 if(destination!=null)destination.face.enabled=destination.shadow.enabled=false;
@@ -261,9 +266,9 @@ namespace MemeDuel
             Counters();
             if(force>0 && Elapsed>=touchAt){Landing(Elapsed-touchAt);return;}
             if(dramatic){
-                if(heldPiles!=0&&Elapsed>=.45f)UpdateGraves();
-                if(!hit&&Elapsed>=Charge-DuelAudio.BossLead){hit=true;sound?.Cue(DuelAudio.Arrival(Shot.way,true));}
-                if(!shown&&Elapsed>=Charge+.5f){shown=true;if(Boss(Shot.id)&&metBosses.Add(Shot.id))sound?.Cue("boom");}
+                if(heldPiles!=0&&ArtClock>=.45f)UpdateGraves();
+                if(!hit&&Elapsed>=staging.Open-DuelAudio.BossLead){hit=true;sound?.Cue(DuelAudio.Arrival(Shot.way,true));}
+                if(!shown&&Elapsed>=staging.Accent){shown=true;if(Boss(Shot.id)&&metBosses.Add(Shot.id))sound?.Cue("boom");}
             }else{
                 if(!hit&&Shot.kind is "summon" or "extra"&&Elapsed>=touchAt-DuelAudio.SummonLead){hit=true;sound?.Cue(DuelAudio.Arrival(Shot.way,false));}
                 Normal(Mathf.Clamp01(Elapsed/touchAt));

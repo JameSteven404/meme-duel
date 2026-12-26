@@ -40,26 +40,23 @@ namespace MemeDuel
         static Vector2 Rot2(float angle)=>new Vector2(Cos(angle),Sin(angle));
         static void Stroke(Vector2 a,Vector2 b,Color color,float w)=>Line(a.x,a.y,b.x,b.y,color,w);
         static Rect Central(Vector2 center,float width,float height)=>R(center.x-width*.5f,center.y-height*.5f,width,height);
-        void Signal(float t,Vector2 center,float amount,bool pulse=false)
+        void Signal(float t,Vector2 center,float amount)
         {
             if(amount<=0)return;
             if(!printSignal){
                 var shader=Resources.Load<Shader>("Studio/Signal");
                 if(!shader||!shader.isSupported){
-                    if(!pulse)Box(R(0,0,1600,900),Alpha(Ink,amount));
+                    Box(R(0,0,1600,900),Alpha(Ink,amount));
                     return;
                 }
                 printSignal=new Material(shader);
             }
             int route=Mathf.Clamp(Channel,0,6);
             printSignal.SetFloat("_Clock",t);
-            printSignal.SetFloat("_Mode",route);
-            var plate=pulse?Bounds(destination):default;
-            printSignal.SetVector("_Center",new Vector4(center.x/1600,1-center.y/900,plate.width/900,plate.height/900));
-            printSignal.SetVector("_Ink",pulse?hue:summonColors[route]);
+            printSignal.SetFloat("_Mode",route==6&&Shot.way=="special"?7:route);
+            printSignal.SetVector("_Center",new Vector4(center.x/1600,1-center.y/900,0,0));
+            printSignal.SetVector("_Ink",summonColors[route]);
             printSignal.SetVector("_Accent",signalColors[route]);
-            printSignal.SetFloat("_Pulse",pulse?1:0);
-            printSignal.SetFloat("_Weight",force);
             Composite(printSignal,amount);
         }
         void Composite(Material material,float amount)
@@ -90,9 +87,8 @@ namespace MemeDuel
                 C(0x01051d,.83f*alpha*plate),r+2);
             if(aura>0){
                 float turn=Mathf.Min(1,rect.width*.007f);
-                Box(Inset(rect,-17*turn),Alpha(edge,aura*.1f*alpha),r+13);
-                Box(Inset(rect,-8*turn),Alpha(edge,aura*.29f*alpha),r+7);
-                Box(Inset(rect,-3*turn),Alpha(Color.Lerp(edge,Color.white,.73f),aura*alpha),r+2);
+                Box(Inset(rect,-4*turn),Alpha(edge,aura*.18f*alpha),r+3);
+                Box(Inset(rect,-1.75f*turn),Alpha(Color.Lerp(edge,Color.white,.45f),aura*.85f*alpha),r+1);
             }
             prints.DrawFace(rect,id,r,alpha);
             JewelBeat(id,rect,reveal,alpha);
@@ -185,7 +181,9 @@ namespace MemeDuel
                     Prism(p,j==0?52:29,color,a*(j==0?1:.21f),-theta*57);
                 }
             }else{
-                int count=route==0?2:route==2?3:route==3?8:6;
+                // Only show points that identify a material or the ritual seal.
+                if(route==6)return;
+                int count=route==0?2:route==2?Mathf.Clamp(gifts.Count,1,6):4;
                 for(int n=0;n<count;n++){
                     float angle=n*Tau/count+t*(route==2?3.92f:1.4f);
                     var dir=Rot2(angle);
@@ -223,8 +221,12 @@ namespace MemeDuel
                         p=Vector2.Lerp(p,origin,fold)+new Vector2(-19*pos,-171*pos)*swirl;
                         yaw-=pos*fold*36;break;
                     case 2:
-                        p=Vector2.Lerp(p,origin,fold)+Rot2(fold*4.68f+Tau*j/count)*swirl*224;
-                        yaw+=fold*71;break;
+                        // Overlay the materials like a stack, from the outside
+                        // in. The last gesture settles rather than spinning.
+                        float join=Ease(.42f+.022f*j,.92f+.012f*j,t);
+                        p=Vector2.Lerp(p,origin+new Vector2(12,-20)*side,join);
+                        p.y-=35*Sin(join*Mathf.PI);
+                        yaw*=1-join;break;
                     case 3:
                         p=Vector2.Lerp(p,origin,fold)+Vector2.down*swirl*(155-31*j);
                         yaw-=pos*fold*10;break;
@@ -259,35 +261,42 @@ namespace MemeDuel
                 }
             }
         }
-        void Stardust(Vector2 center,float t,float amount,float size,bool slam)
+        // Confetti is reserved for the winning screen.
+        void VictoryConfetti(Vector2 center,float t,float amount,float size)
         {
             if(t<=0||t>=1||amount<=0)return;
-            int number=slam?28:46;
-            var safe=slam?Inset(Bounds(destination),-6):default;
-            for(int j=0;j<number;j++){
-                float u=Mathf.Clamp01((t-(j%5)*.025f)*(1.04f+.049f*(j%4)));
+            for(int j=0;j<32;j++){
+                float u=Mathf.Clamp01((t-(j%4)*.025f)*(1.05f+.054f*(j%4)));
                 float a=2.399963f*j;
                 var d=Rot2(a);
-                float amp=Mathf.Sin(u*Mathf.PI);
-                float length=(.57f+Mathf.Repeat(.42421f*j,.55f))*size;
-                var target=center+new Vector2(d.x,d.y*(slam?.74f:.89f))*length*(.16f+.91f*EaseOut(u));
-                target.y+=(slam?62:104)*u*u;
-                if(slam&&safe.Contains(target))continue;
-                Color c=j%3==0?Sun:j%3==1?hue:Ivory;
-                float alpha=Mathf.Clamp01(amount*amp*2);
-                if(j%4==0){
-                    Stroke(target-d*length*.21f*(1-u),target,Alpha(c,alpha*.7f),1.3f+amp);
-                }else if(j%3==0){
-                    float breadth=(4+(j%5)*1.2f)*amount*amp;
-                    Diamond(target.x,target.y,breadth*1.4f,Alpha(c,alpha));
-                    Stroke(target-Vector2.up*breadth*2,target+Vector2.up*breadth*2,Alpha(Ivory,alpha),1.6f);
-                    Stroke(target-Vector2.right*breadth*1.5f,target+Vector2.right*breadth*1.5f,Alpha(Ivory,alpha),1.4f);
-                }else{
-                    float w=(j%5+4)*amp;
-                    var matrix=GUI.matrix;G.Rotate(j*32+u*205,target);
-                    Box(Central(target,w*1.42f,w*.91f),Alpha(c,alpha));
-                    GUI.matrix=matrix;
-                }
+                float amp=Sin(u*Mathf.PI);
+                float reach=(.57f+Mathf.Repeat(.42421f*j,.55f))*size;
+                var target=center+new Vector2(d.x,d.y*.89f)*reach*(.16f+.91f*EaseOut(u));
+                target.y+=155*u*u;
+                var col=j%3==0?Sun:j%3==1?hue:Ivory;
+                float w=(j%5+4)*amp;
+                var matrix=GUI.matrix;
+                G.Rotate(j*32+u*205,target);
+                Box(Central(target,w*1.42f,w*.91f),Alpha(col,Mathf.Clamp01(amount*amp*1.65f)));
+                GUI.matrix=matrix;
+            }
+        }
+
+        // A brief compression at the four corners of the actual print. No
+        // full-screen blit, and no particles crossing another card or LP meter.
+        void ContactInk(float age)
+        {
+            float p=Mathf.InverseLerp(0,.19f+.105f*force,age);
+            if(p>=1||force<=0)return;
+            var face=PrintBounds(destination,destination.guard);
+            float gap=3+EaseOut(p)*(5+force*10);
+            var ink=Alpha(Color.Lerp(hue,Ivory,.32f),(.31f+.47f*force)*(1-p*p));
+            float len=Mathf.Min(30,face.width*.26f)*(1-p);
+            for(int i=0;i<4;i++){
+                float x=(i&1)==0?-1:1,y=i<2?-1:1;
+                var at=face.center+new Vector2((face.width*.5f+gap)*x,(face.height*.5f+.73f*gap)*y);
+                Stroke(at,at-new Vector2(len*x,0),ink,1.2f+force*1.45f);
+                Stroke(at,at-new Vector2(0,len*y),ink,1.2f+force*1.45f);
             }
         }
         void Arrival(Station zone,float p,int order,bool big)
@@ -301,15 +310,18 @@ namespace MemeDuel
             if(big&&force>=.46f){
                 // Wind up in the last portrait, accelerate through contact. Never
                 // ease to a stop above the slot. The stage absorbs the momentum.
-                float dive=Mathf.InverseLerp(.52f,1,p);
-                f=.25f*Ease(0,.72f,p)+.75f*dive*dive*dive;
+                // Match the source gesture without re-scaling the print in
+                // two passes. A short link travels straight down its axis.
+                float liftOff=Channel switch{4=>.14f,2=>.41f,3=>.35f,0=>.24f,_=>Shot.way=="special"?.20f:.32f};
+                float dive=Mathf.InverseLerp(liftOff,1,p);
+                f=.19f*Ease(0,.65f,p)+.81f*dive*dive;
             }
             float tail=1-f;
             bool turn=Shot.kind=="turncard",flip=Shot.kind=="flip";
             var pos=target;
             if(big){
                 pos=Vector2.Lerp(origin-Vector2.up*15,target,f);
-                pos.y-=Mathf.Sin(f*Mathf.PI)*84;
+                pos.y-=Mathf.Sin(f*Mathf.PI)*(Channel==4?8:Channel==3?58:36);
             }
             float heavy=big?force:0;
             float initial=big?597:finalH;
@@ -318,7 +330,7 @@ namespace MemeDuel
             float squeeze=Mathf.Lerp(initial,finalH,f);
             float width=Mathf.Lerp(big?initial*Prints.FaceW/Prints.FaceH:finalW,finalW,f);
             float lift=Ease(0,.195f,p);
-            float scale=1+heavy*.23f*lift*(1-Ease(.77f,1,p));
+            float scale=1+heavy*(Channel==4?.03f:.088f)*lift*(1-Ease(.77f,1,p));
             if(flip)width*=Mathf.Max(.014f,Mathf.Abs(Cos(f*Mathf.PI)));
             var rotation=Mathf.DeltaAngle(0,zone.yaw);
             if(turn||flip){
@@ -332,8 +344,8 @@ namespace MemeDuel
                     if(flip)width*=Mathf.Max(.014f,Mathf.Abs(Cos(f*Mathf.PI)));
                 }
             }else rotation*=Ease(.15f,1,f);
-            if(big)rotation+=((zone.side==0?-1:1)*10*Sin(Mathf.PI*f)-tail);
-            pos.y-=heavy*57*Ease(.14f,.82f,p)*(1-Mathf.Pow(Mathf.InverseLerp(.75f,1,p),2));
+            if(big)rotation+=(zone.side==0?-1:1)*(Channel==4||Channel==2?0:6)*Sin(Mathf.PI*f)-(playsClip?tail:0);
+            pos.y-=heavy*(Channel==4?5:27)*Ease(.14f,.82f,p)*(1-Mathf.Pow(Mathf.InverseLerp(.75f,1,p),2));
             if(big){
                 // The whole card stays on the screen, also at the top of its arc.
                 float r=rotation*Mathf.Deg2Rad;
@@ -345,12 +357,11 @@ namespace MemeDuel
                 if(direction.sqrMagnitude<225)direction=Vector2.up;
                 direction.Normalize();
                 var flank=new Vector2(-direction.y,direction.x);
-                for(int i=0;i<14&&dive>0;i++){
-                    float k=(i-6.5f)/6.5f;
-                    var at=pos+flank*(k*width*.61f)-direction*(i%4*22);
-                    var end=at-direction*(dive*(180+(i*139%250)));
-                    Stroke(at,end,Alpha(hue,dive*.35f),8+i%4);
-                    Stroke(at,Vector2.Lerp(at,end,.8f),Alpha(Ivory,dive*.81f),i%3+1);
+                // Two short traces leave the trailing corners at the moment
+                // the face starts to travel. The centre and the target stay clear.
+                if(dive>0)for(int side=-1;side<=1;side+=2){
+                    var at=pos+flank*(side*width*.39f)-direction*squeeze*.40f;
+                    Stroke(at,at-direction*(dive*(34+42*force)),Alpha(hue,dive*.52f),2.4f);
                 }
             }
             var card=Central(pos,width*scale,squeeze*scale);
@@ -366,7 +377,7 @@ namespace MemeDuel
             DrawFlights();
             Drawing=false;
         }
-        float SummonOpacity=>Ease(0,.36f,Elapsed)*(1-Ease(touchAt-.672f,touchAt-.16f,Elapsed));
+        float SummonOpacity=>Ease(0,.32f,ArtClock)*(1-Ease(staging.Descent-.13f,touchAt-.10f,Elapsed));
         // Cancelling a cut-in can skip its last repaint. Clear both the
         // picture and the state that could still cover a player control.
         void ClearFlightState()
@@ -381,30 +392,28 @@ namespace MemeDuel
             if(!reduced&&!dramatic){DrawBeat();DrawSpent();Fragments();DrawLifeFeedback();}
             if(contact){
                 if(destination==null)return;
-                var point=Bounds(destination).center;
-                Signal(SinceContact,point,1,true);
-                Stardust(point,SinceContact/.54f,force,121+force*185,true);
+                ContactInk(SinceContact);
                 if(!destination.concealed)JewelBeat(destination.id,PrintBounds(destination,destination.guard),SinceContact/.47f,1);
                 return;
             }
             float t=Elapsed;
-            float exit=touchAt-.542f;
+            float exit=staging.Descent;
             if(dramatic){
+                float show=ArtClock;
                 var alpha=SummonOpacity;
-                Signal(t,origin,alpha);
-                Traces(t,alpha);
-                PresentMaterials(t,alpha);
-                Stardust(origin,(t-1.13f)/1.07f,1,728,false);
+                Signal(show,origin,alpha);
+                Traces(show,alpha);
+                PresentMaterials(show,alpha);
                 if(playsClip){if(t>=BigOpen&&t<exit)DrawBigClip(t,exit);}
-                else if(t>=1.06f && t<exit){
-                    float enter=EaseOut((t-1.06f)/.35f);
-                    float beat=Sin(Mathf.PI*Ease(1.16f,1.58f,t));
-                    float breathe=6*Sin(3.3f*t-4.5f);
-                    var here=Vector2.Lerp(origin+Vector2.up*21,origin,enter);
-                    here.y+=breathe*(1-Ease(exit-.4f,exit,t))-15*enter;
-                    float h=enter*(602+beat*31+Sin((t-1.4f)*2.7f)*5);
-                    float angle=-(1-enter)*47+1.1f*Sin((t-1.3f)*3);
-                    FlatPrint(Shot.id,FaceRect(here,h),angle,1,hue,.79f+.19f*Cos(6*t),Mathf.InverseLerp(1.14f,1.69f,t));
+                else if(show>=1.06f&&t<exit){
+                    // The picture is a still. After the initial turn, keep the
+                    // whole face stationary and large enough to read.
+                    float enter=EaseOut((show-1.06f)/.27f);
+                    float settle=Sin(Mathf.PI*Ease(1.17f,1.49f,show));
+                    var here=origin+Vector2.up*(21-36*enter);
+                    float h=enter*(597+settle*(Channel==4?5:14));
+                    float angle=Channel==2||Channel==4?0:-(1-enter)*(Channel==0?24:10);
+                    FlatPrint(Shot.id,FaceRect(here,h),angle,1,hue,.44f+.38f*settle,Mathf.InverseLerp(1.14f,1.69f,show));
                     ShownId=Shot.id;
                 }
             }

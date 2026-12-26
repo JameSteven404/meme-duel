@@ -158,15 +158,15 @@ namespace MemeDuel
                 if(open)here+=strikeSide*.02f*Sin(age*210);
                 nose=-20*(1-back)+(alone?30:12)*Sin(back*Mathf.PI);size=1.09f-.09f*back;turn*=1-back;
                 speed=1-Ease(0,.10f,after);
-                float ring=(.9f+4.4f*EaseOut(after/.42f))*(.75f+.4f*blow);
+                float ring=(.8f+2.35f*EaseOut(after/.30f))*(.68f+.4f*blow);
                 Panel(land,dst+Vector3.up*.05f,Quaternion.identity,ring,ring);
-                Tint(land,Alpha(hue,.9f*(1-Ease(.06f,.44f,after))));
-                float light=(1.7f+2.3f*blow)*(1+.25f*EaseOut(after/.2f));
+                Tint(land,Alpha(hue,.64f*(1-Ease(.035f,.26f,after))));
+                float light=(1.2f+1.65f*blow)*(1+.14f*EaseOut(after/.15f));
                 Panel(flash,Vector3.Lerp(hit,dst,.45f)+Vector3.up*.2f,Quaternion.identity,light,light);
                 Tint(flash,Alpha(Color.Lerp(Ivory,hue,Ease(0,.16f,after)),1-Ease(.0f,.20f,after)));
                 Shock(open?0:after+.033f,blow*Shake,strikeUnit);
                 Widen(StrikeAge,blow,.95f*AfterHit);
-                Spark(dst,Mathf.Clamp01(after/.52f),hue,32);
+                Spark(dst,Mathf.Clamp01(after/.37f),hue,9);
             }
             var pose=Quaternion.AngleAxis(nose,strikeSide)*Quaternion.Euler(0,turn,0)*home;
             if(age<0||!Leaves(attacker)||after<0){
@@ -267,8 +267,7 @@ namespace MemeDuel
         }
         void Shards(Vector2 center,float p,Color col)
         {
-            Stardust(center,p,.84f,143,false);
-            for(int i=0;i<11;i++){
+            for(int i=0;i<7;i++){
                 float t=Mathf.Clamp01((p-(i%5)*.028f)*1.18f);
                 if(t>=.995f)continue;
                 float d=EaseOut(t);
@@ -280,6 +279,22 @@ namespace MemeDuel
                 Stroke(loc,loc+n*s*.56f,Alpha(i%2==0?col:Ivory,1-t),s*.15f);
             }
         }
+        // A single line and a travelling arrow describe who hits whom.
+        // The neutral dark edge keeps both teams legible over light cards.
+        static void StrikePath(Vector2 start,Vector2 end,Color ink,float visibility)
+        {
+            if(visibility<=.01f||(end-start).sqrMagnitude<324)return;
+            var u=(end-start).normalized;
+            var n=new Vector2(-u.y,u.x);
+            var rim=Alpha(C(0x060b18),visibility*.88f);
+            var key=Alpha(Color.Lerp(ink,Ivory,.25f),visibility);
+            Stroke(start,end,rim,8);
+            Stroke(start,end,key,4);
+            for(int i=-1;i<=1;i+=2){
+                var far=end-u*19+n*(11*i);
+                Stroke(far,end,rim,10);Stroke(far,end,key,5);
+            }
+        }
         void DrawStrike()
         {
             var a=ToUI(arena.TransformPoint(src));
@@ -287,7 +302,7 @@ namespace MemeDuel
             float k=ActionTime/FightAt;
             var u=(b-a).normalized;
             float weight=Ease(0,.30f,k)*(1-Ease(.62f,.80f,k));
-            if(weight>0)DuelClient.Ribbon(a+u*52,Vector2.Lerp(a+u*92,b-u*52,Ease(0,.46f,k)),DuelClient.Charge(Shot.side),k*94,weight);
+            if(weight>0)StrikePath(a+u*52,Vector2.Lerp(a+u*92,b-u*52,Ease(0,.46f,k)),DuelClient.Charge(Shot.side),weight);
             float after=StrikeAge*FightPace-Freeze;
             if(StrikeAge<0)return;
             // Printed at full size while everything stands still, then it flies off along the blow.
@@ -295,17 +310,22 @@ namespace MemeDuel
             if(f<=.002f)return;
             var c=Color.Lerp(hue,Sun,.4f);
             var spot=b-u*30;
-            float radius=(150+130*blow)*(1+.55f*EaseOut(t));
-            for(int j=0;j<30;j++){
-                var v=Rot2(j*2.399963f+.4f);
-                float along=Vector2.Dot(v,u),r=radius*(.52f+.13f*(j%4))*(1+.75f*Mathf.Max(0,along));
-                var core=spot+v*r*(.20f+.72f*t);
-                Stroke(core,spot+v*r,Alpha(c,.55f*f),j%3==0?13:6);
-                Stroke(core,spot+v*r,Alpha(Ivory,f),j%3==0?5:2);
-            }
-            if(after<0)for(int j=0;j<4;j++){
-                var v=Rot2(j*Mathf.PI*.5f+.6f)*(radius*(j%2==0?.95f:.5f));
-                Stroke(spot-v,spot+v,Alpha(Color.white,.95f),7);
+            // A yielding defender carries the motion through. A stopped
+            // attack sends the marks back towards its origin. Leave the
+            // centre clear for both cards and do not imply a second hit.
+            var axis=Falls(defender)?u:-u;
+            var normal=new Vector2(-axis.y,axis.x);
+            float reach=(66+67*blow)*(.8f+.32f*EaseOut(t));
+            for(int side=-1;side<=1;side+=2){
+                for(int j=0;j<3;j++){
+                    float spread=(.39f+j*.47f)*side;
+                    var dir=(axis+normal*spread).normalized;
+                    float len=reach*(j==1?1:.72f);
+                    var head=spot+dir*len;
+                    var foot=spot+dir*Mathf.Lerp(24,len,.22f+.71f*t);
+                    Stroke(foot,head,Alpha(c,.66f*f),j==1?7:4);
+                    Stroke(foot,head,Alpha(Ivory,f),j==1?3:1.6f);
+                }
             }
         }
     }

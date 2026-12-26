@@ -273,16 +273,25 @@ namespace MemeDuel
                 OpenProbe(Arriving(way,big,title));
                 var own=Array.Find(voices,v=>v.way==way);
                 string want=big?own.big:own.small;
-                float lands=-1;string caption=null;
+                float lands=-1,chord=100;int slams=0,shape=0;string caption=null;
                 for(int k=0;k<1800&&(playingReplay||stage.Busy||k==0);k++){
                     int before=heard.Count;
                     yield return Drawn;
-                    for(int h=before;h<heard.Count;h++)if(heard[h]==want){lands=stage.LandsIn;caption=big?SummonTitle:null;}
+                    for(int h=before;h<heard.Count;h++){
+                        if(heard[h]==want){lands=stage.LandsIn;caption=big?SummonTitle:null;}
+                        if(heard[h]=="slam"){
+                            slams++;shape=stage.ImpactVoice;chord=stage.LandingIn;
+                        }
+                    }
                 }
                 var called=heard.FindAll(c=>Array.Exists(voices,v=>v.big==c||v.small==c));
                 Debug.Log("SOUND "+way+(big?" big":"")+" • "+string.Join(" ",heard)+" • lands in "+lands);
                 Verify(called.Count==1&&called[0]==want,"one voice for "+title+": "+string.Join(" ",called));
                 Verify(way=="flip"||lands>(big?.90f:.16f)&&lands<(big?.98f:.24f),want+" is late or early "+lands);
+                if(big){
+                    Verify(slams==1&&shape>0&&Mathf.Abs(chord)<.035f,"visible landing and voice on the same frame "+title);
+                    Debug.Log("SOUND landing "+way+" • voice "+shape+" • residual "+chord);
+                }
                 Verify((caption=="Triệu hồi đặc biệt")==(big&&way=="special"),"title of "+title+": "+caption);
             }
             heard.Clear();
