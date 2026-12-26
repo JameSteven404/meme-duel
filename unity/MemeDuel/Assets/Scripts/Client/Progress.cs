@@ -377,9 +377,17 @@ namespace MemeDuel
             // Respect the saved lists even if the player has since changed a preset
             // or deleted a local deck from the collection. A rematch gets a fresh draw.
             var last=match.tape;
-            int turn=shuffle?opener:last.first;
+            // A coin toss only chooses the starter in free duels. A previous
+            // free game must not leak its starter into a chapter retry.
+            int turn=shuffle&&match.episode<0?opener:last.first;
+            ulong seed=last.seed;
+            if(shuffle){
+                long ticks=DateTime.UtcNow.Ticks;
+                seed=unchecked((uint)(ticks^(ticks>>32)));
+                if(seed==last.seed)seed^=1UL;
+            }
             var initial=new Tape{version=last.version,first=turn,decks=last.decks,
-                seed=shuffle?(uint)(DateTime.UtcNow.Ticks^(DateTime.UtcNow.Ticks>>32)):last.seed,
+                seed=seed,
                 data=last.data,decoy=last.decoy,picks=Array.Empty<int>()};
             try{
                 var first=Engine.Resume(initial);

@@ -144,7 +144,9 @@ namespace MemeDuel
         }
         void EndTalk()
         {
-            if(part==2)RestartMatch(false);
+            // A loss offers another deal. Pause and the original chapter entry
+            // still let the player practise the exact same opening.
+            if(part==2)RestartMatch(true);
             else if(part==0)StartGame(episode,false,lineChoice,acceptedChapter);
             else{chaptersPick=Math.Min(episode+1,7);Change(Place.Chapters);}
         }
