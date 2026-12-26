@@ -284,6 +284,7 @@ namespace MemeDuel
             if(take=="match")yield return FullMatchMovie();
             else if(take=="menus")yield return MenuTour();
             else if(take=="feedback")yield return FeedbackTour();
+            else if(take=="themes")yield return ThemeTour();
             else if(take=="album")yield return AlbumMovie();
             else if(take=="academy")yield return AcademyMovie();
             else if(take=="chain")yield return ChainTest();

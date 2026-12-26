@@ -42,6 +42,8 @@ namespace MemeDuel
             data.shake=Mathf.Clamp(data.shake,0,2);
             data.skin=StoneArt.Safe(data.skin);data.stand=StoneArt.Safe(data.stand);data.ring=StoneArt.Safe(data.ring);data.print=DuelStage.SafePrint(data.print);
             if(data.neon)data.skin=DuelStage.SafePrint(data.skin);
+            data.sleeve=StoneArt.Safe(data.sleeve);data.homeArt=StoneArt.Safe(data.homeArt);
+            data.gate=Mathf.Clamp(data.gate,0,StoneArt.Count);
         }
 
         bool LiveDisplay=>!isAudit&&!Application.isEditor&&!Application.isBatchMode;

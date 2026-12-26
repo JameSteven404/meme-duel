@@ -43,24 +43,24 @@ namespace MemeDuel
         const float PitShade=.87f,StandShade=.79f;
         static readonly string[] files={"meme","sandstone","slate","jade","cement"};
         static readonly string folder=Path.Combine(Application.streamingAssetsPath,"Field");
-        static readonly Dictionary<(int skin,int ring,int stand,int seat),Task<Sheet>> jobs=new Dictionary<(int,int,int,int),Task<Sheet>>();
+        static readonly Dictionary<(int skin,int ring,int stand,int seat,int gate),Task<Sheet>> jobs=new Dictionary<(int,int,int,int,int),Task<Sheet>>();
 
         // Safe to call again for a half that is already on its way.
-        public static void Prepare(int skin,int ring,int stand,int seat)
+        public static void Prepare(int skin,int ring,int stand,int seat,int gate)
         {
-            var key=(skin,ring,stand,seat);
-            if(!jobs.ContainsKey(key))jobs[key]=Task.Run(()=>Lay(skin,ring,stand,seat));
+            var key=(skin,ring,stand,seat,gate);
+            if(!jobs.ContainsKey(key))jobs[key]=Task.Run(()=>Lay(skin,ring,stand,seat,gate));
         }
-        public static bool Ready(int skin,int ring,int stand,int seat)=>jobs.TryGetValue((skin,ring,stand,seat),out var job)&&job.IsCompleted;
+        public static bool Ready(int skin,int ring,int stand,int seat,int gate)=>jobs.TryGetValue((skin,ring,stand,seat,gate),out var job)&&job.IsCompleted;
         // A choice that was skipped before it could be shown would stay in memory, 20 MB each.
-        public static void Forget(int skin,int ring,int stand,int seat)=>jobs.Remove((skin,ring,stand,seat));
+        public static void Forget(int skin,int ring,int stand,int seat,int gate)=>jobs.Remove((skin,ring,stand,seat,gate));
         // How often a table on show made the game wait for its next picture.
         public static int Stops;
         // Waits for the picture if it is not ready yet, about a quarter of a second.
-        public static Half Take(int skin,int ring,int stand,int seat)
+        public static Half Take(int skin,int ring,int stand,int seat,int gate)
         {
-            Prepare(skin,ring,stand,seat);
-            var key=(skin,ring,stand,seat);
+            Prepare(skin,ring,stand,seat,gate);
+            var key=(skin,ring,stand,seat,gate);
             var sheet=jobs[key].GetAwaiter().GetResult();
             jobs.Remove(key);
             var half=Upload(sheet,"Stone "+Name(skin)+" "+seat);
@@ -100,7 +100,7 @@ namespace MemeDuel
                 return px;
             }finally{md_pixels_release(pixels,x,y);}
         }
-        static Sheet Lay(int skin,int ring,int stand,int seat)
+        static Sheet Lay(int skin,int ring,int stand,int seat,int gate)
         {
             string side=seat==0?"near":"far";
             var sheet=new Sheet();
@@ -119,6 +119,7 @@ namespace MemeDuel
             // The far half is the top of the picture.
             int top=seat==0?high-sheet.h:0;
             var rim=new Slip("ring"+ring+"-"+side);
+            if(gate!=ring)rim.UseGate(new Slip("ring"+gate+"-"+side),seat);
             var tone=skin==0?tones[0]/PitShade:tones[skin];
             Slip[] states=null;
             var hole=new RectInt();
@@ -163,6 +164,22 @@ namespace MemeDuel
                 using(var all=new MemoryStream()){unpack.CopyTo(all);raw=all.ToArray();}
                 int Int(int n)=>BitConverter.ToInt32(raw,n*4);
                 x=Int(0);y=Int(1);w=Int(2);h=Int(3);i0=Int(4);j0=Int(5);gx=Int(6);gy=Int(7);
+            }
+            // Both openings share one atlas tile. Replace the banished part
+            // up to the grout line in both layers. The opposite side is rotated.
+            // These dimensions are local to the mesh baker, not screen pixels.
+            public void UseGate(Slip tile,int seat)
+            {
+                if((x,y,w,h,i0,j0,gx,gy)!=(tile.x,tile.y,tile.w,tile.h,tile.i0,tile.j0,tile.gx,tile.gy))
+                    throw new InvalidDataException("Hai khung mộ và khu loại không cùng kích thước.");
+                void Transfer(int at,int stride,int rows)
+                {
+                    int edge=Mathf.RoundToInt(rows*(seat==0?.474f:.563f));
+                    int from=at+(seat==0?0:edge*stride);
+                    Buffer.BlockCopy(tile.raw,from,raw,from,(seat==0?edge:rows-edge)*stride);
+                }
+                Transfer(32,gx*12,gy);
+                Transfer(32+gx*gy*12,w*4,h);
             }
             // The height is 99 where the piece has nothing.
             Vector3 Point(int i,int j){int at=32+(j*gx+i)*12;return new Vector3(BitConverter.ToSingle(raw,at),BitConverter.ToSingle(raw,at+4),BitConverter.ToSingle(raw,at+8));}

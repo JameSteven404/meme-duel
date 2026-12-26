@@ -194,6 +194,75 @@ internal static class CollectionTest
         File.WriteAllText(SourcePath,"{bad");File.WriteAllText(SourcePath+".bak","{bad backup");
         CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("fail-closed"),"both copies damaged"),"no reset on corrupt save");
     }
+    static void Themes(AlbumRules rules,string root)
+    {
+        Reset("outfits");
+        string data=File.ReadAllText(Path.Combine(root,"unity/MemeDuel/Assets/Resources/ThemeSets.json"));
+        bool Known(string key)=>rules.Policy.prizes.Any(p=>p.deck==key);
+        ThemeSets Load()=>JsonUtility.FromJson<ThemeSets>(data);
+        void Invalid(Action<ThemeSet[]> change,string label)
+        {
+            var set=Load();change(set.sets);
+            Throws<InvalidDataException>(()=>set.Validate(Known,5,4),label);
+        }
+        Invalid(a=>a[0].price[2]=1,"paid default");
+        Invalid(a=>a[1].chapter[0]=1,"two prices");
+        Invalid(a=>a[1].price[1]=0,"no way to earn");
+        Invalid(a=>a[2].chapter[2]=5,"impossible chapter");
+        Invalid(a=>a[1].price[1]=int.MaxValue,"overflow");
+        Invalid(a=>a[2].code=a[1].code,"duplicate style");
+        Invalid(a=>a[1].deck="unknown","no matching deck");
+        Invalid(a=>a[1].style=0,"wrong visual index");
+        Invalid(a=>a[1].price=new int[6],"missing item");
+        var catalog=Load();catalog.Validate(Known,5,4);
+        var bank=new AlbumBank(rules,new First());
+        var plain=new int[7];
+        var empty=bank.Read();
+        var off=catalog.Quote(0,ThemeSets.All,empty,0,plain);
+        Check(off.Cost==0&&!off.CanUse(0)&&off.requires==0,"free default is already worn");
+        var locked=catalog.Quote(2,ThemeSets.All,empty,0,plain);
+        Check(locked.requires==1&&!locked.CanUse(int.MaxValue),"achievement cannot be bought");
+        Check(catalog.Quote(2,ThemeSets.All,empty,1,plain).requires==2,"second milestone still locked");
+        Check(catalog.Quote(2,ThemeSets.All,empty,3,plain).requires==0,"both chapter bits");
+        for(int style=1;style<catalog.sets.Length;style++){
+            var s=catalog.sets[style];
+            var full=catalog.Quote(style,ThemeSets.All,empty,-1,plain);
+            Check(full.Cost==s.price.Sum()&&full.after.All(i=>i==style),"sum of all parts");
+            Check(!full.CanUse(full.Cost-1)&&full.CanUse(full.Cost),"affordability boundary");
+            for(int piece=0;piece<7;piece++){
+                var q=catalog.Quote(style,piece,empty,0,plain);
+                Check(q.requires==s.chapter[piece]&&q.Cost==s.price[piece],"individual quote");
+                Check(q.after[piece]==style&&q.changes==1&&q.after.Count(i=>i==0)==6,"only named piece changes");
+                Check(catalog.Has(style,piece,empty,-1)==(s.chapter[piece]>0),"achievement and currency");
+            }
+        }
+        Check(plain.All(i=>i==0)&&empty.goods.Count==0&&bank.Read().revision==0,"preview is read only");
+        int price=catalog.sets[1].price.Sum();
+        for(int i=0;bank.Read().balance<price&&i<12;i++)bank.Win("fixture/"+i);
+        var old=bank.Read();
+        var single=catalog.Quote(1,1,old,0,plain);
+        var stale=catalog.Quote(1,ThemeSets.All,old,0,plain);
+        Check(bank.Unlock(single.prices,single.revision),"buy sleeve");
+        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Unlock(stale.prices,stale.revision),"stale quote"),"concurrent purchase untouched");
+        var rest=catalog.Quote(1,ThemeSets.All,bank.Read(),0,single.after);
+        Check(rest.Cost==price-single.Cost&&rest.prices.Count==6,"deduct sleeve");
+        Check(bank.Unlock(rest.prices,rest.revision),"remaining six items");
+        var now=bank.Read();
+        Check(now.balance==old.balance-price&&now.goods.Count==7,"no double spending");
+        var free=catalog.Quote(1,ThemeSets.All,now,0,plain);
+        Check(free.Cost==0&&free.CanUse(0),"reuse for another deck");
+        var mixed=catalog.Quote(0,(int)ThemePart.Banish,now,0,free.after);
+        Check(mixed.after[4]==1&&mixed.after[5]==0,"independent grave and banished");
+        var looks=new DeckLooks();
+        looks.Save("set/a",rest.after);looks.Save("set/b",mixed.after);
+        var saved=JsonUtility.FromJson<DeckLooks>(JsonUtility.ToJson(looks));
+        Check(saved.Valid(catalog.sets.Length)&&saved.For("set/b")[5]==0&&saved.For("set/a")[5]==1&&saved.For("other")==null,"separate profiles");
+        saved.Save("set/a",plain);plain[1]=3;
+        Check(saved.records.Count==2&&saved.For("set/a")[1]==0,"replace by value");
+        saved.records[0].parts[4]=5;
+        Check(!saved.Valid(catalog.sets.Length),"reject bad index");
+    }
+
     static void Main(string[] args)
     {
         string root=args[0];local=args[1];
@@ -221,6 +290,7 @@ internal static class CollectionTest
         }
         Policy(rules,json,mapped);
         Ledger(rules);
+        Themes(rules,root);
         Reset("race");
         var bank=new AlbumBank(rules,new First());
         var b=new AlbumBank(rules,new First());

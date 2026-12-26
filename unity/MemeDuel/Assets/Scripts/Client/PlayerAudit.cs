@@ -98,6 +98,7 @@ namespace MemeDuel
             if(scenario=="movie"){yield return Movie();yield break;}
             if(scenario=="menus"){yield return MenuTour();yield break;}
             if(scenario=="feedback"){yield return FeedbackTour();yield break;}
+            if(scenario=="themes"){yield return ThemeTour();yield break;}
             if(scenario=="fight"){yield return FightTest();yield break;}
             if(scenario=="impact"||scenario=="festival"){yield return ImpactTest();yield break;}
             if(scenario=="click"){yield return ClickTest();yield break;}

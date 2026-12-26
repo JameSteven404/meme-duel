@@ -270,7 +270,7 @@ namespace MemeDuel
         // changed that face. Both versions share the same eviction budget.
         // -1 is the common back. The second range holds bundled originals.
         internal int PrintSlots=>library.cards.Length*2+1;
-        public Texture2D Get(int id)=>ReadPrint(id,false);
+        public Texture2D Get(int id)=>id<0&&sleeve>0?Sleeve(sleeve):ReadPrint(id,false);
         public Texture2D Reference(int id)=>ReadPrint(id,Customized(id));
         Texture2D ReadPrint(int id,bool reference)
         {

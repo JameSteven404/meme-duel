@@ -147,8 +147,16 @@ namespace MemeDuel
             yield return Press("Thử Yuzu");
             yield return Observe("yuzu",69);
             yield return Press("CHỌN YUZU");
-            Verify(profile.familiar==2,"companion chosen");
-            yield return Observe("chosen",58);
+            if(DuelStage.AllDecor||Won(0)){
+                Verify(profile.familiar==2,"companion chosen");
+                yield return Observe("chosen",58);
+            }else{
+                Verify(page==Place.Themes&&themePick==2&&profile.familiar!=2,"show chapter without equipping a locked cat");
+                Mark("Bộ chủ đề · Quà khi thắng chương đầu");
+                yield return Observe("locked",83);
+                yield return HitPoint(Control("Trước",0),"Trước");
+                Verify(page==Place.Mascots&&stage.studioIndex==2,"return from theme preview");
+            }
             yield return HitPoint(Control("Trước",0),"Trước");
             // Never show a host address, invite, clipboard or real room in a recording.
             roomHost=false;

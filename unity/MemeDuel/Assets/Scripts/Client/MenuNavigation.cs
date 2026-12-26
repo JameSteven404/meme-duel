@@ -73,10 +73,10 @@ namespace MemeDuel
                 default:GoRooms();break;
             }
         }
-        int DockCount=>DuelStage.AllDecor?8:7;
-        int DockIndex(int n)=>DuelStage.AllDecor||n<2?n:n+1;
+        int DockCount=>8;
+        int DockIndex(int n)=>n;
         string DockLabel(int item)=>item switch {
-            0=>"Kho bài",1=>"Linh thú",2=>"Trang trí sân",3=>"Xem triệu hồi",4=>"Ván đã chơi",
+            0=>"Kho bài",1=>"Linh thú",2=>DuelStage.AllDecor?"Trang trí sân":"Bộ chủ đề",3=>"Xem triệu hồi",4=>"Ván đã chơi",
             5=>"Danh sách tập",6=>freePending?"Chọn trận mới":OpenVerified?StockLabel:FullArtLabel,_=>"Tra cứu luật"
         };
         void OpenDock(int item)
@@ -84,7 +84,10 @@ namespace MemeDuel
             switch(item){
                 case 0:OpenLibrary(false);break;
                 case 1:wardrobeFromSetup=false;Change(Place.Mascots);break;
-                case 2:stage.studioIndex=profile.familiar;TryField();break;
+                case 2:
+                    if(DuelStage.AllDecor){stage.studioIndex=profile.familiar;TryField();}
+                    else OpenThemes();
+                    break;
                 case 3:clipPage=0;Change(Place.Archive);break;
                 case 4:clipPage=RecordingShelf;Change(Place.Archive);RefreshRecordings();break;
                 case 5:chaptersPick=storyPending?SavedChapter:profile.unlocked;Change(Place.Chapters);break;
@@ -136,8 +139,9 @@ namespace MemeDuel
         {
             PrepareLabels();
             if(menuFocus>=0&&(G.Mouse-focusMouse).sqrMagnitude>16&&!G.Block)menuFocus=-1;
-            bool lantern=Printed&&profile.skin==1;
-            Picture(R(0,0,1600,900),Tile(lantern?"menu":"global-menu"));
+            int poster=Printed&&profile.skin==1?1:StoneArt.Shown(profile.homeArt);
+            bool lantern=poster==1;
+            ThemeBackdrop(R(0,0,1600,900),poster);
             if(lantern)Box(R(0,0,626,900),C(0x07132b,.56f));
             const float x=Edge,w=504;
             int head=4+DockCount;

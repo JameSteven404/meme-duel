@@ -33,6 +33,9 @@ namespace MemeDuel
         // in skin names a stone table or a printed field, whichever is in use. The one in print
         // is the printed field that was used before the stone.
         public bool neon;
+        // gate is one-based. Older saves link the banished rim to the grave.
+        public int sleeve,homeArt,gate;
+        public string deckLooks;
         // True keeps every card on its print. Absent in a profile saved before the clips existed.
         public bool stillCards;
         // True plays against the bot without a clock.
@@ -52,7 +55,7 @@ namespace MemeDuel
         // Seconds left for each player. Missing in a file saved before duels had a clock.
         public float[] clock;
     }
-    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field, Toss }
+    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field, Toss, Themes }
     internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status, Journey, ConfirmChapter }
     [DefaultExecutionOrder(-500)]
     internal sealed partial class DuelClient:MonoBehaviour
@@ -167,6 +170,8 @@ namespace MemeDuel
         {
             if(page==Place.Arena||page==Place.Mascots)UseField(!Printed);
             ApplyAudioSettings();
+            prints.sleeve=StoneArt.Shown(profile.sleeve);
+            stage.personalGate=profile.gate>0?StoneArt.Shown(profile.gate-1):-1;
             bool inMatch=page==Place.Arena&&match!=null;
             companions[0]=inMatch?DuelFamiliar.Safe(match.mine):profile.familiar;
             companions[1]=inMatch?DuelFamiliar.Safe(match.rival):RivalPet(profile.familiar);
@@ -288,7 +293,7 @@ namespace MemeDuel
             prints?.Trim();
             // Both docks have reserved space in the HUD, even while choosing a response.
         }
-        void OnDestroy(){Application.wantsToQuit-=ReadyToQuit;FinishMoveSave();StopRoom();CloseClipRoom();framer?.Dispose();stage?.DisposeView();G.Touch=null;G.Point=null;G.Inspected=null;StudioModel.Clear();}
+        void OnDestroy(){prints?.ReleaseSleeves();Application.wantsToQuit-=ReadyToQuit;FinishMoveSave();StopRoom();CloseClipRoom();framer?.Dispose();stage?.DisposeView();G.Touch=null;G.Point=null;G.Inspected=null;StudioModel.Clear();}
         void CheckKeys()
         {
             if(isAudit)return;
@@ -300,6 +305,7 @@ namespace MemeDuel
             if(CarryKeys())return;
             if(Input.GetKeyDown(KeyCode.Escape)){Back();return;}
             if(page==Place.Field){FieldKeys();return;}
+            if(page==Place.Themes){if(overlay==Overlay.None)ThemeKeys();return;}
             if(Input.GetKeyDown(KeyCode.F1)){
                 if(overlay==Overlay.Help)ClosePopup();
                 else if((overlay==Overlay.Pause||overlay==Overlay.None)&&!RoomInterrupted&&
@@ -355,6 +361,7 @@ namespace MemeDuel
         {
             if(overlay!=Overlay.None){ClosePopup();return;}
             if(page==Place.Home)Pop(Overlay.ConfirmQuit);
+            else if(page==Place.Themes)LeaveThemes();
             else if(page==Place.Academy)StudyBack();
             else if(page==Place.Rooms&&(editInvite||showCode))ConcealRoomCodes();
             else if(page==Place.Rooms&&RoomLocked)Pop(Overlay.LeaveRoom);
@@ -424,6 +431,7 @@ namespace MemeDuel
                     case Place.Rooms:RoomLobby();break;
                     case Place.Mascots:Wardrobe();break;
                     case Place.Field:FieldPicker();break;
+                    case Place.Themes:ThemeRoom();break;
                     case Place.Chapters:Chapters();break;
                     case Place.Lines:Talk();break;
                     case Place.Archive:Archive();break;

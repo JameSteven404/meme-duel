@@ -96,7 +96,13 @@ namespace MemeDuel
             yield return Press("Linh thú");
             yield return Press("Thử Yuzu");
             yield return Press("CHỌN YUZU");
-            Verify(profile.familiar==2,"use companion");
+            int equipped=profile.familiar;
+            if(DuelStage.AllDecor||Won(0))Verify(equipped==2,"use companion");
+            else{
+                Verify(page==Place.Themes&&equipped!=2&&pendingOutfit==null,"locked companion remains a preview");
+                Back();yield return Drawn;
+                Verify(page==Place.Mascots,"back to the companion room");
+            }
             yield return Press("Đấu tự do");
             Verify(curatedMatch,"wardrobe keeps the new player default");
             yield return Press(StockLabel);
@@ -174,7 +180,7 @@ namespace MemeDuel
             Snap("archive-end");
             yield return Press("Khoảnh khắc khác");
             yield return Press("Trước");
-            Verify(page==Place.Home&&!freePending&&profile.familiar==2,"completed slot");
+            Verify(page==Place.Home&&!freePending&&profile.familiar==equipped,"completed slot");
             yield return Press("Danh sách tập");
             yield return Press("VÀO TẬP 1");
             for(int k=0;k<20&&!deciding;k++)yield return Press("Tiếp lời");

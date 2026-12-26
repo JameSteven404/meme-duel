@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "note": "Giá tạm bằng Cá khô và mốc chương theo thứ tự sân, bọc, linh thú, bệ, mộ, vùng loại, ảnh sảnh. Các mã giữ nguyên khi đổi tên bộ bài.",
+  "sets": [
+    {
+      "code": "hem",
+      "title": "Hẻm mèo",
+      "deck": "verified-meo",
+      "style": 0,
+      "price": [0, 0, 0, 0, 0, 0, 0],
+      "chapter": [0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "code": "chai",
+      "title": "Mái phố",
+      "deck": "verified-ai-hoi",
+      "style": 1,
+      "price": [30, 10, 20, 10, 10, 10, 10],
+      "chapter": [0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "code": "den",
+      "title": "Phố đêm",
+      "deck": "verified-dau-do",
+      "style": 2,
+      "price": [35, 15, 0, 15, 15, 10, 0],
+      "chapter": [0, 0, 1, 0, 0, 0, 2]
+    },
+    {
+      "code": "ngoc",
+      "title": "Vũ điệu ngọc",
+      "deck": "verified-phong-an",
+      "style": 3,
+      "price": [40, 15, 0, 10, 15, 15, 0],
+      "chapter": [0, 0, 3, 0, 0, 0, 4]
+    }
+  ]
+}
