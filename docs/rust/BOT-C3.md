@@ -79,6 +79,27 @@ Khi máy còn lượt và chưa có sự kiện mới, [BotMove](../../unity/Mem
 
 Có nguy cơ khựng với lần chạy thứ hai. Sau lượt này đã thêm số giây CPU và thời gian thực của cả 39 ván vào báo cáo. Hai lượt sau lần lượt dùng 10,64 trên 10,93 giây và 11,84 trên 12,45 giây. Chưa xác định được nguyên nhân của đỉnh ở lượt thứ hai. Cần đo riêng `JsonUtility` và thời gian dựng hình trong Player.
 
+## Đo khung hình khi Cao thủ đi trong Player
+
+Dùng bản chơi đã dựng lại với DLL mới và nhãn chưa tồn tại. Mỗi lần chạy có hồ sơ riêng trong `arena/out/qa/<nhãn>/profile`.
+
+```powershell
+./scripts/arena/check-player.ps1 -Scenario botframes -Label c3-botframes-01 -Timeout 420
+./scripts/arena/check-player.ps1 -Scenario botframes -Label c3-botframes-02 -Rounds 2 -Timeout 840
+```
+
+[Kịch bản](../../unity/MemeDuel/Assets/Scripts/Client/BotFrameAudit.cs) cho máy mức 2 cầm `mixi` đi trước, đối thủ cầm `ca-khia`, hạt 161017. Phía người chơi theo gợi ý khi tới lúc chọn. Đáp trả tự động vẫn qua `Advance`. Khác với bài kiểm nút `click` và bài chạy nhanh `long`, phép đo giữ đồng hồ, chia bài, hoạt ảnh, khoảng nghỉ và lưu mỗi nước. Không chụp ảnh hoặc ép nhịp khung. Từ 1 đến 6 ván lặp lại cùng hạt, kiểm băng đã lưu, đối chiếu bàn cuối khi phát lại và so từng băng giữa các lần. Muốn thử lại lúc bộ nhớ đệm còn trống, chạy lệnh mới với nhãn khác.
+
+[Bộ đo](../../unity/MemeDuel/Assets/Scripts/Client/BotFrameRecorder.cs) giữ số trong bộ nhớ. Sau các ván mới xuất ba tệp CSV trong thư mục nhãn, không ghi tên hoặc nội dung lá vào bảng.
+
+| Tệp | Cách đọc |
+| --- | --- |
+| `bot-summary.csv` | Số mẫu, p50, p95, p99 và đỉnh tính bằng ms, chọn phần tử ở hạng làm tròn lên. Hai cột cuối đếm mẫu dài hơn 1/60 và 1/30 giây. `bot_frames` đo cả khung có nước máy. `other_frames` gộp các khung còn lại, kể cả hoạt ảnh và nước theo gợi ý. `one_request` tính từng lần vào DLL. Các hàng còn lại tính theo nhóm câu máy. |
+| `bot-frames.csv` | Một dòng mỗi khoảng giữa hai lần hết khung. Lọc `phase=bot`. `to_rev - from_rev` phải bằng `calls`. `wall_ms` gồm cả thời gian chờ khung. `batch_ms` bằng `move_ms` cho BotMove cộng `observe_ex_save_ms` và `save_ms` trên luồng chính. Lưu thường gồm chuẩn bị dữ liệu và xếp hàng. `save_pending=1` khi tác vụ ghi còn chờ thu kết quả. Lưu kết ván có thể ghi đồng bộ. |
+| `bot-calls.csv` | Nối theo `round` và `frame`. Mỗi `to_rev` là một câu. `request_ms` chỉ bao quanh `md_request`, gồm xử lý nước và tạo phản hồi. `decode_ms` bao gồm sao chép UTF-8, trả vùng nhớ và kiểm lỗi. `json_ms` đo `JsonUtility.FromJson`, `map_ms` đo đổi gói sang bàn. Trong bảng khung, bốn cột này là tổng cả nhóm. |
+
+`thread_ms` là thời gian CPU của luồng chính quanh nhóm, lấy từ Windows, độ phân giải thô. Giá trị −1 nghĩa là không đo, giá trị 0 có thể do bộ đếm chưa nhảy. `gc` và `bot_gc` là chênh lệch số lần thu gom thế hệ 0 trong cả khung và trong nhóm. Dùng `player.log` kiểm kích thước, nhịp đích và vSync. Một khung dài riêng lẻ chưa xác định được lỗi GPU hoặc máy suy nghĩ chậm. Kiểm lại mốc đó giữa các ván và các cột thành phần. Chạy đạt xác nhận luồng nước đi và dữ liệu đo, không đặt ngưỡng tốc độ để cho qua.
+
 ## Chạy lại
 
 Từ gốc kho với PowerShell 7, đặt `CARGO_TARGET_DIR` trên ổ còn trống rồi dùng các lệnh sau.

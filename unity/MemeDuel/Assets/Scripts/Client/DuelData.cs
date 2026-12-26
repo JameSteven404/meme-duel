@@ -196,19 +196,21 @@ namespace MemeDuel
         [DllImport("meme_duel_core", CallingConvention=CallingConvention.Cdecl)]
         static extern void md_release(IntPtr result);
 
-        static string Send(string request)
+        static string Send(string request,BotFrameRecorder probe=null)
         {
-            var pointer=md_request(Encoding.UTF8.GetBytes(request+'\0'));
+            var bytes=Encoding.UTF8.GetBytes(request+'\0');
+            probe?.BeginRequest();
+            var pointer=md_request(bytes);
             if(pointer==IntPtr.Zero)throw new InvalidOperationException("Lõi trận đấu không gửi được dữ liệu.");
             string response;
-            try { response=Marshal.PtrToStringUTF8(pointer); }
+            try { probe?.BeginDecode();response=Marshal.PtrToStringUTF8(pointer); }
             finally { md_release(pointer); }
             if(response==null)throw new InvalidDataException("Không đọc được phản hồi.");
             if(response.StartsWith("{\"error\"",StringComparison.Ordinal))
                 throw new InvalidOperationException(JsonUtility.FromJson<Failure>(response).error);
             return response;
         }
-        static Packet Run(string data) => Read(Send(data));
+        static Packet Run(string data,BotFrameRecorder probe=null) => Read(Send(data,probe),probe);
         internal static string LibraryJson()=>Send("{\"op\":\"library\"}");
         public static Library Load()
         {
@@ -230,7 +232,9 @@ namespace MemeDuel
             return Run(payload+"}");
         }
         public static Packet Play(int rev,int index) => Run("{\"op\":\"play\",\"rev\":"+rev+",\"index\":"+index+"}");
-        public static Packet Bot(int rev,int level) => Run("{\"op\":\"bot\",\"rev\":"+rev+",\"level\":"+level+"}");
+        public static Packet Bot(int rev,int level)=>Bot(rev,level,null);
+        internal static Packet Bot(int rev,int level,BotFrameRecorder probe)=>
+            Run("{\"op\":\"bot\",\"rev\":"+rev+",\"level\":"+level+"}",probe);
         public static string Save() => Send("{\"op\":\"save\"}");
         public static Packet Resume(Tape tape) => Run("{\"op\":\"resume\",\"tape\":"+Wire(tape)+"}");
         // `by` walks on from that step, or back, to the nearest one that changed the table.

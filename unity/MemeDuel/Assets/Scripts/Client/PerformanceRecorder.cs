@@ -172,7 +172,7 @@ namespace MemeDuel
 
         // PROCESS_MEMORY_COUNTERS_EX measures this player only. CPU counters are
         // cumulative kernel+user times in 100 ns units, with coarse OS granularity.
-        static class Windows
+        internal static class Windows
         {
 #if UNITY_STANDALONE_WIN
             [StructLayout(LayoutKind.Sequential)]

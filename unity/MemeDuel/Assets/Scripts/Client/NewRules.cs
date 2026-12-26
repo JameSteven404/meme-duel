@@ -194,7 +194,15 @@ namespace MemeDuel
             library.cards[id].words=c.words;
             return id;
         });
-        static Packet Read(string text)=>JsonUtility.FromJson<NewPacket>(text).Read(Pool());
+        static Packet Read(string text,BotFrameRecorder probe=null)
+        {
+            probe?.BeginJson();
+            var packet=JsonUtility.FromJson<NewPacket>(text);
+            probe?.BeginMap();
+            var parsed=packet.Read(Pool());
+            probe?.EndCall(parsed.state.rev);
+            return parsed;
+        }
         static string Wire(Tape t)=>JsonUtility.ToJson(new NewTape{
             version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,late=t.late,moves=t.picks});
         public static Tape Recorded()

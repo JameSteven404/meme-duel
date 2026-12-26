@@ -228,7 +228,11 @@ namespace MemeDuel
             GUIReset();
             Record(Board);
             CreditTurn();
-            if(!isReview&&!NetworkMatch)SaveMove();
+            if(!isReview&&!NetworkMatch){
+                botFrames?.BeginSave();
+                SaveMove();
+                botFrames?.EndSave();
+            }
             wait=isReview?.53f:Board.actor==1?.42f:.08f;
             if(Board.Over)wait=stage.Closing&&!isReview?0:.34f;
             if(isReview&&NextScene&&Board.rev==endStep)wait=Board.Over?1.95f:1.04f;
@@ -264,7 +268,13 @@ namespace MemeDuel
                 }
             }else if(SkippedReply>=0){wait=.15f;Answer(SkippedReply);}
             else if(Planned>=0){int n=Planned;plan=null;Answer(n);}
-            else if(!NetworkMatch&&Board.actor==1)Observe(BotMove());
+            else if(!NetworkMatch&&Board.actor==1){
+                botFrames?.BeginBatch();
+                var next=BotMove();
+                botFrames?.BeginObserve();
+                Observe(next);
+                botFrames?.EndBatch();
+            }
         }
         bool Ongoing(string file)=>OngoingMatch(file)!=null;
         MatchFile OngoingMatch(string file)
