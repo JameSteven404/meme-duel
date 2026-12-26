@@ -46,7 +46,9 @@ namespace MemeDuel
                         Verify(stage.Falling(seat)<=1,"one card after the other "+clip+" "+seat+" "+n);
                         if(wait[seat]>0&&!covered){
                             if(stage.Gape(seat)>=1){Verify(stage.Swallowing(seat)>0,"a card falls into the open mouth "+clip+" "+seat);open[seat]++;wait[seat]=0;}
-                            else Verify(++wait[seat]<20,"the mouth opens at once "+clip+" "+seat);
+                            else Verify(++wait[seat]<20,"the mouth opens at once "+clip+" "+seat+
+                                " frame="+n+" pile="+now+" bites="+stage.Swallowing(seat)+
+                                " open="+stage.Gape(seat)+" rev="+Board.rev+" stage="+stage.Shot.kind);
                         }
                         if(stage.Swallowing(seat)>0&&!covered&&uiTime-last>.045f){last=uiTime;Snap("eat"+clip+"-"+n.ToString("0000"),true);}
                     }

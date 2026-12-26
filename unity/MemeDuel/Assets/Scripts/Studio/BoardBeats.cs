@@ -145,6 +145,18 @@ namespace MemeDuel
                     Duration=Mathf.Max(Duration,.86f);
                 if(Shot.kind=="attack")StartStrike();
                 if(exits.Count>0||dramatic)HoldGraves();
+                // The same public update may take a card by battle, advance
+                // the turn and end on an empty draw pile. Let that last card
+                // reach its mouth before the losing board covers the pit.
+                if(closing&&strike.SplitCard&&!strike.Last&&Fighting){
+                    for(int side=0;side<2;side++){
+                        if((heldPiles&(1<<side))==0||!Swallows(side))continue;
+                        var pile=goalView.sides[side].grave;
+                        int count=System.Math.Min(5,pile.Length-Kept(previousView.sides[side].grave,pile));
+                        if(count>0)Duration=Mathf.Max(Duration,
+                            strike.WindUp+StrikeTiming.Split+ShardLife+Lead+Fall*count+1/Jaw+.05f);
+                    }
+                }
             }
         }
         void FinishTiming()

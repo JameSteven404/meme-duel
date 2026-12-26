@@ -112,8 +112,9 @@ namespace MemeDuel
             for(int i=0;i<StoneArt.Pieces;i++)if(closing&&Finale&&RuinTime<FallsAt+StoneArt.WaitOf(seat,i))n++;
             return n;
         }
-        internal bool TableGone(int seat)=>!table[seat].enabled&&podiums[seat].localScale.x<.001f&&!scars[seat].enabled&&
-            (mouths[seat]==null||System.Array.TrueForAll(mouths[seat].face,f=>!f||!f.enabled));
+        internal bool TableGone(int seat)=>(Stone?!table[seat].enabled:!halfFields[seat].enabled)&&
+            podiums[seat].localScale.x<.001f&&!scars[seat].enabled&&
+            (!Stone||mouths[seat]==null||System.Array.TrueForAll(mouths[seat].face,f=>!f||!f.enabled));
         // shortcut: a printed field has no pieces and is gone at once, cut its mesh too if printed fields come back.
         void Collapse(float t)
         {
