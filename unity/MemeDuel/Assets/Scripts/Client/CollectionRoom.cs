@@ -1101,7 +1101,9 @@ namespace MemeDuel
                     searchStyle.normal.textColor = searchStyle.focused.textColor = Ivory;
                 }
                 GUI.SetNextControlName(control);
+                if (search) gridProbe?.Invoke("search");
                 string input = GUI.TextField(field, value, limit, searchStyle);
+                if (search) gridProbe?.Invoke("input");
                 if (input != value) value = Clean(input, limit);
                 if (search && focusSearch)
                 {
@@ -1393,6 +1395,7 @@ namespace MemeDuel
             string q = InputField(R(x, 128, field, 48), query, SearchField, "Tên, mã, hiệu ứng", 70);
             if (q != query) { query = q; Filter(); }
             if (!isEditor) ArtFilters(R(x + field + 16, 128, 544, 48));
+            gridProbe?.Invoke("filters");
             if (Button(isEditor ? R(end - 392, 128, 136, 48) : R(end - 136, 184, 136, 40), Orders[order], null, true, 16))
             {
                 order = (order + 1) % Orders.Length;
@@ -1409,6 +1412,7 @@ namespace MemeDuel
             for (int i = 0; i < Tabs.Length; i++)
                 if (Tab(kinds[i], Tabs[i], i == tab, letters)) { tab = i; Filter(); }
 
+            gridProbe?.Invoke("tabs");
             float cell = (width + 8) / Columns;
             var area = R(x, 240, width, 552);
             int pages = Math.Max(1, (results.Count + Capacity - 1) / Capacity);
@@ -1426,7 +1430,7 @@ namespace MemeDuel
             {
                 int id = results[page * Capacity + k];
                 Rect r = R(x + k % Columns * cell, 240 + k / Columns * 187, cell - 8, 179);
-                TileCard(r, id);
+                TileCard(r, id, k == 0);
                 if (k == 0) gridProbe?.Invoke("tile1");
             }
             gridProbe?.Invoke("tiles");
@@ -1496,7 +1500,7 @@ namespace MemeDuel
             two = line.EndsWith("…", StringComparison.Ordinal);
             return two ? Caption(name, 13, width * 2 - 32) : line;
         }
-        void TileCard(Rect r, int id)
+        void TileCard(Rect r, int id, bool first)
         {
             bool active = id == selected;
             bool hover = Hot(r);
@@ -1505,6 +1509,7 @@ namespace MemeDuel
                 active ? Mint : hover ? Sky : Rail, 6, 2);
             var art = R(r.center.x - TileArt / 2, r.y + 4, TileArt, TileArt);
             Artwork(art, id);
+            if (first) gridProbe?.Invoke("art");
             Box(R(art.x, art.yMax, art.width, 2), Tone(c));
             string name = TileName(db.Shown(id), (int)r.width - 13, out bool two);
             Text(R(r.x + 6, art.yMax + 3, r.width - 12, 33), name, two ? 13 : 15, Ivory, Face.Bold, TextAnchor.MiddleCenter, two, two ? 11 : 14, true);

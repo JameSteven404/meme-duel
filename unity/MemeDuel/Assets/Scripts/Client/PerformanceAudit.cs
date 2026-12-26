@@ -279,7 +279,7 @@ namespace MemeDuel
         int stampCount;
         internal void WatchFirstGrid()
         {
-            firstGrid=new GridStamp[9];
+            firstGrid=new GridStamp[14];
             stampCount=0;
             firstGrid[stampCount++]=new GridStamp("ready");
             gridProbe=part=>{
