@@ -18,25 +18,29 @@ namespace MemeDuel
             prior?.tape!=null&&WinKey(prior)==key&&CompatibleSlot(game.episode>=0?"chapter":"table",prior)&&
             JsonUtility.ToJson(prior.tape)==JsonUtility.ToJson(game.tape);
 
-        void KeepPendingWin(string key,MatchFile game)
+        bool KeepPendingWin(string key,MatchFile game)
         {
             try{
                 string name=PendingName(key);
                 using(Journal.Lock("pending")){
-                    if(Journal.Has(name)){
+                    bool existing=Journal.Has(name);
+                    if(existing){
                         MatchFile prior=null;
                         try{prior=Journal.Read<MatchFile>(name,refresh:true);}
                         catch(Exception e){Debug.LogWarning("Giữ riêng chứng từ cũ. "+e.Message);}
                         // A name alone does not prove a win. Keep mismatches
                         // and damaged bytes separately, including a lone .bak.
-                        if(!Journal.NeedsRecovery(name)&&SameWinTape(prior,game,key))return;
-                        Journal.Protect(name);
+                        if(!Journal.NeedsRecovery(name)&&SameWinTape(prior,game,key))return true;
                     }
-                    Journal.Store(name,game);
+                    // Scope this protection to one attempt. A different writer
+                    // may repair the proof if this write fails.
+                    Journal.Store(name,game,preservePrevious:existing);
+                    return true;
                 }
             }catch(Exception e){
                 // Disk full or read-only folder. Preserve the original slot.
                 Debug.LogWarning("Chưa lưu được bản chờ nhận thưởng. "+e.Message);
+                return false;
             }
         }
 
@@ -58,6 +62,10 @@ namespace MemeDuel
         void RecoverPendingWins()
         {
             if(!Directory.Exists(Journal.Root))return;
+            foreach(string source in new[]{"table","chapter"}){
+                try{Journal.RecoverWaiting(source);}
+                catch(Exception e){Debug.LogWarning("Giữ lại bản thắng đang kiểm tra. "+e.Message);}
+            }
             try{
                 // Release the queue lock before applying an award. The ledger's
                 // receipt, not removal of this copy, makes a retry idempotent.
@@ -73,9 +81,9 @@ namespace MemeDuel
                         if(saved?.tape==null||Journal.NeedsRecovery(name)||PendingName(WinKey(saved))!=name||
                             !CompatibleSlot(slot,saved))continue;
                         var state=Engine.Review(saved.tape,saved.tape.Length).state;
-                        // A bank failure applies to the remaining items too. Try
-                        // again at the next visit instead of blocking the menu.
-                        if(!CreditLocalWin(slot,saved,state))break;
+                        // A busy profile only affects chapters. A bank failure
+                        // affects every proof and can wait for the next visit.
+                        if(!CreditLocalWin(slot,saved,state)&&!(slot=="chapter"&&profileDirty))break;
                     }catch(Exception e){Debug.LogWarning("Giữ bản chờ nhận thưởng. "+e.Message);}
                 }
             }catch(Exception e){Debug.LogWarning("Chưa đọc được các ván chờ nhận thưởng. "+e.Message);}

@@ -36,14 +36,23 @@ namespace MemeDuel
 
         // Called only after a successful local save or a slot validated by
         // CompatibleSlot + Engine.Review. A replay file is not a reward source.
-        bool CreditLocalWin(string file,MatchFile game,Board state)
+        static string LocalWinKey(string file,MatchFile game,Board state)
         {
             if(state==null||!state.Over||state.winner!=0||game?.tape==null||game.tape.Length!=state.rev||
-               !string.IsNullOrEmpty(game.practice)||(file!="chapter"&&file!="table"))return true;
-            bool chapter=game.episode>=0;
-            if(chapter!=(file=="chapter"))return true;
-            string key=WinKey(game);
+               !string.IsNullOrEmpty(game.practice)||(file!="chapter"&&file!="table"))return null;
+            return (game.episode>=0)==(file=="chapter")?WinKey(game):null;
+        }
+        bool CreditLocalWin(string file,MatchFile game,Board state)=>CreditLocalWin(file,game,state,out _);
+        bool CreditLocalWin(string file,MatchFile game,Board state,out bool secured)
+        {
+            secured=true;
+            string key=LocalWinKey(file,game,state);
+            if(key==null)return true;
             try{
+                // Both destinations must be durable before a chapter proof
+                // may be removed, including a menu read after a failed retry.
+                if(file=="chapter"&&!RestoreChapter(game))
+                    throw new InvalidOperationException("Chưa lưu được tiến độ chương.");
                 var book=CardAlbum;
                 var prize=Array.Find(book.Rules.Policy.prizes,p=>p.episode==game.episode);
                 IEnumerable<string> gift=null;
@@ -59,7 +68,8 @@ namespace MemeDuel
             }catch(Exception e){
                 // Never turn an album error into a broken primary match save.
                 Debug.LogWarning("Sổ sưu tầm · "+e.Message);
-                KeepPendingWin(key,game);
+                // Only release the staged copy for "last" if its proof is safe.
+                secured=KeepPendingWin(key,game);
                 Tell(PendingWinMessage,6);
                 return false;
             }

@@ -40,6 +40,14 @@ namespace MemeDuel
             using(new FileStream(Path.Combine(Journal.Root,"player.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None))
                 Verify(!SaveProfile()&&profileDirty&&File.ReadAllText(path)==committed,"a busy profile is not overwritten");
             Verify(SaveProfile()&&!profileDirty&&ReadProfile().badge==2&&ReadProfile().completed==7,"retry after the other window finishes");
+            other=ReadProfile();
+            other.answered|=1;other.choiceFlags&=~1;
+            Journal.Store("player",other);
+            var chapter=new MatchFile{episode=0,answer=2};
+            Verify(RestoreChapter(chapter)&&(profile.choiceFlags&1)==0&&(ReadProfile().choiceFlags&1)==0,
+                "a recovered choice never overrides an answer saved in another window");
+            AwardChapter(chapter,false);
+            Verify(SaveProfile()&&(ReadProfile().choiceFlags&1)==1,"a new direct choice can change that answer");
             File.WriteAllText(path,start);
             profile=ReadProfile();
             Verify(SaveProfile()&&ReadProfile().completed==0,"restore the test profile");
@@ -65,13 +73,15 @@ namespace MemeDuel
                 Journal.Store("table",previous);
                 string table=Journal.PathOf("table"),last=Journal.PathOf("last");
                 OpenWin();
+                CheckInterruptedWin(match,Board,previous);
                 File.SetAttributes(table,FileAttributes.ReadOnly);
                 try{
                     SaveMove();
                     Verify(resultWrite?.part==ResultPart.Table&&moveSave!=null&&needsSave,"queued result");
                     FinishMoveSave();
                     Verify(needsSave&&!savedAtEnd&&!RematchAllowed()&&File.ReadAllText(table)==previous&&
-                        !Journal.Has(AlbumBank.FileKey)&&!Journal.Has("last")&&!Journal.Has(RecordingKey(0)),
+                        !Journal.Has(AlbumBank.FileKey)&&!Journal.Has("last")&&!Journal.Has(RecordingKey(0))&&
+                        Directory.GetFiles(Journal.Root,"*.wait").Length==0,
                         "failed primary neither pays nor archives");
                 }finally{File.SetAttributes(table,FileAttributes.Normal);}
 
@@ -95,7 +105,7 @@ namespace MemeDuel
                 OpenWin();SaveMove();
                 Verify(RematchAllowed()&&moveSave==null&&resultWrite==null&&savedAtEnd&&!recordedAtEnd&&
                     File.ReadAllText(last)==File.ReadAllText(table)&&CardAlbum.Read().rewards.Count==1&&
-                    Directory.GetFiles(Journal.Root,"*.new").Length==0,
+                    Directory.GetFiles(Journal.Root,"*.new").Length==0&&Directory.GetFiles(Journal.Root,"*.wait").Length==0,
                     "skip and rematch drain the result without a second award");
                 using(var lease=Journal.Lock("recordings"))
                     Verify(lease.CanWrite,"replay lock released after a failed rename");
@@ -104,6 +114,57 @@ namespace MemeDuel
                 Journal.Root=root;
                 toastEnd=0;
             }
+        }
+
+        // Window A stops after replacing table, before its main thread sees
+        // completion. Window B already has a match and replaces even the backup.
+        void CheckInterruptedWin(MatchFile game,Board end,string previous)
+        {
+            string root=Journal.Root;
+            try{
+                Journal.Root=Path.Combine(root,"interrupted");
+                Verify(!Directory.Exists(Journal.Root),"fresh interrupted win check");
+                var win=new ResultWrite("table",game,end);
+                string table=Journal.PathOf("table"),wait=Path.Combine(Journal.Root,"table.win.wait");
+                Journal.Store("table",previous);
+                Journal.Store("last",win.json);
+                File.WriteAllText(table+".bak",win.json);
+                File.WriteAllText(wait,win.json);
+                RecoverPendingWins();
+                Verify(!File.Exists(wait)&&!Journal.Has(win.receipt)&&!Journal.Has(AlbumBank.FileKey),
+                    "last, backup and uncommitted copy cannot prove a victory");
+
+                Journal.StoreMove("table",win.json,win.receipt).GetAwaiter().GetResult();
+                Verify(File.ReadAllText(wait)==File.ReadAllText(table)&&!Journal.Has(AlbumBank.FileKey),
+                    "durable copy before observing completion");
+                bool busy=false;
+                using(new FileStream(wait,FileMode.Open,FileAccess.Read,FileShare.None)){
+                    try{Journal.StoreMove("table",previous).GetAwaiter().GetResult();}
+                    catch(IOException){busy=true;}
+                }
+                Verify(busy&&File.ReadAllText(table)==win.json,"cannot lose a win while its copy is busy");
+                Journal.StoreMove("table",previous).GetAwaiter().GetResult();
+                Journal.Store("table",previous);
+                Verify(File.ReadAllText(table)==previous&&File.ReadAllText(table+".bak")==previous&&
+                    !File.Exists(wait)&&Journal.Has(win.receipt)&&!Journal.Has(AlbumBank.FileKey),
+                    "second writer rescues the proof without granting the reward");
+                RecoverPendingWins();
+                var paid=CardAlbum.Read();
+                RecoverPendingWins();
+                Verify(paid.rewards.Count==1&&paid.rewards.Contains(WinKey(game))&&
+                    paid.Version==CardAlbum.Read().Version&&!Journal.Has(win.receipt),
+                    "displaced victory recovered once");
+
+                // A lost its staged copy. B publishes a different last while
+                // A prepares a fallback, then starts yet another game.
+                string last=Journal.PathOf("last"),temp=last+".delayed.new";
+                var observed=File.ReadAllBytes(last);
+                File.WriteAllText(temp,win.json);
+                Journal.Store("last",previous);
+                Journal.CommitLast(temp,last+".bak",true,observed);
+                Verify(!File.Exists(temp)&&File.ReadAllText(last)==previous&&File.ReadAllText(last+".bak")==win.json,
+                    "a delayed result cannot undo another window's later recording");
+            }finally{Journal.Root=root;}
         }
 
         IEnumerator RecoveryTest()
