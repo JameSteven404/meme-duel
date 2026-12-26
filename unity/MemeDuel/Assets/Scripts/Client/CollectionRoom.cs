@@ -58,7 +58,7 @@ namespace MemeDuel
         string query = "", notice, issue;
         float noticeUntil;
         bool warning, readOnly, isEditor, onExtra, fromDeck, flipped, dirty, blur;
-        bool focusSearch, searchFocused;
+        bool focusSearch, searchFocused, searchInputStarted;
         DeckShelf shelf;
         bool allowReviewed;
         int page, shelfPage, selected = -1, deckPick = -1;
@@ -370,7 +370,7 @@ namespace MemeDuel
         public bool Escape(bool fromKey = true)
         {
             blur = true;
-            if (fromKey && modal == Window.None && searchFocused)
+            if (fromKey && modal == Window.None && (searchFocused || focusSearch))
             {
                 focusSearch = searchFocused = false;
                 return true;
@@ -976,17 +976,22 @@ namespace MemeDuel
                 return;
             }
             if (modal != Window.None && modal != Window.Inspect) return;
-            if (e.keyCode == KeyCode.F && e.control && !e.alt)
+            // In the gallery the search box is the only text stop. In the deck
+            // editor let IMGUI move between both fields, including Shift+Tab.
+            bool findTab = modal == Window.None && !isEditor && !searchFocused &&
+                e.keyCode == KeyCode.Tab && !e.alt && !e.control && !e.command;
+            if (findTab || (e.keyCode == KeyCode.F && e.control && !e.alt))
             {
                 if (modal == Window.None) focusSearch = true;
                 e.Use();
                 return;
             }
             string field = GUI.GetNameOfFocusedControl();
-            if (field == SearchField || field == NameField)
+            if (focusSearch || field == SearchField || field == NameField)
             {
                 if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter)
                 {
+                    focusSearch = false;
                     GUI.FocusControl(null);
                     e.Use();
                 }
@@ -1076,6 +1081,13 @@ namespace MemeDuel
             return value;
         }
 
+        // The first GUI.TextField builds a TextEditor even for an empty, unfocused box.
+        // Give IMGUI the original press so it can place the caret and start a drag.
+        // Once started, keep the control in the event stream for selection and IME.
+        bool NeedsSearchInput(Rect field, bool focused, Event e) =>
+            searchInputStarted || focusSearch || focused || isEditor ||
+            e.type == EventType.MouseDown && e.button == 0 && field.Contains(e.mousePosition);
+
         string InputField(Rect r, string value, string control, string hint, int limit)
         {
             bool focused = !G.Block && GUI.GetNameOfFocusedControl() == control;
@@ -1089,10 +1101,25 @@ namespace MemeDuel
             }
             float start = search ? 43 : 12;
             Rect field = R(r.x + start, r.y + 4, r.width - start - (search ? 39 : 12), r.height - 8);
-            if (search && Hit(R(r.x, r.y, start, r.height), "Tìm kiếm")) focusSearch = true;
-            if (G.Block) Text(field, value, 17, Ivory, verbatim: true);
+            var shortcut = R(r.xMax - 54, r.y + 10, 46, 28);
+            if (search)
+            {
+                bool offerShortcut = !isEditor && !focused && !focusSearch && string.IsNullOrEmpty(value);
+                if (Hit(R(r.x, r.y, start, r.height), "Tìm kiếm") || (offerShortcut && Hit(shortcut, "Ctrl+F")))
+                    focusSearch = true;
+                // A replayed pointer clicks during repaint, with no native MouseDown.
+                if (G.Probe.HasValue && Hit(field, quiet: true)) focusSearch = true;
+            }
+
+            if (G.Block || (search && !NeedsSearchInput(field, focused, Event.current)))
+            {
+                if (search) gridProbe?.Invoke("search");
+                Text(field, value, 17, Ivory, verbatim: true);
+                if (search) gridProbe?.Invoke("input");
+            }
             else
             {
+                if (search) searchInputStarted = true;
                 int script = DuelLanguage.Script(value);
                 var searchStyle = inputStyles[script];
                 if (searchStyle == null)
@@ -1122,10 +1149,8 @@ namespace MemeDuel
                 if (search && !isEditor)
                 {
                     field.width -= 20;
-                    var shortcut = R(r.xMax - 54, r.y + 10, 46, 28);
                     Border(shortcut, Card, Rail, 4);
                     Mid(shortcut, "Ctrl+F", 12, Pale);
-                    if (Hit(shortcut, "Ctrl+F")) focusSearch = true;
                 }
                 Text(field, hint, 16, Pale, Face.Plain, TextAnchor.MiddleLeft, false, 13);
             }
