@@ -11,6 +11,7 @@ pub(crate) type Key = Zeroizing<[u8; 32]>;
 pub(crate) const INPUT_LIMIT: usize = 4096;
 const ALPHABET: &[u8] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const SYMBOLS: usize = 52;
+pub(crate) const PROTOCOL: u32 = 8;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -51,6 +52,10 @@ pub(crate) enum Opening {
         skin: u32,
         #[serde(default)]
         familiar: u32,
+        #[serde(default)]
+        stand: u32,
+        #[serde(default)]
+        ring: u32,
     },
     Join {
         #[serde(default)]
@@ -65,6 +70,10 @@ pub(crate) enum Opening {
         skin: u32,
         #[serde(default)]
         familiar: u32,
+        #[serde(default)]
+        stand: u32,
+        #[serde(default)]
+        ring: u32,
         deck: String,
     },
 }
@@ -74,13 +83,21 @@ pub(crate) enum Opening {
 pub(crate) struct Style {
     pub skin: u32,
     pub familiar: u32,
+    pub stand: u32,
+    pub ring: u32,
 }
 
 impl Style {
     pub fn check(self) -> Result<Self> {
-        // Keep the wire IDs stable and in step with StoneArt.Count and
-        // DuelStage.Names respectively. Any familiar can occupy any half.
-        if self.skin > 4 || self.familiar > 7 {
+        // Match StoneArt.Count and DuelFamiliar.Valid. Zero is a selection
+        // in its own right, never a request to reuse the field's style.
+        const DECOR: u32 = 5;
+        const FAMILIARS: u32 = 8;
+        if self.skin >= DECOR
+            || self.stand >= DECOR
+            || self.ring >= DECOR
+            || self.familiar >= FAMILIARS
+        {
             return Err(Fault::Request);
         }
         Ok(self)
@@ -151,7 +168,8 @@ impl Version {
                 // v5 plays the new rules: other packets, and a revision and serial of its own for
                 // each seat. Reject older peers before exchanging styles, even with the same catalog.
                 // v6 adds the clock to every state. v7 tosses a coin before every round.
-                protocol: 7,
+                // v8 gives each seat its own stand and graveyard.
+                protocol: PROTOCOL,
                 build: env!("CARGO_PKG_VERSION").to_owned(),
                 ruleset: RULESET,
                 catalog: Blake2s256::digest(bytes).into(),
@@ -268,6 +286,21 @@ mod tests {
     use super::*;
 
     #[test]
+    fn an_explicit_zero_style_is_valid_but_a_partial_peer_style_is_not() {
+        let style = serde_json::to_value(Style::default()).unwrap();
+        for key in ["skin", "familiar", "stand", "ring"] {
+            assert_eq!(style[key], 0);
+            let mut peer = style.clone();
+            peer.as_object_mut().unwrap().remove(key);
+            assert!(serde_json::from_value::<Style>(peer).is_err(), "{key}");
+        }
+        assert!(serde_json::from_value::<Style>(style)
+            .unwrap()
+            .check()
+            .is_ok());
+    }
+
+    #[test]
     fn compatibility_is_bidirectional_and_checks_every_field() {
         let library = serde_json::to_vec(catalog()).unwrap();
         let label = Version::local().local_label(&library).unwrap();
@@ -276,8 +309,8 @@ mod tests {
                 .unwrap()
         };
         assert!(fresh().check().is_ok());
-        assert_eq!(fresh().protocol, 7);
-        for protocol in [1, 2, 3, 4, 5, 6] {
+        assert_eq!(fresh().protocol, 8);
+        for protocol in 1..PROTOCOL {
             let mut previous = fresh();
             previous.protocol = protocol;
             assert_eq!(previous.check(), Err(Fault::Version));

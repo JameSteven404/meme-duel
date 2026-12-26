@@ -246,7 +246,7 @@ namespace MemeDuel
             block.SetFloat("_Joint",seam?1:0);
             halfFields[seat].SetPropertyBlock(block);
         }
-        public void Dress(int skin,int mine,int rival,bool reduce,int otherSkin=-1)
+        public void Dress(int skin,int mine,int rival,bool reduce,int otherSkin=-1,int otherStand=-1,int otherRing=-1)
         {
             if(otherSkin<0)otherSkin=skin;
             // Across the network someone may play on a table this printed field does not have.
@@ -261,8 +261,15 @@ namespace MemeDuel
                 cove.SetPropertyBlock(coveLight);
             }
             bool refresh=fieldSkin[0]!=skin||fieldSkin[1]!=otherSkin||shade==null;
-            Decorate(skin,otherSkin);
-            if(Stone){LayTable(0,skin,ring,stand);LayTable(1,otherSkin,otherSkin,otherSkin);}
+            // A local rival follows the field. A LAN guest or host can bring an independent stand and graveyard.
+            int farStand=otherStand>=0?StoneArt.Shown(otherStand):Stone?otherSkin:DockOf(otherSkin);
+            // On printed fields the shadow buffer keeps the stand's mesh until it is rebound.
+            if(!Stone&&IsDuel)refresh|=PodiumStyle(0)!=stand||PodiumStyle(1)!=farStand;
+            Decorate(skin,otherSkin,farStand);
+            if(Stone){
+                LayTable(0,skin,ring,stand);
+                LayTable(1,otherSkin,otherRing>=0?StoneArt.Shown(otherRing):otherSkin,farStand);
+            }
             SetField(0,skin,skin!=otherSkin);
             SetField(1,otherSkin,skin!=otherSkin);
             if(IsDuel){

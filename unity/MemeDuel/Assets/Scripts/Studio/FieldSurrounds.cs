@@ -47,7 +47,7 @@ namespace MemeDuel
                 _=>piece.sharedMaterial.color
             };
         }
-        void Decorate(int near,int far)
+        void Decorate(int near,int far,int farStand)
         {
             foreach(var piece in frame){
                 finishes.Clear();
@@ -59,7 +59,7 @@ namespace MemeDuel
             for(int seat=0;seat<2;seat++){
                 int style=seat==0?near:far;
                 if(IsDuel){
-                    platforms[seat].Dress(seat==0?stand:Stone?far:DockOf(far),Team(seat),seat==0?1:-1);
+                    platforms[seat].Dress(seat==0?stand:farStand,Team(seat),seat==0?1:-1);
                     DressScenery(seat,SafePrint(style));
                 }
             }

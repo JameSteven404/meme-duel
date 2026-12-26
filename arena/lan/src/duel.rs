@@ -64,6 +64,10 @@ struct State<'a> {
     away_skin: u32,
     home_familiar: u32,
     away_familiar: u32,
+    home_stand: u32,
+    away_stand: u32,
+    home_ring: u32,
+    away_ring: u32,
     /// Giờ còn lại của hai ghế, tính bằng mili giây, lúc gói được gửi.
     clock: [u32; 2],
     /// Ghế đang phải trả lời, -1 khi hết ván. Giờ của ghế đó chỉ trừ sau `grace` mili giây.
@@ -82,11 +86,15 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
     Style {
         skin: event.home_skin,
         familiar: event.home_familiar,
+        stand: event.home_stand,
+        ring: event.home_ring,
     }
     .check()?;
     Style {
         skin: event.away_skin,
         familiar: event.away_familiar,
+        stand: event.away_stand,
+        ring: event.away_ring,
     }
     .check()?;
     preset(event.home)?;
@@ -368,6 +376,10 @@ impl Duel {
             away_skin: self.styles[1].skin,
             home_familiar: self.styles[0].familiar,
             away_familiar: self.styles[1].familiar,
+            home_stand: self.styles[0].stand,
+            away_stand: self.styles[1].stand,
+            home_ring: self.styles[0].ring,
+            away_ring: self.styles[1].ring,
             resumed,
             clock: self.clock.left(now).map(|d| d.as_millis() as u32),
             ticking: self.clock.due().map_or(-1, |(seat, _)| seat as i32),

@@ -42,7 +42,7 @@ Mỗi người trang trí nửa sân của mình; nửa kia hiện đồ của �
 | Bọc bài | Protector | **Chưa có.** Nằm ở chặng 8 của lộ trình. |
 | Ảnh đại diện, khung, hình nền | Icon, Icon Frame, Wallpaper | Chưa có. Làm cùng trang chủ ở chặng 6. |
 
-Lỗ hổng tìm thấy khi lập bảng: phòng LAN chỉ gửi mã sân và mã linh thú (`LanTransport.cs`). Đối thủ không thấy bệ và mộ mình chọn. Hiện chưa ai gặp vì các món đó đang cất. Phải gửi thêm trước khi mở lại chúng.
+[Giao thức LAN 8](../../arena/lan/README.md) gửi riêng mã sân, linh thú, bệ và mộ của mỗi ghế. Hai máy giữ đủ mã khi nối lại hoặc tái đấu. Máy đang cất một món vẫn hiển thị kiểu mặc định. [Phép thử hai vai](LAN.md#kết-quả-đã-đối-chiếu) đã kiểm dữ liệu trên cùng máy, còn cần đối chiếu hình trên hai máy thật.
 
 ## Chỗ làm khác có chủ ý
 

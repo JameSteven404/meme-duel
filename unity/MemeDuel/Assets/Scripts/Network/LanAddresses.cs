@@ -97,7 +97,7 @@ namespace MemeDuel
             return result;
         }
 
-        public static string Explain(string reason)
+        public static string Explain(string reason,bool waitingForGuest=false)
         {
             switch(reason){
                 case "ip":return "Chọn IPv4 của máy này trên Wi‑Fi hoặc LAN riêng.";
@@ -107,7 +107,9 @@ namespace MemeDuel
                 case "bind":return "Không mở được địa chỉ này. Làm mới danh sách hoặc chọn mạng khác.";
                 case "connect":return "Không tới được máy chủ. Kiểm tra cùng mạng, quyền kết nối riêng và thử đổi chủ phòng.";
                 case "full":return "Phòng này đã có hai người. Hãy dùng lời mời mới.";
-                case "version":return "Hai bản game khác nhau. Cả hai hãy giải nén cùng một bản rồi tạo lại phòng.";
+                case "version":return waitingForGuest
+                    ?"Bạn đấu dùng bản game khác. Hãy so mã BẢN trên hai máy. Lời mời này vẫn dùng được đến khi hết giờ."
+                    :"Hai bản game khác nhau. Hãy so mã BẢN trên hai máy rồi giải nén cùng một gói game.";
                 case "timeout":return "Đã hết thời gian nối lại. Ván đấu đã đóng.";
                 case "closed":return "Người kia đã rời phòng.";
                 case "offline":return "Kết nối đang gián đoạn. Trận đấu sẽ tự đồng bộ lại.";

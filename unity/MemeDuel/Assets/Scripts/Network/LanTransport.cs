@@ -6,12 +6,28 @@ using UnityEngine;
 
 namespace MemeDuel
 {
+    // The room keeps both sets of choices until it closes. Zero is the first item in each set.
+    internal readonly struct LanDecor
+    {
+        internal readonly int skin,familiar,stand,ring;
+        internal LanDecor(int skin,int familiar,int stand,int ring)
+        {
+            if((uint)skin>=StoneArt.Count||(uint)stand>=StoneArt.Count||(uint)ring>=StoneArt.Count||
+                !DuelFamiliar.Valid(familiar))throw new InvalidDataException("Mã trang trí phòng không hợp lệ.");
+            this.skin=skin;this.familiar=familiar;this.stand=stand;this.ring=ring;
+        }
+        internal bool Same(LanDecor other)=>
+            skin==other.skin&&familiar==other.familiar&&stand==other.stand&&ring==other.ring;
+    }
+
     // The native worker owns sockets, credentials, timers and the authoritative match.
     // Neither a room key nor its replay is part of a Unity save or a log message.
     internal sealed class LanTransport : IDisposable
     {
         const string Dll="meme_duel_lan";
         const CallingConvention Abi=CallingConvention.Cdecl;
+        const uint Protocol=8;
+        [DllImport(Dll,CallingConvention=Abi)] static extern uint lan_protocol();
         [DllImport(Dll,CallingConvention=Abi)] static extern long lan_local_version([In] byte[] library,int length);
         [DllImport(Dll,CallingConvention=Abi)] static extern uint lan_open([In] byte[] message);
         [DllImport(Dll,CallingConvention=Abi)] static extern int lan_send(uint handle,[In] byte[] message);
@@ -23,12 +39,12 @@ namespace MemeDuel
         [Serializable] sealed class Host
         {
             public string op="host", ip, deck;
-            public int port,skin,familiar;
+            public int port,skin,familiar,stand,ring;
         }
         [Serializable] sealed class Join
         {
             public string op="join",invite,deck;
-            public int skin,familiar;
+            public int skin,familiar,stand,ring;
         }
         [Serializable] sealed class Again
         {
@@ -48,7 +64,11 @@ namespace MemeDuel
             public int[] clock;
             public int ticking=-1,grace;
             [NonSerialized] public float arrived;
-            public int homeSkin,awaySkin,homeFamiliar,awayFamiliar;
+            public int homeSkin,awaySkin,homeFamiliar,awayFamiliar,homeStand,awayStand,homeRing,awayRing;
+            LanDecor Home=>new LanDecor(homeSkin,homeFamiliar,homeStand,homeRing);
+            LanDecor Away=>new LanDecor(awaySkin,awayFamiliar,awayStand,awayRing);
+            internal LanDecor Near=>seat==0?Home:Away;
+            internal LanDecor Far=>seat==0?Away:Home;
             public bool resumed,fatal,homeReady,awayReady;
             public NewPacket packet;
         }
@@ -62,6 +82,8 @@ namespace MemeDuel
             if(VersionLabel!=null)return null;
             const string fix="Đóng game và giải nén lại toàn bộ gói Windows vào thư mục mới.";
             try {
+                // An older DLL can share the catalogue but omit valid zero-valued fields.
+                if(lan_protocol()!=Protocol)return "Thư viện LAN trên máy này khác phiên bản. "+fix;
                 // Hash the exact core response, never a Unity reserialization.
                 var library=Encoding.UTF8.GetBytes(Engine.LibraryJson());
                 long tag=lan_local_version(library,library.Length);
@@ -75,8 +97,11 @@ namespace MemeDuel
         }
 
         uint handle;
-        LanTransport(string json)
+        readonly LanDecor mine;
+        LanDecor? rival;
+        LanTransport(string json,LanDecor decor)
         {
+            mine=decor;
             if(VersionLabel==null)throw new InvalidOperationException("Cần kiểm tra bản LAN trước khi ghép phòng.");
             var bytes=Encode(json);
             try { handle=lan_open(bytes); }
@@ -89,17 +114,19 @@ namespace MemeDuel
                 throw new InvalidDataException("Dữ liệu phòng không hợp lệ.");
             return Encoding.UTF8.GetBytes(text+'\0');
         }
-        public static LanTransport Listen(string ip,int port,string deck,int skin,int familiar)
+        public static LanTransport Listen(string ip,int port,string deck,LanDecor decor)
         {
-            return new LanTransport(JsonUtility.ToJson(new Host{ip=ip,port=port,deck=deck,skin=skin,familiar=familiar}));
+            return new LanTransport(JsonUtility.ToJson(new Host{
+                ip=ip,port=port,deck=deck,skin=decor.skin,familiar=decor.familiar,stand=decor.stand,ring=decor.ring
+            }),decor);
         }
-        public static LanTransport Connect(string invite,string deck,int skin,int familiar)
+        public static LanTransport Connect(string invite,string deck,LanDecor decor)
         {
             if(string.IsNullOrWhiteSpace(invite)||invite.Length>160)
                 throw new InvalidDataException("Dán trọn lời mời do chủ phòng gửi.");
             return new LanTransport(JsonUtility.ToJson(new Join{
-                invite=invite.Trim(),deck=deck,skin=skin,familiar=familiar
-            }));
+                invite=invite.Trim(),deck=deck,skin=decor.skin,familiar=decor.familiar,stand=decor.stand,ring=decor.ring
+            }),decor);
         }
         public Event Poll()
         {
@@ -109,7 +136,14 @@ namespace MemeDuel
             try {
                 var data=Marshal.PtrToStringUTF8(p);
                 if(data==null)throw new InvalidDataException("Gói mạng trống.");
-                return JsonUtility.FromJson<Event>(data)??throw new InvalidDataException("Gói mạng không hợp lệ.");
+                var e=JsonUtility.FromJson<Event>(data)??throw new InvalidDataException("Gói mạng không hợp lệ.");
+                if(e.kind is "toss" or "state"){
+                    var far=e.Far;
+                    if((uint)e.seat>1||!mine.Same(e.Near)||rival.HasValue&&!rival.Value.Same(far))
+                        throw new InvalidDataException("Trang trí trong phòng không khớp.");
+                    rival=far;
+                }
+                return e;
             }
             finally { lan_release(p); }
         }

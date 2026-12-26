@@ -2,14 +2,14 @@
 
 Hai người dùng hai máy Windows trên **cùng mạng nội bộ riêng**, qua Wi-Fi hoặc dây mạng. Cả hai giải nén đầy đủ cùng một bản game và mở `MemeDuel.exe`. Chọn một người làm chủ phòng. Máy đó giữ ván đấu trong bộ nhớ nên hãy chơi với người bạn tin tưởng.
 
-**Khi nâng cấp lên v0.2.0, hãy cập nhật cả hai máy.** Bốn sân và tám linh thú dùng giao thức LAN 3. Bản v0.1.1 và các bản dùng giao thức 1 hoặc 2 sẽ báo khác phiên bản khi ghép phòng, kể cả khi cả hai người dùng linh thú cũ. Từ bản có Sân meme, giao thức là 4: máy còn dùng v0.2.0 hoặc v0.3.0-beta.1 cũng sẽ báo khác phiên bản. Từ bản có tung xu trước ván, giao thức là 7 và không vào chung phòng với bản cũ hơn. Cho tới bước 30 của [LUAT-LOI-MOI.md](LUAT-LOI-MOI.md), hãy mở cả hai máy với `-newRules` để chữ trên lá đúng với luật đang đấu.
+**Cả hai máy cần dùng cùng một bản.** Giao thức LAN 8 giữ riêng sân, linh thú, bệ và mộ của từng người. Bản trước đó, kể cả bản 7 đã có tung xu, sẽ báo khác phiên bản. Hai người nên so mã **BẢN** ở đầu trang trước khi gửi lời mời.
 
 Trong gói Windows, mở `Choi-ngay.html` cạnh game và bấm **Đấu LAN trên hai máy**. Bạn có thể đọc hướng dẫn, cách xử lý lỗi và các bước thử một ván ngay cả khi không có Internet.
 
 ## Chuẩn bị trên mỗi máy
 
 1. Từ sảnh, vào **Linh thú**. Thử bốn bạn ở **Ban đầu** hoặc Turbo, Lân, Mực, Luna ở **Bốn bạn khác**. Bấm **CHỌN** kèm tên để đổi linh thú.
-2. Hai người cùng đấu trên **Sân meme**. Bấm mũi tên góc trên bên trái để về sảnh.
+2. Mỗi bên mang theo nửa sân, bệ linh thú và khung mộ cùng khu loại đã chọn. Nếu một kiểu đang được cất, game hiển thị kiểu mặc định. Bấm mũi tên góc trên bên trái để về sảnh.
 3. Vào **ĐẤU VỚI BẠN**. Chọn thẻ **35 bộ mẫu** hoặc **4 bộ đủ ảnh** ở bên trái. Khi dùng hồ sơ mới game đề xuất nhóm đã đủ ảnh. Dùng mũi tên hoặc cuộn để đổi trang. Bấm **Xem từng lá** để kiểm tra bộ bài. Kiểm tra linh thú trước khi kết nối. LAN chưa dùng bộ tự sửa.
 
 Ở đầu trang **Đấu với bạn**, đối chiếu tám ký tự sau chữ **BẢN** trên hai máy. Game kiểm thư viện luật và danh mục LAN trên từng máy trước khi cho mở phòng. Nếu báo lỗi hoặc hai mã khác nhau, hãy giải nén cùng một ZIP vào thư mục mới trên mỗi máy. Mã này giúp so nhanh danh mục và giao thức. Cùng mã vẫn có thể khác phần hình hoặc âm thanh.
@@ -46,7 +46,7 @@ Lời mời dùng **một lần**. Phòng chờ tối đa **10 phút**. Đồng 
 - Muốn nhường ván mà vẫn ở trong phòng, bấm **Phòng LAN → Xin thua ván này → Xin thua**. Bấm **Quay lại** nếu đổi ý trước khi xác nhận. Nếu đối thủ vừa đi, hãy trở lại bàn xem nước mới rồi quyết định. Nếu ván đã kết thúc, bấm **Xem kết quả**.
 - Nếu mất kết nối ngay lúc bấm chọn nước, hãy đợi phòng nối lại. Khi thấy **Nước vừa rồi chưa được ghi nhận**, bạn chọn lại nước muốn đi. Nếu thấy **Bàn đã đổi**, mở **Nhật ký** để xem nước đã tới chủ phòng. Game không tự gửi lại nước cũ. Khi tái đấu, nếu chưa nhận phiếu, game nhắc bấm **TÁI ĐẤU** lần nữa.
 - Khi chủ phòng thấy **Đang gửi kết quả**, hãy giữ phòng mở. Nếu bấm rời phòng quá sớm, chọn **Quay lại** trong thông báo **Đang chờ xác nhận**. Sau khi máy khách nhận gói cuối ván, người chơi trên máy đó có thể vẫn đang xem hiệu ứng.
-- Ở bảng kết quả, dùng hai mũi tên đổi bộ trong nhóm hiện tại. Bấm **Sang 35 bộ mẫu** hoặc **Sang 4 bộ đủ ảnh** để đổi nhóm. Chốt bộ trước khi bấm **TÁI ĐẤU**. Game giữ bộ bạn vừa gửi kể cả khi hai người bấm cùng lúc. Khi cả hai đã sẵn sàng, ván mới đổi người đi trước và giữ nguyên hai nửa sân cùng linh thú.
+- Ở bảng kết quả, dùng hai mũi tên đổi bộ trong nhóm hiện tại. Bấm **Sang 35 bộ mẫu** hoặc **Sang 4 bộ đủ ảnh** để đổi nhóm. Chốt bộ trước khi bấm **TÁI ĐẤU**. Game giữ bộ bạn vừa gửi kể cả khi hai người bấm cùng lúc. Khi cả hai đã sẵn sàng, hai bên tung xu lại. Người thắng chọn lượt. Mỗi người giữ nguyên sân, linh thú, bệ và mộ.
 - **Rời phòng** kết thúc phiên. Ván LAN không lưu để chơi tiếp hay xem lại. Bản lưu đấu máy và cốt truyện vẫn được giữ.
 
 ## Khi không vào được
@@ -58,7 +58,8 @@ Lời mời dùng **một lần**. Phòng chờ tối đa **10 phút**. Đồng 
 | Sai mã hoặc thiếu cổng | Sửa phần báo lỗi ngay trong ô nhập, hoặc bấm **Dán lời mời** để thay cả dòng. Nút **Xóa** làm trống ô. Nếu hết thời gian chờ, tạo phòng mới. |
 | Phòng đã có hai người | Lời mời đã dùng. Hãy đợi bạn đấu tạo phòng mới. |
 | Không tới được máy chủ | Kiểm tra cả hai đang cùng mạng. Nếu vẫn lỗi, chủ cũ bấm **Hủy chờ** rồi chọn **Vào phòng**. Người kia chọn **Tạo phòng** và gửi lời mời mới. |
-| Khác phiên bản hoặc thiếu thư viện LAN | Hai người giải nén lại cùng một gói Windows đầy đủ trước khi mở phòng mới. |
+| Khác phiên bản | Đối chiếu mã **BẢN** rồi dùng cùng một gói Windows. Nếu chỉ khách phải đổi bản và chủ vẫn đang chờ, khách có thể dùng lại lời mời còn hạn. |
+| Thiếu thư viện LAN | Giải nén toàn bộ gói Windows vào thư mục mới. |
 | Hết 45 giây hoặc một người đã thoát game | Bấm **Về sảnh** rồi tạo phòng mới. Ván cũ đã đóng. |
 
 Chế độ này dành cho mạng riêng. Giữ nguyên tường lửa và không chuyển tiếp cổng ra Internet. Nếu cả hai chiều đều thất bại, thử trên một mạng nội bộ khác cho phép hai máy liên lạc.
@@ -71,15 +72,17 @@ Chế độ này dành cho mạng riêng. Giữ nguyên tường lửa và khôn
 - [ ] Mỗi bên úp một lá khi có thể. Đối thủ chỉ thấy mặt lưng. So sánh lượt, LP, số lá trên tay và kết quả một chuỗi đáp trả. Bấm nhanh hai lần vào cùng lệnh chỉ thực hiện một nước.
 - [ ] Máy B mở **Phòng LAN** và giữ menu. Máy A đi hai nước liên tiếp khi có thể. Chờ máy B báo bàn đã cập nhật rồi ngắt mạng ngắn trên máy B. Kiểm tra đồng hồ trên menu và kết nối lại trước khi hết đếm ngược. Xác nhận đúng quyền đi, hai nước đều có trong nhật ký và mỗi sự kiện chỉ xuất hiện một lần.
 - [ ] Mở hộp thoại xin thua khi đối thủ sắp đi. Đợi người kia đánh một lá, trở lại bàn xem nước mới rồi kiểm tra xem lệnh xin thua có bị gửi ngoài ý muốn hay không.
-- [ ] Kết thúc ván, đổi bộ và để một bên bấm **TÁI ĐẤU** trước. Ván mới chỉ bắt đầu khi bên kia đồng ý, và xu được tung lại. Hai nửa sân và linh thú giữ nguyên.
+- [ ] Kết thúc ván, đổi bộ và để một bên bấm **TÁI ĐẤU** trước. Ván mới chỉ bắt đầu khi bên kia đồng ý, và xu được tung lại. Sân, linh thú, bệ và mộ của mỗi người giữ nguyên.
 - [ ] Thử hủy rồi xác nhận xin thua. Nếu mất Wi-Fi đúng lúc gửi kết quả, giữ cửa sổ chủ phòng mở. Thử bấm rời, đọc cảnh báo rồi bấm **Quay lại**. Khôi phục Wi-Fi và đối chiếu kết quả hai bên. Rời phòng, kiểm tra bản lưu đấu máy cũ và đổi vai để B mở phòng mới cho A vào.
+- [ ] Trên bản mở đủ trang trí, chọn bệ và mộ khác kiểu sân, trong đó có một món đầu danh sách. Đối chiếu hai phía sau khi nối lại, tái đấu rồi đổi chủ phòng.
+- [ ] Dùng hai bản khác giao thức. Kiểm tra cả hai chiều. Máy khách phải báo khác phiên bản trước khi tung xu. Khi khách đúng bản vào lại trong thời hạn chờ, chủ vẫn dùng được lời mời đó.
 - [ ] Trong ván thử riêng, để hết thời hạn nối lại. Ghi nhận bản game, máy chủ, loại kết nối, bước xảy ra lỗi và thông báo trên mỗi máy. Che địa chỉ và mã mời trong ảnh gửi kèm.
 
 ## Cách đọc mã bàn
 
 Mã bàn là tám ký tự đầu của SHA-256 trên trạng thái chung theo thứ tự máy chủ. Game tính mã khi áp dụng một trạng thái lên bàn. Gói mới đang chờ sau menu chưa thay đổi mã cũ. Việc quay góc nhìn cho máy khách diễn ra sau bước tính mã. Trong lúc một bên đang chọn dở (trả giá, chọn nguyên liệu, chọn ô), bên đó thấy trước bên kia nên game giữ mã cũ tới khi chọn xong. Ván kết thúc vì xin thua cũng giữ mã cũ, vì có thể một bên đang chọn dở.
 
-- Có số ván, lượt, pha, người đi trước, kết quả, hai nửa sân, linh thú, LP, số lá từng vùng kín, các chồng bài công khai, tư thế, khiên, trạng thái khóa, nguyên liệu và chuỗi đáp trả trên sân.
+- Có số ván, lượt, pha, người đi trước, kết quả, hai nửa sân, linh thú, bệ, khung mộ và khu loại, LP, số lá từng vùng kín, các chồng bài công khai, tư thế, khiên, trạng thái khóa, nguyên liệu và chuỗi đáp trả trên sân.
 - Bỏ qua danh tính và thứ tự bài trên tay, bộ phụ kín, mã lá úp, lựa chọn chưa công bố, gợi ý và hình người chơi tự căn. Mã rút gọn giúp tra nhanh, có khả năng trùng. Kiểm thử so toàn bộ 256 bit.
 - Mã bàn dùng để trao đổi khi kiểm thử. Chỉ dòng mời riêng mới dùng để vào phòng.
 
@@ -87,6 +90,8 @@ Mã bàn là tám ký tự đầu của SHA-256 trên trạng thái chung theo t
 
 | Phép thử | Kết quả |
 | --- | --- |
+| 26/12/2026 · giao thức 8 trên cùng máy Windows qua `127.0.0.1`, không mở Unity | 45 ván C# với Rust theo cả hai chiều và C# với C#. Trong đó có một lượt 39 ván cho 35 bộ mẫu và 4 bộ đủ ảnh, mỗi bộ lần lượt làm chủ và khách. Khớp 22.577 mốc công khai và toàn bộ kết quả cuối ván. Ngắt kết nối mô phỏng từ cả hai ghế, nối lại 90 lần. C# chạy `LanTransport` và `PublicPosition` với `System.Text.Json` đọc và ghi dữ liệu thay cho `JsonUtility` của Unity. Chưa kiểm hình bàn trong Player ở phép thử này. |
+| 26/12/2026 · hai DLL LAN 7 và 8 với cùng danh mục | Thử cả hai chiều. Khách dừng ở lỗi `version`, chủ nhận cảnh báo. Khách đúng bản vào bằng chính lời mời còn hạn. C# mới nhận ra DLL 7 trước khi mở phòng. |
 | `pair12b-1` đến `pair12b-6` · hai tiến trình Unity Windows trên cùng máy | 394 nước, 412 trạng thái công khai khớp, 18 lần nối lại. Thử hai nhóm bộ bài ở 1280×720, 1440×1080 và 1600×900. Kiểm cả Esc khi mở mã mời, thông báo sao chép ở chân trang và gói bàn đến lúc đang xác nhận rời phòng. Ca cuối giữ gói trong hàng đợi để thử đúng thời điểm. Vẫn cần kiểm trên hai máy thật. |
 | 16/12/2026 · mã bàn hiển thị trong menu, chủ phòng Linux WSL2 và khách Unity Windows | Hai cách tính độc lập trong Rust và C# khớp sau 2.528 nước cùng 39 lần chia đầu ván, tổng cộng 2.567 trạng thái công khai. Đã thử 39 bộ, 78 lần nối lại và ba kích thước cửa sổ. |
 | 16/12/2026 · máy chủ Rust mới trong WSL2, khách Unity Windows | 39 bộ lần lượt làm chủ, 39 ván và 78 lần nối lại. Hai bên khớp 2.797 trạng thái công khai trên 2.758 nước. |
@@ -106,11 +111,13 @@ Các phép thử ở đây cùng dùng một máy vật lý. **Chưa xác nhận
 
 ## Chạy lại cho người bảo trì
 
-Giao thức LAN phiên bản 2 bổ sung sự kiện `resultAck`. Dựng lại thư viện mạng của bản Windows và `lan_peer` Linux từ cùng mã nguồn. Chạy PowerShell từ gốc repo với bản Windows đã dựng tại `arena\out\Windows\MemeDuel.exe`. Lệnh đầu mở hai tiến trình Unity trên một máy. Có thể truyền thêm `-Player` với đường dẫn bản dựng khác.
+Xem [giao thức LAN 8](../../arena/lan/README.md) và [đánh giá cho điện thoại](LAN-DIEN-THOAI.md). Dựng lại thư viện mạng của bản Windows và `lan_peer` Linux từ cùng mã nguồn. Chạy PowerShell từ gốc repo với bản Windows đã dựng tại `arena\out\Windows\MemeDuel.exe`. Mỗi lần chạy `check-player.ps1` mở hai tiến trình Unity trên một máy. Có thể truyền thêm `-Player` với đường dẫn bản dựng khác. Lượt đầu kiểm giao diện mặc định. Lượt thứ hai bật đủ trang trí trên sân đá, hai người chọn bệ và mộ khác kiểu sân. Kiểm lại sau khi nối lại và tái đấu.
 
 ```powershell
-.\scripts\arena\check-player.ps1 -Scenario lan
-cargo test --locked -p meme-duel-lan --all-targets -- --include-ignored --nocapture
+$run = Get-Date -Format 'yyyyMMdd-HHmmss'
+.\scripts\arena\check-player.ps1 -Scenario lan -Label "lan-$run"
+.\scripts\arena\check-player.ps1 -Scenario lan -StoneField -FullArt -Label "lan-san-$run"
+cargo test --release --locked -p meme-duel-lan --all-targets -- --include-ignored --test-threads=2
 ```
 
 Để thử chiều Windows vào Linux, dùng bản `lan_peer` Linux x86_64 cùng mã nguồn, đặt trên ổ Windows mà bản WSL2 hiện có truy cập được. Thay đường dẫn và tên bản phân phối cho đúng máy thử. Lệnh sau thử một ván với chủ phòng dùng bộ Mèo.
