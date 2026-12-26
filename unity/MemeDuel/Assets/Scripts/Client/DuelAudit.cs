@@ -300,7 +300,10 @@ namespace MemeDuel
                     Verify(showResult&&stage.AtRest,"result visible");
                     if(!story||Board.winner==0){if(story)Debug.Log("Chapter "+(run+1)+" won at try "+tries);break;}
                     Verify(tries<12,"chapter "+(run+1)+" can be won with the hints");
-                    RestartMatch(true);EndDeal();
+                    ulong lastSeed=match.tape.seed;
+                    BeginLines(episode,2);TalkNext();EndDeal();
+                    Verify(page==Place.Arena&&Board.rev==0&&match.tape.seed!=lastSeed&&
+                        CompatibleSlot("chapter",match),"loss dialogue deals a new chapter hand");
                 }
                 if(story)Verify((profile.completed&(1<<run))!=0,"walkthrough "+run);
                 var end=Journal.Read<MatchFile>("last");

@@ -364,6 +364,27 @@ namespace MemeDuel
                 JsonUtility.FromJson<MatchFile>(File.ReadAllText(Journal.PathOf(slot)+".bak")).tape.picks.Length==1,
                 "rapid actions commit in order");
             Home();
+            // Exercise the actual loss button, not just the reshuffle helper.
+            // opener=1 simulates returning from a free duel won by the other seat.
+            profile.home=db.Preset("meo");profile.custom=null;profile.difficulty=1;
+            StartGame(3,true,2);EndDeal();
+            var originalMatch=match;
+            var originalSeed=match.tape.seed;
+            opener=1;
+            RestartMatch(false);EndDeal();
+            Verify(match.tape.seed==originalSeed&&match.tape.first==0,"restart preserves the opening");
+            BeginLines(3,2);yield return Drawn;
+            yield return Press("Thử lại");
+            Verify(page==Place.Arena&&episode==3&&match.answer==2&&match.level==originalMatch.level&&
+                match.tape.seed!=originalSeed&&match.first==0&&CompatibleSlot("chapter",match)&&
+                JsonUtility.ToJson(originalMatch.tape.decks[0])==JsonUtility.ToJson(match.tape.decks[0])&&
+                JsonUtility.ToJson(originalMatch.tape.decks[1])==JsonUtility.ToJson(match.tape.decks[1]),
+                "retry keeps both decks, answer, difficulty and starter, and changes seed");
+            var retrySave=ReadMatch("chapter",out var retryBoard);
+            Verify(retrySave.tape.seed==match.tape.seed&&retryBoard.rev==0&&retrySave.answer==2,
+                "retry opens a valid fresh save");
+            Debug.Log("Chapter retry PASS • restored deal, fresh deal, same decks and seat");
+            Home();
             Debug.Log("Recovery PASS • profile, slots, retry, backup, corrupt data, nested pause, progress, photo repair and unsaved edits");
         }
     }
