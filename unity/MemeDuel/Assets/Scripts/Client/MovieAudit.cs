@@ -210,6 +210,42 @@ namespace MemeDuel
             yield return Frames(50);
         }
 
+        IEnumerator AcademyMovie()
+        {
+            // Play the first two lessons through the same highlighted controls
+            // as a new learner. Unlike the fast audit, let every scene finish.
+            filmingMatch=true;
+            Mark("Sảnh · Hướng dẫn chơi");
+            yield return Frames(48);
+            yield return Press("HƯỚNG DẪN CHƠI");
+            for(int lesson=0;lesson<2;lesson++){
+                Verify(studying&&page==Place.Arena&&studyPick==lesson,"first lessons in order");
+                var item=CurrentStudy;
+                int shown=-1;
+                while(page==Place.Arena){
+                    Verify(frame<3600,"lesson recording stalled");
+                    if(!canPlay||packet.auto||!isHint||studyEnding){yield return Drawn;continue;}
+                    int step=studyStep,rev=Board.rev;
+                    if(shown!=step){
+                        Verify(step==shown+1,"no lesson step skipped");
+                        shown=step;
+                        Mark("Bài "+(lesson+1)+" · "+DuelLanguage.Display(Exercise.goal));
+                        yield return Frames(122);
+                    }else yield return Frames(32);
+                    Verify(isHint&&canPlay&&Board.rev==rev&&packet.hint>=0,"learner still has control");
+                    if(FreeTurn)yield return Press(PickLabel(packet.hint));
+                    else yield return PressPick(packet.hint,"study",false);
+                    for(int i=0;i<180&&page==Place.Arena&&Board.rev==rev&&!studyEnding;i++)yield return Drawn;
+                    Verify(page!=Place.Arena||Board.rev!=rev||studyEnding,"lesson accepted the highlighted move");
+                }
+                Verify(page==Place.Academy&&studySummary&&StudyDone(item)&&shown+1==item.turns.Length,
+                    "all lesson steps completed");
+                Mark("Hoàn thành · "+DuelLanguage.Display(item.title));
+                yield return Frames(108);
+                if(lesson==0)yield return Press("BÀI TIẾP THEO");
+            }
+            filmingMatch=false;
+        }
         IEnumerator Movie()
         {
             string take=Option("-duelTake")??"demo";
@@ -221,6 +257,7 @@ namespace MemeDuel
             recording=true;
             if(take=="match")yield return FullMatchMovie();
             else if(take=="album")yield return AlbumMovie();
+            else if(take=="academy")yield return AcademyMovie();
             else if(take=="chain")yield return ChainTest();
             else if(take=="controls")yield return InteractionTest();
             else if(take=="companions")yield return CompanionMovie();

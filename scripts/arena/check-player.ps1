@@ -10,7 +10,7 @@ param(
     [switch] $FullArt,
     [switch] $StoneField,
     [switch] $NeonField,
-    [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments','match','album')][string] $Take='demo',
+    [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments','match','album','academy')][string] $Take='demo',
     [ValidateRange(1,6)][int] $Rounds = 1,
     [ValidateSet('','play','late','early','edge','absent')][string] $ExpectFilm='',
     [ValidateSet('24','30','60','30000/1001','24000/1001','25','50','120','variable','variable-b')][string] $ClipRate='30',

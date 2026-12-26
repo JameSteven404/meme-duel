@@ -414,13 +414,30 @@ namespace MemeDuel
             string waiting=Path.Combine(root,"guest","menu.waiting");
             string sent=Path.Combine(root,"moves.sent");
             string finished=Path.Combine(root,"guest","menu.checked");
-            // The screens pass empty questions by themselves. A card that can answer the draw or standby phase is a real one.
-            yield return NetworkWait(()=>{
-                if(stage.Busy)stage.CancelScene();
-                if(frames.Count==0&&!orderSent&&Board.phase=="main"&&(host?FreeTurn&&canPlay:Board.actor==1))return true;
-                if(canPlay&&SkippedReply<0&&!FreeTurn){Answer(packet.hint);lanCommands++;}
-                return false;
-            },"first main phase");
+            // A quick effect in the opening hand can keep the phase disc active
+            // before Main 1. Decline it through the real button. Only the player
+            // who has the turn may do that. Empty questions still pass normally.
+            bool AtMain()=>frames.Count==0&&!orderSent&&Board.phase=="main"&&
+                (host?FreeTurn&&canPlay:Board.actor==1);
+            for(;;){
+                yield return NetworkWait(()=>{
+                    if(stage.Busy)stage.CancelScene();
+                    if(AtMain())return true;
+                    if(canPlay&&SkippedReply<0){
+                        if(FreeTurn)return true;
+                        Answer(packet.hint);lanCommands++;
+                    }
+                    return false;
+                },"first main phase");
+                if(AtMain())break;
+                int next=NextPhase(),rev=Board.rev;
+                Verify(host&&(Board.phase=="draw"||Board.phase=="standby")&&
+                    next>=0&&Picks[next].act=="go","opening phase can be advanced");
+                Snap("room-"+Board.phase);
+                yield return Press(PickLabel(next));
+                lanCommands++;
+                yield return NetworkWait(()=>Board.rev>rev,"opening phase acknowledged");
+            }
             int began=Board.rev,serial=roomSerial;
             if(host){
                 yield return NetworkWait(()=>File.Exists(waiting),"guest menu open");
