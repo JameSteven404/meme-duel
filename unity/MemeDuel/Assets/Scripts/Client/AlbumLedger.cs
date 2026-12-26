@@ -28,6 +28,10 @@ namespace MemeDuel
     [Serializable] internal sealed class AlbumLedger
     {
         public int schema=1,revision,balance;
+        // A restored backup can reach the same revision by a different purchase.
+        // Old saves have no stamp until the first committed change.
+        public string stamp;
+        public (int revision,string stamp) Version=>(revision,stamp??"");
         public int[] ink=new int[4];
         public List<AlbumStock> stock=new List<AlbumStock>();
         public List<AlbumOpening> history=new List<AlbumOpening>();
@@ -38,6 +42,7 @@ namespace MemeDuel
         static bool Keys(List<string> keys)=>keys!=null&&keys.All(AlbumRules.Key)&&keys.Distinct().Count()==keys.Count;
         public bool Valid()
         {
+            if(!string.IsNullOrEmpty(stamp)&&(stamp.Length!=32||!Guid.TryParseExact(stamp,"N",out _)))return false;
             if(schema!=1||revision<0||balance<0||ink==null||ink.Length!=4||ink.Any(i=>i<0)||
                history==null||stock==null||!Keys(promises)||!Keys(rewards)||!Keys(goods))return false;
             var seen=new HashSet<(string,string,int)>();
@@ -107,17 +112,18 @@ namespace MemeDuel
         }
     }
 
-    // Build on opening the album or on a revision change. The deck lists overlap,
+    // Build on opening the album or on a version change. The deck lists overlap,
     // and the same card may live in multiple stacks with different grades or finishes.
     internal sealed class AlbumProgress
     {
-        public readonly int Revision;
+        public readonly (int revision,string stamp) Version;
+        public int Revision=>Version.revision;
         public readonly AlbumPage All;
         public readonly IReadOnlyDictionary<string,AlbumPage> ByFamily,ByClan;
 
         internal AlbumProgress(AlbumRules rules,AlbumLedger book,IEnumerable<Entry> catalogue)
         {
-            Revision=book.revision;
+            Version=book.Version;
             var owned=new HashSet<string>(book.stock.Where(s=>s.count>0).Select(s=>s.id),StringComparer.Ordinal);
             var rows=catalogue.Select(c=>(c.original.id,c.original.family,c.original.held,clan:Clans.Name(c)))
                 .Distinct().ToArray();
@@ -155,14 +161,15 @@ namespace MemeDuel
         public AlbumProgress Progress(AlbumLedger snapshot,IEnumerable<Entry> catalogue)=>
             new AlbumProgress(Rules,snapshot,catalogue);
 
-        bool Change(int? expected,Func<AlbumLedger,bool> apply)
+        bool Change((int revision,string stamp)? expected,Func<AlbumLedger,bool> apply)
         {
             using(Journal.Lock(FileKey)){
                 var book=Load();
-                if(expected.HasValue&&expected.Value!=book.revision)
+                if(expected.HasValue&&expected.Value!=book.Version)
                     throw new InvalidOperationException("Sổ vừa đổi ở cửa sổ khác. Hãy xem lại số dư.");
                 if(!apply(book))return false;
                 book.revision=checked(book.revision+1);
+                book.stamp=Guid.NewGuid().ToString("N");
                 AlbumRules.Require(book.Valid(),"Giao dịch chưa thể ghi, sổ cũ vẫn được giữ.");
                 Journal.Store(FileKey,book);
                 return true;
@@ -197,7 +204,7 @@ namespace MemeDuel
             });
         }
 
-        public AlbumOpening Open(string key,int quantity,int expected)
+        public AlbumOpening Open(string key,int quantity,(int revision,string stamp) expected)
         {
             var policy=Rules.Policy;
             var pack=Rules.Find(key);
@@ -226,7 +233,7 @@ namespace MemeDuel
             });
             return opening;
         }
-        public void Salvage(string id,string power,int coat,int quantity,int expected)
+        public void Salvage(string id,string power,int coat,int quantity,(int revision,string stamp) expected)
         {
             if(quantity<=0)throw new ArgumentOutOfRangeException(nameof(quantity));
             Change(expected,book=>{
@@ -239,7 +246,7 @@ namespace MemeDuel
                 return true;
             });
         }
-        public AlbumCard Craft(string id,int expected)
+        public AlbumCard Craft(string id,(int revision,string stamp) expected)
         {
             AlbumCard made=null;
             Change(expected,book=>{
@@ -255,7 +262,7 @@ namespace MemeDuel
 
         // The dressing room resolves milestone goods itself. Only charge for
         // entries it offers for play-earned currency. Buy the selection once.
-        public bool Unlock(IReadOnlyDictionary<string,int> prices,int expected)
+        public bool Unlock(IReadOnlyDictionary<string,int> prices,(int revision,string stamp) expected)
         {
             if(prices==null||prices.Count==0||prices.Any(e=>!AlbumRules.Key(e.Key)||e.Value<=0))
                 throw new ArgumentException("Danh sách trang trí chưa hợp lệ.");

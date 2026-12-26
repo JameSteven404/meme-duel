@@ -40,7 +40,7 @@ Một ô trong sổ ứng với một `original.id` đã có bậc. Mỗi ô tí
 | Bẫy | 17 | 113 | 130 | 0 |
 | Toàn kho | 94 | 787 | 881 | 52 |
 
-Đọc `var book=CardAlbum.Read()` rồi `var pages=CardAlbum.Progress(book,db.cards)`. Truyền toàn bộ kho vào hàm trước khi lọc để tính được những mã ngoài đợt. Giữ kết quả theo `pages.Revision` và đọc lại sau giao dịch hoặc khi cửa sổ khác thay sổ. Mỗi mục trong `pages.ByClan`, `pages.ByFamily` và phần tổng `pages.All` có cùng cách tính.
+Đọc `var book=CardAlbum.Read()` rồi `var pages=CardAlbum.Progress(book,db.cards)`. Truyền toàn bộ kho vào hàm trước khi lọc để tính được những mã ngoài đợt. Giữ kết quả theo `pages.Version` và đọc lại sau giao dịch hoặc khi cửa sổ khác thay sổ. Mỗi mục trong `pages.ByClan`, `pages.ByFamily` và phần tổng `pages.All` có cùng cách tính.
 
 - `Cards` giữ các ô của đợt theo thứ tự kho. Dùng `id` để tìm đúng mặt lá và `owned` để biết ô nào cần hiện màu xám.
 - Hiện `Collected / Total` cho đợt đang thu thập. `Missing` là số mã còn cần tìm trong đợt. `Active` gồm cả `OutsidePool` đang mở ngoài đợt. `Shelved` là số mã đã cất, không yêu cầu người chơi tìm.
@@ -57,14 +57,16 @@ Bìa phản ánh số lá **đang giữ**. Phân rã bản cuối làm ô đó t
 
 ## Ghép vào giao diện
 
-Từ mã máy khách, lấy `CardAlbum.Read()` khi vào màn, giữ `revision` của ảnh chụp. Gọi `Open(packKey,quantity,revision)`, `Salvage(id,power,coat,quantity,revision)`, `Craft(id,revision)` hoặc `Unlock(prices,revision)` sau xác nhận. Đọc lại khi thành công hoặc gặp sổ vừa đổi ở cửa sổ khác. Hiện đã nối thưởng vào ván thật và chuẩn bị giao diện lập trình cho mở gói, lịch sử, phân rã và chế. Chưa có màn mở gói hoàn chỉnh. Phần trang trí dùng chung ví ở C5.
+Khi vào màn, đọc `var book=CardAlbum.Read()` và giữ `var version=book.Version` cùng giá, số dư, vật phẩm và bảo đảm đang hiển thị. Khi người chơi xác nhận, truyền đúng giá trị đã giữ cho `Open(packKey,quantity,version)`, `Salvage(id,power,coat,quantity,version)`, `Craft(id,version)` hoặc `Unlock(prices,version)`. Nếu sổ thay đổi, hiển thị lại thông tin mới và chờ xác nhận mới. Đọc lại sổ sau giao dịch thành công. Thưởng đã nối vào ván thật. Màn mở gói đang xây dựng. Phần trang trí C5 dùng chung ví.
 
-`collection.json` nằm trong hồ sơ cùng `player.json`. Mỗi thao tác khóa riêng sổ, đọc lại, kiểm phiên, đổi số dư và vật phẩm trong một lần thay tệp. Trước khi ghi, kiểm chồng, giá, lịch sử và bảo đảm. Khi tệp chính hỏng, Journal đọc bản dự phòng và giữ tệp hỏng khi ghi lần sau. Nếu cả hai hỏng thì báo lỗi, giữ nguyên. Kết quả ván được ghi trước. Khi đọc lại kết quả hợp lệ, khoản chưa ghi được thử lại theo cùng biên nhận. Một lần đọc lại không trả thưởng hai lần.
+`Version` gồm số thứ tự `revision` và mã riêng `stamp` cho từng lần ghi thành công. Sau phục hồi, hai sổ cùng số thứ tự có thể khác số dư hoặc khác lời hứa UR. Lệnh dùng xác nhận cũ sẽ bị từ chối trước khi trừ tiền hay đổi vật phẩm. Sổ cũ thiếu `stamp` vẫn đọc được, dùng chuỗi rỗng cho tới giao dịch mới đầu tiên.
+
+`collection.json` nằm cạnh `player.json`. Mỗi thao tác khóa riêng sổ, đọc lại, kiểm phiên, đổi số dư và vật phẩm trong một lần thay tệp. Trước khi ghi, kiểm chồng, giá, lịch sử và bảo đảm. Khi tệp chính hỏng, Journal đọc bản dự phòng và giữ tệp hỏng khi ghi lần sau. Nếu cả hai hỏng thì báo lỗi, giữ nguyên. Kết quả ván được ghi trước. Mỗi lần đọc lại kết quả thắng hợp lệ, game đối chiếu biên nhận đang có trên đĩa dưới khóa. Nhờ vậy có thể cấp lại khoản còn thiếu sau phục hồi, kể cả trong cửa sổ đã nhận khoản đó trước khi tệp hỏng. Biên nhận còn trên đĩa sẽ chặn cấp trùng.
 
 Đây là sổ cục bộ. Giới hạn mỗi tệp của Journal là 4 MiB. Lịch sử giữ đủ các lần mở, chưa phân trang trên đĩa. Chạm giới hạn thì từ chối ghi, không tự xóa lịch sử. Trước khi phát hành dài hạn cần phân trang và thử di chuyển hồ sơ lớn. Chưa có đồng bộ tài khoản hay đối chiếu ví qua mạng.
 
 ## Kiểm
 
-- `./scripts/arena/check-collection.ps1` dùng Roslyn đi kèm Unity, chạy mã giao dịch và Journal thật trong thư mục thử. Kiểm ngoài Player dùng System.Text.Json và chỉ đọc các trường cần thiết từ kho. Dùng chính Clans.cs để chia tộc. Thử bốn bộ tặng, bỏ lần lượt từng mã trong 94 mã, mất bản cuối rồi chế lại, kiểm không trả thưởng lặp. Quét các ngưỡng tỷ lệ, nhận lại, tranh chấp hai cửa sổ, bảo đảm gói, tệp chỉ đọc, phục hồi và cả hai tệp cùng hỏng.
+- `./scripts/arena/check-collection.ps1` dùng Roslyn đi kèm Unity, chạy mã giao dịch và Journal thật trong thư mục thử. Kiểm ngoài Player dùng System.Text.Json và chỉ đọc các trường cần thiết từ kho. Dùng chính Clans.cs để chia tộc. Thử bốn bộ tặng, bỏ lần lượt từng mã trong 94 mã, mất bản cuối rồi chế lại, kiểm không trả thưởng lặp. Quét các ngưỡng tỷ lệ, nhận lại, tranh chấp hai cửa sổ, bảo đảm gói, tệp chỉ đọc, phục hồi và cả hai tệp cùng hỏng. Kiểm thêm sổ cũ thiếu mã phiên. Khi khôi phục làm trùng số thứ tự, cả bốn lệnh từ xác nhận cũ phải bị từ chối và giữ nguyên từng byte của sổ.
 - `node scripts/arena/languages.mjs --unity` kiểm bản dịch, ký tự và gói dữ liệu.
-- Trong ca được dùng game, chạy `./scripts/arena/check-player.ps1 -Player <đường-dẫn> -Scenario ledger -Label <nhãn-mới>`. Lượt này thắng thật chương đầu, thử đọc lại, sau đó cấp các biên nhận giả lập riêng trong hồ sơ QA để thử cả hộp với JsonUtility thật. Xem `ledger.log` để đối chiếu tiến độ từng tộc sau bộ tặng đầu tiên. Dự kiến đủ 22 mã riêng, gồm 6 Meme GIF, 12 Meme tĩnh cùng 1 phép và 3 bẫy.
+- Trong ca được dùng game, chạy `./scripts/arena/check-player.ps1 -Player <đường-dẫn> -Scenario ledger -Label <nhãn-mới>`. Lượt này thắng thật chương đầu, thử đọc lại và khôi phục từ bản dự phòng trước khi nhận thưởng. Kiểm biên nhận và đủ lá tặng sau hai lần đọc lại trong cùng cửa sổ. Sau đó cấp các biên nhận giả lập riêng trong hồ sơ QA để thử cả hộp với JsonUtility thật. Xem `ledger.log` để đối chiếu tiến độ từng tộc sau bộ tặng đầu tiên. Dự kiến đủ 22 mã riêng, gồm 6 Meme GIF, 12 Meme tĩnh cùng 1 phép và 3 bẫy.

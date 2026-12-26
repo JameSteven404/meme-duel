@@ -16,7 +16,7 @@ namespace MemeDuel
         {
             var pages=wallet.Progress(earned,db.cards);
             var unique=gift.Distinct().ToArray();
-            Verify(pages.Revision==earned.revision&&pages.All.Total==wallet.Rules.Count&&
+            Verify(pages.Version==earned.Version&&pages.All.Total==wallet.Rules.Count&&
                 pages.All.Active==db.Playable&&pages.All.Shelved==db.cards.Length-db.Playable,
                 "album matches the current library");
             Verify(pages.All.Collected==unique.Length&&pages.All.Cards.All(c=>c.owned==unique.Contains(c.id))&&
@@ -53,6 +53,8 @@ namespace MemeDuel
             var rules=wallet.Rules;
             var policy=rules.Policy;
             Verify(wallet.Read().revision==0&&wallet.Read().balance==0,"no reward for opening the app");
+            // Seed an empty backup before winning, inside this fresh QA profile.
+            Journal.Store(AlbumBank.FileKey,new AlbumLedger());
             var prize=Array.Find(policy.prizes,p=>p.episode==0);
             var deck=db.PlayDeck(db.PlayIndex(prize.deck));
             var gift=deck.main.Concat(deck.extra).ToArray();
@@ -83,22 +85,32 @@ namespace MemeDuel
             string pages=CheckAlbumPages(wallet,earned,gift);
             Verify(SaveGame(),"second save");
             var saved=ReadMatch("chapter",out var end);
-            Verify(saved!=null&&end.winner==0&&wallet.Read().revision==earned.revision,"resuming the winning tape pays once");
+            Verify(saved!=null&&end.winner==0&&wallet.Read().Version==earned.Version,"resuming the winning tape pays once");
+            var prior=earned.Version;
+            File.WriteAllText(Journal.PathOf(AlbumBank.FileKey),"{bad");
+            Verify(wallet.Read().rewards.Count==0,"backup predates victory");
+            ReadMatch("chapter",out _);
+            earned=wallet.Read();
+            Verify(earned.Version!=prior&&earned.revision==prior.revision&&earned.balance==policy.win&&
+                earned.rewards.SequenceEqual(new[]{"chapter/0"})&&earned.stock.Sum(s=>s.bound)==gift.Length,
+                "same window restores a missing reward");
+            ReadMatch("chapter",out _);
+            Verify(wallet.Read().Version==earned.Version,"restored receipt pays once");
             var fixedRoll=new AlbumBank(rules,new LowestRoll());
             var stack=earned.stock.First();
-            try{fixedRoll.Salvage(stack.id,stack.power,stack.coat,1,earned.revision);Verify(false,"bound card salvaged");}
+            try{fixedRoll.Salvage(stack.id,stack.power,stack.coat,1,earned.Version);Verify(false,"bound card salvaged");}
             catch(InvalidOperationException e) when(e.Message.Contains("phân rã")){}
             // Only synthetic receipts in this throwaway QA profile fund the box tests.
             int total=policy.price*(policy.box*2+1);
             for(int paid=earned.balance,n=0;paid<total;paid+=policy.win,n++)fixedRoll.Win("fixture/"+n);
             var snapshot=fixedRoll.Read();
             var pack=policy.packs.First(p=>p.featured.Length>0);
-            var first=fixedRoll.Open(pack.key,policy.box,snapshot.revision);
+            var first=fixedRoll.Open(pack.key,policy.box,snapshot.Version);
             Verify(first.nextPromise&&!first.usedPromise&&first.cards.Length==policy.box*policy.size,"box without UR");
-            var single=fixedRoll.Open(pack.key,1,snapshot.revision+1);
+            var single=fixedRoll.Open(pack.key,1,fixedRoll.Read().Version);
             Verify(single.nextPromise&&!single.usedPromise,"single pack preserves the guarantee");
             var again=new AlbumBank(ReadAlbumRules(),new LowestRoll());
-            var last=again.Open(pack.key,policy.box,snapshot.revision+2);
+            var last=again.Open(pack.key,policy.box,again.Read().Version);
             Verify(last.usedPromise&&!last.nextPromise&&last.cards.Last().power=="UR","promise across reopen");
             for(int i=0;i<last.cards.Length;i++)
                 if(i%policy.size>=pack.common)Verify(rules.Featured(pack.key,last.cards[i].id),"themed half");
@@ -107,14 +119,14 @@ namespace MemeDuel
             var plain=ledger.stock.First(s=>s.Free>=3&&s.coat==0&&s.power=="N");
             int needed=policy.craft/policy.salvage[plain.coat];
             int old=ledger.Owned(plain.id);
-            again.Salvage(plain.id,plain.power,plain.coat,needed,ledger.revision);
-            var made=fixedRoll.Craft(plain.id,ledger.revision+1);
+            again.Salvage(plain.id,plain.power,plain.coat,needed,ledger.Version);
+            var made=fixedRoll.Craft(plain.id,fixedRoll.Read().Version);
             var finished=again.Read();
             Verify(made.power==plain.power&&finished.ink.Sum()==0&&finished.Owned(plain.id)==old-needed+1&&
                 finished.stock.Sum(s=>s.bound)==gift.Length,"salvage and craft against the same grade");
             File.WriteAllText(Path.Combine(audit,"ledger.log"),"Power entries "+rules.Count+"; bound "+gift.Length+
                 "; receipts "+finished.rewards.Count+"; open "+finished.history.Count+"; drops "+finished.history.Sum(h=>h.cards.Length)+
-                "; revision "+finished.revision+"; replay did not duplicate; craft preserved gift."+pages);
+                "; revision "+finished.revision+"; backup reward restored once; replay did not duplicate; craft preserved gift."+pages);
         }
     }
 }
