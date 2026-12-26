@@ -35,10 +35,18 @@ Một phép thử tách biệt dùng hai bộ `verified-phong-an` nguyên gốc.
 
 ## Đối chiếu với nguồn chính thức
 
-Hai lỗi dưới đây tái hiện trước khi sửa bằng bản sao lá thử, có kiểm tra lại sau khi sửa. Cả hai đều nằm trong [chain.rs](../../arena/core/src/duel/chain.rs). Trong 885 dòng hiện tại chưa có bộ lọc kích hoạt chờ lý do `effect` hay chi phí lấy bài từ Deck.
+Hai lỗi SUM-25 và WIN-6 dưới đây tái hiện trước khi sửa bằng bản sao lá thử, có kiểm tra lại sau khi sửa. Cả hai đều nằm trong [chain.rs](../../arena/core/src/duel/chain.rs). Trong 885 dòng hiện tại chưa có bộ lọc kích hoạt chờ lý do `effect` hay chi phí lấy bài từ Deck.
 
 - **SUM-25.** Khi giải phép Dung hợp hoặc Nghi lễ, nguyên liệu hoặc vật hiến tế đưa xuống Mộ còn được tính là xuống Mộ bởi hiệu ứng. [DB 13222](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13222&request_locale=ja). Lõi giữ lý do gốc và chỉ nhận thêm điều kiện khi sự kiện chuyển xuống Mộ có chủ hiệu ứng. [Phép thử](../../arena/core/src/duel/tests/audit/material.rs) từ tay và trên sân cho thấy trước sửa dừng ở 8.000 LP, sau sửa lên 8.200 LP. Không tính là bị phá. Phí, gọi thường bằng hiến tế, Synchro và Link không qua chuỗi đều không kích hoạt nhầm.
 - **WIN-6, một khoản phí rồi chỉ rút số cố định cho mình.** [DB 12465](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=12465&ope=4&request_locale=ja) yêu cầu còn ít nhất 12 lá trước khi trừ 10 và rút 2. Trước sửa 11 vẫn được kích hoạt. [Phép thử](../../arena/core/src/duel/tests/audit/draw.rs) kiểm 11/12 cho cả hai ghế, 2/3 khi trả phí một lá từ bộ vào Mộ hoặc lên tay và 1/2 khi chỉ cho xem hoặc lấy phí từ tay. Phép thử đối chiếu số lượng. Lõi chưa có trục xuất úp. Phạm vi sửa chỉ gồm một khoản phí chọn số lá cố định từ bộ của mình, không áp cho hiệu ứng bắt buộc, nhiều bước, chọn đến N lá hay rút theo điều kiện.
+
+- **TGT-3 đến TGT-5 và TRG-23, mất mục tiêu khi giải.** [Phần 7 về từ nối của Konami](https://www.yugioh-card.com/eu/play/understanding-card-text/part-7-conjunction-functions/) cho phép làm từng phần độc lập với `also` ở lúc giải. Lõi phải nhớ có chọn mục tiêu khi kích hoạt, rồi mới loại các mục tiêu đã mất. Khi đối thủ đáp lại và lấy hết mục tiêu, các thao tác cần mục tiêu thất bại. Vẫn phải xét riêng các vế khác. Các phép thử ở [defects.rs](../../arena/core/src/duel/tests/defects.rs) dùng trực tiếp dữ liệu các lá hiện có.
+
+| Chuỗi | Trước | Sau |
+| --- | --- | --- |
+| CK-18 chọn AH-01, CN3 phá AH-01, còn CK-02 | Đối thủ còn 8.000 LP | 7.700 LP. Nếu thiếu CK-02 thì 8.000 LP |
+| AH-15 chọn PT1, CP44 trả PT1 về tay, còn AH-01 | Trong bộ còn 20 lá | 19 lá. Nếu thiếu AH-01 thì 20 lá |
+| TG-18 chặn đòn trực tiếp, Q13 lấy CK-02 từ Mộ về tay | Mất 1.700 LP | Giữ đủ 8.000 LP. CK-02 vẫn ở tay |
 
 **ST-16 và SS-9.** Đã đọc năm mục trước đây chưa tải được trong [sổ soát](SOAT-LOI-LUAT.md). Khi lật bẫy duy trì, một hiệu ứng phù hợp có thể dùng trong cùng một mắt xích. [DB 15435](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15435&request_locale=ja). Quyền lật ngay lượt úp còn cần điều kiện riêng. [DB 14557](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14557&request_locale=ja). Trong chuỗi vừa kích hoạt lá ấy, không thêm mắt xích khác của cùng lá. Lá đã ngửa từ trước có thể có nhiều mắt xích nếu các điều kiện khác cho phép. [DB 15752](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=15752&request_locale=ja). Hai ngoại lệ liên quan tới điều kiện đã ngửa sẵn và hiệu ứng chỉ nhận được sau khi giải. [DB 22345](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22345&request_locale=ja) và [DB 8401](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=8401&request_locale=ja).
 
@@ -56,9 +64,9 @@ Mẫu 15.210 ván gồm toàn bộ 39 × 39 cặp bộ có thứ tự, đổi ng
 
 | Chỉ tiêu | Kết quả |
 | --- | --- |
-| Câu hỏi và lựa chọn | 10.768.216 câu, 37.154.634 lựa chọn |
-| Sự kiện | 19.140.209 |
-| Kết thúc | 15.284 do LP, 7.527 do hết bài, 4 do điều kiện lá |
+| Câu hỏi và lựa chọn | 10.768.248 câu, 37.155.165 lựa chọn |
+| Sự kiện | 19.140.516 |
+| Kết thúc | 15.285 do LP, 7.526 do hết bài, 4 do điều kiện lá |
 | Kết thúc lượt đầu trong mẫu ngẫu nhiên | 0 |
 | Ván dài nhất | 78 lượt ở hạt 11465. Nhiều câu nhất là 3.127 ở hạt 18270 |
 | Chuỗi dài nhất quan sát tại cửa hỏi | 6 mắt xích |
@@ -74,13 +82,13 @@ Mẫu 15.210 ván gồm toàn bộ 39 × 39 cặp bộ có thứ tự, đổi ng
 
 ### Lặp tài nguyên và khóa đối thủ
 
-[Bộ dò](../../arena/core/src/duel/tests/audit/progress.rs) so thế trong cùng lượt ở cửa hành động tự do. Cùng chặng, vị trí, tư thế, bên điều khiển từng lá và danh sách lệnh vẫn có thể khác số lần đã đánh. Có 1.400 lần gặp lại, trong đó hai lần tăng LP, số lần gọi thường hoặc bộ đếm. Cả hai lần đều tăng 600 LP và tiêu một lần trong tối đa hai lần đánh của quái tấn công.
+[Bộ dò](../../arena/core/src/duel/tests/audit/progress.rs) so thế trong cùng lượt ở cửa hành động tự do. Cùng chặng, vị trí, tư thế, bên điều khiển từng lá và danh sách lệnh vẫn có thể khác số lần đã đánh. Có 1.399 lần gặp lại, trong đó hai lần tăng LP, số lần gọi thường hoặc bộ đếm. Cả hai lần đều tăng 600 LP và tiêu một lần trong tối đa hai lần đánh của quái tấn công.
 
 - Hạt 2590, lượt 7, bước 744 → 806. CS-E5 gặp CE1-BR1. LP từ 8.000/6.300 thành 8.600/5.550. Người chơi chuyển sang cuối giao chiến.
 - Hạt 9216, lượt 3, bước 280 → 342. US7 gặp US-E3. LP từ 8.500/8.000 thành 8.450/8.600. Đòn thứ hai chọn US4.
 - Trên bàn thử riêng, PN20 hồi sinh từng GI23 và OP7. Quái gọi lại lấy chính phép đó từ Mộ. Lặp được năm lần rồi dừng vì kín ô quái chính dù trong Mộ còn mục tiêu thứ sáu. [T141](../../arena/core/src/duel/tests/triggers.rs) vẫn thử ngắt vòng vô hạn bằng lá giả.
 
-Trong 609.828 lượt trọn, loại lượt cuối mỗi ván, 1.094 lượt không có nước chủ động ngoài qua chặng, bỏ qua hoặc thao tác bắt buộc. Dài nhất bảy lượt liên tiếp của cùng một ghế, ví dụ hạt 19434. Trong 31 lượt như vậy có lệnh cấm, bỏ lệnh cấm trên bản sao tại các cửa đã hỏi không mở lại kích hoạt nào. Đây là đối chứng cục bộ, không tái dựng những cửa đã bị lược tự động.
+Trong 609.892 lượt trọn, loại lượt cuối mỗi ván, 1.095 lượt không có nước chủ động ngoài qua chặng, bỏ qua hoặc thao tác bắt buộc. Dài nhất bảy lượt liên tiếp của cùng một ghế, ví dụ hạt 19434. Trong 31 lượt như vậy có lệnh cấm, bỏ lệnh cấm trên bản sao tại các cửa đã hỏi không mở lại kích hoạt nào. Đây là đối chứng cục bộ, không tái dựng những cửa đã bị lược tự động.
 
 Quét các nhánh hiệu ứng của 885 dòng được 16 lệnh `Lock`, đều giới hạn bẫy đối phương trong vùng phép bẫy tới hết lượt. Với DD28, PN6 có thể đáp trước khi lệnh cấm giải, bị chặn sau đó rồi dùng lại ở lượt sau. Chưa thấy khóa tuyệt đối hay vòng sinh tài nguyên vô hạn. Phép dò có thể bỏ sót vòng đổi vị trí, thay tên lá hoặc đi qua nhiều lượt.
 
@@ -89,7 +97,7 @@ Quét các nhánh hiệu ứng của 885 dòng được 16 lệnh `Lock`, đều
 Từ thư mục gốc, trong phiên PowerShell mới có Cargo và bộ công cụ của dự án. Mỗi phép thử dùng dữ liệu trong kho, không đọc hồ sơ người chơi. Lệnh đầu chạy nhóm thường gồm sáu ván ngẫu nhiên. Phép đo dài và phép dò mở đầu cần chạy riêng. Tên tệp ma trận trỏ tới tệp tạm, chỉ thay bản trong tài liệu sau khi so kết quả.
 
 ```powershell
-cargo test --locked -p meme-duel-core --lib -- duel::pool::meme bridge::tests::custom_decks duel::tests::audit
+cargo test --locked -p meme-duel-core --lib -- duel::tests::defects::lost_target duel::pool::meme bridge::tests::custom_decks duel::tests::audit
 
 $env:RUST_TEST_THREADS = '1'
 $env:MEME_AUDIT_DUELS = '22815'
@@ -107,6 +115,6 @@ $env:MEME_AUDIT_TRACE = '1'
 cargo test --locked --release -p meme-duel-core --lib duel::tests::audit::audit_duels -- --exact --nocapture
 ```
 
-Ba lần đo cùng 22.815 hạt (trước sửa, sau SUM-25 và sau cả hai sửa đổi) cho bảng trùng từng byte. Các lần chạy lại không làm tăng mẫu số.
+Ba lần đo cùng 22.815 hạt (trước sửa, sau SUM-25 và sau WIN-6) cho bảng trùng từng byte. Lần thứ tư sau sửa mất mục tiêu vẫn có 574 ô với số hạt cụ thể. Hai ô ở Standby thay đổi hạt nhỏ nhất. Lp ở ô quái của bên kia đổi từ 6046 sang 8146. Resolved trong Mộ bên đang lượt đổi từ 687 sang 1424. Số ván kết thúc do LP tăng ròng một, số ván hết bài giảm ròng một. Đã chạy lại 15.800 lần thử mở đầu, thống kê thắng không đổi. Các lần chạy lại không làm tăng mẫu số.
 
 Phạm vi kiểm là lõi Rust và yêu cầu kiểm bộ qua cầu nối. Không dùng Player, đối thủ do bot điều khiển hay đường truyền LAN để lấy các số trên.

@@ -48,6 +48,60 @@ fn a_boost_for_one_attack_ends_when_the_attack_is_negated() {
     }
     assert!(boosted > 0, "không lần nào đồng xu ngửa");
 }
+/// TRG-23, TGT-4/5. Đã có mục tiêu hợp lệ lúc bật lá. Sau khi đối
+/// thủ phá nó, phần độc lập vẫn kiểm điều kiện ở đúng lúc giải chuỗi.
+#[test]
+fn lost_target_does_not_cancel_independent_damage() {
+    for theme in [false, true] {
+        let mut s = bench(all(), "AH-01", 3, 0);
+        let x = s.unit(0, "AH-01");
+        if theme {
+            s.unit(0, "CK-02");
+        }
+        let (a, b) = (s.hand(0, "CK-18"), s.set(1, "CN3"));
+        let mut d = s.duel();
+        d.use_(a);
+        use_both(&mut d, a, b, x);
+        d.calm();
+        assert_eq!(d.zone(x), Zone::Grave);
+        assert_eq!(d.lp(1), if theme { 7700 } else { 8000 });
+    }
+}
+
+#[test]
+fn lost_target_still_draws_only_when_the_theme_is_present() {
+    for theme in [false, true] {
+        let mut s = bench(all(), "PT1", 3, 0);
+        let x = s.unit(1, "PT1");
+        if theme {
+            s.unit(0, "AH-01");
+        }
+        let (a, b) = (s.hand(0, "AH-15"), s.set(1, "CP44"));
+        let mut d = s.duel();
+        let left = d.live.p[0].deck.len();
+        d.use_(a);
+        use_both(&mut d, a, b, x);
+        d.calm();
+        assert_eq!(d.zone(x), Zone::Hand);
+        assert_eq!(d.live.p[0].deck.len(), left - usize::from(theme));
+    }
+}
+
+/// TRG-21. Mất mục tiêu để gọi từ Mộ không làm đòn đánh đã chặn có hiệu lực lại.
+#[test]
+fn lost_target_cannot_reverse_the_independent_first_step() {
+    let mut s = bench(all(), "PT1", 3, 0);
+    let attacker = s.unit(0, "AH-01");
+    let x = s.add(1, "CK-02", Zone::Grave);
+    let (block, rescue) = (s.set(1, "TG-18"), s.set(1, "Q13"));
+    let mut d = s.duel();
+    d.hit(attacker, None);
+    use_both(&mut d, block, rescue, x);
+    d.calm();
+    assert_eq!(d.zone(x), Zone::Hand);
+    assert_eq!(d.lp(1), 8000);
+}
+
 /// TRG-22: "A và B" là làm cả hai hoặc không làm gì.
 #[test]
 fn and_does_nothing_when_the_card_itself_is_gone() {
