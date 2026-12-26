@@ -51,9 +51,12 @@ function Copy-FamiliarInputs([string]$From,[string]$To,[string[]]$Patterns) {
     }
 }
 
-foreach ($dir in @('ProjectSettings','Packages','Assets\Scripts\Familiars','Assets\Resources\Familiars',
-                   'Assets\Scripts\Headliner','Assets\Resources\Headliner')) {
+foreach ($dir in @('ProjectSettings','Packages','Assets\Scripts\Familiars','Assets\Resources\Familiars')) {
     Copy-FamiliarInputs (Join-Path $source $dir) (Join-Path $project $dir) @('*')
+}
+# Historical models are only loaded by the stand-alone gallery, outside the game.
+foreach ($part in @('Scripts','Resources')) {
+    Copy-FamiliarInputs (Join-Path $source "Archive\$part\Headliner") (Join-Path $project "Assets\$part\Headliner") @('*')
 }
 Copy-FamiliarInputs (Join-Path $PSScriptRoot 'probes') (Join-Path $project 'Assets\Scripts\Familiars') @('DuelFamiliar.GroundAudit.cs')
 $studio = Join-Path $project 'Assets\Resources\Studio'

@@ -38,7 +38,7 @@ namespace MemeDuel
         {
             if(!isAudit)return;
             Debug.Log("Audit • "+audit+" • "+scenario);
-            if(scenario=="companions"||scenario=="ornaments"||scenario=="movie"||scenario=="chain"||scenario=="impact"||scenario=="festival"||scenario=="feedback"||scenario=="sounds"||scenario=="clip")Time.captureFramerate=30;
+            if(scenario=="candidates"||scenario=="companions"||scenario=="ornaments"||scenario=="movie"||scenario=="chain"||scenario=="impact"||scenario=="festival"||scenario=="feedback"||scenario=="sounds"||scenario=="clip")Time.captureFramerate=30;
             else if(scenario=="click")Time.captureFramerate=24;
             else if(scenario=="motion"||scenario=="fight"||scenario=="clan"||scenario=="popcat")Time.captureFramerate=60;
             StartCoroutine(AuditGuard());
@@ -99,6 +99,7 @@ namespace MemeDuel
             if(scenario=="menus"){yield return MenuTour();yield break;}
             if(scenario=="feedback"){yield return FeedbackTour();yield break;}
             if(scenario=="themes"){yield return ThemeTour();yield break;}
+            if(scenario=="candidates"){yield return CandidateTour();yield break;}
             if(scenario=="fight"){yield return FightTest();yield break;}
             if(scenario=="impact"||scenario=="festival"){yield return ImpactTest();yield break;}
             if(scenario=="click"){yield return ClickTest();yield break;}
@@ -130,7 +131,7 @@ namespace MemeDuel
             Snap("home");
             GoSetup();yield return Drawn;yield return Drawn;Snap("setup");
             Change(Place.Mascots);yield return new WaitForSecondsRealtime(.48f);yield return Drawn;Snap("pets");
-            stage.ShowOutfit(true);yield return Drawn;yield return Drawn;Snap("costume");stage.ShowOutfit(false);
+            stage.InspectMate(true);yield return Drawn;yield return Drawn;Snap("cat-close");stage.InspectMate(false);
             Change(Place.Chapters);yield return Drawn;yield return Drawn;Snap("chapters");
             BeginLines(0,0);yield return new WaitForSecondsRealtime(.55f);yield return Drawn;Snap("story");
             TalkNext();yield return new WaitForSecondsRealtime(.34f);yield return Drawn;Snap("bit");

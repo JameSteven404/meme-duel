@@ -37,11 +37,15 @@ namespace MemeDuel
             public Sheet[] states;
         }
         // The colour of each field's light on a neutral grey, for the cut-outs.
-        static readonly Vector3[] tones={new Vector3(1.03f,1.005f,1.07f),new Vector3(1.04f,.99f,.9f),new Vector3(.6f,.76f,.92f),new Vector3(1.15f,1.16f,1.15f),new Vector3(1.16f,1.13f,1.09f)};
-        // The stone fields grow darker towards their ends, and the pits and stands were cut with that shade on them.
-        // The meme field and its key cap (stand 0) are lit evenly, so a piece that changes sides needs the shade taken off or put on.
+        static readonly Vector3[] tones={
+            new Vector3(.86f,.93f,1),new Vector3(1.04f,.99f,.9f),new Vector3(.6f,.76f,.92f),
+            new Vector3(1.15f,1.16f,1.15f),new Vector3(1.03f,1.005f,1.07f)
+        };
+        static readonly Vector3[] draftTones={tones[0],new Vector3(1,.90f,.78f),new Vector3(.92f,.85f,1)};
+        // Stand 0 and the old colourful field share the same even lighting.
         const float PitShade=.87f,StandShade=.79f;
-        static readonly string[] files={"meme","sandstone","slate","jade","cement"};
+        static readonly string[] files={null,"sandstone","slate","jade","meme"};
+        static readonly string[] deskFiles={"keystroke","roast","mixtape"};
         static readonly string folder=Path.Combine(Application.streamingAssetsPath,"Field");
         static readonly Dictionary<(int skin,int ring,int stand,int seat,int gate),Task<Sheet>> jobs=new Dictionary<(int,int,int,int,int),Task<Sheet>>();
 
@@ -102,15 +106,20 @@ namespace MemeDuel
         }
         static Sheet Lay(int skin,int ring,int stand,int seat,int gate)
         {
+            // The user can choose a different sample while a task is reading its two files.
+            // Resolve both using the key captured on enqueue, never the live menu option.
+            int draft=skin-Count;
+            string field=draft>=0?deskFiles[draft]:files[skin];
+            var light=draft>=0?draftTones[draft]:tones[skin];
             string side=seat==0?"near":"far";
             var sheet=new Sheet();
-            sheet.px=Decode(Path.Combine(folder,files[skin]+"-"+side+".jpg"),out sheet.w,out sheet.h);
+            sheet.px=Decode(Path.Combine(folder,field+"-"+side+".jpg"),out sheet.w,out sheet.h);
             int nx,ny,high;
             Vector3[] relief;
-            using(var r=new BinaryReader(File.OpenRead(Path.Combine(folder,files[skin]+".rel")))){
+            using(var r=new BinaryReader(File.OpenRead(Path.Combine(folder,field+".rel")))){
                 nx=r.ReadInt32();ny=r.ReadInt32();int wide=r.ReadInt32();high=r.ReadInt32();
                 // The decoder shrinks anything wider than 4096, and then the pieces would land in the wrong place.
-                if(wide!=sheet.w)throw new IOException("Sai cỡ ảnh sân: "+files[skin]);
+                if(wide!=sheet.w)throw new IOException("Sai cỡ ảnh sân: "+field);
                 var raw=r.ReadBytes(nx*ny*6);
                 relief=new Vector3[nx*ny];
                 for(int i=0,k=0;i<relief.Length;i++,k+=6)
@@ -120,7 +129,7 @@ namespace MemeDuel
             int top=seat==0?high-sheet.h:0;
             var rim=new Slip("ring"+ring+"-"+side);
             if(gate!=ring)rim.UseGate(new Slip("ring"+gate+"-"+side),seat);
-            var tone=skin==0?tones[0]/PitShade:tones[skin];
+            var tone=skin==Meme?light/PitShade:light;
             Slip[] states=null;
             var hole=new RectInt();
             byte[] under=null;
@@ -135,7 +144,7 @@ namespace MemeDuel
             }
             rim.Rise(relief,nx);rim.Paint(sheet.px,sheet.w,sheet.h,0,top,tone);
             var foot=new Slip("stand"+stand+"-"+side);
-            foot.Rise(relief,nx);foot.Paint(sheet.px,sheet.w,sheet.h,0,top,tones[skin]*(skin==0?stand==0?1:1/StandShade:stand==0?StandShade:1));
+            foot.Rise(relief,nx);foot.Paint(sheet.px,sheet.w,sheet.h,0,top,light*(skin==Meme?stand==0?1:1/StandShade:stand==0?StandShade:1));
             Weave(sheet,relief,nx,ny,(seat==0?top:sheet.h)/(float)high,seat,hole);
             if(states!=null)sheet.states=Array.ConvertAll(states,p=>State(sheet,under,relief,nx,ny,high,top,hole,p,tone));
             Crack(sheet,seat,true);
@@ -146,7 +155,12 @@ namespace MemeDuel
         internal static Texture2D Photo(string kind,int i)
         {
             var print=new Texture2D(2,2,TextureFormat.RGBA32,true){name=kind+i,wrapMode=TextureWrapMode.Clamp};
-            print.LoadImage(File.ReadAllBytes(Path.Combine(folder,"photo-"+kind+i+".jpg")),true);
+            string key=kind+i;
+            if(kind=="table"){
+                if(i==0)key=deskFiles[BoardOption];
+                else if(i==Meme)key="table0";
+            }
+            print.LoadImage(File.ReadAllBytes(Path.Combine(folder,"photo-"+key+".jpg")),true);
             return print;
         }
         static float Half16(byte[] raw,int at)=>Mathf.HalfToFloat((ushort)(raw[at]|raw[at+1]<<8));

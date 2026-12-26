@@ -35,6 +35,8 @@ namespace MemeDuel
         public bool neon;
         // gate is one-based. Older saves link the banished rim to the grave.
         public int sleeve,homeArt,gate;
+        // Local previews. Neither the seat ID nor an earned cosmetic is replaced.
+        public int defaultDesk,catForm;
         public string deckLooks;
         // True keeps every card on its print. Absent in a profile saved before the clips existed.
         public bool stillCards;
@@ -126,6 +128,7 @@ namespace MemeDuel
                 reel=JsonUtility.FromJson<Highlights>(Resources.Load<TextAsset>("GameArt/showcase").text);
                 ReadPractice();
                 RecoverProgress();
+                RestoreTableReview();
                 prints=new Prints(db);
                 audioBus=gameObject.AddComponent<DuelAudio>();
                 G.Touch=FeedbackTap;G.Point=FeedbackPoint;
@@ -155,7 +158,7 @@ namespace MemeDuel
             if(DuelStage.Stone==stone)return;
             bool table=stage.IsDuel,wardrobe=stage.IsStudio;
             int look=stage.studioIndex;
-            bool close=stage.CloseMate,own=stage.FieldStand,costume=stage.Outfit;
+            bool close=stage.CloseMate,own=stage.FieldStand;
             stage.CancelScene();stage.Remove();
             DuelStage.Stone=stone;
             stage=new DuelStage(transform,db,prints){sound=audioBus,HandPrint=HandPrint,live=true};
@@ -163,13 +166,14 @@ namespace MemeDuel
             stage.studioIndex=look;
             stage.SetMode(table,wardrobe);
             if(close){stage.InspectMate(true);stage.MatchStand(own);}
-            if(costume)stage.ShowOutfit(true);
             if(Board!=null&&page==Place.Arena)stage.State(Board);
         }
         void Apply()
         {
             if(page==Place.Arena||page==Place.Mascots)UseField(!Printed);
             ApplyAudioSettings();
+            StoneArt.SetBoardOption(profile.defaultDesk);
+            stage.SetCatOption(profile.catForm);
             prints.sleeve=StoneArt.Shown(profile.sleeve);
             stage.personalGate=profile.gate>0?StoneArt.Shown(profile.gate-1):-1;
             bool inMatch=page==Place.Arena&&match!=null;
@@ -378,7 +382,7 @@ namespace MemeDuel
                 else if(hasChoice)GUIReset();
                 else Pop(Overlay.Pause);
             }else if(page==Place.Field){if(stage.ViewingItem)EndLook();else LeaveField();}
-            else if(page==Place.Mascots&&(stage.CloseMate||stage.Outfit)){spinPet=mateHeld=false;stage.InspectMate(false);}
+            else if(page==Place.Mascots&&stage.CloseMate){spinPet=mateHeld=false;stage.InspectMate(false);}
             else if(page==Place.Mascots&&wardrobeFromSetup){GoSetup(curatedMatch);}
             else if(page==Place.Framing){LeaveFraming();}
             else if(page==Place.ClipRoom)Change(clipFromLibrary?Place.Library:Place.Archive);

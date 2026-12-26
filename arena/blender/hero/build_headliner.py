@@ -285,7 +285,7 @@ def main():
     thruster_pack(core)
     args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
     project = Path(__file__).resolve().parents[3]
-    target = Path(args[0]) if args else project / 'unity/MemeDuel/Assets/Resources/Headliner/MuopAtlas.fbx'
+    target = Path(args[0]) if args else project / 'unity/MemeDuel/Archive/Resources/Headliner/MuopAtlas.fbx'
     target.parent.mkdir(parents=True,exist_ok=True)
     finish_scene(target, Path(args[1]) if len(args)>1 else None)
 

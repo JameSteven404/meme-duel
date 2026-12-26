@@ -324,6 +324,8 @@ internal static class CollectionTest
         var empty=bank.Read();
         var off=catalog.Quote(0,ThemeSets.All,empty,0,plain);
         Check(off.Cost==0&&!off.CanUse(0)&&off.requires==0,"free default is already worn");
+        var bright=catalog.Quote(4,0,empty,0,plain);
+        Check(!catalog.Has(4,0,empty,0)&&bright.Cost>0&&!bright.CanUse(0)&&bright.CanUse(bright.Cost),"colourful field is earned, not required");
         var locked=catalog.Quote(2,ThemeSets.All,empty,0,plain);
         Check(locked.requires==1&&!locked.CanUse(int.MaxValue),"achievement cannot be bought");
         Check(catalog.Quote(2,ThemeSets.All,empty,1,plain).requires==2,"second milestone still locked");

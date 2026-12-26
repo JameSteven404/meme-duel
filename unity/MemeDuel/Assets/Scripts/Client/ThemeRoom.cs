@@ -28,7 +28,7 @@ namespace MemeDuel
             var deck=db.PlayDeck(index);
             var ink=ThemeInk(style);
             Picture(r,Tile(style==2?"board":"global-board"));
-            Box(r,style==2?C(0x0c1032,.42f):C(0x052521,.36f));
+            Box(r,style==2?C(0x0c1032,.42f):style==StoneArt.Meme?C(0x431344,.44f):C(0x052521,.36f));
             float z=r.width/1600;
             // The three featured prints stay within the poster including rotation.
             for(int i=0;i<3;i++){

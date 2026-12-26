@@ -109,38 +109,6 @@ namespace MemeDuel
             }
             // Tiny material details after the main hit land between the boom
             // and the falling counter. The four sounds come from the rigs.
-            void Companion(int model)
-            {
-                switch(model){
-                    case 0: // headphones
-                        Glide(.039,.071,741,1051,.196f,-.23f,true);
-                        Glide(.107,.158,1051,388,.214f,.16f);
-                        Brush(.114,.172,.187f,.62f);
-                        break;
-                    case 1: // pixel display
-                        for(int i=0;i<4;i++){
-                            int hz=1440-i*207;
-                            Glide(.048+i*.037,.034,hz,hz,.161f,(i%2==0?.3f:-.3f));
-                        }
-                        break;
-                    case 2: // cup
-                        Plate(.114,1041,.145f,.19f);
-                        Plate(.241,804,.115f,-.20f);
-                        Brush(.18,.11,.21f,.75f);
-                        break;
-                    case 3: // two flaps
-                        for(int i=0;i<2;i++){
-                            double t=.072+i*.096;
-                            Brush(t,.079,.48f,.58f,i==0?-.45f:.45f);
-                            Glide(t,.097,573,356,.183f);
-                            Glide(t+.008,.089,1137,716,.112f);
-                        }
-                        break;
-                    default:
-                        MateImpact(model);
-                        break;
-                }
-            }
         }
     }
 }

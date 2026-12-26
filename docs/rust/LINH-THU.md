@@ -1,41 +1,47 @@
-# Meme Duel · Tám linh thú, bốn bệ sân và bốn trang phục 3D
+# Ba sân và ba dáng mèo đang chờ chọn
 
-**Bệ là món riêng**, đổi ở **Trang trí sân → Bệ linh thú**. **Dùng trọn bộ** lấy linh thú kèm sân in và bệ của bộ đó. Có 32 cách phối tám linh thú với bốn sân in. Lựa chọn này chỉ thay đổi hình ảnh, chuyển động và âm thanh. Mọi cách phối đều giữ nguyên bộ bài, hiệu ứng lá và kết quả do lõi Rust tính.
+Trong **Linh thú**, chọn **M1**, **M2** hoặc **M3** để đổi dáng. Chọn **Xem gần**, kéo ngang để xoay và kéo dọc để thay góc. **Góc trên sân** cho biết mặt mèo còn đọc được tới đâu khi nhìn từ trên cao. Thử phản ứng mừng, đỡ đòn hoặc chạm vào bệ. **Giảm chuyển động** giữ tư thế ổn định.
 
-## Chọn linh thú trong game
+Hàng **Sân mặc định** thay bề mặt miễn phí. Đang dùng sân khác thì vào [Bộ chủ đề](BO-CHU-DE.md), chọn **Hẻm mèo → Sân → Dùng riêng món** để trở lại. Ba bề mặt dùng cùng trục camera, vị trí đặt bài, bệ, mộ và khu loại.
 
-Mở **Linh thú**. Mục **Ban đầu** trưng bày bốn linh thú gốc trên bệ bạn đang chọn. Mục **Bộ sân** luôn trưng bày từng linh thú trên bệ đi kèm bộ đó. Bấm vào mẫu hoặc tên để thử, bấm vào bệ để xem phản ứng riêng.
-
-| Mã linh thú | Mẫu trong Bộ sân | Mã sân | Sân đi kèm | Bệ đi kèm |
+| Mã | Sân | Chi tiết ngoài đường bài | Mã | Dáng của Mướp |
 | --- | --- | --- | --- | --- |
-| 4 | [Turbo](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Turbo.cs) · Shiba mê phá kỷ lục | 0 | Toàn cầu | [Bệ máy thùng](../../arena/blender/stage/build_arcade_dock.py) |
-| 5 | [Lân](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Lion.cs) · lân con đêm hội | 1 | Phố đèn lồng | [Trống hội](../../arena/blender/stage/build_silk_dock.py) |
-| 6 | [Mực](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Octopus.cs) · bạch tuộc đeo kính lặn | 2 | Vịnh san hô | [Bệ vỏ sò](../../arena/blender/stage/build_coral_dock.py) |
-| 7 | [Luna](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Luna.cs) · thỏ phi hành gia | 3 | Trạm quỹ đạo | [Bệ quỹ đạo](../../arena/blender/stage/build_orbit_dock.py) |
+| S1 | Phím khuya | Phím rời, dây cắm ngắn, mặt xanh mực | M1 | Mèo tam thể ngồi cuộn đuôi |
+| S2 | Quán mèo | Bàn gỗ, tách cà phê, bánh dấu chân | M2 | Mèo đen quàng khăn đỏ, giơ chân |
+| S3 | Băng tím | Máy chơi game bỏ túi và băng cát sét | M3 | Mèo vàng nằm dài, thè lưỡi |
 
-* **Dùng trọn bộ** lưu cả linh thú lẫn sân đi kèm. Chọn Luna theo cách này sẽ đặt cô thỏ lên bệ quỹ đạo.
-* **CHỌN MỰC** hoặc **CHỌN** kèm tên khác chỉ lưu linh thú. Nếu đang dùng trọn bộ của Luna, vào trận bạn sẽ thấy Mực trên bệ quỹ đạo. Trong mục Bộ sân, Mực vẫn đứng trên bệ vỏ sò.
-* **NỬA SÂN BẠN** lưu ngay sân vừa chọn và giữ linh thú hiện tại. Vào **Xem thử sân** để xem sân, bệ và mộ trên bàn thật. Bấm món nào là lưu món đó ngay, chỉ cho nửa sân của bạn. Hàng **Sân đối thủ** chỉ để xem thử.
-* **Xem gần** cho phép kéo ngang để xoay và kéo dọc để đổi góc nhìn. **Góc trên sân** chuyển tới góc nhìn trong trận. **Góc mặc định** trả về chính diện. Với bốn bạn theo bộ, bấm **Theo bộ** hoặc **Bệ của bạn** để so bệ mà vẫn giữ góc đang xem. **Thử bệ** cho nghe tiếng và xem chuyển động. Dùng hai mũi tên để chọn phản ứng rồi bấm tên phản ứng để phát. Tùy chọn giảm chuyển động tắt nút **Xoay 360°**.
+Hai cột chọn độc lập, có chín cách phối. Hồ sơ chưa thử bắt đầu ở ô đầu để có cùng mốc so sánh. Chủ dự án vẫn chọn riêng sân và dáng mèo sau khi xem. Sân nhiều màu trước đây chuyển thành món **Sân meme** trong bộ **Phím kẹo**. Giá thử của sân là 35 Cá khô. Chơi để nhận Cá khô. Mỗi phần chỉ mở một lần.
 
-Xem mã xử lý ở [phòng linh thú](../../unity/MemeDuel/Assets/Scripts/Client/CompanionRoom.cs), [bệ trưng bày](../../unity/MemeDuel/Assets/Scripts/Studio/WardrobeStage.cs) và [màn thử sân](../../unity/MemeDuel/Assets/Scripts/Client/FieldPreview.cs).
+## Hồ sơ cũ, bản ghi và LAN
 
-## Bốn linh thú ban đầu
+- Tám mã 0–7 giữ tên Mướp, Bit, Yuzu, Quạc, Turbo, Lân, Mực và Luna. Mỗi mã dùng một bảng màu của dáng đã chọn. Lựa chọn chỉ tác động đến hình, tiếng và dáng, không động tới bộ bài hay luật. Tùy chọn xem trước các bảng màu còn lại hoạt động cả khi chưa mở món.
+- Hai số cục bộ `defaultDesk` và `catForm` nằm trong khoảng 0–2. Đổi một số không tiêu Cá khô, không đổi mã linh thú hay mã sân gửi đi. Khi xem LAN hoặc bản ghi, sân 0 và dáng mèo theo lựa chọn trên máy người xem. Các mã riêng cho hàng nạp ảnh 5–7 chỉ tồn tại tới lớp đồ họa để tách các tác vụ đọc đang chồng nhau.
+- Các kiểu 1–3 giữ nguyên. Kiểu 4 cũ là gạch bông thử nghiệm, nay cần có quyền sở hữu sân nhiều màu để dùng ở hồ sơ thường. Bộ 3D trưng bày cũ nằm nguyên trong [kho mẫu gốc](../../unity/MemeDuel/Archive/Resources/Headliner/), bên ngoài thư mục Unity đóng gói. Công cụ kiểm phòng trưng bày riêng vẫn đọc được.
+- [Thân](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.CatForms.cs), [mặt](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.CatFace.cs) và [phản ứng](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.CatMotion.cs) chia sẻ lưới theo mã, giữ tư thế riêng từng ghế. Ảnh đại diện, đổ bóng và hình trong phòng linh thú cùng đổi khi chọn dáng. Tín hiệu chạm dùng một tiếng đáp ngắn theo từng mã. Tiếng chịu đòn vào sau cú va, giữ bản mèo đã duyệt cho Mướp.
 
-Dàn nhân vật trong cốt truyện và bốn mẫu trưng bày lớn `Headliner` giữ các mã 0–3. Trong **Ban đầu**, chọn **Xem trang phục 3D** để xem từng mẫu lớn, rồi **Bốn linh thú** để trở về danh sách. Trang phục lớn chỉ dùng trong phòng trưng bày.
+## Dựng và kiểm
 
-Cảnh triệu hồi dùng hình ảnh 2D của chính lá bài. Với các lá được [SpotlightArt](../../unity/MemeDuel/Assets/Scripts/Illustrations/SpotlightArt.cs) hỗ trợ, nhân vật cử động nhẹ nhờ mặt nạ bám theo tranh gốc. Người chơi dùng ảnh tùy chỉnh sẽ thấy nguyên mặt bài đã chọn. Mướp Atlas là tên trang phục của Mướp. Nhân vật Atlas gánh địa cầu trong lá TG-11 lấy từ tranh của lá đó.
+[quarters.py](../../arena/blender/field/quarters.py) tạo hình học trong Blender, chia ảnh hai nửa và ghi lưới cao độ theo [rig.py](../../arena/blender/field/rig.py). Dùng thư mục trống ở ổ làm việc. Để nhập vào một bản sao thiếu tài nguyên, chạy lệnh có `--from`. Tệp đang có mà khác byte sẽ được giữ nguyên và báo lỗi.
 
-| ID | Linh thú | Dáng ở bàn | Trang phục 3D | Chuyển động đặc trưng |
-|---|---|---|---|---|
-| 0 | Mướp | Mèo tam thể đeo tai nghe bạc hà, áo vàng, giơ đệm chân | Mướp Atlas | Xòe sáu cánh, xoay quạt và vẫy tay giáp |
-| 1 | Bit | Sứa mây có vương miện, mắt LED và găng tay nổi | Bit Nova | Hai vòng đèn quay ngược nhau, tua đung đưa theo nhịp |
-| 2 | Yuzu | Capybara đeo kính, đội quýt, ôm cốc nước | Yuzu Zen | Mở hai quạt hình múi quýt, nhấc kính và nháy mắt |
-| 3 | Quạc | Vịt vàng đeo băng đỏ, áo khoác thể thao xanh | Quạc Nitro | Bung cánh đua và xoay hai động cơ |
+```powershell
+foreach ($id in 'keystroke','roast','mixtape') {
+    & $Blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 --python arena/blender/field/quarters.py -- $ThuMuc 1 104 $id final
+}
+node scripts/arena/check-tabletops.mjs --from $ThuMuc
+node scripts/arena/check-tabletops.mjs
+./scripts/arena/check-collection.ps1
+```
+
+Khi được dùng Player, dùng nhãn mới và cấu hình công khai, không bật cờ thử sân cũ. `candidates` ảnh tĩnh cần bản dựng đã tạo lưới, kiểm hai ghế cùng một nước, đủ chín cặp và số dư không đổi. `themes` kiểm sân nhiều màu vẫn khóa khi chỉ xem. Bản phim dùng chung kịch bản với ảnh.
+
+```powershell
+./scripts/arena/check-player.ps1 -Scenario candidates -Label san-meo-01
+./scripts/arena/check-player.ps1 -Scenario movie -Take candidates -Label san-meo-phim-01 -Timeout 1800
+```
 
 ## Gắn linh thú và bệ vào bàn
 
-[Đối tượng linh thú](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.cs) nhận một lưới cho từng khớp khi gọi `Setup`. [Bước đóng gói](../../unity/MemeDuel/Assets/Editor/BakeFamiliars.cs) dựng sẵn tám bộ lưới, lưu tạm trong `Resources/GeneratedFamiliars` và gỡ đúng tài nguyên đã tạo sau khi đóng gói xong. Hai bên có thể dùng chung lưới với tư thế và bệ độc lập. Khi chạy trong trình biên tập hoặc khi thiếu bộ lưới, Unity dựng từ mã C# và lưu vào bộ nhớ dùng chung của sân. Mã 0–7 giữ nguyên khi lưu hồ sơ và gửi qua LAN. [Bệ](../../unity/MemeDuel/Assets/Scripts/Studio/Podiums.cs) của bạn lấy mã bệ 0–4 trong hồ sơ, bệ của đối thủ theo sân của họ. Mỗi bên có trạng thái đèn và chuyển động riêng ngay cả khi trùng sân.
+[Đối tượng linh thú](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.cs) nhận một lưới cho từng khớp khi gọi `Setup`. [Bước đóng gói](../../unity/MemeDuel/Assets/Editor/BakeFamiliars.cs) dựng sẵn tám bộ lưới, lưu tạm trong `Resources/GeneratedFamiliars` và gỡ đúng tài nguyên đã tạo sau khi đóng gói xong. Hai bên có thể dùng chung lưới với tư thế và bệ độc lập. Khi chạy trong trình biên tập hoặc khi thiếu bộ lưới, Unity dựng từ mã C# và lưu vào bộ nhớ dùng chung của sân. Mã 0–7 giữ nguyên khi lưu hồ sơ và gửi qua LAN. [Bệ](../../unity/MemeDuel/Assets/Scripts/Studio/Podiums.cs) của bạn lấy mã bệ 0–4 trong hồ sơ, bệ đối thủ theo mã được đồng bộ nếu có. Mỗi bên có trạng thái đèn và chuyển động riêng ngay cả khi trùng sân.
 
 Đặt một đối tượng con rỗng `holder` ở tâm mặt bệ, trục Y hướng lên, mặt nhìn về −Z. Trong [DuelStage](../../unity/MemeDuel/Assets/Scripts/Studio/DuelStage.cs), điểm đặt linh thú cao 0,285 m so với gốc bệ. Gắn linh thú vào đối tượng này để giữ chuyển động của nó độc lập với vòng đèn.
 
@@ -60,9 +66,11 @@ pet.React("tap");
 
 [Đòn trực tiếp](../../unity/MemeDuel/Assets/Scripts/Studio/DefendedSeat.cs) nhắm vào thân linh thú. [Defend](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Defense.cs) nhận thời gian tính từ lúc va chạm, cường độ, hướng đẩy và cờ kết thúc ván. Gọi `EndDefense()` khi kết thúc động tác.
 
-## Điều khiển trang phục trong phòng linh thú
+## Công cụ lưu mẫu trưng bày cũ
 
-[Mẫu trưng bày 3D](../../unity/MemeDuel/Assets/Scripts/Headliner/Headliner.cs) nhận mã 0–3 của nhóm Ban đầu. Gọi `Setup(tint, id)` một lần khi bắt đầu, sau đó gọi `Animate(progress)` ở mỗi khung. `Setup(tint)` và ID ngoài dải 0–3 chọn Mướp Atlas. Đổi màu trên cùng một mẫu tái sử dụng đối tượng đã nạp.
+Phần sau dành cho cảnh kỹ thuật và tư liệu lưu. Các mẫu Headliner không có trong game.
+
+[Mẫu trưng bày 3D](../../unity/MemeDuel/Archive/Scripts/Headliner/Headliner.cs) nhận mã 0–3 của nhóm Ban đầu. Gọi `Setup(tint, id)` một lần khi bắt đầu, sau đó gọi `Animate(progress)` ở mỗi khung. `Setup(tint)` và ID ngoài dải 0–3 chọn Mướp Atlas. Đổi màu trên cùng một mẫu tái sử dụng đối tượng đã nạp.
 
 ```csharp
 var outfit = display.AddComponent<MemeDuel.Headliner>();
@@ -92,7 +100,7 @@ Mỗi bệ có thân cố định **Body**, vòng xoay **Meter** và chi tiết 
 & $blender -b "$out\Blender\CoralDock.blend" --python-exit-code 2 --python 'arena\blender\stage\build_coral_dock.py' -- "$out\Studio" --edited
 ```
 
-Đưa đúng tệp `.bytes` từ thư mục Studio vừa dựng vào [Resources/Studio](../../unity/MemeDuel/Assets/Resources/Studio), giữ tệp `.meta` cùng tên. Bốn mẫu trang phục [Resources/Headliner](../../unity/MemeDuel/Assets/Resources/Headliner) dùng FBX. Để dựng lại, dùng tiếp hai biến ở trên.
+Đưa đúng tệp `.bytes` từ thư mục Studio vừa dựng vào [Resources/Studio](../../unity/MemeDuel/Assets/Resources/Studio), giữ tệp `.meta` cùng tên. Bốn mẫu trang phục [Resources/Headliner](../../unity/MemeDuel/Archive/Resources/Headliner) dùng FBX. Để dựng lại, dùng tiếp hai biến ở trên.
 
 ```powershell
 foreach ($model in 'MuopAtlas','BitNova','YuzuZen','QuacNitro') {
@@ -102,7 +110,7 @@ foreach ($model in 'MuopAtlas','BitNova','YuzuZen','QuacNitro') {
 }
 ```
 
-Tên tệp FBX quyết định biến thể. Khi đưa bản mới vào Unity, thay đúng tệp `.fbx` và giữ `.fbx.meta` bên cạnh. Bộ nhập dùng `bakeAxisConversion = 1`, lấy pháp tuyến từ Blender và tắt nhập vật liệu. Tên khớp dùng trong C# phải trùng với tên đối tượng đã xuất. Màu sơn nằm ở thuộc tính đỉnh `Paint`. UV đầu tiên lưu độ dày nét viền và kiểu bề mặt. Shader [Atlas](../../unity/MemeDuel/Assets/Resources/Headliner/Atlas.shader) điều khiển lớp men, đèn, hiệu ứng quét và mảng lông tam thể. Dáng cuối cùng do mã Unity điều khiển.
+Tên tệp FBX quyết định biến thể. Khi đưa bản mới vào Unity, thay đúng tệp `.fbx` và giữ `.fbx.meta` bên cạnh. Bộ nhập dùng `bakeAxisConversion = 1`, lấy pháp tuyến từ Blender và tắt nhập vật liệu. Tên khớp dùng trong C# phải trùng với tên đối tượng đã xuất. Màu sơn nằm ở thuộc tính đỉnh `Paint`. UV đầu tiên lưu độ dày nét viền và kiểu bề mặt. Shader [Atlas](../../unity/MemeDuel/Archive/Resources/Headliner/Atlas.shader) điều khiển lớp men, đèn, hiệu ứng quét và mảng lông tam thể. Dáng cuối cùng do mã Unity điều khiển.
 
 ## Xuất linh thú, bệ và phòng xem 3D
 
