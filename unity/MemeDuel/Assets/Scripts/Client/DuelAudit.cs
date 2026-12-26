@@ -178,11 +178,18 @@ namespace MemeDuel
             yield return Press("Ván đã chơi");
             Verify(recorded.Count==1&&recorded[0].outcome==goal,"recent shelf stores one record");
             Snap("recorded");yield return Press("Ván 1");
-            Verify(page==Place.Arena&&playingReplay,"play archived match");
+            Verify(page==Place.Arena&&playingReplay&&ReplayName==RecordingTime(recorded[0]),"play selected recording with its own timestamp");
             for(int k=0;k<900&&Board.rev<endStep;k++)Step(1);
             stage.CancelScene();yield return Drawn;
             Verify(Board.Over&&Board.winner==goal&&!stage.Busy,"replay final result");
             Snap("archive-end");
+            // The labels come from the actual repaint. Exercise the final
+            // hold while the next automatic update has not yet run.
+            Verify(CanRestartReplay,"single replay ready to restart");
+            playingReplay=true;wait=.34f;
+            yield return Press("Xem lại");
+            Verify(isReview&&playingReplay&&!replayFrozen&&Board.rev==clipStart,"one click restarts the final hold");
+            Snap("restarted");
             yield return Press("Khoảnh khắc khác");
             yield return Press("Trước");
             Verify(page==Place.Home&&!freePending&&profile.familiar==equipped,"completed slot");
@@ -322,6 +329,11 @@ namespace MemeDuel
             Verify(recorded.Count==RecordLimit&&invalidRecords==0,"twelve available recordings");
             for(int i=1;i<recorded.Count;i++)Verify(recorded[i-1].closedUtc>recorded[i].closedUtc,"unique descending history");
             Change(Place.Archive);clipPage=RecordingShelf;yield return Drawn;yield return Drawn;Snap("records");
+            yield return Press("Ván 2");
+            Verify(isReview&&match==recorded[1]&&ReplayName==RecordingTime(recorded[1]),"second recording uses its own timestamp");
+            Snap("record-two");
+            ExitReview();
+            Verify(recordingCaption==null,"leaving the shelf clears the caption");
             File.WriteAllLines(Path.Combine(audit,"matches.csv"),counts);
             Change(Place.Chapters);chaptersPick=7;yield return Drawn;yield return Drawn;Snap("unlocked");
             OpenSouvenirs(7);yield return Drawn;yield return Drawn;Snap("trophies");ClosePopup();

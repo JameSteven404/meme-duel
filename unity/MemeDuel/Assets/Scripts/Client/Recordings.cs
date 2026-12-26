@@ -146,6 +146,11 @@ namespace MemeDuel
             recorded.Sort((a,b)=>b.closedUtc.CompareTo(a.closedUtc));
             inShelf=true;
         }
+        // Use the same local timestamp on the shelf and on the table.
+        // Seconds distinguish consecutive recordings made within one minute.
+        static string RecordingTime(MatchFile m)=>
+            new DateTime(m.closedUtc,DateTimeKind.Utc).ToLocalTime().ToString("dd/MM   HH:mm:ss");
+
         void Recordings()
         {
             if(!inShelf)RefreshRecordings();
@@ -183,7 +188,7 @@ namespace MemeDuel
                     Border(r,Hot(r)?Lit:Panel,Hot(r)?tint:Thin,12);
                     Box(R(69,y+13,5,52),tint,2);
                     Mid(R(85,y+10,99,57),m.outcome==0?"Thắng":m.outcome==1?"Thua":"Hòa",22,tint,Face.Smash);
-                    string when=new DateTime(m.closedUtc,DateTimeKind.Utc).ToLocalTime().ToString("dd/MM   HH:mm");
+                    string when=RecordingTime(m);
                     Text(R(206,y+5,198,34),when,17,Ivory,Face.Bold);
                     Text(R(206,y+37,196,33),m.episode>=0?"Câu chuyện  /  "+(m.episode+1):string.IsNullOrEmpty(m.practice)?"Đấu tự do":"Tập mở màn",15,Pale);
                     SummaryText(R(422,y+6,660,34),DuelLanguage.DeckName(m.home)+"   /   "+DuelLanguage.DeckName(m.away),20,Ivory,Face.Bold,13,TextAnchor.MiddleLeft,true);
@@ -193,7 +198,7 @@ namespace MemeDuel
                     Mid(R(1313,y+13,153,52),"Phát lại",19,tint);
                     Chevron(new Vector2(1501,y+39),1,tint);
                     if(Hit(r,"Ván "+(n+1))){
-                        try{LoadReplay(m);}catch(Exception ex){Tell("Không phát được ván. "+ex.Message);}
+                        try{LoadReplay(m,when);}catch(Exception ex){Tell("Không phát được ván. "+ex.Message);}
                         return;
                     }
                 }

@@ -224,7 +224,7 @@ namespace MemeDuel
             float left=r.x+48;
             // On the player's own turn the heading keeps its row while the second line comes and goes.
             bool two=line!=""||profile.coach&&side==0;
-            Text(R(left,r.y+(two?2:0),r.width-67,two?28:r.height),Board.Over?"PHÁT LẠI":OwnerLabel(side),18,Alpha(tone,Mathf.Lerp(.35f,1,reveal)),
+            Text(R(left,r.y+(two?2:0),r.width-67,two?28:r.height),Board.Over||(isReview&&recordingCaption!=null)?"PHÁT LẠI":OwnerLabel(side),18,Alpha(tone,Mathf.Lerp(.35f,1,reveal)),
                 Face.Bold,TextAnchor.MiddleLeft,false,12);
             if(line!="")Text(R(left,r.y+28,r.width-56,24),line,15,Ivory,Face.Plain,TextAnchor.MiddleLeft,false,11,isReview);
         }
