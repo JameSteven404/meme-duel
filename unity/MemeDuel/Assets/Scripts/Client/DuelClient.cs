@@ -207,7 +207,7 @@ namespace MemeDuel
         {
             CancelCarry();StopFieldDrag();clearView=null;phaseMenu=null;
             EndDeal();
-            if(page==Place.Arena&&next!=Place.Arena&&arenaNotice)toastEnd=0;
+            if((page==Place.Arena&&next!=Place.Arena&&arenaNotice)||(localNotice&&next!=page))toastEnd=0;
             if(page==Place.ClipRoom&&next!=Place.ClipRoom)CloseClipRoom();
             if(next!=Place.Arena){fromClipRoom=studying=false;}
             if(next!=Place.Arena&&next!=Place.ClipRoom)clipFromLibrary=false;
@@ -231,7 +231,7 @@ namespace MemeDuel
             episode=-1;match=null;isReview=false;Change(Place.Home);
             RecoverPendingWins();
         }
-        bool arenaNotice,toastOnResult;
+        bool arenaNotice,toastOnResult,localNotice;
         bool HasToast=>toastEnd>Time.unscaledTime&&!string.IsNullOrEmpty(toast);
         // The room header carries the version both players must be able to compare.
         // In a duel a notice waits beside the table, between the rival and the commands.
@@ -239,8 +239,9 @@ namespace MemeDuel
 
         // Under the last row of every menu, off its title and its buttons.
         const float ToastTop=854;
-        void Tell(string msg,float life=3.6f,bool overResult=false)
+        void Tell(string msg,float life=3.6f,bool overResult=false,bool local=false)
         {
+            localNotice=local;
             arenaNotice=false;toastOnResult=overResult;toast=msg;toastEnd=Time.unscaledTime+life;
         }
         void Fatal(Exception e){clipDraft?.Pause();stage?.MixClip(0);fatal=e.Message;Debug.LogException(e);if(isAudit)FailAudit(e.Message);}
@@ -461,7 +462,7 @@ namespace MemeDuel
                 }
                 if(previous==page && popup && overlay!=Overlay.None)Popup();
                 bool covering=overlay==Overlay.Training||page==Place.Arena&&overlay==Overlay.None&&(dealing||stage.Spotlight||stage.FullOverlay||(showResult&&!toastOnResult));
-                if(!covering&&!RoomInterrupted&&!Carrying&&pendingDrop==null&&HasToast){
+                if(!covering&&!RoomInterrupted&&!Carrying&&pendingDrop==null&&HasToast&&(!localNotice||overlay==Overlay.None)){
                     if(page==Place.Arena&&!showResult&&overlay==Overlay.None){
                         Border(ToastArea,Ink,Sky,8);
                         Text(Inset(ToastArea,4),toast,16,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,11);

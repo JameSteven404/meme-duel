@@ -34,11 +34,13 @@ namespace MemeDuel
             yield return Observe("candy",60);
             Verify(pieceOrder.Cost==Sets.sets[StoneArt.Meme].price[0]&&pieceOrder.Cost>0&&
                 !Sets.Has(StoneArt.Meme,0,bank.Read(),0)&&bank.Read().balance==initial,"colourful field stays locked in preview");
-            Mark("Xem trước · Món quà của từng chương");
+            Mark("Xem trước · Quà theo tập");
             yield return Press(Sets.sets[2].title);
             yield return Press("Linh thú");
             yield return Observe("chapter",84);
             Verify(pieceOrder.requires==1&&!pieceOrder.CanUse(initial)&&!wholeOrder.CanUse(initial),"chapter before payment");
+            Verify(wholeOrder.episodes.SetEquals(new[]{1,2})&&pieceOrder.episodes.SetEquals(new[]{1})&&
+                wholeOrder.Cost==Sets.sets[2].price.Sum()&&pieceOrder.Cost==0,"separate terms for outfit and pet");
             PrepareOutfit((int)ThemePart.Pet);
             Verify(pendingOutfit==null&&initial==bank.Read().balance&&start.SequenceEqual(CurrentLook()),"locked outfit does not spend");
             yield return Press(Sets.sets[3].title);
@@ -60,7 +62,7 @@ namespace MemeDuel
             Verify(bank.Read().balance==initial-cost&&bank.Read().goods.Count==1&&wholeOrder.Cost==total-cost,"deduct only missing pieces");
             Mark("Dùng trọn bộ · Đã trừ món đang có");
             yield return Press("Dùng trọn bộ");
-            Verify(pendingOutfit?.Cost==total-cost,"price of remaining six");
+            Verify(pendingOutfit?.Cost==total-cost&&!(HasToast&&localNotice),"price of remaining six clears previous success");
             yield return Observe("discount",76);
             yield return Press("Xác nhận mở");
             yield return Observe("full",76);

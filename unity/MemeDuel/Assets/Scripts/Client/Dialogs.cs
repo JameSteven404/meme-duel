@@ -85,7 +85,7 @@ namespace MemeDuel
                     Confirm("Bỏ thay đổi ảnh?","Ảnh đang căn chưa được lưu. Bạn có thể quay lại để tiếp tục chỉnh.","Bỏ thay đổi",CloseFraming);break;
                 case Overlay.ConfirmQuit:
                     Confirm("Thoát Meme Duel?",AwaitingReceipt?PendingResultWarning:QuitText(),
-                        Unsaved?"Thoát và bỏ thay đổi":"Thoát game",ExitGame,AwaitingReceipt);break;
+                        Unsaved?"Thoát và bỏ thay đổi":"Thoát game",ExitGame);break;
                 case Overlay.Training: PracticeSheet();break;
                 case Overlay.ConfirmTraining:
                     Confirm("Tập lại từ đầu?",page!=Place.Arena&&olderTraining
@@ -102,7 +102,7 @@ namespace MemeDuel
                 case Overlay.EndTurn:
                     Confirm("Kết thúc lượt?","Bạn vẫn còn nước đi trên sân. Bạn muốn chuyển lượt cho đối thủ ngay?","Kết thúc lượt",()=>Answer(Verb("end")));break;
                 case Overlay.LeaveRoom:
-                    if(AwaitingReceipt)Confirm("Đang chờ xác nhận",PendingResultWarning,"Vẫn rời phòng",Home,true);
+                    if(AwaitingReceipt)Confirm("Đang chờ xác nhận",PendingResultWarning,"Vẫn rời phòng",Home);
                     else Confirm(RoomText("Rời phòng LAN?"),RoomText("Kết nối với người kia sẽ đóng. Ván LAN không được lưu để chơi lại."),"Rời phòng",Home);
                     break;
                 case Overlay.Surrender:
@@ -146,11 +146,22 @@ namespace MemeDuel
             }
             if(overlay!=Overlay.None&&(NetworkMatch||RoomStarting))RoomNoticeStrip();
         }
-        void Confirm(string title,string body,string ok,Action act,bool preferBack=false)
+        // Keep the non-destructive choice prominent when a click could
+        // discard work, overwrite a save or disconnect the other player.
+        bool PreferBack=>overlay switch{
+            Overlay.ConfirmQuit=>Unsaved||RoomLocked||AwaitingReceipt,
+            Overlay.LeaveFraming or Overlay.Abandon or Overlay.LeaveRoom or
+                Overlay.ConfirmTraining or Overlay.ConfirmNew=>true,
+            _=>false
+        };
+        void Confirm(string title,string body,string ok,Action act)
         {
+            var showing=overlay;
             Sheet(R(448,272,704,352),title);
+            if(overlay!=showing)return;
+            bool preferBack=PreferBack;
             Para(R(496,392,608,112),body,22,Pale,Face.Plain,17);
-            if(Button(R(496,528,248,48),"Quay lại",preferBack?Mint:(Color?)null))ClosePopup();
+            if(Button(R(496,528,248,48),"Quay lại",preferBack?Mint:(Color?)null)){ClosePopup();return;}
             if(Button(R(768,528,336,48),ok,preferBack?(Color?)null:Sun,true,19)){
                 overlay=Overlay.None;returnTo=Overlay.None;act();
             }

@@ -154,6 +154,7 @@ namespace MemeDuel
                 yield return Press("Rời không lưu");
                 Verify(overlay==Overlay.Abandon,"explicit abandon");
                 Verify(!ReadyToQuit()&&!ReadyToQuit()&&overlay==Overlay.ConfirmQuit,"quit catches failed save");
+                Verify(PreferBack&&HasToast&&!localNotice,"stay first and keep the save failure visible");
                 yield return Drawn;Snap("quit");
                 yield return Press("Quay lại");
                 Verify(overlay==Overlay.Abandon&&returnTo==Overlay.Pause,"preserve nested dialog");
@@ -207,6 +208,7 @@ namespace MemeDuel
             framer.Position(at+new Vector2(.1f,.1f));
             LeaveFraming();
             Verify(overlay==Overlay.LeaveFraming&&!movingImage&&!ReadyToQuit()&&overlay==Overlay.ConfirmQuit,"draft photo protected");
+            Verify(PreferBack,"quit protects unsaved image");
             yield return Drawn;Snap("photo-exit");
             yield return Press("Quay lại");
             Verify(overlay==Overlay.LeaveFraming,"preserve second confirmation");
@@ -233,6 +235,7 @@ namespace MemeDuel
             Home();OpenLibrary(true);yield return Drawn;
             yield return Press("− Bớt");
             Verify(draftDeck&&!ReadyToQuit(),"draft deck protected");
+            Verify(PreferBack&&!(localNotice&&HasToast),"protect deck without stale image acknowledgement");
             yield return Drawn;Snap("deck-exit");
             yield return Press("Quay lại");
             yield return Press("Hoàn tác");

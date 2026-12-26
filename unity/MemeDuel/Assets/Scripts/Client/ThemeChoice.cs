@@ -187,7 +187,10 @@ namespace MemeDuel
             var order=QuoteOutfit(themePick,part);
             if(!order.CanUse(themeLedger.balance))return;
             if(order.Cost==0)CompleteOutfit(order);
-            else pendingOutfit=order;
+            else{
+                if(localNotice)toastEnd=0;
+                pendingOutfit=order;
+            }
         }
 
         void CompleteOutfit(ThemeOrder order)
@@ -234,7 +237,7 @@ namespace MemeDuel
                 }
                 inheritedLook=false;worn=CurrentLook();savedMate=profile.familiar;
                 Apply();
-                Tell(order.part==ThemeSets.All?"Đã dùng trọn bộ.":"Đã đổi một món.");
+                Tell(order.part==ThemeSets.All?"Đã dùng trọn bộ.":"Đã đổi một món.",local:true);
             }catch(Exception e){
                 Debug.LogWarning(e.Message);
                 try{RefreshOutfit();}catch(Exception){/* Keep the prior display, never a fabricated balance. */}

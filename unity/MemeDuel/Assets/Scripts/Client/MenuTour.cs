@@ -146,7 +146,7 @@ namespace MemeDuel
             yield return Observe("mascots",70);
             yield return Press("Thử Yuzu");
             yield return Observe("yuzu",69);
-            yield return Press("CHỌN YUZU");
+            yield return Press(DuelStage.AllDecor||Won(0)?"CHỌN YUZU":"Xem cách mở");
             if(DuelStage.AllDecor||Won(0)){
                 Verify(profile.familiar==2,"companion chosen");
                 yield return Observe("chosen",58);
