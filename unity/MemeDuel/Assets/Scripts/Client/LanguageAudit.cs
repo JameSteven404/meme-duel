@@ -84,6 +84,9 @@ namespace MemeDuel
                     Check(key+" / why",task.why,boxes.why,17,Face.Plain,14);
                     count++;
                 }
+            var description=CollectionRoom.ReviewedPlan(R(0,0,608,268));
+            foreach(var item in db.curated)
+                Check(item.deck.id+" / plan",item.plan.plan,description,18,Face.Plain,14);
             return count;
         }
 

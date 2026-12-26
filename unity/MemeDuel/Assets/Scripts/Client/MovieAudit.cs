@@ -188,7 +188,7 @@ namespace MemeDuel
             Mark("Bốn bộ đủ ảnh");
             yield return Demonstrate("Tủ bộ bài");
             Verify(libraryRoom.ReviewedShelf,"default free duel shelf");
-            yield return Frames(52);
+            yield return Frames(147);
             yield return Demonstrate("Mở bộ "+db.curated[0].deck.name);
             Mark("Thêm lá thứ 41 vào bộ chính");
             yield return FilmSearch("SV-11");

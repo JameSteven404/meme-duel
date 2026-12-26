@@ -1781,6 +1781,15 @@ namespace MemeDuel
                 return;
             }
             int total = shelf == DeckShelf.Saved ? slots.Count : shelf == DeckShelf.Reviewed ? db.curated.Length : db.decks.Length;
+            if (shelf == DeckShelf.Reviewed && total > 0 && total <= 4)
+            {
+                // With room for all four lists, show how each one plays before
+                // the player commits to leaving the editor or replacing a draft.
+                for (int i = 0; i < total; i++)
+                    if (ReviewedCard(R(184 + i % 2 * 624, 232 + i / 2 * 284, 608, 268), db.curated[i])) return;
+                CloseButton(panel, 1416);
+                return;
+            }
             int pages = Math.Max(1, (total + ShelfSize - 1) / ShelfSize);
             var list = R(184, 232, 1232, 488);
             shelfPage = Scroll(list, shelfPage, pages);
@@ -1798,6 +1807,31 @@ namespace MemeDuel
             }
             shelfPage = Page(R(688, 744, 224, 48), shelfPage, pages);
             CloseButton(panel, 1416);
+        }
+
+        internal static Rect ReviewedPlan(Rect r) => R(r.x + 196, r.y + 106, r.width - 216, r.height - 118);
+
+        bool ReviewedCard(Rect r, Curated item)
+        {
+            var deck = item.deck;
+            bool active = draft.id == deck.id, hover = Hot(r);
+            Border(r, hover ? Card : Night, active ? Mint : hover ? Sky : Rail, 12, active ? 2 : 1);
+            float x = r.x + 20, left = r.x + 196;
+            Artwork(R(x, r.y + 20, 156, 156), db.Id(item.face));
+            var action = R(x, r.y + 192, 156, 52);
+            Box(action, active ? Mint : hover ? Sky : Card, 7);
+            var ink = active || hover ? Ink : Mint;
+            Text(R(x + 13, action.y, 116, 52), active ? "Đang mở" : "Mở bộ", 17, ink, Face.Bold, TextAnchor.MiddleLeft, false, 12);
+            Chevron(new Vector2(action.xMax - 16, action.center.y), 1, ink, 5);
+            var plan = ReviewedPlan(r);
+            Text(R(left, r.y + 13, plan.width, 44), DuelLanguage.DeckName(deck.name), 26, Ivory, Face.Bold, TextAnchor.MiddleLeft, false, 16, true);
+            Text(R(left, r.y + 56, plan.width, 34), item.plan.theme + "    /    " + deck.main.Length + " chính    /    " + deck.extra.Length + " phụ",
+                17, Pale, Face.Bold, TextAnchor.MiddleLeft, false, 12);
+            Box(R(left, r.y + 94, plan.width, 1), Rail);
+            Para(plan, item.plan.plan, 18, Ivory, Face.Plain, 14);
+            if (!Hit(r, "Mở bộ " + deck.name)) return false;
+            RequestDeck(deck);
+            return true;
         }
 
         (int cover, int pending) ShelfArt(Deck deck)

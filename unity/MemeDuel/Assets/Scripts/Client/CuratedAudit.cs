@@ -45,6 +45,13 @@ namespace MemeDuel
             Snap("reviewed-draw");
             yield return Press("Quay lại");
             yield return Press("Tủ bộ bài");
+            var decks=controls.FindAll(c=>c.label.StartsWith("Mở bộ ",StringComparison.Ordinal));
+            Verify(decks.Count==db.curated.Length&&decks.Count==4,"all four illustrated plans on the same page");
+            foreach(var (label,box) in decks){
+                Verify(box.xMin>=184&&box.xMax<=1416&&box.yMin>=232&&box.yMax<=792,"plan inside the shelf");
+                Verify(!decks.Exists(c=>c.label!=label&&box.Overlaps(c.rect)),"deck choices do not overlap");
+            }
+            Snap("reviewed-plans");
             yield return Press("Mở bộ "+db.curated[0].deck.name);
             yield return Press("DÙNG BỘ NÀY");
             var choice=ReadProfile();
