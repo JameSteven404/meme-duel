@@ -69,6 +69,32 @@ fn a_one_use_shield_and_an_equip_price_are_told() {
         text("MX5")
     );
 }
+#[test]
+fn print_the_sum_only_for_identical_unconditional_attack_bonuses() {
+    let rows = &pool().rules.rows;
+    let row = |code: &str| rows.iter().find(|r| r.code == code).unwrap();
+    let base = row("TL-E3");
+    assert_eq!(base.fx.len(), 2);
+    assert_eq!(base.fx[0], base.fx[1]);
+    let text = card_text(base, rows);
+    assert_eq!(text.matches("+600").count(), 1, "{text}");
+    assert!(!text.contains("+300"), "{text}");
+    for code in ["MM-E1", "CE1-SV-E2", "TB-E2"] {
+        let text = card_text(row(code), rows);
+        assert_eq!(text.matches("+300").count(), 2, "{code}: {text}");
+    }
+    // Cùng chữ nhưng đặt lại công hai lần không thành gấp đôi.
+    let mut fixed = base.clone();
+    for effect in &mut fixed.fx {
+        let Item::Op(Op::Give { give, .. }) = &mut effect.run[0] else {
+            unreachable!()
+        };
+        give[0] = Give::AtkIs(Num::N(300));
+    }
+    let text = card_text(&fixed, rows);
+    assert_eq!(text.matches("300").count(), 2, "{text}");
+}
+
 /// Nguyên liệu đứng riêng một dòng, như trên lá thật.
 #[test]
 fn materials_take_their_own_line() {
