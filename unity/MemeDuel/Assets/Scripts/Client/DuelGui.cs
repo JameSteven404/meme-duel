@@ -26,6 +26,7 @@ namespace MemeDuel
         public static Vector2? Probe;
         public static bool ProbeClick;
         public static Action Touch;
+        public static Action<Rect> Point;
         public static Action<string,Rect> Inspected;
         // Every button, tab and arrow a screen draws, also one that is switched off. Only a test listens.
         public static Action<string,Rect> Placed;
@@ -237,7 +238,10 @@ namespace MemeDuel
         public static void ConsumePointer()=>Consumed=true;
         public static bool Hit(Rect r,string note=null,bool quiet=false,int button=0)
         {
-            if(note!=null && !Block && Event.current.type==EventType.Repaint)Inspected?.Invoke(note,r);
+            if(note!=null && !Block && Event.current.type==EventType.Repaint){
+                Inspected?.Invoke(note,r);
+                if(!quiet&&button==0&&!Consumed&&Hot(r))Point?.Invoke(r);
+            }
             var e=Event.current;
             bool click=Probe.HasValue?ProbeClick&&e.type==EventType.Repaint&&button==0:
                 e.type==EventType.MouseDown&&e.button==button;

@@ -165,6 +165,86 @@ namespace MemeDuel
 
         static bool Reply(Packet p)=>p.view.ask.kind=="respond"&&!p.view.ask.closing&&p.state.active==1&&
             Array.Exists(p.view.actions,a=>a.act=="activate")&&Array.Exists(p.state.sides[1].units,PublicUnit);
+        // Exercise page boundaries without searching hundreds of matches for
+        // four simultaneous effects. Repeat only a visible choice in the QA
+        // view. Never confirm it, change the engine, save or record this sheet.
+        IEnumerator ReplyPageFixture(Pick ready)
+        {
+            var view=packet.view;
+            var legal=view.actions;
+            int rev=Board.rev;
+            try{
+                Pick Row(int n)=>new Pick{act="activate",side=0,zone=ready.zone,slot=ready.slot,id=ready.id,
+                    effect=n,text=ready.text,words=ready.words};
+                var rows=new[]{Row(0),Row(1),Row(2),Row(3),Array.Find(legal,p=>p.act=="pass")};
+                view.actions=rows;
+                askedOf=null;
+                ShowSuggestion(3);
+                yield return Drawn;
+                Verify(AskPageSize==3&&reply==3&&isHint&&picked==faces[reply]&&
+                    controls.Exists(c=>c.label=="pick/3")&&!controls.Exists(c=>c.label=="pick/0"),
+                    "a suggestion opens the page with that exact effect");
+                Verify(effectNumbers.Count==4&&effectNumbers[0]=="1/4"&&effectNumbers[3]=="4/4",
+                    "different visible effects on one card keep their numbers across pages");
+                Snap("fixture-reply-second");
+                yield return Press("Trước",1);
+                Verify(!isHint&&picked<0&&reply==0&&controls.Exists(c=>c.label=="pick/2")&&
+                    !controls.Exists(c=>c.label=="pick/3"),"paging clears the old suggestion");
+                Snap("fixture-reply-first");
+                for(int i=0;i<4;i++)DecisionKey(KeyCode.Tab);
+                yield return Drawn;
+                Verify(picked==3&&reply==3&&controls.Exists(c=>c.label=="pick/3"),
+                    "focus crosses to the next page without replacing the action");
+                DecisionKey(KeyCode.Tab,true);
+                Verify(picked==2&&reply==2,"reverse navigation crosses back to the previous page");
+                // No drawing or input while checking intentionally ambiguous origins.
+                rows[0].id=rows[1].id=-1;rows[0].side=rows[1].side=1;
+                rows[2].slot=0;rows[3].slot=1;
+                NumberEffects();
+                Verify(effectNumbers.TrueForAll(s=>s==null),"no badges for hidden opposing cards or distinct copies");
+                rows[0]=Row(0);rows[1]=Row(1);rows[1].side=1;
+                rows[2].zone=rows[3].zone="extra";rows[2].slot=rows[3].slot=-1;
+                NumberEffects();
+                Verify(effectNumbers.TrueForAll(s=>s==null),"different seats and unknown slots cannot be grouped");
+            }finally{
+                view.actions=legal;
+                GUIReset();askedOf=null;reply=0;PrepareAsk();
+            }
+            yield return Drawn;
+            Verify(Board.rev==rev&&Picks==legal&&Picks[faces[0]]==ready&&picked<0,
+                "the display fixture restores the genuine pending question");
+        }
+        IEnumerator CommandKeyAudit()
+        {
+            foreach(bool hint in new[]{false,true}){
+                yield return OpeningHand();yield return WaitForHuman(false);
+                for(float until=uiTime+.21f;uiTime<until;)yield return Drawn;
+                int requests=0,taps=0,hover=0,rev=Board.rev;
+                void Requested()=>requests++;
+                void Heard(string name){if(name=="tap")taps++;if(name=="hover")hover++;}
+                G.Touch+=Requested;audioBus.Heard+=Heard;
+                try{
+                    CommandKey(KeyCode.Return);CommandKey(KeyCode.RightArrow);CommandKey(KeyCode.Alpha9);
+                    Verify(requests==0&&hover==0&&picked<0&&Board.rev==rev,"no sound for an empty command");
+                    CommandKey(hint?KeyCode.H:KeyCode.Alpha1);
+                    int first=picked;
+                    Verify(first>=0&&hover==1&&isHint==hint,"one focus cue for a playable card or hint");
+                    Pop(Overlay.Pause);CommandKey(KeyCode.Return);ClosePopup();
+                    for(float until=uiTime+.21f;uiTime<until;)yield return Drawn;
+                    Verify(requests==0&&hover==1&&picked==first&&Board.rev==rev,"holding focus and confirming under pause are silent");
+                    if(!hint){
+                        CommandKey(KeyCode.Alpha1);
+                        Verify(hover==1&&picked==first,"the same choice is quiet");
+                        CommandKey(KeyCode.RightArrow);
+                        Verify(hover==2&&picked!=first,"one cue for a changed method");
+                    }
+                    int wanted=picked;
+                    CommandKey(hint?KeyCode.KeypadEnter:KeyCode.Return);
+                    Verify(requests==1&&taps==1&&LastAnswer(rev)==wanted,"one tap for the exact keyboard command");
+                }finally{G.Touch-=Requested;audioBus.Heard-=Heard;}
+                yield return Decided();
+            }
+        }
         IEnumerator InteractionTest()
         {
             if(!recording){
@@ -210,6 +290,7 @@ namespace MemeDuel
             }
             Home();yield return Drawn;
             if(recording)Mark("Thả vào ô rồi chọn cách ra bài");
+            else yield return CommandKeyAudit();
             yield return OpeningHand();
             CheckSlotGeometry();
             yield return Observe("before",35);
@@ -234,10 +315,43 @@ namespace MemeDuel
             yield return Observe("read-all",65);
             yield return Demonstrate("Quay lại");
             int summoned=Board.sides[0].hand[0];
-            yield return Demonstrate("Triệu hồi thường");
+            int mouseTaps=0;
+            void MouseTap()=>mouseTaps++;
+            G.Touch+=MouseTap;
+            try{yield return Demonstrate("Triệu hồi thường");}
+            finally{G.Touch-=MouseTap;}
+            Verify(mouseTaps==1,"one pointer press still requests exactly one tap");
             for(int k=0;k<240&&!(packet.view.ask.kind=="slot"&&canPlay);k++)yield return Drawn;
             Verify(Board.rev==1&&packet.view.ask.kind=="slot"&&canPlay,"the place is asked for");
             yield return new WaitForSecondsRealtime(.3f);yield return Drawn;
+            if(!recording){
+                int rev=Board.rev;
+                var far=new[]{new Pick{zone="monster",side=1,slot=0,id=-1},new Pick{zone="monster",side=1,slot=4,id=-1}};
+                var order=new System.Collections.Generic.List<int>();
+                for(int n=0;n<far.Length;n++){
+                    far[n].Turn(Array.Empty<int>());
+                    InsertTarget(order,0,far,n);
+                }
+                Verify(order[0]==1&&order[1]==0&&far[0].id==-1,"focus follows mirrored positions without revealing a card");
+                DecisionKey(KeyCode.Return);
+                int slot=picked;
+                Verify(slot>=0&&Picks[slot].act=="slot","Enter first points to a legal place");
+                DecisionKey(KeyCode.Return);
+                Verify(Board.rev==rev&&picked==slot,"a choice must be shown before it can be played");
+                var shown=trayBoard;
+                try{trayBoard=null;Aim(slot);}
+                finally{trayBoard=shown;}
+                Aim(-1);Aim(Picks.Length);
+                if(keys.Count>0)Aim(keys[0]);
+                Verify(Board.rev==rev&&picked==slot,"stale presses, invalid targets and back buttons cannot be aimed at");
+                DecisionKey(KeyCode.Tab);
+                Verify(picked!=slot&&Picks[picked].act=="slot"&&Picks[picked].n>Picks[slot].n,"Tab moves right to the next empty place");
+                DecisionKey(KeyCode.LeftArrow);
+                Verify(picked==slot,"the previous place is still reachable");
+                yield return Observe("slot-key");
+                Back();
+                Verify(overlay==Overlay.None&&picked<0&&Board.rev==rev,"Escape clears focus without playing or pausing");
+            }
             yield return HitPoint(PlaceOf(Zone.Unit,0,2),"the middle place");
             yield return Decided();
             Verify(Board.sides[0].units[2].id==summoned,"summoned in the middle");
@@ -264,10 +378,42 @@ namespace MemeDuel
                 Snap("status-away");
                 yield return Press("Về bàn đấu");
                 Verify(Board.rev==asked&&Board.active==1&&Board.actor==0&&Asks,"read during a response");
+                yield return Press("drawer/fold");
+                DecisionKey(KeyCode.Return);
+                Verify(!DrawerFolded&&picked<0&&Board.rev==asked,"Enter only opens a folded question");
+                DecisionKey(KeyCode.Tab,true);
+                Verify(picked>=0&&Picks[picked].act=="pass","Shift+Tab can reach the pass button");
+                yield return Drawn;
+                Verify(!TraySettled,"the unfolded question is still guarded");
+                DecisionKey(KeyCode.Return);
+                Verify(Board.rev==asked,"a double press cannot pass through a newly unfolded sheet");
+                yield return Observe("reply-pass-key");
+                DecisionKey(KeyCode.Tab);
+                Verify(picked==faces[0]&&reply==0,"the focus wraps from pass to the first card");
+                yield return Observe("reply-card-key");
+                yield return Press("drawer/detail");
+                Verify(overlay==Overlay.Inspect&&inspectId==ready.id,"read this reply instead of the opposing link");
+                DecisionKey(KeyCode.Return);
+                Verify(overlay==Overlay.Inspect&&Board.rev==asked,"Enter does not act under the reader");
+                yield return Press("Quay lại");
+                Verify(overlay==Overlay.None&&picked==faces[0]&&Board.rev==asked,"reading preserves the pending reply");
+                yield return ReplyPageFixture(ready);
             }
             yield return Observe("reply-detail",57);
             yield return Demonstrate("pick/0");
-            yield return Demonstrate("Kích hoạt");
+            if(recording)yield return Demonstrate("Kích hoạt");
+            else{
+                DecisionKey(KeyCode.RightArrow);
+                int chosen=faces[reply];
+                Verify(picked==chosen,"focus follows the selected face");
+                for(int frame=0;frame<180&&!TraySettled;frame++)yield return Drawn;
+                yield return Drawn;
+                DecisionKey(KeyCode.KeypadEnter);
+                Verify(LastAnswer(asked)==chosen,"keypad Enter sends exactly the displayed action");
+                var after=Board;
+                DecisionKey(KeyCode.Return);
+                Verify(Board==after,"a second confirmation cannot leak into the next question");
+            }
             Verify(Board.rev>asked,"defender committed the reply");
             yield return Decided();
             yield return Observe("resolved",41);

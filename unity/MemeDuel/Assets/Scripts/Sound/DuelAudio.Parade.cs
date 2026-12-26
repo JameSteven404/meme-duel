@@ -16,9 +16,11 @@ namespace MemeDuel
         void TimelineSources()
         {
             parade=Source();cadence=Source();companion=Source();
-            timed=new AudioSource[8+props.Length];
-            new[]{links,arrival,body,meter,joke,companion,parade,cadence}.CopyTo(timed,0);
-            props.CopyTo(timed,8);
+            var dedicated = new[]{links,arrival,body,meter,joke,companion,parade,cadence,coin,accent};
+            timed = new AudioSource[dedicated.Length + effects.Length + props.Length];
+            dedicated.CopyTo(timed, 0);
+            effects.CopyTo(timed, dedicated.Length);
+            props.CopyTo(timed, dedicated.Length + effects.Length);
         }
 
         public void BeginSealScore()
@@ -34,14 +36,20 @@ namespace MemeDuel
             if(bus==null)return;
             StopVoice(parade);StopVoice(cadence);
         }
-        float Underscore(float now)=>performing?.045f:now<duckUntil?DuckGain:1f;
+        float Underscore()
+        {
+            if (!paused && performing) return .045f;
+            bool foreground = !paused && (duckRemaining > 0f || accentDuck > 0f);
+            return foreground || previewDuck > 0f ? DuckGain : 1f;
+        }
 
         // Follow the same speed and pause as the cards. A menu tap and the
         // ordinary looping music remain independent from the battle clock.
         public void SetPlayback(bool freeze,float ratio,float time)
         {
-            if(capture!=null||bus==null)return;
-            ratio=Mathf.Clamp(ratio,.75f,2);
+            if(bus==null)return;
+            ratio=float.IsNaN(ratio)?1f:Mathf.Clamp(ratio,.75f,2);
+            if(capture!=null){paused=freeze;speed=ratio;return;}
             if(paused!=freeze||speed!=ratio){
                 foreach(var s in timed){
                     if(speed!=ratio)s.pitch=ratio;

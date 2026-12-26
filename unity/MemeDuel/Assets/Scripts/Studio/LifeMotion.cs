@@ -36,7 +36,7 @@ namespace MemeDuel
         }
         void PrepareCounters()
         {
-            lifeHit=swung=collided=false;drive=blow=0;
+            lifeHit=launched=swung=collided=false;drive=blow=0;
         }
         void Counters()
         {
@@ -44,6 +44,13 @@ namespace MemeDuel
             if(reduced&&Connected)DefendAt(StrikeAge);
             if(lifeHit)return;
             lifeHit=true;
+            if(reduced&&Shot.kind=="attack"){
+                // The 230 ms swish peak would arrive after the entire 220 ms
+                // reduced scene. The approved hit starts immediately instead.
+                sound?.Cue("slam");
+                if(previousView!=null&&System.Array.Exists(goalView.cues,e=>e.kind=="break"))
+                    sound?.Cue("shatter");
+            }
             ReactToPoints();
             if(lifeTo[0]<lifeFrom[0]||lifeTo[1]<lifeFrom[1])sound?.Cue("damage");
             if(lifeTo[0]>lifeFrom[0]||lifeTo[1]>lifeFrom[1])sound?.Cue("heal");

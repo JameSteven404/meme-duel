@@ -111,18 +111,24 @@ namespace MemeDuel
         Board trayBoard;
         float trayOpened;
         // The tray opens where the hand was. A press already on its way to a card must not answer.
-        bool TraySettled=>isAudit||uiTime-trayOpened>.25f;
+        bool TraySettled=>uiTime-trayOpened>.25f;
+        bool PointerReady=>trayBoard==Board&&(isAudit||TraySettled);
         // Every panel of a duel: night blue, a thin edge, no ornament.
         static void Pane(Rect r,float radius=6){Border(r,C(0x101629,.97f),C(0x44568c),radius,2);}
-        static bool Choice(Rect r,string label,string price,Color tone,bool main,string key=null,bool verbatim=false)
+        bool Choice(Rect r,string label,string price,Color tone,bool main,bool focused=false,string key=null,int size=20)
         {
             bool hot=Hot(r);
+            if(focused)Box(Inset(r,-2),Sun,9);
             if(main)Border(r,hot?Ivory:tone,hot?Color.white:tone,8,2);
             else Border(r,hot?C(0x1d2c5a):C(0x070c20),hot?Color.white:tone,8,hot?3:2);
             bool priced=price.Length>0;
-            Text(R(r.x+8,r.y+(priced?4:0),r.width-16,priced?r.height*.54f:r.height),label,20,main?Ink:Ivory,Face.Bold,TextAnchor.MiddleCenter,!priced&&Wraps(label,15,Face.Bold,R(0,0,r.width-16,0)),13);
-            if(priced)SummaryText(R(r.x+8,r.y+r.height*.54f,r.width-16,r.height*.42f),price,18,main?Ink:Sun,Face.Bold,12,TextAnchor.MiddleCenter,verbatim);
-            return Hit(r,key??label);
+            var ink=main?Ink:Ivory;
+            float width=r.width-(focused?38:16);
+            bool wrap=!priced&&Wraps(label,Math.Min(15,size-3),Face.Bold,R(0,0,width,0));
+            Text(R(r.x+8,r.y+(priced?4:0),width,priced?r.height*.54f:r.height),label,size,ink,Face.Bold,TextAnchor.MiddleCenter,wrap,13);
+            if(priced)SummaryText(R(r.x+8,r.y+r.height*.54f,width,r.height*.42f),price,18,main?Ink:Sun,Face.Bold,12,TextAnchor.MiddleCenter);
+            if(focused)ReturnMark(r,ink);
+            return PointerReady&&Hit(r,key??label);
         }
         bool Answers(Zone zone,int index)=>DrawerOpen&&reply<faces.Count&&Offers(faces[reply],zone,0,index);
         bool ResponseDrawer()
@@ -137,6 +143,7 @@ namespace MemeDuel
                 if(Hit(tray,"drawer/fold"))Unfold();
                 return false;
             }
+            PaintDecision();
             if(!WideAsk)return AskSheet(tray);
             float reveal=replyReveal.Read(Board.rev,uiTime,.2f,profile.reduced);
             Pane(tray,10);

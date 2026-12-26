@@ -48,39 +48,45 @@ namespace MemeDuel
             foreach (var s in songs) s.Stop();
             StopEffects();
             started = false;
-            for (int i = 0; i < level.Length; i++) level[i] = i == (int)Playing ? 1f : 0f;
-            fade = 0f;
-            duck = 1f;
+            StartMix();
             next = 0;
             turns.Clear();
             nextHover = nextTap = 0f;
         }
 
-        // The existing cue switch still owns voice allocation, cancellation, pitch and
-        // duck deadlines. Each of its ten sources corresponds to at most one cursor.
+        // Allocation, gain, cancellation and transport are shared with the real-time player.
         sealed class FrameMixer
         {
             sealed class Cursor
             {
                 public float[] pcm;
-                public int at;
+                public double at;
                 public float pan;
+                public bool follows;
 
-                public void Add(float[] block, int length, float gain)
+                public void Add(float[] block, int length, float gain, float speed)
                 {
-                    if (pcm == null) return;
+                    if (pcm == null || speed == 0) return;
                     int end = pcm.Length / 2;
-                    float left=gain*(1-Mathf.Max(0,pan)),right=gain*(1+Mathf.Min(0,pan));
-                    for (int i = 0; i < length; i += 2, at++)
+                    float left = gain * (1 - Mathf.Max(0, pan)), right = gain * (1 + Mathf.Min(0, pan));
+                    for (int i = 0; i < length && at < end; i += 2, at += speed)
                     {
-                        if (at >= end) { pcm = null; break; }
-                        block[i] += left * pcm[at * 2];
-                        block[i+1] += right * pcm[at * 2 + 1];
+                        // Keep sub-sample phase across frame and playback-rate changes.
+                        int frame = (int)at, p = 2 * frame;
+                        float f = (float)(at - frame), l = pcm[p], r = pcm[p+1];
+                        if (f != 0f && frame + 1 < end)
+                        {
+                            l += (pcm[p+2] - l) * f;
+                            r += (pcm[p+3] - r) * f;
+                        }
+                        block[i] += left * l;
+                        block[i+1] += right * r;
                     }
+                    if (at >= end) pcm = null;
                 }
             }
 
-            readonly Dictionary<AudioSource, Cursor> voices = new Dictionary<AudioSource, Cursor>(Voices + 3);
+            readonly Dictionary<AudioSource, Cursor> voices = new Dictionary<AudioSource, Cursor>();
             readonly Dictionary<string, float[]> sounds = new Dictionary<string, float[]>();
             readonly float[][] tracks;
             readonly int[] position;
@@ -88,7 +94,9 @@ namespace MemeDuel
             readonly int fps;
             readonly byte[] encoded;
             readonly MemoryStream wave = new MemoryStream();
-            long frames, samples;
+            long frames, samples, nextJokeSample;
+            const int EdgeSamples = Rate / 200;
+            int audibleSamples = EdgeSamples;
 
             public FrameMixer(int fps, float[][] tracks)
             {
@@ -102,7 +110,12 @@ namespace MemeDuel
 
             public float Seconds => (float)((double)samples / Rate);
 
-            public void Rewind() => Array.Fill(position, -(int)(Rate * DownbeatDelay));
+            // Each take starts fresh. Count samples so a joke exactly eight seconds later
+            // remains eligible at 30 fps, regardless of playback speed or frame write time.
+            public bool JokeReady => samples >= nextJokeSample;
+            public void HoldJokes() => nextJokeSample = samples + (long)(Rate * JokeGap);
+
+            public void Rewind() => Array.Clear(position, 0, position.Length);
 
             public float[] Sound(string folder, string name)
             {
@@ -110,12 +123,15 @@ namespace MemeDuel
                 return pcm;
             }
 
-            public void Play(AudioSource source, float[] pcm)
+            public bool Active(AudioSource source) => voices.TryGetValue(source, out var voice) && voice.pcm != null;
+
+            public void Play(AudioSource source, float[] pcm, bool follows)
             {
                 if (!voices.TryGetValue(source, out var voice))
                     voices.Add(source, voice = new Cursor());
                 voice.pcm = pcm;
-                voice.pan=source.panStereo;
+                voice.pan = source.panStereo;
+                voice.follows = follows;
                 voice.at = 0;
             }
 
@@ -134,25 +150,25 @@ namespace MemeDuel
                 {
                     for (int i = 0; i < length; i += 2)
                     {
-                        float damp = owner.Underscore(Seconds);
-                        owner.AdvanceMix(1f / Rate, damp);
+                        owner.AdvanceMix(1f / Rate);
                         float gain = owner.musicGain * owner.duck * owner.fade;
                         block[i] = block[i+1] = 0f;
                         for (int t = 0; t < tracks.Length; t++)
                         {
+                            if (owner.level[t] == 0f) { position[t] = 0; continue; }
                             float a = gain * owner.level[t];
-                            if (a <= 0f && owner.level[t] <= 0f) { if (position[t] > 0) position[t] = 0; continue; }
                             int p = position[t] * 2;
-                            if (p >= 0)
-                            {
-                                block[i] += tracks[t][p] * a;
-                                block[i+1] += tracks[t][p+1] * a;
-                            }
+                            block[i] += tracks[t][p] * a;
+                            block[i+1] += tracks[t][p+1] * a;
                             if (++position[t] * 2 == tracks[t].Length) position[t] = 0;
                         }
                         samples++;
                     }
-                    foreach (var pair in voices) pair.Value.Add(block,length,pair.Key==owner.cadence?owner.musicGain:owner.fxGain);
+                    float speed = owner.paused ? 0f : owner.speed;
+                    foreach (var pair in voices)
+                        pair.Value.Add(block, length, pair.Key == owner.cadence ? owner.musicGain : owner.fxGain,
+                            pair.Value.follows ? speed : 1f);
+                    SmoothMute(owner.musicGain == 0f && owner.fxGain == 0f, length);
                     Encode(length);
                 }
                 else
@@ -251,13 +267,27 @@ namespace MemeDuel
                     Put(bytes, j, (int)Math.Round(ReadSample(bytes, j) * gain));
             }
 
-            public void WriteWave(string path)
+            // Put the 5 ms edges on the audible side of each boundary. Silence keeps
+            // its exact sample count, even at high frame rates and on consecutive mutes.
+            void SmoothMute(bool muted, int length)
             {
-                if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Missing WAV path.", nameof(path));
-                int count = checked((int)wave.Length);
-                byte[] bytes = wave.GetBuffer();
-                // Ramp only the final 5 ms so a cut mid-note does not click or add a tail.
-                int tail = Math.Min(Rate / 200, count / 4);
+                if (muted)
+                {
+                    if (audibleSamples > 0) RampEnd(wave.GetBuffer(), checked((int)wave.Length), audibleSamples);
+                    audibleSamples = 0;
+                    return;
+                }
+                for (int i = 0; i < length && audibleSamples < EdgeSamples; i += 2, audibleSamples++)
+                {
+                    float ramp = audibleSamples / (float)EdgeSamples;
+                    block[i] *= ramp;
+                    block[i+1] *= ramp;
+                }
+            }
+
+            static void RampEnd(byte[] bytes, int count, int duration)
+            {
+                int tail = Math.Min(duration, count / 4);
                 for (int i = 0; i < tail; i++)
                 {
                     for (int c = 0; c < 2; c++)
@@ -267,6 +297,14 @@ namespace MemeDuel
                         Put(bytes, j, value * i / tail);
                     }
                 }
+            }
+
+            public void WriteWave(string path)
+            {
+                if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Missing WAV path.", nameof(path));
+                int count = checked((int)wave.Length);
+                byte[] bytes = wave.GetBuffer();
+                RampEnd(bytes, count, EdgeSamples);
                 ReserveHeadroom(bytes, count);
                 string full = Path.GetFullPath(path);
                 Directory.CreateDirectory(Path.GetDirectoryName(full));

@@ -9,9 +9,22 @@ namespace MemeDuel
         public void DropAction()
         {
             if(bus==null)return;
+            foreach (var source in effects) StopVoice(source);
+            StopVoice(coin);
             StopVoice(links);StopVoice(arrival);StopVoice(body);StopVoice(meter);StopVoice(joke);
             StopVoice(companion);EndSealScore();
-            duckUntil=0;
+            duckRemaining=0;
+        }
+
+        // A seek discards the verdict too. An ordinary scene skip can leave it playing.
+        internal void ResetReplaySound()
+        {
+            if (bus == null) return;
+            DropAction();
+            StopVoice(accent);
+            accentDuck = 0;
+            StopVoice(clock);
+            EndProps();
         }
 
         internal sealed partial class Score

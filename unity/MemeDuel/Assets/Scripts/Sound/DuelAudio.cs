@@ -14,21 +14,23 @@ namespace MemeDuel
     {
         const int Rate = 48000;
         const int Voices = 7;
-        const double DownbeatDelay = .10;
-        const float DuckGain = .36f;
+        const float DuckGain = .36f, HitDuck = .7f;
         readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
         readonly AudioSource[] effects = new AudioSource[Voices];
         // Three short sounds can overlap at the tap limit. The pond and prize
         // machine have their own voices so other taps cannot truncate their tails.
-        // Keep the cursor separate, as the card draw pitch depends on the effects cursor.
         const int ShortPropVoices = 3, PoolProp = 7, PrizeProp = 20;
         readonly AudioSource[] props = new AudioSource[ShortPropVoices + 2];
         int nextPropVoice;
         float nextProp;
         readonly ConcurrentQueue<(string name, float[] pcm)> prepared = new ConcurrentQueue<(string, float[])>();
         GameObject bus;
-        AudioSource links, arrival, accent, body, meter, joke;
+        AudioSource links, arrival, accent, body, meter, joke, coin;
+        AudioSource button, hover, clock, preview;
+        string previewKind;
+        float nextPreview, nextPreviewDuck;
         readonly AudioSource[] songs = new AudioSource[Songs.Length];
+        readonly float[] power = new float[Songs.Length];
         readonly float[] level = new float[Songs.Length];
         CancellationTokenSource lifetime;
         Task loading;
@@ -36,11 +38,11 @@ namespace MemeDuel
         int next;
         float fade, duck = 1f, musicGain = .55f, fxGain = .8f;
         internal float nextJoke;
-        float duckUntil, nextHover, nextTap;
+        float duckRemaining, accentDuck, previewDuck, nextHover, nextTap;
         bool started;
         internal Tune Playing;
         internal Action<string> Heard;
-        internal bool MusicReady => started;
+        internal bool MusicReady => started && (capture != null || Array.TrueForAll(songs, s => s.clip != null));
 
         void Awake()
         {
@@ -53,6 +55,11 @@ namespace MemeDuel
             body = Source();
             meter = Source();
             joke = Source();
+            coin = Source();
+            button = Source();
+            hover = Source();
+            clock = Source();
+            preview = Source();
             for (int i = 0; i < effects.Length; ++i) effects[i] = Source();
             for (int i = 0; i < props.Length; ++i)
             {
@@ -91,33 +98,33 @@ namespace MemeDuel
         public float ClipGain=>capture==null?fxGain:0;
         public void SetVolume(float music, float effects)
         {
-            musicGain = Mathf.Clamp01(music);
-            fxGain = Mathf.Clamp01(effects);
+            musicGain = float.IsNaN(music) ? 0 : Mathf.Clamp01(music);
+            fxGain = float.IsNaN(effects) ? 0 : Mathf.Clamp01(effects);
             if (bus == null) return;
-            if (fxGain == 0f && !performing) StopEffects();
+            if (fxGain == 0f) StopEffects(keepScore: performing);
             if (capture == null) ApplyVolumes();
         }
 
         public void SetBattle(bool battle)
         {
             Playing = battle ? Tune.Duel : Tune.Menu;
-            // A long result does not follow the player to the next screen or match.
-            if (accent != null) StopVoice(accent);
-            if (!battle && bus != null)
-            {
-                DropAction();
-            }
+            if (bus == null) return;
+            ResetReplaySound();
+            StopPreview();
+            SetPlayback(false, 1f, 0f);
+        }
+
+        void ApplyMusicVolumes()
+        {
+            var gain = musicGain * duck * fade;
+            for (int i = 0; i < songs.Length; ++i) songs[i].volume = gain * level[i];
         }
 
         void ApplyVolumes()
         {
-            var gain = musicGain * duck * fade;
-            for (int i = 0; i < songs.Length; ++i) songs[i].volume = gain * level[i];
-            foreach (var s in effects) s.volume = fxGain;
-            foreach (var s in props) s.volume = fxGain;
-            body.volume = meter.volume = accent.volume = links.volume = arrival.volume = joke.volume = fxGain;
-            companion.volume = parade.volume = fxGain;
-            cadence.volume = musicGain;
+            ApplyMusicVolumes();
+            foreach (var s in timed) s.volume = s == cadence ? musicGain : fxGain;
+            button.volume = hover.volume = clock.volume = preview.volume = fxGain;
         }
 
         static AudioClip Clip(string name, float[] pcm)
@@ -130,33 +137,68 @@ namespace MemeDuel
         void Update()
         {
             if (capture != null) return;
-            if (prepared.TryDequeue(out var sound))
+            // Dequeue a few small clips together but never copy two full tracks in one frame.
+            for (int remaining = 6; remaining > 0 && prepared.TryDequeue(out var sound); --remaining)
             {
                 if (!clips.ContainsKey(sound.name)) clips.Add(sound.name, Clip(sound.name, sound.pcm));
                 int song = Array.IndexOf(Songs, sound.name);
                 if (song >= 0) songs[song].clip = clips[sound.name];
+                if (sound.pcm.Length >= 2 * Rate) break;
             }
             if (loading != null && loading.IsCompleted)
             {
                 if (loading.IsFaulted) Debug.LogException(loading.Exception, this);
                 loading = null;
             }
-            if (!started && Array.TrueForAll(songs, s => s.clip != null)) started = true;
-            if (!started) return;
-            AdvanceMix(Time.unscaledDeltaTime, Underscore(Time.unscaledTime));
+            bool ready = songs[(int)Playing].clip != null;
+            if (!started)
+            {
+                if (!ready) return;
+                StartMix();
+                started = true;
+            }
+            // If the next song is still being decoded, keep the current one audible.
+            if (AdvanceMix(Time.unscaledDeltaTime, ready)) ApplyMusicVolumes();
             for (int i = 0; i < songs.Length; ++i)
             {
-                // A song comes in from its first beat and gives its voice back once it has faded.
-                if (level[i] > 0f != songs[i].isPlaying) { if (level[i] > 0f) songs[i].Play(); else songs[i].Stop(); }
+                if ((level[i] > 0f) != songs[i].isPlaying) { if (level[i] > 0f) songs[i].Play(); else songs[i].Stop(); }
             }
-            ApplyVolumes();
         }
 
-        void AdvanceMix(float dt, float damp)
+        void StartMix()
         {
-            for (int i = 0; i < level.Length; ++i) level[i] = Mathf.MoveTowards(level[i], i == (int)Playing ? 1f : 0f, dt * 1.7f);
+            for (int i = 0; i < level.Length; i++) power[i] = level[i] = i == (int)Playing ? 1f : 0f;
+            fade = 0f;
+            duck = 1f;
+        }
+
+        // Transfer power, not amplitude. Even a third song requested halfway through a
+        // crossfade keeps the previous two in proportion and the total power at one.
+        bool AdvanceMix(float dt, bool ready = true)
+        {
+            int target = (int)Playing;
+            bool changing = ready && power[target] < 1f;
+            if (changing)
+            {
+                float nextPower = Mathf.Min(1f, power[target] + dt * 1.7f);
+                float retain = (1f - nextPower) / (1f - power[target]);
+                for (int i = 0; i < level.Length; i++)
+                {
+                    power[i] = i == target ? nextPower : power[i] * retain;
+                    level[i] = Mathf.Sqrt(power[i]);
+                }
+            }
+            float damp = Underscore();
+            if (!paused)
+            {
+                if (duckRemaining > 0f) duckRemaining = Mathf.Max(0f, duckRemaining - dt * speed);
+                if (accentDuck > 0f) accentDuck = Mathf.Max(0f, accentDuck - dt * speed);
+            }
+            if (previewDuck > 0f) previewDuck = Mathf.Max(0f, previewDuck - dt);
+            if (!changing && fade == 1f && duck == damp) return false;
             fade = Mathf.MoveTowards(fade, 1f, dt * 1.9f);
             duck = Mathf.MoveTowards(duck, damp, dt * (duck > damp ? 12f : 2.4f));
+            return true;
         }
 
         // "draw" is reserved for drawing a card, including the opening deal.
@@ -190,7 +232,7 @@ namespace MemeDuel
         {
             if (!isActiveAndEnabled || bus == null || string.IsNullOrEmpty(kind)) return;
             if (fxGain <= 0f && kind!="cadence" && kind!="parade") return;
-            var now = capture == null ? Time.unscaledTime : capture.Seconds;
+            var now = CueTime;
             if (kind == "hover")
             {
                 if (now < nextHover) return;
@@ -211,21 +253,25 @@ namespace MemeDuel
             bool funny = kind == "boom" || kind == "scratch" || kind == "trombone" || kind == "horn";
             if (funny)
             {
-                // The horn belongs to the last blow, so nothing may keep it out.
-                if (kind != "horn" && now < nextJoke) return;
-                nextJoke = now + JokeGap;
+                // This is a listening interval. Changing clips, seeking, muting or speeding
+                // up the battle must not shorten it. Only the last blow takes priority.
+                bool ready = capture == null ? now >= nextJoke : capture.JokeReady;
+                if (kind != "horn" && !ready) return;
+                if (capture == null) nextJoke = now + JokeGap;
+                else capture.HoldJokes();
             }
             string name = Pick(kind, variant);
             if (name == null) return;
-            AudioClip clip = null;
-            float[] pcm = null;
-            if (capture != null) pcm = capture.Sound(folder, name);
-            else if (!clips.TryGetValue(name, out clip)) clips.Add(name, clip = Clip(name, Load(folder, name)));
+            ResolveSound(name, out var clip, out var pcm);
             Heard?.Invoke(kind);
 
             AudioSource s;
             switch (kind)
             {
+                case "hover": s=hover;break;
+                case "tap": s=button;break;
+                case "clock": s=clock;break;
+                case "coin": case "coinland": s=coin;break;
                 case "cadence": s=cadence;break;
                 case "parade": s=parade;break;
                 case "companion": s=companion;break;
@@ -246,11 +292,11 @@ namespace MemeDuel
                     break;
                 case "boss": case "invade": case "fusion": case "ritual": case "synchro": case "xyz": case "link":
                     s = arrival;
-                    duckUntil = now + 1.9f;
+                    duckRemaining = Mathf.Max(duckRemaining, 1.9f);
                     break;
                 case "quake": case "directHit": case "finishHit": case "slam":
                     s = body;
-                    duckUntil = Mathf.Max(duckUntil, now + (kind == "quake" ? 1.4f : .7f));
+                    duckRemaining = Mathf.Max(duckRemaining, kind == "quake" ? 1.4f : HitDuck);
                     break;
                 case "damage":
                     s = meter;
@@ -259,29 +305,77 @@ namespace MemeDuel
                     StopVoice(links);
                     StopVoice(arrival);
                     s = accent;
-                    duckUntil = now + (pcm == null ? clip.length : pcm.Length / (2f * Rate)) * .82f;
+                    accentDuck = (pcm == null ? clip.length : pcm.Length / (2f * Rate)) * .82f;
                     break;
                 case "skip":
                     StopVoice(links);
                     StopVoice(arrival);
-                    duckUntil = now;
-                    s = effects[next++ % Voices];
+                    duckRemaining = 0f;
+                    s = button;
                     break;
                 default:
-                    s = effects[next++ % Voices];
+                    s = effects[next];
+                    next = (next + 1) % Voices;
                     break;
             }
             if (scenery) s.panStereo = float.IsNaN(pan) ? 0f : Mathf.Clamp(pan, -1f, 1f) * .55f;
+            PlayVoice(s, clip, pcm);
+        }
+
+        float CueTime => capture == null ? Time.unscaledTime : capture.Seconds;
+
+        // Audition the same take every time, without consuming a match variant or
+        // replacing the suspended summon that should resume when options close.
+        internal bool PreviewPlaying => preview != null && (capture == null ? preview.isPlaying : capture.Active(preview));
+
+        internal bool Preview(string kind)
+        {
+            if (!isActiveAndEnabled || bus == null || fxGain <= 0f ||
+                kind is not ("flip" or "summon" or "slam" or "directHit")) return false;
+            float now = CueTime;
+            if (kind == previewKind && now < nextPreview && PreviewPlaying) return false;
+            previewKind = kind;
+            nextPreview = now + .1f;
+            // The same hit lowers the music just as far in Options, even over a
+            // frozen replay. A series of taps must leave time for the music to return.
+            if (kind != "slam" && kind != "directHit") previewDuck = 0f;
+            else if (now >= nextPreviewDuck)
+            {
+                previewDuck = HitDuck;
+                nextPreviewDuck = now + HitDuck + .4f;
+            }
+            ResolveSound(Files[kind].file + "-1", out var clip, out var pcm);
+            PlayVoice(preview, clip, pcm);
+            return true;
+        }
+
+        internal void StopPreview()
+        {
+            if (preview != null) StopVoice(preview);
+            previewKind = null;
+            previewDuck = nextPreviewDuck = nextPreview = 0;
+        }
+
+        void ResolveSound(string name, out AudioClip clip, out float[] pcm)
+        {
+            clip = null;
+            pcm = null;
+            if (capture != null) pcm = capture.Sound(folder, name);
+            else if (!clips.TryGetValue(name, out clip)) clips.Add(name, clip = Clip(name, Load(folder, name)));
+        }
+
+        void PlayVoice(AudioSource s, AudioClip clip, float[] pcm)
+        {
+            bool follows = Array.IndexOf(timed, s) >= 0;
             if (capture != null)
             {
-                capture.Play(s, pcm);
+                capture.Play(s, pcm, follows);
                 return;
             }
-            bool follows=Array.IndexOf(timed,s)>=0;
-            s.pitch = follows?speed:1f;
+            s.pitch = follows ? speed : 1f;
             s.clip = clip;
             s.Play();
-            if(paused&&follows)s.Pause();
+            if (paused && follows) s.Pause();
         }
 
         void StopVoice(AudioSource source)
@@ -290,19 +384,17 @@ namespace MemeDuel
             else capture.Stop(source);
         }
 
-        void StopEffects()
+        void StopEffects(bool keepScore = false)
         {
-            foreach (var s in effects) StopVoice(s);
-            EndProps();
-            StopVoice(links);
-            StopVoice(arrival);
-            StopVoice(joke);
-            StopVoice(accent);
-            StopVoice(body);
-            StopVoice(meter);
-            StopVoice(companion);
-            EndSealScore();
-            duckUntil = nextJoke = 0f;
+            foreach (var s in timed)
+                if (!keepScore || (s != parade && s != cadence)) StopVoice(s);
+            if (!keepScore) performing = false;
+            StopVoice(button);
+            StopVoice(hover);
+            StopVoice(clock);
+            StopPreview();
+            nextPropVoice = 0;
+            duckRemaining = accentDuck = nextProp = nextHover = nextTap = 0f;
         }
 
         void OnDisable()

@@ -286,7 +286,7 @@ namespace MemeDuel
             }
             int face=faces.IndexOf(n);
             if(face>=0){
-                for(int k=0;k<40&&face/7!=reply/7;k++){reply=face;yield return Drawn;}
+                for(int k=0;k<40&&face/AskPageSize!=reply/AskPageSize;k++){reply=face;yield return Drawn;}
                 if(filmingMatch)yield return Frames(8);else yield return new WaitForSecondsRealtime(.25f);
                 yield return Drawn;
                 yield return Press("pick/"+face);

@@ -80,6 +80,7 @@ namespace MemeDuel
                 else if(p.Where==Zone.Hand)HandPicks=true;
                 else TablePicks|=p.side==0;
             }
+            NumberEffects();
         }
         bool SameCard(Pick a,Pick b)=>a.act==b.act&&a.id==b.id&&a.side==b.side&&a.zone==b.zone&&a.slot==b.slot;
         // A Set Continuous Trap can be turned up alone, or with one of its effects in the same link.
@@ -115,7 +116,7 @@ namespace MemeDuel
         {
             if(!Asks||!canPlay)return false;
             // The second press of a double click still lies where the last answer was.
-            if(trayBoard!=Board||!TraySettled)return true;
+            if(!PointerReady)return true;
             int n=AskAt(zone,side,index);
             if(n>=0){Aim(n);return true;}
             n=faces.FindIndex(i=>Offers(i,zone,side,index));
@@ -127,6 +128,10 @@ namespace MemeDuel
         // only marks it and the second gives the answer.
         void Aim(int n)
         {
+            // A strike on the opposing companion enters here directly, without
+            // Touch. The old question's second press must not land on this one.
+            if(!PointerReady||!DrawerOpen||(uint)n>=Picks.Length)return;
+            if(Picks[n].act!="slot"&&!Aims(Picks[n]))return;
             var ask=packet.view.ask;
             if(picked==n||!Aims(Picks[n])||ask.picked+1<ask.max||Array.FindAll(Picks,Aims).Length<2){Answer(n);return;}
             GUIReset();picked=n;
@@ -180,10 +185,12 @@ namespace MemeDuel
             if(pick.Card&&Board.actor==0&&next.kind==ask.kind&&next.id==ask.id&&next.picked==ask.picked+1)taken.Add(pick);
             else taken.Clear();
         }
-        void Suggest()
+        void Suggest()=>ShowSuggestion(NetworkMatch||studying?packet.hint:Engine.Hint());
+        void ShowSuggestion(int n)
         {
-            int n=NetworkMatch||studying?packet.hint:Engine.Hint();
-            if(n<0)return;
+            if((uint)n>=Picks.Length)return;
+            // A hint can arrive before the first repaint of a new question.
+            RefreshChoices();PrepareAsk();
             var p=Picks[n];
             GUIReset();
             if(FreeTurn&&p.Card){
@@ -273,8 +280,8 @@ namespace MemeDuel
         Rect AskArea=>WideAsk?R(560,668,600,216):R(432,HandPicks?TablePicks?284:624:836,736,48);
         bool AskKey(Rect r,int n)
         {
-            bool advised=isHint&&picked==n;
-            if(!Choice(r,PickLabel(n),"",advised?Sun:C(0x8fa0d8),advised)||!TraySettled)return false;
+            bool focused=picked==n;
+            if(!Choice(r,PickLabel(n),"",focused?(isHint?Sun:Mint):C(0x8fa0d8),focused,focused))return false;
             Answer(n);return true;
         }
         // The caller has already drawn the tab that folds a tall tray away.
@@ -290,7 +297,7 @@ namespace MemeDuel
                 Text(R(tray.x+16,tray.y,left-tray.x-20,48),Question(),18,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);
                 return false;
             }
-            const int row=7;
+            int row=AskPageSize;
             int pages=(faces.Count+row-1)/row;
             Text(R(tray.x+16,tray.y+4,tray.width-(pages>1?172:32),32),Question(),19,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,13,true);
             if(Worded){
@@ -314,6 +321,11 @@ namespace MemeDuel
                 if(on){CardGlow(face,C(0x2df0a4),1.6f);Box(Inset(face,-2.5f),Color.white,6);}
                 else if(Hot(face))Box(Inset(face,-2),Ivory,6);
                 prints.DrawFace(face,p.id,5);
+                if(n<effectNumbers.Count&&effectNumbers[n]!=null){
+                    var tag=R(face.x+8,face.yMax-24,face.width-16,22);
+                    Border(tag,on?Mint:Night,Ink,5,2);
+                    Mid(Inset(tag,1),effectNumbers[n],16,on?Ink:Ivory,Face.Count,11);
+                }
                 // Where it lies decides what it costs. The same card can wait in two places.
                 if(p.side!=0)Box(R(face.x,face.y,face.width,4),Rose,1);
                 if(Hot(face))PointAtCard(p.id,p.Where==Zone.Unit?p.slot:-1,Math.Max(0,p.side),p.Where);
@@ -328,10 +340,17 @@ namespace MemeDuel
                 Text(R(at,710,room,28),db.Name(chosen.id),19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
                 SummaryText(R(at,740,room,64),chosen.text.Length>0?DuelLanguage.Sentence(chosen.text,chosen.words):OnlyFlips(faces[reply])?"Lật lá này lên mà chưa dùng hiệu ứng nào.":place,16,C(0xd3dbf5),align:TextAnchor.UpperLeft);
             }
+            // The reader at the left may be showing the opposing link. Keep a
+            // direct way to the complete text of this reply, on its own page.
+            if(ByEffect&&chosen.id>=0&&Choice(R(576,812,112,56),"Đọc toàn bộ","",CoolLine,false,key:"drawer/detail",size:16)){
+                Inspect(chosen.id);return true;
+            }
             float wide=(224-8*Math.Max(0,keys.Count-1))/Math.Max(1,keys.Count);
             for(int k=0;k<keys.Count;k++)if(AskKey(R(696+k*(wide+8),812,wide,56),keys[k]))return true;
-            bool mine=isHint&&picked==faces[reply];
-            if(Choice(R(928,812,216,56),ByEffect?"Kích hoạt":"Chọn",place,mine?Sun:Mint,true)&&TraySettled){Answer(faces[reply]);return true;}
+            // A pass selected with the keyboard must be more prominent than the
+            // unselected activation it will decline.
+            bool focused=picked==faces[reply];
+            if(Choice(R(928,812,216,56),ByEffect?"Kích hoạt":"Chọn",place,isHint&&focused?Sun:Mint,picked<0||focused,focused)){Answer(faces[reply]);return true;}
             return false;
         }
         static string PlaceName(Spot p)

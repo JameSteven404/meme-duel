@@ -55,3 +55,13 @@ Bốn tiếng `m-doong`, `m-xuoc`, `m-quac`, `m-coi` dùng chung một kênh và
 Tiếng nào chưa có tệp thì bộ tổng hợp nhỏ trong `DuelAudio.cs` vẫn phát: rê chuột, mở trận, mất hiệu ứng, linh thú khác Mướp và đồ trang trí.
 
 Ghi công và giấy phép: [AM-THANH.txt](../../arena/assets/AM-THANH.txt), được chép vào thư mục `Licenses` của bản chơi và nhắc ở Cài đặt, thẻ Âm thanh.
+
+## Vòng 5 · Nghe thử và nhịp trong trận
+
+Trong Cài đặt → Âm thanh, dùng ↑ ↓ để chọn thanh, ← → để thay đổi 5 điểm phần trăm và giữ Shift để thay đổi từng điểm. Phím M tắt hoặc bật lại toàn bộ mà giữ ba mức âm. Các phím 1, 2, 3 phát mẫu lật bài, triệu hồi và va chạm. Có thể tạm dừng trận để thử. Mẫu dừng khi đóng thẻ.
+
+Tiếng thao tác và nghe thử đi riêng với tiếng trong trận. Đổi tốc độ hoặc tạm dừng trận giữ nhịp của tiếng thao tác. Khi đánh trực tiếp ở tốc độ thường, gọi tiếng lấy đà trước điểm chạm 300 ms và tiếng trúng đòn trước 190 ms để phần mạnh của hai mẫu đến đúng nhịp. Khi giảm chuyển động, phát cú chạm ngắn thay cho phần lấy đà dài. Đổi cảnh hoặc xem lại phải dừng tiếng đã thuộc cảnh cũ. Tệp nhạc và mẫu gốc giữ nguyên.
+
+- Chạy `check-player.ps1 -Scenario feedback` để kiểm bàn phím, nghe thử, tạm dừng, tốc độ và nhịp đòn. Dùng nhãn hồ sơ mới ở mỗi lượt.
+- Chạy `-Scenario controls`, `-Scenario sounds`, `-Scenario settings` và `-Scenario toss` để kiểm riêng lựa chọn, âm thanh, thanh chỉnh và tung xu.
+- Chạy `-Scenario movie -Take feedback` để ghi hình và tiếng. Đo theo khung trong tệp chương, đối chiếu WAV và MP4. Xem thêm [cách mô tả lỗi hình và tiếng](REFRAME-AM-HINH.md).

@@ -20,9 +20,22 @@ namespace MemeDuel
             Verify(page==Place.Setup&&toss==null&&match==null,"back to the lobby without a match");
             yield return Press("VÀO TRẬN");yield return Drawn;
             var clinks=new System.Collections.Generic.List<float>();
-            audioBus.Heard=cue=>{if(cue=="coinland")clinks.Add(toss.age);};
+            int taps=0,throws=0;
+            audioBus.Heard=cue=>{
+                if(cue=="coinland")clinks.Add(toss.age);
+                if(cue=="tap")taps++;
+                if(cue=="coin")throws++;
+            };
             yield return Press(CoinSides[0]);
+            Verify(taps==0&&throws==1,"the offline coin is its own confirmation");
             Verify(toss.side==0&&toss.chooser==0&&!CoinLanded,"this player's side lands up");
+            yield return Press("Cài đặt");
+            float held=toss.age;
+            yield return Frames(9);
+            Verify(overlay==Overlay.Options&&audioBus.Paused&&held==toss.age&&clinks.Count==0,
+                "the airborne coin and its sound wait under settings");
+            yield return Press("Đã xong");
+            Verify(!audioBus.Paused&&!CoinLanded,"toss resumed");
             foreach(float at in new[]{.25f,.75f,1.25f,1.9f}){
                 while(toss.age<at)yield return Drawn;
                 Verify(!controls.Exists(c=>c.label=="ĐI TRƯỚC"),"no choice while the coin is in the air");
@@ -59,6 +72,21 @@ namespace MemeDuel
             profile.reduced=true;OpenToss(()=>StartGame(-1,true));yield return Drawn;
             yield return Press(CoinSides[1]);yield return Drawn;
             Verify(CoinLanded,"no flight with reduced motion");Snap("reduced");
+            profile.reduced=false;
+            clinks.Clear();
+            audioBus.Heard=cue=>{if(cue=="coinland")clinks.Add(toss.age);};
+            yield return Frames(3);
+            Verify(CoinLanded&&clinks.Count==0,"re-enabling motion never replays a landed coin");
+            Home();
+            OpenToss(()=>StartGame(-1,true));yield return Drawn;
+            yield return Press(CoinSides[1]);
+            Verify(!CoinLanded,"coin in motion");
+            profile.reduced=true;
+            yield return Drawn;
+            profile.reduced=false;
+            yield return Frames(3);
+            Verify(CoinLanded&&clinks.Count==1,"switching during flight lands it exactly once");
+            audioBus.Heard=null;
             Home();
         }
         IEnumerator TossEnds(int first)

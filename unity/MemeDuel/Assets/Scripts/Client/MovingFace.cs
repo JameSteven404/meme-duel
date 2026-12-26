@@ -101,6 +101,7 @@ namespace MemeDuel
             int left=UploadsPerFrame,count=clips.Count,waiting=-1;
             for(int n=0;n<count;n++){
                 int at=(firstTurn+n)%count;var c=clips[at];
+                if(HoldSceneFrame(c))continue;
                 if(c.job!=null){
                     if(!c.job.IsCompleted)continue;
                     if(!c.job.Result){

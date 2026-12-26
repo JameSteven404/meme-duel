@@ -51,6 +51,9 @@ namespace MemeDuel
         // Right of the deck. It keeps its place over a chain, a strike and a summon.
         static readonly Rect ReplayBar=R(1376,764,208,120);
         bool ReplayDone=>Board.rev>=endStep&&!stage.Busy&&!waitingForSeal;
+        // The snapshot already points at the last state while its animation
+        // is playing. A forward step here used to restart the entire replay.
+        bool CanSeekAhead=>Board.rev<endStep;
         // The words about a replay stand on the free ground left of the table, above the companion.
         // Above the own companion's head, as wide as the card reader.
         static readonly Rect ReplaySide=R(16,88,228,308);
@@ -69,8 +72,11 @@ namespace MemeDuel
             Border(r,hot?C(0x2b3769):Card,hot?Ivory:tone,4,2);
             if(words)Label(r,key,14,Ivory);
             else if(hot){
-                var tip=R(ReplayBar.x,ReplayBar.y-40,136,32);
-                Pane(tip);Mid(Inset(tip,4),key,16,Ivory,Face.Bold,11);
+                var tip=R(ReplayBar.x,ReplayBar.y-42,145,36);
+                Pane(tip);
+                Mid(R(tip.x+3,tip.y+2,87,32),key,16,Ivory,Face.Bold,11);
+                Border(R(tip.x+92,tip.y+6,48,24),Card,Thin,3,2);
+                Mid(R(tip.x+92,tip.y+6,48,24),"Space",13,Mint,Face.Bold,11);
             }
             return Hit(r,key);
         }
@@ -80,11 +86,14 @@ namespace MemeDuel
             bool done=ReplayDone,scene=stage.FullOverlay||stage.Spotlight;
             Pane(r);
             float y=r.y+8,at=(Board.rev-clipStart)/Mathf.Max(1f,endStep-clipStart);
-            Box(R(r.x+8,r.y+112,192,3),Thin);Box(R(r.x+8,r.y+112,192*at,3),Mint);
+            Color progress=replayFrozen?Sun:Mint;
+            Box(R(r.x+8,r.y+112,192,4),Thin);
+            Box(R(r.x+8,r.y+112,192*at,4),progress);
+            Box(R(r.x+8+184*at,r.y+110,8,8),progress,3);
             if(Arrow(R(r.x+8,y,40,48),-1,Board.rev>clipStart)){Step(-1);return;}
             var play=R(r.x+56,y,40,48);
             bool again=done&&!NextScene;
-            if(ReplayKey(play,again?"Xem lại":playingReplay?"Tạm dừng":"Phát",Mint)){ToggleReview();return;}
+            if(ReplayKey(play,again?"Xem lại":playingReplay?"Tạm dừng":"Phát",progress)){ToggleReview();return;}
             float cx=play.center.x,cy=play.center.y;
             if(!again&&playingReplay){Box(R(cx-8,cy-9,6,18),Ivory,1);Box(R(cx+2,cy-9,6,18),Ivory,1);}
             else{
@@ -93,7 +102,7 @@ namespace MemeDuel
                 if(again)Box(R(cx-11,cy-9,4,18),Ivory,1);
                 for(int k=0;k<9;k++)Box(R(cx+d*(k*1.7f-6)-(d<0?1.7f:0),cy-9+k,1.8f,18-2*k),Ivory);
             }
-            if(Arrow(R(r.x+104,y,40,48),1,!done)){Step(1);return;}
+            if(Arrow(R(r.x+104,y,40,48),1,CanSeekAhead)){Step(1);return;}
             if(Button(R(r.x+152,y,48,48),RateLabel(),null,true,15))NextRate();
             y+=56;
             Mid(R(r.x+8,y,56,44),(Board.rev-clipStart)+" / "+(endStep-clipStart),20,Pale,Face.Count,12);

@@ -61,11 +61,15 @@ namespace MemeDuel
 
         static IEnumerable<string> Everything()
         {
-            foreach (var f in Files.Values) for (int i = 1; i <= f.takes; i++) yield return f.file + "-" + i;
+            // The menu must not wait for the last background prop. Several cues share takes.
+            foreach (var song in Songs) yield return song;
+            var queued = new HashSet<string>();
+            foreach (var f in Files.Values)
+                if (queued.Add(f.file))
+                    for (int i = 1; i <= f.takes; i++) yield return f.file + "-" + i;
             for (int i = 1; i <= 4; i++) yield return "chuoi-" + i + "-1";
             yield return "m-meo-1";
             foreach (var kind in Synthesized) for (int v = 0; v < Variants(kind); v++) yield return kind + " " + v;
-            foreach (var song in Songs) yield return song;
         }
 
         static float[] Load(string folder, string name)
@@ -77,19 +81,39 @@ namespace MemeDuel
         // Only the plain 48 kHz, 16-bit files written by the packing script.
         static float[] Read(string path)
         {
-            // A lost file costs its own sound, never the match.
-            if (!File.Exists(path))
+            // Keep "Missing sound" in the log so a QA reel with a broken file is still rejected.
+            try
             {
-                Debug.LogError("Missing sound " + path);
-                return new float[Rate / 5];
+                var bytes = File.ReadAllBytes(path);
+                int channels = bytes.Length >= 44 ? BitConverter.ToInt16(bytes, 22) : 0;
+                if (channels == 1 || channels == 2)
+                {
+                    int size = bytes.Length - 44;
+                    if (size > 0 && size % (2 * channels) == 0 &&
+                        BitConverter.ToUInt32(bytes, 0) == 0x46464952 && BitConverter.ToInt32(bytes, 4) == bytes.Length - 8 && // RIFF
+                        BitConverter.ToUInt32(bytes, 8) == 0x45564157 && BitConverter.ToUInt32(bytes, 12) == 0x20746D66 && // WAVEfmt
+                        BitConverter.ToInt32(bytes, 16) == 16 && BitConverter.ToInt16(bytes, 20) == 1 &&
+                        BitConverter.ToInt32(bytes, 24) == Rate && BitConverter.ToInt32(bytes, 28) == Rate * 2 * channels &&
+                        BitConverter.ToInt16(bytes, 32) == 2 * channels && BitConverter.ToInt16(bytes, 34) == 16 &&
+                        BitConverter.ToUInt32(bytes, 36) == 0x61746164 && BitConverter.ToInt32(bytes, 40) == size) // data
+                    {
+                        var pcm = new float[size / channels];
+                        for (int i = 0, at = 44; at < bytes.Length; at += 2)
+                        {
+                            float sample = unchecked((short)(bytes[at] | bytes[at+1] << 8)) / 32768f;
+                            pcm[i++] = sample;
+                            if (channels == 1) pcm[i++] = sample;
+                        }
+                        return pcm;
+                    }
+                }
+                Debug.LogError("Missing sound " + path + " (invalid PCM header or length)");
             }
-            var bytes = File.ReadAllBytes(path);
-            int channels = bytes.Length > 44 ? BitConverter.ToInt16(bytes, 22) : 0;
-            if (channels < 1 || channels > 2 || BitConverter.ToInt32(bytes, 24) != Rate || BitConverter.ToInt16(bytes, 34) != 16)
-                throw new InvalidDataException("Unexpected sound file " + path);
-            var pcm = new float[(bytes.Length - 44) / 2 / channels * 2];
-            for (int i = 0; i < pcm.Length; i++) pcm[i] = BitConverter.ToInt16(bytes, 44 + 2 * (channels == 2 ? i : i / 2)) / 32768f;
-            return pcm;
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                Debug.LogError("Missing sound " + path + " (" + error.Message + ")");
+            }
+            return new float[Rate / 5];
         }
     }
 }

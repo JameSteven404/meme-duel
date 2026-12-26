@@ -22,6 +22,71 @@ namespace MemeDuel
                 }
             }
         }
+        IEnumerator CheckAudioInput()
+        {
+            Snap("settings-audio-muted");
+            Verify(volumeFocus==2&&!previewOpen&&!audioBus.PreviewPlaying,"mute stops the preview");
+            yield return Press("Âm nhạc");
+            Verify(volumeFocus==1&&profile.music==.5f&&!profileDirty&&!previewOpen,"click percentage focuses without moving");
+            yield return Press("Hiệu ứng âm thanh");
+            var amount=controls.Find(c=>c.label=="Hiệu ứng âm thanh").rect;
+            var bar=controls.FindLast(c=>c.label=="Âm lượng").rect;
+            float from=amount.center.x;
+            BeginVolumeDrag(2,bar,from,true,false);
+            MoveVolumeDrag(bar,from+12,false);
+            Verify(profile.effects==.43f&&ReadProfile().effects==.4f&&!previewOpen,"relative drag, live in memory");
+            MoveVolumeDrag(bar,-50,false);
+            Verify(profile.effects==0&&ReadProfile().effects==.4f,"drag beyond the left edge keeps its channel");
+            MoveVolumeDrag(bar,from+52,true);
+            Verify(!profileDirty&&ReadProfile().effects==.53f&&volumeDrag<0&&!previewOpen,"release outside the readout saves once, still muted");
+            MoveVolumeDrag(bar,from+80,true);
+            Verify(profile.effects==.53f,"stray second release ignored");
+            BeginVolumeDrag(2,bar,from,true,false);
+            MoveVolumeDrag(bar,from-52,true);
+            Verify(profile.effects==.4f&&!profileDirty,"restore effects by dragging left");
+            SettingsKey(KeyCode.Alpha2);
+            SettingsKey(KeyCode.LeftArrow,true);
+            StepVolume(true);StepVolume(false);
+            Verify(profileDirty&&profile.effects==.33f&&ReadProfile().effects==.4f&&audioBus.ClipGain==0,
+                "held arrows update the muted slider without writing each step");
+            EndVolumeDrag(true);
+            Verify(!profileDirty&&ReadProfile().effects==.33f&&!previewOpen,"silent commit on release");
+            SettingsKey(KeyCode.RightArrow);StepVolume(true);StepVolume(true);
+            EndVolumeDrag(true);
+            Verify(profile.effects==.4f&&!previewOpen&&ReadProfile().muted,"fine and coarse steps keep mute");
+            yield return Press("Nghe");
+            yield return Press("Lật bài");
+            Verify(!profile.muted&&Mathf.Approximately(audioBus.ClipGain,.2f)&&previewOpen&&previewIndex==0,"unmute restores levels");
+            SettingsKey(KeyCode.DownArrow);
+            Verify(volumeFocus==0,"keyboard follows mouse selection");
+            SettingsKey(KeyCode.UpArrow);
+            Verify(volumeFocus==2,"reverse navigation");
+            SettingsKey(KeyCode.M);
+            Verify(!previewOpen&&ReadProfile().muted&&!audioBus.PreviewPlaying,"keyboard mute cuts the sample");
+            SettingsKey(KeyCode.M);
+            Verify(!ReadProfile().muted&&Mathf.Approximately(audioBus.ClipGain,.2f),"keyboard unmute restores gain");
+            foreach(int row in new[]{0,2}){
+                AdjustVolume(row,0,true);
+                yield return Drawn;
+                SettingsKey(KeyCode.Alpha3);
+                Verify(!previewOpen&&!audioBus.PreviewPlaying&&!controls.Exists(c=>Array.IndexOf(previewLabels,c.label)>=0)&&
+                    LevelAt(row)==0&&audioBus.ClipGain==0,"zero volume blocks mouse and keyboard previews "+row);
+                AdjustVolume(row,row==0?50:40,true);
+            }
+            Verify(previewOpen&&previewIndex==0,"test one sample when effects are restored");
+            SettingsKey(KeyCode.Keypad2);
+            Verify(previewIndex==1&&audioBus.PreviewPlaying,"numpad preview");
+            yield return Drawn;
+            yield return Press("Va chạm");
+            Verify(previewIndex==2&&audioBus.PreviewPlaying,"independent impact preview");
+            SettingsKey(KeyCode.Tab);
+            SettingsKey(KeyCode.M);SettingsKey(KeyCode.Alpha1);
+            Verify(settingsTab==1&&!profile.muted&&!previewOpen&&!audioBus.PreviewPlaying,"outside audio no sample or hotkeys");
+            SettingsKey(KeyCode.Tab,true);
+            Verify(settingsTab==0&&ReadProfile().effects==.4f,"Shift+Tab returns to audio");
+            yield return Drawn;
+        }
+
         IEnumerator SettingsTest()
         {
             Verify(isAudit&&!LiveDisplay&&page==Place.Home,"isolated settings test");
@@ -65,16 +130,14 @@ namespace MemeDuel
             Verify(profile.master==.5f&&profile.music==.5f&&profile.effects==.45f&&Mathf.Approximately(audioBus.ClipGain,.225f),
                 "master scales channel after arrow step");
             volumeDrag=2;
-            AdjustVolume(ref profile.effects,38,false);
-            AdjustVolume(ref profile.effects,40,false);
+            AdjustVolume(2,38,false);
+            AdjustVolume(2,40,false);
             Verify(profileDirty&&ReadProfile().effects==.45f&&Mathf.Approximately(audioBus.ClipGain,.2f),"live drag uses memory only");
             EndVolumeDrag();
             Verify(!profileDirty&&ReadProfile().effects==.4f,"drag commits on release");
             yield return Press("Tắt tiếng");
             Verify(profile.muted&&audioBus.ClipGain==0&&!controls.Exists(c=>c.label=="Lật bài"),"mute blocks preview");
-            yield return Press("Nghe");
-            yield return Press("Lật bài");
-            Verify(!profile.muted&&Mathf.Approximately(audioBus.ClipGain,.2f),"unmute restores levels");
+            yield return CheckAudioInput();
 
             yield return Press("Hiển thị");
             CheckSettingsControls();
@@ -83,6 +146,8 @@ namespace MemeDuel
             yield return Press("120");
             yield return Press("Sau");
             Verify(displayPreview&&previewWidth==960&&ReadProfile().windowWidth==0,"unconfirmed size excluded from profile");
+            SettingsKey(KeyCode.Tab);
+            Verify(settingsTab==1&&displayPreview,"tab cannot accept or dismiss a screen preview");
             Snap("settings-preview");
             yield return Press("Giữ thay đổi");
             Verify(!displayPreview&&ReadProfile().windowWidth==960,"window size persists");
@@ -144,8 +209,13 @@ namespace MemeDuel
             yield return Press("Đặt lại");
             Verify(profile.windowWidth==0&&profile.fpsLimit==0&&profile.graphicsQuality==2&&!profile.fullscreen,"display defaults");
             yield return Press("Âm thanh");
+            SettingsKey(KeyCode.M);
             yield return Press("Đặt lại mục này");
+            SettingsKey(KeyCode.M);
+            Verify(profile.muted&&resetPending,"confirmation blocks sound hotkeys");
             yield return Press("Đặt lại");
+            Verify(ReadProfile().muted&&audioBus.ClipGain==0,"reset levels without unexpected sound");
+            SettingsKey(KeyCode.M);
             Verify(profile.master==1&&profile.music==.38f&&profile.effects==.68f&&!profile.muted,"audio defaults");
 
             var measure=new GUIContent();
@@ -165,12 +235,25 @@ namespace MemeDuel
                     Verify(DuelLanguage.Select(code),"settings locale "+code);
                     if(!DuelLanguage.Native){
                         foreach(string key in new[]{"Cài đặt","Âm lượng tổng","Hiển thị","Chất lượng đồ họa","Giữ thay đổi","Đặt lại mục này",
-                            "Cỡ chữ hiệu ứng","Thường","Lớn","Rất lớn"})
+                            "Cỡ chữ hiệu ứng","Thường","Lớn","Rất lớn",AudioKeyHint,ReadoutHint,"Va chạm",
+                            "Tăng âm lượng tổng để nghe thử.","Tăng âm lượng hiệu ứng để nghe thử."})
                             Verify(DuelLanguage.Exact(key)!=key,"missing translation "+code+" / "+key);
                     }
                     foreach(string tab in new[]{"Âm thanh","Hiển thị","Trận đấu"}){
                         yield return Press(tab);
                         CheckSettingsControls();
+                        if(settingsTab==0){
+                            if(code is "de" or "ja" or "ko" or "zh-Hans" or "zh-Hant")Snap("settings-audio-"+code);
+                            G.Probe=controls.Find(c=>c.label=="Hiệu ứng âm thanh").rect.center;
+                            yield return Drawn;
+                            if(DuelLanguage.Native)Snap("settings-audio-value");
+                            G.Probe=noPointer;
+                            // The hint and disabled controls depend on which gain is zero.
+                            profile.master=0;yield return Drawn;
+                            profile.master=1;profile.effects=0;yield return Drawn;
+                            profile.effects=.68f;profile.muted=true;yield return Drawn;
+                            profile.muted=false;yield return Drawn;
+                        }
                     }
                 }
                 Verify(overflow.Count==0,"settings overflow "+string.Join(" | ",overflow));
@@ -182,7 +265,15 @@ namespace MemeDuel
             StartGame(-1,true);EndDeal();yield return Drawn;
             yield return Press("Tạm dừng");yield return Press("Cài đặt");
             CheckSettingsControls();Snap("settings-in-match");
-            ClosePopup();Home();yield return Drawn;
+            SettingsKey(KeyCode.Tab);
+            DuelLanguage.Select("vi");yield return Drawn;
+            yield return Press("Triệu hồi");
+            Verify(settingsTab==0&&audioBus.Paused&&previewIndex==1&&audioBus.PreviewPlaying,
+                "the summon sample plays while the match stays paused");
+            CheckSettingsControls();Snap("settings-audio-paused");
+            ClosePopup();
+            Verify(overlay==Overlay.Pause&&!audioBus.PreviewPlaying&&!previewOpen,"leaving settings ends the preview only");
+            DuelLanguage.Select(profile.language);Home();yield return Drawn;
             Verify(original==(Screen.width,Screen.height,Screen.fullScreenMode,QualitySettings.antiAliasing,
                 QualitySettings.anisotropicFiltering,QualitySettings.vSyncCount,Application.targetFrameRate),"no display changes in QA");
         }

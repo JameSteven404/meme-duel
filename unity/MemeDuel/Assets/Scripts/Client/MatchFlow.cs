@@ -170,6 +170,8 @@ namespace MemeDuel
             waitingForSeal=false;
             if(by>0){eventsSeen=after.told;Observe(after);return;}
             stage.CancelScene();
+            // A previous result may still ring after the scene has ended.
+            audioBus.ResetReplaySound();
             stage.ResetCompanions();
             packet=after;ForgetScenes();stage.State(Board);GUIReset();
             if(restart&&Board.rev==0)QueueSeal();

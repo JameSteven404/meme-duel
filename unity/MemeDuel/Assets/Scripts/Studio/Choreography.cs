@@ -196,7 +196,7 @@ namespace MemeDuel
                     case "trap":case "cancel": ScheduleSound("trap");break;
                     case "summon":case "extra":break; // Timed to the landing in Motion.
                     case "turn":ScheduleSound("turn");break;
-                    case "attack":if(reduced||c.target<0)ScheduleSound("attack");break; // Between two cards it is timed to the blow.
+                    case "attack":break; // A travelling card swishes. A reduced strike goes straight to contact.
                     case "spell":ScheduleSound("chain");break;
                     case "flip" when c.way=="flip":ScheduleSound(DuelAudio.Arrival(c.way,false));break;
                     case "set":case "setunit":case "flip":case "turncard":ScheduleSound("flip");break;
@@ -207,8 +207,8 @@ namespace MemeDuel
                     default:ScheduleSound("move");break;
                 }
             }
-            // Reduced effects never queue the break itself.
-            if(reduced&&previous!=null&&Array.Exists(goal.cues,e=>e.kind=="break"))sound?.Cue("shatter");
+            // A strike breaks the card on contact, including with motion off.
+            if(reduced&&c.kind!="attack"&&previous!=null&&Array.Exists(goal.cues,e=>e.kind=="break"))sound?.Cue("shatter");
             TimeBeats(full);
             // A chain that answers at once leaves no room for the cut-in.
             playsClip&=dramatic||Duration>=CutIn;
@@ -252,6 +252,8 @@ namespace MemeDuel
                 if(sealContactFrame)Elapsed=Mathf.Max(Elapsed,contact);
             }
             if(Elapsed>=Duration){
+                // A fast review or one late frame can cross both impact and end.
+                if(reduced&&!lifeHit&&Shot.kind=="attack")Counters();
                 if(Connected&&lifeTo[Shot.dest]<=0)EndContact(true);
                 Duration=0;CancelScene();return;
             }

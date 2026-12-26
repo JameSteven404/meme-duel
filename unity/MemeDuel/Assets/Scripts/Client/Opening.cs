@@ -20,7 +20,9 @@ namespace MemeDuel
         void TickDeal(float dt)
         {
             dealClock+=dt;
-            if(dealClock>=dealSound*CardInterval && dealSound<6){audioBus.Cue("draw");dealSound++;}
+            // One paired draw per visible position, including a shortened hand.
+            int count=Mathf.Max(Board.sides[0].hand.Length,Board.sides[1].hand.Length);
+            if(dealSound<count && dealClock>=dealSound*CardInterval){audioBus.Cue("draw");dealSound++;}
             if(dealClock>=DealLength)EndDeal();
         }
         // After the last card lands, there is a quiet hold before the banner fades.

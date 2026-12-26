@@ -8,7 +8,10 @@ namespace MemeDuel
     internal sealed partial class DuelStage
     {
         const float ArrivalAt=.46f;
-        bool swung,collided;
+        // The two swishes peak at 230 ms. Leave the last 70 ms for the
+        // impact transient, independent of short, full and lethal runs.
+        internal const float DirectLead=.30f;
+        bool launched,swung,collided;
         float drive;
         public bool Direct=>Shot.kind=="attack"&&Shot.target<0;
         public bool DirectContact=>Striking&&Direct&&collided;
@@ -37,6 +40,9 @@ namespace MemeDuel
             var rotation=Quaternion.AngleAxis(-22*brace+14*jab-10*recoil,strikeSide)
                 *Quaternion.Euler(0,turn-8*brace+3*jab,0);
             PlaceActing(attacker,Shot.id,here,rotation,1+.2f*brace+.119f*jab);
+            if(!launched&&StrikeAge>=-DirectLead){
+                launched=true;sound?.Cue("attack");
+            }
             if(!swung&&Connected&&StrikeAge>=-DuelAudio.HitLead){
                 swung=true;sound?.Cue(deadly?"finishHit":"directHit");
             }

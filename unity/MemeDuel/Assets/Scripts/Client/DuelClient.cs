@@ -125,7 +125,7 @@ namespace MemeDuel
                 RecoverProgress();
                 prints=new Prints(db);
                 audioBus=gameObject.AddComponent<DuelAudio>();
-                G.Touch=()=>audioBus.Cue("tap");
+                G.Touch=FeedbackTap;G.Point=FeedbackPoint;
                 if(Array.IndexOf(args,"-neonField")>=0)profile.neon=true;
                 if(preview||Array.IndexOf(args,"-stoneField")>=0)profile.neon=false;
                 DuelStage.Stone=!Printed;
@@ -234,16 +234,16 @@ namespace MemeDuel
             try{
                 if(moveSave!=null&&moveSave.IsCompleted)FinishMoveSave();
                 if(w!=Screen.width||h!=Screen.height){FinishDrag();w=Screen.width;h=Screen.height;stage.Resize(w/(float)Math.Max(1,h));}
-                bool fixedStep=recording||isAudit&&(scenario=="motion"||scenario=="popcat"||scenario=="chain"||scenario=="foils"||scenario=="ornaments"||scenario=="festival"||scenario=="impact"||scenario=="fight"||scenario=="sounds"||scenario=="clip");
+                bool fixedStep=recording||isAudit&&(scenario=="motion"||scenario=="popcat"||scenario=="chain"||scenario=="foils"||scenario=="ornaments"||scenario=="festival"||scenario=="impact"||scenario=="fight"||scenario=="feedback"||scenario=="sounds"||scenario=="clip");
                 var dt=fixedStep?1f/(scenario=="motion"||scenario=="popcat"?60:movieRate):Mathf.Min(.085f,Time.unscaledDeltaTime);
                 uiTime+=dt;transition+=dt;
-                prints.LightTick(uiTime,dt,profile.reduced,!profile.reduced&&!profile.stillCards);
                 if(Journal.Warning!=null&&toastEnd<=Time.unscaledTime){Tell(Journal.Warning,5);Journal.DismissWarning();}
                 if(lan!=null||tunnel!=null||frames.Count!=0)PollRoom();
                 TickPlayerSettings();
                 if(stage.IsDuel)stage.DockCorners(page==Place.Arena);
                 stage.FinishCut();
                 CheckKeys();
+                TickPrints(dt);
                 if(clearView!=null&&!WithoutPanels)Overview(false);
                 if(page==Place.ClipRoom){
                     clipDraft?.Tick(LocalClipVolume);
@@ -261,14 +261,14 @@ namespace MemeDuel
                     }
                     if(page==Place.Arena){
                         TrackLife();
-                        if(dealing)TickDeal(dt);
+                        if(dealing){if(!paused)TickDeal(dt*tempo);}
                         else if(!paused&&!stage.Busy&&(!isAudit||scenario!="long"&&scenario!="recovery"&&scenario!="room"))Advance(dt*tempo);
                     }else if(page==Place.Toss)TickToss(dt);
                     else if(page==Place.Lines)TalkTick(dt);
                     else if(page==Place.Mascots&&spinPet&&!profile.reduced)stage.spin=Mathf.Repeat(stage.spin+dt*51,360);
                 }
                 TickClock(dt);
-                audioBus.SetPlayback(page==Place.Arena&&(overlay!=Overlay.None||isReview&&replayFrozen),
+                audioBus.SetPlayback(PausedAction,
                     page==Place.Arena&&isReview?rate:1,stage.OutroTime);
                 if(page==Place.Arena)FollowMusic();
                 stage.MixClip(page==Place.Arena&&!(isReview&&replayFrozen)?LocalClipVolume:0);
@@ -288,7 +288,7 @@ namespace MemeDuel
             prints?.Trim();
             // Both docks have reserved space in the HUD, even while choosing a response.
         }
-        void OnDestroy(){Application.wantsToQuit-=ReadyToQuit;FinishMoveSave();StopRoom();CloseClipRoom();framer?.Dispose();stage?.DisposeView();G.Touch=null;G.Inspected=null;StudioModel.Clear();}
+        void OnDestroy(){Application.wantsToQuit-=ReadyToQuit;FinishMoveSave();StopRoom();CloseClipRoom();framer?.Dispose();stage?.DisposeView();G.Touch=null;G.Point=null;G.Inspected=null;StudioModel.Clear();}
         void CheckKeys()
         {
             if(isAudit)return;
@@ -324,29 +324,31 @@ namespace MemeDuel
             }
             if(page==Place.Toss){if(Input.GetKeyDown(KeyCode.Space))SkipCoin();return;}
             if(page!=Place.Arena)return;
+            if(canPlay&&(Input.GetMouseButtonDown(0)||Input.GetMouseButtonDown(1)))return;
             if(Input.GetKeyDown(KeyCode.Space)){
                 if(dealing)EndDeal();
                 else if(isReview)ToggleReview();
                 else if(stage.Busy)stage.CancelScene();
-                else if(human)Hint();
+                else if(human)CommandKey(KeyCode.Space);
                 return;
             }
             if(dealing)return;
             if(isReview){
-                if(Input.GetKeyDown(KeyCode.RightArrow))Step(1);
-                if(Input.GetKeyDown(KeyCode.LeftArrow))Step(-1);
+                if(Input.GetKeyDown(KeyCode.RightArrow)&&CanSeekAhead)Step(1);
+                else if(Input.GetKeyDown(KeyCode.LeftArrow)&&Board.rev>clipStart)Step(-1);
             }else if(canPlay){
-                if(Input.GetKeyDown(KeyCode.H))Hint();
-                if(Input.GetKeyDown(KeyCode.Return)&&picked>=0){
-                    ChooseAction(moveGroup);
+                if(Input.GetKeyDown(KeyCode.H)){CommandKey(KeyCode.H);return;}
+                if(DrawerOpen&&DecisionKeys())return;
+                if(Input.GetKeyDown(KeyCode.RightArrow)){CommandKey(KeyCode.RightArrow);return;}
+                if(Input.GetKeyDown(KeyCode.LeftArrow)){CommandKey(KeyCode.LeftArrow);return;}
+                for(int i=0;i<Math.Min(9,Board.sides[0].hand.Length);i++){
+                    var key=(KeyCode)((int)KeyCode.Alpha1+i);
+                    if(!Input.GetKeyDown(key))continue;
+                    if(FreeTurn)CommandKey(key);
+                    else if(!Touch(Zone.Hand,0,i))Select(Zone.Hand,0,i);
                     return;
                 }
-                if(methods.Count>1){
-                    if(Input.GetKeyDown(KeyCode.RightArrow))SetMethod((moveGroup+1)%methods.Count);
-                    else if(Input.GetKeyDown(KeyCode.LeftArrow))SetMethod((moveGroup+methods.Count-1)%methods.Count);
-                }
-                for(int i=0;i<Math.Min(9,Board.sides[0].hand.Length);i++)
-                    if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i))&&!Touch(Zone.Hand,0,i))Select(Zone.Hand,0,i);
+                if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter))CommandKey(KeyCode.Return);
             }
         }
         void Back()
@@ -452,6 +454,7 @@ namespace MemeDuel
                     Mid(R(817-width/2,top,width-34,40),toast,17,Ivory,Face.Bold,12);
                     }
                 }
+                if(Event.current.type==EventType.Repaint)FinishFeedback();
                 if(recording)MovieCursor();
             }catch(ExitGUIException){throw;}
             catch(Exception e){Fatal(e);}

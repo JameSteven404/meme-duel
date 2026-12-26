@@ -34,7 +34,7 @@ namespace MemeDuel
         const int CoinSteps=32,CoinRow=8,CoinTurns=5;
         static readonly string[] CoinSides={"Mặt mèo","Đuôi mèo"};
         readonly Texture2D[] coin=new Texture2D[3];
-        bool CoinLanded=>toss.side>=0&&(profile.reduced||toss.age>=CoinFlight);
+        bool CoinLanded=>toss.side>=0&&toss.age>=CoinFlight;
         void OpenToss(Action start,int round=0)
         {
             // A full match recording includes the toss. Other scenarios request a fixed first turn.
@@ -55,7 +55,13 @@ namespace MemeDuel
             toss.chooser=toss.side==side?0:1;
             ThrowSound();
         }
-        void ThrowSound()=>audioBus.Cue(profile.reduced?"coinland":"coin");
+        void ThrowSound()
+        {
+            // A reduced toss has already landed. Changing motion later
+            // cannot throw it back into the air or make it ring again.
+            if(profile.reduced)SkipCoin();
+            else audioBus.Cue("coin");
+        }
         void TakeOrder(int first)
         {
             if(toss.Online&&toss.chooser==0&&!toss.sent){toss.sent=lan!=null&&lan.Order(toss.round,first==0);return;}
@@ -92,13 +98,14 @@ namespace MemeDuel
         void TickToss(float dt)
         {
             if(toss==null||toss.side<0)return;
+            if(profile.reduced&&!CoinLanded)SkipCoin();
             float before=toss.age;
             toss.age+=dt;
             if(!profile.reduced&&before<CoinHeard&&toss.age>=CoinHeard)audioBus.Cue("coinland");
             if(!CoinLanded)return;
             if(toss.first<0){
                 // In 21,864 duels between machines the second player won 54%, so the machine goes second.
-                if(!toss.Online&&toss.chooser==1&&toss.age>(profile.reduced?0:CoinFlight)+CoinRest+MachineThinks)TakeOrder(0);
+                if(!toss.Online&&toss.chooser==1&&toss.age>CoinFlight+CoinRest+MachineThinks)TakeOrder(0);
                 return;
             }
             toss.settled+=dt;
@@ -151,7 +158,7 @@ namespace MemeDuel
                     Border(r,hot?Lit:Panel,hot?Sun:Thin,10,hot?2:1);
                     CoinFace(new Vector2(r.center.x,r.y+200),hot?344:328,i);
                     Mid(R(r.x+16,r.y+392,360,64),CoinSides[i],32,hot?Sun:Ivory);
-                    if(!toss.sent&&Hit(r,CoinSides[i])){TakeSide(i);return;}
+                    if(!toss.sent&&Hit(r,CoinSides[i],quiet:!toss.Online)){TakeSide(i);return;}
                 }
                 return;
             }

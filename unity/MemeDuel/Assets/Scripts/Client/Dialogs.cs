@@ -177,35 +177,46 @@ namespace MemeDuel
             if(SettingsChoice(area,1,2,yes,value))value=true;
             return prior!=value;
         }
-        void Volume(int row,string label,ref float value)
+        bool Volume(int row,string label)
         {
-            var area=SettingsRow(row,label);
+            bool focused=row==volumeFocus;
+            bool silent=profile.muted||profile.master==0||LevelAt(row)==0;
+            Color tone=silent?Mute:row==0?Mint:row==1?Sky:Violet;
+            float y=248+row*64;
+            if(focused){
+                Box(R(329,y-3,942,54),Alpha(tone,.07f),5);
+                Box(R(329,y+5,4,38),tone,2);
+            }
+            LevelIcon(row,361,y+24,tone,silent);
+            Text(R(392,y,236,48),label,19,focused?Ivory:Pale,Face.Bold,TextAnchor.MiddleLeft,false,14);
+            var area=R(648,y,608,48);
             var track=R(area.x+66,area.y,area.width-230,area.height);
             var grip=R(track.x-10,track.y,track.width+20,track.height);
-            int percent=Mathf.RoundToInt(value*100);
-            bool less=Arrow(R(area.x,area.y,48,48),-1,percent>0);
-            bool more=Arrow(R(area.xMax-48,area.y,48,48),1,percent<100);
-            if(less||more)AdjustVolume(ref value,percent+(less?-5:5),true);
-            if(Hit(grip,"Âm lượng",true)){
-                // Pointer probes model a complete click. A real drag keeps the
-                // same channel even if the pointer leaves the original row.
-                volumeDrag=Probe.HasValue?-1:row;
-                AdjustVolume(ref value,VolumePercent(track,Mouse.x),Probe.HasValue);
-            }
+            int percent=Mathf.RoundToInt(LevelAt(row)*100);
+            bool less=VolumeStepButton(R(area.x,area.y,48,48),false,percent>0);
+            bool more=VolumeStepButton(R(area.xMax-48,area.y,48,48),true,percent<100);
+            if(less||more)AdjustVolume(row,percent+(less?-5:5),true);
+            var readout=R(area.xMax-144,area.y,88,area.height);
+            G.Place(grip,"Âm lượng");G.Place(readout,label);
+            if(Hit(grip,"Âm lượng",true))BeginVolumeDrag(row,track,Mouse.x,false,Probe.HasValue);
+            if(Hit(readout,label,true))BeginVolumeDrag(row,track,Mouse.x,true,Probe.HasValue);
             var e=Event.current;
             if(volumeDrag==row&&e.button==0&&(e.type==EventType.MouseDrag||e.type==EventType.MouseUp)){
-                AdjustVolume(ref value,VolumePercent(track,Mouse.x),false);
-                if(e.type==EventType.MouseUp)EndVolumeDrag();
+                MoveVolumeDrag(track,Mouse.x,e.type==EventType.MouseUp);
                 ConsumePointer();e.Use();
             }
             bool hot=Hot(grip)||volumeDrag==row;
-            Color color=profile.muted?Mute:Mint;
-            float center=track.center.y,knob=track.x+track.width*value;
+            float value=LevelAt(row),center=track.center.y,knob=track.x+track.width*value;
             Box(R(track.x,center-5,track.width,10),Steel,5);
-            Box(R(track.x,center-5,track.width*value,10),color,5);
-            if(hot)Box(R(knob-17,center-17,34,34),Alpha(color,.20f),17);
-            Border(R(knob-10,center-10,20,20),hot?Ivory:color,Ink,10,2);
-            Mid(R(area.xMax-144,area.y,88,area.height),Mathf.RoundToInt(value*100)+"%",20,profile.muted?Mute:Ivory,Face.Bold);
+            Box(R(track.x,center-5,track.width*value,10),tone,5);
+            if(hot)Box(R(knob-17,center-17,34,34),Alpha(tone,.20f),17);
+            Border(R(knob-10,center-10,20,20),hot?Ivory:tone,Ink,10,2);
+            bool overValue=volumeDrag>=0?volumeDrag==row&&dragByValue:Hot(readout);
+            var chip=Inset(readout,4);
+            if(overValue)Border(chip,Ink,tone,6,2);
+            else Box(chip,focused?Ink:Card,6);
+            Mid(readout,Mathf.RoundToInt(value*100)+"%",20,focused||overValue?tone:Ivory,Face.Bold);
+            return overValue;
         }
         static readonly string[] lessons={"Mục tiêu","Đặt và gọi bài","Giao tranh","Đáp trả","Bộ phụ","Lối chơi khác","Phối hợp","Thao tác"};
         static readonly string[] guidance={

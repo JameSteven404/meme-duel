@@ -57,7 +57,8 @@ namespace MemeDuel
                 return detailText=DuelLanguage.Display("Tập "+(n+1))+"   /   "+DuelLanguage.Display(season.episodes[n].title);
             if(entry==Route.Free&&menuFree!=null)
                 return detailText=DuelLanguage.DeckName(menuFree.home)+"   /   "+DuelLanguage.DeckName(menuFree.away);
-            return detailText=DuelLanguage.Display("RA BÀI. BẺ LÁI. BẬT CƯỜI.");
+            if(entry==Route.Friends)return detailText=DuelLanguage.Exact("Tạo phòng")+"   /   "+DuelLanguage.Exact("Vào phòng");
+            return detailText=DuelLanguage.Exact("Bộ của bạn")+"   VS   "+DuelLanguage.Exact("Bộ của máy");
         }
         void OpenRoute(Route entry)
         {
@@ -120,6 +121,7 @@ namespace MemeDuel
             else if(key==KeyCode.DownArrow&&menuFocus>=top)menuFocus=0;
             else if(key==KeyCode.UpArrow&&menuFocus==0)menuFocus=top;
             else menuFocus=(menuFocus+move+total)%total;
+            FeedbackFocus();
         }
         void FocusFrame(Rect r,int index)
         {
@@ -141,7 +143,7 @@ namespace MemeDuel
             int head=4+DockCount;
             Rect journey=R(x,32,w,64);
             FocusFrame(journey,head);
-            bool interested=Hot(journey)||menuFocus==head;
+            bool interested=menuFocus==head||menuFocus<0&&Hot(journey);
             Border(journey,interested?Lit:C(0x101734,.94f),interested?Mint:Thin,6,2);
             Picture(R(x+10,36,56,56),profile.badge>0&&Won(profile.badge-1)?Award(profile.badge-1):Tile("duo"));
             Text(R(x+78,32,264,64),"Hành trình của bạn",20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,15);
@@ -156,12 +158,17 @@ namespace MemeDuel
             GUI.matrix=prev;
 
             var routes=Routes;
-            Racing(x+4,379,16,Mint);
-            SummaryText(R(x+44,360,w-44,52),RouteDetail(routes[0]),21,Mint,Face.Bold,15,TextAnchor.MiddleLeft,true);
+            int preview=menuFocus>=0&&menuFocus<routes.Length?menuFocus:0;
+            if(menuFocus<0)for(int i=1;i<routes.Length;i++)
+                if(Hot(ModeButton(i))){preview=i;break;}
+            var hint=routes[preview];
+            var tint=preview==0?Mint:hint==Route.Friends?Sky:hint==Route.Story?Rose:Mint;
+            Racing(x+4,379,16,tint);
+            SummaryText(R(x+44,360,w-44,52),RouteDetail(hint),21,tint,Face.Bold,15,TextAnchor.MiddleLeft,true);
             for(int i=0;i<routes.Length;i++){
-                var r=i==0?R(x,424,w,76):R(x,516+68*(i-1),w,56);
+                var r=ModeButton(i);
                 var entry=routes[i];
-                bool main=i==0,hot=Hot(r)||menuFocus==i;
+                bool main=i==0,hot=menuFocus==i||menuFocus<0&&Hot(r);
                 var accent=main?Sun:entry==Route.Friends?Sky:entry==Route.Story?Rose:Mint;
                 var ink=main?Ink:Ivory;
                 FocusFrame(r,i);
@@ -172,7 +179,9 @@ namespace MemeDuel
                 string key=RouteLabel(entry);
                 string caption=entry==Route.Lesson?lessonCaption:key;
                 Text(R(x+88,r.y,w-136,r.height),caption,main?24:19,ink,Face.Bold,TextAnchor.MiddleLeft,false,15);
-                Chevron(new Vector2(x+w-26,r.center.y),1,main?Ink:accent,8);
+                float rise=ModeHighlight(i,hot);
+                if(hot&&!main)Box(R(r.x+2,r.y+7,4,(r.height-14)*rise),accent,2);
+                Chevron(new Vector2(x+w-26+rise*4,r.center.y),1,main?Ink:accent,8);
                 G.Place(r,key);
                 if(Hit(r,key)){OpenRoute(entry);return;}
             }
@@ -183,12 +192,13 @@ namespace MemeDuel
             for(int i=0;i<DockCount;i++){
                 int item=DockIndex(i);
                 var r=R(Edge+span*i,762,span-gap,106);
-                bool hot=Hot(r)||menuFocus==4+i;
+                bool hot=menuFocus==4+i||menuFocus<0&&Hot(r);
                 var tone=item==0||item==6?Sun:item==1||item==5?Rose:item==4||item==7?Sky:Mint;
                 FocusFrame(r,4+i);
                 Color fill=hot?Color.Lerp(Card,tone,.17f):C(0x141d3e);
                 Border(r,fill,hot?tone:C(0x374578),7,2);
                 MenuSymbol(item,r.center.x,r.y+33,tone,fill);
+                if(hot)Box(R(r.center.x-17,r.yMax-7,34,3),tone,2);
                 string label=DockLabel(item);
                 Text(R(r.x+12,r.y+54,r.width-24,42),label,18,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,14);
                 G.Place(r,label);

@@ -14,7 +14,7 @@ namespace MemeDuel
         static readonly string[] qualityNames={"Tiết kiệm","Cân bằng","Cao"};
         static readonly string[] readerLabels={"Thường","Lớn","Rất lớn"};
         static int ReaderPointSize(int index)=>18+3*Mathf.Clamp(index,0,2);
-        int settingsTab,volumeDrag=-1;
+        int settingsTab;
         int SettingsRows=>settingsTab==2?7:settingsTab==0?6:5;
         bool resetPending,displayPreview,previewFullscreen,restoreFullscreen;
         int previewWidth;
@@ -57,6 +57,7 @@ namespace MemeDuel
 
         void OpenPlayerSettings()
         {
+            volumeFocus=previewIndex=0;
             settingsTab=page==Place.Arena||page==Place.ClipRoom?2:0;
             resetPending=false;
         }
@@ -65,36 +66,15 @@ namespace MemeDuel
             if(displayPreview){RevertDisplay();return false;}
             if(resetPending){resetPending=false;return false;}
             EndVolumeDrag();
+            StopAudioPreview();
             if(profileDirty)SaveProfile();
             return true;
         }
         void TickPlayerSettings()
         {
-            if(volumeDrag>=0&&(overlay!=Overlay.Options||!Application.isFocused||
-                (!Input.GetMouseButton(0)&&!Input.GetMouseButtonUp(0))))EndVolumeDrag();
+            TickSettingsInput();
             if(overlay!=Overlay.Options)resetPending=false;
             if(displayPreview&&(overlay!=Overlay.Options||Time.unscaledTime>=previewDeadline))RevertDisplay();
-        }
-
-        void ApplyAudioSettings()
-        {
-            float gain=profile.muted?0:profile.master;
-            audioBus.SetVolume(gain*profile.music,gain*profile.effects);
-        }
-        static int VolumePercent(Rect track,float x)=>Mathf.RoundToInt(100*Mathf.Clamp01((x-track.x)/track.width));
-        void AdjustVolume(ref float value,int percent,bool commit)
-        {
-            float next=Mathf.Clamp(percent,0,100)/100f;
-            if(value==next)return;
-            value=next;profileDirty=true;
-            ApplyAudioSettings();
-            if(commit)SaveProfile();
-        }
-        void EndVolumeDrag()
-        {
-            if(volumeDrag<0)return;
-            volumeDrag=-1;
-            if(profileDirty)SaveProfile();
         }
 
         static (int samples,AnisotropicFiltering filter) GraphicsPreset(int level)
@@ -206,8 +186,9 @@ namespace MemeDuel
             resetPending=false;
             var defaults=new Profile();
             if(settingsTab==0){
+                StopAudioPreview();
                 profile.master=defaults.master;profile.music=defaults.music;
-                profile.effects=defaults.effects;profile.muted=defaults.muted;
+                profile.effects=defaults.effects;
                 ApplyAudioSettings();
             }else if(settingsTab==1){
                 profile.fpsLimit=defaults.fpsLimit;profile.graphicsQuality=defaults.graphicsQuality;
@@ -235,9 +216,13 @@ namespace MemeDuel
             G.Place(tab,name);
             MenuSymbol(index==0?12:index==1?13:10,tab.x+44,tab.center.y,tone,fill);
             Text(R(tab.x+76,tab.y,tab.width-92,tab.height),name,19,active?Ivory:Pale,Face.Bold,TextAnchor.MiddleLeft,false,15);
-            if(!Hit(tab,name)||active)return;
+            if(Hit(tab,name)&&!active)SwitchSettingsTab(index);
+        }
+        void SwitchSettingsTab(int index)
+        {
             RevertDisplay();
             EndVolumeDrag();
+            StopAudioPreview();
             resetPending=false;
             settingsTab=index;
         }
@@ -274,21 +259,6 @@ namespace MemeDuel
                 Mid(R(r.x+26,r.y,r.width-38,r.height),label,size,ink,Face.Bold,13);
             }
             return enabled&&Hit(r,label);
-        }
-        string SoundOptions()
-        {
-            Volume(0,"Âm lượng tổng",ref profile.master);
-            Volume(1,"Âm nhạc",ref profile.music);
-            Volume(2,"Hiệu ứng âm thanh",ref profile.effects);
-            if(Toggle(3,"Âm thanh","Nghe","Tắt tiếng",ref profile.muted)){ApplyAudioSettings();SaveProfile();}
-            var area=SettingsRow(4,"Nghe thử hiệu ứng");
-            bool audible=!profile.muted&&profile.master>0&&profile.effects>0;
-            if(Button(R(area.x,area.y,300,48),"Lật bài",null,audible))audioBus.Cue("flip");
-            if(Button(R(area.x+308,area.y,300,48),"Triệu hồi",null,audible))audioBus.Cue("summon");
-            Mid(SettingsRow(5,"Nguồn âm thanh"),"Nhạc: ACE Music. Nhạc cụ trong tiếng động: MS Basic (MuseScore)",18,Sky,Face.Plain,14);
-            if(profile.muted)return "Đang tắt tiếng. Chọn Nghe để dùng lại các mức âm lượng trên.";
-            if(!audible)return "Tăng âm lượng tổng và hiệu ứng để nghe thử.";
-            return "Kéo thanh âm lượng để chỉnh từng mức. Dùng hai nút mũi tên để thay đổi mỗi lần 5%.";
         }
         string DisplayOptions()
         {
@@ -402,7 +372,7 @@ namespace MemeDuel
                 return;
             }
             if(Button(R(320,760,280,56),"Đặt lại mục này",null,true,18))resetPending=true;
-            if(profileDirty&&volumeDrag<0){
+            if(profileDirty&&volumeDrag<0&&heldVolumeKey==KeyCode.None){
                 if(Button(R(648,760,304,56),"Thử lưu lại",Sun,true,17))SaveProfile();
             }else Mid(R(616,760,368,56),"Tự động lưu",16,Mute,Face.Plain,13);
             if(Button(R(1000,760,280,56),"Đã xong",Mint,true,20))ClosePopup();
