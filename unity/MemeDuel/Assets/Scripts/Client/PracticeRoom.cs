@@ -128,6 +128,23 @@ namespace MemeDuel
             }catch(Exception e){Tell("Không mở được bài tập. "+e.Message);}
         }
 
+        // A tactical hint optimizes the duel, not necessarily the exercise.
+        // Follow the authored opening only while the entire live prefix agrees.
+        int PracticeHint()
+        {
+            if(!Training||match.openingCompleted||Board.turn!=1)return Engine.Hint();
+            var demo=practice.clips[db.Preset(match.practice)].tape;
+            var live=match.tape;
+            int at=Board.rev;
+            if(live==null||live.Length!=at||at>=demo.Length||live.seed!=demo.seed||
+                live.data!=demo.data||live.first!=demo.first||live.decoy!=demo.decoy)
+                return Engine.Hint();
+            for(int i=0;i<at;i++)
+                if(live.picks[i]!=demo.picks[i])return Engine.Hint();
+            int hint=demo.picks[at];
+            return (uint)hint<Picks.Length?hint:Engine.Hint();
+        }
+
         Board coached;
         // Between two films: hint every answer of the opening, and notice when the goal stands on the field.
         void Coach()

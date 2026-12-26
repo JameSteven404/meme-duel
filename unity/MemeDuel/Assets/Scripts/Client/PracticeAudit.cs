@@ -74,7 +74,8 @@ namespace MemeDuel
                         Verify(before==JsonUtility.ToJson(packet.view),"restore "+line.key);
                         continue;
                     }
-                    Answer(Engine.Hint());count++;
+                    Verify((uint)picked<Picks.Length&&picked==PracticeHint(),"play the visible practice hint "+line.key+" "+step);
+                    Answer(picked);count++;
                 }
                 Verify(Learned(n)&&Array.Exists(Board.sides[0].units,u=>u.id==goal&&!u.hidden)&&Board.turn==1,"the goal stands on the field "+line.key);
                 yield return WaitForHuman(false);
