@@ -10,7 +10,10 @@ namespace MemeDuel
         int RejoinSeconds=>Mathf.Max(0,Mathf.CeilToInt(rejoinUntil-Time.realtimeSinceStartup));
         string RejoinLabel=>"ĐANG NỐI LẠI   ·   "+RejoinSeconds+" s";
         const string PendingResultWarning="Chưa có xác nhận từ máy đối thủ. Nếu bạn rời ngay, người kia có thể bỏ lỡ kết quả cuối ván.";
-        bool RoomStarting=>page==Place.Rooms&&(recovering||frames.Count>0);
+        // Round one has no board yet. A confirmation covers the toss and
+        // hides BrokenLink, so the status strip must carry its countdown.
+        bool RoomStarting=>page==Place.Rooms&&(recovering||frames.Count>0)||
+            page==Place.Toss&&toss?.Online==true&&recovering;
         bool UnseenRoomResult=>ResultKnown&&(!NetworkMatch||!showResult&&!stage.FullOverlay);
         const string ConfirmingMove="Đang xác nhận nước đi…";
         string RoomWait=>recovering?"Đang nối lại…":lan==null?"Đã ngắt kết nối":
@@ -30,8 +33,9 @@ namespace MemeDuel
             string label=RoomNotice();
             if(label==null)return;
             // Keep status visible above a modal, a cut-in or the initial deal.
-            Border(R(504,8,592,32),Ink,LinkDown?Sun:Mint,8);
-            Mid(R(520,8,560,32),label,15,LinkDown?Sun:Mint,Face.Bold,12);
+            var color=LinkDown||recovering?Sun:Mint;
+            Border(R(504,8,592,32),Ink,color,8);
+            Mid(R(520,8,560,32),label,15,color,Face.Bold,12);
         }
         // Above the far deck.
         // A healthy link is one dot on the menu button. Words appear only while a move is slow to arrive.

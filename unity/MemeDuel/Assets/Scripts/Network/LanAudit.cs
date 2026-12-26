@@ -157,6 +157,27 @@ namespace MemeDuel
             int round=toss.round;
             Verify(round==roomRound+1&&toss.Online&&toss.until-Time.realtimeSinceStartup is >0 and <26,"time to choose a side");
             yield return Drawn;Snap("toss-sides-"+round);
+            if(host&&!external&&round==1){
+                Back();
+                var oldDraw=G.Drawn;
+                float oldUntil=rejoinUntil;
+                bool oldRecovery=recovering,drawn=false;
+                try{
+                    // Simulate the banner only. Real reconnects run later in
+                    // this same test, after both clients receive a board.
+                    recovering=true;rejoinUntil=Time.realtimeSinceStartup+36;
+                    G.Drawn=(source,text,area,style)=>{
+                        oldDraw?.Invoke(source,text,area,style);
+                        drawn|=source==RejoinLabel;
+                    };
+                    yield return Drawn;
+                    Verify(drawn&&overlay==Overlay.LeaveRoom&&!NetworkMatch&&RejoinSeconds is >0 and <=36,
+                        "first toss reconnect visible above leave prompt");
+                    Snap("toss-rejoin-prompt");
+                }finally{G.Drawn=oldDraw;recovering=oldRecovery;rejoinUntil=oldUntil;}
+                yield return Press("Quay lại");
+                Verify(page==Place.Toss&&!recovering&&!RoomStarting&&overlay==Overlay.None,"resume toss after prompt");
+            }
             if(host)yield return Press(CoinSides[0]);
             yield return NetworkWait(()=>toss==null||toss.side>=0,"the coin is thrown");
             if(external)yield break;
