@@ -10,6 +10,7 @@ namespace MemeDuel
     internal sealed partial class DuelClient
     {
         CollectionRoom libraryRoom;
+        CollectionRoom.TitleKeys preparedTitles;
         void OpenLibrary(bool edit)
         {
             returnPlace=page;
@@ -18,7 +19,8 @@ namespace MemeDuel
             if(libraryRoom==null){
                 examples=new AlbumExamples(db);
                 if(clock!=null)examplesMs=clock.Elapsed.TotalMilliseconds;
-                libraryRoom=new CollectionRoom(db,prints,examples,ShowExample,OpenClipRoom);
+                libraryRoom=new CollectionRoom(db,prints,examples,ShowExample,OpenClipRoom,preparedTitles);
+                preparedTitles=null;
                 if(clock!=null)indexMs=clock.Elapsed.TotalMilliseconds-examplesMs;
             }
             // A reviewed free duel and its stock namesake can have different

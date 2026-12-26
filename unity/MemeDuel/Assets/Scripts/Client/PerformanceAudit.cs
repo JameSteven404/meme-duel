@@ -27,6 +27,7 @@ namespace MemeDuel
             Snap("first-alias");
             libraryRoom.CheckColdSearch();
             libraryRoom.CheckQueries();
+            libraryRoom.CheckTitleKeys();
             Back();yield return Drawn;
             Verify(page==Place.Home,"return after first search");
             OpenLibrary(false);
@@ -74,6 +75,7 @@ namespace MemeDuel
                 yield return TimedIdle(log,"home_warm",2);
                 yield return TimedIdle(log,"home_idle",7);
 
+                Debug.Log("Library titles prepared • "+(preparedTitles?.Count??0)+"/"+db.cards.Length);
                 // Use the real pager. Reading the cache alone would omit the draw,
                 // caption generation, file I/O, JPEG decode, upload and eviction.
                 log.Begin();
@@ -275,6 +277,37 @@ namespace MemeDuel
             Filter();
             if(results.Count!=5)throw new InvalidOperationException("First alias search "+results.Count);
             for(int i=1;i<=5;i++)if(results[i-1]!=db.Id("X"+i))throw new InvalidOperationException("Expected piece X"+i);
+        }
+
+        // An early click may interrupt preparation at any batch boundary.
+        // Compare all keys, including stored cards, with a cold open.
+        internal void CheckTitleKeys()
+        {
+            void Match(TitleKeys prepared)
+            {
+                prepared.Advance(finish:true);
+                if(!prepared.Ready)throw new InvalidOperationException("Incomplete title keys");
+                for(int i=0;i<db.cards.Length;i++)
+                    if(prepared.names[i]!=names[i]||prepared.codes[i]!=codes[i]||
+                       prepared.names[i]!=Fold(db.cards[i].Name)||
+                       prepared.codes[i]!=Fold(db.cards[i].original.code).Replace(" ",""))
+                        throw new InvalidOperationException("Mismatched key "+db.cards[i].original.code);
+            }
+            var interrupted=new TitleKeys(db);
+            interrupted.Advance(finish:false);
+            if(interrupted.Count<1||interrupted.Count>24||interrupted.Ready)
+                throw new InvalidOperationException("Title key batch should be bounded");
+            Match(interrupted);
+            var warm=new TitleKeys(db);
+            while(!warm.Ready)
+            {
+                int before=warm.Count;
+                warm.Advance(finish:false);
+                if(warm.Count<=before||warm.Count>before+24)
+                    throw new InvalidOperationException("Stalled gallery preparation");
+            }
+            Match(warm);
+            Debug.Log("Gallery titles verified • "+db.cards.Length);
         }
 
         internal void CheckColdSearch()

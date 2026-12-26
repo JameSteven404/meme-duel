@@ -44,8 +44,16 @@ namespace MemeDuel
         };
         void PrepareLabels()
         {
-            if (Event.current.type != EventType.Repaint || Time.frameCount < 6 ||
-                labelBatch == MenuLabels.Length || libraryRoom != null) return;
+            if (Event.current.type != EventType.Repaint || Time.frameCount < 6 || libraryRoom != null) return;
+            // Interleave short batches. Entering the gallery early completes
+            // just the remaining names before computing the first results.
+            if (preparedTitles == null) preparedTitles = new CollectionRoom.TitleKeys(db);
+            if (!preparedTitles.Ready && ((Time.frameCount & 1) == 0 || labelBatch == MenuLabels.Length))
+            {
+                preparedTitles.Advance(finish: false);
+                return;
+            }
+            if (labelBatch == MenuLabels.Length) return;
             var label = MenuLabels[labelBatch];
             int count = Math.Min(8, label.glyphs.Length - labelOffset);
             Width(label.glyphs.Substring(labelOffset, count), label.px, label.face);
