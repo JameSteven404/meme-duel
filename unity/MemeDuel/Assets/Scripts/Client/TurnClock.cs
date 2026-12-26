@@ -34,17 +34,29 @@ namespace MemeDuel
         int roomTicking=-1;
         float roomFrom;
         bool roomSeen;
+        // Multiplying by .001f can turn 7000 ms into 7.0000005, shown as 8.
+        static float RoomSeconds(int ms)=>ms/1000f;
         void SetRoomClock(RoomEvent e)
         {
             if(e.clock?.Length!=2){match.clock=null;return;}
-            match.clock=new[]{e.clock[roomSeat]*.001f,e.clock[1-roomSeat]*.001f};
+            match.clock=new[]{RoomSeconds(e.clock[roomSeat]),RoomSeconds(e.clock[1-roomSeat])};
             roomTicking=e.ticking<0?-1:e.ticking==roomSeat?0:1;
-            roomFrom=e.arrived+e.grace*.001f;roomSeen=roomTicking!=0;
+            roomFrom=e.arrived+RoomSeconds(e.grace);roomSeen=roomTicking!=0;
+        }
+        bool RoomClockReady=>!LinkDown&&frames.Count==0;
+        float RoomElapsed(float from)
+        {
+            // A menu can hold back a new question. Stop the old clock at
+            // the packet, never charging a disconnect to the queued board.
+            if(LinkDown||catchUpFrames>0)return 0;
+            if(frames.Count==0)return Mathf.Max(0,Time.realtimeSinceStartup-from);
+            var next=frames.Peek();
+            return next.resumed?0:Mathf.Max(0,next.arrived-from);
         }
         float ClockLeft(int seat)
         {
             float left=match.clock[seat];
-            if(NetworkMatch&&roomTicking==seat&&!Board.Over&&!recovering)left-=Mathf.Max(0,Time.realtimeSinceStartup-roomFrom);
+            if(NetworkMatch&&roomTicking==seat&&!Board.Over)left-=RoomElapsed(roomFrom);
             return Mathf.Max(0,left);
         }
         // The host is out of reach, so nobody counts until its next packet.
@@ -69,7 +81,8 @@ namespace MemeDuel
         {
             if(!Timed||Board.Over)return;
             if(NetworkMatch){
-                if(!roomSeen&&lan!=null&&!dealing&&!waitingForSeal&&!stage.Busy&&frames.Count==0){
+                if(!RoomClockReady)return;
+                if(!roomSeen&&!dealing&&!waitingForSeal&&!stage.Busy){
                     roomSeen=lan.Seen(roomRound,roomSerial);
                     if(roomSeen)roomFrom=Mathf.Min(roomFrom,Time.realtimeSinceStartup);
                 }
@@ -93,7 +106,7 @@ namespace MemeDuel
         {
             if(!Timed)return;
             float left=ClockLeft(seat);
-            bool runs=Board.actor==seat&&!Board.Over;
+            bool runs=Board.actor==seat&&!Board.Over&&(!NetworkMatch||RoomClockReady);
             var tone=left<=LastSeconds?Rose:left<=LowClock?Sun:runs?Ivory:Pale;
             var r=ClockArea(seat);
             Border(r,Night,runs?tone:Thin,8,runs?2:1);

@@ -113,6 +113,10 @@ namespace MemeDuel
             if(!over&&e.serial==0)
                 Verify(e.ticking==b.actor&&b.actor==owner,"initial clock belongs to the first player");
             if(localDecision)Verify(e.ticking==e.seat,"only the requested seat pays for its decision");
+            if(!over&&e.serial!=0&&!e.resumed&&frames.Count>0&&frames.Peek().resumed)
+                Verify(Timed&&e.ticking==b.actor&&RoomElapsed(e.arrived-9)==0&&
+                    ClockLeft(Board.actor)==RoomSeconds(e.clock[e.ticking]),
+                    "the last queued clock cannot run through the gap");
             Verify((Board.actions.Length>0)==localDecision&&human==(localDecision&&RoomInput),
                 "LAN only the decision seat receives controls");
             if(RoomStopped(Board))
@@ -482,9 +486,12 @@ namespace MemeDuel
             }
             int count=frames.Count,known=eventsSeen,lines=history.Count;
             Verify(Board.rev==began&&roomSerial==serial,"menu keeps old board");
+            Verify(!RoomClockReady&&RoomElapsed(frames.Peek().arrived)==0,"old clock stops at the first queued move");
             Verify(lan.SimulateDrop(),"disconnect queued moves");
             yield return NetworkWait(()=>catchUpFrames==count,"resume before leaving menu");
             Verify(!RoomInput&&frames.Count==count+1&&roomSerial==serial&&roomDigest==beforeMenu,"preserve outstanding snapshots");
+            // Probe an older timestamp without a real wait or any change to the live clock.
+            Verify(!RoomClockReady&&RoomElapsed(frames.Peek().arrived-9)==0,"queued moves exclude the reconnect");
             Snap("queued-position");
             // Every packet repeats all that happened since our last answer, and we have not answered yet.
             var newest=frames.ToArray()[count];
@@ -812,6 +819,7 @@ namespace MemeDuel
             if(!external)Verify(match.first==(host?0:1),"initial order");
             Verify(openedWith==roomDeck,"accepted deck choice");
             Snap("dealt");
+            Verify(Mathf.CeilToInt(RoomSeconds(7000))==7&&Mathf.CeilToInt(RoomSeconds(7001))==8,"whole seconds on a stopped clock");
             Verify(Timed&&ClockLeft(0) is >200 and <=FullClock&&ClockLeft(1) is >200 and <=FullClock&&roomTicking==Board.actor,
                 "the room clock "+(match.clock==null?"is missing":ClockLeft(0)+" / "+ClockLeft(1)+" for "+roomTicking)+
                 " owner="+Board.active+" asked="+Board.actor+" rev="+Board.rev+" serial="+roomSerial);
@@ -866,6 +874,7 @@ namespace MemeDuel
                         Verify(overlay==Overlay.Pause&&!RoomInput,"disabled while interrupted");
                         if(recovering){
                             Verify(RejoinSeconds>0&&RejoinSeconds<=45,"real reconnect countdown");
+                            Verify(!RoomClockReady&&RoomElapsed(Time.realtimeSinceStartup-9)==0,"no game time during reconnect");
                             Snap("reconnecting");
                         }
                         ClosePopup();
