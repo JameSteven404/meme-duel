@@ -30,6 +30,13 @@ namespace MemeDuel
         int lastGc,botGc;
         bool inBatch;
         long thinkingAt;
+        readonly List<(long run,long join)> prepared=new List<(long,long)>();
+        internal void CompletedThought(long runTicks,long joinTicks)
+        {
+            if(runTicks<0||joinTicks<0||prepared.Count>=Thoughts)
+                throw new InvalidOperationException("Unexpected bot preparation completion");
+            prepared.Add((runTicks,joinTicks));
+        }
         internal int Thoughts {get;private set;}
         internal int Count=>calls.Count;
         internal int Batches{get;private set;}
@@ -158,8 +165,13 @@ namespace MemeDuel
                 var thought=frames.Where(f=>f.think>0).ToArray();
                 Summary(csv,"other_frames",frames.Where(f=>f.calls==0&&f.think==0).Select(f=>f.wall));
                 if(thought.Length>0){
+                    if(prepared.Count!=thought.Length||prepared.Count!=Thoughts)
+                        throw new InvalidOperationException("Unfinished bot preparation");
                     Summary(csv,"think_frames",thought.Select(f=>f.wall));
+                    // think_ms in the per-frame file still measures time on the UI thread.
                     Summary(csv,"think",thought.Select(f=>f.think));
+                    Summary(csv,"think_worker",prepared.Select(p=>p.run));
+                    Summary(csv,"think_join",prepared.Select(p=>p.join));
                 }
                 Summary(csv,"bot_frames",bot.Select(f=>f.wall));
                 Summary(csv,"batch",bot.Select(f=>f.batch));
