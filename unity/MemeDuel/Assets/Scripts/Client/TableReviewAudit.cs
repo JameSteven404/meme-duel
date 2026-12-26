@@ -29,7 +29,8 @@ namespace MemeDuel
                     "same cat ID, new pose "+tag);
                 yield return Frames(28);
                 yield return Observe(tag,44);
-                yield return Press("Thử Mướp");
+                Verify(!stage.OnSampleStand(0,new Vector2(800,403)), "pet inside the close-up target "+tag);
+                yield return Press("Thử "+DuelStage.Names[0]);
                 yield return Frames(11);
                 yield return Observe(tag+"-hello",22);
                 if(recording)yield return TurnSample(-32,42,29);else stage.AimMate(-32,42);
