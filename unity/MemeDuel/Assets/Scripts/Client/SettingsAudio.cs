@@ -33,7 +33,8 @@ namespace MemeDuel
         bool PlayAudioPreview(int index)
         {
             // Sample the effect by itself, even while the match is paused.
-            if(overlay!=Overlay.Options||settingsTab!=0||!CanSample||!audioBus.Preview(previewCues[index]))return false;
+            if(overlay!=Overlay.Options||settingsTab!=0||!CanSample)return false;
+            if(!audioBus.Preview(previewCues[index],inWardrobe:page==Place.Mascots))return false;
             previewIndex=index;
             previewOpen=true;
             return true;

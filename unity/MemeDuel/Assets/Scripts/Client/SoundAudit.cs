@@ -69,6 +69,7 @@ namespace MemeDuel
             audioBus.SetBattle(true);audioBus.SetVolume(0,.5f);
             try{
                 audioBus.Cue("attack");audioBus.Cue("summon");
+                audioBus.MateCue(1,0);audioBus.Cue("companion",1);
                 var attack=Live("lao-");var arrival=Live("goi-thuong-");
                 Verify(attack!=null&&arrival!=null,"attack and summon started");
                 var original=arrival.clip;
@@ -81,6 +82,7 @@ namespace MemeDuel
                 audioBus.StopPreview();
                 audioBus.SetPlayback(false,1.5f,0);
                 Verify(!audioBus.PreviewPlaying&&attack.isPlaying&&attack.pitch==1.5f&&arrival.isPlaying,"resume after audition");
+                Verify(Live("mate 1")!=null&&Live("companion 1")!=null,"resume suspended pet after audition");
                 audioBus.Cue("lose");audioBus.DropAction();
                 Verify(!attack.isPlaying&&Live("thua-")!=null,"skip leaves the result intact");
                 audioBus.ResetReplaySound();
@@ -97,6 +99,10 @@ namespace MemeDuel
                 Verify(buttons==1&&Live("nut-")!=null&&Live("goi-thuong-")==null,"one button sound and full skip cleanup");
                 audioBus.SetVolume(0,0);audioBus.SetVolume(0,.5f);audioBus.Cue("skip");
                 Verify(buttons==2&&Live("nut-")!=null,"keyboard skip after unmuting");
+                audioBus.MateCue(1,0);audioBus.Cue("companion",1);audioBus.Cue("clock");audioBus.Cue("hover");
+                Verify(Live("mate 1")!=null&&Live("companion 1")!=null&&Live("hover ")!=null,"wardrobe and menu tails");
+                Verify(audioBus.Preview("flip",inWardrobe:true)&&Live("nut-")==null&&Live("hover ")==null&&
+                    Live("mate 1")==null&&Live("companion 1")==null&&Live("sap-het-gio-")!=null,"clean audition, live warning");
                 audioBus.Heard=heard;
                 CheckSoundCapture();
                 CheckMuteEdges();
@@ -128,7 +134,10 @@ namespace MemeDuel
                 audioBus.Cue("attack");
                 for(int n=0;n<rates.Length;n++){
                     if(n==2)audioBus.SetPlayback(true,2,0);
-                    if(n==3)Verify(audioBus.Preview("flip")&&audioBus.PreviewPlaying,"preview in movie");
+                    if(n==3){
+                        audioBus.Cue("tap");audioBus.Cue("hover");
+                        Verify(audioBus.Preview("flip")&&audioBus.PreviewPlaying,"preview in movie");
+                    }
                     if(n==4){audioBus.StopPreview();audioBus.SetPlayback(false,2,0);}
                     if(n==6)audioBus.SetPlayback(false,.75f,0);
                     if(n==7)audioBus.DropAction();
