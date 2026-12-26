@@ -89,6 +89,23 @@ namespace MemeDuel
 
                 // Exercise the other text stop on a private draft, after the timings.
                 OpenLibrary(true);
+                string language=DuelLanguage.Code;
+                try{
+                    Verify(DuelLanguage.Select("ja"),"Japanese input");
+                    yield return Drawn;
+                    libraryRoom.TypeInField(false,'「',false,outside:true);
+                    yield return Drawn;
+                    Verify(libraryRoom.HasInput(false,"",outside:true),"typing outside must not take focus");
+                    foreach(var (locale,first) in new[]{("ja",'「'),("ja",'α'),("zh-Hans",'、'),("zh-Hant",'「')}){
+                        Verify(DuelLanguage.Select(locale),"input locale "+locale);
+                        libraryRoom.FocusDraftName();
+                        yield return Drawn;yield return Drawn;
+                        libraryRoom.TypeInField(true,first,true);
+                        yield return Drawn;yield return Drawn;
+                        Verify(libraryRoom.HasInput(true,first.ToString()),"first regional glyph "+locale+" "+first);
+                    }
+                }
+                finally{DuelLanguage.Select(language);}
                 libraryRoom.FocusDraftName();
                 yield return Drawn;yield return Drawn;
                 foreach(var (key,replace,expected) in new[]{
@@ -404,8 +421,16 @@ namespace MemeDuel
         internal bool PreservedDraft(string before,bool confirmation)=>
             HasDraft&&focusedInput==null&&modal==(confirmation?Window.Confirm:Window.None)&&SampleState==before;
 
-        internal bool HasInput(bool name,string value)=>
-            gridProbe==null&&focusedInput==(name?NameField:SearchField)&&(name?draft.name:query)==value;
+        string keyTrace;
+        internal bool HasInput(bool name,string value,bool outside=false)
+        {
+            var actual=name?draft.name:query;
+            if(gridProbe==null&&focusedInput==(outside?null:name?NameField:SearchField)&&actual==value)return true;
+            // Diagnostic metadata only. Never include a player's name, query or clipboard.
+            Debug.Log("Gallery input mismatch • "+keyTrace+" • focus="+(focusedInput??"none")+
+                " probe="+(gridProbe!=null)+" expected length="+value.Length+" actual length="+actual.Length);
+            return false;
+        }
 
         internal void FocusDraftName()
         {
@@ -445,24 +470,35 @@ namespace MemeDuel
 
         // Reuse the real control ID and GUI.TextField at its normal place in
         // the draw order. Restore the repaint immediately after that call.
-        internal void TypeInField(bool name,char key,bool replace)
+        internal void TypeInField(bool name,char key,bool replace,bool outside=false)
         {
             string field=name?NameField:SearchField;
-            if(gridProbe!=null||focusedInput!=field)throw new InvalidOperationException("Expected focus in "+field);
+            if(gridProbe!=null||focusedInput!=(outside?null:field))throw new InvalidOperationException("Unexpected focus before "+field);
             Event repaint=null;
+            int keyboard=0;
+            keyTrace=field+" "+DuelLanguage.Code+" U+"+((int)key).ToString("X4")+" replace="+replace;
             gridProbe=part=>{
                 if(repaint==null){
                     if(part!=(name?"pager":"details")||Event.current.type!=EventType.Repaint)return;
                     if(G.Block||name&&!isEditor)throw new InvalidOperationException("Blocked input "+field);
-                    if(replace)((TextEditor)GUIUtility.GetStateObject(typeof(TextEditor),GUIUtility.keyboardControl)).SelectAll();
+                    keyboard=GUIUtility.keyboardControl;
+                    if(replace)((TextEditor)GUIUtility.GetStateObject(typeof(TextEditor),keyboard)).SelectAll();
                     repaint=Event.current;
-                    Event.current=new Event{type=EventType.KeyDown,character=key,
-                        keyCode=key=='\0'?KeyCode.Backspace:KeyCode.None};
+                    // Unity's desktop key map matches Backspace + FunctionKey.
+                    Event.current=key=='\0'
+                        ?new Event{type=EventType.KeyDown,keyCode=KeyCode.Backspace,modifiers=EventModifiers.FunctionKey}
+                        :new Event{type=EventType.KeyDown,character=key};
+                    keyTrace+=" key="+Event.current.keyCode+" mods="+Event.current.modifiers+" before="+keyboard;
+                    Keys();
                 }
                 else if(part==(name?"name":"input")){
+                    var result=Event.current.type;
                     Event.current=repaint;
                     gridProbe=null;
-                    CheckComposition(field);
+                    keyTrace+=" event="+result+" after="+GUIUtility.keyboardControl;
+                    if(!outside)CheckComposition(field);
+                    else if(focusSearch||GUIUtility.keyboardControl!=keyboard||FocusedInput()!=null)
+                        throw new InvalidOperationException("Unexpected focus • "+keyTrace);
                 }
             };
         }

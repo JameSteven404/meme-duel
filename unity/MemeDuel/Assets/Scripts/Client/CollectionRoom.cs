@@ -1109,10 +1109,34 @@ namespace MemeDuel
             searchInputStarted || focusSearch || focused || isEditor ||
             e.type == EventType.MouseDown && e.button == 0 && field.Contains(e.mousePosition);
 
+        GUIStyle InputStyle(int script)
+        {
+            var style = inputStyles[script];
+            if (style == null)
+            {
+                inputStyles[script] = style = new GUIStyle(TextStyle(17, Face.Plain, TextAnchor.MiddleLeft, false, script));
+                style.normal.textColor = style.focused.textColor = Ivory;
+            }
+            return style;
+        }
+
+        // A name may begin with 「 or α before there is any CJK text to detect.
+        // Keep Latin, Vietnamese (including combining marks) and ASCII on the normal path.
+        bool RegionalGlyph(int locale, char c)
+        {
+            if (c < '\u0370' || (c >= '\u1e00' && c <= '\u1eff') || char.IsSurrogate(c)) return false;
+            var latin = InputStyle(0).font;
+            if (!latin || latin.HasCharacter(c)) return false;
+            var regional = InputStyle(locale).font;
+            return regional && regional.HasCharacter(c);
+        }
+
         // IMGUI checks the current font before inserting a character. The old
         // value can be empty or selected for replacement in a different script.
-        static int InputScript(string value, bool focused, Event e)
+        int InputScript(string value, bool focused, Event e)
         {
+            int locale = DuelLanguage.Current;
+            bool regional = locale >= 2 && locale <= 5;
             if (focused && e.type == EventType.KeyDown)
             {
                 char c = e.character;
@@ -1122,8 +1146,13 @@ namespace MemeDuel
                     int script = DuelLanguage.Script(c.ToString());
                     if (script != 0) return script;
                 }
+                if (regional && RegionalGlyph(locale, c)) return locale;
             }
-            return DuelLanguage.Script(value);
+            int current = DuelLanguage.Script(value);
+            if (regional && current == 0)
+                foreach (char c in value)
+                    if (RegionalGlyph(locale, c)) return locale;
+            return current;
         }
 
         string InputField(Rect r, string value, string control, string hint, int limit)
@@ -1158,13 +1187,7 @@ namespace MemeDuel
             else
             {
                 if (search) searchInputStarted = true;
-                int script = InputScript(value, focused, Event.current);
-                var searchStyle = inputStyles[script];
-                if (searchStyle == null)
-                {
-                    inputStyles[script] = searchStyle = new GUIStyle(TextStyle(17, Face.Plain, TextAnchor.MiddleLeft, false, script));
-                    searchStyle.normal.textColor = searchStyle.focused.textColor = Ivory;
-                }
+                var searchStyle = InputStyle(InputScript(value, focused, Event.current));
                 GUI.SetNextControlName(control);
                 if (search) gridProbe?.Invoke("search");
                 string input = GUI.TextField(field, value, limit, searchStyle);
