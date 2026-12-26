@@ -287,15 +287,15 @@ namespace MemeDuel
         {
             if(id<0)id=-1;
             int slot=reference?id+library.cards.Length:id;
+            if(unusedFaces.Count!=0)unusedFaces.Remove(slot);
             touched[slot]=Time.frameCount;
             if(cache.TryGetValue(slot,out var tex))return tex;
             bool personalize=!reference&&Customized(id);
             var tag=id<0?"back":library.cards[id].original.code;
             var file=Path.Combine(Application.streamingAssetsPath,"Print",tag+".jpg");
             var bytes=File.Exists(file)?File.ReadAllBytes(file):null;
-            tex=new Texture2D(4,4,TextureFormat.RGB24,true,false) {
-                name=tag,wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear,anisoLevel=4
-            };
+            tex=new Texture2D(4,4,TextureFormat.RGB24,true,false);
+            SetupFace(tex,tag);
             try{
                 if(bytes==null || !tex.LoadImage(bytes,!personalize))
                     throw new FileNotFoundException("Thiếu mặt bài "+tag+". Hãy chạy scripts/arena/build.ps1.");
@@ -311,7 +311,7 @@ namespace MemeDuel
         {
             // The grid has its own small textures. Keep fewer full inspector
             // faces while paging, preserving the board's existing budget.
-            bool gallery=thumbnails.Trim();
+            bool gallery=thumbnails.Trim()&&room==0;
             CompletePreview(gallery);
             if(cache.Count<(gallery?16:82))return;
             victims.Clear();

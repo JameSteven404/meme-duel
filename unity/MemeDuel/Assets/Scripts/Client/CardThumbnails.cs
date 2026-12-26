@@ -110,13 +110,14 @@ namespace MemeDuel
             }
         }
 
-        internal bool PrepareFace(int id)
+        internal bool PrepareFace(int id,bool forMatch=false)
         {
-            if(Preparing||thumbnails.Count==0||cache.ContainsKey(id)||Customized(id)||NeedsRepair(id))return false;
+            if(Preparing||(!forMatch&&thumbnails.Count==0)||cache.ContainsKey(id)||Customized(id)||NeedsRepair(id))return false;
             var tag=library.cards[id].original.code;
             string file=Path.Combine(Application.streamingAssetsPath,"Print",tag+".jpg");
             var bytes=previewBytes??(previewBytes=new byte[FaceW*FaceH*4]);
             previewId=id;
+            previewUse=forMatch?PreviewUse.Match:PreviewUse.Gallery;
             // The worker captures immutable file metadata and its own buffer,
             // not this client. No Unity callback, wait or join on shutdown.
             previewJob=Task.Run(()=>ReadPreview(file,bytes));
@@ -126,26 +127,27 @@ namespace MemeDuel
         void CompletePreview(bool gallery)
         {
             if(previewJob==null){
-                if(!gallery)previewBytes=null;
+                if(!gallery&&!ReadingFaces)previewBytes=null;
                 return;
             }
             if(!previewJob.IsCompleted)return;
             int id=previewId;
             bool valid=previewJob.Status==TaskStatus.RanToCompletion&&previewJob.Result;
             previewJob=null;
-            if(!valid||!gallery||cache.ContainsKey(id)||Customized(id)||NeedsRepair(id))return;
+            bool duel=previewUse==PreviewUse.Match;
+            bool wanted=duel?cache.Count<room:previewUse==PreviewUse.Gallery&&gallery;
+            previewUse=PreviewUse.Gallery;
+            if(!valid||!wanted||cache.ContainsKey(id)||Customized(id)||NeedsRepair(id))return;
             Texture2D tex=null;
             try{
                 // md_decode returns bottom-up sRGB bytes with opaque alpha.
                 // Match the full card's mip chain and filtering exactly.
                 tex=new Texture2D(FaceW,FaceH,TextureFormat.RGBA32,true,false);
-                tex.name=library.cards[id].original.code;
-                tex.wrapMode=TextureWrapMode.Clamp;
-                tex.filterMode=FilterMode.Trilinear;
-                tex.anisoLevel=4;
+                SetupFace(tex,library.cards[id].original.code);
                 tex.SetPixelData(previewBytes,0);
                 tex.Apply(true,true);
                 cache[id]=tex;
+                if(duel){unusedFaces.Add(id);PreparedFaces++;}
                 touched[id]=Time.frameCount-1; // prepared, never an actual draw pin
                 uploadedAt=Time.frameCount;
             }catch(Exception e)when(e is UnityException||e is ArgumentException){

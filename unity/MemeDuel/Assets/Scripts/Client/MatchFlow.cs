@@ -82,6 +82,7 @@ namespace MemeDuel
                 OpenMatch(started,false);
                 SaveGame();
                 if(chapter==0&&profile.coach)Hint();
+                if(!NetworkMatch)prints.PrepareFaces(built??db.PlayDeck(home),db.PlayDeck(away));
                 BeginDeal();
                 audioBus.Cue("start");
             }catch(Exception e){Tell(e.Message);}
