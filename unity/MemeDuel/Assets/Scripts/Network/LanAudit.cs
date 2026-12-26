@@ -915,8 +915,16 @@ namespace MemeDuel
                     yield return Press("Quay lại");
                     Verify(overlay==Overlay.Pause,"cancel surrender");
                     yield return Press("Xin thua ván này");
+                    // The rest of this test runs without films. Here the ending has to show.
+                    profile.shortEffects=profile.reduced=false;Apply();
                     yield return Press("Xin thua");
-                    yield return NetworkWait(()=>showResult,"host surrender");
+                    bool ending=false;
+                    yield return NetworkWait(()=>{
+                        if(stage.Finale&&!ending&&stage.OutroTime>.4f){ending=true;Snap("ending");}
+                        return showResult;
+                    },"host surrender");
+                    Verify(ending&&CardsOf(0)==0,"giving up in a room has its ending");
+                    profile.shortEffects=profile.reduced=true;Apply();
                     Verify(AwaitingReceipt&&roomResult==(2,0,1),"wait for an actual guest poll");
                     yield return Press("Rời phòng");
                     Verify(overlay==Overlay.LeaveRoom&&AwaitingReceipt,"warn before dropping an unread result");

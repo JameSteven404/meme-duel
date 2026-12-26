@@ -55,10 +55,11 @@ namespace MemeDuel
             yield return InPosition(Engine.Recorded());
         }
         // The same match one answer earlier, so that the wanted one is still to be played.
+        int cutPick;
         IEnumerator Before(string what,Func<Packet,Packet,bool> want,string home=null)
         {
             var tape=Search(what,(before,p)=>before!=null&&want(before,p),home);
-            tape.picks=tape.picks[..^1];
+            cutPick=tape.picks[^1];tape.picks=tape.picks[..^1];
             yield return InPosition(tape);
         }
         // The rival has played, the player may summon or set the first card in hand, and the battle phase lies ahead.

@@ -175,15 +175,37 @@ namespace MemeDuel
             }
             Box(R(0,895,1600*stage.BeatProgress,5),accent);
         }
+        // Who played, what was left, and a crown for the winner. The own side is always on the left.
+        void FinalPlate(int seat)
+        {
+            var r=R(seat==0?452:808,432,340,68);
+            bool won=Board.winner==seat;
+            Border(r,Ink,won?Sun:Alpha(Team(seat),.6f),8,won?3:2);
+            var face=stage.Badge(seat);
+            if(face)Picture(R(r.x+8,r.y+4,60,60),face);
+            Text(R(r.x+76,r.y+6,204,26),DuelLanguage.DeckName(seat==0?match.home:match.away),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
+            Text(R(r.x+76,r.y+34,36,28),"LP",16,OwnerText(seat),Face.Bold,TextAnchor.MiddleLeft,false,12);
+            Text(R(r.x+114,r.y+30,166,34),Board.sides[seat].lp.ToString(),29,won?Color.white:Pale,Face.Count,TextAnchor.MiddleLeft,false,18);
+            if(won)Crown(new Vector2(r.xMax-34,r.center.y));
+        }
+        static void Crown(Vector2 c)
+        {
+            var peaks=new[]{new Vector2(-18,-9),new Vector2(-9,3),new Vector2(0,-15),new Vector2(9,3),new Vector2(18,-9)};
+            for(int i=0;i<4;i++)Line(c.x+peaks[i].x,c.y+peaks[i].y,c.x+peaks[i+1].x,c.y+peaks[i+1].y,Sun,5);
+            Line(c.x-18,c.y-9,c.x-14,c.y+9,Sun,5);Line(c.x+18,c.y-9,c.x+14,c.y+9,Sun,5);
+            Box(R(c.x-16,c.y+6,32,8),Sun,2);
+            for(int i=0;i<5;i+=2)Diamond(c.x+peaks[i].x,c.y+peaks[i].y-2,5,Ivory);
+        }
         void ResultView()
         {
-            Box(R(0,0,1600,900),C(0x020617,.71f));
+            Box(R(0,0,1600,900),C(0x020617,DuelStage.EndShade));
             Color key=Board.winner==0?Mint:Board.winner==1?Rose:Sun;
             Border(R(386,145,828,587),Panel,key,21,2);
             Mid(R(445,189,710,49),"LƯỢT "+Board.turn+"     /     "+Board.rev+" NƯỚC ĐI",17,Pale);
             Mid(R(422,242,758,126),Board.winner==0?"BẠN THẮNG!":Board.winner==1?"THUA RỒI":"HÒA",71,key,Face.Smash);
-            Mid(R(435,373,730,55),VictoryLabel(Board),23,Ivory,Face.Bold,15);
-            if(!needsSave&&(episode<0||Board.winner!=0))Mid(R(451,448,698,46),Board.sides[0].lp+" LP      /      "+Board.sides[1].lp+" LP",31,Pale,Face.Number);
+            bool prize=episode>=0&&Board.winner==0&&!needsSave;
+            Mid(R(435,prize?358:373,730,prize?36:50),VictoryLabel(Board),23,Ivory,Face.Bold,15);
+            if(!needsSave){FinalPlate(0);FinalPlate(1);}
             if(NetworkMatch){NextRoundPanel();return;}
             bool story=episode>=0;
             if(needsSave&&!string.IsNullOrEmpty(saveIssue)){
@@ -194,8 +216,7 @@ namespace MemeDuel
             }
             if(story&&Board.winner==0){
                 Picture(R(390,137,144,144),Award(episode));
-                Mid(R(528,422,574,41),"Đã nhận   /   "+Current.prize,21,Sun,Face.Bold,16);
-                Mid(R(524,467,574,38),Board.sides[0].lp+" LP      /      "+Board.sides[1].lp+" LP",25,Pale,Face.Number);
+                Mid(R(435,394,730,32),"Đã nhận   /   "+Current.prize,20,Sun,Face.Bold,15);
             }
             if(Button(R(452,528,696,64),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23,true)){
                 if(story)BeginLines(episode,Board.winner==0?1:2);

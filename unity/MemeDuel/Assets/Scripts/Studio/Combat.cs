@@ -188,20 +188,22 @@ namespace MemeDuel
             float p=Mathf.InverseLerp(.515f,1f,ActionTime);
             foreach(var e in exits){
                 if(e.kind=="return")continue;
-                var center=ToUI(arena.TransformPoint(Over(e.zone)));
-                Color col=e.kind=="exile"?C(0xd494ff):Sun;
-                Stardust(center,p,.84f,143,false);
-                for(int i=0;i<11;i++){
-                    float t=Mathf.Clamp01((p-(i%5)*.028f)*1.18f);
-                    if(t>=.995f)continue;
-                    float d=EaseOut(t);
-                    var u=Rot2(i*2.399963f);
-                    var loc=center+u*(14+(54+i%4*21)*d)+Vector2.up*(-61*t+131*t*t);
-                    var n=new Vector2(-u.y,u.x);
-                    float s=(1-t)*(11+i%4*4);
-                    Stroke(loc-u*s*.7f,loc+u*s*.7f,Alpha(i%3==1?Ivory:col,1-t*t),s*.42f);
-                    Stroke(loc,loc+n*s*.56f,Alpha(i%2==0?col:Ivory,1-t),s*.15f);
-                }
+                Shards(ToUI(arena.TransformPoint(Over(e.zone))),p,e.kind=="exile"?C(0xd494ff):Sun);
+            }
+        }
+        void Shards(Vector2 center,float p,Color col)
+        {
+            Stardust(center,p,.84f,143,false);
+            for(int i=0;i<11;i++){
+                float t=Mathf.Clamp01((p-(i%5)*.028f)*1.18f);
+                if(t>=.995f)continue;
+                float d=EaseOut(t);
+                var u=Rot2(i*2.399963f);
+                var loc=center+u*(14+(54+i%4*21)*d)+Vector2.up*(-61*t+131*t*t);
+                var n=new Vector2(-u.y,u.x);
+                float s=(1-t)*(11+i%4*4);
+                Stroke(loc-u*s*.7f,loc+u*s*.7f,Alpha(i%3==1?Ivory:col,1-t*t),s*.42f);
+                Stroke(loc,loc+n*s*.56f,Alpha(i%2==0?col:Ivory,1-t),s*.15f);
             }
         }
         void DrawStrike()

@@ -12,7 +12,7 @@ namespace MemeDuel
         void VerifyMessageLanguage(string code,SortedSet<string> log)
         {
             if(!DuelLanguage.Native){
-                foreach(string text in new[]{"Xoay 360°","Dừng xoay","Dùng trọn bộ","Theo bộ","Bệ của bạn","Bộ sân",
+                foreach(string text in new[]{"BẠN THẮNG!","THUA RỒI","HÒA","Xoay 360°","Dừng xoay","Dùng trọn bộ","Theo bộ","Bệ của bạn","Bộ sân",
                     "Đang dùng trọn bộ","Thử bệ","Dùng riêng linh thú","Trang trí","Góc trên sân","Góc mặc định","Ban đầu"})
                     Verify(DuelLanguage.Exact(text)!=text,code+" • wardrobe "+text);
                 foreach(string category in decorNames)Verify(DuelLanguage.Exact(category)!=category,code+" • decoration "+category);

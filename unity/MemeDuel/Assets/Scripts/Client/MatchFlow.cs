@@ -219,6 +219,7 @@ namespace MemeDuel
                 // Giving up or running out of time adds no event. Whatever is told now got lost with the connection, and still belongs in the log.
                 if(NetworkMatch&&RoomStopped(Board)&&told>=eventsSeen){Board.resolution=Array.Empty<ResolvedLink>();Board.cues=Array.Empty<Cue>();}
                 stage.CancelScene();stage.ResetCompanions();stage.State(Board);GUIReset();Record(Board);wait=.18f;
+                if(NetworkMatch&&RoomStopped(Board)&&!prev.Over&&!profile.shortEffects){stage.PlayEnding(Board);wait=0;}
                 return;
             }
             bool focus=isReview||!profile.shortEffects;
@@ -228,7 +229,7 @@ namespace MemeDuel
             CreditTurn();
             if(!isReview&&!NetworkMatch)SaveMove();
             wait=isReview?.53f:Board.actor==1?.42f:.08f;
-            if(Board.Over)wait=.34f;
+            if(Board.Over)wait=stage.Closing&&!isReview?0:.34f;
             if(isReview&&NextScene&&Board.rev==endStep)wait=Board.Over?1.95f:1.04f;
         }
         void Advance(float dt)
@@ -256,6 +257,7 @@ namespace MemeDuel
                 if(!showResult){
                     showResult=true;
                     if(!NetworkMatch&&!savedAtEnd)SaveGame();
+                    if(stage.Announced(Board))return;
                     for(int k=0;k<2;k++)stage.pets[k].React(Board.winner<0?"tap":Board.winner==k?"win":"lose");
                     audioBus.Cue(DuelAudio.ResultCue(Board.winner));
                 }

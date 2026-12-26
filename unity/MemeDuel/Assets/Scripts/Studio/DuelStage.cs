@@ -138,7 +138,7 @@ namespace MemeDuel
         public void DockCorners(bool corners)
         {
             var spots=Stone?StoneDocks:corners?CornerDocks:Docks;
-            if(podiums[0].localPosition==spots[0])return;
+            if(sunk.Count>0||podiums[0].localPosition==spots[0])return;
             for(int n=0;n<2;n++)podiums[n].localPosition=spots[n];
             BindPropShadow();
         }
@@ -307,12 +307,15 @@ namespace MemeDuel
             ClearPreview();
             // Boards of the scene itself come from Play. Any other is a jump, and nothing falls after a jump.
             feeding&=prompt==goalView||prompt==previousView;
+            if(prompt!=ended)ended=null;
+            if(ended==null)Rebuild();
             ShowWear(prompt);
             foreach(var s in slots){
                 if(s.zone==Zone.Unit&&s.index>=5)
                     s.side=prompt.sides[1].units[s.index].id!=-2?1:0;
                 ShowZone(s,prompt.sides[s.side]);
             }
+            if(ended!=null)ClearLoser();
         }
         void ShowZone(Station s,Side p)
         {

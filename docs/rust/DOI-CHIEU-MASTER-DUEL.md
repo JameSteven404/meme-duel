@@ -20,8 +20,8 @@ Từ chuyên môn dùng trong bảng này: [REFRAME-MASTER-DUEL.md](REFRAME-MAST
 | Rút bài đầu lượt | Đợi người chơi bấm vào bộ bài. | Tự rút, giữ nguyên. Người chơi không quyết định gì ở bước này nên không bắt bấm thêm. |
 | Mộ và bộ phụ | Viền sáng khi trong đó có lá dùng được. Rê chuột hiện số lá. | Viền sáng đã có; số lá luôn hiện. |
 | Mất LP | Ống kính nghiêng, tia đỏ, số lớn, thanh LP đếm lùi. Vết nứt ở lại trên nửa sân người mất máu, càng đau nứt càng rộng. | Đã có, vết nứt trên sân đá mờ hơn. |
-| Kết trận | Đồ trên nửa sân người thua biến mất, ống kính đứng yên một nhịp, chữ thắng rất lớn, rồi mới tới lý do và nút OK. | Có cảnh kết riêng, chưa so từng bước. |
-| Thua trận | Bài trên tay vỡ ra, LP về 0, đồ trên nửa sân mình biến mất, linh thú gục, chữ thua rất lớn. Sau đó mới tới lý do và nút đấu lại. Khoảng 5 đến 6 giây. | Có cảnh kết riêng, chưa so từng bước. |
+| Kết trận | Đồ trên nửa sân người thua biến mất, ống kính đứng yên một nhịp, chữ thắng rất lớn, rồi mới tới lý do và nút OK. | Đã có, 3,4 giây: nửa bàn bên thua nứt, sụp xuống và tối đi, bài vỡ theo; bàn đứng yên một nhịp; chữ lớn; rồi mới tới bảng lý do. Bảng ghi hai người chơi, điểm còn lại và vương miện của người thắng. |
+| Thua trận | Bài trên tay vỡ ra, LP về 0, đồ trên nửa sân mình biến mất, linh thú gục, chữ thua rất lớn. Sau đó mới tới lý do và nút đấu lại. Khoảng 5 đến 6 giây. | Đã có, cùng một cảnh cho mọi lý do: hết điểm, hết bài, hết giờ, xin thua, hòa (hai nửa cùng sụp). Điểm giữ số thật, không ép về 0 khi thua vì hết giờ. Đủ năm mảnh Phong Ấn vẫn dùng cảnh riêng. Tắt hoạt ảnh, giảm chuyển động hoặc bấm bỏ qua thì tới thẳng bảng kết quả. |
 
 ## Chỉ đấu Solo với máy
 

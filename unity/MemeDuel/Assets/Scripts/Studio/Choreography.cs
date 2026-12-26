@@ -244,7 +244,7 @@ namespace MemeDuel
                 if(Connected&&lifeTo[Shot.dest]<=0)EndContact(true);
                 Duration=0;CancelScene();return;
             }
-            if(endingLength>0&&Elapsed>=bodyLength){EnterEnding();if(sealVictory)SealBeat();return;}
+            if(endingLength>0&&Elapsed>=bodyLength){EnterEnding();if(sealVictory)SealBeat();else EndingBeat();return;}
             Counters();
             if(force>0 && Elapsed>=touchAt){Landing(Elapsed-touchAt);return;}
             if(dramatic){

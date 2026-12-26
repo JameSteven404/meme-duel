@@ -47,6 +47,7 @@ namespace MemeDuel
         public int LifeChange(int side)=>!Busy||Responding?0:lifeTo[side]-lifeFrom[side];
         public bool HideDraw(int side,int index)
         {
+            if(Gone(side))return true;
             if(!Busy||reduced||Finale||gaining[side]<=0)return false;
             int rank=goalView.sides[side].hand.Length-index;
             if(rank>gaining[side])return false;
@@ -60,7 +61,9 @@ namespace MemeDuel
             CloseSeal();
             ShowWear(goalView);
             ClearPaths();
-            if(goalView!=null&&(chainTableHeld||attacker!=null||exits.Count!=0||heldPiles!=0))State(goalView);
+            // The last table of a replay stays open to look at.
+            if(reviewHand)ended=null;
+            if(goalView!=null&&(closing&&beganOutro||chainTableHeld||attacker!=null||exits.Count!=0||heldPiles!=0))State(goalView);
             previousView=goalView=null;
             attacker=defender=null;
             heldPiles=0;
@@ -68,7 +71,7 @@ namespace MemeDuel
             replies.Clear();
             ClearChainPlayback();
             replyTime=replyLength=bodyLength=endingLength=0;
-            deferredSound=null;beganOutro=sealVictory=deadly=turnBanner=phaseBanner=false;
+            deferredSound=null;beganOutro=sealVictory=closing=worded=deadly=turnBanner=phaseBanner=false;
             gaining[0]=gaining[1]=0;
         }
         // The final response can resolve in the same revision that announces it.
@@ -109,7 +112,8 @@ namespace MemeDuel
             BeginChainPresentation(before,next,full);
             sealVictory=full&&Sealed(next);
             deadly=full&&next.Over&&!sealVictory&&next.winner>=0&&next.sides[1-next.winner].lp==0;
-            endingLength=sealVictory?SealLength:deadly?1.30f:0;
+            closing=full&&!before.Over&&Closes(next);
+            endingLength=sealVictory?SealLength:closing?EndLength:0;
         }
         void ScheduleSound(string kind)
         {
@@ -155,24 +159,29 @@ namespace MemeDuel
         public void PlaySeal(Board b)
         {
             if(reduced||!Sealed(b))return;
+            StartOutro(b,SealLength);sealVictory=true;
+            EnterEnding();
+        }
+        void StartOutro(Board b,float length)
+        {
             CancelScene();
             State(b);
             Shot=default;Damage=0;hit=dramatic=simpleFly=false;
-            previousView=null;goalView=b;sealVictory=true;
+            previousView=null;goalView=b;
             for(int i=0;i<2;i++)lifeFrom[i]=lifeTo[i]=b.sides[i].lp;
             bodyLength=Elapsed=touchAt=0;
-            endingLength=Duration=SealLength;
-            EnterEnding();
+            endingLength=Duration=length;
         }
         void EnterEnding()
         {
             if(beganOutro)return;
             beganOutro=true;
+            int struck=deadly?defendingSeat:-1;
             EndContact(deadly);
             RestoreTable();
             ResetObjects();
             if(goalView!=null)State(goalView);
-            if(sealVictory)OpenSeal();else sound?.Cue("slam");
+            if(sealVictory)OpenSeal();else BreakHalf(struck);
         }
 
         float DrawProgress(int i)=>Ease(turnBanner?.25f+.046f*i:.14f+.063f*i,.73f+.056f*i,ActionTime);
