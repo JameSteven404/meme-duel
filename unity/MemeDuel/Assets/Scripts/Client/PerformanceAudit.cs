@@ -36,25 +36,47 @@ namespace MemeDuel
             yield return Drawn;
             libraryRoom.CheckFirstShelf();
             Verify(libraryRoom.PerformancePages==(db.Playable+17)/18,"return to default collection");
+            // Setting an alias directly exercises the filter, but it does not open the editor.
+            // Time the first genuine TextField separately, before the tiles are drawn.
+            double inputMs=-1;
+            libraryRoom.WatchFirstInput(ms=>inputMs=ms);
             var monitor=G.Drawn;
-            int phase=0;
+            KeyCode request=KeyCode.F;
             try{
                 G.Drawn=(source,rendered,area,style)=>{
                     monitor?.Invoke(source,rendered,area,style);
-                    if(source!="KHO BÀI"||phase!=0)return;
-                    libraryRoom.SendFindKey();
-                    phase++;
+                    if(source!="KHO BÀI"||request==KeyCode.None)return;
+                    libraryRoom.SendFindKey(request);
+                    request=KeyCode.None;
                 };
-                yield return Drawn;yield return Drawn;
-                Verify(phase==1&&libraryRoom.EditingSearch,"Ctrl+F enters the gallery search");
+                clock.Restart();
+                yield return Drawn;
+                double focusMs=clock.Elapsed.TotalMilliseconds;
+                int focusFrames=libraryRoom.EditingSearch?1:2;
+                yield return Drawn;
+                if(focusFrames==2)focusMs=clock.Elapsed.TotalMilliseconds;
+                Verify(request==KeyCode.None&&libraryRoom.EditingSearch&&inputMs>=0,"Ctrl+F enters the gallery search");
+                Debug.Log(FormattableString.Invariant($"Gallery first focus • {focusMs:0.00} ms in {focusFrames} frame(s) • input {inputMs:0.00} ms"));
                 Snap("find-focus");
                 Back();yield return Drawn;
                 Verify(page==Place.Library&&!libraryRoom.EditingSearch,"first Escape leaves the field");
                 Snap("find-available");
-                G.Probe=new Vector2(521,152);G.ProbeClick=true;
+                request=KeyCode.Tab;
                 yield return Drawn;yield return Drawn;
-                Verify(libraryRoom.EditingSearch,"magnifier also focuses search");
+                Verify(request==KeyCode.None&&libraryRoom.EditingSearch,"Tab enters the only gallery field");
                 Back();yield return Drawn;
+                foreach(var (x,target) in new[]{(521,"magnifier"),(640,"search body"),(742,"shortcut")}){
+                    Verify(page==Place.Library&&!libraryRoom.EditingSearch,"field released before "+target);
+                    yield return HitPoint(new Vector2(x,152),target);
+                    Verify(libraryRoom.EditingSearch,"focus from "+target);
+                    Back();yield return Drawn;
+                }
+                libraryRoom.SearchForMovie("MM-01");
+                yield return Drawn;
+                Verify(libraryRoom.PerformancePages==1,"filter after editing");
+                yield return HitPoint(new Vector2(747,152),"clear search");
+                Verify(!libraryRoom.EditingSearch,"clear does not reopen the field");
+                libraryRoom.CheckFirstShelf();
                 Back();yield return Drawn;
                 Verify(page==Place.Home,"next Escape returns home");
             }
@@ -292,6 +314,7 @@ namespace MemeDuel
             gridProbe=null;
             firstGrid[stampCount++]=new GridStamp("present");
             if(stampCount!=firstGrid.Length)throw new InvalidOperationException("Incomplete gallery drawing trace");
+            if(searchInputStarted||searchFocused||focusSearch)throw new InvalidOperationException("Unrequested gallery input");
             var text=new System.Text.StringBuilder("Gallery paint (ms/gc)");
             for(int i=1;i<stampCount;i++)
             {
@@ -304,15 +327,42 @@ namespace MemeDuel
         }
 
         internal bool EditingSearch=>searchFocused;
-        internal void SendFindKey()
+        internal void WatchFirstInput(Action<double> measured)
+        {
+            if(searchInputStarted||gridProbe!=null||focusSearch||searchFocused)
+                throw new InvalidOperationException("Expected the first request to edit search");
+            // These are virtual GUI coordinates at any window size. The real
+            // mouse path must pass the event through, including the first press.
+            var field=new Rect(547,132,182,40);
+            var mouse=new Event{type=EventType.MouseDown,button=0,mousePosition=field.center};
+            if(!NeedsSearchInput(field,false,mouse)||mouse.type!=EventType.MouseDown)
+                throw new InvalidOperationException("First press must reach TextField");
+            mouse.button=1;
+            if(NeedsSearchInput(field,false,mouse))throw new InvalidOperationException("Unexpected right-click focus");
+            mouse.button=0;mouse.type=EventType.MouseMove;
+            if(NeedsSearchInput(field,false,mouse))throw new InvalidOperationException("Hover started the editor");
+            mouse.type=EventType.MouseDown;mouse.mousePosition=Vector2.zero;
+            if(NeedsSearchInput(field,false,mouse))throw new InvalidOperationException("Press outside the field");
+
+            long start=0;
+            gridProbe=part=>{
+                if(part=="search"&&searchInputStarted)start=System.Diagnostics.Stopwatch.GetTimestamp();
+                if(part!="input"||start==0)return;
+                long end=System.Diagnostics.Stopwatch.GetTimestamp();
+                gridProbe=null;
+                measured((end-start)*1000.0/System.Diagnostics.Stopwatch.Frequency);
+            };
+        }
+        internal void SendFindKey(KeyCode key)
         {
             int before=pins.Count;
             var repaint=Event.current;
             try{
-                Event.current=new Event{type=EventType.KeyDown,keyCode=KeyCode.F,modifiers=EventModifiers.Control};
+                Event.current=new Event{type=EventType.KeyDown,keyCode=key,
+                    modifiers=key==KeyCode.F?EventModifiers.Control:EventModifiers.None};
                 Keys();
                 if(!focusSearch||pins.Count!=before||Event.current.type!=EventType.Used)
-                    throw new InvalidOperationException("Ctrl+F must not pin a card");
+                    throw new InvalidOperationException("Entering search must not pin a card");
             }
             finally{Event.current=repaint;}
         }
