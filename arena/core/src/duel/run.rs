@@ -124,9 +124,18 @@ impl Duel {
         Ok(d)
     }
     pub fn tape(&self, decks: &[Deck; 2], seed: u64, first: Seat) -> Tape {
+        self.recording(decks, seed, first, stamp(self.base.r, decks))
+    }
+    pub(super) fn recording(
+        &self,
+        decks: &[Deck; 2],
+        seed: u64,
+        first: Seat,
+        data: String,
+    ) -> Tape {
         Tape {
             version: TAPE,
-            data: stamp(self.base.r, decks),
+            data,
             seed,
             first,
             decks: decks.clone(),
