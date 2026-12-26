@@ -1,9 +1,5 @@
 using System;
 using UnityEngine;
-#if UNITY_EDITOR
-using System.IO;
-using UnityEditor;
-#endif
 
 namespace MemeDuel
 {
@@ -11,7 +7,7 @@ namespace MemeDuel
     // Ship only these folded lines. Locales, pins and deck state stay in the client.
     public sealed class AlbumIndex : ScriptableObject
     {
-        const string Key = "AlbumRuleIndex";
+        internal const string Key = "AlbumRuleIndex";
         [SerializeField] string[] codes = Array.Empty<string>();
         [SerializeField] string[] lines = Array.Empty<string>();
 
@@ -24,7 +20,7 @@ namespace MemeDuel
             try
             {
                 int n = db.cards.Length;
-                if (asset.codes.Length != n || asset.lines.Length != n) return null;
+                if (asset.codes?.Length != n || asset.lines?.Length != n) return null;
                 for (int i = 0; i < n; ++i)
                 {
                     var print = db.cards[i].original;
@@ -37,42 +33,17 @@ namespace MemeDuel
         }
 
 #if UNITY_EDITOR
-        const string FileName = "Assets/Resources/" + Key + ".asset";
-        sealed class Temporary : IDisposable
+        internal static AlbumIndex Generate()
         {
-            public string guid;
-            public void Dispose()
-            {
-                if (!string.IsNullOrEmpty(guid) && AssetDatabase.AssetPathToGUID(FileName) == guid)
-                    AssetDatabase.DeleteAsset(FileName);
-            }
-        }
-
-        public static IDisposable ForBuild()
-        {
-            if (File.Exists(FileName) || Directory.Exists(FileName) || File.Exists(FileName + ".meta"))
-                throw new IOException("Reserved index path already in use: " + FileName);
             var db = Engine.Load();
             var room = new CollectionRoom(db, null);
+            string[] codes = Array.ConvertAll(db.cards, card => card.original.code);
+            string[] lines = room.FoldCatalogue();
             var asset = CreateInstance<AlbumIndex>();
-            var temp = new Temporary();
-            try
-            {
-                asset.codes = Array.ConvertAll(db.cards, card => card.original.code);
-                asset.lines = room.FoldCatalogue();
-                AssetDatabase.CreateAsset(asset, FileName);
-                temp.guid = AssetDatabase.AssetPathToGUID(FileName);
-                if (string.IsNullOrEmpty(temp.guid) || AssetDatabase.GetAssetPath(asset) != FileName)
-                    throw new IOException("Could not create " + FileName);
-                Debug.Log("Meme Duel • baked album rules " + db.Playable);
-                return temp;
-            }
-            catch
-            {
-                temp.Dispose();
-                if (asset && !AssetDatabase.Contains(asset)) DestroyImmediate(asset);
-                throw;
-            }
+            asset.codes = codes;
+            asset.lines = lines;
+            Debug.Log("Meme Duel • baked album rules " + db.Playable);
+            return asset;
         }
 #endif
     }

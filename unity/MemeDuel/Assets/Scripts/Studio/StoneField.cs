@@ -393,11 +393,17 @@ namespace MemeDuel
         }
 
         // The wall behind every menu: the bricks around the table at night, brightest behind the title.
-        public static Texture2D Wall()=>wall??(wall=Upload("Wall",new Canvas(0,0,16,9,80,(x,z)=>{
+        internal const string WallKey="MenuStoneWall";
+        public static Texture2D Wall()
+        {
+            if(!wall)wall=Resources.Load<Texture2D>(WallKey)??MakeWall();
+            return wall;
+        }
+        internal static Texture2D MakeWall()=>Upload("Wall",new Canvas(0,0,16,9,80,(x,z)=>{
             float dx=(x-8)/10.5f,dz=(z-6.2f)/7.4f;
             float light=Mathf.Clamp01(1-dx*dx-dz*dz);
             return Color.Lerp(C(0x070b1c),Times(Course(x,z,0),.34f),.25f+.6f*light);
-        })));
+        }));
         static Texture2D wall;
 
         // Interface pieces cut from the same material: a rimmed disc and a gold star.

@@ -94,7 +94,7 @@ namespace MemeDuel
                 options = BuildOptions.None
             };
             using var familiars = BakeFamiliars.ForBuild();
-            using var album = AlbumIndex.ForBuild();
+            using var menu = MenuResources.ForBuild();
             var result = (index >= 0 ? BuildPackage(options) : BuildPipeline.BuildPlayer(options)).summary;
             if (result.result != BuildResult.Succeeded)
                 throw new System.Exception("Build failed with " + result.totalErrors + " error(s)");
