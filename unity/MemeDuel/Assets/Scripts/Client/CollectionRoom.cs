@@ -88,7 +88,40 @@ namespace MemeDuel
         readonly Action<int> showExample;
         readonly Action openSeal;
 
-        public CollectionRoom(Library db, Prints prints, AlbumExamples examples = null, Action<int> showExample = null, Action openSeal = null)
+        // These two keys depend only on the bundled catalogue. Never read
+        // private artwork, deck slots, the translated rules or the save here.
+        internal sealed class TitleKeys
+        {
+            internal readonly Library source;
+            internal readonly string[] names, codes;
+            internal int Count { get; private set; }
+            internal bool Ready => Count == names.Length;
+
+            internal TitleKeys(Library db)
+            {
+                source = db;
+                names = new string[db.cards.Length];
+                codes = new string[db.cards.Length];
+            }
+
+            internal void Advance(bool finish)
+            {
+                if (Ready) return;
+                int end = finish ? names.Length : Math.Min(names.Length, Count + 24);
+                long until = finish ? 0 : System.Diagnostics.Stopwatch.GetTimestamp() + System.Diagnostics.Stopwatch.Frequency / 1000;
+                while (Count < end)
+                {
+                    Entry card = source.cards[Count];
+                    names[Count] = Fold(card.Name);
+                    codes[Count] = Fold(card.original.code).Replace(" ", "");
+                    Count++;
+                    if (!finish && System.Diagnostics.Stopwatch.GetTimestamp() >= until) break;
+                }
+            }
+        }
+
+        public CollectionRoom(Library db, Prints prints, AlbumExamples examples = null, Action<int> showExample = null,
+            Action openSeal = null, TitleKeys prepared = null)
         {
             this.db = db;
             this.prints = prints;
@@ -97,9 +130,11 @@ namespace MemeDuel
             this.openSeal = openSeal;
             int n = db.cards.Length;
             results = new List<int>(n);
-            names = new string[n];
+            var titles = prepared?.source == db ? prepared : new TitleKeys(db);
+            titles.Advance(finish: true);
+            names = titles.names;
+            codes = titles.codes;
             localNames = new string[n];
-            codes = new string[n];
             index = new string[n];
             priority = new int[n];
             sortRank = new int[n];
@@ -109,8 +144,6 @@ namespace MemeDuel
             for (int i = 0; i < n; i++)
             {
                 Entry c = db.cards[i];
-                names[i] = Fold(c.Name);
-                codes[i] = Fold(c.original.code).Replace(" ", "");
                 string alias = db.Evidence(i).alias;
                 if (!string.IsNullOrEmpty(alias))
                 {
@@ -140,9 +173,12 @@ namespace MemeDuel
                 for (int i=1; i<columns.Length; i++) aliases.Add((" " + Fold(columns[i]) + " ", " @" + columns[0] + " ", null));
             }
             // Without its accents a short new word reads like an ordinary one ("đỉnh" and "định").
-            for (int i=0; i<aliases.Count; i++)
-                foreach (string word in new[] { "gắt", "lì", "đỉnh", "mạng" })
-                    if (aliases[i].words == " " + Fold(word) + " ") aliases[i] = (aliases[i].words, aliases[i].token, word);
+            foreach (string word in new[] { "gắt", "lì", "đỉnh", "mạng" })
+            {
+                string folded = " " + Fold(word) + " ";
+                for (int i=0; i<aliases.Count; i++)
+                    if (aliases[i].words == folded) aliases[i] = (aliases[i].words, aliases[i].token, word);
+            }
         }
 
         int nextRule, rulesLocale = -1;
@@ -157,7 +193,11 @@ namespace MemeDuel
             rulesLocale = DuelLanguage.Current;
             nextRule = 0;
             localRules = DuelLanguage.Native ? null : new string[index.Length];
-            for (int i = 0; i < localNames.Length; i++) localNames[i] = Fold(db.Shown(i));
+            for (int i = 0; i < localNames.Length; i++)
+            {
+                string shown = db.Shown(i);
+                localNames[i] = shown == db.cards[i].Name ? names[i] : Fold(shown);
+            }
         }
 
         // Search synchronously only for cards that reach a text predicate.
