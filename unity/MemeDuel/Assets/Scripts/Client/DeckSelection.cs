@@ -99,10 +99,12 @@ namespace MemeDuel
                     if(settingsAway)pickAway=i;else pickHome=i;
                 }
             }
-            Box(R(48,744,640,104),C(0x101f40),11);
-            Racing(71,773,13,Mint);
-            Text(R(112,752,552,40),"Mỗi bản in gốc đều có ảnh và nguồn đối chiếu.",17,Ivory,Face.Bold);
-            Text(R(72,792,600,40),"Mở “"+StockLabel+"” để tập chơi hoặc dùng bộ đã tự chỉnh.",16,Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
+            Box(R(48,732,640,116),C(0x101f40),11);
+            Racing(71,758,13,Mint);
+            Text(R(112,738,552,40),"Mỗi bản in gốc đều có ảnh và nguồn đối chiếu.",17,Ivory,Face.Bold);
+            if(settingsAway)
+                Text(R(72,782,600,48),"Mở “"+StockLabel+"” để tập chơi hoặc dùng bộ đã tự chỉnh.",16,Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
+            else if(Button(R(64,784,608,48),"Chỉnh bộ trong kho bài",null,true,17,true))OpenLibrary(true);
         }
 
         Deck roster;

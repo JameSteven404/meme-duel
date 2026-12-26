@@ -26,7 +26,7 @@ namespace MemeDuel
             bool reviewed=page!=Place.Chapters;
             bool useReviewed=reviewed&&(page==Place.Setup?curatedMatch:OpenVerified);
             int preset=useReviewed?db.decks.Length+pickHome:profile.home;
-            libraryRoom.Open(preset,profile.custom,edit,reviewed);
+            libraryRoom.Open(preset,useReviewed?null:profile.custom,edit,reviewed);
             Change(Place.Library);
             if(clock!=null)Debug.Log(FormattableString.Invariant(
                 $"Library setup (ms) • examples {examplesMs:0.0} • index {indexMs:0.0} • open {clock.Elapsed.TotalMilliseconds-examplesMs-indexMs:0.0}"));

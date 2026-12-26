@@ -36,6 +36,30 @@ namespace MemeDuel
             yield return Press(FullArtLabel);
             Verify(page==Place.Setup&&curatedMatch,"shortcut");
             Snap("picks");
+            const string edit="Chỉnh bộ trong kho bài";
+            yield return Press("Chọn "+db.curated[2].deck.name);
+            yield return Press(edit);
+            Verify(page==Place.Library&&libraryRoom.MatchesDeck(db.curated[2].deck),"edit selected reviewed deck with a custom deck saved");
+            yield return Press("Rút thử 5 lá");
+            Verify(libraryRoom.ShowingSample(0)&&libraryRoom.FullyIllustratedHand,"test draw from the reviewed deck");
+            Snap("reviewed-draw");
+            yield return Press("Quay lại");
+            yield return Press("Tủ bộ bài");
+            yield return Press("Mở bộ "+db.curated[0].deck.name);
+            yield return Press("DÙNG BỘ NÀY");
+            var choice=ReadProfile();
+            Verify(page==Place.Setup&&curatedMatch&&pickHome==0&&choice.verifiedHome==db.curated[0].deck.id&&
+                choice.preferVerified&&choice.custom?.id==custom.id&&profile.custom==custom,"chosen deck and private copy persist independently");
+            yield return Press("Bộ của máy");
+            Verify(!controls.Exists(c=>c.label==edit),"the opponent's list cannot overwrite the player's deck");
+            yield return Press("Bộ của bạn");
+            yield return Press(StockLabel);
+            yield return Press(edit);
+            Verify(libraryRoom.MatchesDeck(custom),"stock editor still opens private copy");
+            yield return Press("DÙNG BỘ NÀY");
+            Verify(page==Place.Setup&&!curatedMatch&&ReadProfile().custom?.id==custom.id,"use private deck again");
+            custom=profile.custom;
+            yield return Press(FullArtLabel);
             int n=db.decks.Length,seen=0;
             foreach(var row in db.curated){
                 Verify(db.PlayIndex(row.deck.id)==n&&db.PlayIndex(row.plan.id)==n,"lookup "+n);
