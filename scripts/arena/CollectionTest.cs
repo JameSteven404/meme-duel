@@ -397,11 +397,11 @@ internal static class CollectionTest
         var old=bank.Read();
         var single=catalog.Quote(1,1,old,0,plain);
         var stale=catalog.Quote(1,ThemeSets.All,old,0,plain);
-        Check(bank.Unlock(single.prices,single.revision),"buy sleeve");
-        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Unlock(stale.prices,stale.revision),"stale quote"),"concurrent purchase untouched");
+        Check(bank.Unlock(single.prices,single.version),"buy sleeve");
+        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Unlock(stale.prices,stale.version),"stale quote"),"concurrent purchase untouched");
         var rest=catalog.Quote(1,ThemeSets.All,bank.Read(),0,single.after);
         Check(rest.Cost==price-single.Cost&&rest.prices.Count==6,"deduct sleeve");
-        Check(bank.Unlock(rest.prices,rest.revision),"remaining six items");
+        Check(bank.Unlock(rest.prices,rest.version),"remaining six items");
         var now=bank.Read();
         Check(now.balance==old.balance-price&&now.goods.Count==7,"no double spending");
         var free=catalog.Quote(1,ThemeSets.All,now,0,plain);

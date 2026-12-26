@@ -72,7 +72,7 @@ namespace MemeDuel
         {
             if(style<0||style>=sets.Length||part<All||part>=Keys.Length||wearing.Length!=Keys.Length)
                 throw new ArgumentOutOfRangeException(nameof(style));
-            var order=new ThemeOrder{revision=book.revision,after=(int[])wearing.Clone(),style=style,part=part};
+            var order=new ThemeOrder{version=book.Version,after=(int[])wearing.Clone(),style=style,part=part};
             var item=sets[style];
             for(int j=0;j<Keys.Length;j++){
                 if(part!=All&&part!=j)continue;
@@ -90,7 +90,8 @@ namespace MemeDuel
 #pragma warning restore CS0649
     internal sealed class ThemeOrder
     {
-        public int revision,style,part,requires,changes;
+        public (int revision,string stamp) version;
+        public int style,part,requires,changes;
         public bool ApplyOnly {get;internal set;}
         public int[] after;
         public readonly Dictionary<string,int> prices=new Dictionary<string,int>();

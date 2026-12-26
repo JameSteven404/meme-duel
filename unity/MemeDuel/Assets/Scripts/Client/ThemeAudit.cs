@@ -120,7 +120,7 @@ namespace MemeDuel
                 dressingFor=first;
                 RefreshOutfit();
                 var field=QuoteOutfit(1,(int)ThemePart.Field);
-                Verify(bank.Unlock(field.prices,field.revision),"own a field before opening both windows");
+                Verify(bank.Unlock(field.prices,field.version),"own a field before opening both windows");
                 RefreshOutfit();
                 var sleeve=QuoteOutfit(1,(int)ThemePart.Sleeve);
                 int balance=bank.Read().balance;

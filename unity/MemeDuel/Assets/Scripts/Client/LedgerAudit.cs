@@ -45,6 +45,35 @@ namespace MemeDuel
                 " · active "+pages.All.Active+" · shelved "+pages.All.Shelved+" · families "+pages.ByFamily.Values.Count(p=>p.Total>0);
         }
 
+        void CheckDelayedPrize(MatchFile win,Board end,int giftCount)
+        {
+            var root=Journal.Root;
+            try{
+                Journal.Root=Path.Combine(root,"deferred-win");
+                Verify(!Directory.Exists(Journal.Root),"isolated deferred win check");
+                Journal.Store(AlbumBank.FileKey,new AlbumLedger());
+                string path=Journal.PathOf(AlbumBank.FileKey),name=PendingName(WinKey(win));
+                var flags=File.GetAttributes(path);
+                try{
+                    File.SetAttributes(path,flags|FileAttributes.ReadOnly);
+                    Verify(!CreditLocalWin("chapter",win,end)&&Journal.Has(name),"valid win retained while ledger read-only");
+                    RecoverPendingWins();
+                    Verify(CardAlbum.Read().balance==0&&Directory.GetFiles(Journal.Root,"pending-*.json").Length==1,
+                        "no debit, no second proof for the same win");
+                    File.WriteAllText(Journal.PathOf(name),"{bad");
+                    Verify(!CreditLocalWin("chapter",win,end)&&File.ReadAllText(
+                        Directory.GetFiles(Journal.Root,name+".json.old-*.json").Single())=="{bad","preserve damaged proof bytes");
+                }finally{File.SetAttributes(path,flags);}
+                Verify(!Journal.Has("chapter")&&!Journal.Has("last"),"no active slot or replay for this test");
+                RecoverPendingWins();
+                var claimed=CardAlbum.Read();
+                Verify(claimed.balance==CardAlbum.Rules.Policy.win&&claimed.rewards.SequenceEqual(new[]{"chapter/0"})&&
+                    claimed.stock.Sum(s=>s.bound)==giftCount&&!Journal.Has(name),"revalidate and grant once from the retained win");
+                RecoverPendingWins();
+                Verify(CardAlbum.Read().Version==claimed.Version,"no duplicate when revisiting the lobby");
+            }finally{Journal.Root=root;}
+        }
+
         IEnumerator LedgerTest()
         {
             Verify(isAudit&&Path.GetFullPath(Journal.Root)==Path.Combine(audit,"profile")&&!Journal.Has(AlbumBank.FileKey),
@@ -86,6 +115,7 @@ namespace MemeDuel
             Verify(SaveGame(),"second save");
             var saved=ReadMatch("chapter",out var end);
             Verify(saved!=null&&end.winner==0&&wallet.Read().Version==earned.Version,"resuming the winning tape pays once");
+            CheckDelayedPrize(saved,end,gift.Length);
             var prior=earned.Version;
             File.WriteAllText(Journal.PathOf(AlbumBank.FileKey),"{bad");
             Verify(wallet.Read().rewards.Count==0,"backup predates victory");

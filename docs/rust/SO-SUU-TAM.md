@@ -70,3 +70,11 @@ Khi vào màn, đọc `var book=CardAlbum.Read()` và giữ `var version=book.Ve
 - `./scripts/arena/check-collection.ps1` dùng Roslyn đi kèm Unity, chạy mã giao dịch và Journal thật trong thư mục thử. Kiểm ngoài Player dùng System.Text.Json và chỉ đọc các trường cần thiết từ kho. Dùng chính Clans.cs để chia tộc. Thử bốn bộ tặng, bỏ lần lượt từng mã trong 94 mã, mất bản cuối rồi chế lại, kiểm không trả thưởng lặp. Quét các ngưỡng tỷ lệ, nhận lại, tranh chấp hai cửa sổ, bảo đảm gói, tệp chỉ đọc, phục hồi và cả hai tệp cùng hỏng. Kiểm thêm sổ cũ thiếu mã phiên. Khi khôi phục làm trùng số thứ tự, cả bốn lệnh từ xác nhận cũ phải bị từ chối và giữ nguyên từng byte của sổ.
 - `node scripts/arena/languages.mjs --unity` kiểm bản dịch, ký tự và gói dữ liệu.
 - Trong ca được dùng game, chạy `./scripts/arena/check-player.ps1 -Player <đường-dẫn> -Scenario ledger -Label <nhãn-mới>`. Lượt này thắng thật chương đầu, thử đọc lại và khôi phục từ bản dự phòng trước khi nhận thưởng. Kiểm biên nhận và đủ lá tặng sau hai lần đọc lại trong cùng cửa sổ. Sau đó cấp các biên nhận giả lập riêng trong hồ sơ QA để thử cả hộp với JsonUtility thật. Xem `ledger.log` để đối chiếu tiến độ từng tộc sau bộ tặng đầu tiên. Dự kiến đủ 22 mã riêng, gồm 6 Meme GIF, 12 Meme tĩnh cùng 1 phép và 3 bẫy.
+
+## Khi ghi thưởng bị gián đoạn
+
+Một ván thắng lưu thành công trong ô chơi cục bộ có thể gặp lỗi ghi sổ. Trước khi cho đấu lại, trò chơi thử ghi biên nhận lần nữa. Người chơi có thể thử lại, về sảnh sau khi xác nhận hoặc thoát. Màn kết quả vẫn giữ ván vừa chơi.
+
+Nếu thư mục hồ sơ còn ghi được, trò chơi giữ riêng bản ván thắng đang chờ. Khi mở lại hoặc về sảnh, lõi kiểm loại ván, bộ bài, mã, kết quả và độ dài băng trước khi trả thưởng. Hai cửa sổ xử lý cùng một ván dùng chung khóa sổ và mã biên nhận. Sau khi có biên nhận, chỉ bản chờ đúng băng mới được dọn. Tệp sai được giữ riêng. Nếu cả thư mục mất quyền ghi hoặc đầy ổ, giữ nguyên ô lưu tới khi đã nhận thưởng.
+
+Chạy `./scripts/arena/check-player.ps1 -Scenario ledger -Label ledger-01` với nhãn mới. Kịch bản lấy một ván thắng chương thật, thử sổ chỉ đọc trong thư mục riêng và phục hồi ở nơi không còn ô chơi hay tệp xem lại. Cửa sổ QA không đọc hồ sơ của người chơi.

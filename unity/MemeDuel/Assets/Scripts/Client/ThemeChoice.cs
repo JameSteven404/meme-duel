@@ -212,7 +212,7 @@ namespace MemeDuel
                         return;
                     }
                     var fresh=QuoteOutfit(order.style,order.part);
-                    if(order.revision!=fresh.revision||order.Cost!=fresh.Cost||!before.SequenceEqual(worn)||
+                    if(order.version!=fresh.version||order.Cost!=fresh.Cost||!before.SequenceEqual(worn)||
                        !fresh.CanUse(themeLedger.balance)){
                         Tell("Bộ chủ đề hoặc sổ vừa đổi. Hãy xem lại trước khi chọn.",5);
                         return;
@@ -222,7 +222,7 @@ namespace MemeDuel
                     saved.deckLooks=JsonUtility.ToJson(map);
                     SetLook(saved,fresh.after);
                     if(fresh.Cost>0){
-                        paid=CardAlbum.Unlock(fresh.prices,fresh.revision);
+                        paid=CardAlbum.Unlock(fresh.prices,fresh.version);
                         themeLedger=CardAlbum.Read();
                         if(!paid||!fresh.after.SequenceEqual(Sets.Wearable(fresh.after,themeLedger,themeProgress,DuelFamiliar.Count)))
                             throw new InvalidOperationException("Chưa mở món này.");
