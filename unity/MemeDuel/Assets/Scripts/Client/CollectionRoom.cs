@@ -58,7 +58,9 @@ namespace MemeDuel
         string query = "", notice, issue;
         float noticeUntil;
         bool warning, readOnly, isEditor, onExtra, fromDeck, flipped, dirty, blur;
-        bool focusSearch, searchFocused, searchInputStarted;
+        bool focusSearch, searchInputStarted;
+        string focusedInput;
+        Func<string> readComposition = () => Input.compositionString;
         DeckShelf shelf;
         bool allowReviewed;
         int page, shelfPage, selected = -1, deckPick = -1;
@@ -369,10 +371,15 @@ namespace MemeDuel
 
         public bool Escape(bool fromKey = true)
         {
+            // Back runs in Update, outside OnGUI. Use the last painted field and
+            // let the IME dismiss its candidates before leaving the edit.
+            bool editing = fromKey && modal == Window.None && (focusedInput != null || focusSearch);
+            if (editing && focusedInput != null && !string.IsNullOrEmpty(readComposition())) return true;
             blur = true;
-            if (fromKey && modal == Window.None && (searchFocused || focusSearch))
+            if (editing)
             {
-                focusSearch = searchFocused = false;
+                focusSearch = false;
+                focusedInput = null;
                 return true;
             }
             if (modal == Window.Inspect && sourceVisible) { ShowSource(false); return true; }
@@ -927,7 +934,7 @@ namespace MemeDuel
         {
             gridProbe?.Invoke("layout");
             RefreshFraming();
-            if (blur) { GUI.FocusControl(null); blur = focusSearch = searchFocused = false; }
+            if (blur) { GUI.FocusControl(null); blur = focusSearch = false; focusedInput = null; }
             bool blocked = G.Block;
             if (!blocked) Keys();
             G.Block = blocked || modal != Window.None;
@@ -940,7 +947,7 @@ namespace MemeDuel
             gridProbe?.Invoke("pager");
             if (isEditor) Editor(choose);
             if (Event.current.type == EventType.Repaint)
-                searchFocused = !G.Block && GUI.GetNameOfFocusedControl() == SearchField;
+                focusedInput = G.Block ? null : FocusedInput();
             G.Block = blocked;
             if (modal != Window.None)
             {
@@ -963,6 +970,12 @@ namespace MemeDuel
             }
         }
 
+        string FocusedInput()
+        {
+            string field = GUI.GetNameOfFocusedControl();
+            return field == SearchField || (isEditor && field == NameField) ? field : null;
+        }
+
         void Keys()
         {
             var e = Event.current;
@@ -976,22 +989,30 @@ namespace MemeDuel
                 return;
             }
             if (modal != Window.None && modal != Window.Inspect) return;
-            // In the gallery the search box is the only text stop. In the deck
-            // editor let IMGUI move between both fields, including Shift+Tab.
-            bool findTab = modal == Window.None && !isEditor && !searchFocused &&
-                e.keyCode == KeyCode.Tab && !e.alt && !e.control && !e.command;
-            if (findTab || (e.keyCode == KeyCode.F && e.control && !e.alt))
+            bool editing = FocusedInput() != null;
+            bool enter = e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter;
+            bool tabKey = e.keyCode == KeyCode.Tab && !e.alt && !e.control && !e.command;
+            bool find = e.keyCode == KeyCode.F && e.control && !e.alt;
+            if (editing && (enter || tabKey || find) && !string.IsNullOrEmpty(readComposition()))
+            {
+                // Leave Return to the IME. Prevent focus traversal or SelectAll
+                // from replacing the composition in either field.
+                if (!enter) e.Use();
+                return;
+            }
+            // The deck editor lets IMGUI move between both fields, including Shift+Tab.
+            if (find || (tabKey && modal == Window.None && !isEditor && !editing))
             {
                 if (modal == Window.None) focusSearch = true;
                 e.Use();
                 return;
             }
-            string field = GUI.GetNameOfFocusedControl();
-            if (focusSearch || field == SearchField || field == NameField)
+            if (focusSearch || editing)
             {
-                if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter)
+                if (enter)
                 {
                     focusSearch = false;
+                    focusedInput = null;
                     GUI.FocusControl(null);
                     e.Use();
                 }
@@ -1088,6 +1109,23 @@ namespace MemeDuel
             searchInputStarted || focusSearch || focused || isEditor ||
             e.type == EventType.MouseDown && e.button == 0 && field.Contains(e.mousePosition);
 
+        // IMGUI checks the current font before inserting a character. The old
+        // value can be empty or selected for replacement in a different script.
+        static int InputScript(string value, bool focused, Event e)
+        {
+            if (focused && e.type == EventType.KeyDown)
+            {
+                char c = e.character;
+                if (c >= '\u0300' && c <= '\u036f') return 0; // Vietnamese combining marks
+                if (c >= '\u3000')
+                {
+                    int script = DuelLanguage.Script(c.ToString());
+                    if (script != 0) return script;
+                }
+            }
+            return DuelLanguage.Script(value);
+        }
+
         string InputField(Rect r, string value, string control, string hint, int limit)
         {
             bool focused = !G.Block && GUI.GetNameOfFocusedControl() == control;
@@ -1120,7 +1158,7 @@ namespace MemeDuel
             else
             {
                 if (search) searchInputStarted = true;
-                int script = DuelLanguage.Script(value);
+                int script = InputScript(value, focused, Event.current);
                 var searchStyle = inputStyles[script];
                 if (searchStyle == null)
                 {
@@ -1130,7 +1168,7 @@ namespace MemeDuel
                 GUI.SetNextControlName(control);
                 if (search) gridProbe?.Invoke("search");
                 string input = GUI.TextField(field, value, limit, searchStyle);
-                if (search) gridProbe?.Invoke("input");
+                gridProbe?.Invoke(search ? "input" : "name");
                 if (input != value) value = Clean(input, limit);
                 if (search && focusSearch)
                 {
