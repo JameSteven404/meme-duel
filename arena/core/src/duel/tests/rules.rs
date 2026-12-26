@@ -750,3 +750,26 @@ fn info_1_info_4_graves_are_open_and_a_shown_hand_is_hidden_again() {
     assert_eq!(mine.sides[1].grave, theirs.sides[1].grave);
     assert_eq!(mine.sides[0].lp, theirs.sides[0].lp);
 }
+/// DB 209: lá Sân cũ xuống Mộ trước khi lá mới kích hoạt, và đó không phải là bị phá.
+#[test]
+fn st_8_a_new_field_spell_sends_the_old_one_away_without_destroying_it() {
+    for set in [false, true] {
+        let mut s = table();
+        s.open(0, "RFELL");
+        let (old, new) = (s.open(0, "FIELD"), s.hand(0, "FIELD"));
+        let theirs = s.open(1, "FIELD");
+        s.set(1, "TD1");
+        let mut d = s.duel();
+        d.go(if set { Set } else { Activate }, new);
+        assert_eq!((d.zone(old), d.zone(new)), (Zone::Grave, Zone::Ground));
+        d.calm();
+        assert_eq!((d.zone(new), d.zone(theirs)), (Zone::Ground, Zone::Ground));
+        assert_eq!(d.lp(0), 8000);
+    }
+}
+/// DB 22612: "công gốc" là công gốc đang có, không phải số in trên lá.
+#[test]
+fn atk_9_doubling_the_original_reads_the_original_in_force() {
+    assert_eq!(after(&["RBASE", "XTWICE"]).0, 2000);
+    assert_eq!(after(&["RBASE", "DOUBLE"]).0, 2000);
+}

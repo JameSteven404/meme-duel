@@ -473,6 +473,17 @@ impl State {
         });
         n.max(1)
     }
+    /// Công gốc đang có: lần đổi mới nhất, không có thì số in trên lá (DB 22612).
+    fn original(&self, u: Uid) -> i32 {
+        let mut last = None;
+        self.gifts(u, |_, g| {
+            if let Give::OriginalAtk(x) = g.give {
+                last = last.max(Some((g.stamp, *x)));
+            }
+            None::<()>
+        });
+        last.map_or(self.row(u).atk, |l| l.1)
+    }
     pub(super) fn hidden_stats(&self, u: Uid) -> Stats {
         let row = self.row(u);
         let (mut atk, mut def, mut swap) = (vec![], vec![], false);
@@ -489,7 +500,9 @@ impl State {
                 Give::AtkIs(x) => atk.push(layer(Change::Is(n(x)))),
                 Give::DefIs(x) => def.push(layer(Change::Is(n(x)))),
                 Give::OriginalAtk(x) => atk.push(layer(Change::Original(*x))),
-                Give::OriginalTimes(k) => atk.push(layer(Change::Is(row.atk * i32::from(*k)))),
+                Give::OriginalTimes(k) => {
+                    atk.push(layer(Change::Is(s.original(u) * i32::from(*k))))
+                }
                 Give::AtkHalved => atk.push(layer(Change::Half)),
                 Give::Swapped => swap = !swap,
                 _ => {}
@@ -610,7 +623,7 @@ impl State {
             Give::AtkIs(x) => Give::AtkIs(n(x)),
             Give::DefIs(x) => Give::DefIs(n(x)),
             // Hiệu ứng đã giải đóng băng số hiện tại thành một con số (ATK-4).
-            Give::OriginalTimes(k) => Give::AtkIs(Num::N(self.row(to).atk * i32::from(*k))),
+            Give::OriginalTimes(k) => Give::AtkIs(Num::N(self.original(to) * i32::from(*k))),
             Give::AtkHalved => Give::AtkIs(Num::N(half(now.atk.max(0)))),
             other => other.clone(),
         }
