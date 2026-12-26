@@ -328,3 +328,49 @@ fn attack_words() {
     d.hit(a, None).use_(x).calm();
     assert_eq!((d.lp(1), d.live.stage), (8000, Stage::Main2));
 }
+
+/// DMG-13, DB 9205. Một đòn kết thúc sớm vẫn qua DmgEnd để dọn bàn,
+/// nhưng không kích hoạt "lá này đã giao tranh". Có tính và không mất
+/// LP vẫn là giao tranh.
+#[test]
+fn fought_requires_a_calculation_even_if_no_life_is_lost() {
+    let mut rows = book().rows.clone();
+    let on = &mut rows[book().print("XAFTER") as usize].fx[0].on;
+    let Some(On::Fight(at, _)) = on else {
+        unreachable!()
+    };
+    *at = FightAt::End;
+    let rules = Box::leak(Box::new(Rules::new(rows)));
+    for stop in [Some(Stage::DmgStart), Some(Stage::DmgBefore), None] {
+        let mut s = spare();
+        s.r = rules;
+        let (a, v) = (s.unit(0, "V3"), s.wall(1, "XAFTER", true));
+        let trap = s.set(1, "SNIPE");
+        let mut d = s.duel();
+        d.hit(a, Some(v));
+        if let Some(at) = stop {
+            wait(&mut d, at);
+            d.use_(trap).take(a);
+        }
+        d.calm();
+        assert!(d.idle() && d.live.fight.is_none());
+        assert_eq!((d.lp(0), d.lp(1)), (8000, 8000));
+        assert_eq!(
+            d.zone(a),
+            if stop.is_none() {
+                Zone::Monster
+            } else {
+                Zone::Grave
+            }
+        );
+        assert_eq!(d.held(1), usize::from(stop.is_none()), "{stop:?}");
+    }
+
+    // Quái thua trận rời sân khi dọn bàn. Quái còn lại vẫn đã giao tranh.
+    let mut s = spare();
+    s.r = rules;
+    let (a, v) = (s.unit(0, "XAFTER"), s.unit(1, "V3"));
+    let mut d = s.duel();
+    d.hit(a, Some(v)).calm();
+    assert_eq!((d.held(0), d.zone(v), d.lp(1)), (1, Zone::Grave, 7500));
+}
