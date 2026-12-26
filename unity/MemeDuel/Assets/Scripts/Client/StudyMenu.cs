@@ -45,14 +45,18 @@ namespace MemeDuel
                 Mid(R(b.x+10,b.y+8,61,65),(i+1).ToString("00"),35,chosen?tone:Mute,Face.Number);
                 Text(R(b.x+80,b.y+7,395,34),topic.title,22,ink,Face.Bold,TextAnchor.MiddleLeft,false,15);
                 bool done=StudyDone(topic);
-                var tag=topic.key==profile.lastLesson&&profile.nextExercise>0?"Đang học • Bước "+profile.nextExercise:
+                int step=StepFor(profile,topic);
+                var tag=step>0?"Đang học • Bước "+step:
                     done?"Đã hoàn thành":topic.turns.Length+" bước thực hành";
                 Text(R(b.x+81,b.y+42,388,30),tag,17,done?Mint:Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
-                if(chosen)Box(R(b.x+480,b.y+31,8,20),tone,4);
+                if(done&&step==0){
+                    Line(b.x+464,b.y+41,b.x+470,b.y+47,Mint,3);
+                    Line(b.x+470,b.y+47,b.x+482,b.y+33,Mint,3);
+                }else if(chosen)Chevron(new Vector2(b.x+480,b.center.y),1,tone,7);
                 if(Hit(b,"Bài "+(i+1))){ChooseLesson(i);return;}
             }
             if(Button(R(48,784,144,64),"Về sảnh",null,true,18)){Home();return;}
-            if(Button(R(208,784,352,64),"Đấu tự do",null,true,19)){GoSetup();return;}
+            if(Button(R(208,784,352,64),"Đấu tự do",null,true,19)){GoSetup(OpenVerified);return;}
             Border(R(584,136,968,712),Panel,Thin,17);
             Box(R(616,184,5,72),tone,2);
             Text(R(640,176,576,32),"BÀI "+(studyPick+1).ToString("00")+"    /    "+Levels[l.level].ToUpperInvariant(),18,tone,Face.Bold);
@@ -71,7 +75,12 @@ namespace MemeDuel
             Para(R(640,296,560,200),l.intro,24,Ivory,Face.Plain,18);
             Text(R(640,520,568,40),"THAO TÁC",18,tone,Face.Bold);
             Para(R(640,560,560,112),"Bài học chơi ngay trên bàn đấu. Lá cần dùng sáng vàng: bấm lá rồi bấm lệnh hiện ra. Đi sai thì được đi lại.",21,Pale,Face.Plain,17);
-            Box(R(640,688,856,1),Thin);
+            float segment=864f/l.turns.Length;
+            for(int i=0;i<l.turns.Length;i++){
+                bool past=StudyDone(l)&&!resume||resume&&i<ResumeStep;
+                bool current=resume?i==ResumeStep:!StudyDone(l)&&i==0;
+                Box(R(640+i*segment,682,segment-8,6),past?tone:current?Sun:Thin,3);
+            }
             if(Button(R(640,712,856,64),resume?"HỌC TIẾP • BƯỚC "+(ResumeStep+1):StudyDone(l)?"Tập lại bài này":"VÀO BÀI HỌC",Sun,true,22,true)){
                 StartStudy(Math.Max(0,ResumeStep));return;
             }

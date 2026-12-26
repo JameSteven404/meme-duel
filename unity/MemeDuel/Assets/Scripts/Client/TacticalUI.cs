@@ -56,8 +56,12 @@ namespace MemeDuel
         static readonly Rect ReplaySide=R(16,88,228,308);
         bool ReplayWon=>ReplayDone&&Board.Over;
         bool ReplayNote=>FromAlbum||ReplayWon;
-        string ReplayName=>(runAt>=0?runAt+1+" / "+clipTitles.Length+"  •  ":"")+DuelLanguage.Display(
-            FromAlbum?db.Name(exampleId):archivePick<reel.clips.Length?reel.clips[archivePick].label:probeName??"Ván gần nhất");
+        // Keep the turn strip clear of the deck and the clock. The adjacent
+        // example panel has room for the translated name on several lines.
+        bool LongExampleName=>FromAlbum&&Width(DuelLanguage.Display(db.Name(exampleId)),11,Face.Plain)>TurnStripArea.width-59;
+        string ReplayName=>LongExampleName?db.cards[exampleId].original.code:
+            (runAt>=0?runAt+1+" / "+clipTitles.Length+"  •  ":"")+DuelLanguage.Display(
+                FromAlbum?db.Name(exampleId):archivePick<reel.clips.Length?reel.clips[archivePick].label:probeName??"Ván gần nhất");
         bool ReplayKey(Rect r,string key,Color tone,bool words=false)
         {
             Place(r,key);

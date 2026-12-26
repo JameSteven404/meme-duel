@@ -54,57 +54,7 @@ namespace MemeDuel
             if (labelOffset == label.glyphs.Length) { labelBatch++; labelOffset = 0; }
         }
 
-        void Landing()
-        {
-            PrepareLabels();
-            bool lantern=Printed&&profile.skin==1;
-            Picture(R(0,0,1600,900),Tile(lantern?"menu":"global-menu"));
-            if(lantern)Box(R(0,0,626,900),C(0x07132b,.56f));
-            const float x=Edge,w=496,half=(w-8)/2;
-            Picture(R(x-8,32,64,64),Tile("duo"));
-            Text(R(x+64,40,400,48),"MÙA 01    /    ĐẤU TRƯỜNG MEME",16,Ivory,Face.Bold);
-            float dy=profile.reduced?0:Mathf.Sin(uiTime*1.31f)*3;
-            var prev=GUI.matrix;
-            G.Rotate(-5,new Vector2(x+230,214));
-            Picture(R(x+8,90+dy,444,248),Tile("meme-duel-stack"));
-            GUI.matrix=prev;
-            bool beginner=string.IsNullOrEmpty(profile.lastLesson)&&(profile.lessonsDone?.Length??0)==0&&!storyPending&&!freePending;
-            Text(R(x,344,w,32),beginner?"Lần đầu chơi? Học ngay trên bàn.":"RA BÀI. BẺ LÁI. BẬT CƯỜI.",22,Mint,Face.Bold,TextAnchor.MiddleLeft,false,16);
-            // One gold way in, three more ways to play, then the rooms. Only a way to play carries an arrow.
-            for(int i=0;i<4;i++){
-                bool main=i==0,lesson=i==(beginner?0:1),story=i==(beginner?1:0);
-                string way=lesson?"HƯỚNG DẪN CHƠI":story?storyPending?"TIẾP TỤC CÂU CHUYỆN":"CHƠI CỐT TRUYỆN":
-                    i==2?freePending?"TIẾP TỤC ĐẤU TỰ DO":"ĐẤU TỰ DO":"ĐẤU VỚI BẠN";
-                if(!Button(main?R(x,392,w,64):R(x,472+56*(i-1),w,48),way,main?Sun:(Color?)null,true,main?24:19,true))continue;
-                if(lesson)OpenAcademy();
-                else if(story){if(storyPending)LoadGame("chapter");else BeginLines(profile.unlocked,0);}
-                else if(i==3)GoRooms();
-                else if(freePending)LoadGame("table");
-                else GoSetup(OpenVerified);
-                return;
-            }
-            string[] rooms={"Kho bài","Linh thú",DuelStage.AllDecor?"Trang trí sân":null,"Xem triệu hồi","Ván đã chơi","Danh sách tập",
-                freePending?"Chọn trận mới":OpenVerified?StockLabel:FullArtLabel,"Tra cứu luật"};
-            for(int i=0,k=-1;i<rooms.Length;i++){
-                if(rooms[i]==null)continue;
-                k++;
-                bool alone=i==rooms.Length-1&&k%2==0;
-                if(!Tab(R(x+(half+8)*(k%2),664+48*(k/2),alone?w:half,40),rooms[i],false))continue;
-                if(i==0)OpenLibrary(false);
-                else if(i==1){wardrobeFromSetup=false;Change(Place.Mascots);}
-                else if(i==2){stage.studioIndex=profile.familiar;TryField();}
-                else if(i==3){clipPage=0;Change(Place.Archive);}
-                else if(i==4){clipPage=RecordingShelf;Change(Place.Archive);RefreshRecordings();}
-                else if(i==5)Change(Place.Chapters);
-                else if(i==6)GoSetup(freePending?OpenVerified:!OpenVerified);
-                else Pop(Overlay.Help);
-                return;
-            }
-            Border(R(1008,24,560,80),C(0x0b1024,.94f),Thin,6);
-            LanguageButton(R(1024,40,256,48));
-            if(Button(R(1296,40,120,48),"Cài đặt",null,true,16))Pop(Overlay.Options);
-            if(Button(R(1432,40,120,48),"Thoát",null,true,16))Pop(Overlay.ConfirmQuit);
-        }
+        // Lobby routes live with the keyboard and dock controls in MenuNavigation.
         void GoSetup(bool fullArt=false)
         {
             curatedMatch=fullArt;
@@ -120,38 +70,93 @@ namespace MemeDuel
             if(Arrow(R(Edge,32,48,48),-1))Back();
             Picture(R(120,36,238,40),Tile("meme-duel"));
             Box(R(376,36,2,40),Thin);
-            Text(R(400,28,832,56),caption,28,Ivory,Face.Bold);
+            Text(R(400,28,page==Place.Setup?208:832,56),caption,28,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,16);
             if(Button(R(1248,32,144,48),"Cách chơi",null,true,16))Pop(Overlay.Help);
             if(Button(R(1408,32,144,48),"Cài đặt",null,true,16))Pop(Overlay.Options);
         }
+        void SetHomePreset(int index)
+        {
+            if(profile.custom!=null)profile.parked=profile.custom;
+            profile.home=index;
+            profile.custom=null;
+        }
+        void ChooseStock(int index)
+        {
+            var old=profile.custom;var kept=profile.parked;
+            int home=profile.home,away=profile.away;
+            bool prefer=profile.preferVerified;
+            if(settingsAway)profile.away=index;
+            else if(index>=0)SetHomePreset(index);
+            else if(kept!=null){profile.custom=kept;profile.parked=null;}
+            else return;
+            profile.preferVerified=false;
+            if(SaveProfile())return;
+            // A failed save should not make a private deck disappear even
+            // temporarily. The usual profile warning stays on the screen.
+            profile.home=home;profile.away=away;profile.preferVerified=prefer;
+            profile.custom=old;profile.parked=kept;
+        }
         void StockPicks(int selected)
         {
+            var mine=settingsAway?null:profile.custom??profile.parked;
+            float step=mine==null?58:52;
+            if(mine!=null){
+                var pin=R(Edge,200,640,48);
+                bool active=profile.custom!=null;
+                Border(pin,active?Band:Hot(pin)?Lit:Panel,active?Mint:Sun,5,2);
+                MenuSymbol(6,Edge+36,224,Sun,active?Band:Card);
+                SummaryText(R(Edge+72,200,342,48),mine.name,18,Ivory,Face.Bold,14,TextAnchor.MiddleLeft,true);
+                Right(R(Edge+420,200,202,48),"Bộ tự chọn",17,active?Mint:Sun,Face.Bold,14);
+                G.Place(pin,"Bộ tự chọn");
+                if(Hit(pin,"Bộ tự chọn")&&!active)ChooseStock(-1);
+            }
             for(int row=0;row<10;row++){
                 int n=deckPage*10+row;
                 if(n>=db.decks.Length)break;
                 var plan=db.plans[n];
-                var here=R(Edge,200+row*58,640,50);
+                var here=R(Edge,(mine==null?200:256)+row*step,640,step-8);
                 bool sel=n==selected&&(settingsAway||profile.custom==null);
                 var col=settingsAway?Rose:Mint;
                 Border(here,sel?Band:Hot(here)?Lit:Panel,sel?col:Thin,4,2);
-                Mid(R(here.x+8,here.y,56,50),(n+1).ToString("00"),24,sel?col:Mute,Face.Number);
-                Text(R(here.x+72,here.y,328,50),db.decks[n].name,18,sel?Ivory:Pale,Face.Bold,TextAnchor.MiddleLeft,false,14);
-                if(!settingsAway&&Learned(n))Mid(R(here.x+400,here.y,80,50),"Đã tập",14,Mint);
-                Right(R(here.x+488,here.y,136,50),plan.theme,16,sel?col:Pale,Face.Bold,12);
-                if(Hit(here,"deck "+n)){
-                    if(settingsAway)profile.away=n;
-                    else{profile.home=n;profile.custom=null;}
-                    selected=n;SaveProfile();
-                }
+                if(sel)Box(R(here.x,here.y+9,5,here.height-18),col,2);
+                Mid(R(here.x+8,here.y,56,here.height),(n+1).ToString("00"),24,sel?col:Mute,Face.Number);
+                Text(R(here.x+72,here.y,328,here.height),db.decks[n].name,18,sel?Ivory:Pale,Face.Bold,TextAnchor.MiddleLeft,false,14);
+                if(!settingsAway&&Learned(n))Mid(R(here.x+400,here.y,80,here.height),"Đã tập",14,Mint);
+                Right(R(here.x+488,here.y,136,here.height),plan.theme,16,sel?col:Pale,Face.Bold,12);
+                if(Hit(here,"deck "+n)){ChooseStock(n);selected=settingsAway?profile.away:profile.home;}
             }
             int pages=(db.decks.Length+9)/10;
             deckPage=G.Page(R(Edge,Foot-48,224,48),deckPage,pages);
             deckPage=Scroll(R(Edge,200,640,572),deckPage,pages);
             if(Button(R(288,Foot-48,400,48),"Chỉnh bộ trong kho bài",null,true,17,true))OpenLibrary(true);
         }
+        // The two decks are unchanged during a hover. Avoid looking up every
+        // card in their lists each time the setup screen is repainted.
+        readonly (Deck deck,int index,int revision,int id)[] menuCovers=new (Deck,int,int,int)[3];
+        int MenuCover(int slot,int index,Deck deck)
+        {
+            var saved=menuCovers[slot];
+            if(saved.deck!=deck||saved.index!=index||saved.revision!=prints.ArtRevision)
+                menuCovers[slot]=(deck,index,prints.ArtRevision,CoverCard(index,deck));
+            return menuCovers[slot].id;
+        }
+        void MatchSide(bool rival,int index,Deck deck)
+        {
+            var r=R(rival?1184:720,568,368,88);
+            var tone=rival?Rose:Mint;
+            bool selected=rival==settingsAway;
+            Border(r,selected?Lit:Hot(r)?Band:Panel,selected?tone:Thin,6,2);
+            prints.Artwork(R(r.x+10,578,68,68),MenuCover(rival?1:0,index,deck));
+            Text(R(r.x+94,575,248,30),rival?"Máy":"Bạn",16,tone,Face.Bold);
+            SummaryText(R(r.x+94,603,258,46),DuelLanguage.DeckName(deck.name),21,Ivory,Face.Bold,14,TextAnchor.MiddleLeft,true);
+            string key=rival?"Đổi bộ của máy":"Đổi bộ của bạn";
+            G.Place(r,key);
+            if(Hit(r,key)){settingsAway=rival;deckPage=(rival?profile.away:profile.home)/10;}
+        }
         void SetupPanel()
         {
             Header("ĐẤU TỰ DO");
+            if(page!=Place.Setup)return;
             if(Tab(R(624,32,176,48),StockLabel,!curatedMatch))curatedMatch=false;
             if(Tab(R(808,32,208,48),FullArtLabel,curatedMatch))curatedMatch=true;
             Right(R(1032,32,200,48),curatedMatch?"Meme đã đối chiếu":"Đã tập "+(profile.learned?.Length??0)+" / "+db.decks.Length+" bộ",16,Mint,Face.Bold,13);
@@ -159,13 +164,14 @@ namespace MemeDuel
             if(Tab(R(Edge+324,136,316,48),"Bộ của máy",settingsAway)){settingsAway=true;deckPage=profile.away/10;}
             if(curatedMatch)FullArtPicks();
             else StockPicks(settingsAway?profile.away:profile.home);
+            if(page!=Place.Setup)return;
             int home=curatedMatch?db.decks.Length+pickHome:profile.home;
             int away=curatedMatch?db.decks.Length+pickAway:profile.away;
             int selected=settingsAway?away:home;
             var own=curatedMatch?db.PlayDeck(home):profile.custom??db.PlayDeck(home);
             var d=settingsAway?db.PlayDeck(away):own;
             var selectedPlan=db.PlayPlan(selected);
-            var example=CoverCard(selected,d);
+            var example=MenuCover(settingsAway?1:0,selected,d);
             const float left=720,right=1552;
             Border(R(left,136,right-left,416),Panel,Thin,6,2);
             var face=R(left+24,160,229,368);
@@ -175,19 +181,21 @@ namespace MemeDuel
             var accent=settingsAway?Rose:Mint;
             Text(R(x,160,256,24),settingsAway?"ĐỐI THỦ":"BỘ ĐANG CHỌN",16,accent,Face.Bold);
             ReviewCount(d,R(x+264,160,w-264,24),true);
-            Text(R(x,192,w,56),DuelLanguage.DeckName(d.name),36,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,16,true);
+            SummaryText(R(x,188,w,64),DuelLanguage.DeckName(d.name),36,Ivory,Face.Bold,16,TextAnchor.MiddleLeft,true);
             Text(R(x,256,w-176,48),d.main.Length+" lá chính    /    "+d.extra.Length+" lá phụ",18,Pale,Face.Bold);
             if(Button(R(x+w-160,256,160,48),"Xem từng lá",null,true,16))OpenRoster(d);
             Box(R(x,320,w,2),Thin);
             bool custom=!settingsAway&&!curatedMatch&&profile.custom!=null;
             Para(R(x,344,w,88),custom?"Bộ tự chọn. Nhấn vào ảnh để xem hiệu ứng của lá đại diện.":selectedPlan.plan,20,Ivory,Face.Bold,15);
             Para(R(x,440,w,88),custom?"Mở kho bài để tiếp tục đổi lá.":selectedPlan.backup,17,Pale,Face.Plain,14);
-            Text(R(left,568,right-left,48),DuelLanguage.DeckName(own.name)+"    /    "+DuelLanguage.DeckName(db.PlayDeck(away).name),28,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,15,true);
+            MatchSide(false,home,own);
+            MatchSide(true,away,db.PlayDeck(away));
+            Mid(R(1096,568,80,88),"VS",34,Sun,Face.Smash);
             const float third=224;
-            Text(R(left,664,136,48),"Máy",18,Pale,Face.Bold);
-            if(Tab(R(864,664,third,48),"Tập sự",profile.difficulty==3))profile.difficulty=3;
-            if(Tab(R(864+third+8,664,third,48),"Chiến thuật",profile.difficulty==1))profile.difficulty=1;
-            if(Tab(R(864+2*(third+8),664,third,48),"Cao thủ",profile.difficulty==2))profile.difficulty=2;
+            Text(R(left,688,136,48),"Máy",18,Pale,Face.Bold);
+            if(Tab(R(864,688,third,48),"Tập sự",profile.difficulty==3))profile.difficulty=3;
+            if(Tab(R(864+third+8,688,third,48),"Chiến thuật",profile.difficulty==1))profile.difficulty=1;
+            if(Tab(R(864+2*(third+8),688,third,48),"Cao thủ",profile.difficulty==2))profile.difficulty=2;
             if(Button(R(left,Foot-64,240,64),"Linh thú  /  "+Names[profile.familiar],null,true,16)){
                 wardrobeFromSetup=true;Change(Place.Mascots);
             }
@@ -213,13 +221,26 @@ namespace MemeDuel
             // full print waits until the actual replay or a private override.
             var box=R(x+16,y+16,136,136);
             Box(box,Alpha(tint,.52f),3);
-            prints.Artwork(Inset(box,2),db.Id(code));
+            int id=db.Id(code);
+            if(!prints.Pending(id)){prints.Artwork(Inset(box,2),id);return;}
+            // A missing card illustration is never substituted with another
+            // card. Give the replay its own graphic and keep its exact code.
+            Color fill=Color.Lerp(Panel,tint,.09f);
+            Box(Inset(box,2),fill,3);
+            for(int i=0;i<4;i++){
+                float left=box.x+10+i*10;
+                Line(left,box.y+20,left+6,box.y+10,tint,3);
+                Line(box.xMax-10-i*10,box.yMax-20,box.xMax-16-i*10,box.yMax-10,tint,3);
+            }
+            MenuSymbol(code=="AH-14"?10:code=="JJ-E5"?6:3,box.center.x,box.y+46,tint,fill);
+            Text(R(box.x+4,box.y+74,128,38),code,23,Ivory,Face.Bold,TextAnchor.MiddleCenter,false,15,true);
         }
 
         void Archive()
         {
-            Header("SÂN KHẤU TRIỆU HỒI");
-            if(Button(R(976,32,256,48),stage.Selection==null?"Clip X1 của bạn":"Căn lại clip X1",null,true,17,true)){OpenClipRoom();return;}
+            Header(clipPage==RecordingShelf?"Ván đã chơi":"SÂN KHẤU TRIỆU HỒI");
+            if(page!=Place.Archive)return;
+            if(clipPage!=RecordingShelf&&Button(R(976,32,256,48),stage.Selection==null?"Clip X1 của bạn":"Căn lại clip X1",null,true,17,true)){OpenClipRoom();return;}
             if(Tab(R(48,136,240,48),"Triệu hồi",clipPage==0))clipPage=0;
             if(Tab(R(296,136,304,48),"Giao tranh và đáp trả",clipPage==1))clipPage=1;
             if(Tab(R(608,136,240,48),"Ván đã chơi",clipPage==RecordingShelf)){clipPage=RecordingShelf;RefreshRecordings();}

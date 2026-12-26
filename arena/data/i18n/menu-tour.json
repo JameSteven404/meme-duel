@@ -1,0 +1,19 @@
+{
+  "locales": ["vi","en","ja","ko","zh-Hans","zh-Hant","es-419","pt-BR","fr","de","it"],
+  "messages": {
+    "journey": ["Hành trình của bạn","Your journey","プレイ記録","나의 여정","你的进度","你的進度","Tu progreso","Sua jornada","Votre parcours","Dein Fortschritt","I tuoi progressi"],
+    "season": ["MÙA 01","SEASON 01","シーズン01","시즌 01","赛季 01","賽季 01","TEMP. 01","TEMP. 01","SAISON 01","SAISON 01","STAG. 01"],
+    "custom": ["Bộ tự chọn","Custom deck","自作デッキ","내 덱","自选卡组","自選牌組","Mazo propio","Deck pessoal","Deck perso","Eigenes Deck","Mazzo personale"],
+    "playing": ["Đang đấu","In play","対戦中","진행 중","对战中","對戰中","En juego","Em jogo","En cours","Läuft","In corso"],
+    "episode": ["Tập {0}","Episode {0}","第{0}話","제{0}화","第{0}集","第{0}集","Episodio {0}","Episódio {0}","Épisode {0}","Folge {0}","Episodio {0}"],
+    "resume": ["TIẾP TỤC TẬP {0}","RESUME EPISODE {0}","第{0}話を再開","제{0}화 이어하기","继续第{0}集","繼續第{0}集","CONTINUAR EPISODIO {0}","RETOMAR EPISÓDIO {0}","REPRENDRE L’ÉPISODE {0}","FOLGE {0} FORTSETZEN","RIPRENDI EPISODIO {0}"],
+    "vs": ["VS","VS","VS","VS","VS","VS","VS","VS","VS","VS","VS"],
+    "roomPreset": ["Phòng chỉ dùng bộ có sẵn","Preset decks only in this room","ルームは用意されたデッキのみ","방에서는 기본 덱만 사용","房间仅可使用预组卡组","房間僅可使用預組牌組","Solo mazos predefinidos en la sala","Apenas decks prontos na sala","Decks prédéfinis uniquement","Nur vorgefertigte Decks im Raum","Solo mazzi predefiniti nella stanza"],
+    "deckChanged": ["Bộ bài đã đổi ở cửa sổ khác. Hãy lưu bản sao rồi mở lại game.","Your deck changed in another window. Save a copy and reopen the game.","別のウィンドウでデッキが変わりました。コピーを保存し、ゲームを開き直してください。","다른 창에서 덱이 바뀌었습니다. 사본을 저장한 후 게임을 다시 여세요.","其他窗口已更改卡组。请保存副本并重启游戏。","其他視窗已變更牌組。請儲存副本並重新啟動遊戲。","El mazo cambió en otra ventana. Guarda una copia y vuelve a abrir el juego.","O deck mudou em outra janela. Salve uma cópia e reabra o jogo.","Deck modifié dans une autre fenêtre. Enregistrez une copie puis relancez le jeu.","Deck in anderem Fenster geändert. Speichere eine Kopie und starte das Spiel neu.","Mazzo modificato in un’altra finestra. Salva una copia e riapri il gioco."],
+    "savedDeck": ["Bộ trong ván đã lưu","Saved duel deck","保存した対戦のデッキ","저장된 대전 덱","已保存对战的卡组","已儲存對戰的牌組","Mazo de la partida guardada","Deck da partida salva","Deck de la partie sauvegardée","Deck im gespeicherten Duell","Mazzo della partita salvata"]
+  },
+  "parameters": {
+    "episode": ["num"],
+    "resume": ["num"]
+  }
+}

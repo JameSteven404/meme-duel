@@ -63,10 +63,26 @@ namespace MemeDuel
             int total=recorded.Count;
             int pages=Math.Max(1,(total+PerPage-1)/PerPage);
             if(total==0){
-                Border(R(48,200,1504,552),Panel,Thin,16);
-                Picture(R(731,320,138,138),Tile("mark"));
-                Mid(R(183,496,1234,64),"Chưa có ván nào trong tủ",37,Ivory,Face.Smash);
-                Mid(R(147,560,1306,48),"Chơi xong một ván để xem lại từng nước đi ở đây.",20,Pale);
+                Border(R(48,200,1504,560),Panel,Thin,16);
+                // Keep a first visit useful even if there isn't a single replay.
+                // The three covers are from the same public set as free duel.
+                for(int i=-1;i<=1;i++){
+                    int n=i==0?0:i<0?1:2;
+                    if(n>=db.curated.Length)continue;
+                    float edge=i==0?160:116;
+                    var tile=R(800+154*i-edge/2,360-edge/2,edge,edge);
+                    var prev=GUI.matrix;
+                    G.Rotate(i*10,tile.center);
+                    Border(Inset(tile,-7),Night,i==0?Sun:Thin,8,3);
+                    prints.Artwork(tile,db.Id(db.curated[n].face));
+                    GUI.matrix=prev;
+                }
+                Mid(R(168,476,1264,64),"Chưa có ván nào trong tủ",36,Ivory,Face.Smash,24);
+                Mid(R(144,544,1312,44),"Chơi xong một ván để xem lại từng nước đi ở đây.",21,Pale,Face.Plain,16);
+                if(Button(R(344,632,432,64),"Xem triệu hồi",null,true,19,true)){clipPage=0;return;}
+                if(Button(R(792,632,464,64),freePending?"TIẾP TỤC ĐẤU TỰ DO":"Đấu tự do",Sun,true,21,true)){
+                    OpenRoute(Route.Free);return;
+                }
             }else{
                 for(int i=0;i<PerPage;i++){
                     int n=recordPage*PerPage+i;
@@ -81,8 +97,8 @@ namespace MemeDuel
                     string when=new DateTime(m.closedUtc,DateTimeKind.Utc).ToLocalTime().ToString("dd/MM   HH:mm");
                     Text(R(206,y+5,198,34),when,17,Ivory,Face.Bold);
                     Text(R(206,y+37,196,33),m.episode>=0?"Câu chuyện  /  "+(m.episode+1):string.IsNullOrEmpty(m.practice)?"Đấu tự do":"Tập mở màn",15,Pale);
-                    Text(R(422,y+6,660,34),DuelLanguage.DeckName(m.home)+"   /   "+DuelLanguage.DeckName(m.away),20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
-                    Text(R(422,y+39,660,29),m.result,15,Pale,Face.Plain,TextAnchor.MiddleLeft,false,12);
+                    SummaryText(R(422,y+6,660,34),DuelLanguage.DeckName(m.home)+"   /   "+DuelLanguage.DeckName(m.away),20,Ivory,Face.Bold,13,TextAnchor.MiddleLeft,true);
+                    SummaryText(R(422,y+39,660,29),m.result,15,Pale,Face.Plain,12);
                     Right(R(1090,y+7,176,33),m.turns+" lượt",18,Ivory);
                     Right(R(1090,y+37,176,32),m.tape.Length+" nước",15,Pale);
                     Mid(R(1313,y+13,153,52),"Phát lại",19,tint);
@@ -93,12 +109,15 @@ namespace MemeDuel
                     }
                 }
             }
-            recordPage=G.Page(R(48,Foot-56,256,48),recordPage,pages);
-            recordPage=G.Scroll(R(48,200,1504,520),recordPage,pages);
+            if(pages>1){
+                recordPage=G.Page(R(48,Foot-56,256,48),recordPage,pages);
+                recordPage=G.Scroll(R(48,200,1504,520),recordPage,pages);
+            }
             string note="Giữ "+RecordLimit+" ván gần nhất trên máy. Tủ đầy sẽ thay ván cũ nhất.";
             if(invalidRecords>0)note+=" Có "+invalidRecords+" tệp chưa đọc được.";
-            Text(R(336,Foot-72,784,80),note,17,Pale,Face.Plain,TextAnchor.MiddleLeft,true,14);
-            if(Button(R(1152,Foot-64,400,64),"Đấu tự do",total==0?Sun:(Color?)null,true,21,true))GoSetup(OpenVerified);
+            float start=pages>1?336:Edge;
+            Text(R(start,Foot-72,(total==0?1552:1120)-start,80),note,17,Pale,Face.Plain,total==0?TextAnchor.MiddleCenter:TextAnchor.MiddleLeft,true,14);
+            if(total>0&&Button(R(1152,Foot-64,400,64),"Đấu tự do",null,true,21,true))GoSetup(OpenVerified);
         }
     }
 }

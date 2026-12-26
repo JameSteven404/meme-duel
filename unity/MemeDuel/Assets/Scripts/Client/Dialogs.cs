@@ -36,21 +36,24 @@ namespace MemeDuel
         {
             libraryRoom.CurrentReaderScale=profile.readerScale;
             libraryRoom.Draw(()=>Change(returnPlace),deck=>{
-                int previous=profile.home;var custom=profile.custom;
+                int previous=profile.home;var custom=profile.custom;var parked=profile.parked;
                 int pos=db.PlayIndex(deck.id);
                 bool reviewed=db.IsCurated(pos),prefer=profile.preferVerified;
                 string previousVerified=profile.verifiedHome;
+                bool stored=false;
+                if(pos<0&&!libraryRoom.KeepPrevious(custom??parked,deck,out stored))return;
                 if(reviewed)profile.verifiedHome=deck.id;
-                else if(pos>=0){profile.home=pos;profile.custom=null;}
-                else profile.custom=deck.Copy();
+                else if(pos>=0)SetHomePreset(pos);
+                else{profile.custom=deck.Copy();profile.parked=null;}
                 if(returnPlace!=Place.Chapters)profile.preferVerified=reviewed;
                 if(!SaveProfile()){
-                    profile.home=previous;profile.custom=custom;
+                    profile.home=previous;profile.custom=custom;profile.parked=parked;
                     profile.verifiedHome=previousVerified;profile.preferVerified=prefer;
                     return;
                 }
                 if(reviewed)pickHome=pos-db.decks.Length;
-                Tell(DuelLanguage.Keep("Đã chọn bộ "+DuelLanguage.DeckName(deck.name)+"."));
+                if(stored)Tell("Đã lưu vào tủ bài");
+                else Tell(DuelLanguage.Keep("Đã chọn bộ "+DuelLanguage.DeckName(deck.name)+"."));
                 if(returnPlace==Place.Chapters)Change(returnPlace);else GoSetup(reviewed);
             },OpenFraming);
         }
@@ -88,8 +91,11 @@ namespace MemeDuel
                     Confirm("Tập lại từ đầu?",page!=Place.Arena&&olderTraining
                         ?"Bài tập mới sẽ thay ván cũ của bộ này. Ván tự do và cốt truyện vẫn được giữ."
                         :"Ván tập của bộ này sẽ bắt đầu lại ở nước đầu tiên. Ván đấu tự do và cốt truyện vẫn được giữ.","Tập lại",()=>{if(page==Place.Arena)RestartMatch(false);else StartPractice(trainingPick);});break;
+                case Overlay.Journey: JourneyPanel();break;
+                case Overlay.ConfirmChapter: ReplacementPanel(true);break;
                 case Overlay.ConfirmNew:
-                    Confirm("Bắt đầu ván mới?","Bạn còn một ván đang chơi trong chế độ này. Ván mới sẽ thay bản lưu đó.","Chơi ván mới",()=>{if(page==Place.Arena)RestartMatch(false);else if(episode<0)OpenToss(()=>StartGame(-1,true));else StartGame(episode,true,queuedAnswer);});break;
+                    if(page==Place.Setup&&episode<0){ReplacementPanel(false);break;}
+                    Confirm("Bắt đầu ván mới?","Bạn còn một ván đang chơi trong chế độ này. Ván mới sẽ thay bản lưu đó.","Chơi ván mới",()=>{if(page==Place.Arena)RestartMatch(false);else if(episode<0)OpenFreeToss(menuFree);else StartGame(episode,true,queuedAnswer);});break;
                 case Overlay.Abandon:
                     Confirm("Rời khi chưa lưu?", "Nước vừa đi hoặc phần thưởng mới có thể mất. Bạn có thể quay lại để thử lưu lần nữa.",
                         "Rời không lưu",()=>{needsSave=false;Home();});break;

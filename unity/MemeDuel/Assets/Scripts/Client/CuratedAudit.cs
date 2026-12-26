@@ -66,6 +66,21 @@ namespace MemeDuel
             yield return Press("DÙNG BỘ NÀY");
             Verify(page==Place.Setup&&!curatedMatch&&ReadProfile().custom?.id==custom.id,"use private deck again");
             custom=profile.custom;
+            var customText=JsonUtility.ToJson(custom);
+            yield return Press("deck 1");
+            var parked=ReadProfile();
+            Verify(parked.custom==null&&parked.home==1&&JsonUtility.ToJson(parked.parked)==customText,"keep an unpublished deck after a preset click");
+            yield return Press("deck 3");
+            yield return Press("Đổi bộ của máy");
+            yield return Press("deck 1");
+            yield return Press("Đổi bộ của bạn");
+            profile=ReadProfile();
+            Verify(profile.home==3&&profile.away==1&&JsonUtility.ToJson(profile.parked)==customText,"changing either side does not overwrite the parked deck");
+            Snap("pinned");
+            yield return Press("Bộ tự chọn");
+            custom=profile.custom;
+            var active=ReadProfile();
+            Verify(active.parked==null&&JsonUtility.ToJson(active.custom)==customText,"one click brings the exact custom deck back");
             yield return Press(FullArtLabel);
             int n=db.decks.Length,seen=0;
             foreach(var row in db.curated){

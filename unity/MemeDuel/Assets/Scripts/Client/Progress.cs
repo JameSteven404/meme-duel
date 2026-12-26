@@ -20,15 +20,17 @@ namespace MemeDuel
             }
             player.music=float.IsFinite(player.music)?Mathf.Clamp01(player.music):.38f;
             player.effects=float.IsFinite(player.effects)?Mathf.Clamp01(player.effects):.68f;
-            var deck=player.custom;
-            // Unity writes null inline class fields as an empty instance. A stock deck
-            // must survive a cold restart without being treated as a corrupt custom one.
-            if(deck!=null){
-                if(string.IsNullOrEmpty(deck.id)&&string.IsNullOrEmpty(deck.name)&&
-                   (deck.main?.Length??0)==0&&(deck.extra?.Length??0)==0)player.custom=null;
-                else try{Engine.Validate(deck);}
-                    catch(Exception e){Journal.Protect("player");player.custom=null;Tell(e.Message);}
+            // JsonUtility materializes an inline null deck as an empty object.
+            // Normalize both halves before the editor or the lobby sees them.
+            Deck Validated(Deck deck)
+            {
+                if(deck==null||string.IsNullOrEmpty(deck.id)&&string.IsNullOrEmpty(deck.name)&&
+                   (deck.main?.Length??0)==0&&(deck.extra?.Length??0)==0)return null;
+                try{Engine.Validate(deck);return deck;}
+                catch(Exception e){Journal.Protect("player");Tell(e.Message);return null;}
             }
+            player.custom=Validated(player.custom);
+            player.parked=Validated(player.parked);
             return player;
         }
         bool profileDirty;
@@ -93,7 +95,13 @@ namespace MemeDuel
         // The profile as this window last loaded or saved it. Another window may
         // have written since, so commit only what changed here.
         Profile committed;
-        static readonly string[] deckChoice={"home","away","custom","preferVerified","verifiedHome","verifiedAway"};
+        // Only these two fields form one slot. A change to the opponent,
+        // the format or a stock index must not write a stale private deck.
+        static readonly string[] deckChoice={"custom","parked"};
+        sealed class DeckConflict:Exception{}
+        static bool SameSlot(Profile a,Profile b)=>
+            JsonUtility.ToJson(a.custom)==JsonUtility.ToJson(b.custom)&&
+            JsonUtility.ToJson(a.parked)==JsonUtility.ToJson(b.parked);
         static readonly string[] lessonPlace={"lastLesson","nextExercise"};
         // skin counts within the kind of field that neon names.
         static readonly string[] fieldChoice={"neon","skin","print"};
@@ -110,6 +118,9 @@ namespace MemeDuel
 
         static Profile MergeProfile(Profile before,Profile mine,Profile disk)
         {
+            // Neither window has permission to discard a different edit made
+            // after it opened the slot. Leave the draft open for Save a copy.
+            if(!SameSlot(before,mine)&&!SameSlot(before,disk)&&!SameSlot(mine,disk))throw new DeckConflict();
             var fields=typeof(Profile).GetFields();
             bool Changed(string name)
             {
@@ -127,6 +138,9 @@ namespace MemeDuel
                         break;
                     case "unlocked":
                         if((int)b!=(int)a)field.SetValue(disk,(int)b<(int)a?b:Math.Max((int)b,(int)c));
+                        break;
+                    case "bookmarks":
+                        disk.bookmarks=MergeSteps((StudyMark[])a,(StudyMark[])b,(StudyMark[])c);
                         break;
                     case "learned":case "lessonsDone":
                         string[] was=(string[])a,now=(string[])b;
@@ -147,6 +161,9 @@ namespace MemeDuel
                 using(Journal.Lock("player"))Journal.Store("player",ProfileForDisk());
                 committed=Copy(profile);
                 profileDirty=false;return true;
+            }catch(DeckConflict){
+                Tell("Bộ bài đã đổi ở cửa sổ khác. Hãy lưu bản sao rồi mở lại game.",7);
+                return false;
             }catch(Exception e){Tell("Không lưu được hồ sơ. "+e.Message);return false;}
         }
 

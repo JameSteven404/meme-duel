@@ -161,11 +161,13 @@ namespace MemeDuel
             Border(R(48,136,680,664),Panel,Thin,18);
             var plan=db.PlayPlan(roomDeck);
             var shown=db.PlayDeck(roomDeck);
-            int id=CoverCard(roomDeck,shown);
+            int id=MenuCover(2,roomDeck,shown);
             var card=R(80,168,144,144*Prints.FaceH/(float)Prints.FaceW);
             prints.DrawFace(card,id,8);
             if(!locked&&Hit(card,"Đọc lá đại diện"))Inspect(id);
-            Text(R(248,168,448,32),"BỘ CỦA BẠN     /     "+plan.theme.ToUpperInvariant(),15,Mint,Face.Bold);
+            if(profile.custom!=null&&!locked)
+                Text(R(248,165,448,38),"Phòng chỉ dùng bộ có sẵn",16,Sun,Face.Bold,TextAnchor.MiddleLeft,true,14);
+            else Text(R(248,168,448,32),"BỘ CỦA BẠN     /     "+plan.theme.ToUpperInvariant(),15,Mint,Face.Bold);
             Text(R(248,200,448,56),shown.name,32,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,18);
             Para(R(248,264,448,80),plan.plan,17,Ivory,Face.Plain,14);
             Text(R(248,344,448,32),DuelFamiliar.Names[profile.familiar]+"     /     "+DuelLanguage.Display(OwnField),16,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);

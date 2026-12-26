@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('smoke','toss','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','long','framing','chain','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','fight','festival','curated','clip','clipaudio','clock','ending','sounds')][string] $Scenario='smoke',
+    [ValidateSet('smoke','toss','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','menus','long','framing','chain','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','fight','festival','curated','clip','clipaudio','clock','ending','sounds')][string] $Scenario='smoke',
     [string] $Label,
     [int] $Width=1600, [int] $Height=900,
     [string] $Player,
@@ -10,7 +10,7 @@ param(
     [switch] $FullArt,
     [switch] $StoneField,
     [switch] $NeonField,
-    [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments','match','album','academy')][string] $Take='demo',
+    [ValidateSet('demo','effects','impact','festival','foils','controls','chain','companions','ornaments','match','album','academy','menus')][string] $Take='demo',
     [ValidateRange(1,6)][int] $Rounds = 1,
     [ValidateSet('','play','late','early','edge','absent')][string] $ExpectFilm='',
     [ValidateSet('24','30','60','30000/1001','24000/1001','25','50','120','variable','variable-b')][string] $ClipRate='30',

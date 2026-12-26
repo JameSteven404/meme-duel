@@ -44,19 +44,20 @@ namespace MemeDuel
             BeginDeal();
             audioBus.Cue("start");
         }
-        void StartGame(int chapter,bool replace=false,int answer=0)
+        void StartGame(int chapter,bool replace=false,int answer=0,string accepted=null)
         {
             queuedAnswer=answer;episode=chapter;
             string file=chapter>=0?"chapter":"table";
             if(!replace&&Journal.Has(file)){
                 try{
                     var old=ReadMatch(file,out var prior);
-                    if(old!=null&&!prior.Over){
+                    if(old!=null&&!prior.Over&&(accepted==null||chapter<0||JsonUtility.ToJson(old)!=accepted)){
+                        if(chapter<0){menuFree=old;freePending=true;}
                         Pop(Overlay.ConfirmNew);return;
                     }
                 }catch(Exception){Tell(OldSave);}
             }
-            if(chapter<0&&!replace){OpenToss(()=>StartGame(-1,true));return;}
+            if(chapter<0&&!replace){OpenFreeToss();return;}
             var ep=chapter<0?null:season.episodes[chapter];
             int home=profile.home,away=ep!=null?db.Preset(ep.away):profile.away;
             uint seed=ep!=null?(uint)ep.seed:(uint)(DateTime.UtcNow.Ticks^(DateTime.UtcNow.Ticks>>32));

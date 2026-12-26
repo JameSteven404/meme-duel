@@ -138,8 +138,12 @@ namespace MemeDuel
             float x=r.x+12,w=r.width-24,y=r.y+12,right=x+80;
             var face=R(x,y,72,72*Prints.FaceH/(float)Prints.FaceW);
             prints.DrawFace(face,exampleId,5);
-            Text(R(right,y,w-80,20),c.original.code,14,Pale,Face.Bold,TextAnchor.MiddleLeft,false,11);
-            Text(R(right,y+20,w-80,40),done?"KẾT QUẢ":"DIỄN BIẾN",14,Mint,Face.Bold,TextAnchor.UpperLeft,true,11);
+            if(LongExampleName){
+                Text(R(right,y,w-80,face.height-45),db.Name(exampleId),15,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,11);
+            }else{
+                Text(R(right,y,w-80,20),c.original.code,14,Pale,Face.Bold,TextAnchor.MiddleLeft,false,11);
+                Text(R(right,y+20,w-80,40),done?"KẾT QUẢ":"DIỄN BIẾN",14,Mint,Face.Bold,TextAnchor.UpperLeft,true,11);
+            }
             if(Button(R(right,face.yMax-40,w-80,40),"Đọc lá",null,true,15)){Inspect(exampleId);return;}
             Text(R(x,face.yMax+8,w,44),exampleLabel,17,Sun,Face.Bold,TextAnchor.MiddleLeft,true,12);
             Text(R(x,face.yMax+54,w,76),ExampleStory(),14,Ivory,Face.Bold,TextAnchor.UpperLeft,true,10,true);

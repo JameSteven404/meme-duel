@@ -267,7 +267,7 @@ namespace MemeDuel
             string take=Option("-duelTake")??"demo";
             profile.shortEffects=profile.reduced=profile.muted=false;profile.coach=true;
             opener=0;profile.home=db.Preset("meo");profile.away=db.Preset("ai-hoi");
-            profile.difficulty=1;profile.familiar=0;profile.neon=take!="demo";profile.skin=0;Apply();
+            profile.difficulty=1;profile.familiar=0;profile.neon=take!="demo"&&take!="menus";profile.skin=0;Apply();
             stage.PrintsOnly=true; // Never include private local files in a demo export.
             // These takes cut straight to a duel. Let both halves finish loading and
             // the cat's initial greeting settle before starting either recording clock.
@@ -282,6 +282,7 @@ namespace MemeDuel
             audioBus.BeginCapture(movieRate);
             recording=true;
             if(take=="match")yield return FullMatchMovie();
+            else if(take=="menus")yield return MenuTour();
             else if(take=="album")yield return AlbumMovie();
             else if(take=="academy")yield return AcademyMovie();
             else if(take=="chain")yield return ChainTest();

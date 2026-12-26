@@ -33,8 +33,7 @@ namespace MemeDuel
         static readonly string[] Levels={"Cơ bản","Phối hợp","Nâng cao"};
 
         bool StudyDone(StudyLesson item)=>Array.IndexOf(profile.lessonsDone,item.key)>=0;
-        int ResumeStep=>profile.lastLesson==CurrentStudy.key&&profile.nextExercise>0
-            &&profile.nextExercise<=CurrentStudy.turns.Length?profile.nextExercise-1:-1;
+        int ResumeStep=>StepFor(profile,CurrentStudy)-1;
         int FirstStudy()
         {
             int cursor=Array.FindIndex(book.lessons,t=>t.key==profile.lastLesson);
@@ -91,8 +90,7 @@ namespace MemeDuel
         }
         void RememberStudy(int pick,int next)
         {
-            profile.lastLesson=book.lessons[pick].key;
-            profile.nextExercise=next;
+            SaveStep(profile,book.lessons[pick].key,next);
             SaveProfile();
         }
         // Runs between two films. True when the lesson is over and nothing more may be answered.
@@ -116,12 +114,19 @@ namespace MemeDuel
         void FinishStudy()
         {
             if(!StudyDone(CurrentStudy))profile.lessonsDone=new List<string>(profile.lessonsDone){CurrentStudy.key}.ToArray();
+            SaveStep(profile,CurrentStudy.key,0);
             int next=FollowingStudy();
-            RememberStudy(next<0?studyPick:next,0);
+            if(next>=0)SaveStep(profile,book.lessons[next].key,StepFor(profile,book.lessons[next]));
+            SaveProfile();
             LeaveStudy(true);
         }
         int FollowingStudy()
         {
+            var marks=profile.bookmarks;
+            for(int i=(marks?.Length??0)-1;i>=0;i--){
+                int j=Array.FindIndex(book.lessons,l=>l.key==marks[i].key);
+                if(j>=0&&j!=studyPick&&StepFor(profile,book.lessons[j])>0)return j;
+            }
             for(int i=1;i<book.lessons.Length;i++){
                 int k=(studyPick+i)%book.lessons.Length;
                 if(!StudyDone(book.lessons[k]))return k;
@@ -131,7 +136,7 @@ namespace MemeDuel
         void NextStudy()
         {
             int next=FollowingStudy();
-            if(next<0){GoSetup();return;}
+            if(next<0){GoSetup(OpenVerified);return;}
             ChooseLesson(next);
             StartStudy(Math.Max(0,ResumeStep));
         }

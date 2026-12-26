@@ -14,11 +14,24 @@ namespace MemeDuel
         string who,line;
         bool deciding;
         float lineAge;
+        string ChapterDeck(int chapter)
+        {
+            if(storyPending&&chapter==SavedChapter&&menuStory!=null){
+                var saved=menuStory.tape?.decks;
+                if(saved!=null&&saved.Length>0&&!string.IsNullOrEmpty(saved[0]?.name))return DuelLanguage.DeckName(saved[0].name);
+                if(!string.IsNullOrEmpty(menuStory.home))return DuelLanguage.DeckName(menuStory.home);
+            }
+            return chapter==0?DuelLanguage.Display("Mèo Meme  •  Hướng dẫn"):
+                DuelLanguage.DeckName(profile.custom?.name??db.decks[profile.home].name);
+        }
         void Chapters()
         {
-            Header("ĐANG CHỜ MỘT NGƯỜI");
+            Header("Danh sách tập");
+            if(page!=Place.Chapters)return;
             var e=season.episodes[chaptersPick];
-            Text(R(48,136,312,48),"MÙA 01     /     8 TẬP",17,Mint,Face.Bold);
+            Text(R(48,136,352,38),"MÙA 01     /     8 TẬP",18,Mint,Face.Bold);
+            for(int i=0;i<season.episodes.Length;i++)
+                Box(R(48+48*i,178,42,6),Won(i)?Mint:i==chaptersPick?Sun:Thin,2);
             if(Button(R(456,136,256,48),"Kỷ vật   "+PrizeCount()+" / 8",null,true,17,true)){
                 OpenSouvenirs(chaptersPick);return;
             }
@@ -30,7 +43,10 @@ namespace MemeDuel
                 Border(rect,active?Band:Hot(rect)?Lit:Panel,active?Mint:Thin,10,active?2:1);
                 Mid(R(64,y,64,74),(i+1).ToString("00"),30,open?active?Mint:Ivory:Steel,Face.Number);
                 Text(R(144,y,432,74),season.episodes[i].title,20,open?Ivory:Mute,Face.Bold,TextAnchor.MiddleLeft,false,15);
-                if(done){
+                if(storyPending&&i==SavedChapter){
+                    Box(R(578,y+16,112,42),Sun,4);
+                    Mid(R(590,y+16,88,42),"Đang đấu",16,Ink,Face.Bold,13);
+                }else if(done){
                     Picture(R(640,y+9,56,56),Award(i));
                     if(profile.badge==i+1)Mid(R(544,y,88,74),"Đang đeo",13,Sun);
                 }
@@ -42,6 +58,9 @@ namespace MemeDuel
                 }
             }
             Border(R(736,136,816,552),Panel,Thin,17);
+            Box(R(736,160,6,104),Mint,2);
+            Box(R(760,288,768,2),Thin);
+            Box(R(756,492,492,180),C(0x172142),6);
             Text(R(768,160,752,40),"TẬP "+(chaptersPick+1).ToString("00")+"    /    "+e.scene.ToUpperInvariant(),17,Mint,Face.Bold);
             Text(R(768,200,752,80),e.title,42,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,23);
             var cardId=db.Id(e.card);
@@ -51,21 +70,30 @@ namespace MemeDuel
             Text(R(832,564,400,40),(Won(chaptersPick)?"Đã có":"Thắng nhận")+"  •  "+e.prize,
                 17,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);
             if(Hit(R(768,560,464,48),"Xem kỷ vật")){OpenSouvenirs(chaptersPick);return;}
-            string own=chaptersPick==0?DuelLanguage.Display("Mèo Meme  •  Hướng dẫn"):DuelLanguage.DeckName(profile.custom?.name??db.decks[profile.home].name);
-            Text(R(768,624,464,40),DuelLanguage.Exact("Bộ của bạn")+"  •  "+own,16,Mint,Face.Bold,TextAnchor.MiddleLeft,false,11,true);
+            bool currentSave=storyPending&&chaptersPick==SavedChapter&&menuStory!=null;
+            string deckCaption=DuelLanguage.Exact(currentSave?"Bộ trong ván đã lưu":"Bộ của bạn");
+            SummaryText(R(768,617,464,56),deckCaption+"  •  "+ChapterDeck(chaptersPick),16,currentSave?Sun:Mint,Face.Bold,14,TextAnchor.MiddleLeft,true);
             var art=R(1284,304,208,335);
             var original=GUI.matrix;
-            G.Rotate(4,art.center);prints.DrawFace(art,cardId,10);
+            G.Rotate(4,art.center);
+            Border(Inset(art,-7),Night,Won(chaptersPick)?Sun:Thin,9,2);
+            prints.DrawFace(art,cardId,10);
             GUI.matrix=original;
             if(Hit(art,"Lá của tập"))Inspect(cardId);
-            if(Button(R(736,704,816,64),"VÀO TẬP "+(chaptersPick+1),Sun,true,23,true))BeginLines(chaptersPick,0);
             if(storyPending){
-                if(Button(R(736,784,400,64),"Tiếp tục trận đã lưu",Mint,true,18))LoadGame("chapter");
-            }else if(Button(R(736,784,400,64),"Chọn bộ bài",null,chaptersPick!=0))OpenLibrary(false);
-            if(Button(R(1152,784,400,64),"Vào thẳng trận",null,true,17,true))StartGame(chaptersPick);
+                if(Button(R(736,704,816,64),"TIẾP TỤC TẬP "+(SavedChapter+1),Sun,true,23,true)){LoadGame("chapter");return;}
+                if(Button(R(736,784,280,64),"VÀO TẬP "+(chaptersPick+1),null,true,18)){ChooseChapter(true);return;}
+                if(Button(R(1032,784,240,64),"Chọn bộ bài",null,chaptersPick!=0,17)){OpenLibrary(false);return;}
+                if(Button(R(1288,784,264,64),"Vào thẳng trận",null,true,17,true))ChooseChapter(false);
+            }else{
+                if(Button(R(736,704,816,64),"VÀO TẬP "+(chaptersPick+1),Sun,true,23,true)){ChooseChapter(true);return;}
+                if(Button(R(736,784,400,64),"Chọn bộ bài",null,chaptersPick!=0)){OpenLibrary(false);return;}
+                if(Button(R(1152,784,400,64),"Vào thẳng trận",null,true,17,true))ChooseChapter(false);
+            }
         }
-        void BeginLines(int chapter,int phase)
+        void BeginLines(int chapter,int phase,string accepted=null)
         {
+            acceptedChapter=accepted;
             episode=chapter;part=phase;
             lineChoice=part==0?0:match?.answer??0;
             dialogue=part==0?Current.intro:part==1?Current.win:new[]{Current.lose};
@@ -117,7 +145,7 @@ namespace MemeDuel
         void EndTalk()
         {
             if(part==2)RestartMatch(false);
-            else if(part==0)StartGame(episode,false,lineChoice);
+            else if(part==0)StartGame(episode,false,lineChoice,acceptedChapter);
             else{chaptersPick=Math.Min(episode+1,7);Change(Place.Chapters);}
         }
         void Talk()

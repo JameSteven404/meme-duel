@@ -17,7 +17,8 @@ namespace MemeDuel
         public int settingsVersion, windowWidth, fpsLimit, graphicsQuality=2, readerScale;
         public bool fullscreen;
         public float master=1f;
-        public Deck custom;
+        // A preset can be selected without losing the last player-built deck.
+        public Deck custom,parked;
         // An absent flag means a profile saved before the reviewed decks existed.
         public bool preferVerified;
         public string language="vi";
@@ -27,6 +28,7 @@ namespace MemeDuel
         public string[] lessonsDone=Array.Empty<string>();
         public string lastLesson;
         public int nextExercise;
+        public StudyMark[] bookmarks=Array.Empty<StudyMark>();
         // False shows the stone field, also for a profile saved before it existed. The number
         // in skin names a stone table or a printed field, whichever is in use. The one in print
         // is the printed field that was used before the stone.
@@ -51,7 +53,7 @@ namespace MemeDuel
         public float[] clock;
     }
     internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field, Toss }
-    internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status }
+    internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status, Journey, ConfirmChapter }
     [DefaultExecutionOrder(-500)]
     internal sealed partial class DuelClient:MonoBehaviour
     {
@@ -201,7 +203,7 @@ namespace MemeDuel
             if(next!=Place.Toss)toss=null;
             page=next;overlay=Overlay.None;returnTo=Overlay.None;transition=0;
             if(next==Place.Home)inShelf=false;
-            if(next==Place.Home||next==Place.Chapters){freePending=Ongoing("table");storyPending=Ongoing("chapter");}
+            if(next==Place.Home||next==Place.Chapters)RefreshMenuSaves();
             GUIReset();
             bool onField=next==Place.Arena||next==Place.Field;
             mateHeld=mateDragged=spinPet=false;
@@ -306,6 +308,7 @@ namespace MemeDuel
                 return;
             }
             if(overlay!=Overlay.None)return;
+            if(page==Place.Home){LobbyKeys();return;}
             if(page==Place.Academy){StudyKeys();return;}
             if(page==Place.Mascots){
                 if(Input.GetKeyDown(KeyCode.RightArrow))CycleMate(1);

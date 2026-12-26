@@ -103,7 +103,9 @@ namespace MemeDuel
                         yield return Press("Danh sách bài");yield return Drawn;
                         Verify(page==Place.Academy&&!studying&&ResumeStep==2,"the list remembers the step");Snap("map");
                         yield return Press("Về sảnh");
-                        profile=ReadProfile();
+                        profile=ReadProfile();yield return Drawn;
+                        Verify(Routes[0]==Route.Lesson&&Learning,"keep the lesson in the primary slot");
+                        Snap("resume-lobby");
                         yield return Press("HƯỚNG DẪN CHƠI");
                         Verify(studying&&studyPick==4&&studyStep==2,"resume at the same step");
                         yield return StudyReady();
@@ -129,7 +131,7 @@ namespace MemeDuel
                 if(i is 0 or 13 or 14){yield return Drawn;Snap("recap-"+(i+1));}
                 yield return Press(i+1<book.lessons.Length?"BÀI TIẾP THEO":"ĐẤU TỰ DO");
             }
-            Verify(page==Place.Setup,"the last lesson leads to a free match");
+            Verify(page==Place.Setup&&curatedMatch==OpenVerified,"the last lesson opens the preferred free duel");
             Home();yield return Drawn;
             yield return Press("HƯỚNG DẪN CHƠI");
             Verify(page==Place.Academy,"a finished course opens the list");
