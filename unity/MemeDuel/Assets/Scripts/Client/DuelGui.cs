@@ -154,6 +154,21 @@ namespace MemeDuel
             Drawn?.Invoke(text,text,r,style);
             GUI.color=Color.white;
         }
+        // A sentence boundary is clearer than half of the following condition
+        // or a dangling card name. Keep the useful part of a long first line.
+        internal static int ExcerptEnd(string text,int limit)
+        {
+            for(int i=limit-1;i>=limit*2/3&&i>0;i--){
+                char ch=text[i];
+                if(ch=='。'||ch=='！'||ch=='？'||
+                    ((ch=='.'||ch=='!'||ch=='?')&&i+1<text.Length&&char.IsWhiteSpace(text[i+1])))
+                    return i+1;
+            }
+            int edge=text.LastIndexOf(' ',limit);
+            if(edge>limit*2/3)limit=edge;
+            if(limit>0&&char.IsHighSurrogate(text[limit-1]))limit--;
+            return limit;
+        }
         // Narrow summaries have an adjacent detail action. Keep complete lines
         // visible and signal an excerpt instead of cutting the first or last row.
         public static void SummaryText(Rect r,string text,int px,Color color,Face face=Face.Plain,
@@ -164,16 +179,17 @@ namespace MemeDuel
             copy.text=text;
             var style=FitText(r,copy,px,face,align,true,minimum);
             if(style.CalcHeight(copy,r.width)>r.height-2){
+                // A fractional GUI scale can round the last glyph onto a
+                // clipped fourth line. Reserve a little space for the mark.
+                float room=Mathf.Max(1,r.width-Mathf.Max(4,5/Mathf.Max(.5f,Scale)));
                 int lo=0,hi=text.Length;
                 while(hi-lo>1){
                     int n=(lo+hi)/2;
-                    copy.text=text.Substring(0,n)+"…";
-                    if(style.CalcHeight(copy,r.width)<=r.height-2)lo=n;else hi=n;
+                    int cut=char.IsHighSurrogate(text[n-1])?n-1:n;
+                    copy.text=text.Substring(0,cut)+"…";
+                    if(style.CalcHeight(copy,room)<=r.height-2)lo=n;else hi=n;
                 }
-                int edge=text.LastIndexOf(' ',lo);
-                if(edge>lo*2/3)lo=edge;
-                if(lo>0&&char.IsHighSurrogate(text[lo-1]))lo--;
-                text=text.Substring(0,lo).TrimEnd().TrimEnd('.','…')+"…";
+                text=text.Substring(0,ExcerptEnd(text,lo)).TrimEnd().TrimEnd('.','…')+"…";
             }
             Text(r,text,style.fontSize,color,face,align,true,0,true);
         }

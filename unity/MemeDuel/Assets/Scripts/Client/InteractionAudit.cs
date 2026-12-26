@@ -190,6 +190,20 @@ namespace MemeDuel
                 yield return Press("Trước",1);
                 Verify(!isHint&&picked<0&&reply==0&&controls.Exists(c=>c.label=="pick/2")&&
                     !controls.Exists(c=>c.label=="pick/3"),"paging clears the old suggestion");
+                var previous=G.Drawn;
+                string excerpt=null;
+                try{
+                    G.Drawn=(source,rendered,r,style)=>{
+                        previous?.Invoke(source,rendered,r,style);
+                        if(r.y==740&&r.height==64&&r.x>=800)excerpt=rendered;
+                    };
+                    yield return Drawn;
+                }finally{G.Drawn=previous;}
+                Verify(!string.IsNullOrEmpty(excerpt),"the reply has a readable preview");
+                if(DuelLanguage.Native&&excerpt.EndsWith("…",StringComparison.Ordinal))
+                    Verify(excerpt.LastIndexOf('“')<=excerpt.LastIndexOf('”'),"a shortened reply does not leave an open title");
+                Verify(G.ExcerptEnd("Đã xong. Sửa",11)==8&&G.ExcerptEnd("一二三。五六",5)==4&&
+                    G.ExcerptEnd("A😺B",2)==1,"sentence ends and surrogate pairs in summaries");
                 Snap("fixture-reply-first");
                 for(int i=0;i<4;i++)DecisionKey(KeyCode.Tab);
                 yield return Drawn;
