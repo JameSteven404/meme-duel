@@ -22,7 +22,7 @@ Game thẻ bài meme cho Windows: Unity 6000.3.30f1 (giao diện) gọi lõi lu�
 | Cất ảnh đã chọn | `python scripts/memes/find.py take <tệp chọn>` | xử lý dòng bị từ chối |
 | Kiểm kho ảnh | `python scripts/memes/store.py check` | đọc dòng cuối |
 | Kiểm bản nháp lá mới | `python scripts/memes/draft.py` | sửa dòng HỎNG |
-| Xuất phim từ lần quay QA có âm và mốc cảnh | `node scripts/review/reel.mjs <thư-mục-movie> <tệp-mới.mp4>` | kiểm mốc, xem và nghe bản xuất |
+| Xuất phim từ lần quay QA có âm và mốc cảnh | `node scripts/review/reel.mjs <thư-mục-movie-hoặc-ZIP> <tệp-mới.mp4>` | dùng ZIP từ `frames.ps1` để xuất lại trực tiếp, kiểm mốc, xem và nghe bản xuất |
 | Lưu khung hình một lần quay QA vào ZIP riêng | `./scripts/review/frames.ps1 -Label <nhãn> -Destination <thư-mục-lưu>` | mặc định giữ gốc, thêm `-RemoveFrames -WhatIf` để xem trước, bỏ `-WhatIf` khi cần dọn JPG đã kiểm chứng |
 
 - Làm một việc giống nhau tới lần thứ ba thì viết script, kèm một phép thử, rồi thêm vào bảng này.

@@ -67,6 +67,10 @@ try {
     $bad = New-Take 'failed'
     [IO.File]::WriteAllText("$bad/failure.txt", 'fail')
     Assert-Rejected 'failed' 'gặp lỗi'
+    $silent = New-Take 'silent'
+    [IO.File]::AppendAllText("$silent/player.log", 'Missing sound cue')
+    Assert-Rejected 'silent' 'thiếu âm thanh'
+    if ((Test-Path "$save/silent.zip") -or !(Test-Path "$silent/00000.jpg")) { throw 'Đã dọn nhầm bản thiếu âm' }
     if (!(Test-Path "$missing/00000.jpg") -or !(Test-Path "$late/00000.jpg") -or !(Test-Path "$bad/00000.jpg")) { throw 'Bản lỗi bị sửa' }
     'Đạt · chỉ sao, tên trùng, ghi bị ngắt và thử lại, duyệt thử, đọc lại ZIP, giữ nhật ký, thiếu khung, sửa muộn, bản lỗi'
 } finally {

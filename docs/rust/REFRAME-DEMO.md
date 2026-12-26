@@ -30,6 +30,20 @@
 
 Băng xem lại có thể chứa thông tin người chơi không thấy khi đấu. Thử riêng quyền xem tay bài, bản lưu cũ, bấm nhầm và quay lại. Chỉ quay hồ sơ QA, không lẫn ảnh cá nhân. Chốt từng phản hồi bằng cảnh trước và sau ở cùng mốc. Ghi rõ người thật đã chơi hay chỉ có kịch bản tự động.
 
+## Xuất lại phim sau khi dọn ổ
+
+Mỗi lần quay có một nhãn trong `arena/out/qa`. Xuất MP4 bằng `node scripts/review/reel.mjs <thư-mục-quay> <tệp-mới.mp4>`. Kiểm hình, âm và mốc cảnh rồi mới cất ảnh rời. Chạy bằng PowerShell 7.2 trở lên.
+
+```powershell
+./scripts/review/frames.ps1 -Label $nhan -Destination $kho -RemoveFrames -WhatIf
+./scripts/review/frames.ps1 -Label $nhan -Destination $kho -RemoveFrames
+node scripts/review/reel.mjs "$kho/$nhan.zip" $phimMoi
+```
+
+`$kho` là thư mục lưu đã có sẵn bên ngoài vùng QA. Xem kỹ dòng dự kiến trước khi chạy dòng thứ hai. Mặc định bỏ `-RemoveFrames` để giữ ảnh gốc. Khi dọn, script đọc lại từng mục ZIP, đối chiếu SHA-256 rồi chỉ gỡ JPG có số thứ tự. Nhật ký và hồ sơ ở lại chỗ cũ. Chọn tên mới cho `$phimMoi`.
+
+Lệnh cuối dùng Python và FFmpeg để đọc lần lượt từng khung trong ZIP do `frames.ps1` tạo. Chừa chỗ cho tệp âm thanh WAV và MP4 cạnh đích. Giữ nguyên bố cục ZIP và kiểu lưu không nén. Với ZIP cũ, kiểm tra nhật ký gốc vì phim có thể đủ thời lượng nhưng thiếu một tiếng hiệu ứng. Các lần lưu mới từ chối nhật ký có cảnh báo `Missing sound`.
+
 ## Yêu cầu viết lại
 
 Phối hợp với Claude theo bảng Đang làm. Kiểm hợp đồng Unity–Rust từ lúc chọn bộ, tung xu, ra bài và đáp trả đến kết thúc ván. Sửa sai lệch có thể tái hiện và thêm phép thử. Quay bản Windows với mốc cảnh để chủ dự án ghi nhận xét, đối chiếu ảnh chuẩn sau mỗi lần sửa. Đo khựng bằng lượt chạy thời gian thực riêng và giữ nguyên chuyển động đã duyệt. Chủ dự án quyết định gộp vào main.

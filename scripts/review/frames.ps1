@@ -53,6 +53,9 @@ foreach ($file in [IO.DirectoryInfo]::new($source).EnumerateFiles()) {
 foreach ($name in 'done.txt', 'chapters.tsv', 'audio.wav') {
     if (!$files.ContainsKey($name) -or !$files[$name].Length) { throw "Thiếu $name" }
 }
+if ($files.ContainsKey('player.log') -and (Select-String -LiteralPath $files['player.log'].FullName -SimpleMatch 'Missing sound ' -Quiet)) {
+    throw 'Bản quay thiếu âm thanh'
+}
 $done = $files['done.txt']
 if ([IO.File]::ReadAllText($done.FullName).Trim() -cnotmatch '^PASS movie ([1-9]\d{0,4})$') {
     throw 'Chưa quay xong'
