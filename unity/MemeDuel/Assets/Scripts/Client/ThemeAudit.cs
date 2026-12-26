@@ -70,6 +70,7 @@ namespace MemeDuel
             Verify(ReadLooks(profile.deckLooks).For(LookKey(dressingFor)).SequenceEqual(CurrentLook())&&wholeOrder.Cost==0,"no repeat charge");
             Mark("Phối riêng mộ và khu loại");
             yield return Press(Sets.sets[0].title);
+            Verify(!(HasToast&&localNotice)&&themePick==0&&chooseWhole,"next theme drops the previous receipt");
             yield return Press("Khu loại");
             yield return Observe("mix",46);
             yield return Press("Dùng riêng món");
@@ -91,6 +92,12 @@ namespace MemeDuel
                 profile.gate=0;Verify(CurrentLook()[5]==profile.ring,"old paired grave profile");
                 WearDeckLook(dressingFor,profile);Apply();
                 ThemeWindows();
+                string warning=Journal.Warning;
+                if(warning!=null){
+                    Tell(warning,5);
+                    PickOutfit(0,(int)ThemePart.Pet);
+                    Verify(HasToast&&!localNotice&&toast==warning,"keep a recovery warning on selection");
+                }
                 yield return ThemeDeckPets();
             }
             OpenProbe("hit-heavy");
