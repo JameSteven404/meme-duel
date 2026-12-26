@@ -48,6 +48,29 @@ namespace MemeDuel
                 "a recovered choice never overrides an answer saved in another window");
             AwardChapter(chapter,false);
             Verify(SaveProfile()&&(ReadProfile().choiceFlags&1)==1,"a new direct choice can change that answer");
+            // A keeps the completed chapter in memory. B saves a recovered
+            // profile from before that victory, along with a new music level.
+            var older=new Profile{music=.37f};
+            Journal.Store("player",older);
+            Verify(RestoreChapter(chapter),"restore after another window rolled back");
+            var restored=ReadProfile();
+            Verify(restored.completed==1&&restored.answered==1&&restored.choiceFlags==1&&restored.unlocked==1&&restored.music==.37f,
+                "repair only the proven chapter even when A already knows it");
+            var mode=File.GetAttributes(path);
+            try{
+                File.SetAttributes(path,mode|FileAttributes.ReadOnly);
+                Verify(RestoreChapter(chapter)&&!profileDirty,"a complete proof needs no rewrite");
+                File.SetAttributes(path,mode);
+                Journal.Store("player",older);
+                File.SetAttributes(path,mode|FileAttributes.ReadOnly);
+                Verify(!RestoreChapter(chapter)&&profileDirty&&ReadProfile().completed==0,"no acknowledgement until repair commits");
+            }finally{File.SetAttributes(path,mode);}
+            other=ReadProfile();other.answered=other.completed=5;other.choiceFlags=4;other.unlocked=3;
+            Journal.Store("player",other);
+            Verify(RestoreChapter(chapter)&&!profileDirty,"retry against a newer answer");
+            restored=ReadProfile();
+            Verify(restored.completed==5&&restored.answered==5&&restored.choiceFlags==4&&restored.unlocked==3&&restored.music==.37f,
+                "retry keeps unrelated work and the other window's answer");
             File.WriteAllText(path,start);
             profile=ReadProfile();
             Verify(SaveProfile()&&ReadProfile().completed==0,"restore the test profile");

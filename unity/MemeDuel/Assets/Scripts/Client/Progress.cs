@@ -71,17 +71,27 @@ namespace MemeDuel
         // Restoration may fill a missing answer, never replace one already
         // committed in a different window. Retain this mask across retries.
         int recoveredAnswers;
-        void AwardChapter(MatchFile game,bool recovery)
+        bool GrantChapter(Profile target,MatchFile game,bool recovery)
         {
-            int i=game.episode,flag=1<<i;
-            profile.completed|=flag;
-            if((game.answer==1||game.answer==2)&&(!recovery||(profile.answered&flag)==0)){
-                profile.answered|=flag;
-                if(recovery)recoveredAnswers|=flag;else recoveredAnswers&=~flag;
-                if(game.answer==2)profile.choiceFlags|=flag;else profile.choiceFlags&=~flag;
+            int i=game.episode,flag=1<<i,next=Math.Min(i+1,season.episodes.Length-1);
+            bool answer=(game.answer==1||game.answer==2)&&(!recovery||(target.answered&flag)==0);
+            bool changed=(target.completed&flag)==0||target.unlocked<next||answer;
+            target.completed|=flag;
+            target.unlocked=Math.Max(target.unlocked,next);
+            if(answer){
+                target.answered|=flag;
+                if(game.answer==2)target.choiceFlags|=flag;else target.choiceFlags&=~flag;
             }
-            profile.unlocked=Math.Max(profile.unlocked,Math.Min(i+1,season.episodes.Length-1));
+            return changed;
+        }
+        bool AwardChapter(MatchFile game,bool recovery)
+        {
+            int before=profile.answered;
+            bool changed=GrantChapter(profile,game,recovery);
+            if(recovery)recoveredAnswers|=profile.answered&~before;
+            else if(game.answer==1||game.answer==2)recoveredAnswers&=~(1<<game.episode);
             chaptersPick=profile.unlocked;
+            return changed;
         }
 
         void RecoverProgress()
@@ -95,10 +105,27 @@ namespace MemeDuel
 
         bool RestoreChapter(MatchFile completed)
         {
-            int previous=profile.completed,opened=profile.unlocked,answers=profile.answered,selected=chaptersPick;
-            AwardChapter(completed,true);
+            int selected=chaptersPick;
+            bool changed=AwardChapter(completed,true);
             chaptersPick=selected;
-            return !profileDirty&&previous==profile.completed&&opened==profile.unlocked&&answers==profile.answered||SaveProfile();
+            if(changed||profileDirty)return SaveProfile(proof:completed);
+
+            // Another window can restore a backup older than this win. Check
+            // the primary under its lock before releasing the only proof.
+            // A clean window repairs just this chapter, never its other fields.
+            try{
+                using(Journal.Lock("player")){
+                    var saved=Journal.Read<Profile>("player",refresh:true);
+                    bool replace=saved==null||Journal.NeedsRecovery("player");
+                    saved??=Copy(profile);
+                    if(GrantChapter(saved,completed,true)||replace)Journal.Store("player",saved);
+                }
+                return true;
+            }catch(Exception e){
+                profileDirty=true;
+                Tell("Không lưu được hồ sơ. "+e.Message);
+                return false;
+            }
         }
 
         // The profile as this window last loaded or saved it. Another window may
@@ -189,13 +216,16 @@ namespace MemeDuel
             profileDirty=false;
         }
 
-        bool SaveProfile(Deck wearing=null)
+        bool SaveProfile(Deck wearing=null,MatchFile proof=null)
         {
             profileDirty=true;
             bool dressed=false;
             try{
                 using(Journal.Lock("player")){
-                    var saved=ProfileForDisk(choosingDeck:wearing!=null);
+                    var saved=ProfileForDisk(strict:proof!=null,choosingDeck:wearing!=null);
+                    // The ordinary merge only carries local changes. A proof
+                    // must restore missing bits even if they did not change here.
+                    if(proof!=null)GrantChapter(saved,proof,true);
                     if(wearing!=null)dressed=WearDeckLook(wearing,saved);
                     Journal.Store("player",saved);
                     profile.choiceFlags=profile.choiceFlags&~recoveredAnswers|saved.choiceFlags&recoveredAnswers;
