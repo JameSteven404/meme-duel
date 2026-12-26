@@ -102,7 +102,7 @@ namespace MemeDuel
         // The tray comes back under the pointer, so the second press of a double click must not answer.
         void Unfold(){drawerFolded=false;trayOpened=uiTime;}
         Rect Drawer=>DrawerFolded?R(1208,812,160,48):AskArea;
-        static readonly Rect FoldTab=R(1108,638,52,32);
+        Rect FoldTab=>ReplyHeading?R(1100,656,44,36):R(1108,638,52,32);
         // The scene that ends in a question leaves the hand's place free for it.
         bool TrayNext=>stage.Busy&&human&&ChainOpen&&!(stage.Responding&&stage.BeatProgress<.5f);
         // The answered tray goes under the dark layer without the hand flashing up in its place.
@@ -150,7 +150,7 @@ namespace MemeDuel
             // Hold the question and the buttons still. Draw the accent from its centre.
             float accent=(tray.width-32)*reveal;
             Box(R(tray.center.x-accent*.5f,tray.y+2,accent,3),Mint,1);
-            Box(R(tray.x+16,tray.y+36,tray.width-32,1),Thin);
+            Box(R(tray.x+16,tray.y+(ReplyHeading?64:36),tray.width-32,1),Thin);
             var fold=FoldTab;
             Pane(fold);VerticalPointer(fold.center.x,fold.center.y-2,true,Ivory,8,3);
             if(Hit(fold,"drawer/fold")){drawerFolded=true;drawerBoard=Board;GUIReset();return true;}

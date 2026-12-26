@@ -241,6 +241,11 @@ namespace MemeDuel
         // What is asked in the player's words, then the card that asks.
         string Question()
         {
+            string words=Question(out var name);
+            return name.Length>0?words+"  ·  "+name:words;
+        }
+        string Question(out string source)
+        {
             var ask=packet.view.ask;
             string name=ask.id>=0?db.Name(ask.id):"",words;
             switch(ask.kind){
@@ -274,10 +279,30 @@ namespace MemeDuel
             }
             words=DuelLanguage.Display(words);
             if(ask.max>1)words+="  "+ask.picked+"/"+ask.max;
-            return name.Length>0?words+"  ·  "+DuelLanguage.CardName(name):words;
+            source=name.Length>0?DuelLanguage.CardName(name):"";
+            return words;
         }
         // Cards in the hand rise to 660 and number plates end at 646, so a question about both stands above the middle row.
-        Rect AskArea=>WideAsk?R(560,668,600,216):R(432,HandPicks?TablePicks?284:624:836,736,48);
+        // A response covers the hand already. Use the space of the old
+        // protruding fold tab to separate the question from the opposing card.
+        bool ReplyHeading=>packet.view.ask.kind=="respond"&&WideAsk;
+        Rect AskArea=>ReplyHeading?R(560,640,600,244):WideAsk?R(560,668,600,216):R(432,HandPicks?TablePicks?284:624:836,736,48);
+        void DrawQuestion(Rect tray,bool paged)
+        {
+            if(!ReplyHeading){
+                Text(R(tray.x+16,tray.y+4,tray.width-(paged?172:32),32),Question(),19,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,13,true);
+                return;
+            }
+            string words=Question(out var name);
+            float width=tray.width-(paged?232:88);
+            var head=R(tray.x+16,tray.y+6,width,56);
+            if(name.Length==0||Width(words,14,Face.Bold,true)>width-4){
+                SummaryText(head,name.Length==0?words:words+"  ·  "+name,19,Ivory,Face.Bold,13,verbatim:true);
+                return;
+            }
+            Text(R(head.x,head.y,width,28),words,19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
+            SummaryText(R(head.x,head.y+28,width,28),name,19,Mint,Face.Bold,13,verbatim:true);
+        }
         bool AskKey(Rect r,int n)
         {
             bool focused=picked==n;
@@ -299,7 +324,7 @@ namespace MemeDuel
             }
             int row=AskPageSize;
             int pages=(faces.Count+row-1)/row;
-            Text(R(tray.x+16,tray.y+4,tray.width-(pages>1?172:32),32),Question(),19,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,13,true);
+            DrawQuestion(tray,pages>1);
             if(Worded){
                 float tall=Mathf.Min(48,(tray.height-46)/keys.Count);
                 for(int k=0;k<keys.Count;k++)
@@ -311,7 +336,8 @@ namespace MemeDuel
             if(turned!=reply){GUIReset();reply=turned;}
             int first=reply/row*row;
             if(pages>1){
-                int page=G.Page(R(tray.xMax-148,tray.y+4,136,30),reply/row,pages);
+                var pager=ReplyHeading?R(tray.xMax-208,tray.y+18,136,32):R(tray.xMax-148,tray.y+4,136,30);
+                int page=G.Page(pager,reply/row,pages);
                 if(page!=reply/row){GUIReset();reply=page*row;return true;}
             }
             for(int n=first;n<Math.Min(first+row,faces.Count);n++){
