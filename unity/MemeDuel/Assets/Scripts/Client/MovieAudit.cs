@@ -268,8 +268,18 @@ namespace MemeDuel
             profile.shortEffects=profile.reduced=profile.muted=false;profile.coach=true;
             opener=0;profile.home=db.Preset("meo");profile.away=db.Preset("ai-hoi");
             profile.difficulty=1;profile.familiar=0;profile.neon=take!="demo";profile.skin=0;Apply();
-            audioBus.BeginCapture(movieRate);
             stage.PrintsOnly=true; // Never include private local files in a demo export.
+            // These takes cut straight to a duel. Let both halves finish loading and
+            // the cat's initial greeting settle before starting either recording clock.
+            if(take is "impact" or "festival" or "effects"){
+                float ready=uiTime;
+                for(int i=0;i<300&&uiTime-ready<.60f;i++){
+                    yield return Drawn;
+                    if(stage.Cutting)ready=uiTime;
+                }
+                Verify(!stage.Cutting&&uiTime-ready>=.60f,"table ready before first probe");
+            }
+            audioBus.BeginCapture(movieRate);
             recording=true;
             if(take=="match")yield return FullMatchMovie();
             else if(take=="album")yield return AlbumMovie();

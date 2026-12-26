@@ -8,15 +8,17 @@ namespace MemeDuel
     {
         // The checks look for their positions in whole matches that the machine plays, so a change
         // of a card or of a rule never leaves them with a recorded match that no longer runs.
-        Tape Search(string what,Func<Packet,Packet,bool> want,string home=null,string away=null,int first=0,int seeds=80,int last=320,Func<Packet,Packet> play=null)
+        Tape Search(string what,Func<Packet,Packet,bool> want,string home=null,string away=null,int first=0,int seeds=80,int last=320,Func<Packet,Packet> play=null,int preferredSeed=0)
         {
-            for(int game=0;game<seeds;game++){
+            int attempts=0;
+            foreach(int game in GameOrder(seeds,preferredSeed)){
+                ++attempts;
                 int mine=home==null?game*5%db.decks.Length:db.Preset(home),other=away==null?(game*7+3)%db.decks.Length:db.Preset(away);
                 var p=Engine.Start(db,mine,other,(uint)(9100+game),first,null);
                 Packet before=null;
                 for(int n=0;n<last;n++){
                     if(want(before,p)){
-                        Debug.Log("Audit • found "+what+" "+db.decks[mine].id+" "+db.decks[other].id+" seed "+(9100+game)+" rev "+p.state.rev);
+                        Debug.Log("Audit • found "+what+" "+db.decks[mine].id+" "+db.decks[other].id+" seed "+(9100+game)+" rev "+p.state.rev+" attempts "+attempts);
                         return Engine.Recorded();
                     }
                     if(p.state.Over)break;
@@ -24,6 +26,27 @@ namespace MemeDuel
                 }
             }
             throw new Exception("No match with "+what);
+        }
+        // Retain the original deck pair for each seed. If a new card or rule makes the
+        // hint stale, every remaining candidate still gets its turn in the usual order.
+        static System.Collections.Generic.IEnumerable<int> GameOrder(int count,int preferredSeed)
+        {
+            int preferred=preferredSeed-9100;
+            if(preferred>=0&&preferred<count)yield return preferred;
+            for(int game=0;game<count;game++)if(game!=preferred)yield return game;
+        }
+        // Successful first matches from the impact recording. These only determine
+        // which game to try first. The engine plays and verifies each scene anew.
+        static int FilmSeed(string what)
+        {
+            foreach(var (way,big,title) in callings){
+                if(title!=what)continue;
+                return (way,big) switch{
+                    ("flip",false)=>9116,("tribute",true)=>9155,("special",true)=>9115,
+                    ("fusion",true) or ("ritual",true)=>9108,("synchro",true)=>9169,("xyz",true)=>9148,
+                    _=>0};
+            }
+            return what switch{"seal-0"=>9153,"hit-heavy"=>9105,"hit-final"=>9101,_=>0};
         }
         static Packet NextOf(Packet p)=>p.state.actor==0?Engine.Play(p.state.rev,Engine.Hint()):Engine.Bot(p.state.rev,1);
         // Opens a match where the player has such a question.
@@ -34,7 +57,7 @@ namespace MemeDuel
         // The last answer of this clip does what is wanted.
         Moment Film(string what,Func<Packet,Packet,bool> want,string home=null,string away=null,int seeds=80,Func<Packet,Packet> play=null)
         {
-            var tape=Search(what,(before,p)=>before!=null&&want(before,p),home,away,0,seeds,320,play);
+            var tape=Search(what,(before,p)=>before!=null&&want(before,p),home,away,0,seeds,320,play,FilmSeed(what));
             return new Moment{key=what,label=what,step=tape.Length-1,tape=tape,codes=Array.Empty<string>(),shown=Array.Empty<string>()};
         }
         static int PickOf(Packet p,string act,Zone zone,int slot)=>
