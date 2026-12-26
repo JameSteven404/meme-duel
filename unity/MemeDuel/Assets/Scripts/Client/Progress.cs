@@ -68,12 +68,16 @@ namespace MemeDuel
             return result;
         }
 
+        // Restoration may fill a missing answer, never replace one already
+        // committed in a different window. Retain this mask across retries.
+        int recoveredAnswers;
         void AwardChapter(MatchFile game,bool recovery)
         {
             int i=game.episode,flag=1<<i;
             profile.completed|=flag;
             if((game.answer==1||game.answer==2)&&(!recovery||(profile.answered&flag)==0)){
                 profile.answered|=flag;
+                if(recovery)recoveredAnswers|=flag;else recoveredAnswers&=~flag;
                 if(game.answer==2)profile.choiceFlags|=flag;else profile.choiceFlags&=~flag;
             }
             profile.unlocked=Math.Max(profile.unlocked,Math.Min(i+1,season.episodes.Length-1));
@@ -85,14 +89,16 @@ namespace MemeDuel
             RecoverPendingWins();
             // A crash after committing the chapter but before committing the profile
             // is recoverable from the legal winning tape. Never replay a reward twice.
-            try{
-                var completed=ReadMatch("chapter",out var state);
-                if(completed==null||state.winner!=0)return;
-                int previous=profile.completed,opened=profile.unlocked,answers=profile.answered;
-                AwardChapter(completed,true);
-                if(previous!=profile.completed||opened!=profile.unlocked||answers!=profile.answered)
-                    SaveProfile();
-            }catch(Exception){Tell("Chưa đọc được ván cốt truyện cũ. Tệp này sẽ được giữ riêng.");}
+            try{ReadMatch("chapter",out _);}
+            catch(Exception){Tell("Chưa đọc được ván cốt truyện cũ. Tệp này sẽ được giữ riêng.");}
+        }
+
+        bool RestoreChapter(MatchFile completed)
+        {
+            int previous=profile.completed,opened=profile.unlocked,answers=profile.answered,selected=chaptersPick;
+            AwardChapter(completed,true);
+            chaptersPick=selected;
+            return !profileDirty&&previous==profile.completed&&opened==profile.unlocked&&answers==profile.answered||SaveProfile();
         }
 
         // The profile as this window last loaded or saved it. Another window may
@@ -123,7 +129,10 @@ namespace MemeDuel
             if(!strict&&Journal.NeedsRecovery("player"))return profile;
             // A purchase needs a detached draft so failure cannot equip an item.
             if(disk==null||committed==null)return strict?Copy(profile):profile;
-            return MergeProfile(committed,Copy(profile),Copy(disk),choosingDeck);
+            var mine=Copy(profile);
+            int keep=recoveredAnswers&disk.answered;
+            mine.choiceFlags=mine.choiceFlags&~keep|disk.choiceFlags&keep;
+            return MergeProfile(committed,mine,Copy(disk),choosingDeck);
         }
 
         static Profile MergeProfile(Profile before,Profile mine,Profile disk,bool choosingDeck=false)
@@ -176,6 +185,7 @@ namespace MemeDuel
         void ProfileSaved()
         {
             committed=Copy(profile);
+            recoveredAnswers=0;
             profileDirty=false;
         }
 
@@ -188,6 +198,7 @@ namespace MemeDuel
                     var saved=ProfileForDisk(choosingDeck:wearing!=null);
                     if(wearing!=null)dressed=WearDeckLook(wearing,saved);
                     Journal.Store("player",saved);
+                    profile.choiceFlags=profile.choiceFlags&~recoveredAnswers|saved.choiceFlags&recoveredAnswers;
                     if(dressed)profile.deckLooks=saved.deckLooks;
                 }
                 ProfileSaved();
@@ -235,7 +246,7 @@ namespace MemeDuel
                     // Reward only the durable, captured result. The caller may
                     // already be preparing a new match when draining this one.
                     savedAtEnd=true;
-                    winReceiptPending=!CreditLocalWin(resultWrite.file,resultWrite.game,resultWrite.state);
+                    winReceiptPending=!CreditLocalWin(resultWrite.file,resultWrite.game,resultWrite.state,out resultWrite.secured);
                 }
                 FinishResultPart(done,fault!=null);
                 if(!drain)return;
@@ -256,7 +267,7 @@ namespace MemeDuel
             try{
                 CaptureMove();
                 var result=Board.Over?new ResultWrite(file,match,Board):null;
-                moveSave=Journal.StoreMove(file,result==null?(object)match:result.json);
+                moveSave=Journal.StoreMove(file,result==null?(object)match:result.json,result?.receipt);
                 resultWrite=result;
             }catch(Exception error){SaveFailed(error);}
         }
@@ -268,9 +279,11 @@ namespace MemeDuel
             if(isReview||NetworkMatch||studying||match==null||packet==null)return false;
             if(finishing&&savedAtEnd&&!needsSave&&!profileDirty)return true;
             needsSave=true;
+            ResultWrite result=null;
             try{
                 CaptureMove();
-                Journal.Store(ActiveFile,match);
+                if(Board.Over)result=new ResultWrite(ActiveFile,match,Board);
+                Journal.Store(ActiveFile,result==null?(object)match:result.json,result?.receipt);
                 if(Board.Over&&episode>=0&&Board.winner==0){
                     AwardChapter(match,false);
                     if(!SaveProfile())throw new IOException("Chưa lưu được phần thưởng vào hồ sơ.");
@@ -283,8 +296,8 @@ namespace MemeDuel
             if(Board.Over){
                 // A failed album write must not invalidate the saved game or block quit.
                 savedAtEnd=true;
-                winReceiptPending=!CreditLocalWin(ActiveFile,match,Board);
-                try{Journal.Store("last",match);}
+                winReceiptPending=!CreditLocalWin(ActiveFile,match,Board,out bool secured);
+                try{Journal.Store("last",result.json,secured?result.receipt:null);}
                 catch(Exception){LastCopyWarning();}
                 if(!recordedAtEnd){
                     try{recordedAtEnd=SaveRecording();}

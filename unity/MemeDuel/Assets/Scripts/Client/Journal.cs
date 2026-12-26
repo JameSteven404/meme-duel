@@ -90,45 +90,184 @@ namespace MemeDuel
         // Serialize the exact revision on Unity's thread. The worker owns
         // only a path and a fresh byte array. File replacement and Flush(true)
         // are identical to the foreground path. Recovery uses Store instead.
-        public static Task StoreMove(string file,object data)
+        public static Task StoreMove(string file,object data,string receipt=null)
         {
             var path=PathOf(file);
             if(Keep(path))throw new InvalidOperationException("Cần giữ lại bản lỗi trước khi lưu ván.");
             var bytes=Snapshot(data);
-            return Task.Run(()=>Write(path,bytes,path+".bak"));
+            return Task.Run(()=>Write(path,bytes,path+".bak",receipt));
         }
 
-        public static void Store(string file,object data)
+        public static void Store(string file,object data,string receipt=null,bool preservePrevious=false)
         {
             var bytes=Snapshot(data);
             var path=PathOf(file);
-            bool keep=Keep(path);
+            bool keep=preservePrevious||Keep(path);
             string backup=path+(keep?".old-"+DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fffffff")+".json":".bak");
-            Write(path,bytes,backup);
+            Write(path,bytes,backup,receipt);
             if(keep){
                 preserve.Remove(path);fallback.Remove(path);
                 Warning="Đã lưu "+file+" và giữ bản cũ trong thư mục dữ liệu của game.";
             }
         }
 
-        public static void Write(string path,byte[] bytes,string backup=null)
+        static void RemoveTemp(string path)
         {
-            string temp=path+"."+Guid.NewGuid().ToString("N")+".new";
+            try{File.Delete(path);}catch(IOException){}catch(UnauthorizedAccessException){}
+        }
+        static void FlushCopy(string path,byte[] bytes)
+        {
             bool created=false;
             try{
-                using(var stream=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
+                using(var stream=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
                     created=true;
                     stream.Write(bytes,0,bytes.Length);
                     stream.Flush(true);
                 }
-                if(File.Exists(path)){
-                    if((File.GetAttributes(path)&FileAttributes.ReadOnly)!=0)
-                        throw new UnauthorizedAccessException("Tệp "+Path.GetFileName(path)+" đang ở chế độ chỉ đọc.");
-                    File.Replace(temp,path,backup);
-                }else File.Move(temp,path);
-                created=false;
-            }finally{
-                if(created&&File.Exists(temp))try{File.Delete(temp);}catch(IOException){}catch(UnauthorizedAccessException){}
+            }catch{
+                if(created)RemoveTemp(path);
+                throw;
+            }
+        }
+        static void Publish(string temp,string path,string backup)
+        {
+            if(File.Exists(path)){
+                if((File.GetAttributes(path)&FileAttributes.ReadOnly)!=0)
+                    throw new UnauthorizedAccessException("Tệp "+Path.GetFileName(path)+" đang ở chế độ chỉ đọc.");
+                File.Replace(temp,path,backup);
+            }else File.Move(temp,path);
+        }
+
+        // The extra field is part of the primary and its copy, not a second
+        // authority. JsonUtility skips unknown fields in older readers. Only
+        // the recovery path needs the exact prefix to route a displaced copy
+        // without running the engine or JsonUtility on the writer thread.
+        const string WinPrefix="{\"winReceipt\":\"";
+        static string WinHeader(string receipt)=>WinPrefix+receipt+"\",";
+        public static string MarkWin(string json,string receipt)=>WinHeader(receipt)+json.Substring(1);
+        static string Receipt(byte[] bytes)
+        {
+            string head=Encoding.ASCII.GetString(bytes,0,Math.Min(bytes.Length,64));
+            if(!head.StartsWith(WinPrefix,StringComparison.Ordinal))return null;
+            int end=head.IndexOf("\",",WinPrefix.Length,StringComparison.Ordinal);
+            return end>WinPrefix.Length?head.Substring(WinPrefix.Length,end-WinPrefix.Length):null;
+        }
+        static string Waiting(string root,string slot)=>Path.Combine(root,slot+".win.wait");
+        static string SlotOf(string receipt)
+        {
+            if(receipt==null)return null;
+            const string duel="pending-duel-",chapter="pending-chapter-";
+            if(receipt.StartsWith(duel,StringComparison.Ordinal)&&
+               ulong.TryParse(receipt.Substring(duel.Length),System.Globalization.NumberStyles.HexNumber,
+                   System.Globalization.CultureInfo.InvariantCulture,out var seed)&&receipt==duel+seed.ToString("x16"))return "table";
+            if(receipt.StartsWith(chapter,StringComparison.Ordinal)&&int.TryParse(receipt.Substring(chapter.Length),out var id)&&
+               id>=0&&receipt==chapter+id)return "chapter";
+            return null;
+        }
+        static bool SameBytes(string path,byte[] bytes)=>File.Exists(path)&&new FileInfo(path).Length==bytes.Length&&
+            bytes.AsSpan().SequenceEqual(File.ReadAllBytes(path));
+
+        // An older slip is the same JSON without the routing field. A failed
+        // ledger write must not create a new archive on each retry.
+        static bool SamePending(string path,byte[] bytes,string name)
+        {
+            if(SameBytes(path,bytes))return true;
+            int offset=WinHeader(name).Length;
+            return File.Exists(path)&&new FileInfo(path).Length==bytes.Length-offset+1&&
+                SameBytes(path,Utf8.GetBytes("{"+Utf8.GetString(bytes,offset,bytes.Length-offset)));
+        }
+
+        // A second window may replace both the slot and its backup. Before
+        // doing so, rescue the waiting copy only if the current primary is
+        // byte-for-byte identical. Lock the slot before the queue, never vice
+        // versa. The main thread still has to replay and validate this win.
+        static void RecoverWaiting(string root,string slot)
+        {
+            var path=Waiting(root,slot);
+            if(!File.Exists(path))return;
+            if(new FileInfo(path).Length>Limit){RemoveTemp(path);return;}
+            var bytes=File.ReadAllBytes(path);
+            string name=Receipt(bytes);
+            if(SlotOf(name)!=slot||!SameBytes(Path.Combine(root,slot+".json"),bytes)){
+                RemoveTemp(path);
+                return;
+            }
+            using(Lock(root,"pending")){
+                var target=Path.Combine(root,name+".json");
+                if(SamePending(target,bytes,name))RemoveTemp(path);
+                else Publish(path,target,target+".old-"+Guid.NewGuid().ToString("N")+".json");
+            }
+        }
+        public static void RecoverWaiting(string slot)
+        {
+            var root=Root;
+            if(!File.Exists(Waiting(root,slot)))return;
+            using(Lock(root,slot+"-commit"))RecoverWaiting(root,slot);
+        }
+
+        // If another writer already moved our copy, never touch its new one.
+        static bool PublishLast(string root,string path,string backup,byte[] bytes,string receipt,out byte[] previous)
+        {
+            previous=null;
+            string slot=SlotOf(receipt);
+            if(slot==null)throw new ArgumentException(nameof(receipt));
+            using(Lock(root,slot+"-commit")){
+                string staged=Waiting(root,slot),primary=Path.Combine(root,slot+".json");
+                if(!SameBytes(staged,bytes)||!SameBytes(primary,bytes)){
+                    // A later result may be visible already. If the other game
+                    // is ongoing, remember what we saw before flushing our copy.
+                    using(Lock(root,"last-commit")){
+                        if(!File.Exists(path))return false;
+                        if(new FileInfo(path).Length>Limit)throw new InvalidDataException("Bản lưu vượt 4 MB.");
+                        previous=File.ReadAllBytes(path);
+                        return SameBytes(primary,previous);
+                    }
+                }
+                try{using(Lock(root,"last-commit"))Publish(staged,path,backup);}
+                catch{RemoveTemp(staged);throw;} // The receipt or queued proof is already durable.
+                return true;
+            }
+        }
+
+        // Both slots, including losses and draws, share one "last". Hold its
+        // lock only while comparing and replacing, never while flushing. The
+        // other window may already have started a third game in the meantime.
+        internal static void CommitLast(string temp,string backup,bool displaced,byte[] previous)
+        {
+            string root=Path.GetDirectoryName(temp),path=Path.Combine(root,"last.json");
+            using(Lock(root,"last-commit")){
+                if(displaced&&(previous==null?File.Exists(path):!SameBytes(path,previous)))
+                    RemoveTemp(temp);
+                else Publish(temp,path,backup);
+            }
+        }
+
+        public static void Write(string path,byte[] bytes,string backup=null,string receipt=null)
+        {
+            string root=Path.GetDirectoryName(path),file=Path.GetFileName(path);
+            byte[] previous=null;
+            if(file=="last.json"&&receipt!=null&&PublishLast(root,path,backup,bytes,receipt,out previous))return;
+            string temp=path+"."+Guid.NewGuid().ToString("N")+".new";
+            FlushCopy(temp,bytes);
+            try{
+                if(file=="last.json")CommitLast(temp,backup,receipt!=null,previous);
+                else if(file=="table.json"||file=="chapter.json"){
+                    string slot=Path.GetFileNameWithoutExtension(file);
+                    using(Lock(root,slot+"-commit")){
+                        RecoverWaiting(root,slot);
+                        string staged=null;
+                        if(receipt!=null){
+                            if(SlotOf(receipt)!=slot||Receipt(bytes)!=receipt)throw new ArgumentException(nameof(receipt));
+                            staged=Waiting(root,slot);
+                            FlushCopy(staged,bytes);
+                        }
+                        try{Publish(temp,path,backup);}
+                        catch{if(staged!=null)RemoveTemp(staged);throw;}
+                    }
+                }else Publish(temp,path,backup);
+            }catch{
+                RemoveTemp(temp);
+                throw;
             }
         }
     }

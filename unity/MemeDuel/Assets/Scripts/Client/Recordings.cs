@@ -19,16 +19,21 @@ namespace MemeDuel
         enum ResultPart { Table, Last, Lock, Replay }
         sealed class ResultWrite
         {
-            public readonly string file,json;
+            public readonly string file,json,receipt;
             public readonly MatchFile game;
             public readonly Board state;
             public ResultPart part;
+            public bool secured;
             public FileStream shelf;
 
             public ResultWrite(string file,MatchFile game,Board state)
             {
                 this.file=file;this.game=game;this.state=state;
                 json=JsonUtility.ToJson(game);
+                var key=LocalWinKey(file,game,state);
+                if(key==null)return;
+                receipt=PendingName(key);
+                json=Journal.MarkWin(json,receipt);
             }
         }
         ResultWrite resultWrite;
@@ -44,7 +49,7 @@ namespace MemeDuel
             try{
                 if(job.part==ResultPart.Table){
                     job.part=ResultPart.Last;
-                    try{moveSave=Journal.StoreMove("last",job.json);return;}
+                    try{moveSave=Journal.StoreMove("last",job.json,job.secured?job.receipt:null);return;}
                     catch(Exception){failed=true;}
                 }
                 if(job.part==ResultPart.Last){
