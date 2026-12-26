@@ -15,6 +15,7 @@ $null=New-Item -ItemType Directory -Path $leaf
 $client=Join-Path $root 'unity/MemeDuel/Assets/Scripts/Client'
 $files=@('AlbumRules','AlbumLedger','Journal')|ForEach-Object {Join-Path $client "$_.cs"}
 $files+=Join-Path $PSScriptRoot 'CollectionTest.cs'
+$files+=Join-Path $client 'Clans.cs'
 $utf8=[Text.UTF8Encoding]::new($false)
 $opts=@('-target:exe','-nologo','-nostdlib','-warnaserror',('-out:"'+$leaf+'/test.dll"'))
 $opts+=@(Get-ChildItem -LiteralPath $runtime.FullName -File -Filter 'System.*.dll'|Where-Object {$_.Name -notmatch '\.Native\.'}|ForEach-Object {'-r:"'+$_.FullName+'"'})

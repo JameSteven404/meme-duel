@@ -1,6 +1,6 @@
 // Run with check-collection.ps1. This is a file-system and rule test, not a Unity launch.
-// Only the two serialization calls use a substitute. The Player's ledger scenario
-// also exercises the real JsonUtility, Resources, and a completed Rust duel.
+// Use a minimal catalogue and System.Text.Json here. The Player's ledger scenario
+// also exercises the real Library, JsonUtility, Resources, and a completed Rust duel.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -20,7 +20,14 @@ namespace UnityEngine
         public static string ToJson(object obj)=>JsonSerializer.Serialize(obj,Options);
     }
 }
-namespace MemeDuel { internal sealed class MatchFile {} }
+namespace MemeDuel
+{
+    internal sealed class MatchFile {}
+    internal sealed class Entry { public string kind; public PrintInfo original; }
+    internal sealed class PrintInfo { public string id,code,family; public bool held; }
+    // Clans.Name runs unchanged. Only the display helper Clans.Line needs this stub.
+    internal static class DuelLanguage { public static bool Native=>true; public static string Exact(string text)=>text; }
+}
 
 internal static class CollectionTest
 {
@@ -55,6 +62,103 @@ internal static class CollectionTest
         f();
         Check(a==File.ReadAllText(SourcePath),name);
     }
+    static void Progress(AlbumRules rules,JsonElement source,HashSet<string> active,Dictionary<string,JsonElement> decks)
+    {
+        Reset("pages");
+        var bank=new AlbumBank(rules,new First());
+        Entry Read(JsonElement row)
+        {
+            string Text(string key)=>row.GetProperty(key).GetString();
+            string code=Text("code");
+            return new Entry{kind=Text("kind"),original=new PrintInfo{
+                code=code,id=Text("id"),family=Text("family"),
+                held=!active.Contains(code)||(row.TryGetProperty("held",out var h)&&h.GetBoolean())}};
+        }
+        var cards=source.EnumerateArray().Select(Read).ToArray();
+        var ids=cards.ToDictionary(c=>c.original.code,c=>c.original.id);
+        var empty=bank.Progress(bank.Read(),cards);
+        Check(!File.Exists(SourcePath)&&empty.Revision==0&&empty.All.Collected==0&&empty.All.Total==rules.Count&&
+            empty.All.Missing==rules.Count&&empty.All.Cover==AlbumCover.Hidden,"read-only empty album");
+        Check(empty.All.Active==cards.Count(c=>!c.original.held)&&empty.All.Shelved+empty.All.Active==cards.Length&&
+            empty.All.OutsidePool==empty.All.Active-rules.Count,"ungraded active vs shelved");
+        Check(empty.ByFamily.Values.Sum(p=>p.Total)==rules.Count&&empty.ByFamily.Values.Any(p=>p.Total==0)&&
+            empty.ByFamily.Values.Where(p=>p.Total==0).All(p=>p.Cover==AlbumCover.Unavailable&&!p.PoolComplete&&!p.ActiveComplete),
+            "no cover for an empty family");
+        var monsters=cards.Where(c=>c.kind=="monster"&&rules.Grade(c.original.id)>=0).ToArray();
+        Check(empty.ByClan.Count==2&&empty.ByClan.Values.Sum(p=>p.Total)==monsters.Length,"spells and traps have no clan");
+        Check(empty.ByClan[Clans.Moving].Total==14&&empty.ByClan[Clans.Still].Total==38&&rules.Count==94&&
+            empty.ByFamily.Count(g=>g.Value.Total>0)==11,"approved pool by clan and family");
+        var first=cards.First(c=>rules.Grade(c.original.id)>=0);
+        var conflicting=new Entry{kind=first.kind,original=new PrintInfo{code=first.original.code,id=first.original.id,family="other"}};
+        Throws<InvalidDataException>(()=>bank.Progress(bank.Read(),cards.Append(conflicting)),"conflicting family for one ID");
+        Throws<InvalidDataException>(()=>bank.Progress(bank.Read(),cards.Where(c=>c!=first)),"missing eligible slot");
+        var retired=new AlbumLedger();
+        foreach(string id in new[]{"retired-card",ids["X6"],cards.First(c=>!c.original.held&&rules.Grade(c.original.id)<0).original.id})
+            retired.Credit(new AlbumCard{id=id,power="N"},false);
+        Check(retired.Valid()&&bank.Progress(retired,cards).All.Collected==0,"archived and ungraded stock cannot fill a slot");
+
+        foreach(var prize in rules.Policy.prizes){
+            var deck=decks[prize.deck];
+            var grant=new[]{"main","extra"}.SelectMany(key=>deck.GetProperty(key).EnumerateArray()).Select(c=>ids[c.GetString()]);
+            Check(bank.Win("chapter/"+prize.episode,grant),"each chapter grants its bound deck");
+            if(prize.episode==0){
+                var chapter=bank.Progress(bank.Read(),cards);
+                Check(chapter.All.Collected==22&&chapter.ByClan[Clans.Moving].Collected==6&&
+                    chapter.ByClan[Clans.Still].Collected==12,"first chapter counts distinct cards and excludes four non-monsters from clans");
+            }
+        }
+        var earned=bank.Read();
+        var full=bank.Progress(earned,cards.Concat(cards));
+        Check(earned.stock.All(s=>s.Free==0)&&earned.Owned(ids["Q8"])>=2&&full.All.Total==rules.Count&&
+            full.All.Collected==rules.Count&&full.All.Cards.Count(c=>c.id==ids["Q8"])==1,"shared code counts once even with bound copies");
+        Check(full.ByClan.Values.All(p=>p.PoolComplete&&!p.ActiveComplete&&p.Cover==AlbumCover.CurrentPool)&&
+            full.All.PoolComplete&&!full.All.ActiveComplete&&full.Revision==earned.revision,"edition completion is not full library completion");
+        var seal=full.ByFamily["phong-an"];
+        Check(seal.Total==5&&seal.Shelved==1&&seal.OutsidePool==0&&seal.ActiveComplete&&seal.Cover==AlbumCover.AllActive&&
+            !seal.Cards.Any(c=>c.id==ids["X6"]),"all active seal pieces, X6 shelved");
+        foreach(var row in cards.Where(c=>rules.Grade(c.original.id)>=0)){
+            var c=row.original;
+            var subset=new AlbumLedger{stock=earned.stock.Where(s=>s.id!=c.id).ToList()};
+            var cut=bank.Progress(subset,cards);
+            string clan=Clans.Name(row);
+            Check(cut.All.Missing==1&&cut.All.Cards.Single(s=>!s.owned).id==c.id&&cut.ByFamily[c.family].Missing==1&&
+                cut.ByFamily[c.family].Cover==AlbumCover.Hidden&&cut.ByClan.Values.Sum(p=>p.Missing)==(clan==""?0:1)&&
+                (clan==""||cut.ByClan[clan].Missing==1),"remove each stable ID "+c.code);
+        }
+        CheckSame(()=>Check(bank.Progress(earned,cards).All.PoolComplete,"re-reading completion"),"viewing a cover never writes");
+
+        // Earn the last card in two finishes, salvage both, then craft it back.
+        Reset("last-copy");
+        string pack=rules.Policy.packs.First(p=>p.common==rules.Policy.size).key;
+        string item=ids[rules.Policy.groups[0].codes[0]];
+        bank.Win("fixture",full.All.Cards.Where(c=>c.id!=item).Select(c=>c.id));
+        for(int i=0;i<10&&bank.Read().balance<2*rules.Policy.price;i++)bank.Win("credit/"+i);
+        var shiny=new AlbumBank(rules,new Roll{coat=9999});
+        bank.Open(pack,1,bank.Read().revision);
+        shiny.Open(pack,1,shiny.Read().revision);
+        var both=bank.Read();
+        var before=bank.Progress(both,cards);
+        Check(before.All.PoolComplete&&both.stock.Count(s=>s.id==item)==2,"multiple finishes count as one slot");
+        bank.Salvage(item,"N",0,both.Stack(item,"N",0).Free,both.revision);
+        var one=shiny.Read();
+        Check(shiny.Progress(one,cards).All.PoolComplete,"last finish still present");
+        shiny.Salvage(item,"N",1,one.Stack(item,"N",1).Free,one.revision);
+        var none=bank.Read();
+        var lost=bank.Progress(none,cards);
+        Check(!lost.All.PoolComplete&&lost.All.Missing==1&&lost.ByClan[Clans.Moving].Cover==AlbumCover.Hidden&&
+            before.All.PoolComplete&&lost.Revision==before.Revision+2,"salvaging final copy hides cover, history does not count");
+        bank.Craft(item,none.revision);
+        var again=shiny.Read();
+        Check(shiny.Progress(again,cards).ByClan[Clans.Moving].PoolComplete&&again.balance==both.balance&&
+            again.rewards.SequenceEqual(both.rewards)&&again.goods.SequenceEqual(both.goods)&&again.history.Count==both.history.Count,
+            "regaining a cover creates no rewards or purchases");
+        again.Credit(new AlbumCard{id=item,power="UR",coat=2},false);
+        Check(again.Valid()&&bank.Progress(again,cards).All.Collected==rules.Count,"previous grade shares the slot");
+        again.stock.RemoveAll(s=>s.id==item&&s.power=="N");
+        Check(again.Valid()&&bank.Progress(again,cards).All.PoolComplete,"only the previous grade remains");
+        CheckSame(()=>Check(!bank.Win("fixture",new[]{item}),"repeat receipt after reassembly"),"no extra earnings");
+    }
+
     static void Policy(AlbumRules rules,string json,Dictionary<string,string> ids)
     {
         AlbumPolicy Next()=>JsonUtility.FromJson<AlbumPolicy>(json);
@@ -214,6 +318,7 @@ internal static class CollectionTest
         string json=File.ReadAllText(Path.Combine(root,"unity/MemeDuel/Assets/Resources/AlbumPolicy.json"));
         var rules=new AlbumRules(JsonUtility.FromJson<AlbumPolicy>(json),Eligible);
         var decks=JsonDocument.Parse(Read("decks.json")).RootElement.EnumerateArray().ToDictionary(d=>d.GetProperty("id").GetString());
+        Progress(rules,source,active,decks);
         foreach(var p in rules.Policy.prizes){
             var d=decks[p.deck];
             foreach(string side in new[]{"main","extra"})

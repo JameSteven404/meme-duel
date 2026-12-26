@@ -12,6 +12,39 @@ namespace MemeDuel
         {
             public override int Next(int maxValue)=>0;
         }
+        string CheckAlbumPages(AlbumBank wallet,AlbumLedger earned,string[] gift)
+        {
+            var pages=wallet.Progress(earned,db.cards);
+            var unique=gift.Distinct().ToArray();
+            Verify(pages.Revision==earned.revision&&pages.All.Total==wallet.Rules.Count&&
+                pages.All.Active==db.Playable&&pages.All.Shelved==db.cards.Length-db.Playable,
+                "album matches the current library");
+            Verify(pages.All.Collected==unique.Length&&pages.All.Cards.All(c=>c.owned==unique.Contains(c.id))&&
+                pages.ByFamily.Values.Sum(p=>p.Collected)==unique.Length,"bound cards fill one slot per ID");
+            foreach(string clan in new[]{Clans.Moving,Clans.Still}){
+                var page=pages.ByClan[clan];
+                var entries=db.cards.Where(c=>Clans.Name(c)==clan).ToArray();
+                Verify(page.Collected==entries.Count(c=>unique.Contains(c.original.id))&&
+                    page.Active==entries.Count(c=>!c.original.held)&&page.Shelved==entries.Count(c=>c.original.held)&&
+                    page.Cards.All(c=>Clans.Name(db.cards[db.Id(c.id)])==clan),"real clan membership "+clan);
+            }
+
+            // Preview a full edition entirely in memory. Keep the earned save untouched.
+            var sample=new AlbumLedger();
+            foreach(var slot in pages.All.Cards)
+                sample.Credit(new AlbumCard{id=slot.id,power=AlbumRules.Powers[wallet.Rules.Grade(slot.id)]},true);
+            var full=wallet.Progress(sample,db.cards);
+            Verify(full.All.Cover==AlbumCover.CurrentPool&&full.ByClan.Values.All(p=>p.Cover==AlbumCover.CurrentPool)&&
+                full.ByFamily["phong-an"].Cover==AlbumCover.AllActive&&wallet.Read().revision==earned.revision,
+                "current edition vs all active cards, no extra reward");
+            string Line(string key){
+                var page=pages.ByClan[key];
+                return key+" "+page.Collected+"/"+page.Total+" · active "+page.Active+" · shelved "+page.Shelved;
+            }
+            return "\n"+Line(Clans.Moving)+"\n"+Line(Clans.Still)+"\nUnique "+pages.All.Collected+"/"+pages.All.Total+
+                " · active "+pages.All.Active+" · shelved "+pages.All.Shelved+" · families "+pages.ByFamily.Values.Count(p=>p.Total>0);
+        }
+
         IEnumerator LedgerTest()
         {
             Verify(isAudit&&Path.GetFullPath(Journal.Root)==Path.Combine(audit,"profile")&&!Journal.Has(AlbumBank.FileKey),
@@ -47,6 +80,7 @@ namespace MemeDuel
             var earned=wallet.Read();
             Verify(earned.balance==policy.win&&earned.rewards.SequenceEqual(new[]{"chapter/0"})&&
                 earned.stock.Sum(s=>s.bound)==gift.Length&&earned.stock.All(s=>s.Free==0),"protected set, one victory receipt");
+            string pages=CheckAlbumPages(wallet,earned,gift);
             Verify(SaveGame(),"second save");
             creditedHere.Clear();
             var saved=ReadMatch("chapter",out var end);
@@ -81,7 +115,7 @@ namespace MemeDuel
                 finished.stock.Sum(s=>s.bound)==gift.Length,"salvage and craft against the same grade");
             File.WriteAllText(Path.Combine(audit,"ledger.log"),"Power entries "+rules.Count+"; bound "+gift.Length+
                 "; receipts "+finished.rewards.Count+"; open "+finished.history.Count+"; drops "+finished.history.Sum(h=>h.cards.Length)+
-                "; revision "+finished.revision+"; replay did not duplicate; craft preserved gift.");
+                "; revision "+finished.revision+"; replay did not duplicate; craft preserved gift."+pages);
         }
     }
 }

@@ -10,12 +10,12 @@ Tiền chỉ do chơi. Mực in thu được khi phân rã được giữ riêng
 
 [AlbumPolicy.json](../../unity/MemeDuel/Assets/Resources/AlbumPolicy.json) là tệp nguồn. Unity đóng tệp vào Resources. Đổi tệp rồi dựng lại, không cần sửa hàm bốc. Đợt đầu dùng 94 lá thuộc bốn bộ đã duyệt ảnh, chung một kho và bốn gói theo chủ đề. Các lá còn lại chờ duyệt bậc. Mỗi mã phải có luật, có đối chiếu ảnh và đang mở. Không tạo lá. Mã ổn định trong bản lưu là `original.id`. Lưu nguyên bậc tại lúc nhận. `groups[].power` là bậc sức mạnh tạm phục vụ sổ, độc lập với `PrintInfo.rarity` của lớp trang trí cũ. `coat` của từng bản in có ba mức Giấy mộc, Ánh tơ, Vân sao. Sổ chưa thay hình trên bàn.
 
-Số liệu do Claude chuyển ngày 26/12 đang chờ đối chiếu. Tổng mỗi hàng cân nặng là 10.000. Các giá trị dưới đây chỉ mô tả cấu hình hiện tại.
+Lúc 21:23 ngày 26/12/2026, Claude xác nhận đã đối chiếu bảng tỷ lệ gói 8 lá, bảo đảm UR và lớp in trong Master Duel. Xem mục 7 của hồ sơ đối chiếu `HO-SO-MASTER-DUEL.md` trong thư mục làm chung. Mỗi hàng tỷ lệ có tổng trọng số 10.000. Giá, thưởng và cách xếp bậc cho 94 mã của Meme Duel vẫn là đề xuất thử nghiệm.
 
 | Vị trí trong lượt mở | N | R | SR | UR |
 | --- | ---: | ---: | ---: | ---: |
 | Lá 1 đến 7 | 55% | 35% | 7,5% | 2,5% |
-| Lá cuối mỗi gói lẻ | 0% | 90% | 7,5% | 2,5% |
+| Lá 8 của gói lẻ và chín gói đầu hộp | 0% | 90% | 7,5% | 2,5% |
 | Lá cuối của hộp 10 gói | 0% | 0% | 80% | 20% |
 | Lá cuối hộp đã có bảo đảm | 0% | 0% | 0% | 100% |
 
@@ -23,6 +23,37 @@ Số liệu do Claude chuyển ngày 26/12 đang chờ đối chiếu. Tổng m�
 - Hộp không có UR thì hộp kế tiếp của cùng loại hưởng bảo đảm. Mở lẻ không tạo hay xóa bảo đảm. Hộp đã hứa vẫn trả UR ở ô cuối ngay cả khi bốc được UR trước ô đó.
 - Giấy mộc, Ánh tơ, Vân sao có tỷ lệ 90%, 10%, 0% ở N/R và 90%, 9%, 1% ở SR/UR. Chế một lá dùng 30 Mực in đúng bậc. Phân rã nhận lần lượt 10, 15 và 30. Bản tặng và bản tự kiếm của cùng một lá, cùng bậc, cùng lớp in có thể ở cùng chồng nhưng chỉ số bản tự kiếm được phân rã.
 - Đổi chính sách cần tăng `table`. Giữ mã gói khi chỉ chỉnh tỷ lệ để lời hứa cũ còn hiệu lực. Tên mới có bản dịch trong `arena/data/i18n/album-ledger.json`.
+
+Gói tham khảo 85 mã chia thành 25 N, 25 R, 22 SR và 13 UR. Kho 94 mã của Meme Duel hiện có 34 N, 26 R, 22 SR và 12 UR. Tỷ lệ bốc theo bậc độc lập với số mã trong mỗi bậc. Vé một lá 70% SR và 30% UR là ý tưởng từ hồ sơ tham khảo, chưa phát hành ở Meme Duel. Chưa có nguồn cấp vé hoặc giao dịch dùng vé.
+
+## Tiến độ từng tộc và từng hệ
+
+Một ô trong sổ ứng với một `original.id` đã có bậc. Mỗi ô tính 0 hoặc 1. Chỉ cần giữ một bản, kể cả bản tặng bị khóa. Lá Q8 có trong cả bộ Ai Hỏi và bộ Đấu Đồ vẫn chỉ chiếm một ô. Bản khác lớp in hoặc từng nhận ở bậc khác cũng dùng chung ô đó. Lịch sử mở gói không chứng minh còn sở hữu lá.
+
+[Clans.Name](../../unity/MemeDuel/Assets/Scripts/Client/Clans.cs) xếp mỗi quái vào một trong [hai tộc meme](HAI-TOC-MEME.md). Phép và bẫy không thuộc tộc. Hệ dùng trường `original.family` của từng lá trong kho. Ngày 26/12/2026, cả 94 mã được chia vào 11 hệ. Kho còn 24 hệ chưa có lá nào được đưa vào đợt này. Tên gói, tên lá, bộ đang dùng và tệp GIF đều không quyết định cách chia sổ.
+
+| Nhóm lá | Có trong đợt này | Đang mở ngoài đợt | Tổng đang mở | Đã cất |
+| --- | ---: | ---: | ---: | ---: |
+| Meme GIF | 14 | 151 | 165 | 20 |
+| Meme tĩnh | 38 | 265 | 303 | 32 |
+| Phép | 25 | 258 | 283 | 0 |
+| Bẫy | 17 | 113 | 130 | 0 |
+| Toàn kho | 94 | 787 | 881 | 52 |
+
+Đọc `var book=CardAlbum.Read()` rồi `var pages=CardAlbum.Progress(book,db.cards)`. Truyền toàn bộ kho vào hàm trước khi lọc để tính được những mã ngoài đợt. Giữ kết quả theo `pages.Revision` và đọc lại sau giao dịch hoặc khi cửa sổ khác thay sổ. Mỗi mục trong `pages.ByClan`, `pages.ByFamily` và phần tổng `pages.All` có cùng cách tính.
+
+- `Cards` giữ các ô của đợt theo thứ tự kho. Dùng `id` để tìm đúng mặt lá và `owned` để biết ô nào cần hiện màu xám.
+- Hiện `Collected / Total` cho đợt đang thu thập. `Missing` là số mã còn cần tìm trong đợt. `Active` gồm cả `OutsidePool` đang mở ngoài đợt. `Shelved` là số mã đã cất, không yêu cầu người chơi tìm.
+- Khi `PoolComplete` bật, người chơi đã gom đủ phần phát hành trong đợt này. `ActiveComplete` chỉ bật khi đã gom đủ và toàn bộ mã đang mở của nhóm đã có mặt trong đợt.
+
+| Trạng thái `Cover` | Ý nghĩa |
+| --- | --- |
+| `Unavailable` | Nhóm chưa có ô được phát hành. Không tính 0/0 là hoàn tất. |
+| `Hidden` | Còn thiếu ít nhất một mã của đợt. |
+| `CurrentPool` | Đủ đợt này. Chẳng hạn đủ 14/14 Meme GIF vẫn còn 151 mã đang mở ngoài sổ. |
+| `AllActive` | Đủ cả nhóm đang mở. Hệ Phong Ấn có 5/5 mã, riêng X6 đã cất. |
+
+Bìa phản ánh số lá **đang giữ**. Phân rã bản cuối làm ô đó trở về trạng thái thiếu và ẩn bìa. Khi có lại lá, bìa hiện trạng thái đủ nếu các ô khác còn đủ. Việc này không tạo tiền, vật phẩm hay biên nhận. Trạng thái được tính từ sổ khi đọc, không thêm trường vào hồ sơ cũ. Dữ liệu hiện chưa kèm tranh bìa mới hoặc màn lật sổ.
 
 ## Ghép vào giao diện
 
@@ -34,6 +65,6 @@ Từ mã máy khách, lấy `CardAlbum.Read()` khi vào màn, giữ `revision` c
 
 ## Kiểm
 
-- `./scripts/arena/check-collection.ps1` dùng Roslyn đi kèm Unity, chạy mã giao dịch và Journal thật trong thư mục thử. Thay hai lời gọi JsonUtility bằng System.Text.Json cho kiểm ngoài Player. Quét các ngưỡng tỷ lệ, nhận lại, tranh chấp hai cửa sổ, bảo đảm gói, tệp chỉ đọc, phục hồi và cả hai tệp cùng hỏng.
+- `./scripts/arena/check-collection.ps1` dùng Roslyn đi kèm Unity, chạy mã giao dịch và Journal thật trong thư mục thử. Kiểm ngoài Player dùng System.Text.Json và chỉ đọc các trường cần thiết từ kho. Dùng chính Clans.cs để chia tộc. Thử bốn bộ tặng, bỏ lần lượt từng mã trong 94 mã, mất bản cuối rồi chế lại, kiểm không trả thưởng lặp. Quét các ngưỡng tỷ lệ, nhận lại, tranh chấp hai cửa sổ, bảo đảm gói, tệp chỉ đọc, phục hồi và cả hai tệp cùng hỏng.
 - `node scripts/arena/languages.mjs --unity` kiểm bản dịch, ký tự và gói dữ liệu.
-- Trong ca được dùng game, chạy `./scripts/arena/check-player.ps1 -Player <đường-dẫn> -Scenario ledger -Label <nhãn-mới>`. Lượt này thắng thật chương đầu, thử đọc lại, sau đó cấp các biên nhận giả lập riêng trong hồ sơ QA để thử cả hộp với JsonUtility thật. Xem `ledger.log`.
+- Trong ca được dùng game, chạy `./scripts/arena/check-player.ps1 -Player <đường-dẫn> -Scenario ledger -Label <nhãn-mới>`. Lượt này thắng thật chương đầu, thử đọc lại, sau đó cấp các biên nhận giả lập riêng trong hồ sơ QA để thử cả hộp với JsonUtility thật. Xem `ledger.log` để đối chiếu tiến độ từng tộc sau bộ tặng đầu tiên. Dự kiến đủ 22 mã riêng, gồm 6 Meme GIF, 12 Meme tĩnh cùng 1 phép và 3 bẫy.
