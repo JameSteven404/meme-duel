@@ -244,7 +244,7 @@ Chặng lấy khi ghi sự kiện. Vùng và bên lấy theo vị trí lá ngay 
 | Chặng | Deck | Hand | Monster | Support | Ground | Grave | Out | Extra | Under | Void | ∅ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Draw | K/K | K/K | 78/1449 | 2/1 | K/K | 80/176 | K/K | K/K | K/K | K/K | N/N |
-| Standby | K/K | K/K | 5193/6046 | 11/11 | K/K | 2457/2457 | K/K | K/K | K/K | K/K | N/N |
+| Standby | K/K | K/K | 5193/8146 | 11/11 | K/K | 2457/2457 | K/K | K/K | K/K | K/K | N/N |
 | Main1 | K/K | 743/429 | 3/0 | 0/1 | K/K | 7/155 | 4177/22546 | K/K | K/K | K/K | N/N |
 | BattleStart | K/K | K/K | 8967/3012 | 81/603 | K/K | 9977/K | K/K | K/K | K/K | K/K | N/N |
 | BattleStep | K/K | 8515/K | 3/45 | 3/2 | K/K | 4377/199 | K/K | K/K | K/K | K/K | N/N |
@@ -284,7 +284,7 @@ Chặng lấy khi ghi sự kiện. Vùng và bên lấy theo vị trí lá ngay 
 | Chặng | Deck | Hand | Monster | Support | Ground | Grave | Out | Extra | Under | Void | ∅ |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Draw | K/K | 1284/2042 | 78/349 | 0/0 | K/K | 17/80 | K/K | K/498 | K/K | K/K | N/N |
-| Standby | K/K | 2552/6775 | 1/53 | 1/0 | K/K | 687/1755 | K/K | K/18751 | K/K | K/K | N/N |
+| Standby | K/K | 2552/6775 | 1/53 | 1/0 | K/K | 1424/1755 | K/K | K/18751 | K/K | K/K | N/N |
 | Main1 | K/K | 62/54 | 0/786 | 0/0 | 0/K | 0/0 | 266/K | 30/1751 | K/K | K/K | N/N |
 | BattleStart | K/K | K/K | 1591/3012 | 79/35 | K/K | 8421/9977 | K/K | K/K | K/K | K/K | N/N |
 | BattleStep | K/K | 38/778 | 16/3 | 2/2 | K/2 | 199/232 | K/21297 | 71/K | K/K | K/K | N/N |

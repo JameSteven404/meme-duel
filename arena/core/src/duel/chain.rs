@@ -1062,12 +1062,15 @@ impl State {
         self.actor = Some(l.seat);
         let mut over = false;
         if end == Fate::Applied {
+            // TGT-3 chỉ bỏ cả mắt xích nếu chưa từng chọn được mục tiêu.
+            // Mất mục tiêu sau đó làm hỏng thao tác cần lá ấy. items() vẫn
+            // xử lý các phần độc lập và kiểm từng từ nối (TRG-20 đến TRG-23).
+            let declared = e.target.is_empty() || l.targets.iter().any(|t| !t.is_empty());
             // "Lá đó" phải còn ở chỗ cũ và còn đúng mô tả (TGT-4, TGT-5).
             for (k, p) in e.target.iter().enumerate() {
                 l.targets[k]
                     .retain(|o| self.here(*o) && self.fits(&p.of, o.uid, l.seat, Some(l.src.uid)));
             }
-            let aimed = e.target.is_empty() || l.targets.iter().any(|t| !t.is_empty());
             let mut cx = Cx {
                 seat: l.seat,
                 src: l.src,
@@ -1083,7 +1086,7 @@ impl State {
             };
             let old = (self.log.len(), self.mods.len());
             self.acted = false;
-            if aimed {
+            if declared {
                 match self.items(&mut cx, &e.run) {
                     // Ván hết ngay trong lúc giải: mắt xích này vẫn là đã làm xong việc của nó.
                     Err(Halt::Over) => over = true,
