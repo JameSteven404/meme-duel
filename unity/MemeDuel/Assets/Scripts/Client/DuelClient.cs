@@ -205,6 +205,7 @@ namespace MemeDuel
         }
         void Change(Place next)
         {
+            prints?.StopReadingFaces();
             CancelCarry();StopFieldDrag();clearView=null;phaseMenu=null;
             EndDeal();
             if((page==Place.Arena&&next!=Place.Arena&&arenaNotice)||(localNotice&&next!=page))toastEnd=0;
@@ -302,10 +303,14 @@ namespace MemeDuel
         }
         void LateUpdate()
         {
+            if(prints!=null&&prints.ReadingFaces){
+                if(page==Place.Arena&&!isReview&&!NetworkMatch&&!Board.Over)prints.ReadNextFace();
+                else prints.StopReadingFaces();
+            }
             prints?.Trim();
             // Both docks have reserved space in the HUD, even while choosing a response.
         }
-        void OnDestroy(){prints?.ReleaseSleeves();Application.wantsToQuit-=ReadyToQuit;FinishMoveSave();StopRoom();CloseClipRoom();framer?.Dispose();stage?.DisposeView();G.Touch=null;G.Point=null;G.Inspected=null;StudioModel.Clear();}
+        void OnDestroy(){prints?.StopReadingFaces();prints?.ReleaseSleeves();Application.wantsToQuit-=ReadyToQuit;FinishMoveSave();StopRoom();CloseClipRoom();framer?.Dispose();stage?.DisposeView();G.Touch=null;G.Point=null;G.Inspected=null;StudioModel.Clear();}
         void CheckKeys()
         {
             if(isAudit)return;

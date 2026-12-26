@@ -5,6 +5,11 @@ using UnityEngine;
 
 namespace MemeDuel
 {
+    internal sealed partial class Prints
+    {
+        internal int CachedForBotAudit=>cache.Count;
+        internal int SpareForBotAudit=>unusedFaces.Count;
+    }
     internal sealed partial class DuelClient
     {
         BotFrameRecorder botFrames;
@@ -63,6 +68,10 @@ namespace MemeDuel
                 Verify(hints>0&&log.Batches>before&&Board.Over&&queuedEnd&&!needsSave&&saveIssue==null&&
                     savedAtEnd&&recordedAtEnd&&resultWrite==null,"bot moves and durable result");
                 Verify(log.Count-answers>log.Batches-before,"at least one multi-answer batch");
+                Verify(!prints.ReadingFaces,"no work left after the match");
+                if(round==1&&SystemInfo.graphicsMemorySize>=4096)
+                    Verify(prints.PreparedFaces>0&&prints.PreparedFaces<=76,"bounded, local texture preparation");
+                Debug.Log($"Prints • round={round}, prepared={prints.PreparedFaces}, cached={prints.CachedForBotAudit}");
                 Verify(log.Thoughts>thoughts&&log.Thoughts-thoughts<=log.Batches-before,"separate idle updates for level 2 decisions");
                 var saved=Journal.Read<MatchFile>(ActiveFile);
                 Verify(saved.level==level&&saved.tape.Length==Board.rev&&!saved.tape.late,"complete level 2 tape");
@@ -73,7 +82,14 @@ namespace MemeDuel
                     "latest replay holds the committed tape");
                 Verify(previous==null||previous==tape,"same moves with the same seed");
                 previous=tape;
-                if(round<rounds){Home();yield return Drawn;}
+                if(round<rounds){
+                    int beforeExit=prints.CachedForBotAudit,spare=prints.SpareForBotAudit;
+                    Home();
+                    Verify(!prints.ReadingFaces&&prints.SpareForBotAudit==0&&prints.CachedForBotAudit<=beforeExit,
+                        "unseen faces released on leaving a duel");
+                    Debug.Log($"Prints • unseen={spare}, after leaving={prints.CachedForBotAudit}");
+                    yield return Drawn;
+                }
             }
             log.Write(audit,level,seed);
             sampleCount=log.Batches;
