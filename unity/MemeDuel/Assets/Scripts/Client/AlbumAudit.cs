@@ -27,6 +27,19 @@ namespace MemeDuel
         internal bool ReviewedShelf=>modal==Window.Shelf&&shelf==DeckShelf.Reviewed;
         internal bool MatchesDeck(Deck deck)=>draft.id==deck.id&&Same(draft.main,deck.main)&&Same(draft.extra,deck.extra);
 
+        internal void CheckShelfArt()
+        {
+            for(int i=0;i<db.PlayCount;i++){
+                var deck=db.PlayDeck(i);
+                var (cover,pending)=ShelfArt(deck);
+                bool Missing(string key)=>prints.Pending(db.Id(key));
+                int copies=Array.FindAll(deck.main,Missing).Length+Array.FindAll(deck.extra,Missing).Length;
+                if(pending!=copies||cover<0||prints.Pending(cover)&&pending<deck.main.Length+deck.extra.Length||
+                    db.IsCurated(i)&&pending!=0)
+                    throw new InvalidOperationException("Shelf cover or pending copy count "+deck.id);
+            }
+        }
+
         internal void CheckReviewedEdit(Deck deck)
         {
             if(!MatchesDeck(deck)||HasDraft)throw new InvalidOperationException("Wrong reviewed list");
@@ -118,6 +131,15 @@ namespace MemeDuel
 
         internal void CheckLocalizedSearch()
         {
+            var fromBuild=packed??AlbumIndex.Load(db);
+            if(fromBuild!=null)
+            {
+                var fromSource=FoldCatalogue();
+                for(int i=0;i<fromSource.Length;i++)
+                    if((fromBuild[i]??"")!=(fromSource[i]??""))
+                        throw new InvalidOperationException("Search index mismatch "+db.cards[i].original.code);
+                Debug.Log("Album index verified • "+db.Playable);
+            }
             string original=DuelLanguage.Code, oldQuery=query;
             int oldSelection=selected;
             bool oldSource=fromDeck;
@@ -279,6 +301,8 @@ namespace MemeDuel
             Snap("reviewed-shelf");
             yield return Press("Bộ mẫu   "+db.decks.Length);
             Verify(!libraryRoom.ReviewedShelf,"stock presets remain accessible");
+            libraryRoom.CheckShelfArt();
+            Snap("stock-shelf");
             yield return Press(FullArtLabel);
             yield return Press("Mở bộ "+db.curated[1].deck.name);
             libraryRoom.CheckReviewedEdit(db.curated[1].deck);

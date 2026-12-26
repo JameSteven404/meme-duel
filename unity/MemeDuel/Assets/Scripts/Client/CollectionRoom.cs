@@ -46,6 +46,7 @@ namespace MemeDuel
         readonly List<int> main = new List<int>(), extra = new List<int>();
         readonly List<Deck> slots = new List<Deck>(), undo = new List<Deck>();
         readonly Dictionary<Deck, string> shelfIssues = new Dictionary<Deck, string>();
+        readonly Dictionary<Deck, (int cover, int pending)> shelfArt = new Dictionary<Deck, (int, int)>();
         readonly HashSet<int> pins = new HashSet<int>();
         readonly Dictionary<(string, int, int, bool), string> captions = new Dictionary<(string, int, int, bool), string>();
         readonly Dictionary<int, float> ellipsisWidths = new Dictionary<int, float>();
@@ -159,10 +160,21 @@ namespace MemeDuel
         string RuleText(int id)
         {
             if (index[id] != null) return index[id];
+            if (!checkedPack && (ruleRequest == null || ruleRequest.isDone))
+            {
+                checkedPack = true;
+                packed = AlbumIndex.Load(db, ruleRequest);
+                ruleRequest = null;
+            }
+            return index[id] = packed == null ? FoldCard(id) : packed[id];
+        }
+
+        string FoldCard(int id)
+        {
             Entry c = db.cards[id];
             var source = db.Evidence(id);
             string groups = c.GroupNames, typeLabel = TypeLabel(c);
-            return index[id] = names[id] + " " + codes[id] + " " + FoldRule(string.Join(" ",
+            return names[id] + " " + codes[id] + " " + FoldRule(string.Join(" ",
                 c.original.code, c.former, source.meme, source.alias, c.family_name, groups, c.theme, c.role, c.title, c.text, Shown(c.text),
                 Shown(c.title), Shown(c.role), Shown(c.theme), Shown(groups), Shown(typeLabel), c.Kind, c.style, typeLabel, c.tuner ? "tuner" : "", c.scale > 0 ? "pendulum con lắc" : ""));
         }
@@ -290,6 +302,7 @@ namespace MemeDuel
 
         public void Open(int preset, Deck custom, bool editing = false, bool reviewed = false)
         {
+            if (!checkedPack && ruleRequest == null) ruleRequest = AlbumIndex.Request();
             modal = Window.None;
             sourceVisible = false;
             confirmed = null;
@@ -980,6 +993,8 @@ namespace MemeDuel
             }
             if (Button(R(1192, 32, 152, 48), "Tủ bộ bài"))
             {
+                // Saves, private art and cropping may have changed since the last visit.
+                shelfArt.Clear();
                 shelf = slots.Count > 0 ? DeckShelf.Saved :
                     allowReviewed && db.IsCurated(db.PlayIndex(draft.id)) ? DeckShelf.Reviewed : DeckShelf.Stock;
                 shelfPage = 0;
@@ -1748,10 +1763,31 @@ namespace MemeDuel
             CloseButton(panel, 1416);
         }
 
+        (int cover, int pending) ShelfArt(Deck deck)
+        {
+            if (shelfArt.TryGetValue(deck, out var cached)) return cached;
+            int first = -1, cover = -1, pending = 0;
+            void Count(string[] cards)
+            {
+                foreach (string key in cards)
+                {
+                    int id = db.Id(key);
+                    if (id < 0) continue;
+                    if (first < 0) first = id;
+                    // Count copies in both zones, just like the deck totals.
+                    if (prints.Pending(id)) pending++;
+                    else if (cover < 0) cover = id;
+                }
+            }
+            Count(deck.main);
+            Count(deck.extra);
+            return shelfArt[deck] = (cover < 0 ? first : cover, pending);
+        }
+
         bool ShelfCard(Rect r, Deck deck)
         {
             bool onShelf = shelf == DeckShelf.Saved;
-            int id = deck.main.Length > 0 ? db.Id(deck.main[0]) : deck.extra.Length > 0 ? db.Id(deck.extra[0]) : -1;
+            var (id, pending) = ShelfArt(deck);
             bool active = draft.id == deck.id;
             bool hover = Hot(r);
             string reason = onShelf ? ShelfIssue(deck) : null;
@@ -1763,8 +1799,10 @@ namespace MemeDuel
             if (reason == null)
             {
                 float left = r.x + 149;
-                Text(R(left, r.y + 14, 231, 55), DuelLanguage.DeckName(deck.name), 19, Ivory, Face.Bold, TextAnchor.UpperLeft, true, 12, true);
-                Text(R(left, r.y + 70, 233, 26), count, 15, Pale, Face.Plain);
+                Text(R(left, r.y + 12, 231, pending > 0 ? 42 : 55), DuelLanguage.DeckName(deck.name), 19, Ivory, Face.Bold, TextAnchor.UpperLeft, true, 12, true);
+                Text(R(left, r.y + (pending > 0 ? 54 : 70), 233, 24), count, 15, Pale, Face.Plain);
+                if (pending > 0)
+                    Text(R(left, r.y + 78, 233, 24), "Chờ ảnh  " + pending, 15, Sun, Face.Bold);
                 Text(R(left, r.y + 103, 134, 32), active ? "Đang mở" : "Mở bộ", 16, Mint, Face.Bold);
             }
             else
