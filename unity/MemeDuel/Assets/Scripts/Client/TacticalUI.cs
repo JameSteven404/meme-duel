@@ -132,48 +132,87 @@ namespace MemeDuel
         }
         // A strong card that is special summoned was not advanced for: the title says how it came.
         string SummonTitle=>"Triệu hồi "+(stage.Channel==6&&stage.Shot.way=="special"?"đặc biệt":Styles[stage.Channel]);
+        int materialNoteVersion=-1;
+        string materialNoteLanguage,materialNote;
+        DuelStage materialNoteStage;
+        string MaterialNames()
+        {
+            if(materialNoteStage==stage&&materialNoteVersion==stage.MaterialVersion&&materialNoteLanguage==DuelLanguage.Code)
+                return materialNote;
+            var materials=stage.Materials;
+            var names=new string[materials.Count];
+            for(int i=0;i<names.Length;i++)
+                names[i]=materials[i]<0?DuelLanguage.Exact("Lá úp"):db.Name(materials[i]);
+            materialNote=string.Join("    +    ",names);
+            materialNoteStage=stage;materialNoteVersion=stage.MaterialVersion;materialNoteLanguage=DuelLanguage.Code;
+            return materialNote;
+        }
+        // A stack gets two lines. Keep the live values beside the rank and
+        // code: the printed values on the face can already be out of date.
+        void StackCaption(float y,string name,string detail,string values,Color accent)
+        {
+            float info=Width(detail,18,Face.Bold)+8,points=Width(values,29,Face.Count)+8;
+            float want=Mathf.Max(Width(name,36,Face.Smash)+56,info+points+80);
+            float span=Mathf.Clamp(want,488,isReview?784:1012);
+            float fit=Mathf.Min(1,(span-80)/(info+points));
+            info*=fit;points*=fit;
+            float start=800-(info+points+32)*.5f;
+            Box(R(800-span*.5f,y,span,108),C(0x040924,.969f),10);
+            Mid(R(820-span*.5f,y+2,span-40,58),name,36,Ivory,Face.Smash,20);
+            Mid(R(start,y+60,info,42),detail,18,accent,Face.Bold,14);
+            Box(R(start+info+15,y+69,2,24),accent);
+            Mid(R(start+info+32,y+60,points,42),values,29,Ivory,Face.Count,18);
+        }
         void SummonCaption()
         {
             var cue=stage.Shot;
-            int n=stage.Channel;float t=stage.Elapsed;
+            int n=stage.Channel;float t=stage.ArtClock;
             var accent=Color.Lerp(StylesColor[n],Ivory,n==4?.42f:.16f);
             var card=db.cards[cue.id];
             string rank=card.style=="link"?"LINK "+card.level:card.style=="xyz"?"HẠNG "+card.level:"CẤP "+card.level;
             if(t<1.21f){
                 float p=Mathf.Clamp01(t/.27f);
                 HudAlpha=Mathf.Min(Mathf.Clamp01(t/.2f),Mathf.Clamp01((1.21f-t)/.15f));
-                var rect=R(554,52-(1-p)*45,492,62);
-                Border(rect,Fade,accent,8,2);
-                Mid(rect,SummonTitle.ToUpperInvariant(),25,accent,Face.Smash);
+                string title=SummonTitle.ToUpperInvariant();
+                float cap=n==2?Mathf.Clamp(Width(title,24,Face.Smash)+56,248,552):492;
+                var rect=R(800-cap*.5f,52-(1-p)*45,cap,n==2?48:62);
+                if(n==2)Box(rect,Fade,6);else Border(rect,Fade,accent,8,2);
+                Mid(Inset(rect,2),title,n==2?24:25,accent,Face.Smash,17);
                 // Only visible faces contribute to the material readout.
-                var materials=stage.Materials;
-                var names=new System.Collections.Generic.List<string>(materials.Count);
-                foreach(int id in materials)names.Add(id<0?"Lá úp":db.Name(id));
-                if(names.Count>=2 && t<1.07f){
-                    string list=string.Join("    +    ",names);
-                    float width=Mathf.Clamp(Width(list,20,Face.Bold)+86,336,1412);
+                if(stage.Materials.Count>=2&&t<1.07f){
+                    string list=MaterialNames();
+                    // Leave the replay bar, its keyboard tip and the skip key
+                    // clear, even when every material has a long name.
+                    float words=Width(list,20,Face.Bold);
+                    float width=Mathf.Clamp(words+48,320,2*(ReplayBar.x-816));
+                    float rows=Mathf.Max(1,Mathf.Ceil(words/(width-32)));
                     HudAlpha=Mathf.Min(Mathf.Clamp01(t/.2f),Mathf.Clamp01((1.07f-t)/.15f));
-                    var band=R(800-width*.5f,757,width,58);
-                    Box(band,Fade,11);
-                    Mid(Inset(band,14),list,20,Ivory,Face.Bold,12);
+                    var band=R(800-width*.5f,748,width,Mathf.Min(132,24+28*rows));
+                    Box(band,Fade,8);
+                    Text(R(band.x+12,band.y+4,width-24,band.height-8),list,20,Ivory,Face.Bold,TextAnchor.MiddleCenter,rows>1,13);
                 }
                 HudAlpha=1;
             }else if(t<3.07f){
                 float p=Mathf.Min(Mathf.Clamp01((t-1.21f)/.25f),Mathf.Clamp01((3.07f-t)/.21f));
                 float y=704+221*(1-p)*(1-p);
-                // In a replay the plate ends before the transport bar.
-                float span=Mathf.Clamp(Width(card.Name,42,Face.Smash)+173,635,isReview?784:1012);
-                float x=800-span*.5f;
-                Box(R(x,y,span,142),C(0x040924,.969f),13);
-                Box(R(x+30,y+1,span-60,4),accent,2);
-                Racing(x+20,y+34,14,accent);
-                Racing(x+span-53,y+34,14,accent);
-                Mid(R(x+62,y+6,span-124,64),card.Name,42,Ivory,Face.Smash,20);
-                var kind=card.style=="link"?rank:Styles[n].ToUpperInvariant()+"   /   "+rank;
-                Mid(R(x+20,y+67,span-40,28),kind+"   /   "+card.original.code,17,accent,Face.Bold);
+                var method=n==6&&cue.way=="special"?SummonTitle:Styles[n];
+                var kind=card.style=="link"?rank:method.ToUpperInvariant()+"   /   "+rank;
+                string detail=kind+"   /   "+card.original.code;
                 string value="ATK "+stage.LiveAttack;
                 if(card.style!="link")value+="      DEF "+stage.LiveGuard;
-                Mid(R(x+16,y+94,span-32,42),value,31,Ivory,Face.Count);
+                if(n==2)StackCaption(y+12,card.Name,detail,value,accent);
+                else{
+                    // In a replay the plate ends before the transport bar.
+                    float span=Mathf.Clamp(Width(card.Name,42,Face.Smash)+173,635,isReview?784:1012);
+                    float x=800-span*.5f;
+                    Box(R(x,y,span,142),C(0x040924,.969f),13);
+                    Box(R(x+30,y+1,span-60,4),accent,2);
+                    Racing(x+20,y+34,14,accent);
+                    Racing(x+span-53,y+34,14,accent);
+                    Mid(R(x+62,y+6,span-124,64),card.Name,42,Ivory,Face.Smash,20);
+                    Mid(R(x+20,y+67,span-40,28),detail,17,accent,Face.Bold);
+                    Mid(R(x+16,y+94,span-32,42),value,31,Ivory,Face.Count);
+                }
                 HudAlpha=p;
                 var tag=R(16,16,216,48);
                 Box(tag,Fade,6);Diamond(40,40,11,Team(cue.side));

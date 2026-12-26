@@ -296,7 +296,10 @@ namespace MemeDuel
                     break;
                 case "quake": case "directHit": case "finishHit": case "slam":
                     s = body;
-                    duckRemaining = Mathf.Max(duckRemaining, kind == "quake" ? 1.4f : HitDuck);
+                    float length = kind == "slam" && variant >= 1 && variant <= LandingSound.Count
+                        ? LandingSound.Get(variant).Duck : StrikeSound.Applies(kind, variant)
+                        ? StrikeSound.Get(variant).Duck : kind == "quake" ? 1.4f : HitDuck;
+                    duckRemaining = Mathf.Max(duckRemaining, length);
                     break;
                 case "damage":
                     s = meter;

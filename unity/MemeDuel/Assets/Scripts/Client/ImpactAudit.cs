@@ -41,14 +41,27 @@ namespace MemeDuel
             OpenMatch(initial,true);wait=.47f;
         }
         IEnumerator RecordProbe(string key,string title)=>RecordProbe(ProbeMoment(key),title);
-        IEnumerator RecordProbe(Moment clip,string title)
+        IEnumerator RecordProbe(Moment clip,string title,int hold=11)
         {
+            int first=frame,openAt=-1,hitAt=-1;
             Mark(title);
             OpenProbe(clip);
             yield return Drawn;
-            for(int n=0;n<1800&&(playingReplay||stage.Busy||waitingForSeal);n++)yield return Drawn;
+            for(int n=0;n<1800&&(playingReplay||stage.Busy||waitingForSeal);n++){
+                yield return Drawn;
+                // The player audit increments frame immediately after writing
+                // the JPEG and the corresponding PCM block.
+                if(!recording||stage.ImpactVoice==0)continue;
+                if(openAt<0&&stage.LandsIn<=0)openAt=frame-1;
+                if(hitAt<0&&stage.SinceContact>=0){
+                    hitAt=frame-1;
+                    Verify(openAt>=first&&openAt<hitAt,"visible reveal before contact "+title);
+                    Debug.Log("ARRIVAL "+stage.Shot.way+" "+stage.SummonedCode+
+                        " start="+first+" open="+openAt+" contact="+hitAt+" voice="+stage.ImpactVoice);
+                }
+            }
             Verify(!stage.Busy&&!waitingForSeal&&Board.rev==endStep&&stage.AtRest,"record "+title);
-            yield return Frames(Board.Over?24:11);
+            yield return Frames(Board.Over?Math.Max(24,hold):hold);
             probeName=null;
         }
         IEnumerator ImpactMovie(bool festival)
@@ -59,7 +72,8 @@ namespace MemeDuel
             }
             profile.neon=true;profile.skin=0;profile.familiar=3;
             foreach(var (way,big,title) in callings)yield return RecordProbe(Arriving(way,big,title),title);
-            foreach(var (what,mine,theirs,title) in fights)yield return RecordProbe(Fight(title,mine,theirs),title);
+            // Let the last syllable of the lost attack finish before the next cut.
+            foreach(var (what,mine,theirs,title) in fights)yield return RecordProbe(Fight(title,mine,theirs),title,what=="fight-lost"?38:11);
             yield return ShootClip(Array.FindIndex(reel.clips,k=>k.key=="direct"));
             profile.familiar=0;
             yield return RecordProbe("hit-heavy","Mướp đỡ đòn nặng");
@@ -144,7 +158,7 @@ namespace MemeDuel
         }
         // A missed refresh must not erase the impact. Step the same command
         // on both seats without waiting for (or changing) the monitor refresh.
-        void CoarseContact(Moment clip,int seat)
+        void CoarseContact(Moment clip,int seat,bool last=false)
         {
             int step=clip.step;
             packet=Engine.Review(clip.tape,step);ForgetScenes();
@@ -155,10 +169,18 @@ namespace MemeDuel
                 stage.Play(a,b,true,true);
                 float peak=0;
                 int crosses=0;
-                bool impact=false;
+                bool impact=false,warned=false;
+                int warnings=0;
                 for(int i=0;i<180&&stage.Busy;i++){
                     stage.Tick(dt);
+                    bool warning=stage.FinishWarning>.01f;
+                    if(warning){
+                        Verify(last&&stage.Striking&&stage.StrikeAge<0&&!impact,"early final warning "+dt);
+                        if(!warned)warnings++;
+                    }
+                    warned=warning;
                     if(!stage.DirectContact)continue;
+                    Verify(stage.FinishingStrike==last&&!warning,"final contact "+dt);
                     if(!impact){
                         Verify(stage.StrikeAge<=.027f&&stage.DefendingSeat==seat,"sampled impact "+dt);
                         Verify(stage.Points(seat,b.sides[seat].lp)==a.sides[seat].lp,"early count "+dt);
@@ -168,6 +190,7 @@ namespace MemeDuel
                     peak=Mathf.Max(stage.PeakBoard,peak);
                 }
                 Verify(crosses==1&&peak>.31f&&stage.AtRest&&stage.DefendingSeat<0,"coarse step "+dt);
+                Verify(warnings==(last?1:0)&&stage.FinishWarning==0,"finish only once "+dt);
             }
             Debug.Log("CONTACT "+clip.key+" • 6 rates • side "+seat);
         }
@@ -194,6 +217,7 @@ namespace MemeDuel
                     for(int i=0;i<240&&stage.Busy;i++){
                         stage.Tick(dt);
                         if(!stage.Striking)continue;
+                        Verify(stage.FinishWarning==0&&!stage.FinishingStrike,"ordinary fight "+what);
                         var flat=to.localPosition-from.localPosition;flat.y=0;
                         if(slams==0)back=Mathf.Max(back,-Vector3.Dot(from.localPosition-start,way));
                         else if(gap>98){gap=flat.magnitude;still=from.localPosition;Verify(stage.StrikeAge<=.027f,"the sound on the blow "+what+" "+dt);}
@@ -346,13 +370,21 @@ namespace MemeDuel
                 yield return Drawn;
                 Snap(key+"-before");
                 int old=Board.sides[0].lp,last=old,seen=-1;
-                int hits=0;
+                int hits=0,warnings=0;
+                bool warning=false;
                 bool released=false,impact=false,settled=false;
                 int checkedFrames=0;
                 var marks=new[]{-.325f,-.094f,.053f,.133f,.253f,.32f,.454f};
                 for(int n=0;n<1350&&(playingReplay||stage.Busy);n++){
                     yield return Drawn;
                     Verify(!stage.SealShown,"wrong win cause");
+                    bool visible=stage.FinishWarning>.01f;
+                    if(visible&&!warning){
+                        Verify(key=="hit-final"&&stage.StrikeAge<0,"decisive strike only");
+                        warnings++;
+                    }
+                    warning=visible;
+                    if(visible)Verify(!stage.DirectContact,"label hides the collision");
                     int current=stage.Points(0,Board.sides[0].lp);
                     Verify(Mathf.Abs(stage.Wear(0)-Mathf.Clamp01(1-current/8000f))<.0001f,"near wear "+key);
                     Verify(Mathf.Abs(stage.Wear(1)-Mathf.Clamp01(1-stage.Points(1,Board.sides[1].lp)/8000f))<.0001f,"far wear "+key);
@@ -383,7 +415,7 @@ namespace MemeDuel
                     }
                 }
                 Verify(Board.rev==endStep&&stage.AtRest&&!stage.Busy&&stage.DefendingSeat<0,"settled "+key);
-                Verify(hits==(key=="heal"?0:1),"impact count "+key);
+                Verify(hits==(key=="heal"?0:1)&&warnings==(key=="hit-final"?1:0),"impact and warning count "+key);
                 Snap(key+"-after");
                 Debug.Log("LIFE "+key+" • hits "+hits+" • LP "+last+" • wear "+stage.Wear(0));
             }
@@ -391,6 +423,7 @@ namespace MemeDuel
                 yield return PetImpact(pet,seat);
             Debug.Log("CONTACT • "+DuelFamiliar.Count+" companions • both seats");
             CoarseContact(ProbeMoment("hit-heavy"),0);
+            CoarseContact(ProbeMoment("hit-final"),0,true);
             CoarseContact(Array.Find(reel.clips,c=>c.key=="direct"),1);
             foreach(int option in new[]{0,1,2,3}){
                 profile.reduced=option==3;profile.shake=Math.Min(2,option);
@@ -398,7 +431,7 @@ namespace MemeDuel
                 float peak=0;
                 for(int n=0;n<440&&(playingReplay||stage.Busy);n++){
                     yield return Drawn;peak=Mathf.Max(peak,stage.PeakBoard);
-                    if(option==3)Verify(!stage.HasCrater&&!stage.HasChips&&stage.EdgeIntensity(0)==0,"reduced");
+                    if(option==3)Verify(!stage.HasCrater&&!stage.HasChips&&stage.EdgeIntensity(0)==0&&stage.FinishWarning==0,"reduced");
                 }
                 Verify(stage.AtRest&&!stage.Busy&&Board.rev==endStep,"reset "+option);
                 Verify(option==0?peak>.4f:option==1?peak>.12f&&peak<.32f:peak==0,"camera amount "+peak+" "+option);

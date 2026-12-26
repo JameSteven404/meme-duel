@@ -89,8 +89,10 @@ namespace MemeDuel
             contact=true;
             destination.face.enabled=destination.shadow.enabled=true;
             foreach(var slot in secondary)slot.face.enabled=slot.shadow.enabled=slot.occupied;
-            if(dramatic)sound?.Cue("slam"); // The sound of an ordinary summon already holds its landing.
-            if(force>=.46f)CrackAt(destination.at,force,hue);
+            if(dramatic)sound?.Cue("slam",staging.Voice); // The sound of an ordinary summon already holds its landing.
+            // Reserve fissures for the heaviest entries. The lighter ones
+            // still press into the board, with a contact shadow at the print.
+            if(force>=.78f)CrackAt(destination.at,force,hue,arrival:true);
             MakeWave(destination.at,Impulse,destination);
         }
         void MakeWave(Vector3 origin,float power,Station heart,Station except=null)
@@ -110,7 +112,7 @@ namespace MemeDuel
         void Landing(float age)
         {
             if(!contact)BeginLanding();
-            Widen(age,force,bodyLength-touchAt);
+            Widen(age,force,Mathf.Min(.44f,bodyLength-touchAt));
             Shock(age,Impulse,Vector3.forward);
         }
         // Hold the initial compression briefly. At 30 fps this leaves at least
@@ -127,7 +129,10 @@ namespace MemeDuel
                 -(.41f*primary+.21f*echo)*Vector3.up;
             arena.localRotation=Quaternion.Euler(1.13f*primary+.39f*second,.35f*second,
                 -.95f*primary+.46f*second);
-            cam.fieldOfView=Lens*(1-.0402f*major-.0161f*echo);
+            bool braced=Striking&&Connected;
+            float pull=braced?BraceLens(StrikeAge):0;
+            float zoom=braced?(Stone?.036f:0):.0402f;
+            cam.fieldOfView=Lens*(1+pull-zoom*major-.0161f*echo);
             PeakBoard=Mathf.Max(PeakBoard,arena.localPosition.magnitude);
             foreach(var pose in poses)PeakNeighbor=Mathf.Max(PeakNeighbor,pose.Move(age));
         }

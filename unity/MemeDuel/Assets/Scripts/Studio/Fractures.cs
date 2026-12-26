@@ -74,14 +74,15 @@ namespace MemeDuel
             for(int side=0;side<2;side++)if(lifeFrom[side]!=lifeTo[side])
                 DisplayWear(side,Points(side,lifeTo[side]));
         }
-        void CrackAt(Vector3 pos,float power,Color tint,int struck=-1)
+        void CrackAt(Vector3 pos,float power,Color tint,int struck=-1,bool arrival=false)
         {
             if(reduced||power<.45f)return;
             var centre=new Vector3(pos.x,.0105f,pos.z);
             // A direct strike starts at the dock. Clip only the spreading wave
             // to the defending half of the table. The LP meter stays in the HUD.
             shockColor=Color.Lerp(C(0xff8446),tint,.6f);
-            float radius=.24f+.90f*power;
+            // Local pressure on a slot is much smaller than an attack on a seat.
+            float radius=arrival?.125f+.335f*power:(.24f+.90f*power)*(struck<0?.71f:1f);
             craterOrigin=new Vector4(centre.x,centre.z,radius,struck<0?0:struck==0?-1:1);
             // Derive orientation from public events. Replays of the same
             // action leave the same mark on both seats, with no RNG draws.
@@ -92,6 +93,8 @@ namespace MemeDuel
             blast.transform.SetLocalPositionAndRotation(centre,turn);
             blast.transform.localScale=new Vector3(radius,1,radius);
             spall.transform.SetLocalPositionAndRotation(centre,turn);
+            float reach=arrival?.47f:struck<0?.78f:1;
+            spall.transform.localScale=new Vector3(reach,1,reach);
             blast.enabled=true;
             spall.enabled=Shake>0;
         }

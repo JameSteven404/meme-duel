@@ -44,7 +44,9 @@ namespace MemeDuel
                 launched=true;sound?.Cue("attack");
             }
             if(!swung&&Connected&&StrikeAge>=-DuelAudio.HitLead){
-                swung=true;sound?.Cue(deadly?"finishHit":"directHit");
+                swung=true;
+                if(FinishingStrike)sound?.Cue("finishHit",StrikeSound.Final);
+                else sound?.Cue("directHit",Shot.dest==0?StrikeSound.Home:StrikeSound.Away);
             }
             float heat=take*(1-Ease(.352f,.47f,p));
             float size=.82f+2.18f*heat;
@@ -71,10 +73,10 @@ namespace MemeDuel
             float hold=(bodyLength-touchAt*ArrivalAt)*.955f;
             float speed=Mathf.Max(1,.69f/hold);
             if(Connected){
-                Shock(age*speed,power*Shake,strikeUnit);
+                Shock(age*speed,power*Shake*(FinishingStrike||Shot.dest==0?1:.93f),strikeUnit);
                 Widen(age,power,hold);
             }
-            Spark(dst,Mathf.Clamp01(age/.47f),hue,32);
+            Spark(dst,Mathf.Clamp01(age/.39f),hue,FinishingStrike?14:Connected?8:3);
         }
         void DirectGuide()
         {
@@ -87,11 +89,11 @@ namespace MemeDuel
             var warm=Color.Lerp(hue,Ivory,.46f);
             float begin=Ease(.03f,.25f,p);
             var end=Vector2.Lerp(a,b,begin);
-            DuelClient.Ribbon(a+v*58,end-v*58,DuelClient.Charge(Shot.side),p*260,visible);
-            for(int j=0;j<12;j++){
-                var d=Rot2(j*Tau/12f+p*.8f);
+            if((end-a).sqrMagnitude>13500)StrikePath(a+v*58,end-v*58,DuelClient.Charge(Shot.side),visible);
+            for(int j=0;j<4;j++){
+                var d=Rot2(j*Tau/4f+Mathf.PI*.25f);
                 float r=65+45*(1-begin);
-                Stroke(b+d*r,b+d*(r-(j%3==0?27:11)),Alpha(warm,visible*.96f),j%3==0?4:2);
+                Stroke(b+d*r,b+d*(r-16),Alpha(warm,visible*.81f),3);
             }
         }
         void DirectNumber()
@@ -101,14 +103,16 @@ namespace MemeDuel
             float visible=Ease(.016f,.074f,time)*(1-Ease(.82f,.98f,ActionTime));
             if(visible<=0)return;
             bool local=Shot.dest==0;
-            var point=new Vector2(local?262:1440,local?752:158);
+            var point=new Vector2(local?268:1344,local?752:161);
             float scale=1+.43f*(1-Ease(.043f,.182f,time));
             point.y-=(1-Mathf.Exp(-time*5.3f))*41;
-            point.x+=Mathf.Exp(-time*17)*(local?-75:25);
+            point.x+=Mathf.Exp(-time*17)*(local?-34:24);
             var matrix=GUI.matrix;
             G.Rotate(local?5:-5,point);
             int font=Mathf.RoundToInt((78+17*Severity)*scale);
             var text="−"+(lifeFrom[Shot.dest]-lifeTo[Shot.dest]);
+            // Leave space for the outline and rotation, even for five digits.
+            font=Mathf.Min(font,Mathf.FloorToInt(570f/text.Length));
             for(int j=0;j<8;j++){
                 var pos=point+Rot2(j*Tau/8)*6;
                 Mid(Central(pos,590,187),text,font,C(0x260614,.93f*visible),Face.Number,52);

@@ -49,11 +49,13 @@ namespace MemeDuel
         string Pick(string kind, int variant)
         {
             if (kind == "linkup") return "chuoi-" + (Mathf.Clamp(variant, 0, 3) + 1) + "-1";
+            if (kind == "slam" && variant >= 1 && variant <= LandingSound.Count) return "land " + variant;
             if (kind == "companion" && variant == 0) return "m-meo-1";
             if (Files.TryGetValue(kind, out var f)) {
                 turns.TryGetValue(f.file, out int turn);
                 turns[f.file] = turn + 1;
-                return f.file + "-" + (turn % f.takes + 1);
+                int take = turn % f.takes + 1;
+                return StrikeSound.Applies(kind, variant) ? StrikeSound.Key(variant, take) : f.file + "-" + take;
             }
             int count = Variants(kind);
             return count == 0 ? null : kind + " " + Mathf.Clamp(variant, 0, count - 1);
@@ -69,11 +71,26 @@ namespace MemeDuel
                     for (int i = 1; i <= f.takes; i++) yield return f.file + "-" + i;
             for (int i = 1; i <= 4; i++) yield return "chuoi-" + i + "-1";
             yield return "m-meo-1";
+            for (int i = 1; i <= LandingSound.Count; i++) yield return "land " + i;
+            for (int v = StrikeSound.Card; v <= StrikeSound.Final; v++)
+                for (int take = 1; take <= StrikeSound.Takes(v); take++) yield return StrikeSound.Key(v, take);
             foreach (var kind in Synthesized) for (int v = 0; v < Variants(kind); v++) yield return kind + " " + v;
         }
 
         static float[] Load(string folder, string name)
         {
+            if (name.StartsWith("strike ", StringComparison.Ordinal))
+            {
+                int dash = name.IndexOf('-');
+                int voice = int.Parse(name.Substring(7, dash - 7));
+                string source = StrikeSound.Stem(voice) + name.Substring(dash) + ".wav";
+                return StrikeSound.Render(Read(Path.Combine(folder, source)), Rate, voice);
+            }
+            if (name.StartsWith("land ", StringComparison.Ordinal))
+            {
+                var shape = LandingSound.Get(int.Parse(name.Substring(5)));
+                return LandingSound.Render(Read(Path.Combine(folder, "trung-" + shape.Take + ".wav")), Rate, shape);
+            }
             int gap = name.IndexOf(' ');
             return gap < 0 ? Read(Path.Combine(folder, name + ".wav")) : Score.Render(name.Substring(0, gap), int.Parse(name.Substring(gap + 1)));
         }

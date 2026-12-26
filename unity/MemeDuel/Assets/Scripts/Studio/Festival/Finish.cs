@@ -205,7 +205,7 @@ namespace MemeDuel
             if(!dancer&&shown>0)FlatPrint(sealIds[0],FaceRect(new Vector2(800+sway*900,400),560*(1+.03f*pulse+slam*.3f)),6*Mathf.Sin(beat*Mathf.PI)*(since<0?1:0),fade*shown,Sun,.5f+.5f*pulse);
             if(t<DropAt)SealCards(t,fade,theme);
             screen=t<DropAt?0:t<8.18f?SealReveal(t,fade):0;
-            if(since>0)Stardust(new Vector2(800,330),Mathf.Clamp01(since/1.4f),fade,760,false);
+            if(since>0)VictoryConfetti(new Vector2(800,330),Mathf.Clamp01(since/1.4f),fade,760);
             float finish=Ease(8.19f,8.46f,t)*fade;
             if(finish<.01f)return;
             var at=new Vector2(800,692+60*(1-finish));
