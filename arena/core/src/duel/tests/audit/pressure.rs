@@ -1,4 +1,6 @@
 //! Chỉ chọn từ phương án của đúng ghế đang được hỏi. Các bộ ghép dưới đây chỉ nằm trong phép thử.
+mod options;
+
 use super::{choices, verify};
 use crate::duel::*;
 use crate::Deck;
@@ -50,6 +52,9 @@ fn sealed_hand_can_win_before_the_first_move_or_after_a_search() {
 enum Plan {
     Pieces,
     Burn,
+    BurnSummon,
+    Search,
+    SearchLast,
     Crafted,
     Prizes,
 }
@@ -62,17 +67,22 @@ impl Plan {
 
 /// Thử các bộ tự do, kể cả điều kiện của danh mục bộ mẫu. Phép tung xu vẫn do lõi quyết định.
 fn rush(plan: Plan) -> Deck {
+    let search;
     let (singles, doubles, triples) = match plan {
         Plan::Pieces => (
             "X1 X2 X3 X4 X5",
             "RL16",
             "BD10 BR-16 CW25 AE-18 N21 PT2 NG21 RL19 TN10 DD28 CS20",
         ),
-        Plan::Burn => (
+        Plan::Burn | Plan::BurnSummon => (
             "X1",
             "",
             "CK-11 PN29 CKG6 MC3 CS15 GI19 MC10 N8 MX17 RL18 CP45 CP33 TL-09",
         ),
+        Plan::Search | Plan::SearchLast => {
+            search = std::env::var("MEME_DRAW_SEARCH").unwrap();
+            (search.as_str(), "", "")
+        }
         Plan::Crafted => (
             "X1 X2 X3 X4 X5 TL-03 Q13",
             "",
@@ -163,7 +173,7 @@ fn starter(s: &State, p: &Prompt) -> Option<usize> {
         .map(|(_, i)| i)
 }
 
-#[derive(Default)]
+#[derive(Default, serde::Serialize)]
 struct Count {
     cases: usize,
     open: usize,
@@ -208,7 +218,11 @@ impl Count {
                     pass
                 }
             } else if p.ask == Ask::Act && d.live.stage == Stage::Main1 {
-                let action = if plan.curated() {
+                let action = if plan == Plan::BurnSummon {
+                    find(Act::Summon).or(use_it)
+                } else if plan == Plan::SearchLast {
+                    options::keep_search(&d.live, p)
+                } else if plan.curated() {
                     starter(&d.live, p)
                 } else {
                     use_it
@@ -216,6 +230,8 @@ impl Count {
                 let Some(i) = action else { break };
                 activations += usize::from(p.opts[i].act == Act::Activate);
                 Some(i)
+            } else if plan == Plan::SearchLast && p.ask == Ask::Pick {
+                options::keep_search(&d.live, p)
             } else if plan.curated()
                 && matches!(p.ask, Ask::Trigger | Ask::Pick | Ask::Cost | Ask::Target)
             {
