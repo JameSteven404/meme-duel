@@ -90,6 +90,10 @@ namespace MemeDuel
                 output.Write(frame.awaySkin);
                 output.Write(frame.homeFamiliar);
                 output.Write(frame.awayFamiliar);
+                output.Write(frame.homeStand);
+                output.Write(frame.awayStand);
+                output.Write(frame.homeRing);
+                output.Write(frame.awayRing);
                 output.Write(b.turn);
                 output.Write(b.active);
                 output.Write(b.actor);

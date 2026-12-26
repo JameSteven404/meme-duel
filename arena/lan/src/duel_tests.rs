@@ -160,7 +160,16 @@ fn surrender_in_the_middle_of_a_chain_ends_it_without_a_replay() {
 #[test]
 fn all_1600_field_and_familiar_pairs_survive_a_resumed_snapshot() {
     let mut table = open("meo", "ai-hoi", 1);
-    let styles = || (0..5).flat_map(|skin| (0..8).map(move |familiar| Style { skin, familiar }));
+    let styles = || {
+        (0..5).flat_map(|skin| {
+            (0..8).map(move |familiar| Style {
+                skin,
+                familiar,
+                stand: (skin + familiar + 1) % 5,
+                ring: (skin + 2 * familiar + 3) % 5,
+            })
+        })
+    };
     for home in styles() {
         for away in styles() {
             table.styles = [home, away];
@@ -170,6 +179,10 @@ fn all_1600_field_and_familiar_pairs_survive_a_resumed_snapshot() {
             assert_eq!(frame.away_skin, away.skin);
             assert_eq!(frame.home_familiar, home.familiar);
             assert_eq!(frame.away_familiar, away.familiar);
+            assert_eq!(frame.home_stand, home.stand);
+            assert_eq!(frame.away_stand, away.stand);
+            assert_eq!(frame.home_ring, home.ring);
+            assert_eq!(frame.away_ring, away.ring);
             assert_eq!(verify_guest(&bytes), Ok(None));
         }
     }
@@ -183,6 +196,10 @@ fn default_styles_and_unknown_ids_are_checked_for_both_seats() {
         ("awaySkin", 5),
         ("homeFamiliar", 8),
         ("awayFamiliar", 8),
+        ("homeStand", 5),
+        ("awayStand", 5),
+        ("homeRing", 5),
+        ("awayRing", 5),
     ] {
         assert_eq!(event[field], 0);
         let mut invalid = event.clone();
@@ -190,6 +207,8 @@ fn default_styles_and_unknown_ids_are_checked_for_both_seats() {
             invalid[field] = json!(id);
             assert_eq!(verify(&invalid), Err(Fault::Request));
         }
+        invalid.as_object_mut().unwrap().remove(field);
+        assert_eq!(verify(&invalid), Err(Fault::Protocol));
         invalid[field] = json!(-1);
         assert_eq!(verify(&invalid), Err(Fault::Protocol));
     }

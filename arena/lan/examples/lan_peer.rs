@@ -62,7 +62,7 @@ fn open() -> Result<Peer> {
             let port = args[2].parse::<u16>().map_err(|_| USAGE)?;
             (
                 json!({"op":"host","ip":args[1],"port":port,"deck":args[3],
-                "skin":1,"familiar":2}),
+                "skin":1,"familiar":2,"stand":4,"ring":0}),
                 Some(PathBuf::from(&args[4])),
                 0,
                 args.get(5),
@@ -76,7 +76,7 @@ fn open() -> Result<Peer> {
                 .read_line(&mut text)
                 .map_err(|_| "missing invite on stdin")?;
             (
-                json!({"op":"join","invite":text.trim(),"deck":args[1],"skin":0,"familiar":3}),
+                json!({"op":"join","invite":text.trim(),"deck":args[1],"skin":0,"familiar":3,"stand":0,"ring":3}),
                 None,
                 1,
                 args.get(2),
@@ -165,6 +165,10 @@ fn unity_hash(e: &Value) -> String {
             "awaySkin",
             "homeFamiliar",
             "awayFamiliar",
+            "homeStand",
+            "awayStand",
+            "homeRing",
+            "awayRing",
         ],
     );
     integers(bytes, b, &["turn", "active", "actor", "winner"]);
@@ -392,6 +396,7 @@ mod comparison {
         });
         json!({
             "round":1, "first":0, "homeSkin":1, "awaySkin":0, "homeFamiliar":0, "awayFamiliar":2,
+            "homeStand":4, "awayStand":0, "homeRing":0, "awayRing":3,
             "packet":{"rev":17,"hint":4,"state":{
                 "sides":[&side,&side],"actor":1,"active":0,"turn":4,"stage":"main1",
                 "winner":-2,"reason":"","ask":{"kind":"respond"},
@@ -402,6 +407,17 @@ mod comparison {
                                {"id":9,"side":1,"zone":"extra","slot":3}]}]
             }}
         })
+    }
+
+    #[test]
+    fn comparison_includes_both_independent_stands_and_graveyards() {
+        let frame = fixture();
+        let before = unity_hash(&frame);
+        for key in ["homeStand", "awayStand", "homeRing", "awayRing"] {
+            let mut changed = frame.clone();
+            changed[key] = json!(2);
+            assert_ne!(before, unity_hash(&changed), "{key}");
+        }
     }
 
     #[test]

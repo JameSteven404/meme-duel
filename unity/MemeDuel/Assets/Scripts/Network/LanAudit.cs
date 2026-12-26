@@ -96,12 +96,14 @@ namespace MemeDuel
             Verify(roomRound==e.round&&roomSerial==e.serial&&Board.rev==e.packet.rev&&
                 (!settled||roomCheck.EndsWith(PublicPosition.Short(digest),StringComparison.Ordinal)),
                 "room comparison refers to the displayed frame");
-            Verify(stage.FieldSkin(0)==StoneArt.Shown(e.seat==0?e.homeSkin:e.awaySkin)&&
-                stage.FieldSkin(1)==StoneArt.Shown(e.seat==0?e.awaySkin:e.homeSkin),"LAN halves follow each seat, including on reconnect");
-            Verify(companions[0]==(e.seat==0?e.homeFamiliar:e.awayFamiliar)&&
-                companions[1]==(e.seat==0?e.awayFamiliar:e.homeFamiliar),"LAN companions follow each seat, including on reconnect");
-            ConfirmSeat(0,e.seat==0?e.homeSkin:e.awaySkin,e.seat==0?e.homeFamiliar:e.awayFamiliar);
-            ConfirmSeat(1,e.seat==0?e.awaySkin:e.homeSkin,e.seat==0?e.awayFamiliar:e.homeFamiliar);
+            void CheckHalf(int side,int skin,int pet,int stand,int ring)
+            {
+                Verify(stage.FieldSkin(side)==StoneArt.Shown(skin)&&stage.PodiumStyle(side)==StoneArt.Shown(stand)&&
+                    stage.RingStyle(side)==StoneArt.Shown(ring)&&companions[side]==pet&&stage.pets[side].Model==pet,
+                    "LAN field, companion, stand and graveyard follow seat "+side);
+            }
+            CheckHalf(e.seat,e.homeSkin,e.homeFamiliar,e.homeStand,e.homeRing);
+            CheckHalf(1-e.seat,e.awaySkin,e.awayFamiliar,e.awayStand,e.awayRing);
             int owner=e.first^((b.turn-1)&1);
             Verify(b.turn>=1&&Board.turn==b.turn&&b.active==owner,"LAN opening seat alternates each turn");
             CheckTurnOwner(Board,owner==e.seat?0:1,over?-1:b.actor==e.seat?0:1);
@@ -167,6 +169,8 @@ namespace MemeDuel
         }
         IEnumerator CheckRoomAddresses()
         {
+            Verify(LanAddress.Explain("version",true).Contains("Lời mời")&&!LanAddress.Explain("version").Contains("Lời mời"),
+                "the waiting host learns that a version mismatch leaves the invitation active");
             // Use fixed snapshots so this also covers multiple adapters on an offline PC.
             var previous=addresses;
             string typed=manualIP;
@@ -496,8 +500,9 @@ namespace MemeDuel
             }
             File.WriteAllText(finished,"ok");
         }
-        IEnumerator CheckRoomReturn(int skin,int companion)
+        IEnumerator CheckRoomReturn(LanDecor choice)
         {
+            int skin=choice.skin,companion=choice.familiar;
             int initial=roomDeck,stock=profile.home;
             bool prefer=profile.preferVerified;
             int other=stock/6*6;
@@ -519,12 +524,14 @@ namespace MemeDuel
             yield return Press(DuelStage.Names[companion]);
             yield return Press("CHỌN "+DuelStage.Names[companion].ToUpperInvariant());
             Verify(profile.familiar==companion&&profile.skin==0,"a companion leaves the selected half intact");
-            // Skins put away are still sent, and both screens draw the default one for them.
-            profile.skin=skin;Verify(SaveProfile(),"a saved skin");
+            // Retain the IDs even on builds that only draw the default set.
+            profile.skin=skin;profile.stand=choice.stand;profile.ring=choice.ring;
+            Verify(SaveProfile(),"a saved field, stand and graveyard");
             Back();yield return Drawn;
             yield return Press("ĐẤU VỚI BẠN");
             Verify(!roomHost&&roomDeck==other&&networkPage==other/6,"guest and LAN deck retained");
-            Verify(profile.familiar==companion&&profile.skin==skin&&manualIP==""&&inviteField=="","independent choices and fresh address after wardrobe");
+            Verify(profile.familiar==companion&&profile.skin==skin&&profile.stand==choice.stand&&profile.ring==choice.ring&&
+                manualIP==""&&inviteField=="","independent choices and fresh address after wardrobe");
             Verify(profile.home==stock&&profile.preferVerified==prefer,"offline choices untouched");
             Snap("room-appearance");
             yield return Press("Tạo phòng");
@@ -620,13 +627,18 @@ namespace MemeDuel
             string root=role=="guest"?Path.GetDirectoryName(audit):audit;
             string note=external?Option("-duelLink"):Path.Combine(root,"room.once");
             profile.home=db.Preset(host?"meo":"ai-hoi");profile.away=db.Preset("meo");
-            // Deliberately cross the orbit and reef companions. Each player chooses both
-            // from the wardrobe before joining. Keep the Linux example on its original IDs.
-            int ownSkin=external?1:host?3:2,otherSkin=external?1:host?2:3;
-            int ownPet=external?3:host?6:7,otherPet=external?2:host?7:6;
-            bool ExpectedStyles()=>Stone&&!stage.Cutting&&stage.FieldSkin(0)==StoneArt.Shown(ownSkin)&&stage.FieldSkin(1)==StoneArt.Shown(otherSkin)&&
-                companions[0]==ownPet&&companions[1]==otherPet;
-            profile.neon=false;profile.skin=profile.familiar=0;
+            // The stand and graveyard differ from the skin, including a real choice of zero.
+            // The external host is arena/lan/examples/lan_peer.rs.
+            var home=external?new LanDecor(1,2,4,0):new LanDecor(3,6,0,4);
+            var away=external?new LanDecor(1,3,0,3):new LanDecor(2,7,1,0);
+            var own=host?home:away;
+            var other=host?away:home;
+            bool ExpectedStyles()=>Stone&&!stage.Cutting&&roomNear.Same(own)&&roomFar.Same(other)&&
+                stage.FieldSkin(0)==StoneArt.Shown(own.skin)&&stage.FieldSkin(1)==StoneArt.Shown(other.skin)&&
+                stage.PodiumStyle(0)==StoneArt.Shown(own.stand)&&stage.PodiumStyle(1)==StoneArt.Shown(other.stand)&&
+                stage.RingStyle(0)==StoneArt.Shown(own.ring)&&stage.RingStyle(1)==StoneArt.Shown(other.ring)&&
+                companions[0]==own.familiar&&companions[1]==other.familiar;
+            profile.neon=false;profile.skin=profile.familiar=profile.stand=profile.ring=0;
             profile.shortEffects=true;profile.reduced=true;
             // A real local game and its replay must survive hosting and joining.
             seedForTest=3419;StartGame(-1,true);EndDeal();Answer(Engine.Hint());FinishMoveSave();Home();
@@ -650,7 +662,7 @@ namespace MemeDuel
             Verify(db.IsCurated(roomDeck)&&roomDeck==db.decks.Length+pickHome&&networkPage==0,"reviewed first network match");
             Snap("first-lobby");
             manualIP=typed;ApplyRoomAddresses(local,false);
-            yield return CheckRoomReturn(ownSkin,ownPet);
+            yield return CheckRoomReturn(own);
             bool full=Option("-duelPicks")=="verified";
             if(!full)yield return Press(StockLabel);
             if(full){
@@ -787,7 +799,7 @@ namespace MemeDuel
             Verify(page==Place.Arena&&roomRound==1&&roomSeat==(host?0:1),"role");
             Verify(inviteField==""&&roomCode==null&&roomInvite==null,"clear used invitation");
             yield return NewTable();
-            Verify(ExpectedStyles(),"both stone halves and independently selected companions");
+            Verify(ExpectedStyles(),"both stone halves, companions, stands and graveyards");
             if(!external)Verify(match.first==(host?0:1),"initial order");
             Verify(openedWith==roomDeck,"accepted deck choice");
             Snap("dealt");
@@ -848,7 +860,7 @@ namespace MemeDuel
                         }
                         ClosePopup();
                         yield return NetworkWait(()=>lanResumed>previous,"resume");
-                        Verify(ExpectedStyles(),"resume keeps both fields and companions");
+                        Verify(ExpectedStyles(),"resume keeps both fields, companions, stands and graveyards");
                         if(missing){
                             Verify(Board.rev==before&&!orderSent&&interrupted.order==RoomOrder.None&&
                                 history[history.Count-1].label==ChooseAgain&&history[history.Count-1].side==LinkEvent&&
@@ -917,7 +929,7 @@ namespace MemeDuel
                 Verify(match.first==(host?1:0)&&Board.rev==0&&roomDeck==nextPick,"swap and use submitted deck");
                 Verify(StartingList==db.PlayDeck(nextPick),"starting list follows the new round");
                 Verify(!orderSent&&!ResultKnown&&!ReceiptMissing,"clear previous outcome");
-                Verify(ExpectedStyles(),"rematch keeps both fields and companions");
+                Verify(ExpectedStyles(),"rematch keeps both fields, companions, stands and graveyards");
                 yield return NetworkWait(()=>!dealing&&!stage.Busy,"ready after deal");
                 Snap("again");
                 int hostDeck=db.PlayIndex(full?"verified-meo":"sinh-vien");

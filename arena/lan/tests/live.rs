@@ -87,6 +87,19 @@ impl Drop for Client {
     }
 }
 
+/// Seat order on the wire is independent of who plays first or which screen is below.
+fn check_decor(event: &Value, swapped: bool) {
+    let mut expected = [[3, 6, 0, 4], [2, 7, 1, 0]];
+    if swapped {
+        expected.swap(0, 1);
+    }
+    for (side, style) in ["home", "away"].into_iter().zip(expected) {
+        for (field, id) in ["Skin", "Familiar", "Stand", "Ring"].into_iter().zip(style) {
+            assert_eq!(event[format!("{side}{field}")], id, "{side}{field}");
+        }
+    }
+}
+
 /// What a seat must see of its own packet, whichever moment of a match it is.
 fn check(event: &Value, seat: usize, round: u32, resumed: bool) {
     for k in [
@@ -98,10 +111,7 @@ fn check(event: &Value, seat: usize, round: u32, resumed: bool) {
     assert_eq!(event["round"], round);
     assert_eq!(event["first"], (round - 1) % 2);
     assert_eq!(event["resumed"], resumed);
-    assert_eq!(event["homeSkin"], 3);
-    assert_eq!(event["awaySkin"], 2);
-    assert_eq!(event["homeFamiliar"], 6);
-    assert_eq!(event["awayFamiliar"], 7);
+    check_decor(event, false);
     let packet = &event["packet"];
     let b = &packet["state"];
     assert_eq!(packet["rules"], 3);
@@ -147,6 +157,7 @@ fn toss(home: &Client, away: &Client, round: u32) {
         for (seat, e) in e.iter().enumerate() {
             assert_eq!((&e["seat"], &e["round"]), (&json!(seat), &json!(round)));
             assert_eq!(e["resumed"], resumed);
+            check_decor(e, false);
             assert!(e.get("home").is_none() && e.get("away").is_none());
         }
         assert_eq!(e[0]["faces"], e[1]["faces"]);
@@ -249,6 +260,14 @@ fn lifecycle_and_real_duel() {
             "request",
         ),
         (
+            json!({"op":"host","ip":"127.0.0.1","stand":5,"deck":"meo"}),
+            "request",
+        ),
+        (
+            json!({"op":"host","ip":"127.0.0.1","ring":5,"deck":"meo"}),
+            "request",
+        ),
+        (
             json!({"op":"host","ip":"127.0.0.1","deck":"missing"}),
             "deck",
         ),
@@ -262,8 +281,9 @@ fn lifecycle_and_real_duel() {
         assert!(lan_poll(client.0).is_null());
     }
     wait_idle();
-    let home =
-        Client::open(json!({"op":"host","ip":"127.0.0.1","deck":"meo","skin":3,"familiar":6}));
+    let home_args =
+        json!({"op":"host","ip":"127.0.0.1","deck":"meo","skin":3,"familiar":6,"stand":0,"ring":4});
+    let home = Client::open(home_args.clone());
     let lobby = home.event("hosting");
     assert_eq!(lobby["code"].as_str().unwrap().len(), 64);
     assert_eq!(lobby["ip"], "127.0.0.1");
@@ -271,8 +291,8 @@ fn lifecycle_and_real_duel() {
     assert!((1..=600000).contains(&remaining));
     assert_eq!(lobby["seconds"], remaining.div_ceil(1000));
     assert!(!home.accepts(json!({"op":"sync"})));
-    let args = json!({"op":"join","invite":lobby["invite"],"deck":"ai-hoi","skin":2,"familiar":7});
-    for (field, limit) in [("skin", 5), ("familiar", 8)] {
+    let args = json!({"op":"join","invite":lobby["invite"],"deck":"ai-hoi","skin":2,"familiar":7,"stand":1,"ring":0});
+    for (field, limit) in [("skin", 5), ("familiar", 8), ("stand", 5), ("ring", 5)] {
         let mut invalid = args.clone();
         invalid[field] = json!(limit);
         Client::open(invalid).err("request", true);
@@ -432,5 +452,41 @@ fn lifecycle_and_real_duel() {
     lan_close(home.0);
     lan_close(home.0);
     assert!(lan_poll(home.0).is_null());
+    wait_idle();
+
+    // A fresh invitation, issued by the former guest. No host migration.
+    let mut hosting = args;
+    hosting.as_object_mut().unwrap().remove("invite");
+    hosting["op"] = json!("host");
+    hosting["ip"] = json!("127.0.0.1");
+    let host = Client::open(hosting);
+    let room = host.event("hosting");
+    assert!(room["code"] != lobby["code"]);
+    let mut joining = home_args;
+    joining["op"] = json!("join");
+    joining["ip"] = room["ip"].clone();
+    joining["port"] = room["port"].clone();
+    joining["code"] = room["code"].clone();
+    let guest = Client::open(joining);
+    let clients = [&host, &guest];
+    let read = |kind: &str| {
+        let frames = clients.map(|c| c.event(kind));
+        for (seat, frame) in frames.iter().enumerate() {
+            assert_eq!(frame["seat"], seat);
+            check_decor(frame, true);
+        }
+        frames
+    };
+    read("toss");
+    guest.send(json!({"op":"face","round":1,"face":0}));
+    let chooser = read("toss")[0]["chooser"].as_u64().unwrap() as usize;
+    clients[chooser].send(json!({"op":"order","round":1,"first":chooser==1}));
+    let swapped = read("state");
+    for frame in swapped {
+        assert_eq!(frame["home"], "ai-hoi");
+        assert_eq!(frame["away"], "meo");
+        assert_eq!(frame["first"], 1);
+    }
+    drop((host, guest));
     wait_idle();
 }

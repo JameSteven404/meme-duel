@@ -36,9 +36,17 @@ pub(crate) fn run(request: Opening, ui: &Worker) -> Result<()> {
             deck,
             skin,
             familiar,
+            stand,
+            ring,
         } => {
             let addr = address(&ip, port, true)?;
-            let style = Style { skin, familiar }.check()?;
+            let style = Style {
+                skin,
+                familiar,
+                stand,
+                ring,
+            }
+            .check()?;
             preset(&deck)?;
             host(ui, addr, deck, style)
         }
@@ -50,10 +58,18 @@ pub(crate) fn run(request: Opening, ui: &Worker) -> Result<()> {
             deck,
             skin,
             familiar,
+            stand,
+            ring,
         } => {
             let (addr, key) =
                 destination(&Zeroizing::new(invite), &ip, port, &Zeroizing::new(code))?;
-            let style = Style { skin, familiar }.check()?;
+            let style = Style {
+                skin,
+                familiar,
+                stand,
+                ring,
+            }
+            .check()?;
             preset(&deck)?;
             guest(ui, addr, key, deck, style)
         }

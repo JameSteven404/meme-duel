@@ -177,9 +177,9 @@ namespace MemeDuel
             }
             stage.Shake=shake;
             stage.SetPropDetail(profile.graphicsQuality);
-            int myField=NetworkMatch?roomHomeSkin:profile.skin;
+            int myField=NetworkMatch?roomNear.skin:profile.skin;
             // Against the machine the table is one set. Only a person brings a half of their own.
-            int farField=NetworkMatch?roomAwaySkin:inMatch&&!Stone?companions[1]%DuelStage.FieldCount:myField;
+            int farField=NetworkMatch?roomFar.skin:inMatch&&!Stone?companions[1]%DuelStage.FieldCount:myField;
             if(inMatch){
                 if(isReview){
                     if((uint)(match.nearBoard-1)<StoneArt.Count)myField=match.nearBoard-1;
@@ -189,8 +189,10 @@ namespace MemeDuel
                     match.farBoard=farField+1;
                 }
             }
-            stage.stand=StoneArt.Shown(profile.stand);stage.ring=StoneArt.Shown(profile.ring);
-            stage.Dress(myField,companions[0],companions[1],profile.reduced,farField);
+            stage.stand=StoneArt.Shown(NetworkMatch?roomNear.stand:profile.stand);
+            stage.ring=StoneArt.Shown(NetworkMatch?roomNear.ring:profile.ring);
+            stage.Dress(myField,companions[0],companions[1],profile.reduced,farField,
+                NetworkMatch?roomFar.stand:-1,NetworkMatch?roomFar.ring:-1);
         }
         void Change(Place next)
         {

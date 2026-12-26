@@ -6,12 +6,14 @@ Dùng IPv4 cụ thể thuộc 10/8, 172.16/12, 192.168/16 hoặc `127.0.0.1` khi
 
 ## Giao diện Unity
 
-Giao thức LAN hiện là **phiên bản 7**: mỗi hiệp tung xu trước khi chia bài. Phiên bản 6 thêm đồng hồ của ván vào mỗi trạng thái. Phiên bản 5 đấu theo lõi luật mới (`"rules":3`), mỗi ghế có số riêng. Phiên bản 4 có năm sân, và mã sân 0 là Sân meme. Bản v0.2.0 và v0.3.0-beta.1 dùng phiên bản 3. Các máy dùng giao thức 1 đến 6 sẽ nhận lỗi `version` khi ghép phòng, kể cả khi hai bên chọn sân và linh thú cũ. Hãy dựng lại cả thư viện LAN cho Unity và `lan_peer`. Các hàm C và định dạng mã mời giữ nguyên.
+**Giao thức LAN 8** gửi riêng bệ linh thú và mộ của mỗi ghế. Bản 7 đã có tung xu, bản 6 có đồng hồ, bản 5 dùng lõi luật mới và số riêng cho từng ghế, bản 4 thêm Sân meme. Hai gói v0.2.0 và v0.3.0-beta.1 dùng giao thức 3. Khi ghép phòng với giao thức 1–7, khách nhận lỗi `version` trước khi trao đổi lựa chọn và chia bài. Cần dựng lại cả thư viện LAN cho Unity và `lan_peer`. Định dạng lời mời giữ nguyên.
 
 Tên thư viện là `meme_duel_lan`. Gọi theo Cdecl, dùng `uint` cho handle, `Encoding.UTF8.GetBytes(json + '\0')` cho đầu vào và `Marshal.PtrToStringUTF8` cho đầu ra. Mỗi chuỗi gửi vào dài tối đa 4.096 byte trước NUL. Chỉ gửi các trường của lệnh tương ứng.
 
 | Hàm C | Hợp đồng |
 | --- | --- |
+| `uint32_t lan_protocol(void)` | Trả phiên bản giao thức, hiện là 8. Unity kiểm tra trước khi mở phòng để nhận ra DLL cũ ngay cả khi danh mục giống nhau. |
+| `int64_t lan_local_version(const uint8_t *library, int32_t length)` | Nhận đúng phản hồi UTF-8 của `library` từ lõi, không tính NUL. Trả mã **BẢN** 32 bit nếu khớp danh mục hoặc −1 khi lỗi. |
 | `uint32_t lan_open(const char *json)` | Tạo một phiên nền. Trả 0 nếu sai cấu trúc hoặc hết chỗ. Lỗi kết nối đến sau qua sự kiện. |
 | `int32_t lan_send(uint32_t id, const char *json)` | 1 khi xếp hàng thành công. 0 nếu chưa kết nối, sai cấu trúc, hàng đợi đầy hoặc phiên đã đóng. Chỉ xác nhận nước đi sau khi nhận trạng thái mới. |
 | `char *lan_poll(uint32_t id)` | Lấy tối đa một sự kiện. Trả null khi trống, không cấp phát trong trường hợp đó. |
@@ -22,18 +24,20 @@ Tên thư viện là `meme_duel_lan`. Gọi theo Cdecl, dùng `uint` cho handle,
 ### Mở phòng và tham gia
 
 ```json
-{"op":"host","ip":"192.168.1.5","port":0,"deck":"meo","skin":1,"familiar":2}
+{"op":"host","ip":"192.168.1.5","port":0,"deck":"meo","skin":3,"familiar":6,"stand":0,"ring":4}
 ```
 
-Không ai đặt trước người đi trước: xem [Tung xu](#tung-xu). Cổng 0 để hệ điều hành cấp, hoặc chọn 1024–65535. Mỗi bên chọn bộ mẫu qua ID, nửa sân `skin` từ 0 đến 4 và linh thú `familiar` từ 0 đến 7. Nửa sân và linh thú mặc định là 0, giữ nguyên khi nối lại hoặc tái đấu.
+Người thắng [tung xu](#tung-xu) chọn lượt. Cổng 0 để hệ điều hành cấp, hoặc chọn 1024–65535. Mỗi bên chọn bộ mẫu qua ID, nửa sân `skin`, bệ linh thú `stand` và khung mộ cùng khu loại `ring` từ 0 đến 4, linh thú `familiar` từ 0 đến 7. Khi gọi `lan_open`, trường trang trí bỏ trống mặc định là 0. Trên đường truyền, bắt buộc có đủ bốn mã trong `style` và đủ tám mã ở cả `toss` và `state`. Mã 0 luôn chỉ món đầu tiên.
 
-| `skin` | Nửa sân | Trên máy đang dùng Sân in |
-| --- | --- | --- |
-| 0 | Sân meme | Toàn cầu |
-| 1 | Sa thạch | Phố đèn lồng |
-| 2 | Đá đêm | Vịnh san hô |
-| 3 | Ngọc bích | Trạm quỹ đạo |
-| 4 | Gạch bông | Toàn cầu |
+Chọn mỗi cột độc lập. Hai cột sân cùng dùng một mã `skin` tùy cách hiển thị trên máy.
+
+| Mã | Sân đá | Sân in | Bệ `stand` | Mộ và khu loại `ring` |
+| --- | --- | --- | --- | --- |
+| 0 | Sân meme | Toàn cầu | Phím F | Popcat |
+| 1 | Sa thạch | Phố đèn lồng | Bệ máy thùng | Vòng đồng |
+| 2 | Đá đêm | Vịnh san hô | Trống hội | Giếng cổ |
+| 3 | Ngọc bích | Trạm quỹ đạo | Bệ vỏ sò | Cổng sao |
+| 4 | Gạch bông | Toàn cầu | Bệ quỹ đạo | Nắp cống |
 
 | `familiar` | Linh thú | `familiar` | Linh thú |
 | --- | --- | --- | --- |
@@ -42,14 +46,14 @@ Không ai đặt trước người đi trước: xem [Tung xu](#tung-xu). Cổng
 | 2 | Yuzu | 6 | Mực |
 | 3 | Quạc | 7 | Luna |
 
-Mỗi người có thể ghép bất kỳ linh thú nào với bất kỳ nửa sân nào. Bệ và mộ của đối thủ hiện theo sân của họ. Bệ và mộ bạn chọn riêng chỉ hiện trên máy bạn và không được gửi đi. Ví dụ, chủ phòng có thể dùng Mực trên Ngọc bích (`skin=3`, `familiar=6`) và khách dùng Luna ở Đá đêm (`skin=2`, `familiar=7`). Thao tác chạm vào đồ trang trí chỉ phát hiệu ứng trên máy của người chạm.
+Ví dụ, chủ phòng chọn Ngọc bích, Mực, Phím F và Nắp cống. Khách chọn Đá đêm, Luna, Bệ máy thùng và Popcat. Các mã `home*` luôn thuộc chủ phòng, `away*` thuộc khách. Nối lại và tái đấu giữ nguyên hai bộ trang trí, kể cả khi đổi người đi trước. Nếu hai người đổi vai chủ và khách, họ tạo phòng mới. Mỗi máy tự đưa người đang chơi về phía dưới và chỉ phát hiệu ứng chạm tại chỗ.
 
-**Cả hai máy cần hỗ trợ các mã đã chọn.** Bản chỉ có hai sân sẽ từ chối sân 2–3. Bản chỉ có bốn linh thú sẽ từ chối linh thú 4–7. Hai bản vẫn có thể cùng dùng giao thức LAN 2.
+Mã bàn tính theo thứ tự ghế gốc, gồm cả bệ và mộ. Máy đang cất một kiểu trang trí vẽ kiểu mặc định qua `StoneArt.Shown`, vẫn đối chiếu mã gốc. Khung mộ và khu loại tùy chọn chỉ hiện trên sân đá. Xem [đánh giá kết nối điện thoại và máy tính](../../docs/rust/LAN-DIEN-THOAI.md).
 
 Chỉ máy chủ nhận `{kind:"hosting",seat:0,ip,port,code,invite}`. Lời mời dạng `IPv4:cổng/mã` có hiệu lực tối đa 10 phút và hết hiệu lực sau lần vào phòng thành công. Mã gồm 52 ký tự Crockford ngẫu nhiên, chia 13 nhóm bốn ký tự. Chấp nhận viết thường, khoảng trắng và gạch nối. Không đưa lời mời, mã, nội dung gói tin hoặc ảnh chụp còn mã vào nhật ký. Khách dùng một trong hai cách sau và thay phần giữ chỗ bằng mã riêng.
 
 ```json
-{"op":"join","invite":"192.168.1.5:41234/<mã>","deck":"ai-hoi"}
+{"op":"join","invite":"192.168.1.5:41234/<mã>","deck":"ai-hoi","skin":2,"familiar":7,"stand":1,"ring":0}
 ```
 
 ```json
@@ -61,7 +65,7 @@ Chỉ máy chủ nhận `{kind:"hosting",seat:0,ip,port,code,invite}`. Lời m�
 Trước ván đầu và trước mỗi ván đấu lại, cả hai nhận `toss` thay cho `state`:
 
 ```json
-{"kind":"toss","seat":1,"round":1,"stage":"order","faces":[0,1],"side":1,"chooser":1,"remainingMs":25000,"resumed":false,"homeSkin":0,"awaySkin":0,"homeFamiliar":0,"awayFamiliar":0}
+{"kind":"toss","seat":1,"round":1,"stage":"order","faces":[0,1],"side":1,"chooser":1,"remainingMs":25000,"resumed":false,"homeSkin":3,"awaySkin":2,"homeFamiliar":6,"awayFamiliar":7,"homeStand":0,"awayStand":1,"homeRing":4,"awayRing":0}
 ```
 
 1. `stage` là `face`: `faces`, `side`, `chooser` đều là -1 và cả hai được gửi `{"op":"face","round":1,"face":0}` (hoặc 1). Ai tới trước lấy mặt đó, người kia nhận mặt còn lại, và máy chủ tung ngay.
@@ -81,13 +85,13 @@ Mỗi bước có 20 giây, bước hai thêm 5 giây cho cảnh xu bay. Hết g
 | `{"op":"sync"}` | Gửi lại trạng thái riêng cho người yêu cầu. |
 | `{"op":"drop"}` | Chỉ dùng trong QA để ngắt kết nối của chính bên gọi. |
 
-- `kind="state"` có `seat, round, first, home, away, homeReady, awayReady, homeSkin, awaySkin, homeFamiliar, awayFamiliar, serial, resumed, clock, ticking, grace, packet`. Round bắt đầu từ 1. `packet.rev` là số câu **chính ghế nhận** đã trả lời và chỉ dùng để gửi kèm lệnh. `serial` tăng 1 mỗi khi nội dung gói của đúng ghế đó đổi, gửi lại gói cũ thì giữ số cũ. Ghế nào không thấy gì đổi thì không nhận gói. Sự kiện trong gói tính từ câu trả lời gần nhất của ghế nhận. `home` và `away` là ID bộ đang dùng. Hai bên cùng dùng hệ tọa độ máy chủ. Áp dụng `RoomPerspective.ForTable(packet, seat)` một lần, giữ nguyên thứ tự lệnh và gửi đúng `index`. Xử lý cả trạng thái cùng `serial` khi có phiếu tái đấu, `sync` hay nối lại. Tránh chạy lại hiệu ứng cũ.
+- `kind="state"` có `seat, round, first, home, away, homeReady, awayReady, homeSkin, awaySkin, homeFamiliar, awayFamiliar, homeStand, awayStand, homeRing, awayRing, serial, resumed, clock, ticking, grace, packet`. Round bắt đầu từ 1. `packet.rev` là số câu **chính ghế nhận** đã trả lời và chỉ dùng để gửi kèm lệnh. `serial` tăng 1 mỗi khi nội dung gói của đúng ghế đó đổi, gửi lại gói cũ thì giữ số cũ. Ghế nào không thấy gì đổi thì không nhận gói. Sự kiện trong gói tính từ câu trả lời gần nhất của ghế nhận. `home` và `away` là ID bộ đang dùng. Hai bên cùng dùng hệ tọa độ máy chủ. Áp dụng `RoomPerspective.ForTable(packet, seat)` một lần, giữ nguyên thứ tự lệnh và gửi đúng `index`. Xử lý cả trạng thái cùng `serial` khi có phiếu tái đấu, `sync` hay nối lại. Tránh chạy lại hiệu ứng cũ.
 - **Đồng hồ** theo WIN-13 trong [bản đặc tả](../../docs/rust/LUAT-DAC-TA.md), chỉ máy chủ giữ ([clock.rs](src/clock.rs)). `clock` là số mili giây còn lại của ghế 0 và ghế 1 lúc gửi gói. `ticking` là ghế đang phải trả lời, -1 khi hết ván. `grace` là số mili giây chờ chiếu phim trước khi giờ bắt đầu trừ: 2 giây mỗi sự kiện, tối đa 30 giây; đầu hiệp và sau khi nối lại là 30 giây. Không gửi `seen` thì giờ vẫn chạy khi hết `grace`.
 - Đồng hồ không sinh gói riêng, vì gói thừa cho biết đối thủ vừa chọn mấy lần. Mỗi máy tự đếm từ gói gần nhất, về 0 thì giữ ở 0 và chờ máy chủ. Hết giờ thì ván kết thúc với lý do `time`, giữ nguyên `rev` như xin thua.
 - Máy chủ chỉ xử thua khi vừa nghe được máy khách sau lúc hết giờ. Mất kết nối thì đồng hồ dừng. Rút mạng nhiều lần vẫn câu được giờ, cần chặn nếu sau này có đấu xếp hạng.
 - Chỉ chủ phòng nhận `{"kind":"resultAck","round":1,"rev":49,"winner":0}`. Khách tự gửi xác nhận sau khi `lan_poll` lấy trạng thái kết thúc ván. `winner` là 0 nếu chủ thắng, 1 nếu khách thắng và -1 khi hòa. Chủ giữ phòng tới khi cả ba trường khớp kết quả đang xem. Lưu xác nhận ngay cả khi hiệu ứng cuối ván còn chạy. Sự kiện xác nhận ứng dụng khách đã lấy gói, chưa cho biết người chơi đã xem xong.
 - `kind="ping"` có `ms` đo khứ hồi, tối đa khoảng một mẫu mỗi 4 giây nếu hàng đợi đang trống. Hết 10 giây sau yêu cầu ping mà chưa có đáp thì coi kết nối đã gián đoạn.
-- `kind="reconnecting"` có `remainingMs` tính từ lúc đọc hàng đợi đến hạn nối lại của luồng Rust trên máy này. `seconds` làm tròn lên, từ 0 đến 45. Khi đọc muộn, thời gian đã nằm trong hàng đợi được trừ đi. Hai trường này là thông tin cục bộ. Khóa thao tác và bỏ lệnh đang chờ. Khách tự nối bằng vé riêng trong RAM rồi hai bên nhận `state` với `resumed=true`. Có thể rev đã tăng nếu máy chủ nhận nước trước khi đường truyền đứt. Không tự gửi lại nước cũ. Tắt ứng dụng làm mất vé hoặc ván đấu.
+- `kind="reconnecting"` có `remainingMs` tính từ lúc đọc hàng đợi đến hạn nối lại của luồng Rust trên máy này. `seconds` làm tròn lên, từ 0 đến 45. Khi đọc muộn, thời gian đã nằm trong hàng đợi được trừ đi. Hai trường này là thông tin cục bộ. Khóa thao tác và bỏ lệnh đang chờ. Khách tự nối bằng vé riêng trong RAM rồi hai bên nhận `toss` hoặc `state` với `resumed=true`. Có thể rev đã tăng nếu máy chủ nhận nước trước khi đường truyền đứt. Không tự gửi lại nước cũ. Tắt ứng dụng làm mất vé hoặc ván đấu.
 - `kind="error"` có `error` và `fatal`. Khi `fatal=true`, đóng handle. Nhóm thiết lập gồm `ip, port, code, deck, bind, connect, full, version, request`. Nhóm nước đi gồm `round, rev, turn, index, over, playing, ready`. Nhóm vận hành gồm `busy, offline, timeout, closed, protocol, internal`. Lỗi version ở khách kết thúc kết nối đó, chủ vẫn có thể đón khách cùng bản.
 
 ## Truyền tin và giới hạn

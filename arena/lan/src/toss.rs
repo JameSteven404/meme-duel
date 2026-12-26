@@ -30,6 +30,10 @@ struct State<'a> {
     away_skin: u32,
     home_familiar: u32,
     away_familiar: u32,
+    home_stand: u32,
+    away_stand: u32,
+    home_ring: u32,
+    away_ring: u32,
 }
 
 pub(crate) struct Toss {
@@ -90,6 +94,10 @@ impl Toss {
             away_skin: self.styles[1].skin,
             home_familiar: self.styles[0].familiar,
             away_familiar: self.styles[1].familiar,
+            home_stand: self.styles[0].stand,
+            away_stand: self.styles[1].stand,
+            home_ring: self.styles[0].ring,
+            away_ring: self.styles[1].ring,
         })
         .map_err(|_| Fault::Internal)
     }
@@ -102,11 +110,17 @@ impl Toss {
 /// Khách chỉ nhận gói tung xu gửi cho ghế của mình và tự khớp với nhau.
 fn verify(bytes: &[u8]) -> Result<()> {
     let e: State = serde_json::from_slice(bytes).map_err(|_| Fault::Protocol)?;
-    for (skin, familiar) in [
-        (e.home_skin, e.home_familiar),
-        (e.away_skin, e.away_familiar),
+    for (skin, familiar, stand, ring) in [
+        (e.home_skin, e.home_familiar, e.home_stand, e.home_ring),
+        (e.away_skin, e.away_familiar, e.away_stand, e.away_ring),
     ] {
-        Style { skin, familiar }.check()?;
+        Style {
+            skin,
+            familiar,
+            stand,
+            ring,
+        }
+        .check()?;
     }
     let fits = match e.stage {
         "face" => (e.faces, e.side, e.chooser) == ([-1; 2], -1, -1),
@@ -347,9 +361,20 @@ mod tests {
                 bad[key] = value;
                 assert_eq!(check(&bad), Err(Fault::Protocol), "{key}");
             }
-            let mut bad = good.clone();
-            bad["homeSkin"] = json!(5);
-            assert_eq!(check(&bad), Err(Fault::Request));
+            for key in [
+                "homeSkin",
+                "awaySkin",
+                "homeStand",
+                "awayStand",
+                "homeRing",
+                "awayRing",
+            ] {
+                let mut bad = good.clone();
+                bad[key] = json!(5);
+                assert_eq!(check(&bad), Err(Fault::Request), "{key}");
+                bad.as_object_mut().unwrap().remove(key);
+                assert_eq!(check(&bad), Err(Fault::Protocol), "{key}");
+            }
             t.apply(1, face(1)).unwrap();
         }
         let mut bad = seen(&t, 1);

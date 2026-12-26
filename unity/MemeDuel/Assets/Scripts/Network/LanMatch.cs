@@ -10,7 +10,8 @@ namespace MemeDuel
     {
         LanTransport lan;
         readonly Queue<RoomEvent> frames=new Queue<RoomEvent>();
-        int roomRound,roomSeat,roomHomeSkin,roomAwaySkin,roomPing=-1;
+        int roomRound,roomSeat,roomPing=-1;
+        LanDecor roomNear,roomFar;
         string roomDeckLabels,roomDigest,roomCheck;
         int catchUpFrames;
         enum RoomOrder { None, Play, Surrender, Rematch }
@@ -67,8 +68,9 @@ namespace MemeDuel
             }
             try {
                 string deck=db.PlayDeck(roomDeck).id;
-                lan=host?LanTransport.Listen(address,port,deck,profile.skin,profile.familiar)
-                        :LanTransport.Connect(invite,deck,profile.skin,profile.familiar);
+                var decor=new LanDecor(profile.skin,profile.familiar,profile.stand,profile.ring);
+                lan=host?LanTransport.Listen(address,port,deck,decor)
+                        :LanTransport.Connect(invite,deck,decor);
             }
             catch(DllNotFoundException){RoomFailed("Thiếu thư viện LAN. Hãy giải nén toàn bộ gói Windows.");}
             catch(EntryPointNotFoundException){RoomFailed("Thư viện LAN khác phiên bản. Hãy giải nén lại trò chơi.");}
@@ -137,7 +139,7 @@ namespace MemeDuel
                                 :e.packet?.state==null))throw new InvalidDataException();
                             if(e.round!=roomResult.round)roomResult=default;
                             if(!coinEvent&&e.packet.state.winner!=-2)roomResult=(e.round,e.packet.rev,e.packet.state.winner);
-                            inviteField="";roomInvite=roomCode=roomIP=null;showCode=false;
+                            inviteField="";roomInvite=roomCode=roomIP=roomProblem=null;showCode=false;
                             // If the first ticket never reached the host, a retry joins
                             // a fresh room. Its first state legitimately has resumed=false.
                             if(e.resumed||recovering&&!NetworkMatch){
@@ -162,7 +164,8 @@ namespace MemeDuel
                             ClearRoomOrder();
                             string explanation=e.error=="timeout"&&!NetworkMatch
                                 ?"Đã hết thời gian chờ. Hãy tạo phòng mới hoặc xin lời mời mới."
-                                :onlineRoom&&e.error=="connect"?InternetCopy.Failure:LanAddress.Explain(e.error);
+                                :onlineRoom&&e.error=="connect"?InternetCopy.Failure
+                                :LanAddress.Explain(e.error,!e.fatal&&!onlineRoom&&ActiveInvitation);
                             if(e.fatal)RoomFailed(explanation);
                             else if(NetworkMatch){
                                 if(e.error=="round"||e.error=="index"||e.error=="rev"||e.error=="turn")lan.Sync();
@@ -201,9 +204,7 @@ namespace MemeDuel
         }
         void ApplyFrame(RoomEvent e,bool catchUp)
         {
-            if(e.first<0||e.first>1||e.round<roomRound||e.round>roomRound+1||
-               (uint)e.homeSkin>=StoneArt.Count||(uint)e.awaySkin>=StoneArt.Count||
-               !DuelFamiliar.Valid(e.homeFamiliar)||!DuelFamiliar.Valid(e.awayFamiliar))
+            if(e.first<0||e.first>1||e.round<roomRound||e.round>roomRound+1)
                 throw new InvalidDataException();
             int home=db.PlayIndex(e.home),away=db.PlayIndex(e.away);
             if(home<0||away<0)throw new InvalidDataException();
@@ -223,8 +224,7 @@ namespace MemeDuel
             if(e.round!=roomRound){
                 if((NetworkMatch&&!Board.Over)||(e.serial!=0&&!e.resumed))throw new InvalidDataException();
                 roomRound=e.round;
-                roomHomeSkin=mine?e.homeSkin:e.awaySkin;
-                roomAwaySkin=mine?e.awaySkin:e.homeSkin;
+                roomNear=e.Near;roomFar=e.Far;
                 roomDeck=mine?home:away;
                 currentRoomRecipe=db.PlayDeck(roomDeck);
                 roomDeckLabels=RoomDeckLabels(mine,home,away);
@@ -232,7 +232,7 @@ namespace MemeDuel
                 episode=-1;playingReplay=false;runAt=exampleId=-1;toastEnd=0;
                 match=new MatchFile{
                     home=db.PlayDeck(roomDeck).name,away=db.PlayDeck(mine?away:home).name,
-                    mine=mine?e.homeFamiliar:e.awayFamiliar,rival=mine?e.awayFamiliar:e.homeFamiliar,
+                    mine=roomNear.familiar,rival=roomFar.familiar,
                     first=mine?e.first:1-e.first
                 };
                 roomSerial=e.serial;
