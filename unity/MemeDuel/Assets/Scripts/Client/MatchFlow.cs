@@ -13,12 +13,16 @@ namespace MemeDuel
         void ToggleReview()
         {
             if(!isReview)return;
-            if(playingReplay){playingReplay=false;replayFrozen=stage.Busy;}
-            else{
-                replayFrozen=false;
-                if(Board.rev==endStep&&!stage.Busy&&!NextScene)Step(0);
-                playingReplay=true;
+            // During the short hold after the last animation the button
+            // already says Replay, but the automatic advance is still armed.
+            // A playlist waiting for its next scene can still be paused.
+            if(CanRestartReplay){
+                Step(0);
+                if(isReview)playingReplay=true;
+                return;
             }
+            playingReplay=!playingReplay;
+            replayFrozen=!playingReplay&&stage.Busy;
         }
         void NextRate()=>rate=rate<1?1:rate<1.5f?1.5f:rate<2?2:.75f;
         string RateLabel()=>rate.ToString("0.##")+"×";
@@ -115,13 +119,15 @@ namespace MemeDuel
                 Tell("Đã trở lại lượt "+Board.turn+".");arenaNotice=true;
             }catch(Exception e){Tell("Không mở được bản lưu. "+e.Message);}
         }
-        void LoadReplay(MatchFile saved)
+        string recordingCaption;
+        void LoadReplay(MatchFile saved,string caption=null)
         {
             if(saved?.tape==null||saved.tape.Length<0||!saved.KnownCompanions)throw new InvalidOperationException("Không tìm thấy ván gần nhất.");
             // Validate the entire tape on entry so a truncated ending cannot strand the player.
             Engine.Review(saved.tape,saved.tape.Length);
             var head=Engine.Review(saved.tape,0);
             archivePick=reel.clips.Length;runAt=-1;
+            recordingCaption=caption;
             match=saved;episode=-1;clipStart=0;endStep=saved.tape.Length;
             playingReplay=true;
             OpenMatch(head,true);
@@ -136,6 +142,7 @@ namespace MemeDuel
             var clip=reel.clips[index];
             var initial=Engine.Review(clip.tape,clip.step);
             archivePick=index;
+            recordingCaption=null;
             runAt=continuous?index:-1;
             match=new MatchFile{tape=clip.tape,mine=profile.familiar,rival=RivalPet(profile.familiar,1),
                 home=clip.tape.decks[0].name,away=clip.tape.decks[1].name};
@@ -148,7 +155,7 @@ namespace MemeDuel
         void ExitReview()
         {
             var next=FromAlbum?Place.Library:Place.Archive;
-            playingReplay=false;isReview=false;runAt=exampleId=-1;
+            playingReplay=false;isReview=false;runAt=exampleId=-1;recordingCaption=null;
             stage.CancelScene();match=null;
             if(fromClipRoom)OpenClipRoom();else Change(next);
         }

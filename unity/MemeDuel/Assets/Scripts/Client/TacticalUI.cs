@@ -51,6 +51,7 @@ namespace MemeDuel
         // Right of the deck. It keeps its place over a chain, a strike and a summon.
         static readonly Rect ReplayBar=R(1376,764,208,120);
         bool ReplayDone=>Board.rev>=endStep&&!stage.Busy&&!waitingForSeal;
+        bool CanRestartReplay=>ReplayDone&&!NextScene;
         // The snapshot already points at the last state while its animation
         // is playing. A forward step here used to restart the entire replay.
         bool CanSeekAhead=>Board.rev<endStep;
@@ -64,7 +65,7 @@ namespace MemeDuel
         bool LongExampleName=>FromAlbum&&Width(DuelLanguage.Display(db.Name(exampleId)),11,Face.Plain)>TurnStripArea.width-59;
         string ReplayName=>LongExampleName?db.cards[exampleId].original.code:
             (runAt>=0?runAt+1+" / "+clipTitles.Length+"  •  ":"")+DuelLanguage.Display(
-                FromAlbum?db.Name(exampleId):archivePick<reel.clips.Length?reel.clips[archivePick].label:probeName??"Ván gần nhất");
+                FromAlbum?db.Name(exampleId):archivePick<reel.clips.Length?reel.clips[archivePick].label:recordingCaption??probeName??"Ván gần nhất");
         bool ReplayKey(Rect r,string key,Color tone,bool words=false)
         {
             Place(r,key);
@@ -83,7 +84,7 @@ namespace MemeDuel
         void Transport()
         {
             var r=ReplayBar;
-            bool done=ReplayDone,scene=stage.FullOverlay||stage.Spotlight;
+            bool scene=stage.FullOverlay||stage.Spotlight;
             Pane(r);
             float y=r.y+8,at=(Board.rev-clipStart)/Mathf.Max(1f,endStep-clipStart);
             Color progress=replayFrozen?Sun:Mint;
@@ -92,7 +93,7 @@ namespace MemeDuel
             Box(R(r.x+8+184*at,r.y+110,8,8),progress,3);
             if(Arrow(R(r.x+8,y,40,48),-1,Board.rev>clipStart)){Step(-1);return;}
             var play=R(r.x+56,y,40,48);
-            bool again=done&&!NextScene;
+            bool again=CanRestartReplay;
             if(ReplayKey(play,again?"Xem lại":playingReplay?"Tạm dừng":"Phát",progress)){ToggleReview();return;}
             float cx=play.center.x,cy=play.center.y;
             if(!again&&playingReplay){Box(R(cx-8,cy-9,6,18),Ivory,1);Box(R(cx+2,cy-9,6,18),Ivory,1);}
