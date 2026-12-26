@@ -140,7 +140,7 @@ namespace MemeDuel
                 var row=R(850,200+i*75,702,68);
                 bool active=themePiece==i&&!chooseWhole;
                 bool wornNow=worn[i]==themePick;
-                bool has=Sets.Has(themePick,i,themeLedger,profile.completed);
+                bool has=Sets.Has(themePick,i,themeLedger,themeProgress);
                 Border(row,active?Lit:Hot(row)?Band:Card,active?accent:Thin,6,active?2:1);
                 if(active)Box(R(row.x+1,row.y+10,4,48),accent,2);
                 ThemeSample(R(row.x+14,row.y+8,96,52),i,themePick);
@@ -169,7 +169,7 @@ namespace MemeDuel
             string key=bundle?"Dùng trọn bộ":"Dùng riêng món";
             string info=!ready?"Chọn một món ở trên":order.requires>0?ChapterLock(order.requires):
                 order.Cost>0?(order.Cost>themeLedger.balance?"Chưa đủ Cá khô":"Mở và dùng"):
-                order.changes==0?"Đang dùng":bundle?"Đã có đủ":"Đã có";
+                order.ApplyOnly?"Dùng cho bộ đang chọn":order.changes==0?"Đang dùng":bundle?"Đã có đủ":"Đã có";
             Border(row,active?C(0x23304c):C(0x10192f),active?tone:Thin,6,active?2:1);
             Rect available=R(row.x+20,row.y+9,row.width-365,62);
             Text(available,info,18,ready&&order.requires>0?Sun:Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12);

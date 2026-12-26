@@ -112,15 +112,17 @@ namespace MemeDuel
         // Unity stores null strings, arrays and decks as empty ones. Compare like with like.
         static Profile Copy(Profile p)=>JsonUtility.FromJson<Profile>(JsonUtility.ToJson(p));
 
-        Profile ProfileForDisk()
+        Profile ProfileForDisk(bool strict=false,bool choosingDeck=false)
         {
-            if(committed==null||Journal.NeedsRecovery("player"))return profile;
+            if(!strict&&(committed==null||Journal.NeedsRecovery("player")))return profile;
             Profile disk;
-            try{disk=Journal.Read<Profile>("player");}catch(Exception){return profile;}
-            return disk==null?profile:MergeProfile(committed,Copy(profile),Copy(disk));
+            try{disk=Journal.Read<Profile>("player");}catch(Exception) when(!strict){return profile;}
+            // A purchase needs a detached draft so failure cannot equip an item.
+            if(disk==null||committed==null)return strict?Copy(profile):profile;
+            return MergeProfile(committed,Copy(profile),Copy(disk),choosingDeck);
         }
 
-        static Profile MergeProfile(Profile before,Profile mine,Profile disk)
+        static Profile MergeProfile(Profile before,Profile mine,Profile disk,bool choosingDeck=false)
         {
             // Neither window has permission to discard a different edit made
             // after it opened the slot. Leave the draft open for Save a copy.
@@ -133,11 +135,13 @@ namespace MemeDuel
                 return a is Deck?JsonUtility.ToJson(a)!=JsonUtility.ToJson(b):!Equals(a,b);
             }
             var set=new[]{deckChoice,privateDeck,lessonPlace,fieldChoice}.Where(names=>names.Any(Changed)).SelectMany(names=>names).ToArray();
+            // Choosing the same deck again also counts if the other window moved on.
+            if(choosingDeck)set=set.Union(deckChoice).ToArray();
             if(Changed("deckLooks")){
                 // A different window must not silently substitute another bundle
                 // or lose its own saved combinations. Keep the disk version.
                 if(disk.deckLooks!=before.deckLooks&&disk.deckLooks!=mine.deckLooks)
-                    throw new IOException("Bộ chủ đề vừa đổi ở cửa sổ khác. Hãy mở lại sảnh.");
+                    throw new IOException("Bộ chủ đề vừa đổi ở cửa sổ khác. Hãy kiểm tra lại.");
                 set=set.Union(themeChoice).ToArray();
             }
             foreach(var field in fields){
@@ -165,17 +169,30 @@ namespace MemeDuel
             return disk;
         }
 
-        bool SaveProfile()
+        void ProfileSaved()
+        {
+            committed=Copy(profile);
+            profileDirty=false;
+        }
+
+        bool SaveProfile(Deck wearing=null)
         {
             profileDirty=true;
+            bool dressed=false;
             try{
-                using(Journal.Lock("player"))Journal.Store("player",ProfileForDisk());
-                committed=Copy(profile);
-                profileDirty=false;return true;
+                using(Journal.Lock("player")){
+                    var saved=ProfileForDisk(choosingDeck:wearing!=null);
+                    if(wearing!=null)dressed=WearDeckLook(wearing,saved);
+                    Journal.Store("player",saved);
+                    if(dressed)profile.deckLooks=saved.deckLooks;
+                }
+                ProfileSaved();
+                return true;
             }catch(DeckConflict){
                 Tell("Bộ bài đã đổi ở cửa sổ khác. Hãy lưu bản sao rồi mở lại game.",7);
                 return false;
             }catch(Exception e){Tell("Không lưu được hồ sơ. "+e.Message);return false;}
+            finally{if(dressed)Apply();}
         }
 
         // At most one immutable turn is in flight. Let the scene play while

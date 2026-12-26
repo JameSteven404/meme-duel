@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.IO;
 using System.Linq;
 using UnityEngine;
 
@@ -58,7 +59,7 @@ namespace MemeDuel
             yield return Press("Xác nhận mở");
             yield return Observe("full",76);
             Verify(bank.Read().balance==initial-total&&bank.Read().goods.Count==7&&CurrentLook().All(i=>i==1),"all seven applied");
-            Verify(ReadLooks().For(LookKey(dressingFor)).SequenceEqual(CurrentLook())&&wholeOrder.Cost==0,"no repeat charge");
+            Verify(ReadLooks(profile.deckLooks).For(LookKey(dressingFor)).SequenceEqual(CurrentLook())&&wholeOrder.Cost==0,"no repeat charge");
             Mark("Phối riêng mộ và khu loại");
             yield return Press(Sets.sets[0].title);
             yield return Press("Khu loại");
@@ -73,10 +74,11 @@ namespace MemeDuel
             yield return Observe("lobby",75);
             if(!recording){
                 var chosen=CurrentLook();
-                SetLook(new int[7]);WearDeckLook(dressingFor);
+                SetLook(profile,new int[7]);WearDeckLook(dressingFor,profile);Apply();
                 Verify(chosen.SequenceEqual(CurrentLook()),"reload deck-specific outfit");
                 profile.gate=0;Verify(CurrentLook()[5]==profile.ring,"old paired grave profile");
-                WearDeckLook(dressingFor);
+                WearDeckLook(dressingFor,profile);Apply();
+                ThemeWindows();
             }
             OpenProbe("hit-heavy");
             playingReplay=false;
@@ -85,6 +87,106 @@ namespace MemeDuel
             Verify(Stone&&!stage.Cutting&&stage.BanishStyle(0)==0&&stage.RingStyle(0)==1,"different rims in the actual scene");
             yield return Observe("board",98);
             Debug.Log("Themes PASS • "+clicks+" controls • "+total+" spent • "+bank.Read().goods.Count+" unique pieces");
+        }
+
+        // Imitate the other window by replacing its committed snapshot between
+        // actions. Use a second QA folder so these receipts never enter the tour.
+        void ThemeWindows()
+        {
+            Verify(isAudit&&!recording&&page==Place.Home&&Journal.Root==Path.Combine(audit,"profile"),"theme window sandbox");
+            var original=profile;var last=committed;bool dirty=profileDirty;
+            string root=Journal.Root;
+            var target=dressingFor;
+            try{
+                Journal.Root=Path.Combine(root,"theme-windows");
+                Verify(!Directory.Exists(Journal.Root),"fresh window sandbox");
+                var bank=CardAlbum;
+                int budget=Sets.sets[1].price.Sum();
+                for(int i=0;bank.Read().balance<budget&&i<12;i++)bank.Win("fixture/windows/"+i);
+                var first=db.curated[0].deck;var second=db.curated[1].deck;
+                profile=new Profile{preferVerified=true,verifiedHome=first.id};
+                committed=Copy(profile);
+                Journal.Store("player",profile);
+                dressingFor=first;
+                RefreshOutfit();
+                var field=QuoteOutfit(1,(int)ThemePart.Field);
+                Verify(bank.Unlock(field.prices,field.revision),"own a field before opening both windows");
+                RefreshOutfit();
+                var sleeve=QuoteOutfit(1,(int)ThemePart.Sleeve);
+                int balance=bank.Read().balance;
+                var other=ReadProfile();
+                var map=new DeckLooks();
+                map.Save(LookKey(first),field.after);
+                other.deckLooks=JsonUtility.ToJson(map);
+                SetLook(other,field.after);
+                Journal.Store("player",other);
+                CompleteOutfit(sleeve);
+                Verify(bank.Read().balance==balance&&worn.SequenceEqual(field.after)&&ReadProfile().sleeve==0,
+                    "concurrent free edit refreshes the quote before charging");
+                string path=Journal.PathOf("player");
+                var attributes=File.GetAttributes(path);
+                try{
+                    File.SetAttributes(path,attributes|FileAttributes.ReadOnly);
+                    CompleteOutfit(QuoteOutfit(1,(int)ThemePart.Sleeve));
+                    Verify(bank.Read().balance==balance&&ReadProfile().sleeve==0,"read-only profile not charged");
+                }finally{File.SetAttributes(path,attributes);}
+                CompleteOutfit(QuoteOutfit(1,(int)ThemePart.Sleeve));
+                Verify(ReadProfile().skin==1&&ReadProfile().sleeve==1&&bank.Read().balance==balance-sleeve.Cost,
+                    "retry in the same window keeps both purchases");
+                dressingFor=second;RefreshOutfit();
+                var keep=QuoteOutfit(1,(int)ThemePart.Sleeve);
+                CompleteOutfit(keep);
+                Verify(keep.ApplyOnly&&ReadLooks(ReadProfile().deckLooks).For(LookKey(second)).SequenceEqual(keep.after)&&
+                    bank.Read().balance==balance-sleeve.Cost,"pin an inherited look to another deck for free");
+
+                // Explicitly choose the same deck as before while another window
+                // switched to a different saved outfit. No map edit is involved.
+                map.Save(LookKey(second),sleeve.after);
+                profile.deckLooks=JsonUtility.ToJson(map);
+                SetLook(profile,field.after);
+                committed=Copy(profile);
+                other=Copy(profile);
+                other.verifiedHome=second.id;SetLook(other,sleeve.after);
+                Journal.Store("player",other);
+                Verify(SaveProfile(first),"save chosen deck");
+                var saved=ReadProfile();
+                Verify(saved.verifiedHome==first.id&&saved.skin==1&&saved.sleeve==0,"no mixing across two windows");
+                dressingFor=second;RefreshOutfit();
+                var grave=QuoteOutfit(1,(int)ThemePart.Grave);
+                CompleteOutfit(grave);
+                var stored=ReadLooks(ReadProfile().deckLooks);
+                Verify(stored.For(LookKey(first)).SequenceEqual(field.after)&&
+                    stored.For(LookKey(second)).SequenceEqual(new[]{0,1,0,0,1,0,0}),
+                    "a single change starts from the selected deck");
+
+                profile=new Profile{neon=true,skin=2,familiar=DuelFamiliar.Count-1};
+                committed=Copy(profile);
+                Journal.Store("player",profile);
+                RestoreThemeRights();
+                RefreshOutfit();
+                Verify(!profile.neon&&profile.print==2&&profile.skin==0&&worn[2]==DuelFamiliar.Count-1,
+                    "printed choice and legacy pet keep separate IDs");
+                CompleteOutfit(QuoteOutfit(0,(int)ThemePart.Pet));
+                Verify(ReadProfile().familiar==0&&ReadProfile().print==2,"return to the default cat");
+
+                // The last receipt is absent from a recovered ledger. Don't
+                // overwrite the saved outfit or charge for the same item again.
+                var backup=bank.Read();
+                backup.goods.Remove(Sets.sets[1].Good((int)ThemePart.Sleeve));
+                Journal.Store(AlbumBank.FileKey,backup);
+                Journal.Protect(AlbumBank.FileKey);
+                SetLook(profile,sleeve.after);committed=Copy(profile);
+                Journal.Store("player",profile);
+                RestoreThemeRights();RefreshOutfit();
+                CompleteOutfit(QuoteOutfit(1,(int)ThemePart.Sleeve));
+                Verify(profile.sleeve==0&&SaveProfile()&&ReadProfile().sleeve==1&&bank.Read().balance==backup.balance,
+                    "temporary fallback never erases the saved choice or spends again");
+            }finally{
+                Journal.Root=root;
+                profile=original;committed=last;profileDirty=dirty;dressingFor=target;
+                savedMate=profile.familiar;
+                RefreshOutfit();Apply();
+            }
         }
     }
 }
