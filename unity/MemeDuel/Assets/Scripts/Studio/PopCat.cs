@@ -23,7 +23,7 @@ namespace MemeDuel
             public int[] pile,known;
             public float gape,peek,until;
             public int shown=-1;
-            public bool fed;
+            public bool fed,quiet;
         }
         readonly Mouth[] mouths=new Mouth[2];
         // Set while a step of the match plays. After a jump the pile is simply there.
@@ -92,6 +92,9 @@ namespace MemeDuel
         }
         void Swallow(float dt)
         {
+            // Both mouths may take a card on the very same update. Keep
+            // two animations but only one copy of each identical waveform.
+            bool opened=false,closed=false;
             for(int seat=0;seat<2;seat++){
                 var m=mouths[seat];
                 if(m==null)continue;
@@ -120,8 +123,16 @@ namespace MemeDuel
                 bool look=pit.occupied&&(pit.pointed||pit.glowing)&&!eating;
                 float want=eating||coming||look||clock<m.until?1:0,was=m.gape;
                 m.gape=reduced?want:Mathf.MoveTowards(was,want,dt*Jaw);
-                if(eating||coming){if(was<=0&&m.gape>0)sound?.Cue("pop",0);}
-                else if(was>0&&m.gape<=0&&m.fed){m.fed=false;sound?.Cue("pop",1);}
+                if(eating||coming){
+                    if(was<=0&&m.gape>0){
+                        m.quiet=dramatic&&contact;
+                        if(!opened){opened=true;sound?.Cue("pop",m.quiet?2:0);}
+                    }
+                }else if(was>0&&m.gape<=0&&m.fed){
+                    m.fed=false;
+                    if(!closed){closed=true;sound?.Cue("pop",m.quiet?3:1);}
+                    m.quiet=false;
+                }
                 m.fed|=eating;
                 int k=Mathf.RoundToInt(m.gape*(Faces-1));
                 if(m.shown!=k){

@@ -8,8 +8,7 @@ namespace MemeDuel
     {
         // Only an actual crossing to zero, in the full attack shot. The loser
         // may be the attacker. A response, a seal, a tie or a heal never warns.
-        internal bool FinishingStrike=>Striking&&!reduced&&deadly&&
-            goalView.winner>=0&&goalView.winner<=1&&lifeFrom[1-goalView.winner]>0&&lifeTo[1-goalView.winner]<=0;
+        internal bool FinishingStrike=>Striking&&strike.Last;
         internal float FinishWarning=>FinishingStrike?
             Ease(-.61f,-.45f,StrikeAge)*(1-Ease(-.126f,-.015f,StrikeAge)):0;
 

@@ -90,9 +90,10 @@ namespace MemeDuel
             destination.face.enabled=destination.shadow.enabled=true;
             foreach(var slot in secondary)slot.face.enabled=slot.shadow.enabled=slot.occupied;
             if(dramatic)sound?.Cue("slam",staging.Voice); // The sound of an ordinary summon already holds its landing.
-            // Reserve fissures for the heaviest entries. The lighter ones
-            // still press into the board, with a contact shadow at the print.
-            if(force>=.78f)CrackAt(destination.at,force,hue,arrival:true);
+            // Only a crushing tribute or a top-weight plain arrival cracks
+            // stone. Other channels carry their own mark at the card edge.
+            if(force>=.99f&&(ImpactVoice==0||ImpactVoice==8))
+                CrackAt(destination.at,force,hue,arrival:true);
             MakeWave(destination.at,Impulse,destination);
         }
         void MakeWave(Vector3 origin,float power,Station heart,Station except=null)
@@ -135,6 +136,17 @@ namespace MemeDuel
             cam.fieldOfView=Lens*(1+pull-zoom*major-.0161f*echo);
             PeakBoard=Mathf.Max(PeakBoard,arena.localPosition.magnitude);
             foreach(var pose in poses)PeakNeighbor=Mathf.Max(PeakNeighbor,pose.Move(age));
+        }
+        // A finishing hit leaves a low tremor under the moving cards. Shock
+        // resets the pose every tick, so no offset accumulates on replay.
+        void CarryBlow(float age,Vector3 push)
+        {
+            if(!strike.Last||age<=0||age>=3.55f||Shake<=0)return;
+            float strength=Ease(.05f,.19f,age)*(1-Ease(2.52f,3.55f,age))*Shake;
+            float a=Sin(31.7f*age+.54f*Sin(5*age)),b=Cos(48.4f*age);
+            var offset=(.061f*a+.026f*b)*push+Vector3.up*(.052f*b-.017f*a);
+            arena.localPosition+=strength*offset;
+            arena.localRotation*=Quaternion.Euler(.19f*b*strength,0,.23f*a*strength);
         }
         void RestoreTable()
         {

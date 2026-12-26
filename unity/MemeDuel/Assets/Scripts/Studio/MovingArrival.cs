@@ -81,7 +81,7 @@ namespace MemeDuel
                 return;
             }
             // A light card is down a little early and the real one comes up under the print.
-            float landed=force>0?1:.86f,fade=1-Mathf.InverseLerp(landed,1,f);
+            float landed=force>0?1:.963f,fade=1-Mathf.InverseLerp(landed,1,f);
             if(f>=landed&&force<=0)destination.face.enabled=destination.shadow.enabled=true;
             float g=Mathf.Min(1,f/landed);
             DrawClip(Between(large,goal,Mathf.Lerp(Ease(0,1,g),g*g,force)),1,Ease(0,.3f,g),fade,hue,db.Name(Shot.id));

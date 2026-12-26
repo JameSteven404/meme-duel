@@ -208,7 +208,7 @@ namespace MemeDuel
         static int Variants(string name)
         {
             switch(name){
-                case "pop":return 2;
+                case "pop":return 4;
                 case "companion":case "mate":return MateLengths.Length;
                 case "stand":return StandLengths.Length;
                 case "prop":return PropLengths.Length;
@@ -607,7 +607,7 @@ namespace MemeDuel
                     case "pop":
                         // Lips parting: a short whistle that shoots up. Closing goes the other way.
                         s.Brush(0, .011, .20f, .82f);
-                        if (v == 0) { s.Glide(0, .058, 310, 1240, .34f); s.Glide(.003, .045, 640, 1980, .08f); }
+                        if ((v & 1) == 0) { s.Glide(0, .058, 310, 1240, .34f); s.Glide(.003, .045, 640, 1980, .08f); }
                         else { s.Glide(0, .075, 720, 190, .30f); s.Glide(.004, .05, 330, 130, .12f); }
                         break;
                     case "lost":
@@ -633,7 +633,12 @@ namespace MemeDuel
                     s.pcm[s.pcm.Length - 2 * i] *= ramp;
                     s.pcm[s.pcm.Length - 2 * i + 1] *= ramp;
                 }
-                return s.Finish(1.13f);
+                // A bite after a public material cost often shares the very
+                // first samples with the impact. Trim that bite, never the hit.
+                var result = s.Finish(1.13f);
+                if (kind == "pop" && v >= 2)
+                    for (int i = 0; i < result.Length; ++i) result[i] *= .36f;
+                return result;
             }
         }
     }

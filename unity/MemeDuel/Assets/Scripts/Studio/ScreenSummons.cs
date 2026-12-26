@@ -227,7 +227,9 @@ namespace MemeDuel
                 float side=j-(count-1)*.5f;
                 float pos=count==1?0:side*2/(count-1);
                 float appear=MaterialIn(t,j);
-                float fold=Ease(.61f+.011f*j,1.15f+.009f*j,t);
+                // Overlays used to start sliding together before the last
+                // card could be read. Hold the complete row before stacking.
+                float fold=Ease((Channel==2?.76f:.68f)+.009f*j,1.15f+.009f*j,t);
                 var lane=MaterialLane(j,count,pitch);
                 float h=lane.size.y;
                 Vector2 p=lane.at;
@@ -248,7 +250,7 @@ namespace MemeDuel
                     case 2:
                         // Overlay the materials like a stack, from the outside
                         // in. The last gesture settles rather than spinning.
-                        float join=Ease(.42f+.022f*j,.92f+.012f*j,t);
+                        float join=Ease(.70f+.011f*j,1.05f+.012f*j,t);
                         p=Vector2.Lerp(p,origin+new Vector2(12,-20)*side,join);
                         p.y-=35*Sin(join*Mathf.PI);
                         yaw*=1-join;break;
@@ -326,21 +328,82 @@ namespace MemeDuel
             }
         }
 
-        // A brief compression at the four corners of the actual print. No
-        // full-screen blit, and no particles crossing another card or LP meter.
+        // At table scale the print gets a single short mark, drawn in its
+        // own margin. Match the material movement, never touch a hidden card.
         void ContactInk(float age)
         {
             float p=Mathf.InverseLerp(0,.19f+.105f*force,age);
-            if(p>=1||force<=0)return;
+            if(p>=1||force<=0||destination.concealed)return;
             var face=PrintBounds(destination,destination.guard);
-            float gap=3+EaseOut(p)*(5+force*10);
-            var ink=Alpha(Color.Lerp(hue,Ivory,.32f),(.31f+.47f*force)*(1-p*p));
-            float len=Mathf.Min(30,face.width*.26f)*(1-p);
-            for(int i=0;i<4;i++){
-                float x=(i&1)==0?-1:1,y=i<2?-1:1;
-                var at=face.center+new Vector2((face.width*.5f+gap)*x,(face.height*.5f+.73f*gap)*y);
-                Stroke(at,at-new Vector2(len*x,0),ink,1.2f+force*1.45f);
-                Stroke(at,at-new Vector2(0,len*y),ink,1.2f+force*1.45f);
+            float gap=4+EaseOut(p)*(3+force*5),line=1.5f+force*1.8f;
+            float strength=(.38f+.49f*force)*(1-p*p),shrink=1-p;
+            var ink=Alpha(Color.Lerp(hue,Ivory,.32f),strength);
+            float leg=Mathf.Min(23,face.width*.22f)*shrink;
+            int voice=ImpactVoice;
+            if(voice==5){
+                // Only arrows printed on the Link card. Compass uses the same
+                // screen convention as the signal at the top of the flight.
+                var arrows=db.cards[Shot.id].original.arrows;
+                for(int i=0;arrows!=null&&i<8;i++){
+                    if(Array.IndexOf(arrows,compass[i])<0)continue;
+                    Vector2 d=Rot2(i*Tau/8),n=new Vector2(-d.y,d.x);
+                    float edge=.5f/Mathf.Max(Mathf.Abs(d.x)/face.width,Mathf.Abs(d.y)/face.height);
+                    var tip=face.center+d*(edge+gap+8);
+                    var root=tip-d*8*shrink;
+                    Stroke(root+n*leg*.45f,tip,ink,line);
+                    Stroke(root-n*leg*.45f,tip,ink,line);
+                }
+                return;
+            }
+            for(int side=-1;side<=1;side+=2){
+                var outwards=Vector2.right*side;
+                var pos=face.center+outwards*(face.width*.5f+gap);
+                var up=Vector2.up*leg;
+                switch(voice){
+                    case 1: // The two halves of the swirl meet on opposite flanks.
+                        var dye=Alpha(side<0?summonColors[0]:signalColors[0],strength);
+                        var last=pos-up*1.5f;
+                        for(int j=1;j<=6;j++){
+                            var next=pos+up*(.5f*j-1.5f)+outwards*(9*shrink*Sin(j*Mathf.PI/6));
+                            Stroke(last,next,dye,line);last=next;
+                        }
+                        break;
+                    case 2: // One short beat per star, split between the two edges.
+                        int stars=Mathf.Clamp(db.cards[Shot.id].level,1,12);
+                        for(int j=side<0?0:1;j<stars;j+=2){
+                            var point=pos+up*(3*(j+.5f)/stars-1.5f);
+                            Stroke(point,point+outwards*10*shrink,ink,line);
+                        }
+                        break;
+                    case 3: // The stack settles in the order it was paid.
+                        int cards=Mathf.Clamp(gifts.Count,1,8);
+                        for(int j=0;j<cards;j++){
+                            var point=pos+Vector2.up*(j-.5f*(cards-1))*8;
+                            Stroke(point,point+outwards*(10*shrink)-Vector2.up*3,ink,line);
+                        }
+                        break;
+                    case 4:
+                        Stroke(pos-up*1.4f,pos+up*1.4f,ink,line);
+                        var gem=pos+up*(1.4f-2.8f*p)*side;
+                        Diamond(gem.x,gem.y,6*shrink,Alpha(Ivory,strength));
+                        break;
+                    case 6:
+                        Stroke(pos-up,pos+up,ink,line);
+                        Stroke(pos-up,pos-up-outwards*gap,ink,line);
+                        Stroke(pos+up,pos+up-outwards*gap,ink,line);
+                        break;
+                    case 7:
+                        var tip=pos+outwards*(8*shrink);
+                        Stroke(pos-up,tip,ink,line);Stroke(pos+up,tip,ink,line);
+                        break;
+                    default:
+                        for(int j=-1;j<=1;j+=2){
+                            var at=pos+Vector2.up*((face.height*.5f+gap*.64f)*j);
+                            Stroke(at,at-outwards*leg,ink,voice==8?line*1.7f:line);
+                            Stroke(at,at-up*j,ink,line);
+                        }
+                        break;
+                }
             }
         }
         void Arrival(Station zone,float p,int order,bool big)

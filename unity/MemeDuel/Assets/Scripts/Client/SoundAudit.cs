@@ -239,12 +239,13 @@ namespace MemeDuel
             foreach(string key in new[]{"hit-heavy","hit-final","heal"}){
                 heard.Clear();profile.familiar=0;
                 OpenProbe(key);
-                int launched=-1,cued=-1,met=-1,n=0;
+                int launched=-1,cued=-1,met=-1,points=-1,n=0;
                 for(;n<1350&&(playingReplay||stage.Busy);n++){
                     int before=heard.Count;
                     yield return Drawn;
                     for(int i=before;i<heard.Count;i++){
                         if(heard[i]=="attack")launched=n;
+                        if(heard[i]=="damage")points=n;
                         if(heard[i] is "directHit" or "finishHit")cued=n;
                     }
                     if(met<0&&stage.DirectContact)met=n;
@@ -264,6 +265,8 @@ namespace MemeDuel
                     "one swoosh before impact "+key+" "+launched+"/"+cued+"/"+met);
                 Verify(heard.Contains("damage"),"strike: "+all);
                 bool last=key=="hit-final";
+                Verify(heard.FindAll(k=>k=="damage").Count==1&&Math.Abs(points-met-(last?33:36))<=1,
+                    "count cue follows the hit "+key+" "+points+"/"+met);
                 Verify(heard.FindAll(k=>k=="finishHit").Count==(last?1:0)&&
                     heard.FindAll(k=>k=="directHit").Count==(last?0:1),"one battle voice "+all);
                 Verify(heard.Contains("horn")==last&&heard.Contains("quake")==last&&heard.Contains("lose")==last,"only the last blow is a finish: "+all);

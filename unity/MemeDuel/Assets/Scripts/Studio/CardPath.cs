@@ -162,7 +162,7 @@ namespace MemeDuel
             // Partners follow one after another, so two cards never cross on their way.
             if(order>0)p=Mathf.InverseLerp(Mathf.Min(.4f,.2f*order),1,p);
             // Light cards are down a little before the end, and the real card fades in under the print.
-            float landed=force>0?1:.86f;
+            float landed=force>0?1:.963f;
             float f=Travel(p/landed);
             var start=order<starts.Count?starts[order]:null;
             // The rise carries the weight: a heavy card drops through the last quarter.

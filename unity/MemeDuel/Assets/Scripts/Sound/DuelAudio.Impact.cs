@@ -8,6 +8,7 @@ namespace MemeDuel
         // retire its scrape, counter and low tail. Menu and music voices are separate.
         public void DropAction()
         {
+            ResultBreath=0;
             if(bus==null)return;
             foreach (var source in effects) StopVoice(source);
             StopVoice(coin);

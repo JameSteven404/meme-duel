@@ -17,7 +17,12 @@ namespace MemeDuel
         {
             Voice=voice;Open=1.25f;Read=1.798f;Fall=.542f;
         }
-        public static SummonTiming For(int channel,bool special,bool clip)
+        SummonTiming(SummonTiming source,int count)
+        {
+            Voice=source.Voice;Read=source.Read;Fall=source.Fall;
+            Open=source.Open+System.Math.Min(4,count-2)*.1f;
+        }
+        public static SummonTiming For(int channel,bool special,bool clip,int materials=0)
         {
             // A pair spins in. A stack settles in steps. An already linked unit
             // snaps along its route. Let a ritual breathe a little at the crest.
@@ -31,7 +36,9 @@ namespace MemeDuel
                 _=>special?new SummonTiming(7,31,40,13):new SummonTiming(8,43,44,18)
             };
             // The moving print has its own source clock, slit and frame closure.
-            return clip?new SummonTiming(run.Voice):run;
+            if(clip)return new SummonTiming(run.Voice);
+            // Allow three extra frames per added partner to read a busy row.
+            return materials>2?new SummonTiming(run,materials):run;
         }
 
         // Keep existing material and caption cues tied to the phases. The

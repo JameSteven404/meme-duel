@@ -281,7 +281,9 @@ namespace MemeDuel
             // Without a monster to attack with, the battle phase is over at once.
             Verify(Board.phase!="main","the disc leaves the phase");
             for(int k=0;k<240&&!(stage.Announcing&&stage.ActionTime>.3f);k++)yield return Drawn;
-            Verify(stage.Announcing,"the new phase is announced");Snap("band");
+            Verify(stage.Announcing,"the new phase is announced");
+            Verify(stage.Duration>=(profile.shortEffects?.27f:.77f),"enough time to read a phase with no card movement");
+            Snap("band");
 
             // A second lit slot and the words under a disc answer a click too.
             yield return Ready();

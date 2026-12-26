@@ -7,11 +7,12 @@ namespace MemeDuel
     internal sealed partial class DuelStage
     {
         Material hitInk;
-        bool lifeHit;
-        float ImpactTime=>dramatic?touchAt:touchAt*(Shot.kind=="attack"?HitAt:.5f);
+        bool lifeHit,countHeard;
+        float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:touchAt*.5f;
         float Remaining=>Mathf.Max(.04f,bodyLength-ImpactTime);
         public float PointFeedback=>!Busy||Responding||Finale?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
-        public float CounterTime=>Mathf.InverseLerp(ImpactTime+Mathf.Min(.102f,.23f*Remaining),
+        public float CounterTime=>strike.Full?Mathf.InverseLerp(strike.CountAt,strike.CountEnd,StrikeAge):
+            Mathf.InverseLerp(ImpactTime+Mathf.Min(.102f,.23f*Remaining),
             ImpactTime+Mathf.Min(.802f,.903f*Remaining),Elapsed);
         public float EdgeIntensity(int seat)
         {
@@ -21,7 +22,7 @@ namespace MemeDuel
             float t=Elapsed-ImpactTime;
             if(t<0)return 0;
             float rise=.6f+.4f*Mathf.Clamp01(loss/2800f);
-            float time=Mathf.Min(.98f,Remaining);
+            float time=Mathf.Min(strike.Full&&!strike.Last?.82f:.98f,Remaining);
             float tail=1-Ease(.14f*time,time,t);
             float pulse=Mathf.Exp(-t*10.4f);
             return Mathf.Clamp01((.6f+.56f*pulse)*rise*tail);
@@ -31,17 +32,25 @@ namespace MemeDuel
             if(!Busy||reduced||Finale)return final;
             if(Responding)return lifeFrom[side];
             float t=CounterTime;
-            float ease=t*(1.76f-.76f*t);
+            // Let the last few points accelerate into the fall.
+            float ease=strike.Last?t*t*(1.22f-.22f*t):t*(1.76f-.76f*t);
             return Mathf.RoundToInt(Mathf.Lerp(lifeFrom[side],lifeTo[side],ease));
         }
         void PrepareCounters()
         {
-            lifeHit=launched=swung=collided=false;drive=blow=0;
+            lifeHit=countHeard=launched=swung=collided=false;drive=blow=0;
         }
         void Counters()
         {
             if(Elapsed<ImpactTime)return;
             if(reduced&&Connected)DefendAt(StrikeAge);
+            // The click of the counter has a separate clock from the blow.
+            // A full take starts its first sample on the first changing digit.
+            if(!countHeard&&(!strike.Full||StrikeAge>=strike.CountAt)){
+                countHeard=true;
+                if(lifeTo[0]<lifeFrom[0]||lifeTo[1]<lifeFrom[1])sound?.Cue("damage");
+                if(lifeTo[0]>lifeFrom[0]||lifeTo[1]>lifeFrom[1])sound?.Cue("heal");
+            }
             if(lifeHit)return;
             lifeHit=true;
             if(reduced&&Shot.kind=="attack"){
@@ -52,8 +61,6 @@ namespace MemeDuel
                     sound?.Cue("shatter");
             }
             ReactToPoints();
-            if(lifeTo[0]<lifeFrom[0]||lifeTo[1]<lifeFrom[1])sound?.Cue("damage");
-            if(lifeTo[0]>lifeFrom[0]||lifeTo[1]>lifeFrom[1])sound?.Cue("heal");
             // A joke belongs to the last blow, a comeback from far behind, or an attack that hurts its own side.
             if((lifeTo[0]<=0)!=(lifeTo[1]<=0))sound?.Cue("horn");
             else if(Overtakes(0)||Overtakes(1))sound?.Cue("boom");

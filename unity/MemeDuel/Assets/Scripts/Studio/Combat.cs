@@ -104,16 +104,19 @@ namespace MemeDuel
         }
         // Two monsters. The attacker swings back, flies the whole way, and everything stops on the blow. The card
         // that lost shows its cracks while it stands still and is thrown apart, away from the hit.
-        const float FightAt=.36f,Contact=1.04f;
+        const float Contact=1.04f;
+        float FightAt=>strike.Full?strike.WindUp/strike.Duration:.36f;
         float blow;
         bool Fighting=>Shot.kind=="attack"&&defender!=null;
-        float HitAt=>Direct?ArrivalAt:FightAt;
-        float AfterHit=>bodyLength-touchAt*FightAt;
+        internal bool SplitHeard=>Fighting&&broke;
+        float AfterHit=>bodyLength-StrikePoint;
         // Everything after the blow is written for a full scene and squeezed into a short one.
         float FightPace=>Mathf.Max(1,.90f/AfterHit);
         float Freeze=>.055f+.05f*blow;
         // Cards leave the table from here, as a part of the scene.
-        float ExitAt=>Fighting?FightAt+Freeze/FightPace/touchAt:.515f;
+        float ExitAt=>!Fighting?.515f:strike.SplitCard?(StrikePoint+StrikeTiming.Split)/touchAt:FightAt+Freeze/FightPace/touchAt;
+        float BreakAge(float after)=>strike.Full?StrikeAge-StrikeTiming.Split:after;
+        float Recovery=>strike.Last?.72f:1;
         bool Falls(Station s)=>exits.Exists(e=>e.zone==s&&e.kind=="break");
         bool Leaves(Station s)=>exits.Exists(e=>e.zone==s&&e.kind!="break");
         void WeighBlow()
@@ -131,6 +134,8 @@ namespace MemeDuel
                 launched=true;sound?.Cue("finishHit",StrikeSound.Final);
             }
             float age=StrikeAge*FightPace,after=age-Freeze;
+            // Preserve the instant of the blow. Only the follow-through slows.
+            if(after>0)after*=Recovery;
             var home=Quaternion.Euler(0,Shot.side==0?0:180,0);
             float aim=.8f*Vector3.SignedAngle(home*Vector3.forward,strikeUnit,Vector3.up);
             var hit=dst-strikeUnit*Contact+Vector3.up*.36f;
@@ -168,13 +173,20 @@ namespace MemeDuel
                 Panel(flash,Vector3.Lerp(hit,dst,.45f)+Vector3.up*.2f,Quaternion.identity,light,light);
                 Tint(flash,Alpha(Color.Lerp(Ivory,hue,Ease(0,.16f,after)),1-Ease(.0f,.20f,after)));
                 Shock(open?0:after+.033f,blow*Shake*(FinishingStrike?1:.80f),strikeUnit);
-                Widen(StrikeAge,blow,.95f*AfterHit);
+                CarryBlow(StrikeAge,strikeUnit);
+                Widen(StrikeAge,blow,Mathf.Min(.95f*AfterHit,strike.Last?1.24f:.82f));
                 Spark(dst,Mathf.Clamp01(after/.37f),hue,FinishingStrike?12:5);
             }
             var pose=Quaternion.AngleAxis(nose,strikeSide)*Quaternion.Euler(0,turn,0)*home;
-            if(age<0||!Leaves(attacker)||after<0){
+            if(age<0||!Leaves(attacker)||p<ExitAt){
                 PlaceActing(attacker,Shot.id,here,pose,size);
-                if(age>=0&&Falls(attacker))Smash(attacker,Shot.id,hit,pose,size,after,-strikeUnit);
+                if(age>=0&&Falls(attacker)){
+                    // Follow a rebounding attacker back to its own spot. Breaking
+                    // at the target after the return would teleport it across the field.
+                    var point=strike.Full?here:hit;
+                    if(!strike.Full||StrikeAge>=StrikeTiming.Split-.24f)
+                        Smash(attacker,Shot.id,point,pose,size,BreakAge(after),-strikeUnit);
+                }
             }
             Defend(age,after);
             Streak(here,drawn,speed);
@@ -189,12 +201,18 @@ namespace MemeDuel
             var at=dst+Vector3.up*.65f*Sin(roll*Mathf.PI);
             int id=roll<.5f?-1:faceDefender;
             if(age>=0){
-                if(after>=0&&Leaves(defender))return;
+                if(ActionTime>=ExitAt&&Leaves(defender))return;
                 // Dented towards the far side while everything stands still, then thrown.
                 float dent=1-Ease(.10f,.46f,after),kick=after<0?0:Throb(after,0,.05f,.42f);
                 at+=strikeUnit*(.15f*dent+.62f*blow*kick)+Vector3.up*.16f*kick;
                 rot=Quaternion.AngleAxis(9*dent+16*Sin(after*24)*Mathf.Exp(-7*Mathf.Max(0,after))*(after>0?1:0),strikeSide)*rot;
-                if(Falls(defender)){at=dst+strikeUnit*.15f;PlaceActing(defender,id,at,rot);Smash(defender,id,at,rot,1,after,strikeUnit);return;}
+                if(Falls(defender)){
+                    if(!strike.Full)at=dst+strikeUnit*.15f;
+                    PlaceActing(defender,id,at,rot);
+                    if(!strike.Full||StrikeAge>=StrikeTiming.Split-.24f)
+                        Smash(defender,id,at,rot,1,BreakAge(after),strikeUnit);
+                    return;
+                }
             }
             PlaceActing(defender,id,at,rot);
         }
@@ -256,7 +274,7 @@ namespace MemeDuel
             if(Shot.kind=="attack")StrikeMotion(p);
             if(exits.Count>0)RemoveMotion(p);
             SweepShards();
-            if(heldPiles!=0&&p>=.89f)UpdateGraves();
+            if(heldPiles!=0&&(strike.SplitCard&&Fighting?StrikeAge>=StrikeTiming.Split+ShardLife:p>=.89f))UpdateGraves();
         }
         void Fragments()
         {
