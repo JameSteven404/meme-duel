@@ -28,6 +28,19 @@ namespace MemeDuel
         public static string Warning {get;private set;}
         public static void DismissWarning()=>Warning=null;
 
+        // Do not surface storage keys such as "collection" or "pending-<id>".
+        // Labels are translated with the rest of the sentence when displayed.
+        static string SaveLabel(string file)
+        {
+            if(file=="player")return "hồ sơ";
+            if(file=="collection")return "“Bộ sưu tập”";
+            if(file=="framing")return "“Căn ảnh”";
+            if(file=="last"||file.StartsWith("replay-",StringComparison.Ordinal))return "“Ván đã chơi”";
+            if(file.StartsWith("practice-",StringComparison.Ordinal))return "“Tập mở màn”";
+            if(file.StartsWith("pending-",StringComparison.Ordinal))return "“Hành trình của bạn”";
+            return "ván đấu";
+        }
+
         // Two game windows share this folder. The system releases the handle
         // even after a crash, so an old lock file never blocks a later save.
         public static FileStream Lock(string file)=>Lock(Root,file);
@@ -73,7 +86,7 @@ namespace MemeDuel
                 if(!File.Exists(path+".bak"))throw;
                 try{
                     var backup=Parse(path+".bak",accept);
-                    if(warned.Add(path))Warning="Đang dùng bản dự phòng của "+file+". Tệp cũ được giữ riêng khi lưu.";
+                    if(warned.Add(path))Warning="Đang dùng bản dự phòng của "+SaveLabel(file)+". Tệp cũ được giữ riêng khi lưu.";
                     return backup;
                 }catch(Exception){throw new InvalidDataException("Không đọc được bản lưu hoặc bản dự phòng.",error);}
             }
@@ -107,7 +120,7 @@ namespace MemeDuel
             Write(path,bytes,backup,receipt);
             if(keep){
                 preserve.Remove(path);fallback.Remove(path);
-                Warning="Đã lưu "+file+" và giữ bản cũ trong thư mục dữ liệu của game.";
+                Warning="Đã lưu "+SaveLabel(file)+" và giữ bản cũ trong thư mục dữ liệu của game.";
             }
         }
 

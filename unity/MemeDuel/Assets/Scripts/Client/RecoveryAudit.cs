@@ -252,8 +252,10 @@ namespace MemeDuel
             File.WriteAllText(table,"{bad save");
             var rescued=ReadMatch("table",out var initial);
             Verify(initial.rev==0&&rescued.tape.seed==981&&Journal.NeedsRecovery("table"),"recover legal backup");
+            Verify(Journal.Warning?.Contains("ván đấu")==true&&!Journal.Warning.Contains("table"),"describe recovered slot without its storage key");
             LoadGame("table");
             Verify(SaveGame()&&!Journal.NeedsRecovery("table"),"resume and save recovered position");
+            Verify(Journal.Warning?.StartsWith("Đã lưu ván đấu",StringComparison.Ordinal)==true,"describe preserved copy");
             var older=Directory.GetFiles(Journal.Root,"table.json.old-*.json");
             Verify(older.Length==1&&File.ReadAllText(older[0])=="{bad save","archive damaged bytes");
             var wrong=JsonUtility.FromJson<MatchFile>(first);
