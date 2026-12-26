@@ -72,7 +72,7 @@ pub struct Deck {
     pub extra: Vec<String>,
 }
 impl Deck {
-    fn has_valid_size(&self) -> bool {
+    fn has_preset_size(&self) -> bool {
         self.main.len() == 40 && self.extra.len() <= 15
     }
 }
@@ -340,8 +340,10 @@ impl Catalog {
     pub fn preset(&self, id: &str) -> Option<&Deck> {
         self.playable_decks().find(|d| d.id == id)
     }
+    /// Duyệt bộ dựng sẵn của danh mục (40 lá chính, ít nhất một quái).
+    /// Bộ người chơi tự xếp đi qua [`crate::duel::Pool::deck`] theo SET-1 đến SET-4.
     pub fn validate(&self, deck: &Deck) -> Result<(), String> {
-        if !deck.has_valid_size() {
+        if !deck.has_preset_size() {
             return Err("Cần đúng 40 lá chính và tối đa 15 lá phụ.".into());
         }
         let mut count = HashMap::new();

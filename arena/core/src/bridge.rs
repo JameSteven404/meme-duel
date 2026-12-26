@@ -305,6 +305,35 @@ mod tests {
     use super::*;
     // The native ABI intentionally owns one live match. Serialize these fixtures only.
     static SESSION: Mutex<()> = Mutex::new(());
+
+    #[test]
+    fn custom_decks_follow_set_1_even_with_no_monsters() {
+        let book = catalog();
+        let spells: Vec<_> = book
+            .cards
+            .iter()
+            .filter(|c| {
+                !c.held && c.limit > 0 && c.kind == "spell" && pool().rules.find(&c.code).is_some()
+            })
+            .take(61)
+            .map(|c| c.id.clone())
+            .collect();
+        for size in [39, 40, 41, 60, 61] {
+            let deck = Deck {
+                main: spells[..size].to_vec(),
+                ..Deck::default()
+            };
+            // Tiêu chí biên tập bộ mẫu không áp dụng cho bộ của người chơi.
+            assert!(book.validate(&deck).is_err());
+            let input = json!({"op":"validate", "deck": deck});
+            assert_eq!(
+                run(&input.to_string()).is_ok(),
+                (40..=60).contains(&size),
+                "{size}"
+            );
+        }
+    }
+
     #[test]
     fn a_lesson_runs_to_its_end_through_the_bridge() {
         let _session = SESSION.lock().unwrap();

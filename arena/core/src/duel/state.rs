@@ -269,6 +269,9 @@ pub struct Spot {
 /// Sự kiện dành cho người xem: thêm chỗ đứng lúc đó, và cả hai có biết đó là lá gì không.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Note {
+    /// Mốc dùng khi soát, kể cả lúc hiệu ứng chuyển chặng ngay giữa bước.
+    #[cfg(test)]
+    pub(super) timing: (Stage, Seat),
     pub ev: Event,
     pub at: Option<Spot>,
     pub from: Option<Spot>,
@@ -822,6 +825,8 @@ impl State {
             || card.is_some_and(|u| self.public(u))
             || ev.was.is_some_and(|w| w.up && on_field(w.zone));
         self.log.push(Note {
+            #[cfg(test)]
+            timing: (self.stage, self.active),
             at: card.map(|u| self.spot(u)),
             from: None,
             to: to.map(|o| self.spot(o.uid)),
