@@ -30,6 +30,22 @@ namespace MemeDuel
             }
             SaveProfile(LookDeck(true));
         }
+        // IMGUI runs several times per frame. Query the album only when the
+        // player's choice changes, never for a repaint or an opponent pick.
+        (Deck deck,string looks,int chapters) setupPreview;
+        int? setupPet;
+        int SetupPet(Deck deck)
+        {
+            var key=(deck,profile.deckLooks,profile.completed);
+            if(setupPreview!=key){
+                setupPreview=key;
+                setupPet=null;
+                try{setupPet=DeckOutfit(deck,profile)?[(int)ThemePart.Pet];}
+                catch(Exception e){Debug.LogWarning(e.Message);}
+            }
+            return setupPet??profile.familiar;
+        }
+
         // Show counts for copies, just as the adjacent main and extra totals do.
         Deck countedDeck;
         int countedArt;

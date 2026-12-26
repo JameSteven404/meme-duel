@@ -91,6 +91,7 @@ namespace MemeDuel
                 profile.gate=0;Verify(CurrentLook()[5]==profile.ring,"old paired grave profile");
                 WearDeckLook(dressingFor,profile);Apply();
                 ThemeWindows();
+                yield return ThemeDeckPets();
             }
             OpenProbe("hit-heavy");
             playingReplay=false;
@@ -99,6 +100,85 @@ namespace MemeDuel
             Verify(Stone&&!stage.Cutting&&stage.BanishStyle(0)==0&&stage.RingStyle(0)==1,"different rims in the actual scene");
             yield return Observe("board",98);
             Debug.Log("Themes PASS • "+clicks+" controls • "+total+" spent • "+bank.Read().goods.Count+" unique pieces");
+        }
+
+        // Use the seven real receipts from ThemeTour in a separate QA profile.
+        // Switching decks must preview their outfits before starting a match.
+        IEnumerator ThemeDeckPets()
+        {
+            Verify(isAudit&&!recording&&page==Place.Home&&Journal.Root==Path.Combine(audit,"profile"),"deck preview sandbox");
+            var original=profile;var last=committed;string root=Journal.Root;
+            var state=(pickHome,pickAway,curatedMatch,settingsAway,deckPage,wardrobeFromSetup,filmingMatch,profileDirty,dressingFor);
+            var book=CardAlbum.Read();
+            var a=db.curated[0].deck;var b=db.curated[1].deck;var third=db.curated[2].deck;
+            string ButtonFor(int pet)=>"Linh thú  /  "+DuelStage.Names[pet];
+            bool Shown(string label)=>controls.Exists(c=>c.label==label);
+            try{
+                Journal.Root=Path.Combine(root,"theme-pets");
+                Verify(!Directory.Exists(Journal.Root),"fresh deck preview fixture");
+                Journal.Store(AlbumBank.FileKey,book);
+                var plain=new int[ThemeSets.Keys.Length];
+                var city=Enumerable.Repeat(1,plain.Length).ToArray();
+                var looks=new DeckLooks();
+                looks.Save(LookKey(a),plain);looks.Save(LookKey(b),city);
+                profile=new Profile{preferVerified=true,verifiedHome=a.id,verifiedAway=b.id,deckLooks=JsonUtility.ToJson(looks)};
+                committed=Copy(profile);profileDirty=filmingMatch=false;
+                Journal.Store("player",profile);
+                var player=Journal.PathOf("player");var wallet=Journal.PathOf(AlbumBank.FileKey);
+                string saved=File.ReadAllText(player),receipts=File.ReadAllText(wallet),live=JsonUtility.ToJson(profile);
+
+                pickHome=0;pickAway=1;Apply();GoSetup(true);yield return Drawn;
+                Verify(Shown(ButtonFor(0)),"A starts with its own pet");
+                yield return Press("Chọn "+b.name);
+                Verify(Shown(ButtonFor(1))&&profile.familiar==0,"B previews its pet before committing");
+                Snap("pet-b-setup");
+                yield return Press(ButtonFor(1));
+                Apply();yield return Drawn;
+                Verify(stage.studioIndex==1&&stage.VisibleStand(1)==1&&WardrobeSkin==1&&
+                    Shown(DuelStage.Names[1]+"   • Đang dùng"),"B pet, stand and badge survive a redraw");
+                Snap("pet-b-preview");
+                yield return Press("Thử "+DuelStage.Names[2]);
+                yield return Press("Xem cách mở");
+                Verify(page==Place.Themes&&dressingFor==b&&pieceOrder.requires==1&&pendingOutfit==null,"B keeps its chapter lock");
+                Back();yield return Drawn;
+                Verify(page==Place.Mascots&&stage.studioIndex==2&&WardrobePet==1,"trying a locked pet never equips it");
+                Back();yield return Drawn;
+                Verify(page==Place.Setup&&stage.stand==0&&Shown(ButtonFor(1)),"preview stand stays in the wardrobe");
+                yield return Press("Chọn "+a.name);
+                yield return Press(ButtonFor(0));
+                Verify(stage.studioIndex==0&&stage.VisibleStand(0)==0&&Shown(DuelStage.Names[0]+"   • Đang dùng"),
+                    "back to A with the right badge and stand");
+                Snap("pet-a-preview");
+                Back();yield return Drawn;
+                Verify(saved==File.ReadAllText(player)&&receipts==File.ReadAllText(wallet)&&live==JsonUtility.ToJson(profile),
+                    "A to B to A writes neither the profile nor the wallet");
+
+                yield return Press("Chọn "+b.name);
+                RememberDecks();yield return Drawn;
+                Verify(CurrentLook().SequenceEqual(city),"the match setup wears the exact previewed outfit");
+                yield return Press("Chọn "+third.name);
+                yield return Press(ButtonFor(1));
+                Verify(WardrobePet==1&&stage.VisibleStand(1)==1&&ReadLooks(ReadProfile().deckLooks).For(LookKey(third))==null,
+                    "a deck without a record inherits the active pet and stand without pinning");
+                Back();yield return Drawn;
+                yield return Press("Chọn "+a.name);
+                RememberDecks();yield return Drawn;
+                yield return Press("Chọn "+b.name);
+                yield return Press(ButtonFor(1));
+                yield return Press("Thử "+DuelStage.Names[0]);
+                yield return Press("CHỌN "+DuelStage.Names[0].ToUpperInvariant());
+                var stored=ReadLooks(ReadProfile().deckLooks);
+                city[(int)ThemePart.Pet]=0;
+                Verify(stored.For(LookKey(a)).SequenceEqual(plain)&&stored.For(LookKey(b)).SequenceEqual(city)&&
+                    stored.records.Count==2&&CurrentLook().SequenceEqual(city)&&WardrobePet==0&&stage.VisibleStand(0)==1&&
+                    receipts==File.ReadAllText(wallet),"changing B to the pet already worn by A keeps six pieces, all rights and balance");
+                Snap("pet-b-changed");
+            }finally{
+                Journal.Root=root;profile=original;committed=last;
+                (pickHome,pickAway,curatedMatch,settingsAway,deckPage,wardrobeFromSetup,filmingMatch,profileDirty,dressingFor)=state;
+                setupPreview=default;wardrobeLook=null;wardrobeBook=null;savedMate=profile.familiar;
+                Change(Place.Home);RefreshOutfit();Apply();
+            }
         }
 
         // Imitate the other window by replacing its committed snapshot between

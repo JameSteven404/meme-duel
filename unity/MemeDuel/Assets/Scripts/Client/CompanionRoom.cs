@@ -97,15 +97,24 @@ namespace MemeDuel
             return !chosen&&Hit(target,label);
         }
         AlbumLedger wardrobeBook;
+        int[] wardrobeLook;
+        int WardrobePet=>wardrobeLook?[(int)ThemePart.Pet]??profile.familiar;
+        int WardrobeStand=>wardrobeLook?[(int)ThemePart.Stand]??profile.stand;
+        int WardrobeSkin=>wardrobeLook?[(int)ThemePart.Field]??profile.skin;
+        string WardrobeField=>wardrobeLook==null?OwnField:StoneArt.Name(StoneArt.Shown(WardrobeSkin));
         void BeginWardrobe()
         {
-            stage.studioIndex=profile.familiar;
-            wardrobeBook=null;
-            if(AllDecor)return;
-            // The hint is advisory. ChooseThemePet checks the latest receipts
-            // under the player lock again before any purchase or change.
-            try{wardrobeBook=CardAlbum.Read();}
-            catch(System.Exception e){Debug.LogWarning(e.Message);}
+            wardrobeLook=null;wardrobeBook=null;
+            // Try the deck selected in Setup, even before the first match.
+            // ChooseThemePet still checks the latest receipts under the lock.
+            if(!AllDecor){
+                try{
+                    wardrobeBook=CardAlbum.Read();
+                    wardrobeLook=DeckOutfit(LookDeck(wardrobeFromSetup),profile,wardrobeBook);
+                }catch(System.Exception e){Debug.LogWarning(e.Message);}
+                stage.stand=StoneArt.Shown(WardrobeStand);
+            }
+            stage.studioIndex=WardrobePet;
         }
         string PetHint(int style)
         {
@@ -122,15 +131,15 @@ namespace MemeDuel
         {
             Header("LINH THÚ",true);
             if(page!=Place.Mascots)return;
-            int which=stage.studioIndex;
+            int which=stage.studioIndex,current=WardrobePet;
             bool pack=which>=DuelFamiliar.Originals;
             bool single=stage.CloseMate;
             int style=stage.SampleStyle(which);
             if(Tab(R(48,136,160,48),"Ban đầu",!pack)&&pack){
-                TryMate(profile.familiar<DuelFamiliar.Originals?profile.familiar:0);return;
+                TryMate(current<DuelFamiliar.Originals?current:0);return;
             }
             if(Tab(R(216,136,160,48),AllDecor?"Bộ sân":"Bốn bạn khác",pack)&&!pack){
-                TryMate(profile.familiar>=DuelFamiliar.Originals?profile.familiar:PackPet(DuelStage.SafePrint(profile.skin)));return;
+                TryMate(current>=DuelFamiliar.Originals?current:PackPet(DuelStage.SafePrint(WardrobeSkin)));return;
             }
             if(Button(R(1304,136,248,48),single?"Về danh sách":"Xem gần",null,true,17,true)){
                 mateHeld=spinPet=false;stage.InspectMate(!single);return;
@@ -147,7 +156,7 @@ namespace MemeDuel
                     if(Tab(R(1240,440,140,40),"Theo bộ",!stage.FieldStand))stage.MatchStand(false);
                     if(Tab(R(1388,440,140,40),"Bệ của bạn",stage.FieldStand))stage.MatchStand(true);
                 }else Text(R(1240,440,288,40),"Bệ trưng bày",17,Pale,Face.Bold);
-                Text(R(1240,492,288,36),pack&&AllDecor&&!stage.FieldStand?FieldName(which-DuelFamiliar.Originals):OwnField,20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
+                Text(R(1240,492,288,36),pack&&AllDecor&&!stage.FieldStand?FieldName(which-DuelFamiliar.Originals):WardrobeField,20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
                 Text(R(1240,529,288,35),StandName(style),17,Pale,Face.Plain,TextAnchor.MiddleLeft,false,13);
                 if(Button(R(1240,586,288,48),"Thử bệ",null,true,17))TryStand(which);
                 if(Button(R(48,576,328,48),stage.MateElevation<34?"Góc trên sân":"Góc mặc định",null,true,16)){
@@ -169,7 +178,7 @@ namespace MemeDuel
                     return;
                 }
                 Rect chip=single?R(48,248+slot*80,328,64):R(x-127,613,254,43);
-                string label=Names[i]+(i==profile.familiar?"   • Đang dùng":"");
+                string label=Names[i]+(i==current?"   • Đang dùng":"");
                 if(Tab(chip,label,which==i)){TryMate(i);return;}
                 if(!single)
                     Mid(R(x-158,656,316,31),pack&&AllDecor?FieldName(i-DuelFamiliar.Originals):StandName(style),15,
@@ -188,9 +197,9 @@ namespace MemeDuel
                     Equip(which,true);return;
                 }
             }else CatSamples();
-            bool chosen=which==profile.familiar;
+            bool chosen=which==current;
             bool preview=!AllDecor&&!chosen&&which>=Sets.sets.Length;
-            string sole=chosen?DuelLanguage.Display(OwnField)+"   ·   "+DuelLanguage.Display(StandName(StoneArt.Shown(profile.stand))):
+            string sole=chosen?DuelLanguage.Display(WardrobeField)+"   ·   "+DuelLanguage.Display(StandName(StoneArt.Shown(WardrobeStand))):
                 preview?Names[which]:PetHint(which);
             bool locked=!AllDecor&&!chosen&&!preview&&!Sets.Has(which,(int)ThemePart.Pet,wardrobeBook,profile.completed);
             string action=chosen?"ĐANG ĐỒNG HÀNH":preview?"Chỉ xem thử":locked?"Xem cách mở":"CHỌN "+Names[which].ToUpperInvariant();

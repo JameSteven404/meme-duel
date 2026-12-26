@@ -56,7 +56,7 @@ namespace MemeDuel
         // Lobby routes live with the keyboard and dock controls in MenuNavigation.
         void GoSetup(bool fullArt=false)
         {
-            curatedMatch=fullArt;
+            curatedMatch=fullArt;setupPreview=default;
             settingsAway=false;deckPage=profile.home/10;episode=-1;Change(Place.Setup);
         }
         // Every menu stands in front of the same wall, so the screens differ only in what they hold.
@@ -204,7 +204,7 @@ namespace MemeDuel
                          profile.difficulty==2?"Tính trước nhiều nước, kể cả cách bạn có thể đáp trả.":
                          "So sánh hiệu ứng, chi phí và mục tiêu trước khi ra bài.";
             Text(R(864,740,right-864,36),style,17,Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
-            if(Button(R(left,Foot-64,240,64),"Linh thú  /  "+Names[profile.familiar],null,true,16)){
+            if(Button(R(left,Foot-64,240,64),"Linh thú  /  "+Names[SetupPet(own)],null,true,16)){
                 wardrobeFromSetup=true;Change(Place.Mascots);
             }
             if(curatedMatch){

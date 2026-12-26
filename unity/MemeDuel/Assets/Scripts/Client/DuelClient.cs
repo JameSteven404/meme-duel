@@ -198,7 +198,7 @@ namespace MemeDuel
                     match.farBoard=farField+1;
                 }
             }
-            stage.stand=StoneArt.Shown(NetworkMatch?roomNear.stand:profile.stand);
+            stage.stand=StoneArt.Shown(NetworkMatch?roomNear.stand:page==Place.Mascots?WardrobeStand:profile.stand);
             stage.ring=StoneArt.Shown(NetworkMatch?roomNear.ring:profile.ring);
             stage.Dress(myField,companions[0],companions[1],profile.reduced,farField,
                 NetworkMatch?roomFar.stand:-1,NetworkMatch?roomFar.ring:-1);
@@ -213,6 +213,7 @@ namespace MemeDuel
             if(next!=Place.Arena){fromClipRoom=studying=false;}
             if(next!=Place.Arena&&next!=Place.ClipRoom)clipFromLibrary=false;
             if(next!=Place.Toss)toss=null;
+            if(page==Place.Mascots&&next!=Place.Mascots)stage.stand=StoneArt.Shown(profile.stand);
             page=next;overlay=Overlay.None;returnTo=Overlay.None;transition=0;
             if(next==Place.Home)inShelf=false;
             if(next==Place.Home||next==Place.Chapters)RefreshMenuSaves();
