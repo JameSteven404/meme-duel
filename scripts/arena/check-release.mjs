@@ -69,6 +69,9 @@ if(step==='stage'){
   // A trial clip has no permission yet, so it must not be there.
   const clips=Object.entries(data('motion')).filter(([,clip])=>!clip.trial);
   for(const [code] of clips)names.set('Motion/'+code+'.mjpg',null);
+  // Both free and LAN duels load the same three tracked coin textures.
+  // Pin each file before Unity runs and reject any extra entry in Toss.
+  for(const image of ['face0','face1','spin'])names.set('Toss/'+image+'.png',null);
   // The five tables with their stands and pits, arena/blender/field.
   for(const [i,field] of ['meme','sandstone','slate','jade','cement'].entries()){
     for(const end of ['.rel','-near.jpg','-far.jpg'])names.set('Field/'+field+end,null);
