@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 
 namespace MemeDuel
 {
@@ -49,11 +48,25 @@ namespace MemeDuel
         }
         public bool Has(int style,int part,AlbumLedger book,int chapters)
         {
+            if((uint)part>=Keys.Length)return false;
             if(style==0)return true;
             if(style<0||style>=sets.Length)return false;
             var item=sets[style];
             int level=item.chapter[part];
-            return level>0?(chapters&(1<<(level-1)))!=0:book.goods.Contains(item.Good(part));
+            return level>0?(chapters&(1<<(level-1)))!=0:book!=null&&book.goods.Contains(item.Good(part));
+        }
+        // A style outside the shop can be an old companion, never a paid
+        // table, sleeve or rim. Keep that identity when changing another slot.
+        public int[] Wearable(int[] look,AlbumLedger book,int chapters,int petCount)
+        {
+            if(look?.Length!=Keys.Length)throw new InvalidDataException("Cách phối phải có đủ bảy món.");
+            var result=(int[])look.Clone();
+            for(int i=0;i<result.Length;i++){
+                int style=result[i];
+                if(i==(int)ThemePart.Pet&&style>=sets.Length&&style<petCount)continue;
+                if(!Has(style,i,book,chapters))result[i]=0;
+            }
+            return result;
         }
         public ThemeOrder Quote(int style,int part,AlbumLedger book,int chapters,int[] wearing)
         {
@@ -78,10 +91,11 @@ namespace MemeDuel
     internal sealed class ThemeOrder
     {
         public int revision,style,part,requires,changes;
+        public bool ApplyOnly {get;internal set;}
         public int[] after;
         public readonly Dictionary<string,int> prices=new Dictionary<string,int>();
         public int Cost {get;internal set;}
-        public bool CanUse(int balance)=>requires==0&&Cost<=balance&&(changes>0||Cost>0);
+        public bool CanUse(int balance)=>requires==0&&Cost<=balance&&(changes>0||Cost>0||ApplyOnly);
     }
 
     // Copy the ordered choices, never the game deck. An unconfigured deck leaves
@@ -102,12 +116,18 @@ namespace MemeDuel
             records.RemoveAll(r=>r==null||r.deck==deck);
             records.Add(new Look{deck=deck,parts=(int[])parts.Clone()});
         }
-        public bool Valid(int count)
+        public bool Valid(int count,int petCount=0)
         {
             if(records==null||records.Count>256)return false;
             var used=new HashSet<string>(StringComparer.Ordinal);
-            return records.All(r=>r!=null&&AlbumRules.Key(r.deck)&&used.Add(r.deck)&&
-                r.parts!=null&&r.parts.Length==ThemeSets.Keys.Length&&r.parts.All(k=>k>=0&&k<count));
+            foreach(var r in records){
+                if(r==null||!AlbumRules.Key(r.deck)||!used.Add(r.deck)||r.parts?.Length!=ThemeSets.Keys.Length)return false;
+                for(int i=0;i<r.parts.Length;i++){
+                    int limit=i==(int)ThemePart.Pet?Math.Max(count,petCount):count;
+                    if((uint)r.parts[i]>=limit)return false;
+                }
+            }
+            return true;
         }
     }
 }

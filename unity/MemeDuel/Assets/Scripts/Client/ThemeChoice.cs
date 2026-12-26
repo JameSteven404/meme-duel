@@ -1,6 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using static MemeDuel.G;
 
@@ -12,23 +12,23 @@ namespace MemeDuel
         int themePick,themePiece;
         ThemeOrder pendingOutfit,wholeOrder,pieceOrder;
         int[] quoteLook;
-        int quoteProgress;
+        int quoteProgress,themeProgress;
         AlbumLedger quoteBook;
         // IMGUI re-enters for layout, input and paint. Build both quotes only
         // when the selection or the saved state actually changes.
         void PriceOutfit()
         {
-            if(quoteLook==worn&&quoteBook==themeLedger&&quoteProgress==profile.completed&&
+            if(quoteLook==worn&&quoteBook==themeLedger&&quoteProgress==themeProgress&&
                 wholeOrder?.style==themePick&&pieceOrder?.part==themePiece)return;
-            wholeOrder=Sets.Quote(themePick,ThemeSets.All,themeLedger,profile.completed,worn);
-            pieceOrder=Sets.Quote(themePick,themePiece,themeLedger,profile.completed,worn);
-            quoteProgress=profile.completed;quoteBook=themeLedger;quoteLook=worn;
+            wholeOrder=QuoteOutfit(themePick,ThemeSets.All);
+            pieceOrder=QuoteOutfit(themePick,themePiece);
+            quoteProgress=themeProgress;quoteBook=themeLedger;quoteLook=worn;
         }
         AlbumLedger themeLedger;
         Place previousRoom;
         Deck dressingFor;
         int[] worn;
-        bool chooseWhole;
+        bool chooseWhole,inheritedLook;
         int savedMate;
 
         ThemeSets Sets
@@ -53,52 +53,103 @@ namespace MemeDuel
         }
         string LookKey(Deck d)=>ReferenceEquals(profile.custom,d)?"private":"set/"+d.id;
 
-        DeckLooks ReadLooks()
+        DeckLooks ReadLooks(string json)
         {
-            if(string.IsNullOrEmpty(profile.deckLooks))return new DeckLooks();
-            var map=JsonUtility.FromJson<DeckLooks>(profile.deckLooks);
-            if(map==null||!map.Valid(Sets.sets.Length))throw new InvalidDataException("Bộ chủ đề đã lưu chưa hợp lệ.");
+            if(string.IsNullOrEmpty(json))return new DeckLooks();
+            var map=JsonUtility.FromJson<DeckLooks>(json);
+            if(map==null||!map.Valid(Sets.sets.Length,DuelFamiliar.Count))throw new InvalidDataException("Bộ chủ đề đã lưu chưa hợp lệ.");
             return map;
         }
-        int[] CurrentLook()
+
+        int[] CurrentLook()=>new[]{profile.neon?0:profile.skin,profile.sleeve,profile.familiar,profile.stand,
+            profile.ring,profile.gate==0?profile.ring:profile.gate-1,profile.homeArt};
+
+        static void SetLook(Profile p,int[] parts)
         {
-            int Style(int i)=>i>=0&&i<Sets.sets.Length?i:0;
-            return new[]{profile.neon?0:Style(profile.skin),Style(profile.sleeve),Style(profile.familiar),Style(profile.stand),
-                Style(profile.ring),Style(profile.gate==0?profile.ring:profile.gate-1),Style(profile.homeArt)};
+            if(p.neon)p.print=p.skin;
+            p.neon=false;p.skin=parts[0];p.sleeve=parts[1];p.familiar=parts[2];
+            p.stand=parts[3];p.ring=parts[4];p.gate=1+parts[5];p.homeArt=parts[6];
         }
-        void SetLook(int[] parts,int part=ThemeSets.All)
+
+        void RestoreThemeRights()
         {
-            bool Use(ThemePart p)=>part==ThemeSets.All||part==(int)p;
-            if(Use(ThemePart.Field))ChooseField(parts[0],false);
-            if(Use(ThemePart.Sleeve))profile.sleeve=parts[1];
-            if(Use(ThemePart.Pet))profile.familiar=parts[2];
-            if(Use(ThemePart.Stand))profile.stand=parts[3];
-            // Preserve the previous banished finish when splitting a legacy pair.
-            if(Use(ThemePart.Grave))profile.ring=parts[4];
-            if(Use(ThemePart.Banish)||Use(ThemePart.Grave))profile.gate=1+parts[5];
-            if(Use(ThemePart.Home))profile.homeArt=parts[6];
-        }
-        void WearDeckLook(Deck deck)
-        {
-            if(string.IsNullOrEmpty(profile.deckLooks)||DuelStage.AllDecor)return;
+            if(DuelStage.AllDecor)return;
+            // The same number used to name a printed field. Keep it in its own
+            // slot instead of sending it over LAN as an unearned stone field.
+            if(profile.neon)ChooseField(0,false);
+            var selected=CurrentLook();
+            if(selected.All(i=>i==0))return;
+            int[] allowed;
+            bool temporary;
             try{
-                var parts=ReadLooks().For(LookKey(deck));
-                if(parts==null)return;
-                var balance=CardAlbum.Read();
-                for(int j=0;j<parts.Length;j++)if(!Sets.Has(parts[j],j,balance,profile.completed))parts[j]=0;
-                SetLook(parts);Apply();
-            }catch(Exception e){Debug.LogWarning(e.Message);Tell("Không đọc được bộ chủ đề. Giữ lựa chọn hiện tại.");}
+                allowed=Sets.Wearable(selected,CardAlbum.Read(),profile.completed,DuelFamiliar.Count);
+                temporary=!Journal.Has(AlbumBank.FileKey)||Journal.NeedsRecovery(AlbumBank.FileKey);
+            }catch(Exception e){
+                Debug.LogWarning(e.Message);
+                Tell("Chưa đọc được sổ. Tạm dùng trang trí mặc định.");
+                allowed=new int[ThemeSets.Keys.Length];
+                temporary=true;
+            }
+            if(selected.SequenceEqual(allowed))return;
+            bool paired=profile.gate==0&&allowed[4]==allowed[5];
+            SetLook(profile,allowed);
+            if(paired)profile.gate=0;
+            if(temporary){
+                // A backup may be one receipt behind. Saving the volume must
+                // not overwrite the last legitimate outfit with this fallback.
+                SetLook(committed,allowed);
+                committed.gate=profile.gate;
+            }
+        }
+
+        // Read all seven values from the same snapshot as the selected deck.
+        // Saving only the changed fields would mix two windows' outfits.
+        bool WearDeckLook(Deck deck,Profile saved)
+        {
+            if(string.IsNullOrEmpty(saved.deckLooks)||DuelStage.AllDecor)return false;
+            try{
+                var parts=ReadLooks(saved.deckLooks).For(LookKey(deck));
+                if(parts==null)return false;
+                var book=CardAlbum.Read();
+                if(Journal.NeedsRecovery(AlbumBank.FileKey))return false;
+                var picked=Sets.Wearable(parts,book,saved.completed,DuelFamiliar.Count);
+                SetLook(saved,picked);
+                SetLook(profile,picked);
+                return true;
+            }catch(Exception e){Debug.LogWarning(e.Message);Tell("Không đọc được bộ chủ đề. Giữ lựa chọn hiện tại.");return false;}
+        }
+
+        DeckLooks LoadOutfit(Profile saved)
+        {
+            var map=ReadLooks(saved.deckLooks);
+            var basis=map.For(LookKey(dressingFor));
+            inheritedLook=basis==null&&map.records.Count>0;
+            themeLedger=CardAlbum.Read();
+            themeProgress=saved.completed;
+            worn=Sets.Wearable(basis??CurrentLook(),themeLedger,themeProgress,DuelFamiliar.Count);
+            return map;
+        }
+        void RefreshOutfit()
+        {
+            using(Journal.Lock("player"))LoadOutfit(ProfileForDisk(strict:true));
+        }
+        ThemeOrder QuoteOutfit(int style,int part)
+        {
+            var order=Sets.Quote(style,part,themeLedger,themeProgress,worn);
+            // Save the inherited look for this deck, or restore its own look
+            // when a different deck is still visible in this window.
+            order.ApplyOnly=order.changes==0&&(inheritedLook||!worn.SequenceEqual(CurrentLook()));
+            return order;
         }
 
         void OpenThemes(int focus=-1)
         {
             try{
                 var set=Sets;
-                themeLedger=CardAlbum.Read();
                 previousRoom=page;
                 savedMate=stage.studioIndex;
                 dressingFor=LookDeck(previousRoom==Place.Setup||previousRoom==Place.Mascots&&wardrobeFromSetup);
-                worn=CurrentLook();
+                RefreshOutfit();
                 int linked=Array.FindIndex(set.sets,s=>s.deck==dressingFor.id);
                 themePick=focus>=0?focus:linked>=0?linked:worn[0];
                 themePiece=focus>=0?(int)ThemePart.Pet:0;
@@ -118,20 +169,20 @@ namespace MemeDuel
         void ChooseThemePet(int style)
         {
             try{
-                if(style>=Sets.sets.Length){Tell("Chỉ xem thử");return;}
-                if(!Sets.Has(style,(int)ThemePart.Pet,CardAlbum.Read(),profile.completed)){
+                if((uint)style>=Sets.sets.Length){Tell("Chỉ xem thử");return;}
+                dressingFor=LookDeck(wardrobeFromSetup);
+                RefreshOutfit();
+                if(!Sets.Has(style,(int)ThemePart.Pet,themeLedger,themeProgress)){
                     OpenThemes(style);return;
                 }
-                dressingFor=LookDeck(wardrobeFromSetup);
-                worn=CurrentLook();themeLedger=CardAlbum.Read();
-                CompleteOutfit(Sets.Quote(style,(int)ThemePart.Pet,themeLedger,profile.completed,worn));
+                CompleteOutfit(QuoteOutfit(style,(int)ThemePart.Pet));
                 if(profile.familiar==style)CueMate(style,"win");
             }catch(Exception e){Debug.LogWarning(e.Message);Tell("Không đọc được bộ chủ đề. Giữ lựa chọn hiện tại.");}
         }
         void PrepareOutfit(int part)
         {
             if(pendingOutfit!=null||chooseWhole&&part!=ThemeSets.All)return;
-            var order=Sets.Quote(themePick,part,themeLedger,profile.completed,worn);
+            var order=QuoteOutfit(themePick,part);
             if(!order.CanUse(themeLedger.balance))return;
             if(order.Cost==0)CompleteOutfit(order);
             else pendingOutfit=order;
@@ -141,35 +192,51 @@ namespace MemeDuel
         {
             pendingOutfit=null;
             if(!order.CanUse(themeLedger.balance))return;
+            bool paid=false;
             try{
-                // Validate everything that goes to the profile before spending.
-                var map=ReadLooks();
-                map.Save(LookKey(dressingFor),order.after);
-                string draft=JsonUtility.ToJson(map);
-                if(!map.Valid(Sets.sets.Length))throw new InvalidDataException("Không thể ghi bộ chủ đề.");
-                if(order.Cost>0)CardAlbum.Unlock(order.prices,order.revision);
-                themeLedger=CardAlbum.Read();
-                for(int j=0;j<order.after.Length;j++){
-                    if((order.part==ThemeSets.All||order.part==j)&&!Sets.Has(order.after[j],j,themeLedger,profile.completed))
-                        throw new InvalidOperationException("Chưa mở món này.");
+                // Always acquire player before collection. A change to the
+                // same deck cancels this confirmation before any money moves.
+                using(Journal.Lock("player")){
+                    var before=worn;
+                    var saved=ProfileForDisk(strict:true);
+                    var map=LoadOutfit(saved);
+                    if(Journal.NeedsRecovery("player")||Journal.NeedsRecovery(AlbumBank.FileKey)){
+                        Tell("Đang dùng bản dự phòng. Chưa đổi trang trí hay trừ Cá khô.",5);
+                        return;
+                    }
+                    string path=Journal.PathOf("player");
+                    if(File.Exists(path)&&(File.GetAttributes(path)&FileAttributes.ReadOnly)!=0){
+                        Tell("Hồ sơ chỉ đọc. Chưa đổi trang trí hay trừ Cá khô.",5);
+                        return;
+                    }
+                    var fresh=QuoteOutfit(order.style,order.part);
+                    if(order.revision!=fresh.revision||order.Cost!=fresh.Cost||!before.SequenceEqual(worn)||
+                       !fresh.CanUse(themeLedger.balance)){
+                        Tell("Bộ chủ đề hoặc sổ vừa đổi. Hãy xem lại trước khi chọn.",5);
+                        return;
+                    }
+                    map.Save(LookKey(dressingFor),fresh.after);
+                    if(!map.Valid(Sets.sets.Length,DuelFamiliar.Count))throw new InvalidDataException("Không thể ghi bộ chủ đề.");
+                    saved.deckLooks=JsonUtility.ToJson(map);
+                    SetLook(saved,fresh.after);
+                    if(fresh.Cost>0){
+                        paid=CardAlbum.Unlock(fresh.prices,fresh.revision);
+                        themeLedger=CardAlbum.Read();
+                        if(!paid||!fresh.after.SequenceEqual(Sets.Wearable(fresh.after,themeLedger,themeProgress,DuelFamiliar.Count)))
+                            throw new InvalidOperationException("Chưa mở món này.");
+                    }
+                    Journal.Store("player",saved);
+                    profile.deckLooks=saved.deckLooks;
+                    SetLook(profile,fresh.after);
+                    ProfileSaved();
                 }
-                var prior=Copy(profile);
-                bool dirty=profileDirty;
-                SetLook(order.after,order.part);
-                profile.deckLooks=draft;
-                if(!SaveProfile()){
-                    // Paid items are already in the journal. A retry must be free.
-                    profile=prior;profileDirty=dirty;
-                    if(order.Cost>0)Tell("Đã mở món. Chưa lưu được cách phối.",5);
-                    return;
-                }
-                worn=CurrentLook();savedMate=profile.familiar;
+                inheritedLook=false;worn=CurrentLook();savedMate=profile.familiar;
                 Apply();
                 Tell(order.part==ThemeSets.All?"Đã dùng trọn bộ.":"Đã đổi một món.");
             }catch(Exception e){
                 Debug.LogWarning(e.Message);
-                try{themeLedger=CardAlbum.Read();}catch(Exception){/* Keep the prior display, never a fabricated balance. */}
-                Tell("Sổ vừa đổi hoặc chưa lưu được. Hãy kiểm tra lại.",5);
+                try{RefreshOutfit();}catch(Exception){/* Keep the prior display, never a fabricated balance. */}
+                Tell(paid?"Đã mở món. Chưa lưu được cách phối.":"Sổ vừa đổi hoặc chưa lưu được. Hãy kiểm tra lại.",5);
             }
         }
         void ThemeKeys()

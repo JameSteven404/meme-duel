@@ -28,8 +28,7 @@ namespace MemeDuel
                 profile.verifiedHome=db.curated[pickHome].deck.id;
                 profile.verifiedAway=db.curated[pickAway].deck.id;
             }
-            WearDeckLook(LookDeck(true));
-            SaveProfile();
+            SaveProfile(LookDeck(true));
         }
         // Show counts for copies, just as the adjacent main and extra totals do.
         Deck countedDeck;

@@ -132,6 +132,7 @@ namespace MemeDuel
                 prints=new Prints(db);
                 audioBus=gameObject.AddComponent<DuelAudio>();
                 G.Touch=FeedbackTap;G.Point=FeedbackPoint;
+                RestoreThemeRights();
                 if(Array.IndexOf(args,"-neonField")>=0)profile.neon=true;
                 if(preview||Array.IndexOf(args,"-stoneField")>=0)profile.neon=false;
                 DuelStage.Stone=!Printed;

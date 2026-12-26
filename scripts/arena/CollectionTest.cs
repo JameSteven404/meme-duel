@@ -367,6 +367,34 @@ internal static class CollectionTest
         Check(saved.records.Count==2&&saved.For("set/a")[1]==0,"replace by value");
         saved.records[0].parts[4]=5;
         Check(!saved.Valid(catalog.sets.Length),"reject bad index");
+        const int oldPets=8;
+        var prior=new DeckLooks();
+        var legacy=new[]{1,1,oldPets-1,1,1,1,1};
+        prior.Save("set/old",legacy);
+        Check(prior.Valid(catalog.sets.Length,oldPets)&&!prior.Valid(catalog.sets.Length),"only the companion slot accepts old IDs");
+        prior.For("set/old")[0]=oldPets-1;
+        Check(!prior.Valid(catalog.sets.Length,oldPets),"old pet ID cannot grant a table");
+        var safe=catalog.Wearable(legacy,empty,0,oldPets);
+        Check(safe.SequenceEqual(new[]{0,0,oldPets-1,0,0,0,0})&&legacy[0]==1,"filter locked choices without overwriting the save");
+        var pet=catalog.Quote(0,(int)ThemePart.Pet,empty,0,safe);
+        Check(pet.CanUse(0)&&pet.after.All(i=>i==0),"can return from an old pet to the free cat");
+        off.ApplyOnly=locked.ApplyOnly=true;
+        Check(off.CanUse(0)&&!locked.CanUse(int.MaxValue),"assign an existing look without bypassing chapters");
+        var paid=catalog.Wearable(legacy,now,0,oldPets);
+        Check(paid.SequenceEqual(legacy)&&!ReferenceEquals(paid,legacy),"retain verified purchases independently");
+        for(int style=1;style<catalog.sets.Length;style++){
+            var set=catalog.sets[style];
+            var chosen=Enumerable.Repeat(style,ThemeSets.Keys.Length).ToArray();
+            var receipts=new AlbumLedger{goods=Enumerable.Range(0,chosen.Length).Select(set.Good).ToList()};
+            for(int completed=0;completed<16;completed++){
+                var visible=catalog.Wearable(chosen,receipts,completed,oldPets);
+                for(int i=0;i<visible.Length;i++){
+                    int level=set.chapter[i];
+                    bool owned=level==0||(completed&(1<<(level-1)))!=0;
+                    Check(visible[i]==(owned?style:0),"a receipt never replaces a chapter");
+                }
+            }
+        }
     }
 
     static void Main(string[] args)
