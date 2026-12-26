@@ -64,10 +64,24 @@ Kiểm tám thế LL17 khi đảo ghế và úp hoặc ngửa từng bên, phát
 
 [Phép thử trên lá thật](../../arena/core/src/duel/tests/audit/matrix/contract.rs) lật AH-19 không dùng hiệu ứng khi đối thủ dùng BD10, rồi nối TG-16. AH-19 chưa được đáp thêm dù PN6 còn đáp được. Tới phép tiếp theo ở chuỗi mới thì AH-19 kích hoạt được. [Hai phép thử trong rules.rs](../../arena/core/src/duel/tests/rules.rs) còn kiểm lật kèm hiệu ứng, vô hiệu kích hoạt và lá đã ngửa. `flips` hiện chỉ ghép khi lượt kích hoạt chính để trống, chưa mô phỏng mọi loại văn bản trong hai ngoại lệ.
 
-### Phần còn mở
+### Câu hỏi còn mở ở thời điểm kích hoạt
 
 - **WIN-6 và TRG-23.** Chưa kết luận về liên từ `also` khi thiếu bài để rút. [Giải thích PSCT của Konami](https://www.yugioh-card.com/eu/play/understanding-card-text/part-7-conjunction-functions/) mô tả cách giải hai phần khi tình thế đổi trong chuỗi. Điều kiện đủ bài ngay lúc kích hoạt là câu hỏi khác. [DB 23032](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23032&request_locale=ja) đòi tính cả lá rút khi điều kiện đã đúng ở một trường hợp cụ thể. Với bộ của đối thủ, [DB 4821](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=4821&ope=4&request_locale=ja) cho rút theo số lá bỏ kể cả khi đối thủ thiếu. [DB 7389](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=7389&ope=4&request_locale=ja) yêu cầu cả hai đủ 2 lá với một hiệu ứng khác có số lượng cố định. Chưa áp một kết luận chung cho hai cách viết này.
-- **NEG-3.** [DB 9071](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9071&request_locale=ja) xét trang bị đã gắn, [DB 19503](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19503&request_locale=ja) xét vô hiệu kích hoạt, [DB 23971](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23971&request_locale=ja) có cả phá lá. Chưa dùng ba trường hợp đó để đổi cách xử lý khi chỉ hiệu ứng lúc kích hoạt bị vô hiệu.
+#### Phạm vi cần kiểm của `also`
+
+Trong [885 dòng hiệu ứng](../../arena/data/effects.jsonl), có 343 lệnh `draw`. Duyệt riêng từng hiệu ứng và từng nhánh, tính một lệnh nếu chính lệnh đó hoặc bước chứa nó nằm cùng cụm `also`. Dừng cụm tại `then` hoặc `if_so`. Mỗi lệnh chỉ tính một lần dù gặp `also` ở cả nhánh con lẫn nhánh ngoài.
+
+| Vị trí rút trong cụm | Lệnh | Mã khác nhau còn chơi được |
+| --- | ---: | ---: |
+| Ngay trong `do` | 159 | 115 |
+| Trong `if.run` | 81 | 81 |
+| Trong một mặt đồng xu | 22 | 12 |
+
+Tổng cộng **262 lệnh trong 223 hiệu ứng của 188 mã**. Trừ N4 đang tạm rút còn **187 mã chơi được**. Một lá có thể thuộc nhiều hàng. Cả 81 lá rút theo điều kiện đều thuộc nhóm này. Ví dụ AH-11 có cả lần rút sau `if_so` và lần rút có điều kiện sau `also`. Ở BD12 phải xét hai mặt xu riêng. Đếm cấu trúc không cho biết có bao nhiêu thế thiếu bài hợp lệ, cũng không chứng minh các lá trên xử lý sai.
+
+### Các mục đã đối chiếu thêm
+
+- **NEG-3, giữ cách xử lý hiện tại.** [DB 9071](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9071&request_locale=ja) xét trang bị đã gắn, [DB 19503](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19503&request_locale=ja) xét vô hiệu kích hoạt, [DB 23971](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23971&request_locale=ja) có cả phá lá. Chưa dùng ba trường hợp đó để đổi cách xử lý khi chỉ hiệu ứng lúc kích hoạt bị vô hiệu. [Sổ soát đã cập nhật](SOAT-LOI-LUAT.md) dùng ocgcore cho trường hợp này. Trang bị xuống Mộ. Chưa có câu trả lời trực tiếp từ Konami.
 - **DMG-13 đã sửa.** [Konami DB 9205](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=9205&ope=5&request_locale=ja) và [sách luật, trang 52](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=29) phân biệt đòn bị ngắt với đòn đã qua tính sát thương. Lõi vẫn đi qua nhịp cuối để dọn sân và giải lật mặt. Sự kiện quái đã giao tranh ở nhịp đó chỉ phát nếu đã tính. [Phép thử](../../arena/core/src/duel/tests/battles.rs) dùng điều kiện trên lá giả. Cũ rút thừa một lá khi quái công bị phá ngay đầu bước sát thương. Đã thử cả lúc dừng trước khi tính, lúc đã tính nhưng hai bên không mất LP và lúc quái thua rời sân. Chưa có lá dùng điều kiện này trong dữ liệu phát hành.
 - **NEG-9 đã sửa.** [Konami DB 23083](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23083&request_locale=ja) phân biệt nguyên liệu Synchro hoặc Link với vật hiến tế khi vô hiệu lượt gọi. Lõi đã hoãn sự kiện làm nguyên liệu tới khi gọi thành công, nhưng điều kiện “xuống Mộ vì làm nguyên liệu” vẫn lọt qua khi sự kiện rời sân đã được ghi sớm. Phép thử Link nhận nhầm 200 LP dù lượt gọi bị vô hiệu. Lõi giờ bỏ điều kiện nguyên liệu của đúng lần chuyển cho cả hiệu ứng chờ và cửa sổ đáp nhanh. Lá vẫn rời sân và xuống Mộ. Vật hiến tế vẫn tính. Nhật ký trình chiếu giữ nguyên thao tác. Không áp dụng cho Xyz hay phép Dung hợp. [Phép thử](../../arena/core/src/duel/tests/audit/material.rs) gồm 24 tình huống kích hoạt và 4 tình huống đáp nhanh trên lá giả. Chưa thấy lá phát hành dùng điều kiện hẹp này.
 

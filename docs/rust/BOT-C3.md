@@ -1,4 +1,4 @@
-# Ba mức đấu máy · 26/12/2026
+# Ba mức đấu máy · 27/12/2026
 
 Trong **Đấu tự do**, chọn bộ của bạn, bộ của máy rồi chọn một trong ba nút. Dòng dưới nút giải thích cách máy đánh. Cả 11 ngôn ngữ dùng chung ba mã lưu.
 
@@ -13,15 +13,59 @@ Trước thay đổi này, mã 3 đi vào cùng nhánh với mã 2. Hồ sơ, l�
 ## Máy được biết gì?
 
 - [Góc nhìn của máy](../../arena/core/src/duel/view.rs) giữ bài mình được xem, lá công khai, quái đang được công bố khi triệu hồi và tên hiện trong danh sách tìm bài. Máy biết thành phần bộ chính của mình. Hai dãy rút được sắp lại rồi xáo riêng trước khi chơi thử.
-- Bài kín của đối thủ được thay bằng lá đoán từ kho luật, ưu tiên hệ của một lá đã hiện và loại phù hợp với vị trí. Máy không cần danh sách bộ của đối thủ. Lá đoán có thể sai và tập hợp các lá đoán có thể khác một bộ hợp lệ. Chúng chỉ xuất hiện trong bàn thử.
+- Bài kín của đối thủ được thay bằng lá đoán từ kho luật, ưu tiên loại phù hợp với vị trí và những hệ có nhiều lá công khai nhất. Giữ cả nhóm khi hòa, bỏ vật thế và lá ngoài cuộc. Gán lá giả theo vùng và ô, không theo thứ tự cấp mã. Máy không cần danh sách bộ của đối thủ. Lá đoán có thể sai và tập hợp các lá đoán có thể khác một bộ hợp lệ. Chúng chỉ xuất hiện trong bàn thử.
 - [Bộ chọn nước](../../arena/core/src/duel/bot.rs) tính cả điều kiện và con số của hiệu ứng trên bàn đã che. Bàn thử dùng xúc xắc riêng dựa vào lượt và số câu của chính máy. Với thao tác tìm bài, tên và phía của lá quyết định cách đối chiếu, vì cùng một lá có thể mang số nội bộ khác ở bàn thử.
-- Mỗi lần so các nhánh dùng chung một bàn giả. Mỗi nhánh được tối đa 460 lần chạy `State::step` và 68 câu trả lời tiếp theo. Nếu một nhánh không đi hết hoặc thiếu lựa chọn, máy quay về nước Chiến thuật. Không mở luồng riêng cho mỗi phương án. Đồng hồ chỉ dùng trong phép đo.
+- So tối đa ba nhánh trên cùng một bàn giả. Khi phép so đầu muốn bỏ nước Chiến thuật, Cao thủ thử riêng hai nước đó trên bàn giả thứ hai, đổi bit 63 của hạt mô phỏng. Chỉ đổi nước nếu tổng điểm của cả hai lần cao hơn. Mỗi nhánh tối đa 460 lần `State::step` và 68 câu trả lời tiếp theo. Khi không đi hết hoặc thiếu lựa chọn, máy giữ nước Chiến thuật. Không mở luồng riêng cho mỗi phương án. Đồng hồ chỉ dùng trong phép đo.
+
+## Bản tích hợp ngày 27/12
+
+### Kiểm tra góc nhìn
+
+Đổi mã nội bộ từng cặp lá, đổi vị trí bài kín và thứ tự rút, đồng thời giữ nguyên những gì ghế đang chọn được xem và các lệnh có thể chọn. Đối chiếu bốn mã máy 0, 3, 1 và 2. Nếu bất kỳ mức nào đổi quyết định trên một cặp thì tính cặp đó là lệch.
+
+Bộ băng kiểm riêng của nhánh bot có **30.759 cặp**. Bản trước sửa lệch 1.589 cặp, bản `c240f1e9` lệch 0. Lỗi cũ xuất hiện khi số thứ tự nội bộ làm thay đổi cách gán lá giả hoặc cách chọn giữa hai nước ngang điểm. Các ca đại diện nằm trong [sáu phép thử góc nhìn](../../arena/core/src/duel/tests/bots/projection.rs). Cả sáu đã chạy lại trên bản tích hợp.
+
+### Sức chơi trên 39 bộ dựng sẵn
+
+Đo lại trên bản `3988ada3`. Các bản `eaba8a73` và `268e89c2` giữ cùng mã nguồn lõi. Đổi chỗ hai bộ, hai ghế đi trước và hai cách giao máy trong mỗi cụm. Phương pháp lấy mẫu lại theo cụm được mô tả bên dưới.
+
+| Hạt | Cặp máy | Bậc cao thắng / tổng ván | Tỷ lệ | Khoảng 95% |
+| ---: | --- | ---: | ---: | ---: |
+| 20261226 | Chiến thuật gặp Tập sự | 3.470 / 5.928 | 58,54% | 57,46% – 59,60% |
+| 20261226 | Cao thủ gặp Chiến thuật | 3.695 / 5.928 | 62,33% | 61,34% – 63,34% |
+| 20261226 | Cao thủ gặp Tập sự | 4.208 / 5.928 | 70,99% | 69,85% – 72,12% |
+| 20261227 | Chiến thuật gặp Tập sự | 708 / 1.248 | 56,73% | 54,49% – 58,89% |
+| 20261227 | Cao thủ gặp Chiến thuật | 801 / 1.248 | 64,18% | 61,78% – 66,59% |
+| 20261227 | Cao thủ gặp Tập sự | 876 / 1.248 | 70,19% | 67,79% – 72,68% |
+
+**21.528 ván, 3.271.021 nước**, không hòa. Hai lịch chia bài không trùng hạt con. Mỗi ván đều được phát lại và đối chiếu quan sát cuối của hai ghế. Đây là kết quả trên bộ dựng sẵn. Riêng bài thử bộ ngẫu nhiên `looking_ahead_beats_the_greedy_bot` với `MEME_DUELS=512` cho 605/1.024 ván thắng trên bản tích hợp. Bài này dùng bộ khác và không góp vào bảng trên.
+
+### Độ trễ của cùng một lõi
+
+- Lượt đo 741 cụm chạy bốn luồng cùng thời gian biên dịch. Khi gặp Chiến thuật, p95 chọn nước của Cao thủ là 11,30 ms và p99 là 29,45 ms. Lượt 156 cụm chạy ba luồng lần lượt là 9,48 và 14,57 ms.
+- Qua DLL Windows, chạy hai lần cùng 165 ván. Khớp hạt, kết quả, độ dài từng ván và số lượt gọi, tổng cộng 26.556 nước một lần. Ở 1.814 nhóm quyết định Cao thủ, p95 khi máy đang biên dịch là 46,28 ms và khi đã bớt tải là 10,80 ms. Tương ứng 258 và 13 nhóm vượt 16,67 ms. Đây là đường gọi trực tiếp, gồm Python và JSON, chưa vẽ hình.
+
+### Hai ván có hoạt ảnh trong mỗi lần chạy Unity
+
+Dùng `botframes`, hạt 161017, 1600×900, 60 Hz. Bản `test18` tính ngay trên luồng giao diện, `test19` chuyển sang việc nền, `test20` dời thêm bước tạo thư mục sang luồng ghi ván. Lịch đấu, trạng thái cuối lưu trong băng, 208 lệnh máy, 116 nhóm nước và số sự kiện ở các ranh giới đều khớp. Bảng ghi p95 theo mili giây.
+
+| Lượt | Phần chuẩn bị trên giao diện | Tính ở nền | Chờ nhận | Khung chuẩn bị | Nhóm áp nước | Khung áp nước |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `test18-s1` | 9,695 | — | — | 26,12 | 6,20 | 26,37 |
+| `test19-t1` | 0,092 | 8,31 | 0,0006 | 17,64 | 4,74 | 24,82 |
+| `test20-u1` | 0,045 | 8,57 | 0,0005 | 17,81 | 4,86 | 24,46 |
+
+`think` chỉ đo phần chuẩn bị chiếm luồng giao diện. Sau khi tách luồng, đây là thời gian xếp việc. `think_worker` đo lúc chạy ở nền, `think_join` đo thời gian chờ khi cần nhận kết quả. Phân vị cho từng nhóm được tính riêng. Hai khung trên không diễn ra cùng lúc. Chỉ một việc nền được chờ, và chỉ lệnh `bot` áp dụng lựa chọn. Thoát hay đổi ván ngay sau khi bắt đầu chuẩn bị có thể phải chờ.
+
+Một lần lưu mất 72,85 ms ở ván thứ hai của `test18`. Hiện tượng này đã không lặp ở `test19` trước khi đổi luồng tạo thư mục, nên chưa quy chênh lệch cho thay đổi đó. Khung triệu hồi và đòn đánh đầu tiên vẫn có thể lâu hơn lần lặp. Đo trên một máy với cùng hạt không bảo đảm những khung khác luôn dưới 16,67 ms.
 
 ## Cách so sức
 
 [Chương trình đo](../../arena/core/examples/bot_ladder.rs) dùng đủ 39 bộ dựng sẵn, gồm 35 bộ mẫu và 4 bộ đủ ảnh. Một cụm gồm hai bộ khác nhau và một hạt giống. Chơi tám ván trong mỗi cụm, đủ hai cách đặt bộ vào hai ghế, hai ghế đi trước và hai cách giao quyền cho máy. Mỗi lần đổi máy giữ nguyên hai tay bài ban đầu và người đi trước. Ba cặp mức dùng chung lịch.
 
 Tỷ lệ thắng tính theo số ván bậc cao hơn thắng chia tổng số ván. Điểm tính 1 cho thắng, ½ cho hòa và 0 cho thua. Khoảng 95% dùng 10.000 lần lấy mẫu lại theo cụm, giữ cả tám ván cùng nhau. Khoảng này mô tả độ dao động trên các cụm chia bài đã thử. Người chơi thật và bộ tự xếp có thể cho kết quả khác.
+
+### Mốc đối chứng ngày 26/12, trước sửa góc nhìn
 
 Hạt 9191 và 12731 dùng khi điều chỉnh. Hai đợt xác nhận sau đó dùng hạt riêng. Mỗi ván phải kết thúc bình thường, không chọn `Back` và phát lại đúng quan sát cuối của cả hai ghế.
 
@@ -45,7 +89,7 @@ Tổng cộng 21.528 ván, 3.385.024 lần chọn nước. Bảng dưới tách 
 | Cao thủ gặp Chiến thuật | 55,03% | 63,50% | 58,27% | 60,26% | 60,56% | 57,96% |
 | Cao thủ gặp Tập sự | 64,41% | 70,24% | 66,23% | 68,42% | 68,32% | 66,33% |
 
-## Độ trễ trên máy thử
+## Độ trễ trên máy thử ngày 26/12
 
 Đo bằng Rust 1.100.1, cấu hình release, AMD Ryzen 7 5800X. Máy có chạy việc khác. Chương trình đo dùng bốn luồng ở mức ưu tiên BelowNormal để chạy các ván khác nhau. Từng lần chọn nước chỉ dùng một luồng. Thời gian tính bằng mili giây, đo quanh hàm `choose` trong đợt 741 cặp bộ. Cột p95 là mốc mà 95% lần gọi hoàn tất trong khoảng thời gian đó.
 
@@ -62,7 +106,7 @@ Tổng cộng 21.528 ván, 3.385.024 lần chọn nước. Bảng dưới tách 
 
 Đợt so trước và sau dùng cùng lịch 32 ván giữa Cao thủ và Chiến thuật với hạt 9191. Ở `76a68f57`, Cao thủ mở bốn luồng khi thử nước, p95 là 19,88 ms và 432/3.603 lần gọi vượt 16,67 ms. Sau thay đổi, p95 là 10,81 ms và 12/3.421 lần gọi vượt mốc đó. Khác lối đánh làm thay đổi cả độ dài ván. Đây là hai lượt chạy ở thời điểm khác nhau.
 
-## Kiểm giao tiếp với Unity
+## Kiểm giao tiếp với Unity ngày 26/12
 
 [Chương trình kiểm DLL](../../scripts/arena/bot_abi.py) gọi `md_request` và `md_release` trên bản release, dùng Python đọc và ghi JSON. Đấu 39 ván mỗi mã 0, 3, 1, 2. Cho bên người chơi đi theo gợi ý, kiểm tiếp tục từ băng giữa ván và cuối ván, kiểm từ chối sai ghế, sai số lượt trả lời và mã lớn hơn 255. Đánh thêm tám ván theo hạt và bộ đối thủ của tám chương cùng một ván theo hạt 105 của bài kiểm nút. Tổng cộng 165 ván.
 
@@ -94,7 +138,7 @@ Dùng bản chơi đã dựng lại với DLL mới và nhãn chưa tồn tại.
 
 | Tệp | Cách đọc |
 | --- | --- |
-| `bot-summary.csv` | Số mẫu, p50, p95, p99 và đỉnh tính bằng ms, chọn phần tử ở hạng làm tròn lên. Hai cột cuối đếm mẫu dài hơn 1/60 và 1/30 giây. `bot_frames` đo cả khung có nước máy. `other_frames` gộp các khung còn lại, kể cả hoạt ảnh và nước theo gợi ý. `one_request` tính từng lần vào DLL. Các hàng còn lại tính theo nhóm câu máy. |
+| `bot-summary.csv` | Số mẫu, p50, p95, p99 và đỉnh tính bằng ms, chọn phần tử ở hạng làm tròn lên. Hai cột cuối đếm mẫu dài hơn 1/60 và 1/30 giây. `bot_frames` đo cả khung có nước máy. `other_frames` loại cả khung chuẩn bị lẫn khung đi nước, gộp các khung còn lại, kể cả hoạt ảnh và nước theo gợi ý. `one_request` tính từng lần vào DLL. Các hàng còn lại tính theo nhóm câu máy. |
 | `bot-frames.csv` | Một dòng mỗi khoảng giữa hai lần hết khung. Lọc `phase=bot`. `to_rev - from_rev` phải bằng `calls`. `wall_ms` gồm cả thời gian chờ khung. `batch_ms` bằng `move_ms` cho BotMove cộng `observe_ex_save_ms` và `save_ms` trên luồng chính. Lưu thường gồm chuẩn bị dữ liệu và xếp hàng. `save_pending=1` khi tác vụ ghi còn chờ thu kết quả. Lưu kết ván có thể ghi đồng bộ. |
 | `bot-calls.csv` | Nối theo `round` và `frame`. Mỗi `to_rev` là một câu. `request_ms` chỉ bao quanh `md_request`, gồm xử lý nước và tạo phản hồi. `decode_ms` bao gồm sao chép UTF-8, trả vùng nhớ và kiểm lỗi. `json_ms` đo `JsonUtility.FromJson`, `map_ms` đo đổi gói sang bàn. Trong bảng khung, bốn cột này là tổng cả nhóm. |
 
@@ -109,8 +153,9 @@ New-Item -ItemType Directory -Path arena/out -Force | Out-Null
 cargo build --release --locked -p meme-duel-core --lib --example bot_ladder
 python -B -X utf8 scripts/arena/bot_abi.py "$env:CARGO_TARGET_DIR/release/meme_duel_core.dll" arena/out/bot-abi.json
 cargo test --release --locked -p meme-duel-core --lib duel::tests::bots -- --test-threads=1
+cargo test --release --locked -p meme-duel-core --lib duel::tests::bots::projection -- --nocapture
 cargo test --release --locked -p meme-duel-core --example bot_ladder
-cargo run --release --locked -p meme-duel-core --example bot_ladder -- 156 20261227 4 > arena/out/bot-check.json
+cargo run --release --locked -p meme-duel-core --example bot_ladder -- 156 20261227 3 > arena/out/bot-check.json
 cargo run --release --locked -p meme-duel-core --example bot_ladder -- 741 20261226 4 > arena/out/bot-all.json
 node scripts/arena/languages.mjs
 node scripts/check.mjs
@@ -118,13 +163,13 @@ node scripts/check.mjs
 
 Với phép đo DLL, chọn tên báo cáo chưa có trên đĩa. Với `bot_ladder`, các đối số lần lượt là số cụm, hạt giống và số luồng từ 1 đến 4. Thêm `31`, `12` hoặc `32` ở cuối nếu chỉ đo một cặp. Tệp JSON có danh sách bộ, tỷ lệ theo ghế, đi trước và bộ, thời gian chọn nước, từng hạt giống và kết quả tám ván.
 
-Để lặp riêng lịch 32 ván, thay ba đối số của `bot_ladder` bằng `4 9191 1 12`. Để mở rộng nhóm bài ngẫu nhiên, đặt `$env:MEME_DUELS="100"` trước khi chạy riêng `cargo test --release --locked -p meme-duel-core --lib duel::tests::bots::looking_ahead -- --nocapture`. Bỏ biến sau khi đo. Cao thủ đã thắng 15/24 với mẫu mặc định và 114/200 với mẫu mở rộng.
+Để lặp riêng lịch 32 ván, thay ba đối số của `bot_ladder` bằng `4 9191 1 12`. Để mở rộng nhóm bài ngẫu nhiên, đặt `$env:MEME_DUELS="100"` trước khi chạy riêng `cargo test --release --locked -p meme-duel-core --lib duel::tests::bots::looking_ahead -- --nocapture`. Bỏ biến sau khi đo. Ở mốc đối chứng ngày 26/12, Cao thủ đã thắng 15/24 với mẫu mặc định và 114/200 với mẫu mở rộng.
 
 [Kiểm thử bot](../../arena/core/src/duel/tests/bots.rs) đổi bài úp, tay, bộ phụ, cả thành phần bộ kín của đối phương, thứ tự rút hai bên, xúc xắc và số câu riêng. Kiểm tra thêm việc tìm bài dù số nội bộ thay đổi, ưu tiên đòn xuyên thủ đủ thắng và giữ đòn mạnh đánh thẳng.
 
-Khi ghép vào bản chơi, dựng lại DLL lõi và bảng dịch với `node scripts/arena/languages.mjs --unity`. Dùng hồ sơ QA riêng với `-Scenario click` để kiểm cả ba nút, lưu và mở lại ván. `-Scenario long` kiểm mã máy của từng chương và từng đợt đấu tự do. Hai kịch bản này cần kiểm trong Player sau khi tích hợp.
+Khi ghép vào bản chơi, dựng lại DLL lõi và bảng dịch với `node scripts/arena/languages.mjs --unity`. Dùng hồ sơ QA riêng với `-Scenario click` để kiểm cả ba nút, lưu và mở lại ván. `-Scenario long` kiểm mã máy của từng chương và từng đợt đấu tự do. Khi thay đổi luật hoặc mã mức máy, kiểm lại cả hai trong Player sau khi tích hợp.
 
-## Giảm giật khi đến lượt máy
+## Lưu băng và chuẩn bị nước đi
 
 Phép đo ở bản ghép ngày 26/12 dùng 39 cặp bộ, mỗi cặp ba lần trên cùng hạt, tổng cộng 117 ván. Trình thử C# gọi DLL Windows tối ưu hóa qua C ABI. Giữ nguyên thứ tự nước, số sự kiện, băng và thế cuối. Mốc 16,67 ms là ngân sách lý thuyết của một khung ở 60 Hz. Các số sau chưa gồm vẽ hình, đọc đầu vào hoặc ghi tệp vật lý.
 
