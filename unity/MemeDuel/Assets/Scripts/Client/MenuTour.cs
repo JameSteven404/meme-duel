@@ -212,6 +212,14 @@ namespace MemeDuel
             var savedSlot=MergeProfile(Copy(original),opponent,Copy(fresh));
             Verify(savedSlot.away==1&&savedSlot.verifiedAway=="changed"&&SameSlot(fresh,savedSlot),
                 "changing the opponent cannot erase another window's deck");
+            // Another window selected a different setup as well as editing
+            // a custom deck. Keep the latest pair together, plus its deck.
+            var pair=Copy(original);pair.home=3;pair.preferVerified=true;
+            pair.verifiedHome="pair-a";pair.verifiedAway="pair-b";
+            var incoming=Copy(fresh);incoming.away=5;incoming.verifiedAway="other";
+            var both=MergeProfile(Copy(original),pair,incoming);
+            Verify(both.home==3&&both.away==pair.away&&both.preferVerified&&both.verifiedHome=="pair-a"&&
+                both.verifiedAway=="pair-b"&&SameSlot(fresh,both),"a consistent preset pair and the other window's private deck");
             var conflict=Copy(original);conflict.custom=another.Copy();
             bool stopped=false;
             try{MergeProfile(Copy(original),conflict,Copy(fresh));}catch(DeckConflict){stopped=true;}

@@ -95,9 +95,10 @@ namespace MemeDuel
         // The profile as this window last loaded or saved it. Another window may
         // have written since, so commit only what changed here.
         Profile committed;
-        // Only these two fields form one slot. A change to the opponent,
-        // the format or a stock index must not write a stale private deck.
-        static readonly string[] deckChoice={"custom","parked"};
+        // Keep both players and the format together. A setup change must
+        // not replace a personal deck edited in a different window.
+        static readonly string[] deckChoice={"home","away","preferVerified","verifiedHome","verifiedAway"};
+        static readonly string[] privateDeck={"custom","parked"};
         sealed class DeckConflict:Exception{}
         static bool SameSlot(Profile a,Profile b)=>
             JsonUtility.ToJson(a.custom)==JsonUtility.ToJson(b.custom)&&
@@ -128,7 +129,7 @@ namespace MemeDuel
                 object a=field.GetValue(before),b=field.GetValue(mine);
                 return a is Deck?JsonUtility.ToJson(a)!=JsonUtility.ToJson(b):!Equals(a,b);
             }
-            var set=new[]{deckChoice,lessonPlace,fieldChoice}.Where(names=>names.Any(Changed)).SelectMany(names=>names).ToArray();
+            var set=new[]{deckChoice,privateDeck,lessonPlace,fieldChoice}.Where(names=>names.Any(Changed)).SelectMany(names=>names).ToArray();
             foreach(var field in fields){
                 object a=field.GetValue(before),b=field.GetValue(mine),c=field.GetValue(disk);
                 switch(field.Name){
