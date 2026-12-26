@@ -29,6 +29,8 @@ Tệp được cắt vuông 480 × 480, tối đa 3 giây, 25 hình mỗi giây,
 
 Clip chưa có phép của chủ thì ghi thêm `"trial": true`. Clip đó chạy được trong bản dựng trên máy bạn, còn gói phát hành (`build.ps1 -ReleaseZip`) sẽ liệt kê các clip này và dừng cho tới khi bạn xoá chúng khỏi `StreamingAssets/Motion`. Mỗi lần chạy lại bước 3, clip thử sẽ được tạo lại. Có phép rồi thì bỏ `trial` và ghi lại `license`.
 
+Cảnh thắng Vũ Công Người Brazil dùng tấm `Motion/vu-cong.jpg`, do `scripts/arena/dancer.py` cắt từ GIF gốc (chỉ bỏ nền đen). Chưa rõ chủ của GIF nên tấm này cũng là hình chạy thử: có trong bản dựng trên máy bạn, và gói phát hành sẽ dừng cho tới khi có phép hoặc xoá nó. Không có tấm này thì cảnh dùng mặt lá X1.
+
 ## Lá nên xem lại
 
 100 lá dưới đây chưa đủ chứng cứ để chắc tộc nào.

@@ -315,7 +315,7 @@ namespace MemeDuel
                     s.side=prompt.sides[1].units[s.index].id!=-2?1:0;
                 ShowZone(s,prompt.sides[s.side]);
             }
-            if(ended!=null)ClearLoser();
+            if(ended!=null){ClearLoser();if(!Finale)Collapse(EndLength);}
         }
         void ShowZone(Station s,Side p)
         {

@@ -8,7 +8,7 @@ namespace MemeDuel
     {
         Material hitInk;
         bool lifeHit;
-        float ImpactTime=>dramatic?touchAt:touchAt*(Direct?ArrivalAt:.5f);
+        float ImpactTime=>dramatic?touchAt:touchAt*(Shot.kind=="attack"?HitAt:.5f);
         float Remaining=>Mathf.Max(.04f,bodyLength-ImpactTime);
         public float PointFeedback=>!Busy||Responding||Finale?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
         public float CounterTime=>Mathf.InverseLerp(ImpactTime+Mathf.Min(.102f,.23f*Remaining),
@@ -36,7 +36,7 @@ namespace MemeDuel
         }
         void PrepareCounters()
         {
-            lifeHit=swung=collided=false;drive=0;
+            lifeHit=swung=collided=false;drive=blow=0;
         }
         void Counters()
         {

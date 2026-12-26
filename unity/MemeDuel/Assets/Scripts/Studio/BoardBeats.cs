@@ -71,7 +71,7 @@ namespace MemeDuel
             replies.Clear();
             ClearChainPlayback();
             replyTime=replyLength=bodyLength=endingLength=0;
-            deferredSound=null;beganOutro=sealVictory=closing=worded=deadly=turnBanner=phaseBanner=false;
+            deferredSound=null;beganOutro=sealVictory=closing=worded=quaked=deadly=turnBanner=phaseBanner=false;
             gaining[0]=gaining[1]=0;
         }
         // The final response can resolve in the same revision that announces it.
@@ -123,7 +123,7 @@ namespace MemeDuel
         void TimeBeats(bool full)
         {
             if(!reduced){
-                if(Shot.kind=="attack")Duration=Direct?(full?(deadly?1.91f:1.54f):.79f):full?(deadly?1.53f:1.12f):.63f;
+                if(Shot.kind=="attack")Duration=Direct?(full?(deadly?1.91f:1.54f):.79f):full?(deadly?1.70f:1.50f):.66f;
                 else if(turnBanner&&!dramatic)Duration=Mathf.Max(Duration,full?1.24f:.49f);
                 else if(phaseBanner&&!dramatic)Duration=Mathf.Max(Duration,full?.78f:.28f);
                 else if(replyLength>0&&!wasReply)Duration=.10f;

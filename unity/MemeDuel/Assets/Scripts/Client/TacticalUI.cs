@@ -116,6 +116,8 @@ namespace MemeDuel
                 Text(R(r.x+12,r.y+92,r.width-24,40),VictoryLabel(Board),16,Ivory,Face.Bold,TextAnchor.UpperLeft,true,11);
             }
         }
+        // A strong card that is special summoned was not advanced for: the title says how it came.
+        string SummonTitle=>"Triệu hồi "+(stage.Channel==6&&stage.Shot.way=="special"?"đặc biệt":Styles[stage.Channel]);
         void SummonCaption()
         {
             var cue=stage.Shot;
@@ -128,7 +130,7 @@ namespace MemeDuel
                 HudAlpha=Mathf.Min(Mathf.Clamp01(t/.2f),Mathf.Clamp01((1.21f-t)/.15f));
                 var rect=R(554,52-(1-p)*45,492,62);
                 Border(rect,Fade,accent,8,2);
-                Mid(rect,("Triệu hồi "+Styles[n]).ToUpperInvariant(),25,accent,Face.Smash);
+                Mid(rect,SummonTitle.ToUpperInvariant(),25,accent,Face.Smash);
                 // Only visible faces contribute to the material readout.
                 var materials=stage.Materials;
                 var names=new System.Collections.Generic.List<string>(materials.Count);

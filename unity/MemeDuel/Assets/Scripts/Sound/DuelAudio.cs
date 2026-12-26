@@ -162,7 +162,7 @@ namespace MemeDuel
         // "draw" is reserved for drawing a card, including the opening deal.
         internal static string ResultCue(int winner) => winner == 0 ? "win" : winner == 1 ? "lose" : "tie";
 
-        static readonly string[] Synthesized = { "hover", "pop", "lost", "start", "parade", "cadence", "companion", "prop", "mate", "stand" };
+        static readonly string[] Synthesized = { "hover", "pop", "lost", "start", "parade", "companion", "prop", "mate", "stand" };
         static int Variants(string name)
         {
             switch(name){
@@ -240,8 +240,11 @@ namespace MemeDuel
                     // A seek cancels the chain and fast steps never stack.
                     s = links;
                     break;
-                case "summon": s = arrival; break;
-                case "boss":
+                case "summon": case "tribute": case "special": case "reveal":
+                case "fusion-near": case "ritual-near": case "synchro-near": case "xyz-near": case "link-near":
+                    s = arrival;
+                    break;
+                case "boss": case "invade": case "fusion": case "ritual": case "synchro": case "xyz": case "link":
                     s = arrival;
                     duckUntil = now + 1.9f;
                     break;
@@ -484,7 +487,7 @@ namespace MemeDuel
                 double duration;
                 switch (kind)
                 {
-                    case "parade": case "cadence": duration = 9.65; break;
+                    case "parade": duration = 9.65; break;
                     case "companion": duration=.46;break;
                     case "mate": duration=MateLengths[v];break;
                     case "stand": duration=StandLengths[v];break;
@@ -498,7 +501,6 @@ namespace MemeDuel
                 var s = new Score(duration);
                 switch (kind)
                 {
-                    case "cadence":s.ParadeMusic();break;
                     case "parade":s.Unlock();break;
                     case "companion":s.Companion(v);break;
                     case "mate":s.MateTap(v);break;

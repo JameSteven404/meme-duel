@@ -8,7 +8,7 @@ namespace MemeDuel
     {
         // The checks look for their positions in whole matches that the machine plays, so a change
         // of a card or of a rule never leaves them with a recorded match that no longer runs.
-        Tape Search(string what,Func<Packet,Packet,bool> want,string home=null,string away=null,int first=0,int seeds=80,int last=320)
+        Tape Search(string what,Func<Packet,Packet,bool> want,string home=null,string away=null,int first=0,int seeds=80,int last=320,Func<Packet,Packet> play=null)
         {
             for(int game=0;game<seeds;game++){
                 int mine=home==null?game*5%db.decks.Length:db.Preset(home),other=away==null?(game*7+3)%db.decks.Length:db.Preset(away);
@@ -20,7 +20,7 @@ namespace MemeDuel
                         return Engine.Recorded();
                     }
                     if(p.state.Over)break;
-                    before=p;p=NextOf(p);
+                    before=p;p=(play??NextOf)(p);
                 }
             }
             throw new Exception("No match with "+what);
@@ -32,9 +32,9 @@ namespace MemeDuel
             yield return InPosition(Search(what,(_,p)=>!p.state.Over&&p.state.actor==0&&want(p),home,away,first));
         }
         // The last answer of this clip does what is wanted.
-        Moment Film(string what,Func<Packet,Packet,bool> want,string home=null,string away=null,int seeds=80)
+        Moment Film(string what,Func<Packet,Packet,bool> want,string home=null,string away=null,int seeds=80,Func<Packet,Packet> play=null)
         {
-            var tape=Search(what,(before,p)=>before!=null&&want(before,p),home,away,0,seeds);
+            var tape=Search(what,(before,p)=>before!=null&&want(before,p),home,away,0,seeds,320,play);
             return new Moment{key=what,label=what,step=tape.Length-1,tape=tape,codes=Array.Empty<string>(),shown=Array.Empty<string>()};
         }
         static int PickOf(Packet p,string act,Zone zone,int slot)=>

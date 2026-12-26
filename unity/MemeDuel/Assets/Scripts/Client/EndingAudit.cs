@@ -9,7 +9,7 @@ namespace MemeDuel
     // the table stays still for a moment, one word, and only then the reason with its buttons.
     internal sealed partial class DuelClient
     {
-        static readonly float[] endingMarks={.05f,.3f,.5f,.8f,1.15f,1.3f,1.45f,2.2f,3.1f};
+        static readonly float[] endingMarks={.05f,.2f,.35f,.55f,.8f,1.1f,1.3f,1.5f,1.8f,2.1f,2.4f,2.65f,2.8f,3.3f,3.9f,4.7f};
         int CardsOf(int side)=>stage.slots.FindAll(s=>s.side==side&&s.occupied&&s.face.enabled).Count;
         // Watches from the last move to the result.
         IEnumerator WatchEnding(string name,int winner)
@@ -19,6 +19,7 @@ namespace MemeDuel
             var before=G.Drawn;
             G.Drawn=(source,rendered,area,style)=>{before?.Invoke(source,rendered,area,style);said.Add(source);};
             bool began=false,spoke=false;int shot=0;
+            var steps=new HashSet<int>();
             int[] cards=null;
             try{
                 for(int k=0;k<1500&&!showResult;k++){
@@ -31,13 +32,23 @@ namespace MemeDuel
                     cards??=new[]{CardsOf(0),CardsOf(1)};
                     began=true;
                     if(shot<endingMarks.Length&&t>=endingMarks[shot])Snap("end-"+name+"-"+shot++);
-                    if(t<1.2f)Verify(!said.Contains(word),"a breath before the word: "+name);
-                    if(t>1.35f&&t<2.9f){spoke=true;Verify(said.Contains(word),"the word of the end: "+name);}
-                    if(t<1.1f)continue;
-                    for(int side=0;side<2;side++)
-                        if(winner==side)Verify(CardsOf(side)>=cards[side]-1&&CardsOf(side)>0,"the winner keeps the table: "+name+" "+cards[side]+" → "+CardsOf(side));
-                        else Verify(CardsOf(side)==0,"nothing of the losing side is left: "+name+" "+CardsOf(side));
+                    if(t<2.5f)Verify(!said.Contains(word),"the table first, then the word: "+name);
+                    if(t>2.8f&&t<4.5f){spoke=true;Verify(said.Contains(word),"the word of the end: "+name);}
+                    for(int side=0;side<2;side++){
+                        int left=stage.PiecesLeft(side);
+                        if(winner==side){
+                            Verify(CardsOf(side)>=cards[side]-1&&CardsOf(side)>0,"the winner keeps the table: "+name+" "+cards[side]+" → "+CardsOf(side));
+                            Verify(left==stage.PiecesOf(side)&&!stage.TableGone(side),"the winner's half stands: "+name);
+                            continue;
+                        }
+                        // One thing after the other: first the cards, then the ground under them, piece by piece.
+                        if(CardsOf(side)>0||stage.Broken>0)Verify(left==stage.PiecesOf(side),"the table waits for the cards: "+name+" "+t);
+                        if(t>1.35f)Verify(CardsOf(side)==0,"nothing of the losing side is left: "+name+" "+CardsOf(side));
+                        if(winner>=0)steps.Add(left);
+                        if(t>4.5f)Verify(left==0&&stage.TableGone(side),"the losing half is gone: "+name);
+                    }
                 }
+                if(winner>=0)Verify(steps.Count>=12,"the table falls in parts: "+name+" "+steps.Count);
                 Verify(began&&spoke&&showResult,"an ending before the result: "+name+" "+began+" "+spoke+" "+showResult);
                 said.Clear();yield return Drawn;
                 CheckResult(name,winner,word,said);
@@ -61,7 +72,7 @@ namespace MemeDuel
             yield return WatchEnding("time",1);
             // The crowd of the table does not matter to a new match.
             yield return Crowded();
-            Verify(CardsOf(0)>0&&CardsOf(1)>0,"a new match starts whole");
+            Verify(CardsOf(0)>0&&CardsOf(1)>0&&!stage.TableGone(0)&&!stage.TableGone(1),"a new match starts whole");
             // The match stops without a move, as when someone gives up in a room.
             Stopped(0,"Xin thua");
             yield return WatchEnding("surrender",0);
@@ -97,7 +108,7 @@ namespace MemeDuel
             bool seen=false;
             for(int k=0;k<1800&&!ReplayWon;k++){seen|=stage.Finale;yield return Drawn;}
             yield return Drawn;
-            Verify(seen&&ReplayWon&&CardsOf(0)>0&&CardsOf(1)>0&&stage.AtRest,"a replay ends on its table");
+            Verify(seen&&ReplayWon&&CardsOf(0)>0&&CardsOf(1)>0&&!stage.TableGone(0)&&!stage.TableGone(1)&&stage.AtRest,"a replay ends on its table");
             Snap("end-replay");
             Step(-1);yield return Drawn;
             Verify(!Board.Over&&CardsOf(0)>0,"a step back from the end");

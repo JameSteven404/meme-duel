@@ -40,13 +40,14 @@ namespace MemeDuel
             clipStart=clip.step;endStep=clip.tape.Length;episode=-1;playingReplay=true;
             OpenMatch(initial,true);wait=.47f;
         }
-        IEnumerator RecordProbe(string key,string title)
+        IEnumerator RecordProbe(string key,string title)=>RecordProbe(ProbeMoment(key),title);
+        IEnumerator RecordProbe(Moment clip,string title)
         {
             Mark(title);
-            OpenProbe(key);
+            OpenProbe(clip);
             yield return Drawn;
             for(int n=0;n<1800&&(playingReplay||stage.Busy||waitingForSeal);n++)yield return Drawn;
-            Verify(!stage.Busy&&!waitingForSeal&&Board.rev==endStep&&stage.AtRest,"record "+key);
+            Verify(!stage.Busy&&!waitingForSeal&&Board.rev==endStep&&stage.AtRest,"record "+title);
             yield return Frames(Board.Over?24:11);
             probeName=null;
         }
@@ -57,7 +58,9 @@ namespace MemeDuel
                 yield break;
             }
             profile.neon=true;profile.skin=0;profile.familiar=3;
-            foreach(string key in new[]{"fusion","duel","direct"})yield return ShootClip(Array.FindIndex(reel.clips,k=>k.key==key));
+            foreach(var (way,big,title) in callings)yield return RecordProbe(Arriving(way,big,title),title);
+            foreach(var (what,mine,theirs,title) in fights)yield return RecordProbe(Fight(title,mine,theirs),title);
+            yield return ShootClip(Array.FindIndex(reel.clips,k=>k.key=="direct"));
             profile.familiar=0;
             yield return RecordProbe("hit-heavy","Mướp đỡ đòn nặng");
             profile.familiar=2;
@@ -71,6 +74,7 @@ namespace MemeDuel
             4.17f,4.63f,5.35f,5.74f,6.12f,6.82f,7.38f,7.76f,7.94f,8.01f,8.22f,8.64f,9.16f};
         IEnumerator SealProbe(string key,bool through)
         {
+            Color32[] danced=null;
             OpenProbe(key);
             bool started=false,ended=false;
             int image=0;
@@ -99,6 +103,13 @@ namespace MemeDuel
                     }
                     if(image<sealMarks.Length&&t>=sealMarks[image]){
                         Snap(key+"-"+image.ToString("00"));image++;
+                        // Somebody dances in the light: never a blank sheet, and never the same picture twice.
+                        if(!stage.SealHasFilm&&t>2.6f&&t<7.4f){
+                            var middle=PartOf(new Rect(520,150,560,480));
+                            int blank=Array.FindAll(middle,c=>c.r>235&&c.g>235&&c.b>235).Length;
+                            Verify(blank<middle.Length*.3f&&(danced==null||Apart(middle,danced)>3),"the dancer is on stage at "+t+", blank "+blank);
+                            danced=middle;
+                        }
                     }
                 }
                 if(!playingReplay&&!stage.Busy&&!waitingForSeal){ended=true;break;}
@@ -159,6 +170,108 @@ namespace MemeDuel
                 Verify(crosses==1&&peak>.31f&&stage.AtRest&&stage.DefendingSeat<0,"coarse step "+dt);
             }
             Debug.Log("CONTACT "+clip.key+" • 6 rates • side "+seat);
+        }
+        // Two monsters: the card itself has to arrive, stop dead on the blow and throw what it hits.
+        void FightContact(Moment clip,string what)
+        {
+            packet=Engine.Review(clip.tape,clip.step);ForgetScenes();
+            var a=Board;
+            packet=Engine.Review(clip.tape,clip.step,1);eventsSeen=packet.told;TellEvents();
+            var b=Board;
+            int slams=0,sounds=0;
+            audioBus.Heard=kind=>{if(kind=="slam")slams++;if(kind=="shatter")sounds++;};
+            try{
+                foreach(float dt in new[]{.01667f,.03333f,.057f,.085f,.124f,.17f}){
+                    slams=sounds=0;
+                    stage.Play(a,b,true,true);
+                    var hit=stage.Shot;
+                    Verify(hit.kind=="attack"&&hit.target>=0,"a fight between two cards "+what);
+                    var from=stage.Find(Zone.Unit,hit.side,hit.slot).face.transform;var to=stage.Find(Zone.Unit,hit.dest,hit.target).face.transform;
+                    Vector3 start=from.localPosition,still=default,seat=to.localPosition;
+                    float back=0,gap=99,peak=0,thrown=0;
+                    int held=0;
+                    var way=(seat-start);way.y=0;way.Normalize();
+                    for(int i=0;i<240&&stage.Busy;i++){
+                        stage.Tick(dt);
+                        if(!stage.Striking)continue;
+                        var flat=to.localPosition-from.localPosition;flat.y=0;
+                        if(slams==0)back=Mathf.Max(back,-Vector3.Dot(from.localPosition-start,way));
+                        else if(gap>98){gap=flat.magnitude;still=from.localPosition;Verify(stage.StrikeAge<=.027f,"the sound on the blow "+what+" "+dt);}
+                        else if((from.localPosition-still).magnitude<.05f)held++;
+                        if(slams>0)thrown=Mathf.Max(thrown,Mathf.Max((to.localPosition-seat).magnitude,stage.Broken));
+                        peak=Mathf.Max(peak,stage.PeakBoard);
+                    }
+                    Verify(slams==1&&gap<1.3f,"the card reaches the other one "+what+" "+dt+" gap "+gap);
+                    if(dt<.02f)Verify(back>.4f&&held>=3,"a swing before and a stop on the blow "+what+" "+back+" "+held);
+                    Verify(peak>.2f&&thrown>.3f,"the table and the other card feel it "+what+" "+dt+" "+peak+" "+thrown);
+                    Verify(sounds==(Array.Exists(b.cues,c=>c.kind=="break")?1:0)&&stage.AtRest&&stage.Broken==0,"rest after the fight "+what+" "+dt);
+                }
+            }finally{audioBus.Heard=null;}
+            Debug.Log("FIGHT "+what+" • 6 rates");
+        }
+        // Won, lost, both gone, and a wall that holds.
+        static bool Fought(Packet p,bool mine,bool theirs)
+        {
+            static bool Calc(Happening e)=>e.kind=="fight"&&e.why=="calc"&&e.to.Card;
+            if(p.state.Over||!Array.Exists(p.view.events,Calc))return false;
+            var told=Told();
+            int at=Array.FindIndex(told,Calc);
+            if(at<0||Array.Exists(told,e=>e.kind is "summoned" or "activated")||Array.FindAll(told,Calc).Length!=2)return false; // Told once from each side.
+            var hit=told[at];
+            bool Lost(int side,int slot)=>Array.Exists(told,e=>e.kind=="moved"&&e.why=="by_battle"&&e.from.Where==Zone.Unit&&!e.OnTable&&e.from.side==side&&e.from.slot==slot);
+            return Lost(hit.side,hit.slot)==mine&&Lost(1-hit.side,hit.to.slot)==theirs;
+        }
+        // The machine never runs into a card that stops it, so here the player does it whenever the table allows:
+        // into a stronger one, or into one just as strong.
+        static Packet Reckless(Packet p,bool even)
+        {
+            bool Suits(Fighter own,Fighter other)=>even?own.atk==other.atk:own.atk<other.atk;
+            bool Stands(Fighter u)=>u.id>=0&&!u.hidden&&!u.guard;
+            var own=p.state.sides[0].units;
+            if(p.state.actor!=0||p.state.active!=0)return NextOf(p);
+            int victim=Array.FindIndex(p.state.sides[1].units,u=>Stands(u)&&Array.Exists(own,o=>Stands(o)&&Suits(o,u)));
+            if(victim<0)return NextOf(p);
+            var goal=p.state.sides[1].units[victim];
+            int pick=p.view.ask.kind=="victim"?Array.FindIndex(p.view.actions,a=>a.Card&&a.side==1&&a.slot==victim):
+                Array.FindIndex(p.view.actions,a=>a.act=="attack"&&a.Card&&Suits(own[a.slot],goal));
+            if(pick<0&&Turn(p))pick=Array.FindIndex(p.view.actions,a=>a.act=="go"&&a.stage=="battle_start");
+            return pick<0?NextOf(p):Engine.Play(p.state.rev,pick);
+        }
+        static readonly (string what,bool mine,bool theirs,string title)[] fights={("fight-won",false,true,"Đánh thắng"),("fight-lost",true,false,"Đánh thua"),
+            ("fight-both",true,true,"Cả hai cùng vỡ"),("fight-wall",false,false,"Đánh vào thế thủ")};
+        Moment Fight(string name,bool mine,bool theirs)=>Film(name,(_,p)=>Fought(p,mine,theirs),play:mine?p=>Reckless(p,theirs):null);
+        // One arrival of each kind, with and without the great scene.
+        static readonly (string way,bool big,string title)[] callings={("normal",false,"Triệu hồi thường"),("special",false,"Triệu hồi đặc biệt"),("tribute",false,"Triệu hồi tế"),
+            ("flip",false,"Triệu hồi lật"),("tribute",true,"Triệu hồi tế, cấp 7 trở lên"),("special",true,"Triệu hồi đặc biệt, cấp 7 trở lên"),
+            ("fusion",true,"Cắt ghép"),("ritual",true,"Kịch bản"),("synchro",true,"Remix"),("xyz",true,"Xếp chồng"),("link",true,"Lập group")};
+        // A card with its picture if any match has one. Few decks tribute for a strong card, so those get a turn of their own.
+        Moment Arriving(string way,bool big,string name)
+        {
+            foreach(string home in new[]{null,"f1","doraemon"})
+                try{return Arriving(way,big,name,home,true);}catch(Exception e) when(e.Message.StartsWith("No match")){}
+            return Arriving(way,big,name,null,false);
+        }
+        Moment Arriving(string way,bool big,string name,string home,bool pictured)=>Film(name,(_,p)=>{
+            if(p.state.Over||!Array.Exists(p.view.events,e=>e.kind=="summoned"&&e.why==way))return false;
+            var told=Array.FindAll(Told(),e=>e.kind=="summoned");
+            return told.Length==1&&told[0].why==way&&!(pictured&&prints.Pending(told[0].id))&&
+                (way is not ("normal" or "special" or "tribute")||db.cards[told[0].id].level>=7==big);
+        },home);
+        IEnumerator FightTest()
+        {
+            profile.shortEffects=profile.reduced=false;profile.shake=0;
+            foreach(var (what,mine,theirs,_) in fights){
+                var clip=Fight(what,mine,theirs);
+                OpenProbe(clip);
+                var marks=new[]{-.3f,-.12f,-.04f,0,.05f,.1f,.16f,.24f,.34f,.42f,.55f};
+                int shot=0;
+                for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
+                    yield return Drawn;
+                    if(stage.Striking&&shot<marks.Length&&stage.StrikeAge>=marks[shot])Snap(what+"-"+(shot++).ToString("00"));
+                }
+                Verify(shot==marks.Length&&stage.AtRest,"filmed "+what);
+                FightContact(clip,what);
+            }
         }
         IEnumerator PetImpact(int pet,int seat)
         {
@@ -221,6 +334,7 @@ namespace MemeDuel
         IEnumerator ImpactTest()
         {
             if(scenario=="impact")CheckCombatFeedback();
+            if(scenario!="festival")yield return FightTest();
             profile.shortEffects=profile.reduced=false;profile.shake=0;profile.neon=true;profile.skin=0;profile.familiar=2;
             yield return SealProbe("seal-0",true);
             if(scenario=="festival")yield break;

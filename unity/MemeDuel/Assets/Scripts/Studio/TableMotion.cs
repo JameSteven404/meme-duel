@@ -98,7 +98,7 @@ namespace MemeDuel
             if(power<=0)return;
             if(power>=.70f&&!reduced)WakePerimeter(origin);
             foreach(var s in slots){
-                if(!s.occupied||s==except||s.zone==Zone.Grave&&Swallows(s.side))continue;
+                if(!s.occupied||s==except||s==defender||s.zone==Zone.Grave&&Swallows(s.side))continue;
                 var scale=s.zone==Zone.Deck||s.zone==Zone.Extra||s.zone==Zone.Grave?.53f:1;
                 s.face.transform.SetLocalPositionAndRotation(s.at+Vector3.up*s.lift,Quaternion.Euler(0,s.yaw,0));
                 poses.Add(new RestPose(s.face.transform,origin,power*scale,s==heart));

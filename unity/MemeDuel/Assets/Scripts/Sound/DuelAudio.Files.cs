@@ -17,13 +17,27 @@ namespace MemeDuel
         static readonly Dictionary<string, (string file, int takes)> Files = new Dictionary<string, (string, int)>
         {
             { "tap", ("nut", 3) }, { "skip", ("nut", 3) }, { "draw", ("rut", 3) }, { "move", ("rut", 3) },
-            { "flip", ("up", 3) }, { "shatter", ("la-vo", 3) }, { "summon", ("goi", 2) }, { "boss", ("goi-boss", 1) },
+            { "flip", ("up", 3) }, { "shatter", ("la-vo", 3) }, { "summon", ("goi-thuong", 3) }, { "tribute", ("goi", 2) },
+            { "special", ("goi-dac-biet", 3) }, { "reveal", ("lat-len", 3) }, { "boss", ("goi-boss", 1) }, { "invade", ("goi-db-lon", 1) },
+            { "fusion", ("dung-hop", 1) }, { "ritual", ("nghi-le", 1) }, { "synchro", ("dong-bo", 1) }, { "xyz", ("xep-chong", 1) }, { "link", ("lien-ket", 1) },
+            { "fusion-near", ("dung-hop-ngan", 1) }, { "ritual-near", ("nghi-le-ngan", 1) }, { "synchro-near", ("dong-bo-ngan", 1) },
+            { "xyz-near", ("xep-chong-ngan", 1) }, { "link-near", ("lien-ket-ngan", 1) },
             { "chain", ("hieu-ung", 2) }, { "trap", ("hieu-ung", 2) }, { "succeed", ("giai", 1) }, { "negated", ("vo-hieu", 1) },
             { "attack", ("lao", 2) }, { "slam", ("trung", 3) }, { "directHit", ("danh-thang", 2) }, { "finishHit", ("danh-thang", 2) },
             { "damage", ("mat-diem", 1) }, { "heal", ("hoi-diem", 1) }, { "coin", ("tung-xu", 1) }, { "coinland", ("xu-roi", 1) },
             { "turn", ("den-luot", 1) }, { "clock", ("sap-het-gio", 1) }, { "quake", ("san-sup", 1) },
-            { "win", ("thang", 1) }, { "lose", ("thua", 1) }, { "tie", ("hoa", 1) },
+            { "cadence", ("nhac-vu-cong", 1) }, { "win", ("thang", 1) }, { "lose", ("thua", 1) }, { "tie", ("hoa", 1) },
             { "boom", ("m-doong", 1) }, { "horn", ("m-coi", 1) }, { "scratch", ("m-xuoc", 1) }, { "trombone", ("m-quac", 1) }
+        };
+
+        // Every way to summon has its own voice, so the ear knows it before the eye. "big" is the full scene, whose
+        // file builds up for BossLead before the blow. Without the scene the same voice starts SummonLead before it.
+        internal static string Arrival(string way, bool big) => way switch {
+            "fusion" or "ritual" or "synchro" or "xyz" or "link" => big ? way : way + "-near",
+            "special" => big ? "invade" : "special",
+            "tribute" => big ? "boss" : "tribute",
+            "flip" => "reveal",
+            _ => big ? "boss" : "summon"
         };
 
         // Points rarely come back, so a small gain does not send the calm song in and out.

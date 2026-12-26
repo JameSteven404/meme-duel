@@ -31,7 +31,9 @@ namespace MemeDuel
             public int w,h;
             public Vector3[] at;
             public Vector2[] uv;
-            public int[] faces;
+            public int[] faces,walls;
+            public Vector4[] part;
+            public Vector3[] rim;
             public Sheet[] states;
         }
         // The colour of each field's light on a neutral grey, for the cut-outs.
@@ -70,8 +72,14 @@ namespace MemeDuel
             var print=new Texture2D(sheet.w,sheet.h,TextureFormat.RGBA32,true){name=name,
                 wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear};
             print.SetPixelData(sheet.px,0);print.Apply(true,true);
-            var mesh=new Mesh{name=name,indexFormat=IndexFormat.UInt32,vertices=sheet.at,uv=sheet.uv,triangles=sheet.faces};
-            mesh.RecalculateBounds();mesh.UploadMeshData(true);
+            var mesh=new Mesh{name=name,indexFormat=IndexFormat.UInt32,vertices=sheet.at,uv=sheet.uv};
+            mesh.SetUVs(1,sheet.part);mesh.SetUVs(2,sheet.rim);
+            // A match draws the first set only. The broken sides need a second material.
+            mesh.subMeshCount=sheet.walls==null?1:2;
+            mesh.SetTriangles(sheet.faces,0);
+            if(sheet.walls!=null)mesh.SetTriangles(sheet.walls,1);
+            // The pieces fall far below the table.
+            mesh.bounds=new Bounds(Vector3.down*4,new Vector3(30,24,30));mesh.UploadMeshData(true);
             return new Half{print=print,mesh=mesh};
         }
 
@@ -80,7 +88,7 @@ namespace MemeDuel
         [DllImport("meme_duel_image",CallingConvention=CallingConvention.Cdecl)]
         static extern void md_pixels_release(IntPtr pixels,uint w,uint h);
         // Rows from the bottom up.
-        static byte[] Decode(string file,out int w,out int h)
+        internal static byte[] Decode(string file,out int w,out int h)
         {
             var data=File.ReadAllBytes(file);
             int status=md_decode(data,(UIntPtr)data.Length,out uint x,out uint y,out IntPtr pixels);
@@ -129,6 +137,8 @@ namespace MemeDuel
             foot.Rise(relief,nx);foot.Paint(sheet.px,sheet.w,sheet.h,0,top,tones[skin]*(skin==0?stand==0?1:1/StandShade:stand==0?StandShade:1));
             Weave(sheet,relief,nx,ny,(seat==0?top:sheet.h)/(float)high,seat,hole);
             if(states!=null)sheet.states=Array.ConvertAll(states,p=>State(sheet,under,relief,nx,ny,high,top,hole,p,tone));
+            Crack(sheet,seat,true);
+            if(sheet.states!=null)foreach(var state in sheet.states)Crack(state,seat,false);
             return sheet;
         }
         // The small picture of one choice, made next to the real thing.

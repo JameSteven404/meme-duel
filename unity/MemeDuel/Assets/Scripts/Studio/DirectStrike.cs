@@ -12,7 +12,7 @@ namespace MemeDuel
         float drive;
         public bool Direct=>Shot.kind=="attack"&&Shot.target<0;
         public bool DirectContact=>Striking&&Direct&&collided;
-        public float StrikeAge=>Elapsed-touchAt*ArrivalAt;
+        public float StrikeAge=>Elapsed-touchAt*HitAt;
         bool Connected=>Direct&&lifeTo[Shot.dest]<lifeFrom[Shot.dest];
         float Severity=>Connected?Mathf.Clamp01((lifeFrom[Shot.dest]-lifeTo[Shot.dest])/3200f):0;
         float Power=>Connected?(deadly?1.18f:.64f+.46f*Severity):.18f;

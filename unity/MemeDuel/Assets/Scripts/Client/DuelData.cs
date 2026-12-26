@@ -134,7 +134,7 @@ namespace MemeDuel
     [Serializable] internal struct Offering { public int id,slot; }
     [Serializable] internal struct Cue
     {
-        public string kind,text,entry;
+        public string kind,text,entry,way;
         public Offering[] paid;
         public int side,slot,id,n,dest,target;
     }

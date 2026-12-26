@@ -154,7 +154,7 @@ namespace MemeDuel
                 for(int j=0;j<stars;j++){
                     var u=Rot2(j*(Tau/stars)+t*.8f);
                     var pos=origin+u*318*span;
-                    float v=Ease(.12f+.038f*j,.33f+.038f*j,t);
+                    float v=Ease(.20f+.038f*j,.41f+.038f*j,t); // Lit on the pings of the sound.
                     Prism(pos,28,ink,a*v,20*t);
                     if(v>.56f)Diamond(pos.x,pos.y,9,Alpha(Ivory,v*a));
                 }

@@ -1,3 +1,5 @@
+using System.IO;
+using System.Threading.Tasks;
 using UnityEngine;
 using static MemeDuel.G;
 using static MemeDuel.Swatch;
@@ -11,7 +13,12 @@ namespace MemeDuel
         static readonly int[] gems={0xffec54,0x39ffb7,0x42caff,0xff8753,0xff548d};
         readonly int[] sealIds=new int[5];
         const int Pieces=5;
+        // The beat of the club, 128.6 a minute. Festival.shader and the score count from the same drop.
+        const float Bar=.4666667f,DropAt=2.4f,LastTurn=8;
+        const int DanceFrames=36,Grin=26; // The dancer looks at the camera from picture 26 to the end.
         Material festival;
+        Texture2D dancer;
+        Task<(byte[] px,int w,int h)> dancing;
         SealSource selection;
         public SealSource Selection
         {
@@ -29,6 +36,7 @@ namespace MemeDuel
         internal AudioSource ClipOutput=>footage?.Output;
         public void MixClip(float gain)=>footage?.SetGain(OutroTime,gain);
         bool clinched;
+        float screen; // How much of the stage the player's own clip covers, from the frame before.
         public bool SealHasFilm=>footage!=null&&footage.Ready;
         long previousFrame;
         public int SealFilmFrames{get;private set;}
@@ -44,13 +52,15 @@ namespace MemeDuel
             CloseSeal();
             festival=new Material(Resources.Load<Shader>("Studio/Festival"));
             for(int i=0;i<marks.Length;i++)sealIds[i]=db.Id(marks[i]);
+            string sheet=Path.Combine(Application.streamingAssetsPath,"Motion","vu-cong.jpg");
+            if(File.Exists(sheet))dancing=Task.Run(()=>{var px=StoneArt.Decode(sheet,out int w,out int h);return (px,w,h);});
             if(!PrintsOnly){
                 footage=new SealVideo(root,CheckSelectedClip);
                 footage.Prepare(Selection);
             }
             sound?.BeginSealScore();
             SealSourceFrame=-1;SealSourceHit=-1;SealFirstFilm=-1;SealClosestHit=-1;
-            clinched=false;previousFrame=-1;SealFilmChanges=SealFilmFrames=VisibleSeals=0;
+            clinched=false;previousFrame=-1;SealFilmChanges=SealFilmFrames=VisibleSeals=0;screen=0;
         }
         void CloseSeal()
         {
@@ -59,6 +69,21 @@ namespace MemeDuel
             footage?.Dispose();footage=null;
             if(festival)Object.Destroy(festival);
             festival=null;
+            if(dancer)Object.Destroy(dancer);
+            dancer=null;dancing=null;
+        }
+        // Decoded beside the falling cards, uploaded once before he steps into the light.
+        // Without the file the print of X1 takes his place.
+        void MeetDancer()
+        {
+            if(dancing==null||dancer)return;
+            try{
+                var (px,w,h)=dancing.GetAwaiter().GetResult();
+                dancer=new Texture2D(w,h,TextureFormat.RGBA32,false,true){name="Dancer",wrapMode=TextureWrapMode.Clamp};
+                dancer.SetPixelData(px,0);dancer.Apply(false,true);
+                festival.SetTexture("_Dancer",dancer);
+            }catch(System.Exception e){Debug.LogWarning("Không đọc được hình vũ công. "+e.Message);}
+            dancing=null;
         }
         void SealBeat()
         {
@@ -74,88 +99,72 @@ namespace MemeDuel
         // or any of the winner's other cards, even during remote replays.
         void SealCards(float t,float fade,Color theme)
         {
-            float curl=Ease(1.58f,2.04f,t);
-            float gather=Ease(2.02f,2.435f,t);
-            float heading=(1-Ease(1.61f,1.95f,t))*fade;
-            Mid(R(276,71,1048,50),"PHONG ẤN     /     "+(goalView.winner==0?"BÊN BẠN":"ĐỐI THỦ"),21,Alpha(theme,heading));
-            Mid(R(190,116,1220,89),"NĂM MẢNH HỢP NHẤT",62,Alpha(Ivory,heading),Face.Smash);
+            float heading=Ease(.30f,.52f,t)*(1-Ease(1.66f,1.9f,t))*fade;
+            Mid(R(276,52,1048,50),"PHONG ẤN     /     "+(goalView.winner==0?"BÊN BẠN":"ĐỐI THỦ"),21,Alpha(theme,heading));
+            Mid(R(190,96,1220,89),"NĂM MẢNH HỢP NHẤT",62,Alpha(Ivory,heading),Face.Smash);
             VisibleSeals=0;
+            // Each card drops into its own lamp, twice as fast as the beat, then all five go into the dark shape.
             for(int i=0;i<Pieces;i++){
-                float age=t-i*.20f;
-                if(age<0)break;
-                float x=i-.5f*(Pieces-1);
-                float toss=EaseOut(age/.47f);
-                float side=i%2==0?-1:1;
-                float orbit=Tau/Pieces*(i-2.3f)+t*.52f+1.42f*gather;
-                var at=Vector2.Lerp(new Vector2(800+x*273,447+side*789),new Vector2(800+x*229,415+8*x*x),toss);
-                var flower=origin+new Vector2(Cos(orbit)*395,Sin(orbit)*252);
-                at=Vector2.Lerp(at,flower,curl);
-                at=Vector2.Lerp(at,origin,gather);
-                float tilt=x*2.6f+(1-toss)*70*side+side*(curl*13+gather*85);
-                float land=Throb(age,.258f,.463f,.64f);
-                float size=(320+27*land-95*curl)*(1-gather*.89f);
-                FlatPrint(sealIds[i],FaceRect(at,size),tilt,fade,C(gems[i]),.22f+.78f*land+.7f*gather);
+                float hit=.533333f+.5f*Bar*i,age=t-hit;
+                if(age<-.2f)break;
+                float x=i-.5f*(Pieces-1),fall=Mathf.Clamp01(1+age/.2f);
+                float leave=Mathf.Pow(Mathf.InverseLerp(1.72f+.05f*i,2.08f+.05f*i,t),2);
+                float land=age<0?0:Mathf.Exp(-age*9);
+                var at=new Vector2(800+x*229,Mathf.Lerp(-260,430,fall*fall)+34*land*Mathf.Cos(age*26));
+                at=Vector2.Lerp(at,new Vector2(800,470),leave);
+                float size=(312+34*land)*(1-.93f*leave);
+                if(leave<1)FlatPrint(sealIds[i],FaceRect(at,size),x*2.2f*land+(i%2==0?-70:70)*leave,fade,C(gems[i]),.2f+.8f*land+.7f*leave);
                 VisibleSeals|=1<<i;
-                float tag=heading*Ease(.25f,.44f,age);
+                float tag=heading*Ease(0,.16f,age);
                 if(tag<=0)continue;
-                var label=Central(new Vector2(800+x*229,664),92,41);
+                var label=Central(new Vector2(800+x*229,640),92,41);
                 Border(label,Alpha(Ink,tag),Alpha(C(gems[i]),tag),7);
                 Mid(label,marks[i],23,Alpha(C(gems[i]),tag),Face.Bold);
             }
-            Mid(R(326,739,948,51),"Đủ 5 mảnh khác nhau trên tay",21,Alpha(Paper,heading));
+            Mid(R(326,712,948,51),"Đủ 5 mảnh khác nhau trên tay",21,Alpha(Paper,heading));
         }
+        // One half of the name lands on each of the first two beats after the drop, both leave before the side stages open.
         void SealName(float t,float fade)
         {
-            float a=Ease(2.64f,3.14f,t)*(1-Ease(6.5f,7.17f,t))*fade;
-            if(a<.005f)return;
-            var at=new Vector2(379-(1-a)*527,396);
-            var m=GUI.matrix;
-            G.Rotate(-5,at);
-            Box(Central(at+new Vector2(-100,-131),336,47),Alpha(Ink,.98f*a),8);
-            Mid(Central(at+new Vector2(-100,-131),333,46),"X1   /   PHONG ẤN",20,Alpha(Sun,a));
-            var top=at+new Vector2(-23,-49);
-            var low=at+new Vector2(20,38);
-            Mid(Central(top+new Vector2(6,8),610,115),"VŨ CÔNG",95,Alpha(Ink,a),Face.Smash);
-            Mid(Central(low+new Vector2(6,8),652,119),"NGƯỜI BRAZIL",82,Alpha(Ink,a),Face.Smash);
-            Mid(Central(top,610,115),"VŨ CÔNG",95,Alpha(Ivory,a),Face.Smash);
-            Mid(Central(low,652,119),"NGƯỜI BRAZIL",82,Alpha(Sun,a),Face.Smash);
-            for(int i=0;i<Pieces;i++)Box(R(at.x-41*Pieces+2+82*i,at.y+110,70,7),Alpha(C(gems[i]),a));
-            GUI.matrix=m;
+            float beat=(t-DropAt)/Bar,leave=Ease(3.45f,3.9f,beat);
+            for(int n=0;n<2;n++){
+                float age=beat-1-n;
+                if(age<0||leave>=1)continue;
+                float a=Mathf.Clamp01(age*9)*(1-leave)*fade,size=1+.5f*Mathf.Exp(-age*9),side=n==0?-1:1;
+                var at=new Vector2(800+side*(535+leave*420),n==0?330:560);
+                string word=n==0?"VŨ CÔNG":"NGƯỜI BRAZIL";
+                var m=GUI.matrix;
+                G.Rotate(-6,at);
+                GUIUtility.ScaleAroundPivot(new Vector2(size,size),at);
+                Mid(Central(at+new Vector2(6,9),640,150),word,n==0?96:60,Alpha(Ink,a),Face.Smash);
+                Mid(Central(at,640,150),word,n==0?96:60,Alpha(n==0?Ivory:Sun,a),Face.Smash);
+                GUI.matrix=m;
+            }
         }
-        // Only the rectangular prints move. If a local clip exists, fit the
-        // native frame, with neither a crop nor a substitute illustration.
-        void SealReveal(float t,float fade,float bass,float split,Vector2 focus)
+        // The front row holds up the other four pieces like signs. If a local clip exists it takes the
+        // dancer's place on stage: the native frame, with neither a crop nor a substitute illustration.
+        float SealReveal(float t,float fade)
         {
-            float assemble=Ease(2.413f,2.86f,t);
-            float frameAlpha=(1-Ease(7.98f,8.17f,t))*fade;
-            if(frameAlpha<.01f)return;
+            float beat=(t-DropAt)/Bar,pulse=Mathf.Exp(-Mathf.Repeat(beat,1)*4.2f);
             float clipStart=footage?.SceneStart??SealVideo.Earliest;
             float clipEnd=clipStart+(footage?.Length??0);
             float outAt=clipEnd>8.05f?8.01f:clipEnd-.24f;
             float incoming=Mathf.Min(.25f,Mathf.Max(.05f,(clipEnd-clipStart)*.3f));
             float insert=Ease(clipStart+.06f,clipStart+.06f+incoming,t)*(1-Ease(outAt,clipEnd-.01f,t));
-            float anticipate=Ease(6.78f,7.73f,t);
-            float strike=Ease(7.834f,8.047f,t);
             var film=footage?.Frame(t-clipStart,sound?.ReplaySpeed??1);
             if(!film||film.width<1||film.height<1)insert=0;
-            float move=Ease(3.0f,3.57f,t)*(1-Ease(6.25f,7.25f,t));
             for(int i=1;i<Pieces;i++){
-                float u=i-.5f*Pieces, beat=Throb(t,3.05f+.6f*i,3.24f+.6f*i,3.61f+.6f*i);
-                float angle=-1.5f+(i-1)*Tau/(Pieces-1)+.236f*t;
-                var side=focus+new Vector2(Cos(angle)*311,Sin(angle)*282)*assemble;
-                var row=new Vector2(383+111*u,650+6*u*u-beat*24);
-                var at=Vector2.Lerp(side,row,move);
-                var centre=Vector2.Lerp(focus,at,1-Ease(6.72f,7.69f,t));
-                var rect=FaceRect(centre,(175+24*beat)*assemble);
-                FlatPrint(sealIds[i],rect,u*(8-4*move)+19*anticipate,frameAlpha,C(gems[i]),.43f+.43f*beat);
+                float age=beat-4-i,leave=Mathf.Pow(Mathf.InverseLerp(10.85f+.12f*(i%2),11.7f,beat),2);
+                if(age<0||leave>=1)continue;
+                float side=i<3?i-3.45f:i-1.55f;
+                var at=new Vector2(800+side*262,660+260*Mathf.Exp(-age*7)-26*pulse);
+                at=Vector2.Lerp(at,new Vector2(800,430),leave);
+                float lean=(Mathf.FloorToInt(beat)+i)%2==0?-6:6;
+                FlatPrint(sealIds[i],FaceRect(at,(214+16*pulse)*(1-.9f*leave)),lean*(1-pulse*.5f),fade,C(gems[i]),.3f+.6f*pulse);
             }
-            float height=(46+557*assemble+62*split+11*bass-213*anticipate+1210*strike);
-            var card=FaceRect(focus,height);
-            float bank=-38*(1-assemble)+4*split-22*anticipate+24*strike;
-            if(insert<1)FlatPrint(sealIds[0],card,bank,frameAlpha*(1-insert),Sun,.94f);
             if(insert>0){
                 var rotation=footage.Rotation;
-                var rect=rotation.Fit(Central(focus,794,660),film);
+                var rect=rotation.Fit(Central(new Vector2(800,430),794,660),film);
                 SealFilmArea=rect;
                 Border(Inset(rect,-7),Alpha(Ink,insert),Alpha(Sun,insert),8,3);
                 rotation.Draw(rect,film,Alpha(Color.white,insert),4);
@@ -171,34 +180,40 @@ namespace MemeDuel
                 SealFilmFrames++;
             }
             SealName(t,fade);
+            return insert;
+        }
+        // Three rounds of the GIF in twelve beats, so he looks up on every fourth beat and on the last hit.
+        static float DanceFrame(float t)
+        {
+            if(t<DropAt)return 14; // With his back to the hall.
+            if(t>=LastTurn)return Mathf.Min(DanceFrames-1,Grin+Mathf.Floor((t-LastTurn)*9));
+            return Mathf.Floor(Mathf.Repeat(Grin+(t-DropAt)/Bar*DanceFrames*.25f,DanceFrames));
         }
         void DrawSeal(float t,float fade,Color theme)
         {
             if(!festival)return;
-            float bass=Mathf.Exp(-Mathf.Repeat(t-3.2f,.4f)*11.4f);
-            float punch=Throb(t,7.91f,8.023f,8.44f);
-            float split=Ease(2.60f,3.15f,t)*(1-Ease(6.44f,7.23f,t));
-            var at=new Vector2(800+337*split,448);
-            if(!reduced&&Shake>0&&t>=8){
-                float d=t-8;
-                float kick=Mathf.Exp(-d*11.8f)*Shake;
-                at.y+=77*kick*Cos(d*51);at.x+=42*kick*Sin(d*60);
-            }
+            if(t>=1.8f)MeetDancer();
+            float beat=(t-DropAt)/Bar,since=t-LastTurn;
+            float pulse=beat>=0&&since<0?Mathf.Exp(-Mathf.Repeat(beat,1)*4.2f):0;
+            float slam=since>=0?.16f+.34f*Mathf.Exp(-since*10):0,sway=.018f*Mathf.Sin(beat*Mathf.PI)*(beat>=0&&since<0?1:0);
+            if(!reduced&&since>=0)sway+=.03f*Shake*Mathf.Exp(-since*9)*Mathf.Sin(since*60);
+            float shown=screen<1?Ease(1.86f,2.12f,t)*(1-screen):0;
             festival.SetVector("_Trim",theme);
             festival.SetFloat("_Clock",t);
-            festival.SetVector("_Mark",new Vector4(at.x/1600,.5f,bass,punch));
+            festival.SetVector("_Dance",new Vector4(DanceFrame(t),dancer?shown:0,1+.03f*pulse+slam,sway));
             Composite(festival,fade);
-            if(t<2.421f)SealCards(t,fade,theme);
-            else if(t<8.18f)SealReveal(t,fade,bass,split,at);
-            if(t>7.94f)Stardust(origin,Mathf.Clamp01((t-7.94f)/1.32f),fade,661,false);
-            float finish=Ease(8.19f,8.52f,t)*fade;
+            if(!dancer&&shown>0)FlatPrint(sealIds[0],FaceRect(new Vector2(800+sway*900,400),560*(1+.03f*pulse+slam*.3f)),6*Mathf.Sin(beat*Mathf.PI)*(since<0?1:0),fade*shown,Sun,.5f+.5f*pulse);
+            if(t<DropAt)SealCards(t,fade,theme);
+            screen=t<DropAt?0:t<8.18f?SealReveal(t,fade):0;
+            if(since>0)Stardust(new Vector2(800,330),Mathf.Clamp01(since/1.4f),fade,760,false);
+            float finish=Ease(8.19f,8.46f,t)*fade;
             if(finish<.01f)return;
-            at=new Vector2(800,432-76*(1-finish));
-            Mid(Central(at-Vector2.up*119,884,55),"VŨ CÔNG NGƯỜI BRAZIL",29,Alpha(Sun,finish),Face.Smash);
+            var at=new Vector2(800,692+60*(1-finish));
+            Mid(Central(at-Vector2.up*98,884,55),"VŨ CÔNG NGƯỜI BRAZIL",30,Alpha(Sun,finish),Face.Smash);
             string verdict=goalView.winner==0?"BẠN THẮNG":"ĐỐI THỦ THẮNG";
             Mid(Central(at+Vector2.up*7,1238,164),verdict,109,Alpha(Ink,finish),Face.Smash,67);
             Mid(Central(at,1238,164),verdict,109,Alpha(Ivory,finish),Face.Smash,67);
-            Mid(Central(at+Vector2.up*116,973,61),Pieces==6?"ĐỦ 6 MẢNH PHONG ẤN":"ĐỦ 5 MẢNH PHONG ẤN",29,Alpha(theme,finish),Face.Bold);
+            Mid(Central(at+Vector2.up*100,973,61),"ĐỦ 5 MẢNH PHONG ẤN",29,Alpha(theme,finish),Face.Bold);
         }
     }
 }

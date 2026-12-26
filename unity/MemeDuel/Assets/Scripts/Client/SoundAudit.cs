@@ -12,13 +12,20 @@ namespace MemeDuel
     {
         static readonly (string cue,int variant,string file)[] approvedSounds={
             ("tap",0,"nut"),("skip",0,"nut"),("draw",0,"rut"),("move",0,"rut"),("flip",0,"up"),("shatter",0,"la-vo"),
-            ("summon",0,"goi"),("boss",0,"goi-boss"),("chain",0,"hieu-ung"),("trap",0,"hieu-ung"),
+            ("summon",0,"goi-thuong"),("tribute",0,"goi"),("special",0,"goi-dac-biet"),("reveal",0,"lat-len"),
+            ("boss",0,"goi-boss"),("invade",0,"goi-db-lon"),("fusion",0,"dung-hop"),("ritual",0,"nghi-le"),("synchro",0,"dong-bo"),("xyz",0,"xep-chong"),("link",0,"lien-ket"),
+            ("fusion-near",0,"dung-hop-ngan"),("ritual-near",0,"nghi-le-ngan"),("synchro-near",0,"dong-bo-ngan"),("xyz-near",0,"xep-chong-ngan"),("link-near",0,"lien-ket-ngan"),
+            ("chain",0,"hieu-ung"),("trap",0,"hieu-ung"),
             ("linkup",0,"chuoi-1"),("linkup",1,"chuoi-2"),("linkup",2,"chuoi-3"),("linkup",3,"chuoi-4"),("linkup",7,"chuoi-4"),
             ("succeed",0,"giai"),("negated",0,"vo-hieu"),("attack",0,"lao"),("slam",0,"trung"),
             ("directHit",0,"danh-thang"),("finishHit",0,"danh-thang"),("damage",0,"mat-diem"),("heal",0,"hoi-diem"),
             ("coin",0,"tung-xu"),("coinland",0,"xu-roi"),("turn",0,"den-luot"),("clock",0,"sap-het-gio"),("quake",0,"san-sup"),
-            ("win",0,"thang"),("lose",0,"thua"),("tie",0,"hoa"),
+            ("cadence",0,"nhac-vu-cong"),("win",0,"thang"),("lose",0,"thua"),("tie",0,"hoa"),
             ("horn",0,"m-coi"),("companion",0,"m-meo")};
+        // Every way to summon and what it must sound like, in the full scene and without it.
+        static readonly (string way,string big,string small)[] voices={
+            ("normal","boss","summon"),("tribute","boss","tribute"),("special","invade","special"),("flip","reveal","reveal"),
+            ("fusion","fusion","fusion-near"),("ritual","ritual","ritual-near"),("synchro","synchro","synchro-near"),("xyz","xyz","xyz-near"),("link","link","link-near")};
         static float[] PackedSound(string file)
         {
             var bytes=File.ReadAllBytes(Path.Combine(Application.streamingAssetsPath,"Sound",file+".wav"));
@@ -43,18 +50,24 @@ namespace MemeDuel
                 AudioSource voice=null;
                 for(int wait=0;wait<3;wait++)yield return Drawn;
                 audioBus.Cue(cue,variant);
-                voice=Array.Find(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.isPlaying&&s.clip&&s.clip.name.StartsWith(file+"-"));
+                voice=Array.Find(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.isPlaying&&s.clip&&s.clip.name.StartsWith(file+"-")&&char.IsDigit(s.clip.name[file.Length+1]));
                 Verify(voice!=null,cue+" plays "+file);
                 SameSound(voice.clip,voice.clip.name);
                 sampleCount++;
             }
             var takes=new List<string>();
-            for(int i=0;i<4;i++){
+            for(int i=0;i<6;i++){
                 audioBus.Cue("summon");
-                takes.Add(Array.Find(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.isPlaying&&s.clip.name.StartsWith("goi-")&&!s.clip.name.StartsWith("goi-boss")).clip.name);
+                takes.Add(Array.Find(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.isPlaying&&s.clip.name.StartsWith("goi-thuong-")).clip.name);
                 audioBus.Cue("turn");
             }
-            Verify(takes[0]!=takes[1]&&takes[0]==takes[2]&&takes[1]==takes[3],"takes alternate "+string.Join(",",takes));
+            Verify(new HashSet<string>(takes.GetRange(0,3)).Count==3&&takes[0]==takes[3]&&takes[1]==takes[4],"takes alternate "+string.Join(",",takes));
+            // No two ways may share a file, in the scene or out of it.
+            var owners=new Dictionary<string,string>();
+            foreach(var (way,big,small) in voices)foreach(string cue in new[]{big,small}){
+                Verify(DuelAudio.Arrival(way,cue==big)==cue,"voice of "+way+" "+cue);
+                if(cue!="boss"&&cue!="reveal")Verify(owners.TryAdd(Array.Find(approvedSounds,a=>a.cue==cue).file,cue),"shared voice "+cue);
+            }
             // The jokes share one voice and leave each other room.
             heard.Clear();
             audioBus.nextJoke=0;
@@ -102,6 +115,24 @@ namespace MemeDuel
                 Verify(heard.Contains("horn")==last&&heard.Contains("quake")==last&&heard.Contains("lose")==last,"only the last blow is a finish: "+all);
                 if(last)Verify(audioBus.Playing==Tune.Duel,"calm after the end");
             }
+            // Each way to summon, filmed on its own: one voice, the right one, and its blow falls when the card lands.
+            foreach(var (way,big,title) in callings){
+                heard.Clear();
+                OpenProbe(Arriving(way,big,title));
+                var own=Array.Find(voices,v=>v.way==way);
+                string want=big?own.big:own.small;
+                float lands=-1;string caption=null;
+                for(int k=0;k<1800&&(playingReplay||stage.Busy||k==0);k++){
+                    int before=heard.Count;
+                    yield return Drawn;
+                    for(int h=before;h<heard.Count;h++)if(heard[h]==want){lands=stage.LandsIn;caption=big?SummonTitle:null;}
+                }
+                var called=heard.FindAll(c=>Array.Exists(voices,v=>v.big==c||v.small==c));
+                Debug.Log("SOUND "+way+(big?" big":"")+" • "+string.Join(" ",heard)+" • lands in "+lands);
+                Verify(called.Count==1&&called[0]==want,"one voice for "+title+": "+string.Join(" ",called));
+                Verify(way=="flip"||lands>(big?.90f:.16f)&&lands<(big?.98f:.24f),want+" is late or early "+lands);
+                Verify((caption=="Triệu hồi đặc biệt")==(big&&way=="special"),"title of "+title+": "+caption);
+            }
             heard.Clear();
             for(int i=0;i<clipTitles.Length;i++){
                 int from=heard.Count;
@@ -109,7 +140,7 @@ namespace MemeDuel
                 for(int k=0;k<1800&&(playingReplay||stage.Busy||k==0);k++)yield return Drawn;
                 Debug.Log("SOUND clip "+reel.clips[i].key+" • "+string.Join(" ",heard.GetRange(from,heard.Count-from)));
             }
-            foreach(string cue in new[]{"boss","slam","shatter","linkup","succeed"})Verify(heard.Contains(cue),"never heard "+cue);
+            foreach(string cue in new[]{"slam","shatter","linkup","succeed"})Verify(heard.Contains(cue),"never heard "+cue);
             // One cue of each kind on a quiet table. An empty answer means the scene itself makes the sound later.
             stage.CancelScene();
             Board.resolution=Array.Empty<ResolvedLink>();

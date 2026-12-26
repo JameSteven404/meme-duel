@@ -61,11 +61,15 @@ namespace MemeDuel
                         }
                         break;
                     case "summoned":
-                        // The flip itself is already told.
+                        // The flip itself is already told. Only a player's own flip summon is named here, not a card opened by a blow.
+                        if(e.why=="flip"){
+                            int opened=cues.FindLastIndex(c=>c.kind=="flip"&&c.side==e.side&&c.slot==e.slot);
+                            if(opened>=0){var turned=cues[opened];turned.way="flip";cues[opened]=turned;}
+                        }
                         if(e.why!="flip"&&e.Where==Zone.Unit&&e.id>=0){
                             string entry=e.why=="fusion"?"merge":e.why=="ritual"?"ritual":e.why=="synchro"||e.why=="xyz"||e.why=="link"?"fuse":"";
                             var arrival=Made(entry=="merge"||entry=="fuse"?"extra":"summon","Triệu hồi • "+name,e.side,e.slot);
-                            arrival.entry=entry;arrival.paid=e.why is "normal" or "special"?Array.Empty<Offering>():openCost.ToArray();
+                            arrival.entry=entry;arrival.way=e.why;arrival.paid=e.why is "normal" or "special"?Array.Empty<Offering>():openCost.ToArray();
                             cues.Add(arrival);
                         }
                         openCost.Clear();

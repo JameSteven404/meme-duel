@@ -40,7 +40,7 @@ namespace MemeDuel
             Debug.Log("Audit • "+audit+" • "+scenario);
             if(scenario=="companions"||scenario=="ornaments"||scenario=="movie"||scenario=="chain"||scenario=="impact"||scenario=="festival"||scenario=="sounds"||scenario=="clip")Time.captureFramerate=30;
             else if(scenario=="click")Time.captureFramerate=24;
-            else if(scenario=="motion"||scenario=="clan"||scenario=="popcat")Time.captureFramerate=60;
+            else if(scenario=="motion"||scenario=="fight"||scenario=="clan"||scenario=="popcat")Time.captureFramerate=60;
             StartCoroutine(AuditGuard());
         }
         IEnumerator AuditGuard()
@@ -96,6 +96,7 @@ namespace MemeDuel
             if(scenario=="newrules"){yield return NewRulesTest();yield break;}
             if(scenario=="chain"){yield return ChainTest();yield break;}
             if(scenario=="movie"){yield return Movie();yield break;}
+            if(scenario=="fight"){yield return FightTest();yield break;}
             if(scenario=="impact"||scenario=="festival"){yield return ImpactTest();yield break;}
             if(scenario=="click"){yield return ClickTest();yield break;}
             if(scenario=="album"){yield return AlbumTest();yield break;}

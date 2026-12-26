@@ -30,6 +30,7 @@ namespace MemeDuel
         public float Elapsed {get;private set;}
         public float Duration {get;private set;}
         public bool Busy => Duration>0 && Elapsed<Duration;
+        internal float LandsIn=>(dramatic?Charge:touchAt)-Elapsed;
         public bool PlannedSpotlight=>Busy&&dramatic;
         public bool Spotlight => PlannedSpotlight&&!contact&&!FullOverlay;
         public int Channel {get;private set;}
@@ -75,6 +76,7 @@ namespace MemeDuel
             foreach(var q in sparks)q.enabled=false;
             ShownId=-1;ClipOnScreen=false;
             land.enabled=flash.enabled=false;
+            SweepShards();
         }
         public void CancelScene()
         {
@@ -194,8 +196,9 @@ namespace MemeDuel
                     case "trap":case "cancel": ScheduleSound("trap");break;
                     case "summon":case "extra":break; // Timed to the landing in Motion.
                     case "turn":ScheduleSound("turn");break;
-                    case "attack":ScheduleSound("attack");break;
+                    case "attack":if(reduced||c.target<0)ScheduleSound("attack");break; // Between two cards it is timed to the blow.
                     case "spell":ScheduleSound("chain");break;
+                    case "flip" when c.way=="flip":ScheduleSound(DuelAudio.Arrival(c.way,false));break;
                     case "set":case "setunit":case "flip":case "turncard":ScheduleSound("flip");break;
                     case "draw":ScheduleSound("draw");break;
                     case "roll":ScheduleSound("coinland");break;
@@ -238,8 +241,9 @@ namespace MemeDuel
             float before=Elapsed;
             Elapsed+=dt;
             if(!reduced&&before<touchAt){
-                float moment=Direct?touchAt*ArrivalAt:touchAt;
-                if((Direct||force>=.46f)&&before<moment&&Elapsed>moment+.026f)
+                bool strikes=Shot.kind=="attack";
+                float moment=strikes?touchAt*HitAt:touchAt;
+                if((strikes||force>=.46f)&&before<moment&&Elapsed>moment+.026f)
                     Elapsed=moment+.012f;
             }
             if(sealVictory){
@@ -256,10 +260,10 @@ namespace MemeDuel
             if(force>0 && Elapsed>=touchAt){Landing(Elapsed-touchAt);return;}
             if(dramatic){
                 if(heldPiles!=0&&Elapsed>=.45f)UpdateGraves();
-                if(!hit&&Elapsed>=Charge-DuelAudio.BossLead){hit=true;sound?.Cue("boss");}
+                if(!hit&&Elapsed>=Charge-DuelAudio.BossLead){hit=true;sound?.Cue(DuelAudio.Arrival(Shot.way,true));}
                 if(!shown&&Elapsed>=Charge+.5f){shown=true;if(Boss(Shot.id)&&metBosses.Add(Shot.id))sound?.Cue("boom");}
             }else{
-                if(!hit&&Shot.kind is "summon" or "extra"&&Elapsed>=touchAt-DuelAudio.SummonLead){hit=true;sound?.Cue("summon");}
+                if(!hit&&Shot.kind is "summon" or "extra"&&Elapsed>=touchAt-DuelAudio.SummonLead){hit=true;sound?.Cue(DuelAudio.Arrival(Shot.way,false));}
                 Normal(Mathf.Clamp01(Elapsed/touchAt));
             }
         }
