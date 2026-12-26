@@ -605,6 +605,24 @@ namespace MemeDuel
             eventsSeen=seen;
             BeginHistory(Board);
         }
+        void CheckRejectedDrop()
+        {
+            // The natural disconnect can fall on a response, a cost or a
+            // main-phase command. Exercise the other prompts on both seats too.
+            var before=(packet.view.ask,plan,toast,toastEnd,toastOnResult,arenaNotice);
+            try{
+                foreach(string kind in new[]{"act","respond","tribute","cost"}){
+                    packet.view.ask=new Asked{kind=kind};
+                    var dropped=new DropPlan{id=1,goal=new Goal(null,true)};
+                    plan=dropped;
+                    Verify(!MarkSent(false,RoomOrder.Play)&&!orderSent,"refused drop stays local");
+                    Verify(kind=="act"||kind=="respond"?plan==null:plan==dropped,
+                        "discard only an unconfirmed destination • "+kind);
+                }
+            }finally{
+                (packet.view.ask,plan,toast,toastEnd,toastOnResult,arenaNotice)=before;
+            }
+        }
         void CheckInterruptedOrders()
         {
             Verify(RejoinAdvice((RoomOrder.Play,1,3),1,3,false,false)==ChooseAgain,"reselect missing command");
@@ -823,6 +841,7 @@ namespace MemeDuel
                 "the room clock "+(match.clock==null?"is missing":ClockLeft(0)+" / "+ClockLeft(1)+" for "+roomTicking)+
                 " owner="+Board.active+" asked="+Board.actor+" rev="+Board.rev+" serial="+roomSerial);
             if(!external&&!Board.Over){
+                CheckRejectedDrop();
                 CheckFirstRoomHistory();
                 Pop(Overlay.Pause);yield return Drawn;
                 yield return Press("Xem bộ của bạn");
@@ -861,7 +880,9 @@ namespace MemeDuel
                         int previous=lanResumed;
                         bool missing=!host&&!external;
                         int before=Board.rev;
+                        bool startsDrop=missing&&(packet.view.ask.kind is "act" or "respond" or "trigger" or "order");
                         if(missing){
+                            if(startsDrop)plan=new DropPlan{id=packet.view.ask.id,goal=new Goal(null,true)};
                             // A cable pull in place of the submitted command models
                             // a transport that accepted the request but lost delivery.
                             Verify(MarkSent(lan.SimulateDrop(),RoomOrder.Play),"interrupt play");
@@ -883,6 +904,7 @@ namespace MemeDuel
                             Verify(Board.rev==before&&!orderSent&&interrupted.order==RoomOrder.None&&
                                 history[history.Count-1].label==ChooseAgain&&history[history.Count-1].side==LinkEvent&&
                                 toast==ChooseAgain,"unconfirmed move can be reselected but never replayed");
+                            if(startsDrop)Verify(plan==null,"lost drag cannot select a target after reconnect");
                             yield return Drawn;Snap("move-not-received");
                         }
                     }else{

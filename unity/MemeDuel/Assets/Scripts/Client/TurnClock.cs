@@ -125,7 +125,9 @@ namespace MemeDuel
             float turn=2*Mathf.PI*(1-left/FullClock);
             Line(c.x,c.y,c.x+7*Mathf.Sin(turn),c.y-7*Mathf.Cos(turn),tone,2);
             int whole=Mathf.CeilToInt(left);
-            Text(R(r.x+34,r.y,r.width-42,r.height),whole/60+":"+(whole%60).ToString("00"),22,tone,Face.Number,TextAnchor.MiddleRight,false,15,true);
+            // Only the host knows when the rival acknowledged the question.
+            string estimate=NetworkMatch&&seat==1&&roomTicking==1&&!Board.Over?"~":"";
+            Text(R(r.x+34,r.y,r.width-42,r.height),estimate+(whole/60)+":"+(whole%60).ToString("00"),22,tone,Face.Number,TextAnchor.MiddleRight,false,15,true);
         }
     }
 }

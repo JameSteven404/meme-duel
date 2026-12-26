@@ -216,7 +216,12 @@ namespace MemeDuel
             Box(R(0,0,1600,900),C(0x020617,DuelStage.EndShade));
             Color key=Board.winner==0?Mint:Board.winner==1?Rose:Sun;
             Border(R(386,145,828,587),Panel,key,21,2);
-            Mid(R(445,189,710,49),"LƯỢT "+Board.turn+"     /     "+Board.rev+" NƯỚC ĐI",17,Pale);
+            // Online revisions count only this seat's replies, including
+            // automatic passes. Both players know the round and turn.
+            string totals=NetworkMatch
+                ?DuelLanguage.Exact("VÁN")+" "+roomRound+"     /     "+DuelLanguage.Display("Lượt "+Board.turn).ToUpperInvariant()
+                :"LƯỢT "+Board.turn+"     /     "+Board.rev+" NƯỚC ĐI";
+            Mid(R(445,189,710,49),totals,17,Pale);
             Mid(R(422,242,758,126),Board.winner==0?"BẠN THẮNG!":Board.winner==1?"THUA RỒI":"HÒA",71,key,Face.Smash);
             bool prize=episode>=0&&Board.winner==0&&!needsSave;
             Mid(R(435,prize?358:373,730,prize?36:50),VictoryLabel(Board),23,Ivory,Face.Bold,15);
