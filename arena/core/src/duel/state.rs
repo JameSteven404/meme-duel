@@ -337,6 +337,8 @@ pub struct Fight {
     pub moved: bool,
     /// Quái đánh đã bị đổi thế, bị úp hoặc đổi chủ. Quay lại như cũ cũng không cứu được đòn (BAT-12).
     pub over: bool,
+    /// Đã thực sự tính sát thương, kể cả khi không ai mất LP (DMG-13).
+    pub calculated: bool,
 }
 /// Thay đổi do hiệu ứng đã giải. Số trong `give` đã tính xong.
 #[derive(Clone, PartialEq, Debug)]

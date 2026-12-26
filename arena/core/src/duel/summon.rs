@@ -372,8 +372,39 @@ impl State {
             self.used(&t.paid, u, Why::Tribute);
         } else if !t.negated {
             self.used(&t.paid, u, Why::Material);
+        } else if matches!(t.how, How::Synchro | How::Link) {
+            self.cancel_material(&t.paid);
         }
         self.actor = None;
+    }
+    // NEG-9, DB 23083. split() đã thu hiệu ứng trước cửa sổ vô hiệu. Giữ
+    // việc rời sân và xuống Mộ, chỉ rút điều kiện "làm nguyên liệu" của
+    // đúng lần chuyển đó. Nhật ký công khai vẫn mô tả động tác khi gọi.
+    fn cancel_material(&mut self, paid: &[Obj]) {
+        // Các trả lời nhanh sẽ đọc các sự kiện này ở cửa sổ kế.
+        for ev in &mut self.new {
+            let Fact::Moved { why, .. } = &mut ev.fact else {
+                continue;
+            };
+            if *why == Why::Material && ev.card.is_some_and(|o| paid.contains(&o)) {
+                *why = Why::Rule;
+            }
+        }
+        // Không xét lại điều kiện của các lá bằng trạng thái sau chuỗi.
+        let mut wait = std::mem::take(&mut self.pending);
+        wait.retain_mut(|p| {
+            let e = &self.row(p.src.uid).fx[p.effect as usize];
+            match &e.on {
+                Some(On::ToGrave(w) | On::Left(w) | On::Banished(w))
+                    if w.why.contains(&Via::Material) =>
+                {
+                    p.cause.retain(|o| !paid.contains(o));
+                    !p.cause.is_empty()
+                }
+                _ => true,
+            }
+        });
+        self.pending = wait;
     }
     fn used(&mut self, paid: &[Obj], boss: Uid, why: Why) {
         let boss = Some(self.obj(boss));

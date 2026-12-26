@@ -83,6 +83,7 @@ impl State {
             foes,
             moved: false,
             over: false,
+            calculated: false,
         });
         Ok(Some(to))
     }
@@ -140,6 +141,11 @@ impl State {
             _ => return vec![],
         };
         let Some(f) = &self.fight else { return vec![] };
+        // DMG-13, DB 9205. DmgEnd vẫn dọn bàn sau đòn bị ngắt.
+        // Chỉ báo các quái đã giao tranh nếu đòn đi qua tính sát thương.
+        if at == FightAt::End && !f.calculated {
+            return vec![];
+        }
         let one = |card: Obj, partner: Option<Obj>| {
             let was = Some(self.look(card.uid, true));
             Event {
@@ -188,13 +194,15 @@ impl State {
         }
     }
     fn calc(&mut self) -> Go {
-        let Some(f) = self.fight.clone() else {
+        let Some(f) = self.fight.as_mut() else {
             return Ok(());
         };
-        let (tp, a) = (self.c(f.from.uid).ctrl, f.from.uid);
+        f.calculated = true;
+        let (attacker, defender) = (f.from, f.to);
+        let (tp, a) = (self.c(attacker.uid).ctrl, attacker.uid);
         let atk = self.stats(a).atk;
         let mut lp = [0; 2];
-        if let Some(t) = f.to {
+        if let Some(t) = defender {
             let v = t.uid;
             let (guard, foe) = (self.c(v).guard, self.stats(v));
             let gap = atk - if guard { foe.def } else { foe.atk };
@@ -217,9 +225,9 @@ impl State {
             lp[1 - tp as usize] = -atk;
         }
         let from = if lp[tp as usize] < 0 {
-            f.to
+            defender
         } else {
-            Some(f.from)
+            Some(attacker)
         };
         self.lp(lp, Why::ByBattle, from)
     }
