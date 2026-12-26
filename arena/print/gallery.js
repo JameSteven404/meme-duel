@@ -111,7 +111,7 @@ function reason(a,b){
     return i<0?'':'Nhóm '+(a.labels[i]||a.original.tags[i]);
 }
 
-let page=0,current=0,list=all,anchor=null;
+let page=0,current=0,list=all,anchor=null,detailHash='';
 const size=42;
 function paint(){
     const items=list.slice(page*size,(page+1)*size);
@@ -193,14 +193,20 @@ function view(i){
         ${photoText}`;
     if(!dlg.open)dlg.showModal();
     dlg.scrollTop=0;
-    history.replaceState(null,'','#'+o.code);
+    detailHash='#'+o.code;
+    history.replaceState({preset:$('preset').value},'',detailHash);
 }
 function resetInputs(){
     for(const el of document.querySelectorAll('#filters input,#filters select'))el.value='';
     $('changes').checked=false;
     anchor=null;
 }
-function reset(){resetInputs();filter();}
+function rememberDeck(){
+    const id=$('preset').value;
+    const hash=id?'#deck='+id:'';
+    if(!dlg.open&&location.hash!==hash)history.replaceState(null,'',hash||location.href.split('#')[0]);
+}
+function reset(){resetInputs();filter();rememberDeck();}
 function openCode(code){
     const c=codes.get(compact(code));
     if(!c)return;
@@ -215,11 +221,14 @@ $('text').onclick=e=>{
     const c=list[current];dlg.close();resetInputs();
     if(b.id==='group')anchor=c;
     else if(b.dataset.deck)$('preset').value=b.dataset.deck;
-    filter();window.scrollTo({top:0});
+    filter();rememberDeck();window.scrollTo({top:0});
 };
 $('explain').onclick=e=>{if(e.target.id==='drop'){anchor=null;filter();}};
 $('close').onclick=()=>dlg.close();
-dlg.addEventListener('close',()=>history.replaceState(null,'',location.href.split('#')[0]));
+dlg.addEventListener('close',()=>{
+    // close fires later. Do not erase a deck or another card opened in the meantime.
+    if(location.hash===detailHash)rememberDeck();
+});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 $('prev').onclick=()=>view(current-1);
 $('next').onclick=()=>view(current+1);
@@ -228,7 +237,10 @@ $('forward').onclick=()=>movePage(1);
 $('clear').onclick=reset;
 $('filters').onreset=e=>{e.preventDefault();reset();};
 $('filters').onsubmit=e=>{e.preventDefault();if(list.length)view(0);};
-for(const el of document.querySelectorAll('input,select'))el.oninput=filter;
+for(const el of document.querySelectorAll('input,select'))el.oninput=()=>{
+    filter();
+    if(el.id==='preset')rememberDeck();
+};
 window.addEventListener('keydown',e=>{
     if(dlg.open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
         e.preventDefault();view(current+(e.key==='ArrowRight'?1:-1));
@@ -238,9 +250,17 @@ window.addEventListener('keydown',e=>{
 });
 function navigate(){
     const key=location.hash.slice(1);
-    if(key.startsWith('deck=')&&choices.some(d=>d.id===key.slice(5))){
-        resetInputs();$('preset').value=key.slice(5);filter();
-    }else if(key)openCode(key);
+    if(key&&!key.startsWith('deck=')&&codes.has(compact(key))){
+        openCode(key);
+        return;
+    }
+    // Never keep the old card visible above a different list of results.
+    if(dlg.open)dlg.close();
+    resetInputs();
+    if(key.startsWith('deck=')&&choices.some(d=>d.id===key.slice(5)))$('preset').value=key.slice(5);
+    filter();rememberDeck();
 }
 window.addEventListener('hashchange',navigate);
+// A direct card link stays short. A reload in the same tab remembers its deck.
+if(history.state?.preset)$('preset').value=history.state.preset;
 filter();navigate();
