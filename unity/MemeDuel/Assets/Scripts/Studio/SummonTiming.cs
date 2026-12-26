@@ -6,21 +6,27 @@ namespace MemeDuel
     {
         public readonly float Open,Read,Fall;
         public readonly int Voice;
+        readonly float dwell;
+        internal const float Rise=.34f,Offset=.027f;
+        internal static float Fold(bool stack)=>stack?.76f:.68f;
         public float Contact=>Open+Read+Fall;
         public float Descent=>Open+Read;
         public float Accent=>Open+Read*.32f;
         SummonTiming(int voice,int lead,int read,int fall)
         {
-            Voice=voice;Open=lead/30f;Read=read/30f;Fall=fall/30f;
+            Voice=voice;dwell=0;Open=lead/30f;Read=read/30f;Fall=fall/30f;
         }
         SummonTiming(int voice)
         {
-            Voice=voice;Open=1.25f;Read=1.798f;Fall=.542f;
+            Voice=voice;dwell=0;Open=1.25f;Read=1.798f;Fall=.542f;
         }
         SummonTiming(SummonTiming source,int count)
         {
             Voice=source.Voice;Read=source.Read;Fall=source.Fall;
-            Open=source.Open+System.Math.Min(4,count-2)*.1f;
+            // Reserve 12 frames for one partner, 15 for two, then 3 per
+            // additional partner up to 27. Keep the rise and fold at speed.
+            dwell=(12+3*System.Math.Min(5,count-1))/30f;
+            Open=source.Open+dwell;
         }
         public static SummonTiming For(int channel,bool special,bool clip,int materials=0)
         {
@@ -37,8 +43,7 @@ namespace MemeDuel
             };
             // The moving print has its own source clock, slit and frame closure.
             if(clip)return new SummonTiming(run.Voice);
-            // Allow three extra frames per added partner to read a busy row.
-            return materials>2?new SummonTiming(run,materials):run;
+            return materials>0?new SummonTiming(run,materials):run;
         }
 
         // Keep existing material and caption cues tied to the phases. The
@@ -46,7 +51,16 @@ namespace MemeDuel
         public float ArtTime(float elapsed)
         {
             if(Open<=0)return elapsed;
-            if(elapsed<Open)return elapsed*(1.25f/Open);
+            if(elapsed<Open){
+                if(dwell==0)return elapsed*(1.25f/Open);
+                // From .54 to .67 all eight lanes are legible: the last can
+                // arrive at .529 and the earliest fold starts at .68.
+                float scale=(Open-dwell)/1.25f;
+                float start=.54f*scale,span=.13f*scale+dwell;
+                if(elapsed<start)return elapsed/scale;
+                if(elapsed<start+span)return .54f+.13f*((elapsed-start)/span);
+                return (elapsed-dwell)/scale;
+            }
             if(elapsed<Descent)return 1.25f+(elapsed-Open)*(1.798f/Read);
             return 3.048f+(elapsed-Descent)*(.542f/Fall);
         }

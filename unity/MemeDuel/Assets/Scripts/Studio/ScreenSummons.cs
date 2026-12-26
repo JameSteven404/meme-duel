@@ -215,7 +215,7 @@ namespace MemeDuel
             var size=new Vector2(width,width*Prints.FaceH/Prints.FaceW);
             return new Pose(origin+new Vector2(x,y),size,direction*(5.2f+3*wing),false);
         }
-        static float MaterialIn(float t,int j)=>EaseOut((t-.027f*j)/.34f);
+        static float MaterialIn(float t,int j)=>EaseOut((t-SummonTiming.Offset*j)/SummonTiming.Rise);
         void PresentMaterials(float t,float alpha)
         {
             int count=Math.Min(gifts.Count,8);
@@ -229,7 +229,7 @@ namespace MemeDuel
                 float appear=MaterialIn(t,j);
                 // Overlays used to start sliding together before the last
                 // card could be read. Hold the complete row before stacking.
-                float fold=Ease((Channel==2?.76f:.68f)+.009f*j,1.15f+.009f*j,t);
+                float fold=Ease(SummonTiming.Fold(Channel==2)+.009f*j,1.15f+.009f*j,t);
                 var lane=MaterialLane(j,count,pitch);
                 float h=lane.size.y;
                 Vector2 p=lane.at;
