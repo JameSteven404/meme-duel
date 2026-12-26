@@ -102,17 +102,24 @@ namespace MemeDuel
             }
         }
 
-        // Read all seven values from the same snapshot as the selected deck.
-        // Saving only the changed fields would mix two windows' outfits.
+        // A preview and a committed choice check the same seven permissions.
+        // No record (or a recovering album) leaves the present outfit intact.
+        int[] DeckOutfit(Deck deck,Profile saved,AlbumLedger book=null)
+        {
+            if(DuelStage.AllDecor||string.IsNullOrEmpty(saved.deckLooks))return null;
+            var parts=ReadLooks(saved.deckLooks).For(LookKey(deck));
+            if(parts==null)return null;
+            book??=CardAlbum.Read();
+            return Journal.NeedsRecovery(AlbumBank.FileKey)?null:
+                Sets.Wearable(parts,book,saved.completed,DuelFamiliar.Count);
+        }
+
+        // Re-read from the snapshot being committed, never from the preview.
         bool WearDeckLook(Deck deck,Profile saved)
         {
-            if(string.IsNullOrEmpty(saved.deckLooks)||DuelStage.AllDecor)return false;
             try{
-                var parts=ReadLooks(saved.deckLooks).For(LookKey(deck));
-                if(parts==null)return false;
-                var book=CardAlbum.Read();
-                if(Journal.NeedsRecovery(AlbumBank.FileKey))return false;
-                var picked=Sets.Wearable(parts,book,saved.completed,DuelFamiliar.Count);
+                var picked=DeckOutfit(deck,saved);
+                if(picked==null)return false;
                 SetLook(saved,picked);
                 SetLook(profile,picked);
                 return true;
@@ -178,7 +185,6 @@ namespace MemeDuel
                     OpenThemes(style);return;
                 }
                 CompleteOutfit(QuoteOutfit(style,(int)ThemePart.Pet));
-                if(profile.familiar==style)CueMate(style,"win");
             }catch(Exception e){Debug.LogWarning(e.Message);Tell("Không đọc được bộ chủ đề. Giữ lựa chọn hiện tại.");}
         }
         void PrepareOutfit(int part)
@@ -236,7 +242,9 @@ namespace MemeDuel
                     ProfileSaved();
                 }
                 inheritedLook=false;worn=CurrentLook();savedMate=profile.familiar;
+                if(page==Place.Mascots){wardrobeLook=worn;wardrobeBook=themeLedger;}
                 Apply();
+                if(page==Place.Mascots)CueMate(profile.familiar,"win");
                 Tell(order.part==ThemeSets.All?"Đã dùng trọn bộ.":"Đã đổi một món.",local:true);
             }catch(Exception e){
                 Debug.LogWarning(e.Message);
