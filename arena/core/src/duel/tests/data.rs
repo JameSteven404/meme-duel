@@ -101,6 +101,10 @@ fn every_rule_refuses_its_bad_row() {
             "A: số nguyên liệu sai",
         ),
         (
+            row("A", r#""type":"xyz","level":4,"needs":[{"n":[2,2],"of":{}}]"#),
+            "A: nguyên liệu Xyz phải ghi `level`",
+        ),
+        (
             row(
                 "A",
                 r#""type":"link","level":2,"arrows":["top"],"needs":[{"n":[2,2],"of":{}}]"#,
@@ -474,6 +478,33 @@ fn unbuilt_rules_are_refused() {
             "bằng quái trên sân",
         ),
         (
+            spell(
+                "spell",
+                r#"{"kind":"activate","target":[{"of":{}}],"do":[{"give":{"to":"target","give":[{"attacks":2}],"until":"turn_end"}}]}"#,
+            ),
+            "đánh nhiều lần",
+        ),
+        (
+            monster(
+                r#"{"kind":"ignition","do":[{"attach":{"pick":{"of":{"side":"mine","at":["deck"]}}}}],"limit":{"copy":1}}"#,
+            ),
+            "từ bộ bài",
+        ),
+        (
+            spell(
+                "spell",
+                r#"{"kind":"activate","do":[{"damage":500},"also",{"damage":{"n":500,"who":"mine"}}]}"#,
+            ),
+            "cùng lúc",
+        ),
+        (
+            spell(
+                "spell",
+                r#"{"kind":"activate","do":[{"draw":2},"and",{"gain":100}]}"#,
+            ),
+            "nối bằng `and`",
+        ),
+        (
             spell("spell", r#"{"kind":"activate","do":[{"gain":123}]}"#)
                 .replace(r#""type""#, r#""own_way":{},"type""#),
             "chỉ dành cho quái Main Deck",
@@ -541,7 +572,7 @@ fn t001_deck_sizes() {
     let extra = (0..16).map(|i| {
         row(
             &format!("X{i}"),
-            r#""type":"xyz","level":4,"needs":[{"n":[2,2],"of":{}}]"#,
+            r#""type":"xyz","level":4,"needs":[{"n":[2,2],"of":{"level":[4,4]}}]"#,
         )
     });
     let rows = read(&rows.chain(extra).collect::<Vec<_>>().join("\n")).unwrap();

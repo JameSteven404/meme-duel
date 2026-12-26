@@ -192,6 +192,10 @@ pub enum Why {
     Material,
     ByBattle,
     ByEffect,
+    /// Bị phá theo luật, không bởi ai: trang bị mất chủ, quái mượn không còn chỗ về (ST-11, CTRL-2).
+    /// Với giao diện vẫn là một lần bị phá như trên.
+    #[serde(rename = "by_effect")]
+    ByRule,
 }
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Fact {
