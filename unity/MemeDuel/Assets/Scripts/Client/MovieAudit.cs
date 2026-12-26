@@ -212,14 +212,22 @@ namespace MemeDuel
 
         IEnumerator AcademyMovie()
         {
-            // Play the first two lessons through the same highlighted controls
+            // Play two beginner lessons and jump to the reply sequence
             // as a new learner. Unlike the fast audit, let every scene finish.
             filmingMatch=true;
             Mark("Sảnh · Hướng dẫn chơi");
             yield return Frames(48);
             yield return Press("HƯỚNG DẪN CHƠI");
-            for(int lesson=0;lesson<2;lesson++){
-                Verify(studying&&page==Place.Arena&&studyPick==lesson,"first lessons in order");
+            foreach(int lesson in new[]{0,1,12}){
+                if(lesson==12){
+                    Mark("Lộ trình · Chọn bài nâng cao");
+                    yield return Demonstrate("Nâng cao");
+                    yield return Frames(35);
+                    yield return Demonstrate("Bài 13");
+                    yield return Frames(84);
+                    yield return Demonstrate("VÀO BÀI HỌC");
+                }
+                Verify(studying&&page==Place.Arena&&studyPick==lesson,"open selected lesson");
                 var item=CurrentStudy;
                 int shown=-1;
                 while(page==Place.Arena){
@@ -231,6 +239,14 @@ namespace MemeDuel
                         shown=step;
                         Mark("Bài "+(lesson+1)+" · "+DuelLanguage.Display(Exercise.goal));
                         yield return Frames(122);
+                        if(item.key=="chain"&&shown==1){
+                            Mark("Xem luồng rep · Ba lá chờ giải quyết");
+                            yield return Demonstrate("Xem chuỗi");
+                            yield return Frames(118);
+                            Verify(overlay==Overlay.Chain&&Board.chain.Length==3,"show three pending links");
+                            yield return Demonstrate("Về bàn đấu");
+                            yield return Frames(55);
+                        }
                     }else yield return Frames(32);
                     Verify(isHint&&canPlay&&Board.rev==rev&&packet.hint>=0,"learner still has control");
                     if(FreeTurn)yield return Press(PickLabel(packet.hint));

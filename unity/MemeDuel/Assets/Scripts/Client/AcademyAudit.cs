@@ -51,21 +51,42 @@ namespace MemeDuel
             Verify(Board.rev==0&&HasToast,"another move is refused in words");Snap("refused");
             yield return StudyReady();
             Verify(isHint&&picked==packet.hint,"the hint comes back");
-            int answers=0,steps=0;bool left=false;
+            int answers=0,steps=0,revisited=0,chainSteps=0;bool left=false,readChain=false;
             for(int i=0;i<book.lessons.Length;i++){
                 var l=book.lessons[i];
                 Verify(CurrentStudy==l&&studying&&studyStep==0,"open "+l.key);
                 Verify(Board.sides[1].hand.Length==0||System.Array.TrueForAll(Board.sides[1].hand,x=>x==-1),"the rival's hand stays hidden");
-                int shown=-1;
+                int shown=-1,furthest=-1;
                 while(page==Place.Arena){
                     yield return StudyReady();
                     if(page!=Place.Arena)break;
                     bool first=studyStep!=shown;
                     if(first){
                         Verify(studyStep==shown+1,"every step is played: "+l.key+" "+studyStep);
-                        shown=studyStep;steps++;
+                        shown=studyStep;
+                        bool again=shown<=furthest;
+                        if(again)revisited++;
+                        else{furthest=shown;steps++;}
                         yield return new WaitForSecondsRealtime(.3f);yield return Drawn;
-                        Snap((i+1)+"-"+(shown+1));
+                        Snap((i+1)+"-"+(shown+1)+(again?"-again":""));
+                        if(Board.chain.Length>0){
+                            var list=controls.Find(c=>c.label=="Xem chuỗi").rect;
+                            var largest=ChainStack(StackLinks);
+                            Verify(list==ChainStack(Board.chain.Length)&&!list.Overlaps(StudyArea)&&
+                                !largest.Overlaps(StudyArea)&&!largest.Overlaps(ToastArea)&&
+                                !largest.Overlaps(ClockArea(1)),l.key+": replies leave the instructions and controls clear");
+                            chainSteps++;
+                            if(l.key=="chain"&&shown==1){
+                                int before=Board.rev;
+                                yield return Press("Xem chuỗi");
+                                yield return new WaitForSecondsRealtime(.3f);yield return Drawn;
+                                Verify(overlay==Overlay.Chain&&Board.chain.Length==3,"read all three pending links");
+                                Snap("chain-details");
+                                yield return Press("Về bàn đấu");yield return StudyReady();
+                                Verify(Board.rev==before&&studyStep==shown&&isHint,"reading a chain preserves the lesson");
+                                readChain=true;
+                            }
+                        }
                     }
                     if(!left&&i==4&&shown==2){
                         left=true;
@@ -95,7 +116,7 @@ namespace MemeDuel
                     Verify(page!=Place.Arena||Board.rev>rev,"the press plays the move: "+l.key+" "+shown);
                     answers++;
                 }
-                Verify(shown==l.turns.Length-1,"the last step is played: "+l.key);
+                Verify(shown==l.turns.Length-1&&furthest==shown,"the last step is played: "+l.key);
                 Verify(page==Place.Academy&&StudyDone(l)&&studySummary&&!showResult,"summary of "+l.key);
                 if(i is 0 or 13 or 14){yield return Drawn;Snap("recap-"+(i+1));}
                 yield return Press(i+1<book.lessons.Length?"BÀI TIẾP THEO":"ĐẤU TỰ DO");
@@ -107,7 +128,10 @@ namespace MemeDuel
             yield return Press("Nâng cao");yield return Press("Bài 13");Snap("chain");
             Verify(ReadProfile().lessonsDone.Length==15,"all lessons are recorded");
             Verify(Ongoing("table")==oldFree&&Ongoing("chapter")==oldStory,"saved matches stay");
-            Debug.Log("Academy • "+steps+" steps • "+answers+" answers • 15/15 lessons");
+            Verify(left&&revisited>0,"resume and replay are covered separately");
+            Verify(readChain&&chainSteps>=2,"both chain steps are playable");
+            Debug.Log("Lesson reply lists • "+chainSteps+" steps • details opened and closed");
+            Debug.Log("Academy • "+steps+" steps • "+revisited+" revisited • "+answers+" answers • 15/15 lessons");
         }
     }
 }

@@ -137,6 +137,35 @@ namespace MemeDuel
         }
         // Right of every pile, between the last event and the tools. It stands where a duel has its reply switch.
         static readonly Rect StudyArea=R(1344,488,248,296);
+        StudyTask measuredStep;
+        int measuredLanguage;
+        float measuredScale;
+        (Rect goal,int size,Rect why) studyText;
+
+        // A full name can spill onto a third line by a single syllable. Try
+        // two slightly smaller sizes before giving that line to the title.
+        static (Rect goal,int size,Rect why) StudyText(StudyTask task)
+        {
+            var r=StudyArea;
+            var title=R(r.x+12,r.y+48,r.width-24,84);
+            var content=new GUIContent(DuelLanguage.Display(task.goal));
+            const TextAnchor anchor=TextAnchor.UpperLeft;
+            var style=FitText(title,content,21,Face.Bold,anchor,true,15);
+            float height=style.CalcHeight(content,title.width);
+            if(height>60&&style.fontSize==21){
+                int script=DuelLanguage.Script(content.text);
+                for(int size=20;size>=19;size--){
+                    var compact=TextStyle(size,Face.Bold,anchor,true,script);
+                    float shorter=compact.CalcHeight(content,title.width);
+                    if(height-shorter<15)continue;
+                    style=compact;height=shorter;break;
+                }
+            }
+            title.height=Mathf.Min(title.height,Mathf.Ceil(height)+2);
+            float next=title.yMax+4;
+            return (title,style.fontSize,R(title.x,next,title.width,r.yMax-52-next));
+        }
+
         void StudyPanel()
         {
             var tone=StudyColor;var r=StudyArea;var task=Exercise;
@@ -145,8 +174,14 @@ namespace MemeDuel
             Pane(r);
             Text(R(x,r.y+8,w,24),"BÀI "+(studyPick+1).ToString("00")+"  /  BƯỚC "+(studyStep+1)+" TRÊN "+steps,15,tone,Face.Bold,TextAnchor.MiddleLeft,false,12);
             for(int i=0;i<steps;i++)Box(R(x+span*i,r.y+36,span-4,6),i<studyStep?Mint:i==studyStep?Sun:Card,3);
-            Text(R(x,r.y+50,w,84),task.goal,21,Ivory,Face.Bold,TextAnchor.UpperLeft,true,15);
-            Para(R(x,r.y+138,w,104),task.why,17,Pale,Face.Plain,14);
+            if(Event.current.type==EventType.Repaint){
+                if(task!=measuredStep||measuredLanguage!=DuelLanguage.Current||measuredScale!=G.Scale){
+                    studyText=StudyText(task);
+                    measuredStep=task;measuredLanguage=DuelLanguage.Current;measuredScale=G.Scale;
+                }
+                Text(studyText.goal,task.goal,studyText.size,Ivory,Face.Bold,TextAnchor.UpperLeft,true,15);
+                Para(studyText.why,task.why,17,Pale,Face.Plain,14);
+            }
             if(Button(R(x,r.yMax-48,100,40),"Bước trước",null,studyStep>0,14)){StartStudy(studyStep-1,true);return;}
             if(Button(R(x+108,r.yMax-48,w-108,40),"Tập lại bước",null,true,14))StartStudy(studyStep,true);
         }

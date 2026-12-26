@@ -19,11 +19,19 @@ namespace MemeDuel
             chainPage=(Board.chain.Length-1)/LinksPerPage;Pop(Overlay.Chain);
         }
         const int StackLinks=5;
-        static Rect ChainStack(int count)=>R(1384,744-34-54*Mathf.Min(count,StackLinks),208,34+54*Mathf.Min(count,StackLinks));
+        // A learner needs both the next move and the pending replies. Keep
+        // the list above the notice, below the rival clock. The sheet has all links.
+        int VisibleLinks=>studying?4:StackLinks;
+        Rect ChainStack(int count)
+        {
+            float height=34+54*Mathf.Min(count,VisibleLinks);
+            float bottom=studying?ToastArea.yMin-8:744;
+            return R(1384,bottom-height,208,height);
+        }
         // The open chain stands beside the table, link 1 on top, while someone thinks about a reply.
         void ChainCounter()
         {
-            int n=Board.chain.Length,first=Mathf.Max(0,n-StackLinks);
+            int n=Board.chain.Length,first=Mathf.Max(0,n-VisibleLinks);
             var area=ChainStack(n);
             Pane(area);
             Text(R(area.x+10,area.y+1,area.width-20,32),DuelLanguage.Exact("Xem chuỗi")+(first>0?"  +"+first:""),16,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,11,true);

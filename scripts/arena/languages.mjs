@@ -71,11 +71,23 @@ for(const [key,row] of Object.entries(cards.phrases)){
 const lessons=read(join(data,'academy.json')).lessons;
 assert.equal(lessons.length,15);
 let steps=0;
+// A translation can change word order and group thousands differently. Keep
+// damage, attack and remaining life totals identical to the playable lesson.
+const amounts=text=>(text.match(/\d+(?:[.,\u00a0\u202f]\d{3})?/g)??[])
+  .map(word=>Number(word.replace(/\D/g,''))).filter(n=>n>=100).sort((a,b)=>a-b);
 const told=(text,where)=>assert(text&&entries.has(text),where+' has no translation: '+text);
 for(const l of lessons){
   assert(l.key,'lesson key');
   for(const key of ['title','intro','summary'])told(l[key],l.key+' / '+key);
-  for(const t of l.turns){steps++;assert(t.picks.length,l.key+' / step');told(t.goal,l.key+' / goal');told(t.why,l.key+' / why');}
+  for(const [step,t] of l.turns.entries()){
+    steps++;
+    assert(t.picks.length,l.key+' / step');
+    told(t.goal,l.key+' / goal');
+    told(t.why,l.key+' / why');
+    const expected=amounts(t.why);
+    for(const [i,text] of entries.get(t.why).entries())
+      assert.deepEqual(amounts(text),expected,l.key+' / step '+(step+1)+' / '+locales[i]+' / points');
+  }
 }
 // The four East Asian fonts hold only the characters the game used when they were built.
 function glyphs(name){

@@ -63,6 +63,30 @@ namespace MemeDuel
             }
         }
 
+        // Called from a repaint, where the same skin and fonts as StudyPanel are active.
+        int CheckStudyText(SortedSet<string> overflows)
+        {
+            int count=0;
+            void Check(string key,string source,Rect area,int size,Face face,int minimum)
+            {
+                var label=new GUIContent(DuelLanguage.Display(source));
+                var style=FitText(area,label,size,face,TextAnchor.UpperLeft,true,minimum);
+                float height=style.CalcHeight(label,area.width);
+                if(height>area.height+1.5f)
+                    overflows.Add(DuelLanguage.Code+"\t"+key+"\t"+label.text+"\t"+height+" / "+area.height);
+            }
+            foreach(var lesson in book.lessons)
+                for(int i=0;i<lesson.turns.Length;i++){
+                    var task=lesson.turns[i];
+                    var boxes=StudyText(task);
+                    string key=lesson.key+" / "+(i+1);
+                    Check(key+" / goal",task.goal,boxes.goal,boxes.size,Face.Bold,15);
+                    Check(key+" / why",task.why,boxes.why,17,Face.Plain,14);
+                    count++;
+                }
+            return count;
+        }
+
         IEnumerator LanguageTest()
         {
             Verify(page==Place.Home,"language landing");
@@ -75,11 +99,16 @@ namespace MemeDuel
             var results=new SortedSet<string>(StringComparer.Ordinal);
             var seenText=new SortedSet<string>(StringComparer.Ordinal);
             var measurement=new GUIContent();
-            string context="";
+            string context="",measured=null;
+            int studyLayouts=0;
             var asks=Array.ConvertAll(new[]{"tribute","material","target","respond"},kind=>(kind,tape:Search("a question "+kind,(_,p)=>!p.state.Over&&p.state.actor==0&&
                 (kind=="respond"?Reply(p)&&p.state.chain.Length>0:p.view.ask.kind==kind))));
             var marked=Search("a monster under an effect",(_,p)=>!p.state.Over&&p.state.actor==0&&Turn(p)&&Array.Exists(p.state.sides[0].units,u=>u.id>=0&&!u.hidden&&u.marks.Length>0));
             G.Drawn=(source,rendered,area,style)=>{
+                if(context=="academy"&&studying&&source==Exercise.goal&&measured!=DuelLanguage.Code){
+                    studyLayouts+=CheckStudyText(results);
+                    measured=DuelLanguage.Code;
+                }
                 if(area.yMax<=0||area.yMin>=900||area.xMax<=0||area.xMin>=1600||string.IsNullOrWhiteSpace(source))return;
                 string row=DuelLanguage.Code+"\t"+context+"\t"+source.Replace("\n"," ")+"\t"+rendered.Replace("\n"," ");
                 if(source.Length>1)seenText.Add(row);
@@ -128,6 +157,7 @@ namespace MemeDuel
                     Verify(book.lessons.Length==15&&studying,"academy "+code);
                     yield return StudyReady();
                     Snap("lesson-"+code,true);
+                    Verify(measured==code,"all study prompts measured in "+code);
                     LeaveStudy(false);yield return Drawn;
                     Verify(page==Place.Academy,"lesson list "+code);
                     Snap("academy-"+code,true);
@@ -207,6 +237,7 @@ namespace MemeDuel
                     ClosePopup();Home();
                     yield return Drawn;
                 }
+                Debug.Log("Lesson layouts • "+studyLayouts+" steps across "+DuelLanguage.Codes.Length+" languages");
                 Verify(results.Count==0,"text overflow in "+results.Count+" labels, see overflow.tsv");
             }finally{
                 G.Drawn=null;
