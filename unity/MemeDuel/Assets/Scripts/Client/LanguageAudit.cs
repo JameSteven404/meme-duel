@@ -11,6 +11,9 @@ namespace MemeDuel
     {
         void VerifyMessageLanguage(string code,SortedSet<string> log)
         {
+            if(DuelLanguage.Current>=2&&DuelLanguage.Current<=5)
+                Verify(DuelLanguage.Script("Bit？")==DuelLanguage.Current&&DuelLanguage.Script("Bit?")==0,
+                    "standalone full-width punctuation "+code);
             if(!DuelLanguage.Native){
                 foreach(string text in new[]{"BẠN THẮNG!","THUA RỒI","HÒA","Xoay 360°","Dừng xoay","Dùng trọn bộ","Theo bộ","Bệ của bạn","Bộ sân",
                     "Đang dùng trọn bộ","Thử bệ","Dùng riêng linh thú","Trang trí","Góc trên sân","Góc mặc định","Ban đầu"})
@@ -132,6 +135,18 @@ namespace MemeDuel
                     if(!DuelLanguage.Native)Verify(DuelLanguage.LabelCount>450&&DuelLanguage.Display("Ngôn ngữ")!="Ngôn ngữ","loaded "+code);
                     VerifyMessageLanguage(code,messages);
                     Snap("home-"+code,true);
+                    if(!DuelStage.AllDecor){
+                        context="themes";
+                        yield return Press("Bộ chủ đề");
+                        Verify(page==Place.Themes&&pendingOutfit==null,"enter themes "+code);
+                        yield return Press(Sets.sets[StoneArt.Meme].title);
+                        yield return Frames(2);Snap("themes-"+code,true);
+                        yield return Press(Sets.sets[3].title);
+                        yield return Press("Linh thú");
+                        yield return Frames(2);Snap("theme-chapter-"+code,true);
+                        Back();yield return Drawn;
+                        Verify(page==Place.Home&&pendingOutfit==null,"leave themes "+code);
+                    }
                     context="options";
                     yield return Press("Cài đặt");
                     Snap("options-"+code,true);

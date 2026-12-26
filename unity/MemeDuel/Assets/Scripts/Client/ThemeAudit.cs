@@ -80,6 +80,10 @@ namespace MemeDuel
             yield return Observe("lobby",75);
             if(!recording){
                 var chosen=CurrentLook();
+                yield return Press("Bộ chủ đề");
+                Verify(page==Place.Themes&&themePick==chosen[0]&&worn.SequenceEqual(chosen),"reopen the chosen outfit");
+                Back();yield return Drawn;
+                Verify(page==Place.Home,"exit reopened outfit");
                 SetLook(profile,new int[7]);WearDeckLook(dressingFor,profile);Apply();
                 Verify(chosen.SequenceEqual(CurrentLook()),"reload deck-specific outfit");
                 profile.gate=0;Verify(CurrentLook()[5]==profile.ring,"old paired grave profile");
@@ -165,6 +169,27 @@ namespace MemeDuel
                     stored.For(LookKey(second)).SequenceEqual(new[]{0,1,0,0,1,0,0}),
                     "a single change starts from the selected deck");
 
+                // A different deck in the lobby must change both the visible
+                // preview and outgoing IDs without a write to the offline save.
+                int keepDeck=roomDeck;
+                string offline=JsonUtility.ToJson(profile),disk=File.ReadAllText(path);
+                int revision=bank.Read().revision;
+                roomDeck=db.PlayIndex(first.id);PreviewRoomOutfit();
+                Verify(roomOutfit.Same(new LanDecor(1,0,0,0))&&roomSleeve==0&&roomGate==1,
+                    "lobby uses the first deck even with the second outfit worn");
+                roomDeck=db.PlayIndex(second.id);PreviewRoomOutfit();
+                Verify(roomOutfit.Same(new LanDecor(0,0,0,1))&&roomSleeve==1&&roomGate==1,
+                    "the second deck keeps its own grave, sleeve and banished zone");
+                roomDeck=db.decks.Length+2;PreviewRoomOutfit();
+                Verify(roomOutfit.Same(new LanDecor(profile.skin,profile.familiar,profile.stand,profile.ring))&&
+                    roomSleeve==profile.sleeve&&roomGate==profile.gate,"no room preset keeps the active outfit");
+                Verify(offline==JsonUtility.ToJson(profile)&&disk==File.ReadAllText(path)&&bank.Read().revision==revision,
+                    "LAN preview never writes a profile or spends");
+                roomDeck=keepDeck;
+                BeginWardrobe();
+                Verify(PetHint(2)==ChapterLock(1)&&PetHint(DuelFamiliar.Count-1)=="Chỉ xem thử"&&
+                    PetHint(1).Contains(Sets.sets[1].price[(int)ThemePart.Pet].ToString()),"chapter, preview and price hints");
+
                 profile=new Profile{neon=true,skin=2,familiar=DuelFamiliar.Count-1};
                 committed=Copy(profile);
                 Journal.Store("player",profile);
@@ -174,6 +199,27 @@ namespace MemeDuel
                     "printed choice and legacy pet keep separate IDs");
                 CompleteOutfit(QuoteOutfit(0,(int)ThemePart.Pet));
                 Verify(ReadProfile().familiar==0&&ReadProfile().print==2,"return to the default cat");
+
+                // Window A reads a fallback. B repairs the file and changes the
+                // music. A must merge an effects edit without reverting B.
+                Journal.Store("player",profile);
+                File.WriteAllText(path,"{bad");
+                profile=ReadProfile();committed=Copy(profile);
+                Verify(Journal.NeedsRecovery("player"),"window A sees a backup");
+                other=Copy(profile);other.music=.53f;other.deckLooks=JsonUtility.ToJson(map);
+                File.WriteAllText(path,JsonUtility.ToJson(other));
+                profile.effects=.22f;
+                Verify(SaveProfile()&&!Journal.NeedsRecovery("player")&&Mathf.Approximately(ReadProfile().music,.53f)&&
+                    Mathf.Approximately(ReadProfile().effects,.22f)&&ReadProfile().deckLooks==other.deckLooks,
+                    "window B repaired the primary and keeps its changes");
+                string albumPath=Journal.PathOf(AlbumBank.FileKey);
+                var healed=File.ReadAllText(albumPath);
+                File.WriteAllText(albumPath,"{bad");
+                bank.Read();
+                Verify(Journal.NeedsRecovery(AlbumBank.FileKey),"ledger fallback visible");
+                File.WriteAllText(albumPath,healed);
+                bank.Read();
+                Verify(!Journal.NeedsRecovery(AlbumBank.FileKey),"repaired ledger accepts later outfit changes");
 
                 // The last receipt is absent from a recovered ledger. Don't
                 // overwrite the saved outfit or charge for the same item again.
@@ -187,6 +233,15 @@ namespace MemeDuel
                 CompleteOutfit(QuoteOutfit(1,(int)ThemePart.Sleeve));
                 Verify(profile.sleeve==0&&SaveProfile()&&ReadProfile().sleeve==1&&bank.Read().balance==backup.balance,
                     "temporary fallback never erases the saved choice or spends again");
+                // The fifth field used to be restored separately by the table
+                // selector. A volume change must not commit the temporary skin.
+                profile=new Profile{skin=StoneArt.Meme};
+                committed=Copy(profile);
+                Journal.Store("player",profile);
+                RestoreTableReview();RestoreThemeRights();
+                profile.effects=.32f;
+                Verify(profile.skin==0&&SaveProfile()&&ReadProfile().skin==StoneArt.Meme&&
+                    Mathf.Approximately(ReadProfile().effects,.32f),"recovery keeps the purchased field on disk");
             }finally{
                 Journal.Root=root;
                 profile=original;committed=last;profileDirty=dirty;dressingFor=target;

@@ -24,6 +24,8 @@ Hồ sơ cũ giữ số của sân in trong lựa chọn sân in. Sân đá và 
 
 Bọc bài giống nhau trên mọi lá úp ở cửa sổ hiện tại để tránh lộ mã, loại lá hoặc lớp in. Ảnh sảnh dùng tranh đóng gói tĩnh. Giao diện chỉ hiện những kiểu đã cho phép. Chế độ kiểm nội bộ `-allDecor` vẫn đi qua phòng thử cũ. Giao thức LAN truyền sân, linh thú, bệ và mã viền mộ, người xem phía đối diện dùng mã viền đó cho cả hai ô. Viền khu loại riêng, bọc và ảnh sảnh là lựa chọn cục bộ.
 
+Ở sảnh **Đấu với bạn**, đổi bộ bài cũng đổi tên sân và tên linh thú. Nếu chưa từng phối riêng cho bộ đó, bạn mang cách phối đang dùng vào phòng. Việc xem trước không thay trang bị ngoài phòng và không tốn Cá khô. Hai bên giữ trang bị lúc kết nối trong suốt phòng, kể cả khi nối lại hoặc đổi bộ để tái đấu. Muốn thay trang bị thì rời phòng rồi tạo hoặc vào lại.
+
 ## Kiểm tra
 
 - `./scripts/arena/check-collection.ps1` kiểm bảng mở khóa, giới hạn giá, hai giao dịch đồng thời, hủy qua xác nhận cũ, số dư, đổi từng món và tách hồ sơ hai bộ bài.

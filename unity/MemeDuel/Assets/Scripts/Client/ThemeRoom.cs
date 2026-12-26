@@ -110,8 +110,8 @@ namespace MemeDuel
                 Rect t=R(48+i*step,140,step-10,56);
                 var tone=ThemeInk(i);bool on=themePick==i;
                 Border(t,on?Color.Lerp(Card,tone,.19f):Hot(t)?Lit:Card,on?tone:Thin,6,2);
-                Diamond(t.x+22,t.center.y,11,tone);
-                Text(R(t.x+37,t.y+1,t.width-49,54),list[i].title,18,on?tone:Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
+                Diamond(t.x+18,t.center.y,9,tone);
+                Text(R(t.x+31,t.y+1,t.width-39,54),list[i].title,18,on?tone:Ivory,Face.Bold,TextAnchor.MiddleLeft,true,13);
                 if(Hit(t,list[i].title)){themePick=i;chooseWhole=true;Block=blocked;return;}
             }
             // Full-bleed static art and a tangible sample of the bundle.

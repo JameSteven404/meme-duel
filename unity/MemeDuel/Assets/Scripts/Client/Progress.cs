@@ -82,6 +82,7 @@ namespace MemeDuel
 
         void RecoverProgress()
         {
+            RecoverPendingWins();
             // A crash after committing the chapter but before committing the profile
             // is recoverable from the legal winning tape. Never replay a reward twice.
             try{
@@ -114,9 +115,12 @@ namespace MemeDuel
 
         Profile ProfileForDisk(bool strict=false,bool choosingDeck=false)
         {
-            if(!strict&&(committed==null||Journal.NeedsRecovery("player")))return profile;
+            if(!strict&&committed==null)return profile;
+            // Re-check the primary under the lock before falling back to this
+            // window. Another writer may have repaired it and saved new choices.
             Profile disk;
-            try{disk=Journal.Read<Profile>("player");}catch(Exception) when(!strict){return profile;}
+            try{disk=Journal.Read<Profile>("player",refresh:true);}catch(Exception) when(!strict){return profile;}
+            if(!strict&&Journal.NeedsRecovery("player"))return profile;
             // A purchase needs a detached draft so failure cannot equip an item.
             if(disk==null||committed==null)return strict?Copy(profile):profile;
             return MergeProfile(committed,Copy(profile),Copy(disk),choosingDeck);
@@ -256,9 +260,9 @@ namespace MemeDuel
                 SaveFailed(e);return false;
             }
             if(Board.Over){
-                // These are conveniences, independent of progress and the primary save.
+                // A failed album write must not invalidate the saved game or block quit.
                 savedAtEnd=true;
-                CreditLocalWin(ActiveFile,match,Board);
+                winReceiptPending=!CreditLocalWin(ActiveFile,match,Board);
                 try{Journal.Store("last",match);}
                 catch(Exception){Tell("Đã lưu kết quả. Chưa cập nhật được nút xem ván gần nhất.");}
                 if(!recordedAtEnd){
@@ -270,10 +274,26 @@ namespace MemeDuel
             return true;
         }
 
+        bool winReceiptPending;
+        const string PendingWinMessage="Đã lưu ván. Chưa ghi được phần thưởng, sẽ thử lại khi đọc kết quả.";
+        bool FreeWinPending=>winReceiptPending&&savedAtEnd&&episode<0&&!isReview&&!NetworkMatch&&match!=null;
+
+        // A rematch skips the lobby's ReadMatch and immediately replaces table.
+        // Retry just the receipt, using the win already committed by SaveGame.
+        bool RetryFreeWin()
+        {
+            if(!FreeWinPending)return true;
+            if(!CreditLocalWin("table",match,Board))return false;
+            winReceiptPending=false;
+            if(toast==PendingWinMessage)toastEnd=0;
+            return true;
+        }
+
         // A tape may legally contain a card retired after its deal. Keep it
         // resumable, but check both lists as new decks before a fresh deal.
         bool RematchAllowed()
         {
+            if(!RetryFreeWin())return false;
             try{
                 foreach(var deck in match.tape.decks)Engine.Validate(deck);
                 return true;

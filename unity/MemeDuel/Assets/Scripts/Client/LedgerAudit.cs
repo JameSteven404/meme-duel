@@ -82,7 +82,6 @@ namespace MemeDuel
                 earned.stock.Sum(s=>s.bound)==gift.Length&&earned.stock.All(s=>s.Free==0),"protected set, one victory receipt");
             string pages=CheckAlbumPages(wallet,earned,gift);
             Verify(SaveGame(),"second save");
-            creditedHere.Clear();
             var saved=ReadMatch("chapter",out var end);
             Verify(saved!=null&&end.winner==0&&wallet.Read().revision==earned.revision,"resuming the winning tape pays once");
             var fixedRoll=new AlbumBank(rules,new LowestRoll());

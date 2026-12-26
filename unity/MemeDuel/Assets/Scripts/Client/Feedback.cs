@@ -37,7 +37,7 @@ namespace MemeDuel
         void FinishFeedback()
         {
             bool menu=overlay!=Overlay.None||page==Place.Home||page==Place.Setup||
-                page==Place.Chapters||page==Place.Academy||page==Place.Archive||page==Place.Rooms;
+                page==Place.Chapters||page==Place.Academy||page==Place.Archive||page==Place.Rooms||page==Place.Themes;
             bool fresh=!primed||previousPage!=page||previousOverlay!=overlay;
             if(fresh||!menu||pointed.width==0||G.Consumed||(!G.Probe.HasValue&&
                 (!Application.isFocused||Input.GetMouseButton(0)||Input.GetMouseButton(1))))listen=false;

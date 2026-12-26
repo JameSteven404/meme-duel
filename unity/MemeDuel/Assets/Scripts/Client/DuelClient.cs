@@ -175,8 +175,7 @@ namespace MemeDuel
             ApplyAudioSettings();
             StoneArt.SetBoardOption(profile.defaultDesk);
             stage.SetCatOption(profile.catForm);
-            prints.sleeve=StoneArt.Shown(profile.sleeve);
-            stage.personalGate=profile.gate>0?StoneArt.Shown(profile.gate-1):-1;
+            ApplyLocalPieces();
             bool inMatch=page==Place.Arena&&match!=null;
             companions[0]=inMatch?DuelFamiliar.Safe(match.mine):profile.familiar;
             companions[1]=inMatch?DuelFamiliar.Safe(match.rival):RivalPet(profile.familiar);
@@ -219,14 +218,19 @@ namespace MemeDuel
             GUIReset();
             bool onField=next==Place.Arena||next==Place.Field;
             mateHeld=mateDragged=spinPet=false;
-            if(next==Place.Mascots)stage.studioIndex=profile.familiar;
+            if(next==Place.Mascots)BeginWardrobe();
             if(next==Place.Lines)stage.studioIndex=0;
             if(onField||next==Place.Mascots)UseField(!Printed);
             stage.SetMode(onField,next==Place.Mascots||next==Place.Lines);
             audioBus.EndProps();
             audioBus.SetBattle(next==Place.Arena);
         }
-        void Home(){FinishMoveSave();StopRoom();SaveProfile();stage.CancelScene();episode=-1;match=null;isReview=false;Change(Place.Home);}
+        void Home()
+        {
+            FinishMoveSave();StopRoom();SaveProfile();stage.CancelScene();
+            episode=-1;match=null;isReview=false;Change(Place.Home);
+            RecoverPendingWins();
+        }
         bool arenaNotice,toastOnResult;
         bool HasToast=>toastEnd>Time.unscaledTime&&!string.IsNullOrEmpty(toast);
         // The room header carries the version both players must be able to compare.

@@ -147,7 +147,7 @@ namespace MemeDuel
             Rules=rules??throw new ArgumentNullException(nameof(rules));
             random=source??throw new ArgumentNullException(nameof(source));
         }
-        static AlbumLedger Load()=>Journal.Read<AlbumLedger>(FileKey,book=>book.Valid())??new AlbumLedger();
+        static AlbumLedger Load()=>Journal.Read<AlbumLedger>(FileKey,book=>book.Valid(),refresh:true)??new AlbumLedger();
         public AlbumLedger Read()
         {
             using(Journal.Lock(FileKey))return Load();

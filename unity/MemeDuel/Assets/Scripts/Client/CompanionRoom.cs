@@ -94,6 +94,28 @@ namespace MemeDuel
             else Chevron(new Vector2(r.xMax-27,r.center.y),1,ink,10);
             return !chosen&&Hit(target,label);
         }
+        AlbumLedger wardrobeBook;
+        void BeginWardrobe()
+        {
+            stage.studioIndex=profile.familiar;
+            wardrobeBook=null;
+            if(AllDecor)return;
+            // The hint is advisory. ChooseThemePet checks the latest receipts
+            // under the player lock again before any purchase or change.
+            try{wardrobeBook=CardAlbum.Read();}
+            catch(System.Exception e){Debug.LogWarning(e.Message);}
+        }
+        string PetHint(int style)
+        {
+            const int pet=(int)ThemePart.Pet;
+            if(AllDecor)return "Dùng riêng linh thú";
+            if(style>=Sets.sets.Length)return "Chỉ xem thử";
+            var item=Sets.sets[style];
+            if(Sets.Has(style,pet,wardrobeBook,profile.completed))return "Dùng riêng linh thú";
+            if(item.chapter[pet]!=0)return ChapterLock(item.chapter[pet]);
+            if(wardrobeBook==null)return "Bộ chủ đề";
+            return DuelLanguage.Display("Bộ chủ đề")+"   ·   "+item.price[pet]+" "+DuelLanguage.Display("Cá khô");
+        }
         void Wardrobe()
         {
             Header("LINH THÚ",true);
@@ -165,8 +187,11 @@ namespace MemeDuel
                 }
             }else CatSamples();
             bool chosen=which==profile.familiar;
-            string sole=chosen?DuelLanguage.Display(OwnField)+"   ·   "+DuelLanguage.Display(StandName(StoneArt.Shown(profile.stand))):"Dùng riêng linh thú";
-            if(MateAction(R(1048,712,504,56),chosen?"ĐANG ĐỒNG HÀNH":"CHỌN "+Names[which].ToUpperInvariant(),sole,Mint,chosen))
+            bool preview=!AllDecor&&!chosen&&which>=Sets.sets.Length;
+            string sole=chosen?DuelLanguage.Display(OwnField)+"   ·   "+DuelLanguage.Display(StandName(StoneArt.Shown(profile.stand))):
+                preview?Names[which]:PetHint(which);
+            string action=chosen?"ĐANG ĐỒNG HÀNH":preview?"Chỉ xem thử":"CHỌN "+Names[which].ToUpperInvariant();
+            if(MateAction(R(1048,712,504,56),action,sole,preview?Pale:Mint,chosen||preview))
                 Equip(which,false);
             if(Button(R(1264,792,288,56),"Đấu tự do",null,true,18,true)){GoSetup(wardrobeFromSetup?curatedMatch:OpenVerified);return;}
             if(!AllDecor){

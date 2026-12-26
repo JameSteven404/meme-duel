@@ -129,9 +129,9 @@ namespace MemeDuel
             worn=Sets.Wearable(basis??CurrentLook(),themeLedger,themeProgress,DuelFamiliar.Count);
             return map;
         }
-        void RefreshOutfit()
+        DeckLooks RefreshOutfit()
         {
-            using(Journal.Lock("player"))LoadOutfit(ProfileForDisk(strict:true));
+            using(Journal.Lock("player"))return LoadOutfit(ProfileForDisk(strict:true));
         }
         ThemeOrder QuoteOutfit(int style,int part)
         {
@@ -149,9 +149,11 @@ namespace MemeDuel
                 previousRoom=page;
                 savedMate=stage.studioIndex;
                 dressingFor=LookDeck(previousRoom==Place.Setup||previousRoom==Place.Mascots&&wardrobeFromSetup);
-                RefreshOutfit();
+                bool hasOutfit=RefreshOutfit().For(LookKey(dressingFor))!=null;
                 int linked=Array.FindIndex(set.sets,s=>s.deck==dressingFor.id);
-                themePick=focus>=0?focus:linked>=0?linked:worn[0];
+                // A suggestion is only a starting point. Several themes can
+                // share a deck, and the player can mix pieces across them.
+                themePick=focus>=0?focus:hasOutfit||linked<0?worn[0]:linked;
                 themePiece=focus>=0?(int)ThemePart.Pet:0;
                 chooseWhole=focus<0;
                 pendingOutfit=null;

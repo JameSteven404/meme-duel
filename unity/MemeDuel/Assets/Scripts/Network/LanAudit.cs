@@ -629,8 +629,8 @@ namespace MemeDuel
             profile.home=db.Preset(host?"meo":"ai-hoi");profile.away=db.Preset("meo");
             // The stand and graveyard differ from the skin, including a real choice of zero.
             // The external host is arena/lan/examples/lan_peer.rs.
-            var home=external?new LanDecor(1,2,4,0):new LanDecor(3,6,0,4);
-            var away=external?new LanDecor(1,3,0,3):new LanDecor(2,7,1,0);
+            var home=external?new LanDecor(1,2,4,0):new LanDecor(3,DuelStage.AllDecor?6:2,0,4);
+            var away=external?new LanDecor(1,3,0,3):new LanDecor(2,DuelStage.AllDecor?7:3,1,0);
             var own=host?home:away;
             var other=host?away:home;
             bool ExpectedStyles()=>Stone&&!stage.Cutting&&roomNear.Same(own)&&roomFar.Same(other)&&
@@ -639,6 +639,9 @@ namespace MemeDuel
                 stage.RingStyle(0)==StoneArt.Shown(own.ring)&&stage.RingStyle(1)==StoneArt.Shown(other.ring)&&
                 companions[0]==own.familiar&&companions[1]==other.familiar;
             profile.neon=false;profile.skin=profile.familiar=profile.stand=profile.ring=0;
+            // Public clients can equip the chapter 1 and 3 companions. The
+            // full decor QA keeps covering legacy IDs 6 and 7 on the same wire.
+            if(!DuelStage.AllDecor)profile.completed|=1|4;
             profile.shortEffects=true;profile.reduced=true;
             // A real local game and its replay must survive hosting and joining.
             seedForTest=3419;StartGame(-1,true);EndDeal();Answer(Engine.Hint());FinishMoveSave();Home();
@@ -676,6 +679,7 @@ namespace MemeDuel
                 yield return Press(FullArtLabel);
                 Verify(db.PlayDeck(roomDeck).id==(host?"verified-phong-an":"verified-dau-do"),"restored curated choice");
             }
+            Verify(roomOutfit.Same(own),"lobby preview matches the four pieces sent");
             int openedWith=roomDeck;
             string sentInvite=null;
             if(internet){

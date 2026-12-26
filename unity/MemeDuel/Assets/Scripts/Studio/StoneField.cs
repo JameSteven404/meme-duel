@@ -179,10 +179,14 @@ namespace MemeDuel
                 print=Photograph("Badge "+seat,w,h,seat==0?C(0x0e4a5e):C(0x5c1330),lens=>{
                     pet.SetLookElevation(8);
                     var head=pet.HeadBounds();
-                    lens.orthographic=true;lens.orthographicSize=head.extents.y*1.26f;
+                    // The resting cat is wider and closer to the ground.
+                    // Include both ears inside the hexagon without shrinking the seated cats.
+                    bool resting=DuelFamiliar.CatOption==2;
+                    lens.orthographic=true;lens.orthographicSize=head.extents.y*(resting?1.48f:1.26f);
                     lens.transform.rotation=Quaternion.Euler(8,seat==0?-12:12,0);
                     // Nothing behind the companion gets into the picture.
-                    lens.transform.position=head.center-lens.transform.forward*3;
+                    var center=head.center+(resting?Vector3.up*(.16f*head.extents.y):Vector3.zero);
+                    lens.transform.position=center-lens.transform.forward*3;
                     lens.nearClipPlane=.1f;lens.farClipPlane=3+head.extents.magnitude*1.1f;
                 });
             }finally{pet.SetLookElevation(Tilt);}

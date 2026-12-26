@@ -12,13 +12,7 @@ namespace MemeDuel
         // preferences with no shop value, replay data, or new LAN identifiers.
         void RestoreTableReview()
         {
-            // An older development build used this slot for an unreleased
-            // tile sample. A legacy save must not grant the colourful field.
-            if(!DuelStage.AllDecor&&!profile.neon&&profile.skin==StoneArt.Meme){
-                try{
-                    if(!Sets.Has(StoneArt.Meme,(int)ThemePart.Field,CardAlbum.Read(),profile.completed))profile.skin=0;
-                }catch(Exception e){Debug.LogWarning(e.Message);profile.skin=0;}
-            }
+            // RestoreThemeRights checks all seven pieces together, even on a backup.
             StoneArt.SetBoardOption(profile.defaultDesk);
             DuelFamiliar.SetCatOption(profile.catForm);
         }

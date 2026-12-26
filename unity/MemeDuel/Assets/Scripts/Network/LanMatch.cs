@@ -68,7 +68,7 @@ namespace MemeDuel
             }
             try {
                 string deck=db.PlayDeck(roomDeck).id;
-                var decor=new LanDecor(profile.skin,profile.familiar,profile.stand,profile.ring);
+                var decor=roomOutfit;
                 lan=host?LanTransport.Listen(address,port,deck,decor)
                         :LanTransport.Connect(invite,deck,decor);
             }
@@ -88,6 +88,7 @@ namespace MemeDuel
             roomInvite=roomIP=roomCode=null;
             if(!keepInvite)inviteField="";
             roomPing=-1;roomPort=0;roomRound=0;roomDeckLabels=roomDigest=roomCheck=null;
+            ApplyLocalPieces();
             roomResult=roomReceipt=default;
             recovering=myReady=theirReady=retryVote=false;interrupted=default;
             ClearRoomOrder();roomProblem=null;

@@ -15,11 +15,15 @@ namespace MemeDuel
         const int Limit=4*1024*1024;
         static readonly UTF8Encoding Utf8=new UTF8Encoding(false,true);
         static readonly HashSet<string> preserve=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        // A file which failed to decode may be healed in a second window.
+        // Explicit Protect marks invalid *content* and outlives parsing the JSON.
+        static readonly HashSet<string> fallback=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         static readonly HashSet<string> warned=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public static string Root { get; set; }=Application.persistentDataPath;
         public static string PathOf(string file)=>Path.Combine(Root,file+".json");
         public static bool Has(string file)=>File.Exists(PathOf(file))||File.Exists(PathOf(file)+".bak");
-        public static bool NeedsRecovery(string file)=>preserve.Contains(PathOf(file));
+        static bool Keep(string path)=>preserve.Contains(path)||fallback.Contains(path);
+        public static bool NeedsRecovery(string file)=>Keep(PathOf(file));
         public static void Protect(string file)=>preserve.Add(PathOf(file));
         public static string Warning {get;private set;}
         public static void DismissWarning()=>Warning=null;
@@ -47,13 +51,19 @@ namespace MemeDuel
             return result;
         }
 
-        public static T Read<T>(string file,Func<T,bool> accept=null) where T:class
+        public static T Read<T>(string file,Func<T,bool> accept=null,bool refresh=false) where T:class
         {
             var path=PathOf(file);
             if(!Has(file))return null;
-            try{return Parse(path,accept);}
+            try{
+                var primary=Parse(path,accept);
+                // Only a validated re-read under the writer lock may lift this
+                // flag. A read-only peek at a replay must not clear it.
+                if(refresh)fallback.Remove(path);
+                return primary;
+            }
             catch(Exception error){
-                preserve.Add(path);
+                fallback.Add(path);
                 if(!File.Exists(path+".bak"))throw;
                 try{
                     var backup=Parse(path+".bak",accept);
@@ -77,7 +87,7 @@ namespace MemeDuel
         public static Task StoreMove(string file,MatchFile data)
         {
             var path=PathOf(file);
-            if(preserve.Contains(path))throw new InvalidOperationException("Cần giữ lại bản lỗi trước khi lưu ván.");
+            if(Keep(path))throw new InvalidOperationException("Cần giữ lại bản lỗi trước khi lưu ván.");
             var bytes=Snapshot(data);
             return Task.Run(()=>Write(path,bytes,path+".bak"));
         }
@@ -86,11 +96,11 @@ namespace MemeDuel
         {
             var bytes=Snapshot(data);
             var path=PathOf(file);
-            bool keep=preserve.Contains(path);
+            bool keep=Keep(path);
             string backup=path+(keep?".old-"+DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fffffff")+".json":".bak");
             Write(path,bytes,backup);
             if(keep){
-                preserve.Remove(path);
+                preserve.Remove(path);fallback.Remove(path);
                 Warning="Đã lưu "+file+" và giữ bản cũ trong thư mục dữ liệu của game.";
             }
         }

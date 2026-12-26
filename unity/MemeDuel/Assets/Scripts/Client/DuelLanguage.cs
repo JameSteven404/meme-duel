@@ -280,9 +280,13 @@ namespace MemeDuel
         public static int Script(string text)
         {
             if(string.IsNullOrEmpty(text))return 0;
+            int punctuation=0;
             for(int i=0;i<text.Length;i++){
                 char c=text[i];
                 if(c<'\u3000')continue;
+                // Some lines contain only a Latin name and a full-width
+                // question mark. An explicit script later in the line wins.
+                if(c>='\uff01'&&c<='\uff60'&&Current>=2&&Current<=5)punctuation=Current;
                 if(c>='\uac00'&&c<='\ud7af')return 3;
                 if(c>='\u3040'&&c<='\u30ff')return 2;
                 if(c>='\u3400'&&c<='\u9fff'){
@@ -292,7 +296,7 @@ namespace MemeDuel
                     return Current>=2&&Current<=5?Current:4;
                 }
             }
-            return 0;
+            return punctuation;
         }
     }
 }

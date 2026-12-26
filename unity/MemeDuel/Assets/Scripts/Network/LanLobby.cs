@@ -53,6 +53,7 @@ namespace MemeDuel
         void PickRoomDeck(int index)
         {
             roomDeck=index;
+            PreviewRoomOutfit();
             bool full=db.IsCurated(index);
             roomFull=full;
             if(full)roomFullId=db.PlayDeck(index).id;
@@ -62,6 +63,7 @@ namespace MemeDuel
         {
             if(RoomLocked)return;
             roomDeck=LastRoomDeck(roomFull??profile.preferVerified);
+            PreviewRoomOutfit();
             networkPage=db.IsCurated(roomDeck)?0:roomDeck/6;
             HideInvite();inviteField="";
             roomInstallError=LanTransport.CheckInstallation();
@@ -170,7 +172,7 @@ namespace MemeDuel
             else Text(R(248,168,448,32),"BỘ CỦA BẠN     /     "+plan.theme.ToUpperInvariant(),15,Mint,Face.Bold);
             Text(R(248,200,448,56),shown.name,32,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,18);
             Para(R(248,264,448,80),plan.plan,17,Ivory,Face.Plain,14);
-            Text(R(248,344,448,32),DuelFamiliar.Names[profile.familiar]+"     /     "+DuelLanguage.Display(OwnField),16,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);
+            Text(R(248,344,448,32),DuelFamiliar.Names[roomOutfit.familiar]+"     /     "+DuelLanguage.Display(StoneArt.Name(StoneArt.Shown(roomOutfit.skin))),16,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);
             ReviewCount(shown,R(248,384,248,40),false);
             if(!locked&&Button(R(504,384,192,40),"Xem từng lá",null,true,15))OpenRoster(shown);
             Box(R(80,440,616,2),Thin);

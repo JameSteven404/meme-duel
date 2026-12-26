@@ -268,7 +268,7 @@ namespace MemeDuel
             yield return Observe("lesson-next",51);
             LeaveStudy(false);yield return Drawn;
             yield return Demonstrate("Về sảnh");
-            if(recording)Mark("Hai người chọn hai nửa sân");
+            if(recording)Mark(DuelStage.AllDecor?"Hai người chọn hai nửa sân":"Linh thú · Thử dáng mèo");
             yield return Demonstrate("Linh thú");
             yield return Observe("wardrobe",24);
             if(DuelStage.AllDecor){
@@ -287,6 +287,13 @@ namespace MemeDuel
                 yield return Observe("field-00",35);
                 yield return Demonstrate("Quay lại");
                 Verify(page==Place.Mascots&&profile.skin==0,"back to the wardrobe");
+            }else{
+                yield return Demonstrate("M2");
+                Verify(profile.catForm==1&&ReadProfile().catForm==1,"alternate cat shape");
+                yield return Observe("wardrobe-scarf",50);
+                yield return Demonstrate("M1");
+                Verify(profile.catForm==0&&ReadProfile().catForm==0,"return to the first cat");
+                yield return Observe("wardrobe-seat",35);
             }
             Home();yield return Drawn;
             if(recording)Mark("Thả vào ô rồi chọn cách ra bài");

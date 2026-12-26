@@ -8,7 +8,6 @@ namespace MemeDuel
     internal sealed partial class DuelClient
     {
         AlbumBank bank;
-        readonly HashSet<string> creditedHere=new HashSet<string>();
         AlbumBank CardAlbum=>bank??(bank=new AlbumBank(ReadAlbumRules(),new System.Random()));
 
         AlbumRules ReadAlbumRules()
@@ -37,14 +36,13 @@ namespace MemeDuel
 
         // Called only after a successful local save or a slot validated by
         // CompatibleSlot + Engine.Review. A replay file is not a reward source.
-        void CreditLocalWin(string file,MatchFile game,Board state)
+        bool CreditLocalWin(string file,MatchFile game,Board state)
         {
             if(state==null||!state.Over||state.winner!=0||game?.tape==null||game.tape.Length!=state.rev||
-               !string.IsNullOrEmpty(game.practice)||(file!="chapter"&&file!="table"))return;
+               !string.IsNullOrEmpty(game.practice)||(file!="chapter"&&file!="table"))return true;
             bool chapter=game.episode>=0;
-            if(chapter!=(file=="chapter"))return;
-            string key=chapter?"chapter/"+game.episode:"duel/"+game.tape.seed.ToString("x16");
-            if(creditedHere.Contains(key))return;
+            if(chapter!=(file=="chapter"))return true;
+            string key=WinKey(game);
             try{
                 var book=CardAlbum;
                 var prize=Array.Find(book.Rules.Policy.prizes,p=>p.episode==game.episode);
@@ -53,12 +51,17 @@ namespace MemeDuel
                     var deck=db.PlayDeck(db.PlayIndex(prize.deck));
                     gift=deck.main.Concat(deck.extra);
                 }
+                // A different window may have restored a backup that predates
+                // this win. Only the receipts read under the lock are current.
                 book.Win(key,gift);
-                creditedHere.Add(key);
+                ClearPendingWin(key);
+                return true;
             }catch(Exception e){
                 // Never turn an album error into a broken primary match save.
                 Debug.LogWarning("Sổ sưu tầm · "+e.Message);
-                Tell("Đã lưu ván. Chưa ghi được phần thưởng, sẽ thử lại khi đọc kết quả.",6);
+                KeepPendingWin(key,game);
+                Tell(PendingWinMessage,6);
+                return false;
             }
         }
     }
