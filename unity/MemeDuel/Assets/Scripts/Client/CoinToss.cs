@@ -64,9 +64,15 @@ namespace MemeDuel
         }
         void TakeOrder(int first)
         {
-            if(toss.Online&&toss.chooser==0&&!toss.sent){toss.sent=lan!=null&&lan.Order(toss.round,first==0);return;}
+            if(!toss.Online){ShowOrder(first);return;}
+            if(toss.chooser==0&&!toss.sent)toss.sent=lan!=null&&lan.Order(toss.round,first==0);
+        }
+        void ShowOrder(int first)
+        {
             toss.first=first;toss.settled=0;
-            audioBus.Cue("tap");
+            // The button already confirmed our own choice. Announce the rival's choice
+            // or the host's automatic decision when our question timed out.
+            if(toss.chooser!=0||toss.Online&&!toss.sent)audioBus.Cue("tap");
         }
         // The host's word on the coin: open the choice of sides, or throw it.
         void ApplyToss(LanTransport.Event e)
@@ -86,7 +92,7 @@ namespace MemeDuel
             if(page!=Place.Toss||toss==null||toss.side<0)return false;
             if(!CoinLanded)return true;
             if(next.kind=="toss")return false;
-            if(toss.first<0)TakeOrder(next.first==roomSeat?0:1);
+            if(toss.first<0)ShowOrder(next.first==roomSeat?0:1);
             return toss.settled<OrderShown;
         }
         void SkipCoin()

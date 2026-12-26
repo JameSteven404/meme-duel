@@ -65,6 +65,7 @@ namespace MemeDuel
         {
             var sources=audioBus.GetComponentsInChildren<AudioSource>();
             AudioSource Live(string name)=>Array.Find(sources,s=>s.isPlaying&&s.clip&&s.clip.name.StartsWith(name));
+            var heard=audioBus.Heard;
             audioBus.SetBattle(true);audioBus.SetVolume(0,.5f);
             try{
                 audioBus.Cue("attack");audioBus.Cue("summon");
@@ -87,9 +88,20 @@ namespace MemeDuel
                 audioBus.Cue("coin");audioBus.Cue("coinland");
                 Verify(Live("tung-xu-")==null&&Live("xu-roi-")!=null,"early landing ends the throw");
                 audioBus.SetPlayback(false,1,0);
+                int buttons=0;
+                audioBus.Heard=cue=>{if(cue=="tap"||cue=="skip")buttons++;};
+                audioBus.SetVolume(0,0);audioBus.Cue("tap");audioBus.Cue("skip");
+                Verify(buttons==0,"muted button and skip");
+                audioBus.SetVolume(0,.5f);audioBus.Cue("summon");
+                audioBus.Cue("tap");audioBus.Cue("skip");
+                Verify(buttons==1&&Live("nut-")!=null&&Live("goi-thuong-")==null,"one button sound and full skip cleanup");
+                audioBus.SetVolume(0,0);audioBus.SetVolume(0,.5f);audioBus.Cue("skip");
+                Verify(buttons==2&&Live("nut-")!=null,"keyboard skip after unmuting");
+                audioBus.Heard=heard;
                 CheckSoundCapture();
                 CheckMuteEdges();
             }finally{
+                audioBus.Heard=heard;
                 audioBus.SetPlayback(false,1,0);
                 audioBus.ResetReplaySound();audioBus.StopPreview();ApplyAudioSettings();
             }

@@ -238,7 +238,15 @@ namespace MemeDuel
                 if (now < nextHover) return;
                 nextHover = now + .095f;
             }
-            if (kind == "tap")
+            // A pointer skip already sounded in the button. Keyboard skips
+            // reach this point directly. Always clear the skipped scene first.
+            if (kind == "skip")
+            {
+                StopVoice(links);
+                StopVoice(arrival);
+                duckRemaining = 0f;
+            }
+            if (kind == "tap" || kind == "skip")
             {
                 if (now < nextTap) return;
                 nextTap = now + .035f;
@@ -269,7 +277,7 @@ namespace MemeDuel
             switch (kind)
             {
                 case "hover": s=hover;break;
-                case "tap": s=button;break;
+                case "tap": case "skip": s=button;break;
                 case "clock": s=clock;break;
                 case "coin": case "coinland": s=coin;break;
                 case "cadence": s=cadence;break;
@@ -309,12 +317,6 @@ namespace MemeDuel
                     StopVoice(arrival);
                     s = accent;
                     accentDuck = (pcm == null ? clip.length : pcm.Length / (2f * Rate)) * .82f;
-                    break;
-                case "skip":
-                    StopVoice(links);
-                    StopVoice(arrival);
-                    duckRemaining = 0f;
-                    s = button;
                     break;
                 default:
                     s = effects[next];
