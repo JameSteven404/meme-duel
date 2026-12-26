@@ -30,11 +30,17 @@ namespace MemeDuel
 
         // Two game windows share this folder. The system releases the handle
         // even after a crash, so an old lock file never blocks a later save.
-        public static FileStream Lock(string file)
+        public static FileStream Lock(string file)=>Lock(Root,file);
+        public static Task<FileStream> LockAsync(string file)
         {
-            Directory.CreateDirectory(Root);
+            var root=Root;
+            return Task.Run(()=>Lock(root,file));
+        }
+        static FileStream Lock(string root,string file)
+        {
+            Directory.CreateDirectory(root);
             for(int tries=0;;tries++){
-                try{return new FileStream(Path.Combine(Root,file+".lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);}
+                try{return new FileStream(Path.Combine(root,file+".lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);}
                 catch(IOException) when(tries<50){Thread.Sleep(20);}
             }
         }
@@ -84,7 +90,7 @@ namespace MemeDuel
         // Serialize the exact revision on Unity's thread. The worker owns
         // only a path and a fresh byte array. File replacement and Flush(true)
         // are identical to the foreground path. Recovery uses Store instead.
-        public static Task StoreMove(string file,MatchFile data)
+        public static Task StoreMove(string file,object data)
         {
             var path=PathOf(file);
             if(Keep(path))throw new InvalidOperationException("Cần giữ lại bản lỗi trước khi lưu ván.");

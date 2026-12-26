@@ -46,6 +46,66 @@ namespace MemeDuel
             toastEnd=0;
         }
 
+        // Use a real completed tape and a separate empty profile. No writes to
+        // the chapter, wallet or recordings used by the surrounding checks.
+        void CheckEndWrites(Tape tape,string previous)
+        {
+            string root=Journal.Root;
+            void OpenWin()
+            {
+                episode=-1;
+                match=new MatchFile{episode=-1,mine=0,rival=1,first=tape.first,tape=tape,
+                    home=tape.decks[0].name,away=tape.decks[1].name};
+                OpenMatch(Engine.Resume(tape),false);
+                Verify(Board.winner==0&&CompatibleSlot("table",match),"free win fixture");
+            }
+            try{
+                Journal.Root=Path.Combine(root,"end-writes");
+                Verify(!Directory.Exists(Journal.Root)&&moveSave==null,"isolated end writes");
+                Journal.Store("table",previous);
+                string table=Journal.PathOf("table"),last=Journal.PathOf("last");
+                OpenWin();
+                File.SetAttributes(table,FileAttributes.ReadOnly);
+                try{
+                    SaveMove();
+                    Verify(resultWrite?.part==ResultPart.Table&&moveSave!=null&&needsSave,"queued result");
+                    FinishMoveSave();
+                    Verify(needsSave&&!savedAtEnd&&!RematchAllowed()&&File.ReadAllText(table)==previous&&
+                        !Journal.Has(AlbumBank.FileKey)&&!Journal.Has("last")&&!Journal.Has(RecordingKey(0)),
+                        "failed primary neither pays nor archives");
+                }finally{File.SetAttributes(table,FileAttributes.Normal);}
+
+                Journal.Store("last",previous);
+                File.SetAttributes(last,FileAttributes.ReadOnly);
+                try{
+                    SaveMove();
+                    moveSave.GetAwaiter().GetResult();
+                    Verify(!savedAtEnd&&!Journal.Has(AlbumBank.FileKey),"worker cannot grant rewards");
+                    FinishMoveSave(drain:false);
+                    Verify(savedAtEnd&&!needsSave&&resultWrite?.part==ResultPart.Last&&
+                        CardAlbum.Read().rewards.Count==1,"one receipt after durable table");
+                    Verify(ReadyToQuit()&&moveSave==null&&resultWrite==null&&recordedAtEnd&&
+                        File.ReadAllText(last)==previous&&File.ReadAllText(table+".bak")==previous&&
+                        Journal.Read<MatchFile>(RecordingKey(0)).tape.seed==tape.seed,
+                        "quit drains copies even if last is read-only");
+                }finally{File.SetAttributes(last,FileAttributes.Normal);}
+
+                // A directory in place of a free slot makes the final rename fail.
+                Directory.CreateDirectory(Journal.PathOf(RecordingKey(1)));
+                OpenWin();SaveMove();
+                Verify(RematchAllowed()&&moveSave==null&&resultWrite==null&&savedAtEnd&&!recordedAtEnd&&
+                    File.ReadAllText(last)==File.ReadAllText(table)&&CardAlbum.Read().rewards.Count==1&&
+                    Directory.GetFiles(Journal.Root,"*.new").Length==0,
+                    "skip and rematch drain the result without a second award");
+                using(var lease=Journal.Lock("recordings"))
+                    Verify(lease.CanWrite,"replay lock released after a failed rename");
+            }finally{
+                FinishMoveSave();
+                Journal.Root=root;
+                toastEnd=0;
+            }
+        }
+
         IEnumerator RecoveryTest()
         {
             // Only create scratch files in a brand-new profile below an explicit test run.
@@ -117,6 +177,7 @@ namespace MemeDuel
             Verify(ReadMatch("table",out var valid)?.episode== -1&&valid.rev==0&&Journal.NeedsRecovery("table"),"wrong mode uses legal backup");
             Home();
             var chapter=Search("a chapter that was won",(_,p)=>p.state.Over&&p.state.winner==0,"meo",season.episodes[0].away);
+            CheckEndWrites(chapter,first);
             match=new MatchFile{episode=0,mine=0,rival=1,level=0,home=chapter.decks[0].name,away=chapter.decks[1].name,
                 first=0,answer=2,tape=chapter};
             episode=0;

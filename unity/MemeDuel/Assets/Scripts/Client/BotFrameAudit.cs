@@ -34,6 +34,7 @@ namespace MemeDuel
                     match.tape.decks[1].id=="mixi"&&!profile.shortEffects&&!profile.reduced&&!profile.untimed,
                     "fresh level 2 match with normal clocks and scenes");
                 int before=log.Batches,answers=log.Count,thoughts=log.Thoughts,hints=0;
+                bool queuedEnd=false;
                 botFrames=log;
                 try{
                     log.StartRound();
@@ -52,10 +53,15 @@ namespace MemeDuel
                         // Only normal Update advances the machine, clock, scenes and saves.
                         yield return Drawn;
                         log.EndFrame(Time.frameCount,Board.rev,eventsSeen,moveSave!=null);
+                        if(Board.Over&&Board.rev>rev){
+                            queuedEnd=moveSave!=null&&resultWrite!=null;
+                            Verify(queuedEnd,"the last move also leaves disk writes to the worker");
+                        }
                     }
                 }finally{botFrames=null;}
                 FinishMoveSave();
-                Verify(hints>0&&log.Batches>before&&Board.Over&&!needsSave&&saveIssue==null,"bot moves and durable result");
+                Verify(hints>0&&log.Batches>before&&Board.Over&&queuedEnd&&!needsSave&&saveIssue==null&&
+                    savedAtEnd&&recordedAtEnd&&resultWrite==null,"bot moves and durable result");
                 Verify(log.Count-answers>log.Batches-before,"at least one multi-answer batch");
                 Verify(log.Thoughts>thoughts&&log.Thoughts-thoughts<=log.Batches-before,"separate idle updates for level 2 decisions");
                 var saved=Journal.Read<MatchFile>(ActiveFile);
@@ -63,6 +69,8 @@ namespace MemeDuel
                 var replay=Engine.Review(saved.tape,Board.rev);
                 Verify(JsonUtility.ToJson(replay.view)==JsonUtility.ToJson(packet.view),"same final board on replay");
                 string tape=JsonUtility.ToJson(saved.tape);
+                Verify(Journal.Read<MatchFile>("last") is MatchFile last&&JsonUtility.ToJson(last.tape)==tape,
+                    "latest replay holds the committed tape");
                 Verify(previous==null||previous==tape,"same moves with the same seed");
                 previous=tape;
                 if(round<rounds){Home();yield return Drawn;}

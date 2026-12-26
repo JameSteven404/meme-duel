@@ -248,7 +248,7 @@ namespace MemeDuel
         {
             if(fatal!=null||!hasLoaded)return;
             try{
-                if(moveSave!=null&&moveSave.IsCompleted)FinishMoveSave();
+                if(moveSave!=null&&moveSave.IsCompleted)FinishMoveSave(drain:false);
                 if(w!=Screen.width||h!=Screen.height){FinishDrag();w=Screen.width;h=Screen.height;stage.Resize(w/(float)Math.Max(1,h));}
                 bool fixedStep=recording||isAudit&&(scenario=="motion"||scenario=="popcat"||scenario=="chain"||scenario=="foils"||scenario=="ornaments"||scenario=="festival"||scenario=="impact"||scenario=="fight"||scenario=="feedback"||scenario=="sounds"||scenario=="clip");
                 var dt=fixedStep?1f/(scenario=="motion"||scenario=="popcat"?60:movieRate):Mathf.Min(.085f,Time.unscaledDeltaTime);
