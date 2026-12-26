@@ -148,6 +148,11 @@ namespace MemeDuel
                                 // summon was open. Read them in order, without replaying
                                 // old animations before the authoritative snapshot.
                                 if(e.round==roomRound)catchUpFrames=frames.Count;
+                                // Preserve the revision if the resumed snapshot is
+                                // our first indication of an interruption. A routine
+                                // sync (resumed=false) never cancels an active order.
+                                if(e.resumed&&NetworkMatch&&roomOrder==RoomOrder.Play&&interrupted.order==RoomOrder.None)
+                                    interrupted=(roomOrder,roomRound,Board.rev);
                                 recovering=false;ClearRoomOrder();
                             }
                             e.arrived=Time.realtimeSinceStartup;
@@ -162,6 +167,7 @@ namespace MemeDuel
                             BeginRoomRecovery(e.remainingMs,e.seconds);
                             break;
                         case "error":
+                            if(roomOrder==RoomOrder.Play&&NetworkMatch&&!Board.Over)KeepPlan();
                             ClearRoomOrder();
                             string explanation=e.error=="timeout"&&!NetworkMatch
                                 ?"Đã hết thời gian chờ. Hãy tạo phòng mới hoặc xin lời mời mới."
@@ -258,8 +264,13 @@ namespace MemeDuel
             }
             SetRoomClock(e);
             ConfirmRoomFrame(e,digest);
-            // The pass the game gives by itself goes out again by itself.
-            if(advice==ChooseAgain&&SkippedReply>=0)advice=null;
+            if(advice==ChooseAgain){
+                // A drop whose first command never reached the host must
+                // not choose a slot or victim after a new manual selection.
+                // A confirmed action can still be waiting for its tribute.
+                KeepPlan();
+                if(SkippedReply>=0)advice=null;
+            }
             if(advice==VoteAgain)retryVote=true;
             else if(advice!=null){
                 AddHistory(advice,LinkEvent);
@@ -268,7 +279,11 @@ namespace MemeDuel
         }
         bool MarkSent(bool sent,RoomOrder order)
         {
-            if(!sent){Tell("Chưa gửi được. Đợi kết nối rồi thử lại.");return false;}
+            if(!sent){
+                if(order==RoomOrder.Play)KeepPlan();
+                Tell("Chưa gửi được. Đợi kết nối rồi thử lại.");
+                return false;
+            }
             if(order==RoomOrder.Rematch)retryVote=false;
             roomOrder=order;pendingSince=Time.realtimeSinceStartup;
             return true;

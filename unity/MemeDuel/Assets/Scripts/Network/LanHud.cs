@@ -132,7 +132,7 @@ namespace MemeDuel
             RematchDeck(canChange);
             string label=recovering?RejoinLabel:AwaitingReceipt?"Đang gửi kết quả. Hãy giữ phòng mở.":
                 orderSent?"Đang xác nhận bộ bài…":retryVote?VoteAgain:theirReady?"Người kia đã sẵn sàng":
-                myReady?"Đã chọn bộ. Đợi bạn đấu…":roomSeat==0?"Bạn đấu đã nhận kết quả. Ván sau đổi người đi trước.":"Tái đấu sẽ đổi người đi trước";
+                myReady?"Đã chọn bộ. Đợi bạn đấu…":roomSeat==0?"Bạn đấu đã nhận kết quả. Ván sau tung xu lại.":"Tái đấu sẽ tung xu lại";
             Mid(R(456,568,688,40),label,16,recovering||AwaitingReceipt||retryVote?Sun:theirReady?Mint:Pale);
             if(Button(R(456,624,384,56),myReady?"Đã sẵn sàng":orderSent?"Đang gửi…":"TÁI ĐẤU",Mint,canChange,21,true))RequestRematch();
             if(Button(R(864,624,288,56),"Rời phòng")){
