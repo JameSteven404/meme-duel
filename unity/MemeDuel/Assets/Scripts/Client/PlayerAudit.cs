@@ -102,6 +102,7 @@ namespace MemeDuel
             if(scenario=="impact"||scenario=="festival"){yield return ImpactTest();yield break;}
             if(scenario=="click"){yield return ClickTest();yield break;}
             if(scenario=="album"){yield return AlbumTest();yield break;}
+            if(scenario=="ledger"){yield return LedgerTest();yield break;}
             if(scenario=="names"){yield return SummonNamesTest();yield break;}
             if(scenario=="stone"){yield return StoneTest();yield break;}
             if(scenario=="popcat"){yield return PopCatTest();yield break;}

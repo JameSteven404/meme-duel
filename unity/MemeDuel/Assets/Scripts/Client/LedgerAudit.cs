@@ -1,0 +1,87 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+namespace MemeDuel
+{
+    internal sealed partial class DuelClient
+    {
+        sealed class LowestRoll:System.Random
+        {
+            public override int Next(int maxValue)=>0;
+        }
+        IEnumerator LedgerTest()
+        {
+            Verify(isAudit&&Path.GetFullPath(Journal.Root)==Path.Combine(audit,"profile")&&!Journal.Has(AlbumBank.FileKey),
+                "empty private album");
+            var wallet=CardAlbum;
+            var rules=wallet.Rules;
+            var policy=rules.Policy;
+            Verify(wallet.Read().revision==0&&wallet.Read().balance==0,"no reward for opening the app");
+            var prize=Array.Find(policy.prizes,p=>p.episode==0);
+            var deck=db.PlayDeck(db.PlayIndex(prize.deck));
+            var gift=deck.main.Concat(deck.extra).ToArray();
+            profile.custom=null;profile.difficulty=1;profile.reduced=true;
+            StartGame(0,true);EndDeal();
+            for(int trial=1;trial<=5;trial++){
+                int steps=0;
+                while(!Board.Over){
+                    Verify(++steps<8000&&Board.rev<4000,"bounded story match");
+                    stage.CancelScene();wait=0;waitingForSeal=false;
+                    int before=Board.rev;
+                    if(human&&canPlay&&SkippedReply<0)Answer(Engine.Hint());else Advance(1);
+                    FinishMoveSave();
+                    if(steps%23==0||before==Board.rev)yield return Drawn;
+                }
+                stage.CancelScene();wait=0;waitingForSeal=false;Advance(.1f);FinishMoveSave();
+                if(Board.winner==0)break;
+                Verify(wallet.Read().balance==0,"no award for losing");
+                Verify(trial<5,"chapter can be won");
+                RestartMatch(true);EndDeal();
+            }
+            Verify(Board.winner==0&&savedAtEnd,"actual chapter won and saved");
+            yield return Drawn;
+            Snap("earned");
+            var earned=wallet.Read();
+            Verify(earned.balance==policy.win&&earned.rewards.SequenceEqual(new[]{"chapter/0"})&&
+                earned.stock.Sum(s=>s.bound)==gift.Length&&earned.stock.All(s=>s.Free==0),"protected set, one victory receipt");
+            Verify(SaveGame(),"second save");
+            creditedHere.Clear();
+            var saved=ReadMatch("chapter",out var end);
+            Verify(saved!=null&&end.winner==0&&wallet.Read().revision==earned.revision,"resuming the winning tape pays once");
+            var fixedRoll=new AlbumBank(rules,new LowestRoll());
+            var stack=earned.stock.First();
+            try{fixedRoll.Salvage(stack.id,stack.power,stack.coat,1,earned.revision);Verify(false,"bound card salvaged");}
+            catch(InvalidOperationException e) when(e.Message.Contains("phân rã")){}
+            // Only synthetic receipts in this throwaway QA profile fund the box tests.
+            int total=policy.price*(policy.box*2+1);
+            for(int paid=earned.balance,n=0;paid<total;paid+=policy.win,n++)fixedRoll.Win("fixture/"+n);
+            var snapshot=fixedRoll.Read();
+            var pack=policy.packs.First(p=>p.featured.Length>0);
+            var first=fixedRoll.Open(pack.key,policy.box,snapshot.revision);
+            Verify(first.nextPromise&&!first.usedPromise&&first.cards.Length==policy.box*policy.size,"box without UR");
+            var single=fixedRoll.Open(pack.key,1,snapshot.revision+1);
+            Verify(single.nextPromise&&!single.usedPromise,"single pack preserves the guarantee");
+            var again=new AlbumBank(ReadAlbumRules(),new LowestRoll());
+            var last=again.Open(pack.key,policy.box,snapshot.revision+2);
+            Verify(last.usedPromise&&!last.nextPromise&&last.cards.Last().power=="UR","promise across reopen");
+            for(int i=0;i<last.cards.Length;i++)
+                if(i%policy.size>=pack.common)Verify(rules.Featured(pack.key,last.cards[i].id),"themed half");
+            var ledger=again.Read();
+            Verify(ledger.Valid()&&ledger.history.Count==3&&ledger.balance==snapshot.balance-total,"Unity JSON round trip");
+            var plain=ledger.stock.First(s=>s.Free>=3&&s.coat==0&&s.power=="N");
+            int needed=policy.craft/policy.salvage[plain.coat];
+            int old=ledger.Owned(plain.id);
+            again.Salvage(plain.id,plain.power,plain.coat,needed,ledger.revision);
+            var made=fixedRoll.Craft(plain.id,ledger.revision+1);
+            var finished=again.Read();
+            Verify(made.power==plain.power&&finished.ink.Sum()==0&&finished.Owned(plain.id)==old-needed+1&&
+                finished.stock.Sum(s=>s.bound)==gift.Length,"salvage and craft against the same grade");
+            File.WriteAllText(Path.Combine(audit,"ledger.log"),"Power entries "+rules.Count+"; bound "+gift.Length+
+                "; receipts "+finished.rewards.Count+"; open "+finished.history.Count+"; drops "+finished.history.Sum(h=>h.cards.Length)+
+                "; revision "+finished.revision+"; replay did not duplicate; craft preserved gift.");
+        }
+    }
+}

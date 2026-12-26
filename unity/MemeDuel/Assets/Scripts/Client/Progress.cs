@@ -63,6 +63,8 @@ namespace MemeDuel
                 return true;
             });
             final=state;
+            // A committed, won match can repair an interrupted album write.
+            if(result!=null)CreditLocalWin(file,result,state);
             return result;
         }
 
@@ -231,6 +233,7 @@ namespace MemeDuel
             if(Board.Over){
                 // These are conveniences, independent of progress and the primary save.
                 savedAtEnd=true;
+                CreditLocalWin(ActiveFile,match,Board);
                 try{Journal.Store("last",match);}
                 catch(Exception){Tell("Đã lưu kết quả. Chưa cập nhật được nút xem ván gần nhất.");}
                 if(!recordedAtEnd){
