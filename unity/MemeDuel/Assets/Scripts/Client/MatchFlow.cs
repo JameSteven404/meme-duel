@@ -237,9 +237,25 @@ namespace MemeDuel
             if(Board.Over)wait=stage.Closing&&!isReview?0:.34f;
             if(isReview&&NextScene&&Board.rev==endStep)wait=Board.Over?1.95f:1.04f;
         }
+        // Keep the expensive first look at a position in its own idle
+        // update. No speculative play, no second thread or global timer.
+        void ConsiderBotChoice()
+        {
+            if(wait>.27f||wait<=.06f||isReview||NetworkMatch||studying||Training||
+               moveSave!=null||needsSave||overlay!=Overlay.None||waitingForSeal||
+               stage.Busy||match?.level!=2||packet==null||packet.thought||Board.Over||Board.actor!=1||
+               Timed&&match.clock[1]<1)return;
+            botFrames?.BeginThought();
+            Engine.Think(Board.rev,match.level);
+            packet.thought=true;
+            botFrames?.EndThought();
+        }
         void Advance(float dt)
         {
-            if(wait>0){wait-=dt;return;}
+            if(wait>0){
+                ConsiderBotChoice();
+                wait-=dt;return;
+            }
             if(moveSave!=null||StudyAdvance())return;
             Coach();
             if(Training&&trainingNotice!=null){

@@ -14,7 +14,7 @@ namespace MemeDuel
         struct Frame
         {
             internal int round,frame,turn,actor,from,to,seen,events,calls,gc,botGc,queued;
-            internal long wall,batch,move,save,thread,request,decode,json,map;
+            internal long wall,batch,move,save,thread,request,decode,json,map,think;
             internal string phase;
         }
         struct Call
@@ -29,6 +29,8 @@ namespace MemeDuel
         long lastFrame,batchStart,saveStart,threadStart,requestStart,decodeStart,jsonStart,mapStart;
         int lastGc,botGc;
         bool inBatch;
+        long thinkingAt;
+        internal int Thoughts {get;private set;}
         internal int Count=>calls.Count;
         internal int Batches{get;private set;}
 
@@ -47,6 +49,18 @@ namespace MemeDuel
         internal void BeginFrame(int round,int frame,int turn,int actor,int rev,int seen,string phase)
         {
             row=new Frame{round=round,frame=frame,turn=turn,actor=actor,from=rev,seen=seen,phase=phase,thread=-1};
+        }
+        internal void BeginThought()
+        {
+            if(inBatch||row.calls!=0||row.actor!=1||row.think!=0)
+                throw new InvalidOperationException("Unexpected bot preparation");
+            thinkingAt=Clock.GetTimestamp();
+        }
+        internal void EndThought()
+        {
+            row.think=Clock.GetTimestamp()-thinkingAt;
+            row.phase="think";
+            Thoughts++;
         }
         internal void BeginBatch()
         {
@@ -104,6 +118,8 @@ namespace MemeDuel
             row.to=rev;
             row.events=events;
             row.queued=pending?1:0;
+            if(row.think>0&&(row.from!=rev||row.calls!=0||row.seen!=events||row.wall<row.think))
+                throw new InvalidOperationException("Preparing a reply changed the visible state");
             if(inBatch||frame!=row.frame||row.wall<row.batch||
                 (row.actor==1?rev-row.from!=row.calls:rev<row.from||rev>row.from+1))
                 throw new InvalidOperationException("Missed frame or unexpected change of revision");
@@ -124,11 +140,11 @@ namespace MemeDuel
         internal void Write(string directory,int level,uint seed)
         {
             using(var csv=new StreamWriter(Path.Combine(directory,"bot-frames.csv"))){
-                csv.WriteLine("round,level,seed,frame,phase,turn,actor,from_rev,to_rev,seen_before,events_after,calls,gc,bot_gc,save_pending,wall_ms,batch_ms,thread_ms,move_ms,request_ms,decode_ms,json_ms,map_ms,observe_ex_save_ms,save_ms");
+                csv.WriteLine("round,level,seed,frame,phase,turn,actor,from_rev,to_rev,seen_before,events_after,calls,gc,bot_gc,save_pending,wall_ms,batch_ms,thread_ms,move_ms,request_ms,decode_ms,json_ms,map_ms,observe_ex_save_ms,save_ms,think_ms");
                 foreach(var f in frames){
                     double thread=f.thread<0?-1:f.thread/10000.0;
                     csv.Write(Invariant($"{f.round},{level},{seed},{f.frame},{f.phase},{f.turn},{f.actor},{f.from},{f.to},{f.seen},{f.events},{f.calls},{f.gc},{f.botGc},{f.queued},"));
-                    csv.WriteLine(Invariant($"{Ms(f.wall):F4},{Ms(f.batch):F4},{thread:F4},{Ms(f.move):F4},{Ms(f.request):F4},{Ms(f.decode):F4},{Ms(f.json):F4},{Ms(f.map):F4},{Ms(f.batch-f.move-f.save):F4},{Ms(f.save):F4}"));
+                    csv.WriteLine(Invariant($"{Ms(f.wall):F4},{Ms(f.batch):F4},{thread:F4},{Ms(f.move):F4},{Ms(f.request):F4},{Ms(f.decode):F4},{Ms(f.json):F4},{Ms(f.map):F4},{Ms(f.batch-f.move-f.save):F4},{Ms(f.save):F4},{Ms(f.think):F4}"));
                 }
             }
             using(var csv=new StreamWriter(Path.Combine(directory,"bot-calls.csv"))){
@@ -139,7 +155,12 @@ namespace MemeDuel
             using(var csv=new StreamWriter(Path.Combine(directory,"bot-summary.csv"))){
                 csv.WriteLine("metric,n,p50_ms,p95_ms,p99_ms,max_ms,over_60hz,over_30hz");
                 var bot=frames.Where(f=>f.calls>0).ToArray();
-                Summary(csv,"other_frames",frames.Where(f=>f.calls==0).Select(f=>f.wall));
+                var thought=frames.Where(f=>f.think>0).ToArray();
+                Summary(csv,"other_frames",frames.Where(f=>f.calls==0&&f.think==0).Select(f=>f.wall));
+                if(thought.Length>0){
+                    Summary(csv,"think_frames",thought.Select(f=>f.wall));
+                    Summary(csv,"think",thought.Select(f=>f.think));
+                }
                 Summary(csv,"bot_frames",bot.Select(f=>f.wall));
                 Summary(csv,"batch",bot.Select(f=>f.batch));
                 Summary(csv,"move",bot.Select(f=>f.move));

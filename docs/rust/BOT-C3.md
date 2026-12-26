@@ -123,3 +123,21 @@ Với phép đo DLL, chọn tên báo cáo chưa có trên đĩa. Với `bot_lad
 [Kiểm thử bot](../../arena/core/src/duel/tests/bots.rs) đổi bài úp, tay, bộ phụ, cả thành phần bộ kín của đối phương, thứ tự rút hai bên, xúc xắc và số câu riêng. Kiểm tra thêm việc tìm bài dù số nội bộ thay đổi, ưu tiên đòn xuyên thủ đủ thắng và giữ đòn mạnh đánh thẳng.
 
 Khi ghép vào bản chơi, dựng lại DLL lõi và bảng dịch với `node scripts/arena/languages.mjs --unity`. Dùng hồ sơ QA riêng với `-Scenario click` để kiểm cả ba nút, lưu và mở lại ván. `-Scenario long` kiểm mã máy của từng chương và từng đợt đấu tự do. Hai kịch bản này cần kiểm trong Player sau khi tích hợp.
+
+## Giảm giật khi đến lượt máy
+
+Phép đo ở bản ghép ngày 26/12 dùng 39 cặp bộ, mỗi cặp ba lần trên cùng hạt, tổng cộng 117 ván. Trình thử C# gọi DLL Windows tối ưu hóa qua C ABI. Giữ nguyên thứ tự nước, số sự kiện, băng và thế cuối. Mốc 16,67 ms là ngân sách lý thuyết của một khung ở 60 Hz. Các số sau chưa gồm vẽ hình, đọc đầu vào hoặc ghi tệp vật lý.
+
+| Hạng mục | Trước | Giữ mã hiệu ứng suốt ván |
+| --- | ---: | ---: |
+| Lấy băng sau nước đi, trung vị | 1,757 ms | 0,047 ms |
+| Lấy băng sau nước đi, phân vị 95 | 2,473 ms | 0,090 ms |
+| Toàn nhóm kể cả lấy băng, phân vị 95 | 12,581 ms | 10,271 ms |
+| Toàn nhóm kể cả lấy băng, phân vị 99 | 16,303 ms | 13,769 ms |
+| Nhóm vượt 16,67 ms | 45/5.433 | 9/5.433 |
+
+Hai bộ bài và luật không đổi trong một ván. Mỗi lần lưu vẫn chép lại nước mới, đồng hồ hết hạn và cờ hỏi đáp. Lần lưu đầu của một ván mở lại vẫn phải tính mã. Kiểm tra dữ liệu lúc khôi phục băng giữ nguyên. Các số thời gian phụ thuộc tải máy lúc đo.
+
+Ở mức Cao thủ, phần chọn nước đầu tiên của máy có thể chạy trong một khung chờ còn 60–270 ms. Thao tác `think` trả về `{}`, giữ riêng lựa chọn ở đúng ván, số nước và độ khó. Lệnh `bot` mới thay đổi cuộc đấu. Không chạy song song với thao tác thay đổi ván. Nếu người chơi tạm dừng, game đang lưu, còn dưới một giây hoặc đã hết khung chờ, máy vẫn có thể đi nước theo đường trực tiếp. Học viện, tập luyện, xem lại và phòng mạng bỏ qua bước chuẩn bị.
+
+Trong Player, dùng `-Scenario botframes -Rounds 2` với nhãn mới. Kiểm riêng các dòng `think` (thời gian chuẩn bị), `think_frames` (toàn khung chuẩn bị), `batch` (cả nhóm trả lời của máy) và `bot_frames` (toàn khung áp nước). Hai khung này diễn ra ở các thời điểm khác nhau. Không gộp phần chuẩn bị vào thời gian trống khi đánh giá.

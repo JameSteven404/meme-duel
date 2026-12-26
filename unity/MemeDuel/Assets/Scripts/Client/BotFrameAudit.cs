@@ -33,7 +33,7 @@ namespace MemeDuel
                     match.tape.seed==seed&&match.tape.first==1&&match.tape.decks[0].id=="ca-khia"&&
                     match.tape.decks[1].id=="mixi"&&!profile.shortEffects&&!profile.reduced&&!profile.untimed,
                     "fresh level 2 match with normal clocks and scenes");
-                int before=log.Batches,answers=log.Count,hints=0;
+                int before=log.Batches,answers=log.Count,thoughts=log.Thoughts,hints=0;
                 botFrames=log;
                 try{
                     log.StartRound();
@@ -57,6 +57,7 @@ namespace MemeDuel
                 FinishMoveSave();
                 Verify(hints>0&&log.Batches>before&&Board.Over&&!needsSave&&saveIssue==null,"bot moves and durable result");
                 Verify(log.Count-answers>log.Batches-before,"at least one multi-answer batch");
+                Verify(log.Thoughts>thoughts&&log.Thoughts-thoughts<=log.Batches-before,"separate idle updates for level 2 decisions");
                 var saved=Journal.Read<MatchFile>(ActiveFile);
                 Verify(saved.level==level&&saved.tape.Length==Board.rev&&!saved.tape.late,"complete level 2 tape");
                 var replay=Engine.Review(saved.tape,Board.rev);
@@ -68,7 +69,7 @@ namespace MemeDuel
             }
             log.Write(audit,level,seed);
             sampleCount=log.Batches;
-            Debug.Log($"Bot frames • rounds={rounds}, batches={sampleCount}, native={log.Count}");
+            Debug.Log($"Bot frames • rounds={rounds}, batches={sampleCount}, native={log.Count}, prepared={log.Thoughts}");
         }
     }
 }

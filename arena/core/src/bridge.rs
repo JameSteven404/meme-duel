@@ -10,10 +10,18 @@ use std::sync::Mutex;
 static MATCH: Mutex<Option<Table>> = Mutex::new(None);
 const BROKEN: &str = "Lỗi lõi trận đấu. Có thể tải lại bản lưu.";
 
+/// Chỉ giữ một đáp án của máy trong đúng phiên, đúng lượt, đúng độ khó.
+/// Không vào băng và không gửi chỉ mục hay bài trên tay qua C ABI.
+struct Thought {
+    rev: usize,
+    level: u8,
+    index: usize,
+}
+
 /// Ván đang mở.
 #[allow(clippy::large_enum_variant)] // Chỉ có một ván.
 enum Table {
-    New(Match),
+    New(Match, Option<Thought>),
     /// Bài của Học viện, chỉ nhận đúng nước của bài.
     Study(Lesson),
 }
@@ -94,11 +102,11 @@ impl Table {
         }
         tape.late &= step.is_none_or(|n| n == tape.moves.len());
         tape.moves.truncate(step.unwrap_or(usize::MAX));
-        Match::open(tape).map(Self::New)
+        Match::open(tape).map(|game| Self::New(game, None))
     }
     fn packet(&self) -> Result<String, String> {
         match self {
-            Self::New(f) => Ok({
+            Self::New(f, _) => Ok({
                 // `rev` tăng theo mọi câu trả lời, nên một lệnh gửi lặp không chạy hai lần.
                 let rev = f.duel.moves.len();
                 json!({"rules": TAPE, "rev": rev, "state": f.duel.view(0)})
@@ -146,6 +154,11 @@ enum Request {
     Play {
         rev: usize,
         index: usize,
+    },
+    /// Phân bố phần chọn nước sang một khung đang chờ. Chưa đánh lá nào.
+    Think {
+        rev: usize,
+        level: u8,
     },
     Bot {
         rev: usize,
@@ -209,10 +222,13 @@ fn run(input: &str) -> Result<String, String> {
                 None => ready(&home).ok_or("Bộ của bạn không hợp lệ.")?,
             };
             let bot = ready(&away).ok_or("Thiếu bộ của máy.")?;
-            *lock = Some(Table::New(Match::start([own, bot], seed, first, false)?));
+            *lock = Some(Table::New(
+                Match::start([own, bot], seed, first, false)?,
+                None,
+            ));
         }
         Request::Play { rev, index } => match lock.as_mut().ok_or(empty)? {
-            Table::New(f) => {
+            Table::New(f, _) => {
                 f.due(0, rev)?;
                 f.answer(index)?
             }
@@ -221,10 +237,29 @@ fn run(input: &str) -> Result<String, String> {
                 l.play(index)?
             }
         },
+        Request::Think { rev, level } => {
+            let Table::New(f, pending) = lock.as_mut().ok_or(empty)? else {
+                return Err("Bài học có nước đi sẵn.".into());
+            };
+            f.due(1, rev)?;
+            if !pending
+                .as_ref()
+                .is_some_and(|p| (p.rev, p.level) == (rev, level))
+            {
+                let index = choose(&f.duel, level).ok_or("Ván đã kết thúc.")?;
+                *pending = Some(Thought { rev, level, index });
+            }
+            return Ok("{}".into());
+        }
         Request::Bot { rev, level } => match lock.as_mut().ok_or(empty)? {
-            Table::New(f) => {
+            Table::New(f, pending) => {
                 f.due(1, rev)?;
-                let pick = choose(&f.duel, level).ok_or("Ván đã kết thúc.")?;
+                let pick = pending
+                    .take()
+                    .filter(|p| (p.rev, p.level) == (rev, level))
+                    .map(|p| p.index)
+                    .or_else(|| choose(&f.duel, level))
+                    .ok_or("Ván đã kết thúc.")?;
                 f.answer(pick)?
             }
             Table::Study(l) => {
@@ -234,8 +269,9 @@ fn run(input: &str) -> Result<String, String> {
             }
         },
         Request::Expire { rev, seat } => match lock.as_mut().ok_or(empty)? {
-            Table::New(f) => {
+            Table::New(f, pending) => {
                 f.due(seat, rev)?;
+                *pending = None;
                 f.duel.expire().map_err(|_| "Ván đã kết thúc.")?
             }
             Table::Study(_) => return Err("Bài học không tính giờ.".into()),
@@ -243,17 +279,17 @@ fn run(input: &str) -> Result<String, String> {
         Request::Observe => {}
         Request::Save => {
             return match lock.as_ref().ok_or(empty)? {
-                Table::New(f) => serde_json::to_string(&f.tape()),
+                Table::New(f, _) => serde_json::to_string(&f.tape()),
                 Table::Study(_) => return Err("Bài học không ghi lại được.".into()),
             }
             .map_err(|e| e.to_string())
         }
         Request::Hint => {
             let hint = match lock.as_ref().ok_or(empty)? {
-                Table::New(f) if f.duel.ask.as_ref().is_some_and(|p| p.seat == 0) => {
+                Table::New(f, _) if f.duel.ask.as_ref().is_some_and(|p| p.seat == 0) => {
                     choose(&f.duel, 1)
                 }
-                Table::New(_) => None,
+                Table::New(_, _) => None,
                 Table::Study(l) => l.next().map(|(n, _)| n),
             };
             return Ok(json!({"hint": hint.map_or(-1, |i| i as i32)}).to_string());
@@ -439,6 +475,66 @@ mod tests {
         let pick = choose(&f.duel, 0).unwrap();
         f.answer(pick).unwrap();
     }
+    #[test]
+    fn thinking_is_private_and_never_commits_a_move() {
+        let _session = SESSION.lock().unwrap();
+        let ask = |v: Value| run(&v.to_string()).unwrap();
+        let begin = json!({"op":"start","home":"ca-khia","away":"mixi","first":1,"seed":161017});
+        let plan = json!({"op":"think","rev":0,"level":2});
+        let play = json!({"op":"bot","rev":0,"level":2});
+        let save = json!({"op":"save"});
+        let initial = ask(begin.clone());
+        let tape = ask(save.clone());
+        let normal = ask(play.clone());
+        let played = ask(save.clone());
+
+        assert_eq!(initial, ask(begin.clone()));
+        let pending = || {
+            let lock = MATCH.lock().unwrap();
+            matches!(lock.as_ref(), Some(Table::New(_, Some(_))))
+        };
+        assert!(!pending());
+        for _ in 0..2 {
+            assert_eq!(ask(plan.clone()), "{}");
+            assert!(pending());
+            assert_eq!(ask(json!({"op":"observe"})), initial);
+            assert_eq!(ask(save.clone()), tape);
+        }
+        assert!(run(&json!({"op":"think","rev":1,"level":2}).to_string()).is_err());
+        assert_eq!(ask(play.clone()), normal);
+        assert_eq!(ask(save.clone()), played);
+        assert!(!pending());
+        assert!(run(&plan.to_string()).is_err());
+
+        // Một lựa chọn cũ không được đi theo khi đổi cấp, mở lại hoặc
+        // bắt đầu một ván khác trùng số nước.
+        let easy = json!({"op":"bot","rev":0,"level":3});
+        ask(begin.clone());
+        let beginner = ask(easy.clone());
+        ask(begin.clone());
+        ask(plan.clone());
+        assert_eq!(ask(easy), beginner);
+        assert!(!pending());
+        ask(begin.clone());
+        ask(plan.clone());
+        let resume = json!({"op":"resume","tape":serde_json::from_str::<Value>(&tape).unwrap()});
+        assert_eq!(ask(resume), initial);
+        assert!(!pending());
+        ask(plan.clone());
+        ask(begin.clone());
+        assert!(!pending());
+        ask(plan.clone());
+        ask(json!({"op":"expire","rev":0,"seat":1}));
+        assert!(!pending());
+        assert!(run(&play.to_string()).is_err());
+        let mut human = begin;
+        human["first"] = 0.into();
+        ask(human);
+        assert!(run(&plan.to_string()).is_err());
+        ask(json!({"op":"lesson","index":4,"step":0}));
+        assert!(run(&plan.to_string()).is_err());
+    }
+
     #[test]
     fn a_whole_match_by_the_new_rules() {
         let _session = SESSION.lock().unwrap();
