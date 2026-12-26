@@ -108,6 +108,11 @@ namespace MemeDuel
             Verify(b.turn>=1&&Board.turn==b.turn&&b.active==owner,"LAN opening seat alternates each turn");
             CheckTurnOwner(Board,owner==e.seat?0:1,over?-1:b.actor==e.seat?0:1);
             bool localDecision=!over&&b.actor==e.seat;
+            // Check the first packet here. By the time the field has loaded,
+            // the host may have advanced into the other player's reply window.
+            if(!over&&e.serial==0)
+                Verify(e.ticking==b.actor&&b.actor==owner,"initial clock belongs to the first player");
+            if(localDecision)Verify(e.ticking==e.seat,"only the requested seat pays for its decision");
             Verify((Board.actions.Length>0)==localDecision&&human==(localDecision&&RoomInput),
                 "LAN only the decision seat receives controls");
             if(RoomStopped(Board))
@@ -807,8 +812,9 @@ namespace MemeDuel
             if(!external)Verify(match.first==(host?0:1),"initial order");
             Verify(openedWith==roomDeck,"accepted deck choice");
             Snap("dealt");
-            Verify(Timed&&ClockLeft(0) is >200 and <=FullClock&&ClockLeft(1) is >200 and <=FullClock&&roomTicking==Board.active,
-                "the room clock "+(match.clock==null?"is missing":ClockLeft(0)+" / "+ClockLeft(1)+" for "+roomTicking));
+            Verify(Timed&&ClockLeft(0) is >200 and <=FullClock&&ClockLeft(1) is >200 and <=FullClock&&roomTicking==Board.actor,
+                "the room clock "+(match.clock==null?"is missing":ClockLeft(0)+" / "+ClockLeft(1)+" for "+roomTicking)+
+                " owner="+Board.active+" asked="+Board.actor+" rev="+Board.rev+" serial="+roomSerial);
             if(!external&&!Board.Over){
                 CheckFirstRoomHistory();
                 Pop(Overlay.Pause);yield return Drawn;
