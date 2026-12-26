@@ -22,7 +22,8 @@ namespace MemeDuel
                 return;
             }
             playingReplay=!playingReplay;
-            replayFrozen=!playingReplay&&stage.Busy;
+            // A winning opening hand has a queued finale before its first animation frame.
+            replayFrozen=!playingReplay&&(stage.Busy||waitingForSeal);
         }
         void NextRate()=>rate=rate<1?1:rate<1.5f?1.5f:rate<2?2:.75f;
         string RateLabel()=>rate.ToString("0.##")+"×";

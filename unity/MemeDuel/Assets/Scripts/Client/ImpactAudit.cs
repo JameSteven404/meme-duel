@@ -422,6 +422,19 @@ namespace MemeDuel
             yield return SealProbe("seal-0",true);
             if(scenario=="festival")yield break;
             yield return SealProbe("seal-1",false);
+            // WIN-8: pause a real zero-move replay before the first frame of its finale.
+            int sealDeck=db.PlayIndex("verified-phong-an");
+            Engine.Start(db,sealDeck,sealDeck,670426,0,null);
+            var opening=Engine.Recorded();
+            LoadReplay(new MatchFile{tape=opening,home=opening.decks[0].name,away=opening.decks[1].name,rival=1});
+            Verify(endStep==0&&Board.winner==0&&waitingForSeal&&!stage.Busy,"winning opening hand");
+            ToggleReview();yield return Frames(2);
+            Verify(!playingReplay&&replayFrozen&&waitingForSeal&&!stage.Busy&&audioBus.Paused&&!audioBus.Performing,
+                "pause before the opening finale holds picture and score");
+            ToggleReview();yield return Frames(2);
+            Verify(playingReplay&&!replayFrozen&&!waitingForSeal&&stage.SealShown&&!audioBus.Paused&&audioBus.Performing,
+                "resume the pending finale");
+            stage.CancelScene();
             int caseNumber=0;
             foreach(string key in new[]{"hit-heavy","hit-final","heal"}){
                 profile.familiar=caseNumber;profile.neon=true;profile.skin=caseNumber++%2;
