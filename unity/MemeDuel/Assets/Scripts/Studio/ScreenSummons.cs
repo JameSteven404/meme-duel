@@ -367,9 +367,16 @@ namespace MemeDuel
             Drawing=false;
         }
         float SummonOpacity=>Ease(0,.36f,Elapsed)*(1-Ease(touchAt-.672f,touchAt-.16f,Elapsed));
-        void DrawFlights()
+        // Cancelling a cut-in can skip its last repaint. Clear both the
+        // picture and the state that could still cover a player control.
+        void ClearFlightState()
         {
             ClipOnScreen=false;
+            ClipRect=ClipArt=default;
+        }
+        void DrawFlights()
+        {
+            ClearFlightState();
             if(FullOverlay){DrawBeat();return;}
             if(!reduced&&!dramatic){DrawBeat();DrawSpent();Fragments();DrawLifeFeedback();}
             if(contact){

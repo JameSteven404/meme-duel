@@ -325,7 +325,10 @@ namespace MemeDuel
                 for(int step=0;step<320&&!Board.Over;step++){
                     for(int k=0;k<240&&!canPlay&&Board.actor==0;k++)yield return Drawn;
                     // The rival waits for this loop, so no summon passes unseen on a busy computer.
-                    stage.CancelScene();FinishMoveSave();wait=600;yield return Drawn;
+                    stage.CancelScene();
+                    Verify(!stage.ClipOnScreen&&stage.ClipRect==default&&stage.ClipArt==default&&stage.BandOpacity==0,
+                        "cancel clears the previous scene and leaves the controls visible");
+                    FinishMoveSave();wait=600;yield return Drawn;
                     int rev=Board.rev;
                     if(canPlay){Hint();yield return Drawn;Answer(picked);}else{wait=0;Advance(1);}
                     if(Board.rev==rev)break;
@@ -361,11 +364,12 @@ namespace MemeDuel
                     seen.Add(key);
                     Debug.Log("Clan summon • "+key+" "+db.Name(id)+" contact="+length+" scene from="+first+" frames="+scene+" error="+worst+" samples="+samples+" steps="+firstStep+".."+lastStep+" on table="+after);
                     Verify(gif==scene>0,"a clip and nothing else gets the scene "+key);
-                    if(!gif)continue;
-                    bool big=stage.Channel>=0;
-                    Verify(first<(big?1.25f:.15f)&&(big||length>=1.1f&&length<1.7f),"the scene starts in time and stays short "+key+" "+first+" "+length);
-                    Verify(samples>1&&worst<2&&lastStep>firstStep,"the scene shows the running clip "+key+" "+worst);
-                    Verify(after>12,"the clip goes on when the card is on the table "+key+" "+after);
+                    if(gif){
+                        bool big=stage.Channel>=0;
+                        Verify(first<(big?1.25f:.15f)&&(big||length>=1.1f&&length<1.7f),"the scene starts in time and stays short "+key+" "+first+" "+length);
+                        Verify(samples>1&&worst<2&&lastStep>firstStep,"the scene shows the running clip "+key+" "+worst);
+                        Verify(after>12,"the clip goes on when the card is on the table "+key+" "+after);
+                    }
                     if(Array.TrueForAll(arrivals,seen.Contains))yield break;
                 }
             }

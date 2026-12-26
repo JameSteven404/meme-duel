@@ -74,7 +74,7 @@ namespace MemeDuel
         {
             foreach(var t in trails)t.enabled=false;
             foreach(var q in sparks)q.enabled=false;
-            ShownId=-1;ClipOnScreen=false;
+            ShownId=-1;ClearFlightState();
             land.enabled=flash.enabled=false;
             SweepShards();
         }
