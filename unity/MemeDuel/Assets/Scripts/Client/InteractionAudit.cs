@@ -191,15 +191,23 @@ namespace MemeDuel
                 Verify(!isHint&&picked<0&&reply==0&&controls.Exists(c=>c.label=="pick/2")&&
                     !controls.Exists(c=>c.label=="pick/3"),"paging clears the old suggestion");
                 var previous=G.Drawn;
-                string excerpt=null;
+                string excerpt=null,heading=null,sourceCard=null;
+                int headingSize=0,sourceSize=0;
                 try{
                     G.Drawn=(source,rendered,r,style)=>{
                         previous?.Invoke(source,rendered,r,style);
                         if(r.y==740&&r.height==64&&r.x>=800)excerpt=rendered;
+                        if(r.x==576&&r.y==646){heading=rendered;headingSize=style.fontSize;}
+                        if(r.x==576&&r.y==674){sourceCard=rendered;sourceSize=style.fontSize;}
                     };
                     yield return Drawn;
                 }finally{G.Drawn=previous;}
                 Verify(!string.IsNullOrEmpty(excerpt),"the reply has a readable preview");
+                if(DuelLanguage.Native){
+                    var expected=Question(out var sourceName);
+                    Verify(heading==expected&&headingSize>=15&&sourceCard==sourceName&&sourceSize>=15,
+                        "separate question and source above a paged response");
+                }
                 if(DuelLanguage.Native&&excerpt.EndsWith("…",StringComparison.Ordinal))
                     Verify(excerpt.LastIndexOf('“')<=excerpt.LastIndexOf('”'),"a shortened reply does not leave an open title");
                 Verify(G.ExcerptEnd("Đã xong. Sửa",11)==8&&G.ExcerptEnd("一二三。五六",5)==4&&
