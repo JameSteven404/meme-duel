@@ -72,7 +72,11 @@ if(step==='stage'){
   // Both free and LAN duels load the same three tracked coin textures.
   // Pin each file before Unity runs and reject any extra entry in Toss.
   for(const image of ['face0','face1','spin'])names.set('Toss/'+image+'.png',null);
-  // The five tables with their stands and pits, arena/blender/field.
+  // Three default proposals. Keep the five source sets, including the legacy tile.
+  for(const field of ['keystroke','roast','mixtape']){
+    for(const end of ['.rel','-near.jpg','-far.jpg'])names.set('Field/'+field+end,null);
+    names.set('Field/photo-'+field+'.jpg',null);
+  }
   for(const [i,field] of ['meme','sandstone','slate','jade','cement'].entries()){
     for(const end of ['.rel','-near.jpg','-far.jpg'])names.set('Field/'+field+end,null);
     for(const kind of ['table','stand','ring'])names.set('Field/photo-'+kind+i+'.jpg',null);
@@ -103,10 +107,15 @@ if(step==='stage'){
     rmSync(again);
   }
   assert(subjectBytes.equals(readFileSync(join(assets,'Resources/GameArt/subjects.bytes'))),'Mặt nạ chưa khớp với ảnh công khai.');
+  // Gameplay tables are required assets. Keep their exact paths on the allowlist.
+  for(const table of ['AlbumPolicy','ThemeSets']){
+    const rules=read(join(assets,'Resources',table+'.json'));
+    assert((table==='AlbumPolicy'?rules.schema:rules.version)===1,table+' · phiên bản dữ liệu không hỗ trợ');
+  }
   // A movie put in Resources would be packed into sharedassets by Unity.
   for(const name of collect(join(assets,'Resources'),true).keys()){
     if(name==='GameArt/subjects.bytes')continue;
-    assert(/^(?:GameArt\/[A-Za-z0-9-]+\.(?:png|ttf|txt|json)|Season\.json|(?:Headliner|Familiars|Illustrations|Studio)\/[A-Za-z0-9-]+\.(?:shader|cginc|fbx|bytes))$/.test(name),'Tệp thừa trong Resources '+name);
+    assert(/^(?:GameArt\/[A-Za-z0-9-]+\.(?:png|ttf|txt|json)|(?:Season|AlbumPolicy|ThemeSets)\.json|(?:Familiars|Illustrations|Studio)\/[A-Za-z0-9-]+\.(?:shader|cginc|fbx|bytes))$/.test(name),'Tệp thừa trong Resources '+name);
   }
   writeFileSync(proof,JSON.stringify(media),{flag:'wx'});
   console.log('Trước khi dựng ·',paths.size,'tệp ảnh, mặt bài và dữ liệu ảnh nhỏ.');

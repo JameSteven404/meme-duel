@@ -27,6 +27,12 @@ namespace MemeDuel
             Verify(page==Place.Themes&&pendingOutfit==null,"enter collection from lobby");
             yield return Press(Sets.sets[0].title);
             yield return Observe("free",60);
+            Mark("Phím kẹo · Sân nhiều màu đổi bằng Cá khô");
+            yield return Press(Sets.sets[StoneArt.Meme].title);
+            yield return Press("Sân");
+            yield return Observe("candy",60);
+            Verify(pieceOrder.Cost==Sets.sets[StoneArt.Meme].price[0]&&pieceOrder.Cost>0&&
+                !Sets.Has(StoneArt.Meme,0,bank.Read(),0)&&bank.Read().balance==initial,"colourful field stays locked in preview");
             Mark("Xem trước · Món quà của từng chương");
             yield return Press(Sets.sets[2].title);
             yield return Press("Linh thú");

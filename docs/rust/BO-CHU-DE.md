@@ -9,6 +9,8 @@ Tại sảnh, mở **Bộ chủ đề**. Tên ở góc phải là bộ bài nh�
 - Mũi tên trái và phải đổi chủ đề. Lên và xuống chọn từng món. Tab chuyển giữa trọn bộ và một món. Enter chọn và xác nhận ở hai bước riêng.
 - Sau khi dùng, cách phối gắn với mã bộ đang chọn. Bộ tự chọn sử dụng ô riêng của người chơi. Bộ chưa lưu cách phối tiếp tục dùng trang trí hiện tại. Các bản đã lưu từ trước khi tách khu loại giữ nguyên cặp viền cũ.
 
+[Hẻm mèo](LINH-THU.md) cho chọn ba mặt sân trầm và ba dáng mèo trong phòng Linh thú. **Phím kẹo** giữ sân nhiều màu cũ như một món mở riêng. Năm bộ cùng dùng một hệ thống tính giá.
+
 ## Dữ liệu và tương thích
 
 [ThemeSets.json](../../unity/MemeDuel/Assets/Resources/ThemeSets.json) chứa mã bền, tên hiển thị, bộ đủ ảnh gợi ý và mã kiểu. Hai dãy giá và chương phải có đúng bảy số theo thứ tự trên. Bộ đầu miễn phí. Mỗi món ở bộ khác có đúng một cách mở. Số chương tính từ 1. Giá và mốc hiện tại để duyệt. Mọi thu nhập từ chơi.

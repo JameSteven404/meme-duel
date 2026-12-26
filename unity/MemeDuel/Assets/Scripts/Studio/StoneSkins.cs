@@ -1,16 +1,21 @@
 namespace MemeDuel
 {
-    // The meme table, then the four materials of the stone one. The numbers are saved in profiles and sent in the
-    // LAN handshake, like those of the printed fields.
+    // The local review of three default surfaces consumes no extra saved or LAN IDs.
+    // The ID sent over a wire stays 0. Only the picture queue sees 5, 6 and 7.
     internal static partial class StoneArt
     {
-        public const int Count=5;
-        static readonly string[] names={"Sân meme","Sa thạch","Đá đêm","Ngọc bích","Gạch bông"};
-        public static string Name(int skin)=>names[skin];
-        public static int Safe(int id)=>id>=0&&id<Count?id:0;
-        // Released stone looks can be seen on a visitor's side too. Ownership
-        // is checked locally at equip time. The old tile set stays in the lab.
-        public static int Shown(int id)=>DuelStage.AllDecor||id<4?Safe(id):0;
+        public const int Count=5, Meme=4, DraftCount=3;
+        static readonly string[] names={"","Sa thạch","Đá đêm","Ngọc bích","Sân meme"};
+        static readonly string[] desks={"Phím khuya","Quán mèo","Băng tím"};
+        public static int BoardOption {get;private set;}
+        public static int Draft(int i)=>(uint)i<DraftCount?i:0;
+        public static void SetBoardOption(int i)=>BoardOption=Draft(i);
+        internal static int PictureID(int id)=>id==0?Count+BoardOption:id;
+        public static string BoardName(int i)=>desks[Draft(i)];
+        public static string Name(int skin)=>skin==0?BoardName(BoardOption):skin>=Count?BoardName(skin-Count):names[skin];
+        public static int Safe(int id)=>(uint)id<Count?id:0;
+        // Appearance on a visiting seat is independent of rights in the local album.
+        public static int Shown(int id)=>Safe(id);
     }
     // The frames of the graveyard and of the banished hole. A choice of its own, whatever the table.
     internal sealed partial class DuelStage

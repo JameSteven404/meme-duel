@@ -39,7 +39,6 @@ namespace MemeDuel
         }
         void BindPropShadow()
         {
-            if(IsStudio&&Outfit){FreePropShadow();return;}
             if((!IsStudio&&(!IsDuel||playing[0]==null||playing[1]==null))||detail==0||
                !SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.RHalf))return;
             if(!caster){

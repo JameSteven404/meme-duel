@@ -33,6 +33,14 @@
       "style": 3,
       "price": [40, 15, 0, 10, 15, 15, 0],
       "chapter": [0, 0, 3, 0, 0, 0, 4]
+    },
+    {
+      "code": "phim",
+      "title": "Phím kẹo",
+      "deck": "verified-meo",
+      "style": 4,
+      "price": [35, 10, 20, 10, 10, 10, 5],
+      "chapter": [0, 0, 0, 0, 0, 0, 0]
     }
   ]
 }

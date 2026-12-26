@@ -40,6 +40,7 @@ namespace MemeDuel
             if(data.graphicsQuality<0||data.graphicsQuality>=qualityNames.Length)data.graphicsQuality=2;
             if(data.readerScale<0||data.readerScale>=readerLabels.Length)data.readerScale=0;
             data.shake=Mathf.Clamp(data.shake,0,2);
+            data.defaultDesk=StoneArt.Draft(data.defaultDesk);data.catForm=StoneArt.Draft(data.catForm);
             data.skin=StoneArt.Safe(data.skin);data.stand=StoneArt.Safe(data.stand);data.ring=StoneArt.Safe(data.ring);data.print=DuelStage.SafePrint(data.print);
             if(data.neon)data.skin=DuelStage.SafePrint(data.skin);
             data.sleeve=StoneArt.Safe(data.sleeve);data.homeArt=StoneArt.Safe(data.homeArt);

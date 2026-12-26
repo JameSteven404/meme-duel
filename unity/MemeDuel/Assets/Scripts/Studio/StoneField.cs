@@ -50,6 +50,7 @@ namespace MemeDuel
         readonly StoneArt.Half[] halves=new StoneArt.Half[2];
         internal int personalGate=-1;
         readonly (int skin,int ring,int stand,int gate)[] laid={(-1,-1,-1,-1),(-1,-1,-1,-1)},wanted={(-1,-1,-1,-1),(-1,-1,-1,-1)};
+        internal bool ShowsDefault(int draft)=>laid[0].skin==StoneArt.Count+draft&&laid[1].skin==StoneArt.Count+draft;
         public int BanishStyle(int seat)=>wanted[seat].gate;
         public int RingStyle(int seat)=>wanted[seat].ring;
         // Set on a stage that is on show. A new choice then keeps the old half until its picture is ready.
@@ -57,6 +58,7 @@ namespace MemeDuel
         public bool live;
         void LayTable(int seat,int skin,int ringStyle,int standStyle)
         {
+            skin=StoneArt.PictureID(skin);
             var old=wanted[seat];
             // The LAN field carries a single rim ID. A visitor's pair keeps
             // that look. The local banished zone may have its own finish.
@@ -144,6 +146,17 @@ namespace MemeDuel
             if(!pet||!pet.isActiveAndEnabled)return;
             MakeBadge(seat,petKinds[seat],pet);
         }
+        public void SetCatOption(int option)
+        {
+            option=StoneArt.Draft(option);
+            if(DuelFamiliar.CatOption==option)return;
+            DuelFamiliar.SetCatOption(option);
+            for(int seat=0;seat<2;seat++)for(int model=0;model<DuelFamiliar.Count;model++){
+                if(badges[seat,model])UnityEngine.Object.Destroy(badges[seat,model]);
+                badges[seat,model]=null;
+            }
+            BindPropShadow();
+        }
         public Texture2D ThemeBadge(int model)
         {
             if(!badges[0,model]){
@@ -151,8 +164,8 @@ namespace MemeDuel
                 var actor=new GameObject("Companion preview");
                 try{
                     actor.transform.position=Vector3.down*60;
-                    var pet=actor.AddComponent<DuelFamiliar>();
-                    pet.Setup(model);pet.SetReducedMotion(true);
+                    var pet=NewMate(model,actor.transform,Vector3.zero);
+                    pet.SetReducedMotion(true);
                     MakeBadge(0,model,pet);
                 }finally{actor.SetActive(false);UnityEngine.Object.Destroy(actor);}
             }
@@ -166,7 +179,7 @@ namespace MemeDuel
                 print=Photograph("Badge "+seat,w,h,seat==0?C(0x0e4a5e):C(0x5c1330),lens=>{
                     pet.SetLookElevation(8);
                     var head=pet.HeadBounds();
-                    lens.orthographic=true;lens.orthographicSize=head.extents.y*1.02f;
+                    lens.orthographic=true;lens.orthographicSize=head.extents.y*1.26f;
                     lens.transform.rotation=Quaternion.Euler(8,seat==0?-12:12,0);
                     // Nothing behind the companion gets into the picture.
                     lens.transform.position=head.center-lens.transform.forward*3;

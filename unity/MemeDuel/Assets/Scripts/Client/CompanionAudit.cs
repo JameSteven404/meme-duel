@@ -118,10 +118,10 @@ namespace MemeDuel
             yield return TapSeatTest(0,true);
             Verify(stage.PodiumAngle(0)==angle&&stage.PodiumLight(0)>0,"light only in reduced mode");
             yield return Press("Quay lại");
-            yield return Press("Ban đầu");yield return Press("Xem trang phục 3D");
-            Verify(stage.Outfit,"original costume");
-            yield return Press("Bộ sân");
-            Verify(!stage.Outfit&&stage.studioIndex==6,"safe switch from costume");
+            yield return Press("Ban đầu");yield return Press("M3");
+            Verify(DuelFamiliar.CatOption==2&&ReadProfile().catForm==2,"local cat shape");
+            yield return Press("M1");yield return Press("Bộ sân");
+            Verify(DuelFamiliar.CatOption==0&&stage.studioIndex==6,"switch cat colour after returning to first shape");
             yield return Press("Sa thạch");yield return Press("Sân in");
             Verify(!Stone&&profile.neon&&profile.skin==3&&stage.studioIndex==6&&!stage.CloseMate,"the stands change with the kind of field");
             yield return Press("Xem gần");Back();yield return Drawn;

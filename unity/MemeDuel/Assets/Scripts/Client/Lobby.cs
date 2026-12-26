@@ -11,16 +11,15 @@ namespace MemeDuel
         bool spinPet,settingsAway,freePending,storyPending;
         int petCue,deckPage,chaptersPick;
         static readonly string[] PetNotes={
-            "Bình luận viên tam thể. Ngồi đâu, chỗ đó thành bàn phím.",
-            "Một chiếc máy chơi game đang học cách thổi nến.",
-            "Đã mua trà. Có thể bình tĩnh trước mọi biến cố.",
-            "Quán quân đua ghế văn phòng. Không ai chắc cậu ấy có bằng lái.",
-            "Cún Shiba mê phá kỷ lục máy thùng.",
-            "Lân con giữ nhịp cho đêm hội đèn lồng.",
-            "Bạch tuộc đeo kính lặn, tám tay đón sóng.",
-            "Thỏ phi hành gia mang một vì sao nhỏ."
+            "Ngồi đâu, chỗ đó thành bàn phím.",
+            "Chuyên nằm lên phím cách lúc bạn cần xác nhận.",
+            "Canh ly trà. Chợp mắt đúng một lượt.",
+            "Biết giả tiếng vịt. Thường chọn sai thời điểm.",
+            "Chạy ba vòng quanh bàn mỗi khi bạn rút bài.",
+            "Thích tiếng trống hơn tiếng mở hộp cá.",
+            "Mực đen trên giấy là do dấu chân ai?",
+            "Cứ thấy trăng là đòi với tay tắt đèn."
         };
-        static readonly string[] HeroNames={"Mướp Atlas","Bit Nova","Yuzu Zen","Quạc Nitro"};
         static readonly string[] CueNames={"Mừng ra bài","Cổ vũ","Tấn công","Mất LP","Hồi LP","Lật bẫy","Thắng","Thua","Chào"};
         // IMGUI adds glyphs on first measurement. Use short runs while the
         // player is reading the menu, not a whole font atlas in one frame.

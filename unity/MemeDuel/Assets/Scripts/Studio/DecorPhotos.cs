@@ -16,7 +16,7 @@ namespace MemeDuel
         // The category on show, or −1. One missing picture is taken per frame.
         public int album=-1;
         public static int Choices(int kind)=>kind==Prints2D?FieldCount:StoneArt.Count;
-        static string PhotoKey(int kind,int i)=>kind+"/"+i;
+        static string PhotoKey(int kind,int i)=>kind+"/"+(kind==Tables?StoneArt.PictureID(i):i);
         public Texture2D Photo(int kind,int i)=>photos.TryGetValue(PhotoKey(kind,i),out var print)?print:null;
         internal Texture2D ThemePhoto(int kind,int i)
         {
