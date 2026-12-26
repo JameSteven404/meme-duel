@@ -16,8 +16,8 @@ Mở **Choi-ngay.html** để xem hướng dẫn có hình khi ngoại tuyến.
 
 ## Thử trong vài phút
 
-1. Ở sảnh, chọn **Hướng dẫn chơi**. Lần đầu, bấm **Swole Doge → Đăng meme** theo mũi tên vàng. Đọc **Kết quả**, bấm **Bước tiếp theo** rồi kéo **Cheems** vào ô sáng. **Thả tay rồi chọn Tag vào • Gắt**. Bạn vừa gọi hai meme trong một lượt.
-2. Chọn **Xem tổng kết → Tập đấu với máy** để giữ bộ vừa học. Bấm **Bắt đầu bài tập** hoặc **Tiếp tục ván tập** nếu đã lưu. Trong ván với máy, nhấn **H** để xem gợi ý, **Enter** để làm theo hoặc tự đi nước khác. **F1** mở luật chơi.
+1. Ở sảnh, bấm **Hướng dẫn chơi**. Trong bài đầu, bấm **Đăng meme** cạnh **Where Banana** rồi chọn **Kết thúc lượt**. Trên màn tổng kết, chọn **Bài tiếp theo**.
+2. Ở bài 2, chọn **Vào khẩu chiến** rồi bấm **Tấn công**. Where Banana có 2.000 Gắt, đánh bại **Mèo Xoay Ú Ì Á** có 300 Gắt. Đối thủ mất 1.700 Fan, còn 6.300. Cho **Mèo Trọc Bingus** đánh thẳng thêm 1.550, đối thủ còn 4.750 Fan. Nhấn **H** để xem gợi ý và **F1** để mở luật chơi.
 3. Trong pha đăng bài, **kéo lá vào ô sáng rồi thả**. Bảng **Chọn cách ra bài** hiện các lệnh hợp lệ. Khi đăng meme, bạn có thể đăng ngửa ở thế gắt hoặc úp ở thế lì. Nhấn **Esc** hoặc bấm chuột phải để hủy trước khi xác nhận.
 4. Muốn đặt nhanh, **bấm lá rồi chọn lệnh hiện ngay trên lá** để game tự xếp ô thông thường. Chỉ cần chọn thêm khi vị trí có tác dụng, có mục tiêu hoặc cần nguyên liệu. Muốn cố định cả lệnh và ô, kéo chính nút lệnh vào ô sáng.
 5. Nhìn **Lượt của bạn** hoặc **Lượt đối thủ** để biết ai đang đi. Khi thấy **Đến lượt bạn đáp trả**, game đang chờ bạn chọn dùng lá hoặc bỏ qua. Nút tròn bên phải sân luôn mang màu của người giữ lượt. Trỏ vào lá rồi bấm **Đọc toàn bộ** nếu lời hiệu ứng dài.
@@ -33,18 +33,23 @@ Nếu trên sân có ba meme và bạn muốn đăng một meme độ hot 5, hã
 - Với một số kiểu triệu hồi, **Chọn ô trên sân** đưa bạn về bàn. Bấm một ô sáng để chốt nước.
 - Khi có nhiều bản phép Kịch bản hoặc Cắt ghép, hãy chọn đúng bản ở tay hay trên sân. Nếu thấy **Nguyên liệu 1 / 1 · Phép 0 / 1**, bạn đã đủ meme và còn thiếu một bản phép. Phép được dùng trước. Meme nguyên liệu chỉ rời chỗ khi phép giải thành công.
 
-## Đọc luồng có ba rep
+## Đọc luồng rep
 
-Khi đã có từ hai rep, bấm **Xem luồng rep** để xem các lá sẽ được xét theo thứ tự nào. Bấm tên lá trong khay ở mép dưới để xem lệnh và phí. Bấm mũi tên ở góc khay nếu muốn thu khay lại để xem tay bài. Chọn **Không đáp trả** sẽ chốt luồng rep ngay. Khi bạn bị đánh, nút này ghi sẵn phần bạn sẽ mất.
+Khi bảng **Xem luồng rep** hiện bên phải, bấm vào đó để đọc từng lá. Bấm **Về bàn đấu** để trở lại đúng nước đang chờ. Chọn **Không đáp trả** để bỏ qua cơ hội này. Luồng bắt đầu giải quyết khi **hai bên liên tiếp bỏ qua**. Nếu có thêm lá kích hoạt, hai bên lại có cơ hội đáp trả.
 
-1. **LẬP LUỒNG REP 1 → 2 → 3.** Mỗi lần đáp trả thêm một rep. Chọn **Không đáp trả** một lần là đủ để **CHỐT LUỒNG REP**. Hết cách đáp, game tự chốt.
-2. **GIẢI QUYẾT 3 → 2 → 1.** Game xét lá cuối trước. Nếu lá 3 vô hiệu bẫy 2, meme bạn gọi ở bước 1 vẫn vào sân.
+### Vì sao Cà khịa không làm bạn mất 700 Fan?
 
-Bấm một lá lúc đang lập hoặc giải luồng rep để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng rep đó. Sau khi giải xong, bấm **Đã giải luồng rep** cạnh thanh lượt để xem nguyên nhân.
+Trong một bài học, mở **Tạm dừng → Danh sách bài → Nâng cao → Bài 13**. Chọn **Vào bài học** hoặc **Tập lại bài này**. Nếu đang ở màn tổng kết, bạn có thể chọn thẳng **Nâng cao**.
+
+Đối thủ dùng **Cà khịa** (1). Bấm **Kích hoạt** để dùng **Phản Đối!** (2). Đối thủ cũng dùng Phản Đối! (3). Mở **Xem luồng rep** để đọc ba lá rồi bấm **Về bàn đấu**. Bấm **Kích hoạt** lần nữa để dùng Phản Đối! thứ hai của bạn (4).
+
+**Giải quyết từ 4 về 1.** Lá 4 chặn lá 3 nên lá 2 vẫn chặn được Cà khịa. Bạn còn đủ 8.000 Fan. Trong bài học, game đợi bạn đi đúng nước mẫu. Trong ván tự do, bạn có thể giữ bẫy cho lần sau.
+
+Bấm một lá lúc đang lập hoặc giải luồng rep để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng rep đó. Sau khi giải xong, bấm **Đã giải luồng rep** ở bên phải bàn để xem nguyên nhân.
 
 Mở **Nhật ký → Đã giải luồng rep → Xem luồng rep** để phân biệt **bị vô hiệu** (lá khác chặn), **mất mục tiêu** (đích không còn hợp lệ) và **ván kết thúc** (chưa kịp xử lý). **Chuyển động → Giảm** tắt phim luồng rep nhưng vẫn giữ nhật ký.
 
-Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả** hoặc **Hướng dẫn chơi → Danh sách bài → Nâng cao → Bài 12 “Rep thứ ba”**, rồi bấm **Thử đáp trả**. Lần này bạn trả trước 600 Fan cho Y U NO (#2). Chọn **Dừng ở #3** thì #3 chặn #2, Swole Doge vào sân. Bấm **Thử cách khác** để quay về #3 rồi chọn **Nối #4**. Lúc này #4 chặn #3, #2 chặn #1, Swole Doge xuống mộ. Bấm **Xem luồng rep** để xem nguyên nhân. Bài thử không ghi vào ván chơi.
+Từ sảnh, bạn cũng có thể chọn **Xem triệu hồi → Khẩu chiến và đáp trả → Tập đáp trả** để mở thẳng bài 13.
 
 ## Tra cứu ngay trên bàn
 
@@ -70,7 +75,9 @@ Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy,
 
 - Vào **Đấu tự do → 4 bộ đủ ảnh**. Thử Mèo Meme đấu với Ai Hỏi ở mức **Tập sự**. Bốn bộ này đã được đối chiếu cả hình và nguồn. Muốn theo cốt truyện, chọn **Chơi cốt truyện** ở sảnh.
 - Vào **Đấu tự do → 35 bộ mẫu**, chọn bộ của bạn rồi bấm **Học cách đánh**. Mở Bộ Tộc Mixi để tập gọi đồng đội theo thứ tự, hoặc chọn Chicken Gang để thử ghép ba meme độ hot 2. Tự đổi nước, xem xưởng chế hoặc chơi tiếp có thể gặp những lá còn chờ ảnh.
-- Trong **Kho bài**, bấm **Sửa bộ** để chỉnh bộ hiện tại. Mở **Tủ bộ bài** nếu muốn chọn bộ mẫu, bộ đã lưu hoặc tạo bộ trống. Tìm lá theo hiệu ứng như “rút 1 lá”. Hai thẻ **Meme tĩnh** và **Meme GIF** tách riêng hai tộc meme; meme GIF chạy ảnh trong khung khi được triệu hồi. Khi bộ hợp lệ, bấm **Rút thử 5 lá** để xem tay mở đầu và **Rút lại** để thử tay khác mà vẫn giữ nguyên bộ.
+- Ở **Bộ của bạn**, chọn một trong **4 bộ đủ ảnh** rồi bấm **Chỉnh bộ trong kho bài**. Chọn **Rút thử 5 lá** và **Rút lại** để so các tay mở đầu. Để trở lại bộ cá nhân, mở **35 bộ mẫu** rồi bấm **Chỉnh bộ trong kho bài**.
+- Trong **Kho bài**, bấm kính lúp hoặc **Ctrl+F** rồi thử tìm “rút 1 lá”. Nhấn **Esc** để rời ô tìm kiếm, **F** để ghim lá đang xem. Hai thẻ **Meme tĩnh** và **Meme GIF** tách riêng hai tộc meme. Chọn **Xem trên sân** để xem ví dụ của lá đó.
+- Chọn **Sửa bộ → Tủ bộ bài** để mở bộ khác hoặc tạo bộ trống. **Chờ ảnh** tính từng bản của lá trong cả bộ chính và xưởng chế. Bộ chính có từ 40 đến 60 lá, xưởng chế tối đa 15 lá. Bấm **Lưu bản sao** để giữ bộ cũ.
 - Chọn **Xem triệu hồi → Remix** để xem hai mèo gọi Hoàng Thượng. Muốn xem hết cảnh, vào **Cài đặt → Trận đấu** và chọn **Đầy đủ** cho cả **Chuyển động** và **Triệu hồi 2D**.
 - Chọn **Kho bài → Phóng to**. Bấm ngắn để lật hoặc giữ và kéo chuột lên xuống, sang trái, sang phải để soi mặt thẻ. R có tên bạc, SR có ánh lam và UR có viền cầu vồng. Chọn **Chuyển động → Giảm** nếu bạn chỉ muốn soi bằng tay.
 - Trong **Kho bài**, tìm “Kẻ Nhảy Múa” hoặc “Vũ Công Người Brazil” để thấy X1–X5. Tên cũ có thể gõ không dấu. **Ricardo Milos** còn trả về Phép Đạo Cụ US18.

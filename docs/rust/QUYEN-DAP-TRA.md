@@ -1,25 +1,29 @@
 # Có thể chọn dùng hiệu ứng trong lượt đối thủ không?
 
-**Có, trong ván thường.** Khi biển giữa sân ghi **Đến lượt bạn đáp trả**, bấm **Xem luồng rep** (có từ rep thứ hai) để xem lá nào được xét trước. Nếu muốn chốt luồng rep ngay, bấm **Không đáp trả**. Nếu muốn nối luồng rep, chọn một lá trong khay ở mép dưới rồi bấm **Đáp trả từ sân** hoặc **Đáp trả từ tay** tùy nguồn lá.
+**Có, trong ván thường.** Khi thấy **Đến lượt bạn đáp trả**, chọn một lá trong khay ở mép dưới rồi bấm **Kích hoạt**. Khi bảng **Xem luồng rep** hiện bên phải, bấm vào đó để đọc từng lá. Bấm **Về bàn đấu** để trở lại đúng nước đang chờ. Chọn **Không đáp trả** để bỏ qua cơ hội này. Luồng bắt đầu giải quyết khi **hai bên liên tiếp bỏ qua**. Nếu có thêm lá kích hoạt, hai bên lại có cơ hội đáp trả.
 
 ## Thử nhìn đúng một đòn đánh
 
 Ở lượt 2, đối thủ dùng **Counter-Terrorists Win** có 3.000 Gắt để đánh **Cứu** có 1.100 Gắt ở ô meme 3 của bạn. Khay ở mép dưới hiện **Nghỉ việc**, một phép rep ngay đã úp ở ô hỗ trợ 1. Lúc này cả hai bên có 8.000 Fan. Việc bấm tên lá chỉ mở lệnh. Bạn vẫn có thể đổi ý.
 
-- **Chọn Nghỉ việc → Đáp trả từ sân.** Ở tình huống này bạn đưa **Cứu** về tay, rút **Toang rồi** và đưa **Nghỉ việc** xuống mộ. Đòn đánh mất mục tiêu. Bạn vẫn còn **8.000 Fan**.
+- **Chọn Nghỉ việc → Kích hoạt.** Ở tình huống này bạn đưa **Cứu** về tay, rút **Toang rồi** và đưa **Nghỉ việc** xuống mộ. Đòn đánh mất mục tiêu. Bạn vẫn còn **8.000 Fan**.
 - **Chọn Không đáp trả.** Bạn giữ **Nghỉ việc** úp trên sân. **Cứu** bị phá và bạn mất 1.900 Fan, còn **6.100 Fan**. Bạn chỉ từ chối cơ hội này. Ở cả hai nhánh, đối thủ đã dùng đòn và tiếp tục lượt.
 
-`InteractionAudit.cs` kiểm tra đúng lúc `Board.active == 1`, `Board.actor == 0`, luồng rep mở và có lệnh `pass`. Ca này kiểm tra mở trạng thái sân rồi trở lại và thực hiện nhánh dùng lá. Trong `MovieAudit.cs`, `ResponseMovie` kiểm cả hai lệnh từ cùng 14 nước đầu của Toang gặp CS, hạt giống 35, máy cấp 1. Dùng `scripts/arena/movie.ps1 -Take response` trên bản dựng có bài thử này. `ActionRail.cs` vẽ bảng chọn. `Decisions.cs` đặt tên lệnh. Nghỉ việc là phép rep ngay TG-20, hiệu ứng `Wind` ở `skills.rs` dòng 142.
+`InteractionAudit.cs` kiểm tra khi `Board.active == 1`, `Board.actor == 0` và có lựa chọn `pass`. Bài kiểm tra thu khay, chọn lại lá đang sáng, mở trạng thái đối thủ rồi trở về đúng nước trước khi xác nhận. Ảnh kiểm tra có tên `reply-prompt`, `reply-folded`, `status-away` và `resolved`.
 
 ## Ba điều dễ nhầm
 
-**Lượt và quyền đáp trả** có thể thuộc hai người khác nhau. Theo `choices.rs` dòng 197–272, lá úp phải qua lượt đặt và đáp ứng điều kiện. Một số lá cho dùng từ tay trong lượt đối thủ khi bạn không có meme. Chỉ khi có ít nhất một phản ứng hợp lệ mới có thêm lựa chọn bỏ qua.
+**Lượt và quyền đáp trả** có thể thuộc hai người khác nhau. Lá phải thỏa điều kiện kích hoạt và đúng thời điểm. Một số lá dùng được từ tay trong lượt đối thủ.
 
-**Chọn dùng hay bỏ qua** diễn ra ngay trên bàn. Người chơi không cần bật cài đặt nào. `resolve.rs` dòng 157–192 và 356–360 xử lý luồng rep ngay khi một bên chọn bỏ qua hoặc hết phản ứng hợp lệ. Các chế độ hỏi của Master Duel chỉ là tham khảo.
+**Chọn dùng hay bỏ qua** diễn ra ngay trên bàn. Trong [turn.rs](../../arena/core/src/duel/turn.rs), nhánh `Win::Chain` chuyển quyền sau lần bỏ qua đầu tiên. Một kích hoạt mới đặt `passes` về 0. Hai lần bỏ qua liên tiếp mới chuyển sang `Win::Resolve`. Nếu không có phản ứng hợp lệ, game có thể tự bỏ qua.
 
-**Hiệu ứng tự áp dụng** không chờ lựa chọn. Chẳng hạn, Lấy đà của Swole Doge tự tăng 250 Gắt đầu mỗi lượt của bạn, tối đa 1.000 Gắt cộng dồn. Xem `skills.rs` dòng 98 và `resolve.rs` dòng 804.
+**Hiệu ứng tự áp dụng** không chờ lựa chọn. Muốn biết điều kiện, bấm vào lời hiệu ứng ở bảng đọc lá.
 
-Trong `arena/data/academy.json`, **bài 12** tập đáp trả bằng lá trên tay ngay trong lượt đối thủ, **bài 13** tập nối luồng rep. Bài hướng dẫn yêu cầu làm đúng nước mẫu. Trong ván thường, bạn có quyền bỏ qua. Muốn so sánh hai kết quả có sẵn, bấm **Thử đáp trả** ở bài 13. Bài thử riêng đưa bạn vào lượt đối thủ, cho nối thêm Phản Đối! ở #4 hoặc dừng ở #3. Bấm **Thử cách khác** để so sánh.
+Trong [danh sách bài](../../arena/data/academy.json), **bài 12** tập đáp trả bằng lá trên tay ngay trong lượt đối thủ. **Bài 13** tập nối luồng rep.
+
+Đối thủ dùng **Cà khịa** (1). Bấm **Kích hoạt** để dùng **Phản Đối!** (2). Đối thủ cũng dùng Phản Đối! (3). Mở **Xem luồng rep** để đọc ba lá rồi bấm **Về bàn đấu**. Bấm **Kích hoạt** lần nữa để dùng Phản Đối! thứ hai của bạn (4).
+
+**Giải quyết từ 4 về 1.** Lá 4 chặn lá 3 nên lá 2 vẫn chặn được Cà khịa. Bạn còn đủ 8.000 Fan. Trong bài học, game đợi bạn đi đúng nước mẫu. Trong ván tự do, bạn có thể giữ bẫy cho lần sau.
 
 ## Tám thuật ngữ theo mức ưu tiên
 

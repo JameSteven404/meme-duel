@@ -8,7 +8,9 @@ Mỗi bên bắt đầu với 8.000 Fan. Đưa Fan bên kia về 0 để thắng
 
 1. Đọc bảng bên phải: dòng đậm là việc cần làm, dòng dưới là lý do.
 2. Lá cần dùng sáng vàng và lệnh đã hiện sẵn cạnh lá. Bấm **Đăng meme** để đưa **Where Banana** ra sân.
-3. Làm tiếp bước hai theo bảng. Xong bước cuối, game hiện màn tổng kết. Chọn **Bài tiếp theo** để học tiếp hoặc **Tập lại bài này** để làm lại.
+3. Bấm **Kết thúc lượt**. Trên màn tổng kết, chọn **Bài tiếp theo** để học tiếp hoặc **Tập lại bài này** để làm lại.
+
+Ở bài 2, chọn **Vào khẩu chiến** rồi bấm **Tấn công**. Where Banana có 2.000 Gắt, đánh bại **Mèo Xoay Ú Ì Á** có 300 Gắt. Đối thủ mất 1.700 Fan, còn 6.300. Cho **Mèo Trọc Bingus** đánh thẳng thêm 1.550, đối thủ còn 4.750 Fan.
 
 Nếu chọn nước khác, game nhắc bằng một dòng chữ và bàn vẫn giữ nguyên để bạn thử lại. Nút **Bước trước** và **Tập lại bước** nằm dưới bảng. Muốn nghỉ hoặc chọn bài khác, bấm **Tạm dừng → Danh sách bài**. Lần sau game đưa bạn về đúng bước đang học.
 
@@ -29,18 +31,19 @@ Các lệnh tùy thuộc vào lá và tình huống. Dùng phím mũi tên để
 
 1. **Xem ai đang đi.** Nhìn nút tròn bên phải bàn. Nút xanh dương có mũi tên hướng xuống là lượt của bạn. Nút đỏ có mũi tên hướng lên là lượt đối thủ. Nếu bảng hỏi đáp trả hiện ra ở giữa mép dưới trong lượt của đối thủ, game đang chờ bạn quyết định. Chủ lượt vẫn là đối thủ.
 2. **Đọc lá.** Trỏ vào một lá để xem hiệu ứng ở bảng trái. Cuộn trong bảng hoặc bấm số trang nếu có nhiều trang. Bấm vào phần chữ để mở chữ lớn. Lá có viền vàng có hiệu ứng dùng được ngay. Viền xanh là lá gọi, úp hoặc đánh được. Hiệu ứng ghi **Tự áp dụng** sẽ tự chạy khi đủ điều kiện.
-3. **Khi được đáp trả**, chọn một lá trong bảng ở mép dưới, đọc mục tiêu và phí rồi chọn lệnh. Khi đã có từ hai rep, bấm **Xem luồng rep** để xem thứ tự. Bấm **Không đáp trả** để chốt luồng rep ngay. Khi bạn bị đánh, nút này ghi sẵn bạn sẽ mất lá nào và bao nhiêu Fan. Luồng rep xử lý từ rep cuối về đầu. Phí đã trả vẫn mất nếu hiệu ứng bị chặn.
+3. **Khi được đáp trả**, chọn lá trong khay ở mép dưới để đọc lệnh và phí. Khi bảng **Xem luồng rep** hiện bên phải, bấm vào đó để đọc từng lá. Bấm **Về bàn đấu** để trở lại đúng nước đang chờ. Chọn **Không đáp trả** để bỏ qua cơ hội này. Luồng bắt đầu giải quyết khi **hai bên liên tiếp bỏ qua**. Nếu có thêm lá kích hoạt, hai bên lại có cơ hội đáp trả. Luồng xử lý từ rep cuối về đầu. Phí đã trả vẫn mất nếu hiệu ứng bị chặn.
 4. **Khẩu chiến.** Lượt đầu tiên của ván chưa được đánh. Từ lượt 2, bấm nút tròn bên phải bàn, chọn **Vào khẩu chiến**, rồi chọn meme thế gắt, bấm **Tấn công** rồi chọn meme địch. Bạn cũng có thể kéo meme của mình thẳng tới mục tiêu. Khi đối thủ trống meme, chọn **Đánh trực tiếp** hoặc kéo đến linh thú bên dưới thanh Fan của họ.
 5. **Kết thúc lượt.** Sau khẩu chiến có thể **Sang Hậu chiến** để ra bài tiếp. Khi đã xong, bấm nút tròn rồi chọn **Kết thúc lượt**. Nếu còn quá sáu lá trên tay, chọn lá bỏ xuống mộ cho tới khi còn sáu.
 
-## Vì sao đối thủ dùng bẫy mà meme vẫn vào sân?
+## Vì sao Cà khịa không làm bạn mất 700 Fan?
 
-1. **LẬP LUỒNG REP 1 → 2 → 3.** Bạn gọi meme (1). Đối thủ trả 600 Fan để dùng bẫy chặn lần gọi (2). Bạn đáp bằng lá có thể vô hiệu bẫy (3). Meme vẫn đang chờ.
+Trong một bài học, mở **Tạm dừng → Danh sách bài → Nâng cao → Bài 13**. Chọn **Vào bài học** hoặc **Tập lại bài này**. Nếu đang ở màn tổng kết, bạn có thể chọn thẳng **Nâng cao**.
 
-   Game **CHỐT LUỒNG REP** ngay khi một bên chọn **Không đáp trả** (Pass) hoặc hết cách đáp. Từ đây hai bên không thể nối thêm lá.
-2. **GIẢI QUYẾT 3 → 2 → 1.** Lá 3 vô hiệu bẫy 2. Đối thủ vẫn mất 600 Fan. Đến 1, meme của bạn vào sân.
+Đối thủ dùng **Cà khịa** (1). Bấm **Kích hoạt** để dùng **Phản Đối!** (2). Đối thủ cũng dùng Phản Đối! (3). Mở **Xem luồng rep** để đọc ba lá rồi bấm **Về bàn đấu**. Bấm **Kích hoạt** lần nữa để dùng Phản Đối! thứ hai của bạn (4).
 
-Bấm một lá lúc đang lập hoặc giải luồng rep để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng rep đó. Sau khi giải xong, bấm **Đã giải luồng rep** cạnh thanh lượt để xem nguyên nhân.
+**Giải quyết từ 4 về 1.** Lá 4 chặn lá 3 nên lá 2 vẫn chặn được Cà khịa. Bạn còn đủ 8.000 Fan. Trong bài học, game đợi bạn đi đúng nước mẫu. Trong ván tự do, bạn có thể giữ bẫy cho lần sau.
+
+Bấm một lá lúc đang lập hoặc giải luồng rep để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng rep đó. Sau khi giải xong, bấm **Đã giải luồng rep** ở bên phải bàn để xem nguyên nhân.
 
 Vào **Nhật ký → Đã giải luồng rep → Xem luồng rep**. Đọc cột **Kết quả** và bấm lá trong cột **Nguyên nhân** nếu có.
 
@@ -50,7 +53,7 @@ Vào **Nhật ký → Đã giải luồng rep → Xem luồng rep**. Đọc cộ
 
 **Chuyển động → Giảm** tắt phim luồng rep nhưng vẫn giữ nhật ký.
 
-Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả** hoặc **Hướng dẫn chơi → Danh sách bài → Nâng cao → Bài 13**, rồi bấm **Thử đáp trả**. Lần này bạn trả trước 600 Fan cho Y U NO (#2). Chọn **Dừng ở #3** thì #3 chặn #2, Swole Doge vào sân. Bấm **Thử cách khác** để quay về #3 rồi chọn **Nối #4**. Lúc này #4 chặn #3, #2 chặn #1, Swole Doge xuống mộ. Bấm **Xem luồng rep** để xem nguyên nhân. Bài thử không ghi vào ván chơi.
+Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả → Tập đáp trả** để mở thẳng bài 13. Tập lại bài không làm mất ván tự do đã lưu.
 
 ## Khi chưa biết bấm đâu
 
@@ -89,8 +92,9 @@ Trên sân, bạn có thể bấm vào linh thú. Nếu bảng thông tin che m�
 ## Từ nước mẫu tới một ván của bạn
 
 - **Thử bộ khác.** Vào **Đấu tự do → 35 bộ mẫu → Bộ của bạn**, chọn một bộ rồi bấm **Học cách đánh**. Ván tập của từng bộ, ván tự do, cốt truyện và tiến độ bài học được lưu riêng.
-- **Tự xếp bộ.** Trong **Kho bài**, chọn **Sửa bộ** để chỉnh bộ hiện tại. Muốn đổi bộ, mở **Tủ bộ bài** rồi chọn **Bộ mẫu**, **Đã lưu** hoặc **Tạo bộ trống**. Tìm lá theo hiệu ứng như “rút 1 lá”. Cả bộ hiện ở cột phải: bấm một lá để thêm, bớt hoặc **Đổi** lấy lá đang chọn trong kho, bấm chuột phải để bớt nhanh một bản. Chọn **Lưu bản sao** để giữ bộ cũ.
-- **Thử tay mở đầu.** Khi sửa bộ, bấm **Rút thử 5 lá** để xem bài trước lần rút đầu lượt. Nếu nút bị mờ, sửa lỗi của bộ trước. Bấm lá để đọc chi tiết hoặc chọn **Rút lại** để thử tay khác. Bộ bài và ván đang chơi vẫn giữ nguyên.
+- **Tìm lá.** Trong **Kho bài**, nhấn **Ctrl+F** hoặc bấm kính lúp, gõ tên, mã lá hay cụm từ như “rút 1 lá”. Nhấn **Esc** để rời ô tìm kiếm. Bấm **Xem trên sân** để xem một nước đi có lá vừa chọn. Nhấn **F** để ghim lá.
+- **Tự xếp bộ.** Chọn **Sửa bộ → Tủ bộ bài** để mở **Bộ mẫu**, **Đã lưu**, **4 bộ đủ ảnh** hoặc **Tạo bộ trống**. Số **Chờ ảnh** tính cả các bản trùng. Bộ chính cần 40–60 lá, xưởng chế có tối đa 15 lá. Trong cột phải, chọn lá để thêm, bớt hoặc **Đổi** lấy lá đang chọn trong kho. Bấm chuột phải để bớt nhanh một bản. Chọn **Lưu bản sao** để giữ bộ cũ.
+- **Thử tay mở đầu.** Trong **Đấu tự do → 4 bộ đủ ảnh → Bộ của bạn**, chọn bộ rồi bấm **Chỉnh bộ trong kho bài → Rút thử 5 lá**. Bấm một lá để đọc chi tiết hoặc chọn **Rút lại** để thử tay khác. Bộ bài và ván đang chơi vẫn giữ nguyên. Khi tự xếp bài, cần sửa các lỗi của bộ trước khi rút thử.
 - **Xem lại nước đi.** Sau khi đấu với máy, bấm **Xem lại ván này** hoặc về sảnh mở **Ván đã chơi**. Chọn một ván rồi dùng **←** và **→** để lùi, tiến từng nước. Máy lưu tối đa 12 ván ngoại tuyến gần nhất. Ván LAN không nằm trong danh sách này.
 
 Đọc thêm [cách mở game](CHOI-NGAY.md), [luật chi tiết](LUAT.md), [chơi cùng bạn trên LAN](LAN.md) và [bản đồ mã nguồn](../BAN-DO.md).
