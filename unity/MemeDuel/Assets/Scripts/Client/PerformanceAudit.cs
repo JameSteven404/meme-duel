@@ -33,6 +33,29 @@ namespace MemeDuel
             yield return Drawn;
             libraryRoom.CheckFirstShelf();
             Verify(libraryRoom.PerformancePages==(db.Playable+17)/18,"return to default collection");
+            var monitor=G.Drawn;
+            int phase=0;
+            try{
+                G.Drawn=(source,rendered,area,style)=>{
+                    monitor?.Invoke(source,rendered,area,style);
+                    if(source!="KHO BÀI"||phase!=0)return;
+                    libraryRoom.SendFindKey();
+                    phase++;
+                };
+                yield return Drawn;yield return Drawn;
+                Verify(phase==1&&libraryRoom.EditingSearch,"Ctrl+F enters the gallery search");
+                Snap("find-focus");
+                Back();yield return Drawn;
+                Verify(page==Place.Library&&!libraryRoom.EditingSearch,"first Escape leaves the field");
+                Snap("find-available");
+                G.Probe=new Vector2(521,152);G.ProbeClick=true;
+                yield return Drawn;yield return Drawn;
+                Verify(libraryRoom.EditingSearch,"magnifier also focuses search");
+                Back();yield return Drawn;
+                Back();yield return Drawn;
+                Verify(page==Place.Home,"next Escape returns home");
+            }
+            finally{G.Drawn=monitor;G.Probe=noPointer;G.ProbeClick=false;}
         }
 
         // Dispatched before the screenshot suite's 14-frame delay. The first
@@ -231,6 +254,20 @@ namespace MemeDuel
 
     internal sealed partial class CollectionRoom
     {
+        internal bool EditingSearch=>searchFocused;
+        internal void SendFindKey()
+        {
+            int before=pins.Count;
+            var repaint=Event.current;
+            try{
+                Event.current=new Event{type=EventType.KeyDown,keyCode=KeyCode.F,modifiers=EventModifiers.Control};
+                Keys();
+                if(!focusSearch||pins.Count!=before||Event.current.type!=EventType.Used)
+                    throw new InvalidOperationException("Ctrl+F must not pin a card");
+            }
+            finally{Event.current=repaint;}
+        }
+
         internal void SearchOnFirstFrame()
         {
             if(nextRule!=0)throw new InvalidOperationException("Expected a cold index");

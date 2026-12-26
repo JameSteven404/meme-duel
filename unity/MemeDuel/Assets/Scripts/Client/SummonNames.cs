@@ -2659,7 +2659,9 @@ mostr[oi]\b|meme
             Regex last=null;bool open=true;
             foreach(var (gate,find,put) in ready[language]??=Read(rules[language])){
                 if(gate!=last){last=gate;open=gate==null||gate.IsMatch(key);}
-                if(open)text=find.Replace(text,put);
+                // Almost every pattern misses a particular caption. On Mono an
+                // unsuccessful Replace still prepares replacement bookkeeping.
+                if(open&&find.IsMatch(text))text=find.Replace(text,put);
             }
             return text;
         }

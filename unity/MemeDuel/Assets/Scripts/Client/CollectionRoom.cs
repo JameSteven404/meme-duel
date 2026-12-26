@@ -58,6 +58,7 @@ namespace MemeDuel
         string query = "", notice, issue;
         float noticeUntil;
         bool warning, readOnly, isEditor, onExtra, fromDeck, flipped, dirty, blur;
+        bool focusSearch, searchFocused;
         DeckShelf shelf;
         bool allowReviewed;
         int page, shelfPage, selected = -1, deckPick = -1;
@@ -322,9 +323,14 @@ namespace MemeDuel
             LoadDeck(start, editing);
         }
 
-        public bool Escape()
+        public bool Escape(bool fromKey = true)
         {
             blur = true;
+            if (fromKey && modal == Window.None && searchFocused)
+            {
+                focusSearch = searchFocused = false;
+                return true;
+            }
             if (modal == Window.Inspect && sourceVisible) { ShowSource(false); return true; }
             if (modal != Window.None)
             {
@@ -876,7 +882,7 @@ namespace MemeDuel
         public void Draw(Action exit, Action<Deck> choose, Action<int> openFraming = null)
         {
             RefreshFraming();
-            if (blur) { GUI.FocusControl(null); blur = false; }
+            if (blur) { GUI.FocusControl(null); blur = focusSearch = searchFocused = false; }
             bool blocked = G.Block;
             if (!blocked) Keys();
             G.Block = blocked || modal != Window.None;
@@ -885,6 +891,8 @@ namespace MemeDuel
             Preview(openFraming);
             Gallery();
             if (isEditor) Editor(choose);
+            if (Event.current.type == EventType.Repaint)
+                searchFocused = !G.Block && GUI.GetNameOfFocusedControl() == SearchField;
             G.Block = blocked;
             if (modal != Window.None)
             {
@@ -920,6 +928,12 @@ namespace MemeDuel
                 return;
             }
             if (modal != Window.None && modal != Window.Inspect) return;
+            if (e.keyCode == KeyCode.F && e.control && !e.alt)
+            {
+                if (modal == Window.None) focusSearch = true;
+                e.Use();
+                return;
+            }
             string field = GUI.GetNameOfFocusedControl();
             if (field == SearchField || field == NameField)
             {
@@ -967,7 +981,7 @@ namespace MemeDuel
             bool hot = Hot(back);
             Border(back, hot ? Lit : Card, hot ? Ivory : Thin, 4, 2);
             Chevron(back.center, -1, Ivory, 9);
-            if (Hit(back, "Quay lại") && !Escape()) exit();
+            if (Hit(back, "Quay lại") && !Escape(false)) exit();
             Text(R(120, 28, 288, 56), isEditor ? "SỬA BỘ BÀI" : "KHO BÀI", 28, Ivory, Face.Bold);
             if (!isEditor)
             {
@@ -1016,13 +1030,6 @@ namespace MemeDuel
 
         string InputField(Rect r, string value, string control, string hint, int limit)
         {
-            int script = DuelLanguage.Script(value);
-            var searchStyle = inputStyles[script];
-            if (searchStyle == null)
-            {
-                inputStyles[script] = searchStyle = new GUIStyle(TextStyle(17, Face.Plain, TextAnchor.MiddleLeft, false, script));
-                searchStyle.normal.textColor = searchStyle.focused.textColor = Ivory;
-            }
             bool focused = !G.Block && GUI.GetNameOfFocusedControl() == control;
             Border(r, Night, focused ? Mint : Hot(r) ? Sky : Rail, 9, focused ? 2 : 1);
             bool search = control == SearchField;
@@ -1034,14 +1041,44 @@ namespace MemeDuel
             }
             float start = search ? 43 : 12;
             Rect field = R(r.x + start, r.y + 4, r.width - start - (search ? 39 : 12), r.height - 8);
+            if (search && Hit(R(r.x, r.y, start, r.height), "Tìm kiếm")) focusSearch = true;
             if (G.Block) Text(field, value, 17, Ivory, verbatim: true);
             else
             {
+                int script = DuelLanguage.Script(value);
+                var searchStyle = inputStyles[script];
+                if (searchStyle == null)
+                {
+                    inputStyles[script] = searchStyle = new GUIStyle(TextStyle(17, Face.Plain, TextAnchor.MiddleLeft, false, script));
+                    searchStyle.normal.textColor = searchStyle.focused.textColor = Ivory;
+                }
                 GUI.SetNextControlName(control);
                 string input = GUI.TextField(field, value, limit, searchStyle);
                 if (input != value) value = Clean(input, limit);
+                if (search && focusSearch)
+                {
+                    GUI.FocusControl(control);
+                    focused = GUI.GetNameOfFocusedControl() == control;
+                    if (focused)
+                    {
+                        focusSearch = false;
+                        var editor = (TextEditor)GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl);
+                        editor.SelectAll();
+                    }
+                }
             }
-            if (!focused && string.IsNullOrEmpty(value)) Text(field, hint, 16, Pale, Face.Plain, TextAnchor.MiddleLeft, false, 13);
+            if (!focused && string.IsNullOrEmpty(value))
+            {
+                if (search && !isEditor)
+                {
+                    field.width -= 20;
+                    var shortcut = R(r.xMax - 54, r.y + 10, 46, 28);
+                    Border(shortcut, Card, Rail, 4);
+                    Mid(shortcut, "Ctrl+F", 12, Pale);
+                    if (Hit(shortcut, "Ctrl+F")) focusSearch = true;
+                }
+                Text(field, hint, 16, Pale, Face.Plain, TextAnchor.MiddleLeft, false, 13);
+            }
             if (search && value.Length > 0)
             {
                 Rect clear = R(r.xMax - 38, r.y + 4, 34, r.height - 8);
