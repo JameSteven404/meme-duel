@@ -57,7 +57,9 @@ namespace MemeDuel
             var ev=Event.current;
             bool available=Hot(rect)&&!Consumed;
             if(Probe.HasValue){
-                if(available&&Hit(rect,"Thử "+Names[which],true)){
+                // Register the close-up before the test pointer moves here.
+                // Hit still requires a live, unconsumed click inside the view.
+                if(Hit(rect,"Thử "+Names[which],true)){
                     if(stage.OnSampleStand(which,Mouse))TryStand(which);
                     else CueMate(which,"tap");
                 }
