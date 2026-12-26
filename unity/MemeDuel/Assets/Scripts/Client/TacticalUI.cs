@@ -266,10 +266,13 @@ namespace MemeDuel
             Border(R(386,145,828,587),Panel,key,21,2);
             Mid(R(445,189,710,49),"LƯỢT "+Board.turn+"     /     "+Board.rev+" NƯỚC ĐI",17,Pale);
             Mid(R(422,242,758,126),Board.winner==0?"BẠN THẮNG!":Board.winner==1?"THUA RỒI":"HÒA",71,key,Face.Smash);
-            bool prize=episode>=0&&Board.winner==0&&!needsSave;
-            Mid(R(435,prize?358:373,730,prize?36:50),VictoryLabel(Board),23,Ivory,Face.Bold,15);
+            // A completed chapter can still have a pending album credit.
+            // Its dialogue and replay remain available while the proof waits.
             bool retryWin=FreeWinPending;
-            if(!needsSave&&!retryWin){FinalPlate(0);FinalPlate(1);}
+            bool notice=retryWin||winReceiptPending&&savedAtEnd&&episode>=0&&!isReview&&!NetworkMatch&&Board.winner==0;
+            bool prize=episode>=0&&Board.winner==0&&!needsSave&&!notice;
+            Mid(R(435,prize?358:373,730,prize?36:50),VictoryLabel(Board),23,Ivory,Face.Bold,15);
+            if(!needsSave&&!notice){FinalPlate(0);FinalPlate(1);}
             if(NetworkMatch){NextRoundPanel();return;}
             bool story=episode>=0;
             if(needsSave&&!string.IsNullOrEmpty(saveIssue)){
@@ -278,8 +281,8 @@ namespace MemeDuel
                 if(Button(R(452,608,696,48),"Rời không lưu"))Pop(Overlay.Abandon);
                 return;
             }
-            if(retryWin)Text(R(442,429,717,75),PendingWinMessage,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,13);
-            if(story&&Board.winner==0){
+            if(notice)Text(R(442,429,717,75),PendingWinMessage,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,13);
+            if(prize){
                 Picture(R(390,137,144,144),Award(episode));
                 Mid(R(435,394,730,32),"Đã nhận   /   "+Current.prize,20,Sun,Face.Bold,15);
             }

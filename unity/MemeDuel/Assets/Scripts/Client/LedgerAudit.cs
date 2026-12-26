@@ -45,7 +45,7 @@ namespace MemeDuel
                 " · active "+pages.All.Active+" · shelved "+pages.All.Shelved+" · families "+pages.ByFamily.Values.Count(p=>p.Total>0);
         }
 
-        void CheckDelayedPrize(MatchFile win,Board end,int giftCount)
+        IEnumerator CheckDelayedPrize(MatchFile win,Board end,int giftCount)
         {
             var root=Journal.Root;
             try{
@@ -56,7 +56,19 @@ namespace MemeDuel
                 var flags=File.GetAttributes(path);
                 try{
                     File.SetAttributes(path,flags|FileAttributes.ReadOnly);
-                    Verify(!CreditLocalWin("chapter",win,end)&&Journal.Has(name),"valid win retained while ledger read-only");
+                    var priorDraw=G.Drawn;
+                    bool priorPending=winReceiptPending;
+                    try{
+                        winReceiptPending=!CreditLocalWin("chapter",win,end);
+                        Verify(winReceiptPending&&!FreeWinPending&&Journal.Has(name),"valid win retained while ledger read-only");
+                        var shown=new System.Collections.Generic.HashSet<string>();
+                        G.Drawn=(source,text,r,style)=>{priorDraw?.Invoke(source,text,r,style);shown.Add(source);};
+                        yield return Drawn;
+                        Verify(showResult&&shown.Contains(PendingWinMessage)&&!shown.Contains("Đã nhận   /   "+Current.prize)&&
+                            shown.Contains("XEM ĐOẠN KẾT")&&shown.Contains("Xem lại ván này")&&
+                            shown.Contains("Về sảnh")&&!shown.Contains("Thử lưu kết quả"),"chapter notice and normal buttons");
+                        Snap("chapter-wait");
+                    }finally{G.Drawn=priorDraw;winReceiptPending=priorPending;}
                     RecoverPendingWins();
                     Verify(CardAlbum.Read().balance==0&&Directory.GetFiles(Journal.Root,"pending-*.json").Length==1,
                         "no debit, no second proof for the same win");
@@ -115,7 +127,7 @@ namespace MemeDuel
             Verify(SaveGame(),"second save");
             var saved=ReadMatch("chapter",out var end);
             Verify(saved!=null&&end.winner==0&&wallet.Read().Version==earned.Version,"resuming the winning tape pays once");
-            CheckDelayedPrize(saved,end,gift.Length);
+            yield return CheckDelayedPrize(saved,end,gift.Length);
             var prior=earned.Version;
             File.WriteAllText(Journal.PathOf(AlbumBank.FileKey),"{bad");
             Verify(wallet.Read().rewards.Count==0,"backup predates victory");
