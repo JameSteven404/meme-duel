@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('smoke','toss','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','menus','feedback','long','framing','chain','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','fight','festival','curated','clip','clipaudio','clock','ending','sounds')][string] $Scenario='smoke',
+    [ValidateSet('smoke','toss','newrules','preview','all','names','stone','popcat','measured','motion','clan','click','movie','menus','feedback','long','framing','chain','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','fight','festival','curated','clip','clipaudio','clock','ending','sounds','botframes')][string] $Scenario='smoke',
     [string] $Label,
     [int] $Width=1600, [int] $Height=900,
     [string] $Player,
@@ -235,6 +235,15 @@ if ((Test-Path -LiteralPath $log)){
     $bad | Select-Object -First 15 | ForEach-Object { Write-Output $_.Line }
 }
 if ($job.ExitCode -ne 0 -or !(Test-Path -LiteralPath $done)) {throw "QA failed ($($job.ExitCode)). Inspect $log"}
+if ($Scenario -eq 'botframes') {
+    foreach ($name in 'bot-frames.csv','bot-calls.csv','bot-summary.csv') {
+        $report=Join-Path $folder $name
+        if (!(Test-Path -LiteralPath $report -PathType Leaf) -or !(Import-Csv -LiteralPath $report | Select-Object -First 1)) {
+            throw "Missing bot timing samples. Inspect $report"
+        }
+    }
+    Import-Csv -LiteralPath (Join-Path $folder 'bot-summary.csv') | Format-Table -AutoSize | Out-String -Width 160
+}
 if ($CompanionLanguage) {
     $saved=Get-Content -LiteralPath $profilePath -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($saved.language -cne $CompanionLanguage -or $saved.familiar -ne 6 -or $saved.skin -ne 3) {

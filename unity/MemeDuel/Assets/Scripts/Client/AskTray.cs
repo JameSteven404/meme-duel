@@ -206,9 +206,9 @@ namespace MemeDuel
         // The rival thinks in several small answers. Only one that changes the table is worth a look.
         Packet BotMove()
         {
-            var next=Engine.Bot(Board.rev,match.level);
+            var next=Engine.Bot(Board.rev,match.level,botFrames);
             for(int k=0;k<60&&next.state.actor==1&&next.view.events.Length<=eventsSeen;k++)
-                next=Engine.Bot(next.state.rev,match.level);
+                next=Engine.Bot(next.state.rev,match.level,botFrames);
             return next;
         }
         string PickLabel(int n)

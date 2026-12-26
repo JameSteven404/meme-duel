@@ -102,12 +102,17 @@ namespace MemeDuel
             yield return Press(StockLabel);
             yield return Press("Bộ của máy");yield return Press("deck 0");
             yield return Press("Bộ của bạn");yield return Press("deck 6");
+            yield return Press("Cao thủ");
+            Verify(profile.difficulty==2,"expert level");Snap("expert");
+            yield return Press("Chiến thuật");
+            Verify(profile.difficulty==1,"tactician level");Snap("tactics");
             yield return Press("Tập sự");
             Verify(profile.difficulty==3&&profile.away==0&&profile.home==6,"setup");
             Snap("easy");
             seedForTest=105;
             yield return Press("VÀO TRẬN");
             Verify(page==Place.Arena&&!isReview&&match.level==3&&Board.rev==0,"new duel");
+            Verify(Journal.Read<Profile>("player").difficulty==3,"remember difficulty on entry");
             for(int k=0;k<180&&dealing&&dealClock<1;k++)yield return Drawn;
             if(dealing){Snap("deal");yield return Press("Bỏ qua   [Space]");}
             yield return WaitForHuman();
@@ -128,7 +133,7 @@ namespace MemeDuel
                     yield return Press("LƯU VÀ VỀ SẢNH");
                     Verify(Journal.Has("table")&&page==Place.Home,"saved to home");
                     yield return Press("TIẾP TỤC ĐẤU TỰ DO");
-                    Verify(Board.rev==saved&&JsonUtility.ToJson(packet.view)==state,"resume exact state");
+                    Verify(match.level==3&&Board.rev==saved&&JsonUtility.ToJson(packet.view)==state,"resume exact state and level");
                 }
                 int revision=Board.rev;
                 int advice=Engine.Hint();
@@ -255,6 +260,7 @@ namespace MemeDuel
                 seedForTest=unchecked((uint)(53511619+free*313721));
                 StartGame(story?run:-1,true);EndDeal();
                 Verify(page==Place.Arena&&Board.rev==0&&!isReview,"fresh match "+run);
+                Verify(match.level==(story&&run<2?0:profile.difficulty),"match difficulty "+run);
                 Verify(Board.sides[1].hand.Length>=5&&Board.sides[0].hand.Length>=5,"initial hand");
                 // A chapter may be lost. Following the hints has to win it within a few tries.
                 for(int tries=1;;tries++){

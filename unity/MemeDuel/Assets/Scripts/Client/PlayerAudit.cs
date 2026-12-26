@@ -123,6 +123,7 @@ namespace MemeDuel
             if(scenario=="academy"){yield return AcademyTest();yield break;}
             if(scenario=="practice"){yield return PracticeTest();yield break;}
             if(scenario=="long"){yield return LongTest();yield break;}
+            if(scenario=="botframes"){yield return BotFramesTest();yield break;}
             if(scenario=="all"){yield return FramingTest();toastEnd=0;yield return Drawn;}
             Snap("home");
             GoSetup();yield return Drawn;yield return Drawn;Snap("setup");

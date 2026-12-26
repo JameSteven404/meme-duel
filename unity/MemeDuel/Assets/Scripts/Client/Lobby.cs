@@ -196,6 +196,10 @@ namespace MemeDuel
             if(Tab(R(864,688,third,48),"Tập sự",profile.difficulty==3))profile.difficulty=3;
             if(Tab(R(864+third+8,688,third,48),"Chiến thuật",profile.difficulty==1))profile.difficulty=1;
             if(Tab(R(864+2*(third+8),688,third,48),"Cao thủ",profile.difficulty==2))profile.difficulty=2;
+            string style=profile.difficulty==3?"Chọn nước có lợi đầu tiên. Hợp để thử bộ mới.":
+                         profile.difficulty==2?"Tính trước nhiều nước, kể cả cách bạn có thể đáp trả.":
+                         "So sánh hiệu ứng, chi phí và mục tiêu trước khi ra bài.";
+            Text(R(864,740,right-864,36),style,17,Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
             if(Button(R(left,Foot-64,240,64),"Linh thú  /  "+Names[profile.familiar],null,true,16)){
                 wardrobeFromSetup=true;Change(Place.Mascots);
             }
