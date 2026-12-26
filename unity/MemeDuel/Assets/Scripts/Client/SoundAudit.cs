@@ -107,6 +107,14 @@ namespace MemeDuel
             }
         }
 
+        static double CutWeight(int distance)
+        {
+            const int edge=3*48000/1000;
+            if(distance>=edge)return 1;
+            double t=distance/(double)(edge-1);
+            return t*t*(3-2*t);
+        }
+
         // Read actual output, not the list of scheduled cues. The audition at frame
         // three stays at normal speed while the battle is frozen in the middle of a hit.
         void CheckSoundCapture()
@@ -136,6 +144,8 @@ namespace MemeDuel
                         int pos=(int)at*2+ch;
                         double value=n==3 ? flip[i*2+ch] : rates[n]==0 ? 0 :
                             attack[pos]+(attack[pos+2]-attack[pos])*(at-(int)at);
+                        if(n is 1 or 3 or 6)value*=CutWeight(block-1-i);
+                        if(n==4)value*=CutWeight(i);
                         int got=BitConverter.ToInt16(wav,44+4*(n*block+i)+2*ch);
                         if(Math.Abs(got-value*.5*32767)>2)
                             throw new InvalidDataException("Audio transport mismatch at "+n+"/"+i+"/"+ch);
@@ -149,12 +159,12 @@ namespace MemeDuel
         // audition. The loop keeps its exact position through every silent frame.
         void CheckMuteEdges()
         {
-            const int block=48000/movieRate,edge=48000/200;
+            const int block=48000/movieRate,edge=48000/200,frames=91;
             string path=Path.Combine(audit,"sound-mute.wav");
             audioBus.SetBattle(true);audioBus.SetVolume(0,0);
             audioBus.BeginCapture(movieRate);
             try{
-                for(int n=0;n<87;n++){
+                for(int n=0;n<frames;n++){
                     switch(n){
                         case 0:case 1:case 80:case 81:case 84:audioBus.SetVolume(0,0);break;
                         case 18:audioBus.SetVolume(.25f,.5f);audioBus.Cue("lose");break;
@@ -165,24 +175,36 @@ namespace MemeDuel
                         case 77:audioBus.StopPreview();break;
                         case 82:audioBus.SetPlayback(false,.75f,0);audioBus.SetVolume(.25f,.5f);break;
                         case 85:audioBus.SetVolume(.25f,.5f);break;
+                        // The music can fade out and back without softening a fresh attack.
+                        case 87:audioBus.SetVolume(0,.5f);break;
+                        case 88:audioBus.SetPlayback(false,1,0);audioBus.Cue("attack");break;
+                        case 89:audioBus.SetVolume(.25f,.5f);break;
                     }
                     Verify(audioBus.ClipGain==0,"private clip blocked while recording");
                     audioBus.CaptureFrame();
                 }
             }finally{audioBus.EndCapture(path);}
             var wav=File.ReadAllBytes(path);
-            Verify(wav.Length==44+87*block*4&&audioBus.ClipGain==.5f,"mute length and restored effects gain");
+            Verify(wav.Length==44+frames*block*4&&audioBus.ClipGain==.5f,"mute length and restored effects gain");
             var song=PackedSound("nhac-tran");var result=PackedSound("thua-1");var hit=PackedSound("trung-1");
-            for(int n=0;n<86;n++){
-                bool silent=n<18||n is 80 or 81 or 84;
-                if(!silent&&n is not (34 or 45 or 49 or 76 or 79 or 82 or 83 or 85))continue;
+            var attack=PackedSound("lao-1");
+            for(int n=0;n<frames-1;n++){
+                bool silent=n<18||n is 80 or 81 or 84 or 87;
+                if(!silent&&n is not (34 or 45 or 49 or 50 or 51 or 76 or 79 or 82 or 83 or 85 or 86 or 88 or 89))continue;
                 for(int i=0;i<block;i++)for(int ch=0;ch<2;ch++){
                     int p=2*(n*block+i)+ch;
-                    // At 34 the result survived a skip, at 49 the first audition
-                    // is active. By 76 repeated taps must have let the music back.
-                    double want=silent?0:song[p]*.25*(n is 34 or 49 ? .36 : 1);
-                    if(n==34)want+=result[p-2*18*block]*.5;
-                    if(n is 49 or 76)want+=hit[p-2*(n==49?46:71)*block]*.5;
+                    // The result survives skip until the seek at 35. Replacing a preview
+                    // at 51 only softens the old tail. By 76 the music must be back.
+                    double want=silent||n==88?0:song[p]*.25*(n is 34 or 49 or 50 or 51 ? .36 : 1);
+                    double release=CutWeight(block-1-i);
+                    if(n==34)want+=result[p-2*18*block]*.5*release;
+                    if(n is 49 or 50 or 51 or 76){
+                        int first=n==76?71:n==51?51:46;
+                        want+=hit[p-2*first*block]*.5*(n is 50 or 76?release:1);
+                    }
+                    if(n==86)want*=release;
+                    if(n==89)want*=CutWeight(i);
+                    if(n is 88 or 89)want+=attack[p-2*88*block]*.5;
                     if(n is 79 or 83)want*=Math.Min(1,(block-1-i)/(double)edge);
                     if(n is 82 or 85)want*=Math.Min(1,i/(double)edge);
                     int actual=BitConverter.ToInt16(wav,44+2*p);
@@ -190,7 +212,7 @@ namespace MemeDuel
                         throw new InvalidDataException("Music or mute mismatch at "+n+"/"+i+"/"+ch);
                 }
             }
-            Debug.Log("SOUND • skip, seek, paused impact preview, consecutive mutes • 5 ms edges");
+            Debug.Log("SOUND • cut, pause, music slider, consecutive mutes • 3 ms channel / 5 ms master");
         }
 
         IEnumerator SoundTest()
