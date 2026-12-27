@@ -349,7 +349,7 @@ Trong trận to hơn menu khoảng 4 LU.
 
 ## 14. Kho truyện Solo (thấy, 27/12)
 
-Đây là phần đọc danh sách và một cổng, **chưa phải toàn bộ Solo**.
+Đã đọc danh sách, chơi hết đường chính của một cổng (trừ nhánh khoá) và đọc đoạn mở đầu của cổng kế tiếp. **Chưa phải toàn bộ Solo.**
 
 ### Danh sách truyện
 
@@ -361,7 +361,28 @@ Trong trận to hơn menu khoảng 4 LU.
 ### Một cổng từ đầu: Terminal World, chương Alliance for Justice
 
 - Sơ đồ: Truyện → Truyện → Luyện 1★ → Đấu 3★ → Đích. Từ ô Đấu rẽ lên một ô khoá, sau đó là Đấu 4★ và Đấu 5★. Mỗi đoạn truyện thưởng 150 ngọc, đúng loại ngọc dùng để mở ô khoá.
-- Tóm tắt phần đã đọc: các tộc trên một hành tinh đánh nhau mãi không phân thắng bại. Một thiên thạch mang sinh vật lạ, Worm, rơi xuống. Các tộc đình chiến và mỗi tộc tự giữ đất. Worm sống sót thì tiến hoá, đánh bại từng tộc một. Bốn tộc còn mạnh là Ice Barrier, Flamvell, Mist Valley và X-Saber góp sức lập Ally of Justice, làm vũ khí chung. Phần sau nằm trong trận đấu và ô Đích, chưa đọc.
+- Tóm tắt phần đã đọc: các tộc trên một hành tinh đánh nhau mãi không phân thắng bại. Một thiên thạch mang sinh vật lạ, Worm, rơi xuống. Các tộc đình chiến và mỗi tộc tự giữ đất. Worm sống sót thì tiến hoá, đánh bại từng tộc một. Bốn tộc còn mạnh là Ice Barrier, Flamvell, Mist Valley và X-Saber góp sức lập Ally of Justice, làm vũ khí chung.
+- Đoạn kết (ô Đích, khoảng 24 lần bấm): vũ khí riêng của từng tộc lúc đầu ăn, rồi Worm thích nghi với từng thứ một. Bốn tộc lại cãi nhau và sắp thua, đến lúc chịu gộp kỹ thuật mới ra Catastor. Kết mở: chiến sự vẫn lan rộng, nhưng liên minh thành niềm hy vọng. Catastor chính là lá người chơi vừa dùng để thắng.
+- Thắng Đấu 3★ được 3 bản Clausolas, xong ô Đích được 3 bản Ally Mind: phần thưởng là lá của chính bộ bài vừa kể. Xong ô nào chữ COMPLETE!! cũng chạy ngang; xong ô Đích còn có một dải báo mở được gói bài mới trong cửa hàng.
+- Ô khoá tốn 300 trong 500 ngọc tối đang có. Tôi chưa mở nên chưa chơi Đấu 4★ và 5★.
+- Cổng kế tiếp, Mechanical Beings in Sync: Truyện → Luyện 1★ → Đấu 3★ → Đích, cùng nhánh khoá 4★ và 5★. Truyện nối thẳng từ cổng trước: tộc máy Genex sống ẩn dật, kỹ sư Ally of Justice bí mật theo dõi họ trong lúc Catastor bắt đầu hụt hơi. Đoạn mở đầu dừng ở tin báo Genex và Worm đã đánh nhau, rồi vào thẳng ô Luyện.
+
+### Ô Luyện 1★ dạy một bộ bài ra sao
+
+- Vào trận bằng đường hầm như thường, nhưng bàn đã bày sẵn: mỗi bên 1.400 LP, tay 3 lá, máy có một quái úp và một bẫy úp.
+- Mở đầu là một bảng hỏi "bộ này có gì riêng": hình sơ đồ bên trái, một đoạn chữ ngắn bên phải, nút CLOSE. Sau đó một dải nêu mục tiêu: thắng ngay trong lượt này.
+- Mỗi bước là một câu ở giữa màn hình. Bấm thì câu đó chuyển lên đỉnh màn hình và ở lại trong lúc mình làm. Lá và nút cần bấm có viền vàng.
+- Làm xong có ngay một câu nói rõ **vừa đạt được gì** ("đã chặn hiệu ứng lật của đối thủ").
+- Các bước nối thành một chuỗi thật của bộ bài: gọi quái, bỏ bài để lật, hồi sinh, Synchro ra Catastor, phá quái, đánh thẳng đúng 1.400. Không có câu hỏi trắc nghiệm.
+
+### Trang Đấu và trận 3★
+
+- Trang Đấu tả máy chơi kiểu gì và cần dè chừng gì. Có hai thẻ: bộ bài cho mượn và bộ bài của mình.
+- Tôi thua lần đầu, thắng lần sau ở lượt 10. Thua thì có nút Retry ngay trên màn DEFEAT, bấm là vào ván mới, không quay lại sơ đồ.
+- Trong bảng lá: phần chữ dùng được đổi màu xanh ngọc, hiệu ứng đã dùng có dấu tick vàng.
+- Chọn nguyên liệu Synchro: hàng sao rỗng đầy dần, lá không hợp hiện dấu cấm, mỗi lá phải bấm chốt một lần.
+- Đòn đánh thẳng kế tiếp đủ kết liễu thì hai mép màn hình hiện dải dọc vàng "Final Blow!".
+- Vết nứt trên sân giữ nguyên tới hết trận.
 
 ### Cách họ kể
 
@@ -371,10 +392,14 @@ Trong trận to hơn menu khoảng 4 LU.
 - Gọi tên bốn tộc thì mỗi tên một lần bấm và một lá hiện thêm. Câu kế tiếp gộp cả bốn vào một tranh chung: hình nói đúng điều chữ nói.
 - Nền chỉ có ba cảnh cho cả đoạn: hành tinh, thiên thạch, đồng hoang. Màn trắng xoá đúng một lần, lúc thiên thạch rơi.
 - Trận đấu ngay sau dùng đúng các lá vừa kể.
+- Hai cổng, hai kiểu khung hình: đoạn kết Ally of Justice đặt tranh trong các ô thoi trôi ngang, còn Genex hiện trong năm bong bóng tròn trôi trên hành tinh.
+- Câu quyết định ("cứ thế này thì chắc chắn thua") làm tối cả tranh nền, chỉ còn chữ sáng.
 
 ### Áp dụng cho game mình
 
 - Truyện của một tộc có thể dựng từ kho lá sẵn có: khoảng 15 câu, 3 nền, tối đa 4 lá mỗi cảnh. Lá GIF có hình đã tách nền dùng làm thủ lĩnh, lá tĩnh giữ nguyên trong khung.
+- Bài luyện theo từng tộc: bàn bày sẵn, một lượt là thắng, mỗi bước xong nói rõ vừa được gì. Phần thưởng là lá của tộc đó, kiếm bằng chơi.
+- Thua thì đánh lại ngay tại màn kết quả.
 - Ô chọn cổng nên có biểu tượng báo trước bên trong có gì, và chồng ô cho truyện nhiều chương.
 
 ## 15. Đường từ giao diện vào trận (đo từ hai bản ghi ngày 27/12, 4 khung/giây)
