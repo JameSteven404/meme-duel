@@ -15,7 +15,7 @@ namespace MemeDuel
         {
             PlayerSettings.companyName = "Meme Duel";
             PlayerSettings.productName = "Meme Duel";
-            PlayerSettings.bundleVersion = "0.2.0";
+            PlayerSettings.bundleVersion = "0.4.0-beta.1";
             PlayerSettings.defaultScreenWidth = 1280;
             PlayerSettings.defaultScreenHeight = 720;
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
