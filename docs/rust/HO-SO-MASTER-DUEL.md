@@ -346,3 +346,33 @@ Trong trận to hơn menu khoảng 4 LU.
 - Máu thấp thì số chuyển đỏ (thấy ở 400 và 800, chưa thấy ở 2500).
 - Đòn đủ kết liễu hiện dải "Final Blow!" chạy dọc hai mép màn hình ngay từ lúc tuyên bố đánh.
 - Đang bị đánh mà bên thủ gọi thêm quái: game hỏi "Replay happens. Continue to attack?" NO / YES, đồng ý thì chọn lại mục tiêu.
+
+## 14. Kho truyện Solo (thấy, 27/12)
+
+Đây là phần đọc danh sách và một cổng, **chưa phải toàn bộ Solo**.
+
+### Danh sách truyện
+
+- Lưới ba cột, mỗi ô một tranh và tên. Bấm ô thì bên phải hiện tranh lớn cùng 2–3 câu mở đầu và một nút Play. Đã xong thì có dấu tick cam. Góc trên có nút lọc và nút sắp xếp.
+- Biểu tượng nhỏ trên ô cho biết trước bên trong có gì: ô có **thước phim** (thấy ở The Sky Striker's Bu… và Underground Data C…), ô có thêm **sóng âm xanh** (Underground Data C…), ô có **cánh cửa vàng**. Tôi đoán lần lượt là có phim, có lồng tiếng, còn nhánh khoá; mới đối chiếu được cánh cửa.
+- Ô vẽ thành **chồng** là truyện dài nhiều chương: Terminal World, Ghost Meets Girl, The Legend of the St…, Flaming Maelstrom o…. Bấm vào mới ra các cổng con.
+- Tên đã thấy (dấu … là chỗ game cắt chữ): The Absolute Monarch, The Warriors of the …, Ruin and Demise, The Mystery of the …, The Pyroxene Warriors, The Glory of the Gla…, Studying the Origins …, Gears of Justice disp…, Digital Bugs in Cyber…, The Steam Dinosaurs…, The Colossal Mechan…, The Legend of the St…, Enforcers of Justice, The Fairies Who Pain…, The Herald's Guidance, The Danger Files, Worshippers of the S…, The Invincible Beetro…, We the Merry Plunde…, Dream Domination, Dark, Dead Vengeance, Delightful Dwellers o…, Legend of the Starry…, Myutant Mutation, The Rikka Fairies De…, Wicked Dragon of th…, Dimensional Observe…, Land of Tenyi, And the Crowd Goes…, The Struggle of the …, Bujin of the Divine R…, Terminal World, Ghost Meets Girl, Cursed Golden Land, The Immortal Skeleton, The Sky Striker's Bu…, Flaming Maelstrom o…, The Turbulent Life of…, Underground Data C…, Evil-Exorcising Maid…, Melffys of the Joyou…. Còn một đoạn giữa danh sách chưa đọc.
+
+### Một cổng từ đầu: Terminal World, chương Alliance for Justice
+
+- Sơ đồ: Truyện → Truyện → Luyện 1★ → Đấu 3★ → Đích. Từ ô Đấu rẽ lên một ô khoá, sau đó là Đấu 4★ và Đấu 5★. Mỗi đoạn truyện thưởng 150 ngọc, đúng loại ngọc dùng để mở ô khoá.
+- Tóm tắt phần đã đọc: các tộc trên một hành tinh đánh nhau mãi không phân thắng bại. Một thiên thạch mang sinh vật lạ, Worm, rơi xuống. Các tộc đình chiến và mỗi tộc tự giữ đất. Worm sống sót thì tiến hoá, đánh bại từng tộc một. Bốn tộc còn mạnh là Ice Barrier, Flamvell, Mist Valley và X-Saber góp sức lập Ally of Justice, làm vũ khí chung. Phần sau nằm trong trận đấu và ô Đích, chưa đọc.
+
+### Cách họ kể
+
+- Mỗi đoạn khoảng 15 lần bấm, mỗi lần **một tới hai câu**, chữ giữa màn hình.
+- **Lá bài là diễn viên**: bốn góc bốn lá nghiêng, nhân vật thò ra khỏi khung. Thủ lĩnh thì lá to gấp đôi, đứng bên trái, thuộc hạ nhỏ bên phải.
+- Kể bằng cách **đổi lá**: câu "chúng tiến hoá" thì từng lá Worm ở từng góc đổi sang con mới, mỗi câu một con.
+- Gọi tên bốn tộc thì mỗi tên một lần bấm và một lá hiện thêm. Câu kế tiếp gộp cả bốn vào một tranh chung: hình nói đúng điều chữ nói.
+- Nền chỉ có ba cảnh cho cả đoạn: hành tinh, thiên thạch, đồng hoang. Màn trắng xoá đúng một lần, lúc thiên thạch rơi.
+- Trận đấu ngay sau dùng đúng các lá vừa kể.
+
+### Áp dụng cho game mình
+
+- Truyện của một tộc có thể dựng từ kho lá sẵn có: khoảng 15 câu, 3 nền, tối đa 4 lá mỗi cảnh. Lá GIF có hình đã tách nền dùng làm thủ lĩnh, lá tĩnh giữ nguyên trong khung.
+- Ô chọn cổng nên có biểu tượng báo trước bên trong có gì, và chồng ô cho truyện nhiều chương.
