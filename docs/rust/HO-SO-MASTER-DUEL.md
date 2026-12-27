@@ -190,7 +190,7 @@ Menu phụ (trượt từ mép phải, nền sau mờ): Cài đặt, Trợ giúp
 
 Lúc chạm, lúc rung và lúc sân tối đo bằng độ đổi giữa hai khung liền nhau, sai số khoảng 0,05 giây. Các mốc còn lại đọc trên tấm ảnh bước 0,1 hoặc 0,2 giây. Mỗi cảnh mới đo **một lần**. Đây là số để học nhịp, không phải hình để chép.
 
-**Chưa có số nào về tiếng.** Cả bốn bản ghi tiếng đêm 26/12 đều câm, nhiều khả năng vì Master Duel đang bị tắt tiếng riêng trong Windows. Ghi lại sau.
+Số về tiếng nằm ở mục 13.
 
 ### Triệu hồi (mốc 0 là lúc bấm ô đặt lá)
 
@@ -281,4 +281,135 @@ Tôi chưa mở gói nào, vì vé và ngọc là của chủ dự án. Phần n
 - Kho 1.000 lá theo cùng tỉ lệ sẽ là khoảng 380 N, 290 R, 210 SR, 120 UR.
 - Ghép một lá tốn 30 điểm cùng bậc. Phân rã trả 10 (thường), 15 (bóng), 30 (hoàng gia). Điểm không đổi được giữa các bậc.
 
-**Nhạc trận** đổi khi có lá rất mạnh ra sân hoặc LP tụt nhiều ([nguồn viết lại](https://game-news24.com/2022/01/26/the-new-yu-gi-oh-card-game-is-taking-over-steam-charts/)). Ngưỡng cụ thể chưa rõ, sẽ nghe lại khi ghi được tiếng.
+**Nhạc trận** có bài riêng cho lúc cao trào. Hai lần đổi nhạc nghe được ghi ở mục 13.
+
+## 13. Tiếng, đo từ ba bản ghi ngày 27/12
+
+Nguồn: menu 4 phút 44 giây, một trận thua 19 phút 53 giây, một trận thắng 19 phút 10 giây, đều là Solo với máy. Đã quy về âm lượng 100% của Windows; chưa ghi lại mức các thanh âm lượng trong game. Hiệu ứng được tách bằng cách trừ nhạc lặp. Bản ghi nằm ngoài kho, chỉ dùng để đo, không chép tiếng nào vào game.
+
+### Độ to chung
+
+| | Độ to | Biên độ to nhỏ | Đỉnh |
+| --- | --- | --- | --- |
+| Menu | −26,6 LUFS | 6,8 LU | −5,8 dBFS |
+| Trận thua | −22,7 LUFS | 5,5 LU | −5,3 dBFS |
+| Trận thắng, gồm cả menu trước trận | −22,8 LUFS | 5,3 LU | −5,1 dBFS |
+
+Trong trận to hơn menu khoảng 4 LU.
+
+### Nhạc
+
+- Nhạc thường lặp mỗi 105,4 giây, nhạc cao trào mỗi 90,7 giây. Hai trận dùng cùng hai bài. Mỗi vòng nhạc thường có một đoạn lắng sẵn.
+- **Đổi sang nhạc cao trào, thấy hai lần:**
+  - Trận thua: máu tôi tụt từ 3500 xuống 400. Nhạc cũ nhỏ dần khoảng 3 giây rồi bài mới vào.
+  - Trận thắng: ngay khi tôi vào Battle Phase, máu còn 7500 và 8000. Lúc đó tổng công trên sân là 10.000, hơn máu đối thủ. Nhạc cũ tắt trong khoảng 1 giây.
+- Vậy máu thấp **không phải** điều kiện duy nhất. Có thể game xét "đòn này đủ kết liễu", nhưng mới là phỏng đoán: chưa tìm được nguồn nêu điều kiện.
+- Nhạc cao trào chạy tới hết trận, không quay lại bài cũ khi sang lượt.
+- Nhạc hạ khoảng 3 dB trong cảnh boss và lúc quái vỡ. Không hạ khi đổi lượt hay khi bị đánh thẳng 1500.
+
+### Từng loại tiếng
+
+Đỉnh là mức trung bình trong 10 mili giây. "Trầm" là phần năng lượng dưới 120 Hz, "Cao" là trên 6 kHz.
+
+| Tiếng | Số mẫu | Đỉnh | Dài | Đỉnh rơi vào | Trầm | Cao |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bấm xác nhận | 3 | −27 dB | 0,1 s | 0,03 s | 0% | 92% |
+| Bấm chọn lá | 3 | −33 dB | 0,2 s | 0,10 s | 0% | 60% |
+| Tuyên bố đánh | 5 | −24 dB | 0,8 s | 0,4 s | 1% | 29% |
+| Rút bài | 1 | −17 dB | 1,6 s | 0,2 s | 14% | 0% |
+| Úp lá | 3 | −20 dB | 1,5 s | 0,1 s | 41% | 2% |
+| Triệu hồi thường | 5 | −18 dB | 0,9 s | 0,3 s | 38% | 5% |
+| Gọi đặc biệt | 4 | −17 dB | 1,7 s | 0,9 s | 46% | 5% |
+| Bật bẫy | 1 | −24 dB | 2,3 s | 1,5 s | 3% | 16% |
+| Đổi lượt | 5 | −20 dB | 1,8 s | 0,4 s | 62% | 5% |
+| Vào Battle Phase | 3 | −23 dB | 1,2 s | 0,3 s | 49% | 13% |
+| Cảnh boss Synchro | 1 | −15 dB | 10,2 s | 9,4 s | 56% | 8% |
+| Cảnh boss Xyz | 1 | −17 dB | 7,9 s | 7,3 s | 31% | 19% |
+| Phép phá lá | 1 | −14 dB | 3,3 s | 0,8 s | 54% | 6% |
+| Đánh vỡ quái | 5 | −15 dB | 3,8 s | 2,1 s | 49% | 5% |
+| Bị đánh thẳng 1500 | 1 | −14 dB | 2,9 s | 0,7 s | 53% | 3% |
+| Đánh thẳng 1700 | 2 | −18 dB | 3,3 s | 0,6 s | 52% | 3% |
+| Đánh thẳng 2500 | 1 | −17 dB | 3,1 s | 0,8 s | 50% | 3% |
+| Đòn kết liễu | 1 | −17 dB | 5,6 s | 4,2 s | 64% | 2% |
+| Chữ VICTORY | 1 | −18 dB | 4 s | 1,5 s | 29% | 0% |
+
+### Rút ra cho Meme Duel
+
+- **Tiếng bấm nhỏ hơn tiếng va chạm khoảng 10 dB và gần như chỉ có âm cao.** Tiếng đánh, tiếng gọi quái thì khoảng một nửa là âm trầm. Hai nhóm không giẫm lên nhau.
+- **Đòn to không vặn to hơn.** 1700 và 2500 gần bằng nhau; bị đánh 1500 còn to hơn. Độ nặng đến từ âm trầm, số máu đỏ và sân nứt.
+- **Đỉnh đến muộn ở tiếng dài.** Boss đập xuống ở giây 9,4 trong 10,2; quái vỡ ở giây 2,1. Phần trước là lấy đà.
+- **Kết trận có khoảng lặng.** Đòn cuối, nhạc tắt, sân vỡ, rồi tiếng thắng hoặc thua khoảng 4 tới 6 giây. Sau đó **im hẳn** cho tới khi bấm nút.
+
+### Hình thấy thêm ở hai trận này
+
+- Vết nứt trên sân ở lại và nhiều dần sau mỗi đòn lớn. Đòn cuối làm nứt toạc sân bên thua.
+- Máu thấp thì số chuyển đỏ (thấy ở 400 và 800, chưa thấy ở 2500).
+- Đòn đủ kết liễu hiện dải "Final Blow!" chạy dọc hai mép màn hình ngay từ lúc tuyên bố đánh.
+- Đang bị đánh mà bên thủ gọi thêm quái: game hỏi "Replay happens. Continue to attack?" NO / YES, đồng ý thì chọn lại mục tiêu.
+
+## 14. Kho truyện Solo (thấy, 27/12)
+
+Đã đọc danh sách, chơi hết đường chính của một cổng (trừ nhánh khoá) và đọc đoạn mở đầu của cổng kế tiếp. **Chưa phải toàn bộ Solo.**
+
+### Danh sách truyện
+
+- Lưới ba cột, mỗi ô một tranh và tên. Bấm ô thì bên phải hiện tranh lớn cùng 2–3 câu mở đầu và một nút Play. Đã xong thì có dấu tick cam. Góc trên có nút lọc và nút sắp xếp.
+- Biểu tượng nhỏ trên ô cho biết trước bên trong có gì: ô có **thước phim** (thấy ở The Sky Striker's Bu… và Underground Data C…), ô có thêm **sóng âm xanh** (Underground Data C…), ô có **cánh cửa vàng**. Tôi đoán lần lượt là có phim, có lồng tiếng, còn nhánh khoá; mới đối chiếu được cánh cửa.
+- Ô vẽ thành **chồng** là truyện dài nhiều chương: Terminal World, Ghost Meets Girl, The Legend of the St…, Flaming Maelstrom o…. Bấm vào mới ra các cổng con.
+- Tên đã thấy (dấu … là chỗ game cắt chữ): The Absolute Monarch, The Warriors of the …, Ruin and Demise, The Mystery of the …, The Pyroxene Warriors, The Glory of the Gla…, Studying the Origins …, Gears of Justice disp…, Digital Bugs in Cyber…, The Steam Dinosaurs…, The Colossal Mechan…, The Legend of the St…, Enforcers of Justice, The Fairies Who Pain…, The Herald's Guidance, The Danger Files, Worshippers of the S…, The Invincible Beetro…, We the Merry Plunde…, Dream Domination, Dark, Dead Vengeance, Delightful Dwellers o…, Legend of the Starry…, Myutant Mutation, The Rikka Fairies De…, Wicked Dragon of th…, Dimensional Observe…, Land of Tenyi, And the Crowd Goes…, The Struggle of the …, Bujin of the Divine R…, Terminal World, Ghost Meets Girl, Cursed Golden Land, The Immortal Skeleton, The Sky Striker's Bu…, Flaming Maelstrom o…, The Turbulent Life of…, Underground Data C…, Evil-Exorcising Maid…, Melffys of the Joyou…. Còn một đoạn giữa danh sách chưa đọc.
+
+### Một cổng từ đầu: Terminal World, chương Alliance for Justice
+
+- Sơ đồ: Truyện → Truyện → Luyện 1★ → Đấu 3★ → Đích. Từ ô Đấu rẽ lên một ô khoá, sau đó là Đấu 4★ và Đấu 5★. Mỗi đoạn truyện thưởng 150 ngọc, đúng loại ngọc dùng để mở ô khoá.
+- Tóm tắt phần đã đọc: các tộc trên một hành tinh đánh nhau mãi không phân thắng bại. Một thiên thạch mang sinh vật lạ, Worm, rơi xuống. Các tộc đình chiến và mỗi tộc tự giữ đất. Worm sống sót thì tiến hoá, đánh bại từng tộc một. Bốn tộc còn mạnh là Ice Barrier, Flamvell, Mist Valley và X-Saber góp sức lập Ally of Justice, làm vũ khí chung.
+- Đoạn kết (ô Đích, khoảng 24 lần bấm): vũ khí riêng của từng tộc lúc đầu ăn, rồi Worm thích nghi với từng thứ một. Bốn tộc lại cãi nhau và sắp thua, đến lúc chịu gộp kỹ thuật mới ra Catastor. Kết mở: chiến sự vẫn lan rộng, nhưng liên minh thành niềm hy vọng. Catastor chính là lá người chơi vừa dùng để thắng.
+- Thắng Đấu 3★ được 3 bản Clausolas, xong ô Đích được 3 bản Ally Mind: phần thưởng là lá của chính bộ bài vừa kể. Xong ô nào chữ COMPLETE!! cũng chạy ngang; xong ô Đích còn có một dải báo mở được gói bài mới trong cửa hàng.
+- Ô khoá tốn 300 trong 500 ngọc tối đang có. Tôi chưa mở nên chưa chơi Đấu 4★ và 5★.
+- Cổng kế tiếp, Mechanical Beings in Sync: Truyện → Luyện 1★ → Đấu 3★ → Đích, cùng nhánh khoá 4★ và 5★. Truyện nối thẳng từ cổng trước: tộc máy Genex sống ẩn dật, kỹ sư Ally of Justice bí mật theo dõi họ trong lúc Catastor bắt đầu hụt hơi. Đoạn mở đầu dừng ở tin báo Genex và Worm đã đánh nhau, rồi vào thẳng ô Luyện.
+
+### Ô Luyện 1★ dạy một bộ bài ra sao
+
+- Vào trận bằng đường hầm như thường, nhưng bàn đã bày sẵn: mỗi bên 1.400 LP, tay 3 lá, máy có một quái úp và một bẫy úp.
+- Mở đầu là một bảng hỏi "bộ này có gì riêng": hình sơ đồ bên trái, một đoạn chữ ngắn bên phải, nút CLOSE. Sau đó một dải nêu mục tiêu: thắng ngay trong lượt này.
+- Mỗi bước là một câu ở giữa màn hình. Bấm thì câu đó chuyển lên đỉnh màn hình và ở lại trong lúc mình làm. Lá và nút cần bấm có viền vàng.
+- Làm xong có ngay một câu nói rõ **vừa đạt được gì** ("đã chặn hiệu ứng lật của đối thủ").
+- Các bước nối thành một chuỗi thật của bộ bài: gọi quái, bỏ bài để lật, hồi sinh, Synchro ra Catastor, phá quái, đánh thẳng đúng 1.400. Không có câu hỏi trắc nghiệm.
+
+### Trang Đấu và trận 3★
+
+- Trang Đấu tả máy chơi kiểu gì và cần dè chừng gì. Có hai thẻ: bộ bài cho mượn và bộ bài của mình.
+- Tôi thua lần đầu, thắng lần sau ở lượt 10. Thua thì có nút Retry ngay trên màn DEFEAT, bấm là vào ván mới, không quay lại sơ đồ.
+- Trong bảng lá: phần chữ dùng được đổi màu xanh ngọc, hiệu ứng đã dùng có dấu tick vàng.
+- Chọn nguyên liệu Synchro: hàng sao rỗng đầy dần, lá không hợp hiện dấu cấm, mỗi lá phải bấm chốt một lần.
+- Đòn đánh thẳng kế tiếp đủ kết liễu thì hai mép màn hình hiện dải dọc vàng "Final Blow!".
+- Vết nứt trên sân giữ nguyên tới hết trận.
+
+### Cách họ kể
+
+- Mỗi đoạn khoảng 15 lần bấm, mỗi lần **một tới hai câu**, chữ giữa màn hình.
+- **Lá bài là diễn viên**: bốn góc bốn lá nghiêng, nhân vật thò ra khỏi khung. Thủ lĩnh thì lá to gấp đôi, đứng bên trái, thuộc hạ nhỏ bên phải.
+- Kể bằng cách **đổi lá**: câu "chúng tiến hoá" thì từng lá Worm ở từng góc đổi sang con mới, mỗi câu một con.
+- Gọi tên bốn tộc thì mỗi tên một lần bấm và một lá hiện thêm. Câu kế tiếp gộp cả bốn vào một tranh chung: hình nói đúng điều chữ nói.
+- Nền chỉ có ba cảnh cho cả đoạn: hành tinh, thiên thạch, đồng hoang. Màn trắng xoá đúng một lần, lúc thiên thạch rơi.
+- Trận đấu ngay sau dùng đúng các lá vừa kể.
+- Hai cổng, hai kiểu khung hình: đoạn kết Ally of Justice đặt tranh trong các ô thoi trôi ngang, còn Genex hiện trong năm bong bóng tròn trôi trên hành tinh.
+- Câu quyết định ("cứ thế này thì chắc chắn thua") làm tối cả tranh nền, chỉ còn chữ sáng.
+
+### Áp dụng cho game mình
+
+- Truyện của một tộc có thể dựng từ kho lá sẵn có: khoảng 15 câu, 3 nền, tối đa 4 lá mỗi cảnh. Lá GIF có hình đã tách nền dùng làm thủ lĩnh, lá tĩnh giữ nguyên trong khung.
+- Bài luyện theo từng tộc: bàn bày sẵn, một lượt là thắng, mỗi bước xong nói rõ vừa được gì. Phần thưởng là lá của tộc đó, kiếm bằng chơi.
+- Thua thì đánh lại ngay tại màn kết quả.
+- Ô chọn cổng nên có biểu tượng báo trước bên trong có gì, và chồng ô cho truyện nhiều chương.
+
+## 15. Đường từ giao diện vào trận (đo từ hai bản ghi ngày 27/12, 4 khung/giây)
+
+1. Bấm Play: bảng chọn trượt đi, nền tối dần trong khoảng 0,5 giây, hiện dấu tam giác nhỏ và chữ CONNECTING.
+2. Mờ sang một đường hầm tím đen. Lá bài (cả lưng lẫn mặt) lộn vòng từ giữa ra ngoài, có vệt sáng xanh tím. Dải chữ báo ai đi trước hiện khoảng 2,75 giây.
+3. Đường hầm lặp trong lúc chờ: tổng khoảng 5 giây ở trận này, 8,5 giây ở trận kia. Chữ CONNECTING ở góc chỉ có khi còn chờ.
+4. Vệt sáng thưa đi, giữa tối lại, một điểm sáng nở thành lỗ tròn trong khoảng 0,75 giây và thấy mặt bàn bên trong. Camera ở sát bàn rồi lùi ra trong khoảng 1,25 giây.
+5. Bàn trống đứng yên, ánh sáng bay tới bốn góc và bộ bài hiện ra (khoảng 1 giây), rút tay bài, chữ DUEL bay vào từng chữ (khoảng 1,75 giây), rồi tới linh thú, bảng LP và DRAW PHASE.
+
+Tiếng: đoạn hầm nhỏ và đều, tăng dần khoảng 7 dB, tụt gần như lặng ngay lúc bàn mở, rồi tới các cú đập của bộ bài và chữ DUEL.
+
+Rút ra: ba bước che, giữ, mở. Chỉ đoạn giữ co giãn theo máy và mạng, nên lúc nhanh lúc chậm vẫn là một cảnh.
