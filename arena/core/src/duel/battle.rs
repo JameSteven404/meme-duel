@@ -7,7 +7,8 @@ type Aims = (Vec<Obj>, bool, bool);
 
 impl State {
     pub(super) fn aims(&self, u: Uid) -> Aims {
-        let foes: Vec<Uid> = self.units(1 - self.c(u).ctrl).collect();
+        let mut foes: Vec<Uid> = self.units(1 - self.c(u).ctrl).collect();
+        self.line_up(&mut foes);
         let lures: Vec<Uid> = foes
             .iter()
             .copied()
@@ -60,6 +61,9 @@ impl State {
         if direct {
             opts.push(Opt::plain(Act::Attack));
         }
+        if again && forced {
+            opts = vec![Opt::plain(Act::Done)];
+        }
         if again {
             opts.push(Opt::plain(Act::Pass));
         }
@@ -71,6 +75,7 @@ impl State {
         }
         if o.act == Act::Pass {
             self.fight = None;
+            self.settle();
             return Ok(None);
         }
         if forced {

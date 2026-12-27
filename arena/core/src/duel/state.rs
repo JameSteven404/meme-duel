@@ -87,8 +87,6 @@ pub struct Inst {
     pub saved: bool,
     /// Quái đang mang trang bị này, hoặc quái Xyz đang giữ nguyên liệu này.
     pub host: Option<Obj>,
-    /// Hiệu ứng duy trì của lá này có tác dụng từ lúc nào. `None` là đang không có tác dụng.
-    pub since: Option<u32>,
     /// Thua đòn đánh, chờ rời sân ở nhịp cuối Damage Step. Giữ chỉ số lúc tính sát thương (DMG-17).
     pub marked: Option<Seen>,
 }
@@ -459,6 +457,8 @@ pub struct State {
     pub summon: Option<Try>,
     pub fight: Option<Fight>,
     pub mods: Vec<Mod>,
+    /// Từng hiệu ứng duy trì đang có tác dụng, và lúc nó bắt đầu.
+    pub began: Vec<(Obj, u8, u32)>,
     pub bars: Vec<Bar>,
     pub loans: Vec<Loan>,
     pub due: Vec<Due>,
@@ -599,6 +599,7 @@ impl State {
             summon: None,
             fight: None,
             mods: vec![],
+            began: vec![],
             bars: vec![],
             loans: vec![],
             due: vec![],
@@ -666,7 +667,6 @@ impl State {
             used_up: 0,
             saved: false,
             host: None,
-            since: None,
             marked: None,
         });
         if let Some(l) = self.pile(seat, zone) {
@@ -808,6 +808,14 @@ impl State {
             slot,
         }
     }
+    /// Thứ tự lá đưa ra không được nói gì về bộ bài hay lá úp: xếp theo chỗ đứng, trong bộ bài thì theo mã in (INFO-9).
+    pub(super) fn line_up(&self, v: &mut [Uid]) {
+        v.sort_by_cached_key(|u| {
+            let (c, s) = (self.c(*u), self.spot(*u));
+            let print = if c.zone == Zone::Deck { c.print } else { 0 };
+            (c.zone == Zone::Deck, print, s.seat, s.zone as u8, s.slot)
+        });
+    }
     /// Cả hai cùng biết đó là lá gì.
     pub fn public(&self, u: Uid) -> bool {
         let c = self.c(u);
@@ -902,7 +910,6 @@ impl State {
             used_up: 0,
             saved: false,
             host: None,
-            since: None,
             marked: None,
             ..old
         };
@@ -1037,9 +1044,8 @@ impl State {
         let mut got = vec![];
         while got.len() < max {
             let mut from = offer(self, &got);
-            // Thứ tự lá đưa ra không được nói gì về thứ tự bộ bài.
             let deck = |u: &Uid| self.c(*u).zone == Zone::Deck;
-            from.sort_by_key(|u| (deck(u), if deck(u) { self.c(*u).print } else { 0 }));
+            self.line_up(&mut from);
             from.dedup_by(|a, b| deck(a) && deck(b) && self.c(*a).print == self.c(*b).print);
             if from.is_empty() {
                 break;

@@ -39,6 +39,24 @@ phép thử ở `defects.rs` và `rules.rs` trong `arena/core/src/duel/tests/`. 
 - Chưa có cơ chế nên chưa có gì để thử: bỏ qua End Phase (TURN-14), phép thường ở lại sân (ST-14), bẫy hoá quái (ST-17), quái nằm ở ô phép (ST-18), trục xuất úp (INFO-8), hiệu ứng tự gọi Synchro hay Link (MOVE-12).
 - Nguyên liệu Fusion xuống Mộ chưa tính là "bởi hiệu ứng" (SUM-25): chưa lá nào chờ sự kiện đó.
 
+## Soát tiếp ngày 27/12/2026
+
+Mỗi mục có phép thử đỏ trước khi sửa, bằng lá thật, ở `arena/core/src/duel/tests/sweep.rs`.
+
+- Lộ tin (INFO-9): danh sách mục tiêu xếp theo số nội bộ nên đoán được lá úp, và bot dựa vào đó; nay xếp theo chỗ đứng.
+  Nhật ký cho đối thủ thấy lá vừa úp nằm ở ô nào trên tay; nay che.
+- Lá rời Mộ hay sân rồi trở lại không còn kích hoạt "khi bị hiến tế, làm nguyên liệu" của lần trước (TRG-8).
+- "Chỉ gọi đặc biệt một lần mỗi lượt" tính cả lượt gọi còn treo trong chuỗi (OPT-7).
+- Hồi sinh ở thế thủ không chọn được quái Link (POS-7).
+- Chép ATK của mục tiêu đã mất thì không đổi gì, thay vì về 0. Quái đang úp không nhận thay đổi chỉ số.
+- Phép Dung hợp, Nghi lễ không có gì để gọi thì không kích hoạt được (SUM-22). Phần `if` chỉ tính là "làm được" khi điều kiện đang đúng (SS-6).
+- Lá chắn quái tự cho mình tắt khi nó bị vô hiệu (ATK-14).
+- Lá bị vô hiệu kích hoạt không còn bị "phá" để lấy lợi, vì không tính là ở trên sân (NEG-2).
+- "Kích hoạt phép, bẫy" trong điều kiện đáp trả và trong lệnh cấm chỉ nói việc bật cả lá, không tính hiệu ứng của phép, bẫy đã ngửa sẵn. Lá cần cả hai thì ghi "lá hoặc hiệu ứng" (để trống `class`).
+- Thay đổi "đến hết Damage Step" hết ngay khi đòn bị chặn hoặc thôi đánh.
+- Mỗi hiệu ứng duy trì có mốc bắt đầu riêng (ATK-4).
+- Đánh lại khi bên thủ có nhiều quái buộc phải đánh: người đánh chỉ chọn đánh tiếp hay thôi, bên thủ chọn con chịu đòn (BAT-15).
+
 ## Chưa soát
 
 - Năm câu trả lời của Konami về bẫy duy trì lật lên rồi dùng hiệu ứng ngay (ST-16: DB 15435, 14557, 15752, 22345, 8401) chưa tải được để đọc.

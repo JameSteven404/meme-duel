@@ -269,7 +269,12 @@ impl State {
             def: row.def,
             level: row.level,
         };
-        row.summon_once && self.p[seat as usize].called.contains(&print)
+        // Lượt gọi còn treo rồi sẽ thành công, nên cũng đã tính; bị vô hiệu thì không (OPT-7).
+        let due = self.summon.as_ref().is_some_and(|t| {
+            let special = !matches!(t.how, How::Normal | How::Tribute | How::Flip);
+            special && !t.negated && t.seat == seat && self.c(t.card.uid).print == print
+        });
+        row.summon_once && (due || self.p[seat as usize].called.contains(&print))
             || self.barred(
                 seat,
                 |n| matches!(n, No::SpecialSummon(f) if self.matches(f, &seen, seat, None, true)),

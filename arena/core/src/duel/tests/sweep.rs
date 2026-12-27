@@ -1,0 +1,483 @@
+//! Lỗi luật và lỗi lộ lá úp tìm ra trong đợt soi ngày 27/12/2026, dựng lại bằng lá thật.
+use super::content::all;
+use super::defects::bench;
+use crate::duel::view::*;
+use crate::duel::*;
+
+/// Dùng lần lượt các hiệu ứng trong `uses`, chọn mục tiêu theo `aims`, còn lại bỏ qua. Dừng khi người đang lượt rảnh và hết việc.
+fn flow(d: &mut Duel, uses: &[(Uid, u8)], aims: &[Uid]) {
+    let mut left = uses.to_vec();
+    for _ in 0..400 {
+        let Some(q) = d.ask.clone() else { return };
+        let hit = left.first().and_then(|(u, n)| {
+            q.opts.iter().position(|o| {
+                o.act == Act::Activate && o.card == Some(*u) && (*n == 9 || o.n == *n)
+            })
+        });
+        let aim = || {
+            aims.iter()
+                .find_map(|a| {
+                    q.opts
+                        .iter()
+                        .position(|o| o.act == Act::Card && o.card == Some(*a))
+                })
+                .unwrap_or(0)
+        };
+        let i = match (q.ask, hit) {
+            (Ask::Act | Ask::Respond | Ask::Trigger | Ask::Order, Some(i)) => {
+                left.remove(0);
+                i
+            }
+            (Ask::Act, None) => break,
+            (Ask::Respond | Ask::Trigger, None) => d.find(Act::Pass, None).unwrap(),
+            (Ask::Replay, _) => break,
+            _ => aim(),
+        };
+        d.play(i).unwrap();
+    }
+    assert!(left.is_empty(), "chưa dùng được {left:?}: {:?}", d.ask);
+}
+fn effects_of(d: &Duel, u: Uid) -> Vec<u8> {
+    d.q()
+        .opts
+        .iter()
+        .filter(|o| o.act == Act::Activate && o.card == Some(u))
+        .map(|o| o.n)
+        .collect()
+}
+fn real() -> State {
+    bench(all(), "PT1", 3, 0)
+}
+
+// ---- lá thật: chuỗi ----
+fn negated_trap(chained: bool) -> (usize, Zone) {
+    let mut s = real();
+    let (a, seen) = (s.open(0, "AH-14"), s.hand(0, "AH-02"));
+    let q = s.set(1, "Q19");
+    let mut d = s.duel();
+    let n = d.live.p[0].deck.len();
+    let uses = [(a, 1), (q, 0), (seen, 0)];
+    flow(&mut d, if chained { &uses } else { &uses[..2] }, &[q]);
+    (n - d.live.p[0].deck.len(), d.zone(q))
+}
+#[test]
+fn chuoi1_doi_chung() {
+    assert_eq!(negated_trap(false), (1, Zone::Grave));
+}
+#[test]
+fn chuoi1_la_bi_vo_hieu_kich_hoat_con_bi_pha() {
+    assert_eq!(negated_trap(true), (0, Zone::Grave));
+}
+fn revived(who: &str, foe: &str, back: Option<&str>) -> (bool, Zone) {
+    let mut s = real();
+    let (t, boss) = (s.unit(0, who), s.hand(0, "AH-09"));
+    let r = back.map(|c| s.hand(0, c));
+    let n = s.set(1, foe);
+    let mut d = s.duel();
+    d.go(Act::Summon, boss);
+    while !matches!(d.q().ask, Ask::Respond | Ask::Act) {
+        d.play(0).unwrap();
+    }
+    let mut left = vec![n];
+    left.extend(r);
+    let mut seen = false;
+    while !d.idle() {
+        seen |= effects_of(&d, t).contains(&1);
+        match d.q().ask {
+            Ask::Respond | Ask::Trigger => {
+                if left.first().is_some_and(|u| d.may_use(*u)) {
+                    let u = left.remove(0);
+                    d.use_(u)
+                } else {
+                    d.pass()
+                };
+            }
+            _ => _ = d.play(0),
+        }
+    }
+    assert!(left.is_empty());
+    (seen, d.zone(t))
+}
+#[test]
+fn trieuhoi3_doi_chung() {
+    assert_eq!(revived("CK-02", "AH-13", None), (true, Zone::Grave));
+    assert_eq!(revived("AH-01", "US20", None), (true, Zone::Grave));
+}
+#[test]
+fn trieuhoi3_quai_hoi_sinh_van_duoc_rut() {
+    assert_eq!(
+        revived("CK-02", "AH-13", Some("CP28")),
+        (false, Zone::Monster)
+    );
+}
+#[test]
+fn chuoi2_ah01_hoi_sinh_van_duoc_rut() {
+    assert_eq!(
+        revived("AH-01", "US20", Some("CP24")),
+        (false, Zone::Monster)
+    );
+}
+#[test]
+fn chuoi3_dung_hop_san_trong() {
+    for c in ["CP27", "BR-15"] {
+        let mut s = real();
+        let u = s.hand(0, c);
+        assert!(!s.duel().may_use(u), "{c}");
+    }
+}
+#[test]
+fn thaotac5_tang_atk_san_trong() {
+    let mut bad = vec![];
+    for c in [
+        "5B23", "BD11", "CS13", "AE-14", "CQ1", "JJ17", "US17", "GS12",
+    ] {
+        let mut s = real();
+        let u = s.hand(0, c);
+        if s.duel().may_use(u) {
+            bad.push(c);
+        }
+    }
+    assert!(bad.is_empty(), "{bad:?}");
+}
+#[test]
+fn chuoi3_bot_co_phi_la_khong() {
+    let mut s = real();
+    let u = s.hand(0, "CP27");
+    let v = s.hand(0, "5B23");
+    let d = s.duel();
+    for l in [1, 2] {
+        let o = d.q().opts[choose(&d, l).unwrap()];
+        assert!(o.card != Some(u) && o.card != Some(v), "bot {l} {o:?}");
+    }
+}
+#[test]
+fn chuoi3_cs12_bo_bai_con_mot() {
+    let mut s = State::empty(all(), 3, 0);
+    s.deck(0, "PT1");
+    s.deck(1, "PT1");
+    let u = s.hand(0, "CS12");
+    s.hand(0, "PT1");
+    assert!(!s.duel().may_use(u));
+}
+#[test]
+fn chuoi4_ah12_dap_hieu_ung_phep_da_ngua() {
+    let mut s = real();
+    let (a, n) = (s.open(0, "AH-17"), s.set(1, "AH-12"));
+    let mut d = s.duel();
+    d.use_(a);
+    while d.q().ask == Ask::Respond {
+        assert!(!d.may_use(n), "AH-12 được mời");
+        d.pass();
+    }
+}
+
+// ---- lá thật: triệu hồi ----
+#[test]
+fn trieuhoi1_hai_ah05_mot_luot() {
+    let mut s = real();
+    let (old, new) = (s.grave(0, "AH-05"), s.hand(0, "AH-05"));
+    let (cp, op) = (s.hand(0, "CP28"), s.set(0, "OP20"));
+    let no = s.set(1, "AH-13");
+    s.unit(1, "PT1");
+    let mut d = s.duel();
+    d.go(Act::OwnWay, new);
+    d.use_(no);
+    d.use_(op);
+    // Lượt gọi lá mới còn treo: CP28 không được gọi thêm lá cùng tên từ Mộ.
+    while !d.idle() {
+        assert!(!d.may_use(cp), "CP28 được mời khi lượt gọi còn treo");
+        if matches!(d.q().ask, Ask::Respond | Ask::Trigger) {
+            d.pass();
+        } else {
+            d.play(0).unwrap();
+        }
+    }
+    assert!(d.zone(new) == Zone::Monster && d.zone(old) == Zone::Grave);
+}
+#[test]
+fn trieuhoi2_link_hoi_sinh_the_thu() {
+    let mut got = vec![];
+    for c in ["CP28", "OP29", "CP24", "PN20"] {
+        let mut s = real();
+        let l = s.grave(0, "OP-E5");
+        s.m(l).proper = true;
+        let u = s.hand(0, c);
+        let mut d = s.duel();
+        if d.may_use(u) {
+            flow(&mut d, &[(u, 0)], &[l]);
+            got.push((c, d.zone(l), d.live.c(l).guard));
+        }
+    }
+    assert!(got.is_empty(), "{got:?}");
+}
+
+// ---- lá thật: chỉ số ----
+#[test]
+fn thaotac1_mat_muc_tieu_sao_chep() {
+    for (rescue, want) in [(false, 1000), (true, 1500)] {
+        let mut s = real();
+        let (m, t, b) = (s.hand(0, "CKG4"), s.unit(1, "LL2"), s.set(1, "CP44"));
+        let mut d = s.duel();
+        d.go(Act::Summon, m);
+        let uses = [(m, 0), (b, 0)];
+        flow(&mut d, &uses[..1 + usize::from(rescue)], &[t]);
+        assert_eq!(d.atk(m), want, "mục tiêu rời sân: {rescue}");
+    }
+}
+#[test]
+fn thaotac3_do6_bi_up() {
+    let mut s = real();
+    let (m, b) = (s.hand(0, "DO6"), s.set(1, "PN4"));
+    let mut d = s.duel();
+    d.go(Act::Summon, m);
+    flow(&mut d, &[(m, 0), (b, 0)], &[m]);
+    assert!(!d.live.c(m).up);
+    let lp = d.lp(0);
+    d.turn().turn();
+    d.calm();
+    d.go(Act::Flip, m).calm();
+    assert_eq!((lp, d.atk(m)), (8000, 1050));
+}
+#[test]
+fn chiso3_ckg4_bi_up() {
+    let mut s = real();
+    let (m, b, t) = (s.hand(0, "CKG4"), s.set(1, "PN4"), s.unit(1, "DO2"));
+    let mut d = s.duel();
+    d.go(Act::Summon, m);
+    let mut aimed = false;
+    while !d.idle() {
+        match d.q().ask {
+            Ask::Trigger | Ask::Respond if d.may_use(m) => _ = d.use_(m),
+            Ask::Trigger | Ask::Respond if d.may_use(b) => _ = d.use_(b),
+            Ask::Target => {
+                let x = if aimed { m } else { t };
+                aimed = true;
+                d.take(x);
+            }
+            _ => _ = d.pass(),
+        }
+    }
+    assert!(!d.live.c(m).up);
+    d.turn().turn();
+    d.calm();
+    d.go(Act::Flip, m).calm();
+    assert_eq!(d.atk(m), 1500);
+}
+fn chiso2_damage_end(stop: &str) {
+    let mut s = real();
+    let (m, foe) = (s.unit(0, "BR-03"), s.unit(1, "PT1"));
+    let (pk, sw) = (s.set(1, stop), s.hand(0, "F1-19"));
+    let mut hit = false;
+    for seed in 1..20 {
+        let mut s = s.clone();
+        s.rng = Rng(seed);
+        let mut d = s.duel();
+        d.hit(m, Some(foe));
+        while !(d.live.fight.is_none() && d.live.chain.is_empty()) {
+            match d.q().ask {
+                Ask::Trigger | Ask::Respond if d.may_use(m) => _ = d.use_(m),
+                Ask::Trigger | Ask::Respond if d.may_use(pk) => _ = d.use_(pk),
+                _ => _ = d.pass(),
+            }
+        }
+        if !d.past.iter().any(|n| n.fact == Fact::Tossed(true)) {
+            continue;
+        }
+        hit = true;
+        d.use_(sw).take(m).calm();
+        let x = d.live.stats(m);
+        assert_eq!((x.atk, x.def), (900, 1700), "{stop}");
+    }
+    assert!(hit);
+}
+#[test]
+fn chiso2_damage_end_con_trong_cua_dap() {
+    // Đòn bị chặn, rồi đòn dừng vì quái đánh bị đổi thế (BAT-12).
+    chiso2_damage_end("PK7");
+    chiso2_damage_end("OP17");
+}
+#[test]
+fn chiendau1_thoi_danh_con_atk() {
+    let mut hit = false;
+    for seed in 1..20 {
+        let mut s = real();
+        s.rng = Rng(seed);
+        let m = s.unit(0, "BR-03");
+        let (pn, cp) = (s.set(1, "PN20"), s.set(1, "CP28"));
+        let (w, copy) = (s.grave(1, "AH-07"), s.grave(1, "BR-23"));
+        let mut d = s.duel();
+        d.hit(m, None);
+        flow(&mut d, &[(m, 0), (pn, 0)], &[w]);
+        assert_eq!(d.q().ask, Ask::Replay);
+        if !d.past.iter().any(|n| n.fact == Fact::Tossed(true)) {
+            continue;
+        }
+        hit = true;
+        d.pass();
+        assert!(d.live.fight.is_none());
+        flow(&mut d, &[(cp, 0), (copy, 0)], &[copy, m]);
+        assert_eq!(d.atk(copy), 1700);
+    }
+    assert!(hit);
+}
+#[test]
+fn chiso4_hai_hieu_ung_duy_tri() {
+    let mut s = real();
+    let (m, sw) = (s.unit(0, "BR-05"), s.hand(1, "VC26"));
+    let g = s.hand(0, "BR-24");
+    (s.turn, s.active) = (4, 1);
+    s.settle();
+    let mut d = s.duel();
+    assert_eq!(d.atk(m), 1700);
+    flow(&mut d, &[(sw, 0)], &[m]);
+    assert_eq!(d.atk(m), 800);
+    d.turn();
+    d.calm();
+    d.go(Act::Summon, g).calm();
+    assert_eq!(d.atk(m), 1100);
+}
+#[test]
+fn khien_bi_vo_hieu_van_cuu() {
+    for c in ["GI4", "TL-07", "CW2"] {
+        let mut s = real();
+        (s.turn, s.active) = (4, 1);
+        let m = s.hand(1, c);
+        let (mute, kill) = (s.hand(0, "PT28"), s.hand(0, "CN3"));
+        let mut d = s.duel();
+        d.go(Act::Summon, m);
+        flow(&mut d, &[(m, 0)], &[]);
+        d.turn();
+        d.calm();
+        flow(&mut d, &[(mute, 0)], &[m]);
+        let shown = d.live.has(m, |g| matches!(g, Give::Shield(_)));
+        flow(&mut d, &[(kill, 0)], &[m]);
+        assert_eq!((shown, d.zone(m)), (false, Zone::Grave), "{c}");
+    }
+}
+#[test]
+fn khien_cho_tu_ngoai_van_con() {
+    let mut s = real();
+    let m = s.unit(1, "PT1");
+    let give = s.set(1, "LK-15");
+    let (mute, kill) = (s.hand(0, "PT28"), s.hand(0, "CN3"));
+    let mut d = s.duel();
+    flow(&mut d, &[(mute, 0), (give, 0)], &[m]);
+    flow(&mut d, &[(kill, 0)], &[m]);
+    assert_eq!(d.zone(m), Zone::Monster);
+}
+
+// ---- lá thật: chiến đấu ----
+
+// ---- lộ tin ----
+fn packets(set_new: bool) -> (Vec<EventView>, String) {
+    let mut s = real();
+    s.decoy = true;
+    let a = s.hand(0, "AH-16");
+    let old = s.hand(0, "AH-12");
+    s.hand(0, "AH-01");
+    let new = s.deck(0, "AH-11");
+    let mut d = s.duel();
+    d.go(Act::Activate, a);
+    while !d.idle() {
+        match d.q().ask {
+            Ask::Pick => _ = d.take(new),
+            _ => _ = d.pass(),
+        }
+    }
+    d.go(Act::Set, if set_new { new } else { old });
+    let v = d.view(1);
+    let sides = serde_json::to_string(&v.sides).unwrap();
+    (
+        v.events
+            .into_iter()
+            .filter(|e| e.kind == "moved" && e.card.zone == "support" && e.from.zone == "hand")
+            .collect(),
+        sides,
+    )
+}
+#[test]
+fn lotin1_vi_tri_tay_khi_up() {
+    let (a, b) = (packets(true), packets(false));
+    assert_eq!(a.1, b.1, "bàn nhìn từ ghế 1");
+    let f = |e: &Vec<EventView>| {
+        e.iter()
+            .map(|e| (e.card.id, e.from.slot, e.card.slot))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(f(&a.0), f(&b.0));
+}
+fn victim(first: &str, second: &str) -> (Vec<(i8, i32)>, Option<u8>) {
+    // Thứ tự cấp mã như bộ mẫu Toang: TG-01, SV-01, TG-07.
+    let mut s = bench(all(), "PT1", 4, 1);
+    s.decoy = true;
+    let ids: Vec<(&str, Uid)> = ["TG-01", "SV-01", "TG-07"]
+        .iter()
+        .map(|c| (*c, s.hand(0, c)))
+        .collect();
+    for (slot, code) in [first, second].iter().enumerate() {
+        let u = ids.iter().find(|x| x.0 == *code).unwrap().1;
+        s.p[0].hand.retain(|x| *x != u);
+        let up = *code == "SV-01";
+        let c = s.m(u);
+        (c.zone, c.slot, c.up, c.guard) = (Zone::Monster, slot as u8, up, !up);
+    }
+    let a = s.unit(1, "TG-09");
+    let mut d = s.duel();
+    d.end(Stage::BattleStart).calm();
+    d.go(Act::Attack, a);
+    let v = d.view(1);
+    let cards = v
+        .actions
+        .iter()
+        .filter(|x| x.act == "card")
+        .map(|x| (x.card.slot, x.card.id))
+        .collect();
+    let o = d.q().opts[choose(&d, 1).unwrap()];
+    (cards, o.card.map(|u| d.live.c(u).slot))
+}
+#[test]
+fn lotin2_thu_tu_muc_tieu() {
+    assert_eq!(victim("TG-01", "SV-01").0, victim("TG-07", "SV-01").0);
+}
+#[test]
+fn lotin2_bot_chon_theo_la_kin() {
+    assert_eq!(victim("TG-01", "TG-07").1, victim("TG-07", "TG-01").1);
+}
+#[test]
+fn chiendau2_chon_lai_khi_co_hai_lure() {
+    let mut s = real();
+    s.p[0].lp = 1000;
+    let a = s.unit(0, "AH-01");
+    let v = s.unit(1, "BD5");
+    let (pn, w) = (s.set(1, "PN20"), s.grave(1, "PK8"));
+    let mut d = s.duel();
+    d.hit(a, Some(v));
+    flow(&mut d, &[(pn, 0)], &[w]);
+    assert_eq!(d.q().ask, Ask::Replay);
+    // Bên đánh chỉ nói đánh tiếp hay thôi, bên thủ mới chọn con chịu đòn (BAT-15).
+    let acts: Vec<_> = d.q().opts.iter().map(|o| o.act).collect();
+    assert_eq!(acts, [Act::Done, Act::Pass]);
+    // Bên thủ sẽ chọn PK8 để bên đánh thua, nên bot phải thôi.
+    for l in [1, 2] {
+        assert_eq!(d.q().opts[choose(&d, l).unwrap()].act, Act::Pass, "bot {l}");
+    }
+    d.go(Act::Done, None);
+    assert_eq!((d.q().ask, d.who()), (Ask::Victim, 1));
+    assert!(d.can(Act::Card, v) && d.can(Act::Card, w));
+}
+#[test]
+fn cam_kich_hoat_bay_chi_cam_bat_la() {
+    let mut s = real();
+    let ah17 = s.open(0, "AH-17");
+    let (open, set) = (s.open(1, "PN6"), s.set(1, "PN6"));
+    s.unit(0, "PT1");
+    s.hand(0, "BD11");
+    let mut d = s.duel();
+    d.use_(ah17).calm();
+    assert!(!d.live.bars.is_empty(), "lệnh cấm chưa có");
+    let cp = d.live.p[0].hand[0];
+    d.use_(cp);
+    assert_eq!((d.q().ask, d.who()), (Ask::Respond, 1));
+    assert!(d.may_use(open), "bẫy đã ngửa vẫn dùng được hiệu ứng");
+    assert!(!d.may_use(set), "bẫy úp không được bật");
+}

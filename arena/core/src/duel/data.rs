@@ -193,6 +193,22 @@ pub enum Give {
     /// Không bị chọn để đánh, và không cản đánh trực tiếp.
     Hidden,
 }
+impl Give {
+    pub fn stat(&self) -> bool {
+        matches!(
+            self,
+            Self::Atk(_)
+                | Self::Def(_)
+                | Self::AtkIs(_)
+                | Self::DefIs(_)
+                | Self::OriginalAtk(_)
+                | Self::OriginalTimes(_)
+                | Self::AtkHalved
+                | Self::Swapped
+                | Self::Level(_)
+        )
+    }
+}
 /// Điều bị cấm.
 #[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

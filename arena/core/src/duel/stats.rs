@@ -68,7 +68,7 @@ pub struct Stats {
 }
 
 /// Các hiệu ứng duy trì còn sống, và các lá đang bị vô hiệu.
-type Lasting = (Vec<(Uid, &'static Effect)>, Vec<Uid>);
+type Lasting = (Vec<(Uid, u8, &'static Effect)>, Vec<Uid>);
 type Cold = Option<(*const State, Option<Rc<Lasting>>)>;
 thread_local! {
     /// Bàn đang bị `freeze` và kết quả đã tính cho nó. Con trỏ chỉ để so, không bao giờ được đọc.
@@ -364,7 +364,7 @@ impl State {
             .filter(|m| m.give == Give::Negated && self.here(m.to))
             .map(|m| m.to.uid)
             .collect();
-        let mut all: Vec<(Uid, &'static Effect)> = vec![];
+        let mut all: Vec<(Uid, u8, &'static Effect)> = vec![];
         for u in self.everyone() {
             // Quái đã thua trận thì hiệu ứng duy trì của nó tắt ngay (DMG-19).
             if self.r.lasting(self.c(u).print) && self.working(u) && self.c(u).marked.is_none() {
@@ -372,18 +372,19 @@ impl State {
                     self.row(u)
                         .fx
                         .iter()
-                        .filter(|e| e.kind == Kind::Static && e.from.is_empty())
-                        .map(|e| (u, e)),
+                        .enumerate()
+                        .filter(|(_, e)| e.kind == Kind::Static && e.from.is_empty())
+                        .map(|(k, e)| (u, k as u8, e)),
                 );
             }
         }
         if all.is_empty() {
             return (all, out);
         }
-        all.sort_by_key(|(u, _)| self.c(*u).since.unwrap_or(u32::MAX));
+        all.sort_by_key(|(u, k, _)| self.since(*u, *k));
         let on =
             |u: Uid, e: &Effect| e.cond.is_empty() || self.conds(&e.cond, self.c(u).ctrl, u, false);
-        for &(src, e) in &all {
+        for &(src, _, e) in &all {
             for op in ops(&e.run) {
                 if let Op::Give { to, give, .. } = op {
                     if give.contains(&Give::Negated) && !out.contains(&src) && on(src, e) {
@@ -395,8 +396,14 @@ impl State {
                 }
             }
         }
-        all.retain(|(u, e)| !out.contains(u) && on(*u, e));
+        all.retain(|(u, _, e)| !out.contains(u) && on(*u, e));
         (all, out)
+    }
+    /// Lúc hiệu ứng duy trì thứ `k` của lá này bắt đầu có tác dụng.
+    fn since(&self, u: Uid, k: u8) -> u32 {
+        let o = self.obj(u);
+        let hit = self.began.iter().find(|b| b.0 == o && b.1 == k);
+        hit.map_or(u32::MAX, |b| b.2)
     }
     /// Lá trên sân này đang bị vô hiệu hiệu ứng.
     pub(super) fn negated(&self, u: Uid) -> bool {
@@ -424,11 +431,11 @@ impl State {
                 return hit;
             }
         }
-        for &(src, e) in live {
+        for &(src, k, e) in live {
             for op in ops(&e.run) {
                 if let Op::Give { to, give, .. } = op {
                     if self.hits(to, src, u) {
-                        let stamp = self.c(src).since.unwrap_or(u32::MAX);
+                        let stamp = self.since(src, k);
                         for give in give {
                             let hit = f(
                                 self,
@@ -526,7 +533,7 @@ impl State {
     /// Có lệnh cấm nào đang đè lên người này không.
     pub(super) fn barred(&self, seat: Seat, test: impl Fn(&No) -> bool) -> bool {
         self.bars.iter().any(|b| b.seat == seat && test(&b.no))
-            || self.lasting().0.iter().any(|(src, e)| ops(&e.run).any(|o| matches!(o, Op::Lock { who, no, .. } if side(*who, seat, self.c(*src).ctrl) && test(no))))
+            || self.lasting().0.iter().any(|(src, _, e)| ops(&e.run).any(|o| matches!(o, Op::Lock { who, no, .. } if side(*who, seat, self.c(*src).ctrl) && test(no))))
     }
 
     /// Mọi thứ đang tác động lên một quái ngửa, bằng lời.
@@ -550,7 +557,7 @@ impl State {
             .iter()
             .filter(|b| b.seat == seat)
             .map(|b| Mark::new(-1, ban_text(&self.r.rows, 0, &b.no)));
-        let kept = live.0.iter().flat_map(|(src, e)| {
+        let kept = live.0.iter().flat_map(|(src, _, e)| {
             let c = self.c(*src);
             ops(&e.run).filter_map(move |o| match o {
                 Op::Lock { who, no, .. } if side(*who, seat, c.ctrl) => Some(Mark::new(
@@ -565,6 +572,11 @@ impl State {
 
     /// Dọn sau mỗi lệnh: trang bị mất chỗ bám thì bị phá, lá duy trì nào vừa có hoặc vừa hết tác dụng.
     pub(super) fn settle(&mut self) {
+        // Đòn bị chặn hay thôi đánh cũng là hết đòn, trước cả lúc mở cửa đáp trả.
+        if self.fight.is_none() {
+            self.mods.retain(|m| m.until != Until::DamageEnd);
+            self.bars.retain(|b| b.until != Until::DamageEnd);
+        }
         for u in self.everyone().collect::<Vec<_>>() {
             let c = self.c(u);
             if self.row(u).ty == Type::Equip && c.zone == Zone::Support && self.working(u) {
@@ -577,11 +589,13 @@ impl State {
             }
         }
         let live = self.lasting();
-        for u in self.everyone() {
-            let on = live.0.iter().any(|(s, _)| *s == u);
-            if on != self.c(u).since.is_some() {
-                let now = on.then(|| self.tick());
-                self.m(u).since = now;
+        let mut on: Vec<(Obj, u8)> = live.0.iter().map(|l| (self.obj(l.0), l.1)).collect();
+        on.sort_by_key(|(o, k)| (o.uid.0, *k));
+        self.began.retain(|b| on.contains(&(b.0, b.1)));
+        for (o, k) in on {
+            if !self.began.iter().any(|b| (b.0, b.1) == (o, k)) {
+                let now = self.tick();
+                self.began.push((o, k, now));
             }
         }
     }

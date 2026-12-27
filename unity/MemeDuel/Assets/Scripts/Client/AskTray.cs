@@ -232,7 +232,7 @@ namespace MemeDuel
                     for(int i=0;i<Picks.Length;i++)if(SameCard(Picks[i],p)&&!OnlyFlips(i)){all++;if(i<=n)mine++;}
                     return all>1?"Hiệu ứng "+mine:NewPacket.Way(p.id) switch{"effect"=>"Kích hoạt hiệu ứng","trap"=>"Kích hoạt bẫy",_=>"Kích hoạt phép"};
                 case "pass":return kind=="respond"?"Không đáp trả":kind=="replay"?"Thôi đánh":"Bỏ qua";
-                case "done":return "Xong";
+                case "done":return kind=="replay"?"Tấn công":"Xong";
                 case "back":return "Chọn lại";
                 case "number":return kind=="stance"?p.n==0?"Thế công":"Thế thủ":DuelLanguage.Sentence(p.text,p.words);
                 default:return "Chọn";
@@ -272,7 +272,8 @@ namespace MemeDuel
                 case "slot":words="Chọn một ô sáng";break;
                 case "stance":words="Chọn tư thế";break;
                 case "victim":words=Board.active==0?"Chọn nơi đánh vào":"Chọn quái của bạn chịu đòn";break;
-                case "replay":words="Sân đã đổi. Đánh lại vào đâu?";break;
+                // Several forced targets: the defender picks, so the attacker only goes on or stops.
+                case "replay":words=Array.Exists(Picks,p=>p.Card||p.act=="attack")?"Sân đã đổi. Đánh lại vào đâu?":"Chọn thao tác";break;
                 case "discard":words="Bỏ bớt lá trên tay";name="";break;
                 case "option":words="Chọn một tác dụng";break;
                 default:words="Chọn lá";break;

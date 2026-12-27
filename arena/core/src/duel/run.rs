@@ -12,6 +12,9 @@ const MOVES: usize = 20_000;
 const BACKS: u8 = 3;
 /// Đổi cách chạy của lõi thì tăng, vì băng cũ sẽ không còn ra cùng một ván.
 pub const TAPE: u32 = 3;
+/// Luật hay thứ tự lựa chọn đổi mà dạng băng vẫn vậy thì tăng số này: dấu dữ liệu đổi theo,
+/// nên băng cũ bị từ chối và hai máy LAN khác luật không ghép được, thay vì chạy ra ván khác.
+const RULING: u64 = 1;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Refused {
@@ -242,7 +245,7 @@ pub fn stamp(r: &Rules, decks: &[Deck; 2]) -> String {
 }
 /// Mã băm của những lá đó, không phụ thuộc cách xuống dòng của tệp.
 pub(super) fn digest(r: &Rules, codes: BTreeSet<String>) -> String {
-    let mut h = 0xcbf2_9ce4_8422_2325_u64;
+    let mut h = 0xcbf2_9ce4_8422_2325_u64 ^ RULING;
     for c in codes {
         let mut row = serde_json::to_value(&r.rows[r.print(&c) as usize]).expect("dữ liệu lá");
         row.as_object_mut().expect("một dòng").remove("name");

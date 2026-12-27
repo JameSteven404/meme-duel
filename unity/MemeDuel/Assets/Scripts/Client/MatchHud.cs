@@ -205,7 +205,7 @@ namespace MemeDuel
                 return "Chọn thao tác";
             }
             if(Carrying)return carry.drops[0].goal.Own?"Chọn ô trên sân":"Chọn mục tiêu sáng";
-            if(Asks)return packet.view.ask.kind switch{"respond"=>"Đến lượt bạn đáp trả","slot"=>"Chọn một ô sáng","trigger" or "order"=>"Chọn hiệu ứng","stance" or "option"=>"Chọn thao tác",_=>Faced?"Chọn một lá":"Chọn một lá sáng"};
+            if(Asks)return packet.view.ask.kind switch{"respond"=>"Đến lượt bạn đáp trả","slot"=>"Chọn một ô sáng","trigger" or "order"=>"Chọn hiệu ứng","stance" or "option"=>"Chọn thao tác","replay" when !System.Array.Exists(Picks,p=>p.Card)=>"Chọn thao tác",_=>Faced?"Chọn một lá":"Chọn một lá sáng"};
             if(CardHint)return "Gợi ý";
             if(HasCommands)return !DuelLanguage.Native?"Chọn thao tác":CommandArea.x==ListLeft?"Chọn lệnh bên phải":"Chọn lệnh cạnh lá";
             if(!playableCard)return SealReady?PhaseAction:"";

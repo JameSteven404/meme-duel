@@ -642,6 +642,12 @@ impl<'a> Mind<'a> {
             },
             Ask::Victim | Ask::Replay => match (o.act, p.source) {
                 (Act::Pass, _) | (_, None) => 0,
+                // Đánh tiếp thì bên thủ chọn con chịu đòn, nên tính con xấu nhất cho mình.
+                (Act::Done, Some(u)) => {
+                    let (aims, ..) = self.s.aims(u);
+                    let all = aims.iter().map(|x| self.clash(u, Some(x.uid)));
+                    all.min().unwrap_or(0)
+                }
                 // Mình là bên thủ thì chọn con làm bên đánh thiệt nhất.
                 (_, Some(u)) if self.s.c(u).ctrl != self.me => -self.clash(u, o.card),
                 (_, Some(u)) => self.clash(u, o.card),

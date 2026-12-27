@@ -80,8 +80,6 @@ pub struct Inst {
     pub saved: bool,
     /// Quái đang mang trang bị này, hoặc quái Xyz đang giữ nguyên liệu này. Là `Obj`: quái rời rồi trở lại thì là quái khác.
     pub host: Option<Obj>,
-    /// Hiệu ứng duy trì của lá này bắt đầu có tác dụng từ lúc nào, cùng bộ đếm với `Mod.stamp`. `None` là đang không có tác dụng.
-    pub since: Option<u32>,
     /// Thua đòn đánh, chờ rời sân ở nhịp cuối Damage Step. Giữ chỉ số lúc tính sát thương (DMG-17).
     pub marked: Option<Seen>,
 }
@@ -293,10 +291,10 @@ Nhờ vậy hiệu ứng hỏi giữa chừng là mã Rust bình thường có d
 | Việc | `visit` | Mất | Giữ |
 | --- | --- | --- | --- |
 | Rời chỗ | tăng | lượt dùng, `Mod`, dấu, trang bị; quái Xyz thì nguyên liệu xuống Mộ | `proper` ở Mộ và vùng trục xuất. `how`, `came` khi trục xuất tạm rồi về sân (POS-10) |
-| Bị úp (POS-8, OPT-1) | giữ | `used`, `used_up`, `Mod`, dấu, trang bị, `came`, `since` | quyền điều khiển, nguyên liệu Xyz, `how`, mục tiêu đang nhắm vào nó vẫn là lá đó |
+| Bị úp (POS-8, OPT-1) | giữ | `used`, `used_up`, `Mod`, dấu, trang bị, `came`, mốc trong `began` | quyền điều khiển, nguyên liệu Xyz, `how`, mục tiêu đang nhắm vào nó vẫn là lá đó |
 | Đổi chủ (CTRL-4) | giữ | không mất gì | tất cả, kể cả số lần đã đánh |
 
-`since` được `settle()` cập nhật sau mỗi lệnh: lá vừa ngửa, vừa được trang bị hoặc vừa hết bị vô hiệu thì nhận số mới; vừa ngừng tác dụng thì về `None`. Nhờ nó, trang bị gắn **sau** khi ATK bị chia đôi được cộng thêm, còn gắn **trước** thì đã nằm trong số bị chia (ATK-4, T152). Giới hạn đã biết: một số cho cả lá, nên điều kiện `if` của hiệu ứng duy trì bật tắt không làm mới `since`. Có lá cần thì mới tách theo từng hiệu ứng.
+`State.began` giữ mốc bắt đầu của **từng hiệu ứng duy trì** (lá, số thứ tự hiệu ứng, mốc), cùng bộ đếm với `Mod.stamp`. `settle()` cập nhật sau mỗi lệnh: hiệu ứng vừa có tác dụng (lá vừa ngửa, vừa được trang bị, vừa hết bị vô hiệu, điều kiện `if` vừa đúng) thì nhận mốc mới; vừa ngừng tác dụng thì bị bỏ khỏi danh sách. Nhờ nó, trang bị gắn **sau** khi ATK bị chia đôi được cộng thêm, còn gắn **trước** thì đã nằm trong số bị chia (ATK-4, T152).
 
 ---
 
@@ -839,7 +837,7 @@ Bộ tình huống nằm ở `duel/tests/`, viết như nhật ký ván đấu, 
 | 5 | Luật riêng của phép và bẫy, phí, lá phải còn trên sân lúc giải | `duel/chain.rs`, `duel/ops.rs` | T018, T019, T032, T053, T066, T067, T068, T119, T120, T121, T122, T123 | Đủ 12 tình huống |
 | 6 | Gọi thường, hiến tế, úp quái, Flip Summon, đổi thế, cửa sổ vô hiệu lượt gọi, `fresh` | `duel/summon.rs`, `duel/turn.rs` | T021, T023, T024, T026, T028, T029, T033, T036, T037, T093, T094, T097, T098 | Đủ 13 tình huống |
 | 7 | Trigger, bốn nhóm SEGOC, lỡ thời điểm, trigger trên tay, `Forced` và hiệu ứng `on: phase`, bộ đếm, lệnh `summon` cơ bản (từ tay, từ vùng trục xuất) | `duel/trigger.rs`, `duel/ops.rs`, `duel/turn.rs` | T009, T039, T042, T043, T044, T045, T046, T047, T048, T049, T050, T092, T141, T142, T143, T144 | Thêm bốn phép thử `j_*` của `judge/` cho lỡ thời điểm, lá úp, một lần quét, bài trên tay |
-| 8 | Chỉ số, hiệu ứng duy trì, trang bị, `live_statics`, `since`, lệnh `turn`, xét lại mục tiêu lúc giải | `duel/stats.rs`, `duel/ops.rs` | T022, T025, T054, T095, T124, T131, T132, T133, T134, T135, T136, T137, T147, T152 | Thêm hai phép thử `j_negated_*`: lá bị vô hiệu không tăng ATK và không cấm gì |
+| 8 | Chỉ số, hiệu ứng duy trì, trang bị, `live_statics`, `began`, lệnh `turn`, xét lại mục tiêu lúc giải | `duel/stats.rs`, `duel/ops.rs` | T022, T025, T054, T095, T124, T131, T132, T133, T134, T135, T136, T137, T147, T152 | Thêm hai phép thử `j_negated_*`: lá bị vô hiệu không tăng ATK và không cấm gì |
 | 9 | Năm loại giới hạn, vô hiệu hiệu ứng và `muted`, trục xuất rồi trả lại sân, hồi sinh đơn giản, trả về bộ bài | `duel/ledger.rs`, `duel/ops.rs` | T006, T034, T035, T051, T052, T055, T056, T059, T060, T061, T062, T063, T069, T070, T071, T126, T145, T146, T151, T157, T158, T159 | Đủ 22 tình huống |
 | 10 | Tuyên bố đánh, tính sát thương, chọn lại mục tiêu | `duel/battle.rs` | T020, T072, T073, T074, T075, T077, T078, T079, T080, T081, T082, T083, T153, T155 | Đủ 14 tình huống |
 | 11 | Năm nhịp Damage Step, thoát sớm, FLIP trong trận, lá nào dùng được ở nhịp nào | `duel/battle.rs` | T084, T085, T086, T087, T088, T089, T090, T091, T154, T156 | Đủ 10 tình huống |

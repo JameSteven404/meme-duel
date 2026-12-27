@@ -237,7 +237,10 @@ impl State {
         let who = if w.this {
             // "Bị lá của đối thủ phá" cần lá đang do chính chủ điều khiển (MOVE-9).
             by &= w.by == Side::Both || ev.was.is_some_and(|s| s.ctrl == c.owner);
-            card == Some(u) && (e.from.is_empty() || e.from.contains(&c.zone))
+            // Đã rời chỗ rồi trở lại thì là lá khác, không còn là lá gặp việc đó (TRG-8).
+            card == Some(u)
+                && ev.card.is_some_and(|o| self.here(o))
+                && (e.from.is_empty() || e.from.contains(&c.zone))
         } else if w.host {
             c.host.is_some() && c.host == ev.card
         } else {
@@ -505,7 +508,10 @@ impl State {
                 let l = self.chain.last()?;
                 let row = &self.r.rows[l.print as usize];
                 let fits = side(w.side, l.seat, seat)
-                    && (w.class.is_empty() || w.class.contains(&row.ty.class()))
+                    // "Kích hoạt lá phép" là bật cả lá, không phải dùng hiệu ứng của phép đã ngửa sẵn.
+                    && (w.class.is_empty()
+                        || w.class.contains(&row.ty.class())
+                            && (l.whole || row.ty.class() == Class::Monster))
                     && (w.does.is_empty()
                         || does(&row.fx[l.effect as usize])
                             .iter()
@@ -613,7 +619,8 @@ impl State {
         if self.chain.iter().any(|l| l.whole && l.src == self.obj(u)) {
             return false;
         }
-        let place = if e.kind == Kind::Activate || flip {
+        let whole = e.kind == Kind::Activate || flip;
+        let place = if whole {
             let spell = row.ty.class() == Class::Spell;
             let room = row.ty == Type::Field || !self.gaps(seat, Zone::Support).is_empty();
             match c.zone {
@@ -632,7 +639,11 @@ impl State {
             || !self.limit_ok(u, k)
             || self.barred(
                 seat,
-                |n| matches!(n, No::Activate(f) if self.suits(f, u, seat)),
+                // Cấm "kích hoạt lá bẫy" là cấm bật cả lá; bẫy đã ngửa vẫn dùng hiệu ứng được.
+                |n| {
+                    let all = |f: &Filter| f.class.is_none_or(|c| c == Class::Monster);
+                    matches!(n, No::Activate(f) if (whole || all(f)) && self.suits(f, u, seat))
+                },
             )
         {
             return false;
@@ -956,6 +967,7 @@ impl State {
             })
         {
             self.fight = None;
+            self.settle();
         }
         self.win = Win::Order(0);
         Ok(())

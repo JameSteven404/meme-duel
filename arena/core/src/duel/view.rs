@@ -394,7 +394,15 @@ impl Eye<'_> {
             Some(o) if n.open || holds(n.at) || holds(n.from) => i32::from(self.s.c(o.uid).print),
             Some(_) => HIDDEN,
         };
-        let spot = |s: Option<Spot>| s.map_or(CardView::default(), |s| self.at(s, HIDDEN));
+        // Rời ô nào trên tay thì chỉ chủ nó biết, nếu không lá vừa tìm rồi úp sẽ lộ (INFO-9).
+        let spot = |s: Option<Spot>| {
+            s.map_or(CardView::default(), |mut s| {
+                if s.zone == Zone::Hand && s.seat != self.me {
+                    s.slot = -1;
+                }
+                self.at(s, HIDDEN)
+            })
+        };
         let mut card = n.at.map_or(CardView::default(), |s| self.at(s, id));
         let (kind, why, v) = match &n.fact {
             Fact::Moved { why, .. } => ("moved", Some(*why), 0),

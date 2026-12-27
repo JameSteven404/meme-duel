@@ -17,6 +17,9 @@ impl State {
     /// Bước này có thật sự tác động được lên lá đó không.
     pub(super) fn apt(&self, w: For, u: Uid) -> bool {
         let (c, ty) = (self.c(u), self.row(u).ty);
+        if self.voided(self.obj(u)) {
+            return false;
+        }
         // Quái đã thua trận không dùng làm phí được (DMG-10).
         if w.cost && c.marked.is_some() {
             return false;
@@ -34,7 +37,11 @@ impl State {
                         && matches!(w.op, Op::ToHand(_))
                         && self.barred(w.seat, |n| *n == No::Search))
             }
-            Op::Summon { .. } => self.special_ok(w.seat, u, w.gone),
+            // Quái Link không đứng thế thủ được (POS-7).
+            Op::Summon { pose, .. } => {
+                !(ty == Type::Link && matches!(pose, Some(Pose::Defense | Pose::Down)))
+                    && self.special_ok(w.seat, u, w.gone)
+            }
             Op::Discard(_) => c.zone == Zone::Hand,
             Op::Turn { to, .. } => match to {
                 Pose::Down => c.up && !matches!(ty, Type::Token | Type::Link),
@@ -46,9 +53,28 @@ impl State {
                 c.ctrl != w.seat && c.zone == Zone::Monster && self.has_gap(w.seat, w.gone)
             }
             Op::Equip(_) => c.zone == Zone::Monster && c.up,
+            // Quái đang úp không nhận thay đổi chỉ số, và hiệu ứng nó tự cho mình cũng không còn chỗ bám.
+            Op::Give { to, give, .. } => {
+                let bare = *to == Sel::This || give.iter().any(Give::stat);
+                c.up || !bare || c.zone != Zone::Monster
+            }
             Op::Attach(_) => ty != Type::Token,
             _ => true,
         }
+    }
+    /// Lá có lượt kích hoạt đã bị vô hiệu: còn nằm chờ dọn nhưng không tính là ở trên sân (NEG-2).
+    fn voided(&self, o: Obj) -> bool {
+        self.chain.iter().any(|l| l.src == o && l.whole && l.no_act)
+    }
+    /// Con số đọc từ một mục tiêu không còn đó: không có gì để chép, khác với chép số 0.
+    fn unread(&self, g: &Give, cx: &Cx) -> bool {
+        let (Give::Atk(n) | Give::Def(n) | Give::AtkIs(n) | Give::DefIs(n)) = g else {
+            return false;
+        };
+        let (Num::Atk { atk_of: s, .. } | Num::Def { def_of: s }) = n else {
+            return false;
+        };
+        matches!(**s, Sel::Target | Sel::Second) && self.named(s, cx, true).is_empty()
     }
     pub(super) fn dose(&self, d: &Dose, usual: Seat, cx: &Cx) -> [i32; 2] {
         let mut out = [0; 2];
@@ -75,6 +101,10 @@ impl State {
                 Item::Join(j) => join = *j,
                 Item::Op(o) => {
                     let can = self.can_op(o, cx, false);
+                    // Phép Dung hợp, Nghi lễ phải gọi được một con, dù còn việc khác để làm (SUM-22).
+                    if !can && matches!(o, Op::Fuse { .. } | Op::RiteSummon { .. }) {
+                        return false;
+                    }
                     any = Some(match (any, join) {
                         (None, _) => can,
                         (Some(a), Join::And) => a && can,
@@ -198,13 +228,15 @@ impl State {
             }
             Op::Coin { heads, tails } => self.can_items(heads, cx) || self.can_items(tails, cx),
             Op::Choose(all) => all.iter().any(|run| self.can_items(run, cx)),
+            Op::If { test, run } => {
+                self.conds(test, seat, cx.src.uid, true) && self.can_items(run, cx)
+            }
             Op::Damage(_)
             | Op::Gain(_)
             | Op::Negate(_)
             | Op::Lock { .. }
             | Op::MoreSummon(_)
             | Op::EndBattle
-            | Op::If { .. }
             | Op::Later { .. }
             | Op::Win => true,
         }
@@ -217,8 +249,16 @@ impl State {
             let mut v = self.named(s, cx, true);
             // Quái đã định bị phá bởi chiến đấu thì không về tay hay bộ bài được nữa (DMG-10).
             let back = matches!(op, Op::ToHand(_) | Op::ToDeck(_));
-            v.retain(|o| self.here(*o) && !(back && self.c(o.uid).marked.is_some()));
+            v.retain(|o| {
+                self.here(*o)
+                    && !(back && self.c(o.uid).marked.is_some())
+                    && (*s == Sel::Answered || !self.voided(*o))
+            });
             if matches!(s, Sel::All(_)) {
+                // Nhật ký của một loạt lá úp cũng không được theo thứ tự bộ bài.
+                let mut all: Vec<Uid> = v.iter().map(|o| o.uid).collect();
+                self.line_up(&mut all);
+                v = all.into_iter().map(|u| self.obj(u)).collect();
                 v.retain(|o| {
                     self.apt(
                         For {
@@ -514,7 +554,13 @@ impl State {
                 let mut decks = vec![];
                 cx.it.clear();
                 for o in v {
-                    if !self.special_ok(me, o.uid, &[]) {
+                    let w = For {
+                        op,
+                        seat: me,
+                        cost,
+                        gone: &[],
+                    };
+                    if !self.apt(w, o.uid) {
                         continue;
                     }
                     let c = *self.c(o.uid);
@@ -568,9 +614,17 @@ impl State {
                 }
             }
             Op::Give { to, give, until } => {
-                let v = self.select(cx, to, op, cost)?;
+                let mut v = self.select(cx, to, op, cost)?;
+                let give: Vec<&Give> = give.iter().filter(|g| !self.unread(g, cx)).collect();
+                let w = For {
+                    op,
+                    seat: me,
+                    cost,
+                    gone: &[],
+                };
+                v.retain(|o| !give.is_empty() && self.apt(w, o.uid));
                 for o in &v {
-                    for g in give {
+                    for &g in &give {
                         self.give(*o, g, until.unwrap_or(Until::Forever), cx);
                         if *g == Give::Negated {
                             for l in self.chain.iter_mut().filter(|l| !l.done && l.src == *o) {
@@ -752,7 +806,10 @@ impl State {
         }
         let o = self.obj(u);
         let shield = |g: &Give| matches!(g, Give::Shield(b) if fits(b));
-        if let Some(i) = self.mods.iter().position(|m| m.to == o && shield(&m.give)) {
+        // Lá chắn quái tự cho mình tắt khi nó bị vô hiệu (ATK-14).
+        let mute = self.negated(u);
+        let live = |m: &Mod| m.to == o && shield(&m.give) && !(m.own && mute);
+        if let Some(i) = self.mods.iter().position(live) {
             self.mods.remove(i);
             return true;
         }
@@ -770,8 +827,7 @@ impl State {
         match to {
             Pose::Down => {
                 // POS-8, OPT-1: úp xuống là mất dấu, thay đổi và lượt đã dùng.
-                (c.up, c.guard, c.used, c.used_up, c.came, c.since) =
-                    (false, true, 0, 0, None, None);
+                (c.up, c.guard, c.used, c.used_up, c.came) = (false, true, 0, 0, None);
                 self.shed(o);
             }
             Pose::Attack => (c.up, c.guard) = (true, false),

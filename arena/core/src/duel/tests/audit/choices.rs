@@ -19,7 +19,7 @@ fn kind(ask: Ask, act: Act) -> bool {
         Ask::Slot => act == Slot,
         Ask::Stance | Ask::Option => act == Number,
         Ask::Victim => matches!(act, Card | Attack),
-        Ask::Replay => matches!(act, Card | Attack | Pass),
+        Ask::Replay => matches!(act, Card | Attack | Pass | Done),
         Ask::Discard => act == Card,
     }
 }
@@ -107,6 +107,7 @@ fn valid(s: &State, p: &Prompt, o: Opt) -> bool {
     let main = matches!(s.stage, Stage::Main1 | Stage::Main2);
     match o.act {
         Pass | Back => o == Opt::plain(o.act),
+        Done if p.ask == Ask::Replay => o == Opt::plain(Done) && s.aims(subject()).2,
         Done => o == Opt::plain(Done) && p.picked >= p.min,
         Go(to) => {
             o == Opt::plain(Go(to))
