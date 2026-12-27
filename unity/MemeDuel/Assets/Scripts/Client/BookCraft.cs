@@ -49,17 +49,25 @@ namespace MemeDuel
             sale.quantity=next;
             return true;
         }
+        float nextTradeCue;
         void CommitBookTrade()
         {
             var order=bookTrade;
             if(order==null)return;
             bookTrade=null;
-            if(!BookWritable){Tell(BookCopy("book.cards.readOnly"),5,local:true);return;}
+            if(!BookWritable){FeedbackTap();Tell(BookCopy("book.cards.readOnly"),5,local:true);return;}
             AlbumCard made=null;
             if(!CommitBook(()=>{
                 if(order.Salvage)CardAlbum.Salvage(order.leaf.id,order.Power,order.coat,order.quantity,order.version);
                 else made=CardAlbum.Craft(order.leaf.id,order.version);
-            }))return;
+            })){FeedbackTap();return;}
+            // Sound only the saved result. Neither a second click nor a
+            // stale confirmation can play the crafting chime.
+            listen=false;quietUntil=uiTime+FocusGap;
+            if(uiTime>=nextTradeCue){
+                audioBus.Cue(order.Salvage?"linkup":"succeed");
+                nextTradeCue=uiTime+.52f;
+            }else FeedbackTap();
             string receipt=order.Salvage?BookCopy("book.cards.salvaged")+" ×"+order.quantity:
                 BookCopy("book.cards.crafted")+"   ·   "+BookFinishName(made.coat);
             Tell(receipt+"   /   "+db.cards[order.leaf.index].original.code+"   /   "+BookCopy("album.ink")+" "+order.Power+"  "+(order.Change>=0?"+":"")+order.Change,local:true);
@@ -151,7 +159,7 @@ namespace MemeDuel
             // Deliberately below both opening buttons: a double-click on an
             // action must not confirm it on the next frame.
             if(Button(R(376,768,332,56),BookCopy("book.cards.cancel")+"    [Esc]")){BackBookCards();return;}
-            if(Button(R(724,768,500,56),BookCopy(take?"book.cards.breakOk":"book.cards.makeOk")+"    [Enter]",take?tone:Sun,true,19))CommitBookTrade();
+            if(Button(R(724,768,500,56),BookCopy(take?"book.cards.breakOk":"book.cards.makeOk")+"    [Enter]",take?tone:Sun,true,19,quiet:true))CommitBookTrade();
         }
     }
 }

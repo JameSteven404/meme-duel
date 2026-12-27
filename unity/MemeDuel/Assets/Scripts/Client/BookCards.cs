@@ -115,7 +115,7 @@ namespace MemeDuel
             bool enter=Key(KeyCode.Return)||Key(KeyCode.KeypadEnter);
             int horizontal=Key(KeyCode.LeftArrow)?-1:Key(KeyCode.RightArrow)?1:0;
             if(BookCardsModal){
-                if(enter){FeedbackTap();CommitBookTrade();}
+                if(enter)CommitBookTrade();
                 else if(horizontal!=0&&StepBookQuantity(horizontal))FeedbackFocus();
                 return;
             }

@@ -262,7 +262,7 @@ namespace MemeDuel
             Text(R(658,219,628,60),BookPackTitle(line.pack),30,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,17,true);
             Text(R(658,275,640,38),string.Format(BookCopy("book.order"),line.quantity,cards.Length),
                 18,Pale,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
-            Text(R(1306,228,214,36),BookCopy("book.cost"),16,Pale,Face.Bold,TextAnchor.MiddleRight,false,12,true);
+            Text(R(1306,228,214,36),BookCopy("book.spent"),16,Pale,Face.Bold,TextAnchor.MiddleRight,false,12,true);
             CostTag(R(1330,267,190,46),line.cost);
             Box(R(632,326,896,1),Thin);
             if(Event.current.type==EventType.Repaint){

@@ -157,10 +157,13 @@ namespace MemeDuel
             int grade=r.grades[target];
             if(grade>=2&&uiTime>=nextPackAccent){
                 audioBus.Cue(grade==3?"special":"reveal");
-                nextPackAccent=uiTime+.72f;
+                // The longest SR take still rings past 0.72 s. Arrival is
+                // one voice, so use paper until the previous accent fades.
+                nextPackAccent=uiTime+(grade==2?.84f:.72f);
                 r.due=uiTime+DuelAudio.SummonLead;
             }else{
-                audioBus.Cue("draw");r.due=uiTime+.067f;
+                // Just below 2/30 s: 0.067 would cost an extra rendered frame.
+                audioBus.Cue("draw");r.due=uiTime+.066f;
             }
         }
 

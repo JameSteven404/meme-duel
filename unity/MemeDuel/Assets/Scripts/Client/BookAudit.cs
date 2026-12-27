@@ -13,12 +13,37 @@ namespace MemeDuel
         {
             for(int i=0;i<36&&PackRevealBusy;i++)yield return Drawn;
             Verify(!PackRevealBusy,"pack animation settled");
+            float impact=reveal.land-reveal.start,expected=reveal.due-reveal.start;
+            Verify(impact+.0005f>=expected&&impact<=expected+.035f,"pack cue lands on the first available frame");
+            if(reveal.accent>=0&&expected<.1f)Verify(impact<.080f,"draw cue within two frames at 30 fps");
+            Debug.Log("Pack cue • "+reveal.accent+" • "+Mathf.RoundToInt(impact*1000)+" ms");
             yield return Drawn;
         }
 
         // This route clicks the actual controls. Only the test receipts and
         // random seed are fixtures. Nothing is granted during playback.
         IEnumerator BookTour()
+        {
+            Verify(isAudit&&AudioListener.volume==0,"muted QA only");
+            var prior=audioBus.Heard;
+            var sound=new List<(int frame,float time,string kind)>();
+            try{
+                audioBus.Heard=kind=>sound.Add((frame,uiTime,kind));
+                yield return BookRoute();
+                foreach(string cue in new[]{"flip","draw","reveal"})
+                    Verify(sound.Any(s=>s.kind==cue),"missing pack cue "+cue);
+                foreach(string cue in new[]{"linkup","succeed"})
+                    Verify(sound.Count(s=>s.kind==cue)==1,"one trade cue "+cue);
+                if(recording)foreach(var trade in sound.Where(s=>s.kind=="linkup"||s.kind=="succeed"))
+                    Verify(!sound.Any(s=>s.frame==trade.frame&&s.kind=="tap"),"no button layered over trade");
+            }finally{
+                audioBus.Heard=prior;
+                File.WriteAllLines(Path.Combine(audit,"book-audio.tsv"),sound.Select(s=>
+                    s.frame+"\t"+Mathf.RoundToInt(s.time*1000)+"\t"+s.kind));
+            }
+        }
+
+        IEnumerator BookRoute()
         {
             Verify(isAudit&&page==Place.Home&&Newcomer&&!DuelStage.AllDecor&&
                 Path.GetFullPath(Journal.Root)==Path.Combine(audit,"profile")&&!Journal.Has(AlbumBank.FileKey),
