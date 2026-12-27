@@ -352,6 +352,12 @@ namespace MemeDuel
             }
             if(page==Place.Toss){if(Input.GetKeyDown(KeyCode.Space))SkipCoin();return;}
             if(page!=Place.Arena)return;
+            if(showResult&&!isReview&&!NetworkMatch){
+                if(!Input.GetMouseButtonDown(0)&&!Input.GetMouseButtonDown(1)&&
+                   (Input.GetKeyDown(KeyCode.Space)||Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter)))
+                    ContinueResult(true);
+                return;
+            }
             if(canPlay&&(Input.GetMouseButtonDown(0)||Input.GetMouseButtonDown(1)))return;
             if(Input.GetKeyDown(KeyCode.Space)){
                 if(dealing)SkipDeal();
@@ -372,8 +378,7 @@ namespace MemeDuel
                 for(int i=0;i<Math.Min(9,Board.sides[0].hand.Length);i++){
                     var key=(KeyCode)((int)KeyCode.Alpha1+i);
                     if(!Input.GetKeyDown(key))continue;
-                    if(FreeTurn)CommandKey(key);
-                    else if(!Touch(Zone.Hand,0,i))Select(Zone.Hand,0,i);
+                    CommandKey(key);
                     return;
                 }
                 if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter))CommandKey(KeyCode.Return);

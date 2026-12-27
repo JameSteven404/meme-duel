@@ -152,6 +152,7 @@ namespace MemeDuel
         // Share the drawn bounds with hover, scroll, inspect and drop handling.
         float readerHeight=ReaderHeight;
         Rect ReaderFrame=>R(12,88,232,178+readerHeight);
+        Vector2? readerKeyAt;
         Board readerBoard;
         (Zone zone,int side,int index,int id,bool hint) readerSelection;
         (int id,int unit,int side) preview=(-2,-1,0);
@@ -196,7 +197,10 @@ namespace MemeDuel
                 previewPages.Rewind();
             }
             bool reading=ReaderFrame.Contains(Mouse);
-            if(!Block&&overlay==Overlay.None&&(selectedId<0||selectedZone!=Zone.None)){
+            // A card previously under the mouse must not override a hand shortcut on every repaint.
+            if(readerKeyAt.HasValue&&(selectedId<0||Event.current.type!=EventType.Layout&&
+               (Mouse!=readerKeyAt.Value||Event.current.type==EventType.MouseDown)))readerKeyAt=null;
+            if(!readerKeyAt.HasValue&&!Block&&overlay==Overlay.None&&(selectedId<0||selectedZone!=Zone.None)){
                 bool selected=cardUnderPointer==selectedId&&selectedId>=0&&
                     (selectedZone==Zone.Unit?selectedIndex==pointedUnit&&selectedSide==pointedSide:pointedUnit<0);
                 // A path from the commands beside a card to the reader on the

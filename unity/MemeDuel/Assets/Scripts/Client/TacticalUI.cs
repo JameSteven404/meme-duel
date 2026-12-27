@@ -261,6 +261,16 @@ namespace MemeDuel
             Box(R(c.x-16,c.y+6,32,8),Sun,2);
             for(int i=0;i<5;i+=2)Diamond(c.x+peaks[i].x,c.y+peaks[i].y-2,5,Ivory);
         }
+        void ContinueResult(bool keyboard)
+        {
+            if(keyboard){
+                if(page!=Place.Arena||!showResult||NetworkMatch||isReview||overlay!=Overlay.None||stage.Busy||needsSave||!savedAtEnd)return;
+                G.Touch?.Invoke();
+            }
+            if(episode>=0)BeginLines(episode,Board.winner==0?1:2);
+            else if(Training)RestartMatch(false);
+            else if(RematchAllowed())OpenToss(()=>RestartMatch(true));
+        }
         void ResultView()
         {
             Box(R(0,0,1600,900),C(0x020617,DuelStage.EndShade));
@@ -294,9 +304,7 @@ namespace MemeDuel
                 Mid(R(435,394,730,32),"Đã nhận   /   "+Current.prize,20,Sun,Face.Bold,15);
             }
             if(Button(R(452,528,696,64),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23,true)){
-                if(story)BeginLines(episode,Board.winner==0?1:2);
-                else if(Training)RestartMatch(false);
-                else if(RematchAllowed())OpenToss(()=>RestartMatch(true));
+                ContinueResult(false);
                 return;
             }
             if(Button(R(452,608,340,48),retryWin?"Thử lưu kết quả":"Xem lại ván này")){
