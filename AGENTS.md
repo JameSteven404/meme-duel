@@ -22,6 +22,7 @@ Game thẻ bài meme cho Windows: Unity 6000.3.30f1 (giao diện) gọi lõi lu�
 | Cất ảnh đã chọn | `python scripts/memes/find.py take <tệp chọn>` | xử lý dòng bị từ chối |
 | Tải kho meme dự trữ, chỉ cất chứ chưa làm lá | `python scripts/memes/bulk.py get arena/data/meme-lists/kho-du-tru.tsv --want <số>`, `sheet`, `reject <số…>` | nhìn tấm ảnh, ghi số ảnh hỏng |
 | Kiểm kho ảnh | `python scripts/memes/store.py check` | đọc dòng cuối |
+| Tách nền nhân vật trong GIF để nhảy ra khỏi lá, xem tấm ảnh kiểm, đóng gói | `python scripts/arena/cutouts.py [mã…]`, `--sheet <ảnh.jpg>`, `--pack` | nhìn tấm ảnh, ghi lá bỏ vào `arena/data/cutouts.json` |
 | Kiểm bản nháp lá mới | `python scripts/memes/draft.py` | sửa dòng HỎNG |
 | Kiểm giao diện ngoài trận và quay đúng đường đã thử | `./scripts/arena/check-player.ps1 -Scenario menus -Label <nhãn>` rồi `-Scenario movie -Take menus -Label <nhãn-mới> -Timeout 1800` | xem ảnh các bước, kiểm mốc phim và âm, giữ riêng hồ sơ QA |
 | Kiểm nút, điều chỉnh âm, quyết định, dừng và tua theo hình | `./scripts/arena/check-player.ps1 -Scenario feedback -Label <nhãn>` rồi `-Scenario movie -Take feedback -Label <nhãn-mới> -Timeout 1800` | chạy thêm `-Scenario sounds`, so các mốc AV direct ở bốn tốc độ và nghe bản xuất |

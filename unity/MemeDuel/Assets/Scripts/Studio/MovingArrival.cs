@@ -31,6 +31,7 @@ namespace MemeDuel
         {
             if(!playsClip)return;
             prints.Prepare(Shot.id);
+            if(leaps){WarmLeap();return;}
             if(clipOpen||!dramatic||Elapsed<BigOpen)return;
             // The scene shows the GIF from its start. A small one goes on from the hand without a cut.
             clipOpen=true;prints.Rewind(Shot.id);

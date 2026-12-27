@@ -92,7 +92,7 @@ namespace MemeDuel
             NeighborCount=0;
             gifts.Clear();giftsAt.Clear();
             ResetObjects();
-            destination=null;playsClip=clipOpen=false;
+            destination=null;playsClip=clipOpen=leaps=false;
             LookBase();
         }
         // A successful arrival carries the public cost from Rust. A rewind or a
@@ -175,7 +175,8 @@ namespace MemeDuel
                 // Ordinary summons keep the table in view. Only the first public arrival
                 // plays its clip as a scene, never an incidental partner.
                 playsClip=full&&prints.Plays(c.id);
-                if(playsClip&&!dramatic)Duration=CutIn+.07f*secondary.Count;
+                leaps=playsClip&&prints.Leaps(c.id);
+                if(playsClip&&!dramatic)Duration=(leaps?Leap:CutIn)+.07f*secondary.Count;
             }
             if(dramatic){
                 Duration=Charge+Reveal;
@@ -211,6 +212,7 @@ namespace MemeDuel
             if(reduced&&c.kind!="attack"&&previous!=null&&Array.Exists(goal.cues,e=>e.kind=="break"))sound?.Cue("shatter");
             TimeBeats(full);
             // A chain that answers at once leaves no room for the cut-in.
+            leaps&=dramatic||Duration>=Leap;
             playsClip&=dramatic||Duration>=CutIn;
             PlanLanding(enter,full);
             PlanPaths();

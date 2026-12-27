@@ -350,7 +350,8 @@ namespace MemeDuel
                             scene++;
                             // Wide open and at rest: its pixels are the pixels of the clip. On its way it is turned a little.
                             bool rest=stage.ClipRect==held;held=stage.ClipRect;
-                            if(rest&&prints.ClipStep(id)>=lastStep+4&&stage.ClipArt.width>400&&held.width>stage.ClipArt.width&&held.height>stage.ClipArt.height){
+                            // A figure outside its card leaves the picture window empty. BurstTest looks at that scene.
+                            if(!prints.Leaps(id)&&rest&&prints.ClipStep(id)>=lastStep+4&&stage.ClipArt.width>400&&held.width>stage.ClipArt.width&&held.height>stage.ClipArt.height){
                                 worst=Mathf.Max(worst,SceneError(id));samples++;
                                 if(firstStep<0)firstStep=prints.ClipStep(id);
                                 lastStep=prints.ClipStep(id);
@@ -366,8 +367,8 @@ namespace MemeDuel
                     Verify(gif==scene>0,"a clip and nothing else gets the scene "+key);
                     if(gif){
                         bool big=stage.Channel>=0;
-                        Verify(first<(big?1.25f:.15f)&&(big||length>=1.1f&&length<1.7f),"the scene starts in time and stays short "+key+" "+first+" "+length);
-                        Verify(samples>1&&worst<2&&lastStep>firstStep,"the scene shows the running clip "+key+" "+worst);
+                        Verify(first<(big?1.25f:.15f)&&(big||length>=1.1f&&length<(prints.Leaps(id)?2.4f:1.7f)),"the scene starts in time and stays short "+key+" "+first+" "+length);
+                        if(!prints.Leaps(id))Verify(samples>1&&worst<2&&lastStep>firstStep,"the scene shows the running clip "+key+" "+worst);
                         Verify(after>12,"the clip goes on when the card is on the table "+key+" "+after);
                     }
                     if(Array.TrueForAll(arrivals,seen.Contains))yield break;
@@ -382,6 +383,7 @@ namespace MemeDuel
             // Reduced motion has neither entrance to wait for.
             for(int game=0;game<(reduced?2:12)&&!(big&&small);game++){
                 yield return ClipArrival(game);
+                Debug.Log("Clan still • reduced="+reduced+" game "+game+" big="+big+" small="+small);
                 for(int step=0;step<120&&!(big&&small)&&!Board.Over;step++){
                     for(int k=0;k<240&&!canPlay&&Board.actor==0;k++)yield return Drawn;
                     stage.CancelScene();FinishMoveSave();wait=600;yield return Drawn;

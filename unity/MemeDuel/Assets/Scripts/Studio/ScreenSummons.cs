@@ -371,7 +371,7 @@ namespace MemeDuel
         // picture and the state that could still cover a player control.
         void ClearFlightState()
         {
-            ClipOnScreen=false;
+            ClipOnScreen=Leaping=false;FigureAt=default;nameBand=0;
             ClipRect=ClipArt=default;
         }
         void DrawFlights()
@@ -395,21 +395,21 @@ namespace MemeDuel
                 Traces(t,alpha);
                 PresentMaterials(t,alpha);
                 Stardust(origin,(t-1.13f)/1.07f,1,728,false);
-                if(playsClip){if(t>=BigOpen&&t<exit)DrawBigClip(t,exit);}
+                if(playsClip){if(t>=BigOpen&&t<exit){if(leaps)DrawBigLeap(t,exit);else DrawBigClip(t,exit);}}
                 else if(t>=1.06f && t<exit){
                     float enter=EaseOut((t-1.06f)/.35f);
                     float beat=Sin(Mathf.PI*Ease(1.16f,1.58f,t));
-                    float breathe=6*Sin(3.3f*t-4.5f);
                     var here=Vector2.Lerp(origin+Vector2.up*21,origin,enter);
-                    here.y+=breathe*(1-Ease(exit-.4f,exit,t))-15*enter;
-                    float h=enter*(602+beat*31+Sin((t-1.4f)*2.7f)*5);
-                    float angle=-(1-enter)*47+1.1f*Sin((t-1.3f)*3);
-                    FlatPrint(Shot.id,FaceRect(here,h),angle,1,hue,.79f+.19f*Cos(6*t),Mathf.InverseLerp(1.14f,1.69f,t));
+                    here.y-=15*enter;
+                    // Once it is there a still card stands still. Only a GIF moves.
+                    float h=enter*(597+beat*31);
+                    float angle=-(1-enter)*47-enter;
+                    FlatPrint(Shot.id,FaceRect(here,h),angle,1,hue,.85f,Mathf.InverseLerp(1.14f,1.69f,t));
                     ShownId=Shot.id;
                 }
             }
             bool cut=playsClip&&!dramatic;
-            if(cut)DrawCutIn(t);
+            if(cut){if(leaps)DrawLeapIn(t);else DrawCutIn(t);}
             float start=dramatic?exit:cut?touchAt-.62f-.07f*secondary.Count:0;
             bool flying=(dramatic||simpleFly)&&t>=start;
             if(flying){

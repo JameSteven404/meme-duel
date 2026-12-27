@@ -58,6 +58,8 @@ namespace MemeDuel
                 yield break;
             }
             profile.neon=true;profile.skin=0;profile.familiar=3;
+            foreach(var (code,home) in movers)
+                if(prints.Leaps(db.Id(code)))yield return RecordProbe(Mover(code,home),"GIF · "+db.Name(db.Id(code)));
             foreach(var (way,big,title) in callings)yield return RecordProbe(Arriving(way,big,title),title);
             foreach(var (what,mine,theirs,title) in fights)yield return RecordProbe(Fight(title,mine,theirs),title);
             yield return ShootClip(Array.FindIndex(reel.clips,k=>k.key=="direct"));
@@ -257,6 +259,82 @@ namespace MemeDuel
             return told.Length==1&&told[0].why==way&&!(pictured&&prints.Pending(told[0].id))&&
                 (way is not ("normal" or "special" or "tribute")||db.cards[told[0].id].level>=7==big);
         },home);
+        // The GIF cards and a deck that plays each one.
+        static readonly (string code,string home)[] movers={("AE-E5","hoi-ae"),("MM-06","meo"),("BR-01","brainrot"),("AE-04","hoi-ae"),("MM-03","meo"),
+            ("N15","khoi"),("HY2","hoyo"),("RL4","reels"),("MM-02","meo"),("MX2","mixi"),("MM-01","meo"),("RP9","ai-hoi")};
+        // One of these cards comes to the table face up, alone or first.
+        Moment Mover(string code,string home)
+        {
+            int id=db.Id(code);
+            return Film(db.Name(id),(_,p)=>{
+                if(p.state.Over||!Array.Exists(p.view.events,e=>e.kind=="summoned"&&e.id==id))return false;
+                var told=Array.FindAll(Told(),e=>e.kind=="summoned");
+                return told.Length==1&&told[0].id==id;
+            },home,seeds:60);
+        }
+        // The middle of the picture of the large still card, as it is on the screen.
+        Color32[] StillPicture()=>Screenshot(new Rect(690,250,220,200));
+        // Only a GIF leaves its card. It fills the screen and is back in before the landing. A still picture stays still.
+        IEnumerator BurstTest()
+        {
+            profile.shortEffects=profile.reduced=false;profile.shake=0;
+            foreach(var clip in new[]{Arriving("fusion",true,"Triệu hồi Dung hợp"),Arriving("synchro",true,"Triệu hồi Đồng bộ")}){
+                OpenProbe(clip);
+                Color32[] first=null;float worst=0;int looks=0;
+                for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
+                    yield return Drawn;
+                    Verify(!stage.Leaping&&stage.FigureAt.width==0,"no figure leaves a still card "+clip.label);
+                    if(!stage.Spotlight||stage.Elapsed<1.75f||stage.Elapsed>2.45f)continue;
+                    Verify(!prints.Plays(stage.Shot.id),"a still card "+clip.label);
+                    var now=StillPicture();
+                    if(first==null){first=now;Snap("still-"+stage.SummonedCode);continue;}
+                    float far=0;
+                    for(int i=0;i<now.Length;i++)far+=Mathf.Abs(now[i].r-first[i].r)+Mathf.Abs(now[i].g-first[i].g)+Mathf.Abs(now[i].b-first[i].b);
+                    worst=Mathf.Max(worst,far/now.Length/3);looks++;
+                }
+                Debug.Log("Audit • still "+clip.label+" looks "+looks+" change "+worst);
+                Verify(looks>=15&&worst<.05f,"a still picture stands still "+clip.label+" "+worst);
+            }
+            int leapt=0;
+            foreach(var (code,home) in movers){
+                int id=db.Id(code);
+                if(!prints.Leaps(id)){Debug.Log("Audit • no figure for "+code);continue;}
+                Moment clip;
+                try{clip=Mover(code,home);}catch(Exception e) when(e.Message.StartsWith("No match")){Debug.Log("Audit • "+e.Message);continue;}
+                OpenProbe(clip);
+                int shot=0,steps=-1,shown=0;float tall=0,wide=0,next=0;Rect last=default;bool big=false;
+                for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
+                    yield return Drawn;
+                    if(stage.Shot.id!=id||!stage.ClipOnScreen)continue;
+                    big=stage.Channel>=0;
+                    if(stage.Elapsed>=next){Snap(code+"-"+(shot++).ToString("00"));next=stage.Elapsed+.09f;}
+                    if(stage.FigureAt.width>0)last=stage.FigureAt;
+                    if(!stage.Leaping)continue;
+                    shown++;
+                    if(shown>8)Verify(stage.BandOpacity>.99f,"the phase button makes way for the name "+code);
+                    tall=Mathf.Max(tall,stage.FigureAt.height);wide=Mathf.Max(wide,stage.FigureAt.width);
+                    if(prints.FigureStep(id)>steps)steps=prints.FigureStep(id);
+                    Verify(stage.FigureAt.yMin>-50,"head on the screen "+code+" "+stage.FigureAt);
+                }
+                Debug.Log("Audit • leap "+code+" "+(big?"big":"small")+" frames "+shown+" steps "+steps+" size "+wide+"x"+tall+" ends "+last);
+                Verify(shown>=20&&steps>=8,"the GIF runs outside its card "+code+" "+shown+" "+steps);
+                Verify(tall>=640||wide>=800,"it fills the screen "+code+" "+wide+"x"+tall);
+                Verify(last.width<(big?420:150),"it is back in its card "+code+" "+last);
+                Verify(stage.AtRest&&Board.rev==endStep,"played "+code);
+                leapt++;
+            }
+            Verify(leapt>=5,"GIF cards seen "+leapt);
+            // With still cards or less motion even a GIF stays in its card.
+            foreach(bool less in new[]{false,true}){
+                profile.reduced=less;profile.stillCards=!less;Apply();yield return Drawn;yield return Drawn;
+                OpenProbe(Mover("AE-04","hoi-ae"));
+                for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
+                    yield return Drawn;
+                    Verify(!stage.ClipOnScreen&&stage.FigureAt.width==0,"no leap when the clips are off "+(less?"less motion":"still cards")+" "+stage.Shot.kind+" "+stage.Elapsed+" "+stage.ClipOnScreen+" "+stage.FigureAt);
+                }
+            }
+            profile.reduced=profile.stillCards=false;Apply();
+        }
         IEnumerator FightTest()
         {
             profile.shortEffects=profile.reduced=false;profile.shake=0;

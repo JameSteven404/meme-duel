@@ -223,14 +223,15 @@ namespace MemeDuel
         }
         // The band crosses the whole centreline. The seal makes way for it.
         public bool Announcing=>Busy&&!reduced&&!Responding&&!Finale&&!Spotlight&&!Striking&&!dramatic&&(turnBanner||phaseBanner);
-        public float BandOpacity=>Announcing?Ease(0,.17f,ActionTime)*(1-Ease(.72f,1,ActionTime)):0;
+        float Banner=>Announcing?Ease(0,.17f,ActionTime)*(1-Ease(.72f,1,ActionTime)):0;
+        public float BandOpacity=>Mathf.Max(Banner,nameBand);
         void AnnouncePhase()
         {
             var c=Team(goalView.active);
             var title=turnBanner?(goalView.active==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ"):
                 goalView.phase=="encore"?"CHÍNH 2":goalView.phase=="battle"?"GIAO TRANH":
                 goalView.phase=="discard"?"DỌN TAY":"CHÍNH 1";
-            float a=BandOpacity;
+            float a=Banner;
             // A level band across the middle, with one line to read.
             Box(R(0,340,1600,104),C(0x101629,.95f*a));
             Box(R(0,340,1600,5),Alpha(c,a));Box(R(0,439,1600,5),Alpha(c,a));

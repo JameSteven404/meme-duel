@@ -36,6 +36,8 @@ dist-pages/
 /unity/MemeDuel/Assets/StreamingAssets/Sound.meta
 /unity/MemeDuel/Assets/StreamingAssets/Motion/
 /unity/MemeDuel/Assets/StreamingAssets/Motion.meta
+/unity/MemeDuel/Assets/StreamingAssets/Cutout/
+/unity/MemeDuel/Assets/StreamingAssets/Cutout.meta
 
 /unity/MemeDuel/Assets/Plugins/x86_64/meme_duel_image.dll
 /unity/MemeDuel/Assets/Plugins/x86_64/meme_duel_clip.dll
