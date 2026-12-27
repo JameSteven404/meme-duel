@@ -18,7 +18,7 @@ namespace MemeDuel
         {
             { "tap", ("nut", 3) }, { "skip", ("nut", 3) }, { "draw", ("rut", 3) }, { "move", ("rut", 3) },
             { "flip", ("up", 3) }, { "shatter", ("la-vo", 3) }, { "summon", ("goi-thuong", 3) }, { "tribute", ("goi", 2) },
-            { "special", ("goi-dac-biet", 3) }, { "reveal", ("lat-len", 3) }, { "boss", ("goi-boss", 1) }, { "invade", ("goi-db-lon", 1) },
+            { "special", ("goi-dac-biet", 3) }, { "reveal", ("lat-len", 3) }, { "boss", ("goi-boss", 1) }, { "invade", ("goi-db-lon", 1) }, { "leap", ("vot-ra", 2) },
             { "fusion", ("dung-hop", 1) }, { "ritual", ("nghi-le", 1) }, { "synchro", ("dong-bo", 1) }, { "xyz", ("xep-chong", 1) }, { "link", ("lien-ket", 1) },
             { "fusion-near", ("dung-hop-ngan", 1) }, { "ritual-near", ("nghi-le-ngan", 1) }, { "synchro-near", ("dong-bo-ngan", 1) },
             { "xyz-near", ("xep-chong-ngan", 1) }, { "link-near", ("lien-ket-ngan", 1) },

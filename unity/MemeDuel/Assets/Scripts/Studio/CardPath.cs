@@ -177,6 +177,15 @@ namespace MemeDuel
                 zone.face.enabled=zone.shadow.enabled=true;
                 alpha=1-Mathf.InverseLerp(landed,1,p);
             }
+            if(!zone.concealed&&Shot.kind is "summon" or "extra"){
+                var look=new Style(db.cards[zone.id]);
+                bool called=Shot.kind=="extra"||Shot.way=="special";
+                if(called)Door(look,goal.at,goal.size.x,p);
+                if(!start.Value.back)Trail(look,start.Value,goal,f,p);
+                float land=Mathf.InverseLerp(called?.62f:.74f,1,p);
+                if(called&&land>0)Ring(goal.at,goal.size.y*(1+2.1f*EaseOut(land)),26*(1-land)+1,Alpha(look.glow,1-land*land));
+                Throw(look,goal.at,goal.size.x*.5f,called?170:74,land,called?14:10,called?44:30);
+            }
             if(order==0)ShownId=goal.back||Pose.Mix(start.Value,goal,f).back?-1:zone.id;
             DrawPose(zone.id,start.Value,goal,f,1+lift*up,alpha,hue,.51f*(1-f)*Ease(0,.15f,p),p,57*force*up);
         }

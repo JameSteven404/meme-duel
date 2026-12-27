@@ -201,7 +201,8 @@ namespace MemeDuel
                 string detail=kind+"   /   "+card.original.code;
                 string value="ATK "+stage.LiveAttack;
                 if(card.style!="link")value+="      DEF "+stage.LiveGuard;
-                if(n==2)StackCaption(y+12,card.Name,detail,value,accent);
+                if(stage.NameOnBand){}
+                else if(n==2)StackCaption(y+12,card.Name,detail,value,accent);
                 else{
                     // In a replay the plate ends before the transport bar.
                     float span=Mathf.Clamp(Width(card.Name,42,Face.Smash)+173,635,isReview?784:1012);

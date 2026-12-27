@@ -13,7 +13,7 @@ namespace MemeDuel
         static readonly (string cue,int variant,string file)[] approvedSounds={
             ("tap",0,"nut"),("skip",0,"nut"),("draw",0,"rut"),("move",0,"rut"),("flip",0,"up"),("shatter",0,"la-vo"),
             ("summon",0,"goi-thuong"),("tribute",0,"goi"),("special",0,"goi-dac-biet"),("reveal",0,"lat-len"),
-            ("boss",0,"goi-boss"),("invade",0,"goi-db-lon"),("fusion",0,"dung-hop"),("ritual",0,"nghi-le"),("synchro",0,"dong-bo"),("xyz",0,"xep-chong"),("link",0,"lien-ket"),
+            ("boss",0,"goi-boss"),("invade",0,"goi-db-lon"),("leap",0,"vot-ra"),("fusion",0,"dung-hop"),("ritual",0,"nghi-le"),("synchro",0,"dong-bo"),("xyz",0,"xep-chong"),("link",0,"lien-ket"),
             ("fusion-near",0,"dung-hop-ngan"),("ritual-near",0,"nghi-le-ngan"),("synchro-near",0,"dong-bo-ngan"),("xyz-near",0,"xep-chong-ngan"),("link-near",0,"lien-ket-ngan"),
             ("chain",0,"hieu-ung"),("trap",0,"hieu-ung"),
             ("linkup",0,"chuoi-1"),("linkup",1,"chuoi-2"),("linkup",2,"chuoi-3"),("linkup",3,"chuoi-4"),("linkup",7,"chuoi-4"),

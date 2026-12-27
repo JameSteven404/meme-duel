@@ -510,19 +510,31 @@ namespace MemeDuel
                 var alpha=SummonOpacity;
                 Signal(show,origin,alpha);
                 Traces(show,alpha);
+                var look=new Style(db.cards[Shot.id]);
+                Gather(look,t,alpha);
                 PresentMaterials(show,alpha);
+                // Everything after the blow shakes with it. Only the backdrop stays.
+                float age=BlowAge;
+                var matrix=GUI.matrix;
+                GUI.matrix=matrix*Matrix4x4.Translate(Jolt(age));
+                Blow(look,age);
                 if(playsClip){if(t>=BigOpen&&t<exit){if(leaps)DrawBigLeap(t,exit);else DrawBigClip(t,exit);}}
-                else if(show>=1.06f&&t<exit){
-                    // The picture is a still. After the initial turn, keep the
-                    // whole face stationary and large enough to read.
-                    float enter=EaseOut((show-1.06f)/.27f);
-                    float settle=Sin(Mathf.PI*Ease(1.17f,1.49f,show));
-                    var here=origin+Vector2.up*(21-36*enter);
-                    float h=enter*(597+settle*(Channel==4?5:14));
-                    float angle=Channel==2||Channel==4?0:-(1-enter)*(Channel==0?24:10);
-                    FlatPrint(Shot.id,FaceRect(here,h),angle,1,hue,.44f+.38f*settle,Mathf.InverseLerp(1.14f,1.69f,show));
+                else if(age>=0&&t<exit){
+                    float way=Shot.side==0?1:-1;
+                    var level=GUI.matrix;
+                    G.Rotate(-5*way,origin);
+                    Strip(look,age,1-Ease(exit-.34f,exit-.04f,t),way,origin.y,330,hue);
+                    GUI.matrix=level;
+                    // The picture is a still. It is stamped down with the blow, then the
+                    // whole face stands large enough to read.
+                    float enter=LeapPath.Out(age*1.5f,0),settle=LeapPath.Arc(age,0,.42f);
+                    float h=597*(1+.42f*(1-enter));
+                    float angle=-(1-enter)*(Channel switch{0=>24,2=>0,4=>0,_=>10});
+                    FlatPrint(Shot.id,FaceRect(origin-Vector2.up*15,h),angle,Mathf.Clamp01(age/.05f),hue,.44f+.38f*settle,Mathf.InverseLerp(.05f,.6f,age));
                     ShownId=Shot.id;
                 }
+                Flash(age);
+                GUI.matrix=matrix;
             }
             bool cut=playsClip&&!dramatic;
             if(cut){if(leaps)DrawLeapIn(t);else DrawCutIn(t);}

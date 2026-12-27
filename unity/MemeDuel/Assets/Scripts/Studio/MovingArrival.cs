@@ -12,7 +12,7 @@ namespace MemeDuel
         // The whole cut-in of an ordinary summon, from the hand to the slot.
         const float CutIn=1.3f,CutOpen=.24f,CutClose=.54f;
         // A big summon opens the clip as its materials meet.
-        const float BigOpen=1.1f,BigClose=.38f;
+        const float BigOpen=1.25f,BigClose=.38f;
         static readonly Vector2 bigAt=new Vector2(800,360),cutAt=new Vector2(800,326);
         const float BigSide=640,CutSide=440;
         bool playsClip,clipOpen;
@@ -72,6 +72,10 @@ namespace MemeDuel
             var large=Around(cutAt,CutSide);
             var goal=OnTable(destination,destination.guard,false);
             float close=touchAt-CutClose,f=Mathf.InverseLerp(close,touchAt,t);
+            var matrix=GUI.matrix;float way=Shot.side==0?1:-1;
+            G.Rotate(-5*way,cutAt);
+            Strip(new Style(db.cards[Shot.id]),t,1-Ease(0,.45f,f),way,cutAt.y,220,Ivory);
+            GUI.matrix=matrix;
             if(f<=0){
                 // Your own card grows out of the hand. One that nobody saw opens in place.
                 Pose? from=settling?goal:starts.Count>0?starts[0]:null;

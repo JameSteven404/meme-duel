@@ -490,6 +490,7 @@ internal static class CollectionTest
         Check(bank.Read().balance==rules.Policy.win,"concurrent wins");
         Parallel.Invoke(()=>bank.Win("two"),()=>b.Win("three"));
         Check(bank.Read().balance==3*rules.Policy.win,"concurrent independent wins");
-        Console.WriteLine($"PASS collection · {rules.Count} cards, {rules.Policy.packs.Length} packs, {checks} checks, 80000 threshold probes");
+        string look=LookTest.Run(root);
+        Console.WriteLine($"PASS collection · {rules.Count} cards, {rules.Policy.packs.Length} packs, {checks} checks, 80000 threshold probes · {look}");
     }
 }

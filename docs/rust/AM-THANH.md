@@ -34,6 +34,8 @@ Mỗi cách triệu hồi một tiếng riêng, làm sau góp ý ngày 26/12/202
 - Mọi tiếng triệu hồi dùng chung một kênh: lá sau tới thì tiếng lá trước nhường, không chồng lên nhau.
 - Luật chọn tiếng là `Arrival` trong `DuelAudio.Files.cs`. `mau-1/tieng/do_khac.py <thư mục>` đo độ khác nhau giữa các tiếng.
 
+**Làm lại ngày 27/12/2026.** Chủ dự án chê bộ cũ nghe "đần". Đo ra thì tiếng cũ gần như không có trầm (0–5% năng lượng dưới 120 Hz) và có tiếng dồn tới 90% năng lượng vào ba nốt, nên nghe như chuông báo. Bộ mới ở `mau-1/tieng/trieu_hoi_2` (kho ảnh và âm riêng): không giai điệu, có đoạn dồn, một nhịp nín, cú đập nhiều lớp rồi đuôi vụn. `kiem.py` ở cùng thư mục kiểm trầm từ 42%, nốt không quá 22%, nhịp nín sâu ít nhất 28 dB. Thêm `vot-ra` cho lúc nhân vật GIF bật khỏi lá. Bộ này **chưa được chủ dự án nghe duyệt**.
+
 ## Tiếng meme
 
 Bốn tiếng `m-doong`, `m-xuoc`, `m-quac`, `m-coi` dùng chung một kênh và cách nhau ít nhất 8 giây; riêng tiếng còi luôn được phát.

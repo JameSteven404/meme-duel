@@ -167,7 +167,7 @@ namespace MemeDuel
                 }
             }
             Duration=reduced?.14f:.43f;
-            hue=Team(c.side);
+            hue=enter?new Style(db.cards[c.id]).glow:Team(c.side);
             if(!reduced && enter && destination!=null){
                 // Effects may resolve more than one summon at once. Animate each surviving card
                 // into its own public slot and restore them all on skip, replay seek or exit.

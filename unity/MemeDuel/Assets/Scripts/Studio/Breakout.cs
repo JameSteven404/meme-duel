@@ -53,11 +53,13 @@ namespace MemeDuel
     {
         // An ordinary summon, from the hand to the contact.
         const float Leap=1.95f;
-        const float LeapUp=.26f,LeapRise=.34f,LeapFall=.42f;
+        const float LeapUp=.18f,LeapRise=.34f,LeapFall=.42f;
         const float BigFall=.5f;
         bool leaps;
         // How much of the name and the figure is there. The phase button makes way for them.
         float nameBand;
+        // The ribbon already carries the name and the points of this great scene.
+        internal bool NameOnBand=>dramatic&&leaps;
         // For the checks: the figure on this frame, and whether it is out of its card.
         internal Rect FigureAt{get;private set;}
         internal bool Leaping{get;private set;}
@@ -67,6 +69,7 @@ namespace MemeDuel
         {
             if(clipOpen||Elapsed<LeapStart)return;
             clipOpen=true;prints.Rewind(Shot.id,true);
+            if(!dramatic)sound?.Cue("leap");
         }
         static Rect ArtOf(Rect card)=>R(card.x+card.width*Prints.Window.x,card.y+card.height*Prints.Window.y,
             card.width*Prints.Window.width,card.height*Prints.Window.height);
@@ -90,7 +93,8 @@ namespace MemeDuel
         {
             var goal=OnTable(destination,destination.guard,false);
             Pose? from=settling?goal:starts.Count>0?starts[0]:null;
-            float down=Ease(0,LeapUp-.02f,t);
+            // It is still on its way to the slot when the figure starts to leave it.
+            float down=Ease(0,LeapUp+.1f,t);
             var pose=from.HasValue&&!from.Value.back?Between(from.Value,goal,down):goal;
             // A light card is down a little early and the real one comes up under the print.
             float fade=force>0?1:1-Mathf.InverseLerp(touchAt-.12f,touchAt,t);
@@ -116,79 +120,76 @@ namespace MemeDuel
         }
         void DrawLeap(float t,float up,float fall,float end,Rect hole,Rect home,float tilt)
         {
-            if(t<up)return;
+            // The ribbon opens a moment before an ordinary figure moves. That is the warning that it will.
+            float early=dramatic?0:.08f;
+            if(t<up-early)return;
             var f=prints.Cutout(Shot.id);
+            var look=new Style(db.cards[Shot.id]);
             var picture=prints.MovingFigure(Shot.id);
             var tall=Tall(f,out bool right);
             float way=right?-1:1;
-            float rise=Mathf.Clamp01((t-up)/LeapRise),back=Mathf.InverseLerp(fall,end,t);
+            float back=Mathf.InverseLerp(fall,end,t);
             // The window it left stays empty and lit.
-            float empty=Mathf.Min(1,rise*4)*(1-Ease(.8f,1,back));
+            float empty=Mathf.Clamp01((t-up)/.08f)*(1-Ease(.8f,1,back));
             var matrix=GUI.matrix;
-            if(hole==home){
+            if(hole==home&&empty>0){
                 G.Rotate(tilt,ClipRect.center);
-                Box(home,Alpha(Color.Lerp(Night,hue,.35f),empty));
+                Box(home,Alpha(Color.Lerp(Night,look.main,.5f),empty));
                 Border(home,Color.clear,Alpha(Ivory,empty),2,2);
                 GUI.matrix=matrix;
             }
-            nameBand=EaseOut((t-up)/.3f)*(1-Ease(.55f,.9f,back));
-            LeapBand(t-up,1-Ease(0,.42f,back),right,right?tall.x+tall.width*f.x0:tall.x+tall.width*f.x1);
-            for(int n=0;n<14;n++){
-                // A burst around the window as it goes.
-                float u=Mathf.Clamp01((t-up)/.32f);
-                if(u>=1)break;
-                var dir=Rot2(n*Tau/14+.2f);
-                float reach=hole.width*.6f+EaseOut(u)*(150+n%3*50);
-                Stroke(hole.center+dir*Mathf.Lerp(hole.width*.5f,reach,u),hole.center+dir*reach,Alpha(n%2==0?Ivory:hue,1-u),7*(1-u)+1);
-            }
-            if(!picture)return;
-            // Out with an overshoot, a slow push in while it plays, a small lift, and back faster and faster.
-            float k=back>0?1:Overshoot(rise);
-            var stand=Mix(Padded(hole),tall,Mathf.Min(k,1));
-            float grown=1+Mathf.Max(0,k-1)+.035f*Mathf.InverseLerp(up+LeapRise,fall,t);
-            float wind=Ease(0,.24f,back)*(1-Ease(.24f,.5f,back)),dive=Mathf.InverseLerp(.2f,1,back);dive*=dive;
-            var at=Mix(stand,Padded(home),dive);
-            grown=Mathf.Lerp(grown+.05f*wind,1,dive);
-            var foot=new Vector2(at.x+at.width*(f.x0+f.x1)*.5f,at.y+at.height*f.y1);
-            at=new Rect(foot.x+(at.x-foot.x)*grown,foot.y+(at.y-foot.y)*grown,at.width*grown,at.height*grown);
-            float arc=Sin(Mathf.PI*Mathf.Min(1,rise))*(back>0?0:1)+Sin(Mathf.PI*dive);
-            at.y-=70*arc+26*wind;
-            float angle=way*(-13*Sin(Mathf.PI*rise)*(back>0?0:1)+22*Sin(Mathf.PI*dive))+tilt*Mathf.Max(dive,1-Mathf.Min(1,rise*2.2f));
+            nameBand=EaseOut((t-up+early)/.3f)*(1-Ease(.55f,.9f,back));
+            LeapBand(look,t-up+early,1-Ease(0,.42f,back),right,right?tall.x+tall.width*f.x0:tall.x+tall.width*f.x1);
+            if(!dramatic)Throw(look,hole.center,hole.width*.5f,190,(t-up)/.5f,12,54);
+            if(!picture||t<up)return;
+            float flight=Mathf.Clamp01(LeapPath.Arc(t,up,LeapRise)+LeapPath.Arc(t,fall+.12f,end-fall-.12f));
+            var (at,angle)=Stand(t);
             FigureAt=Rect.MinMaxRect(at.x+at.width*f.x0,at.y+at.height*f.y0,at.x+at.width*f.x1,at.y+at.height*f.y1);
-            Leaping=rise>=1&&back<=0;
-            G.Rotate(angle,at.center);
-            float size=at.width/tall.width,flight=Mathf.Clamp01(arc);
-            for(int n=2;n>0&&flight>.02f;n--){
-                var trail=Mix(at,Padded(back>0?tall:hole),.11f*n);
-                Picture(trail,picture,Alpha(n==1?hue:Ivory,.34f*flight));
+            Leaping=t-up>=LeapRise&&back<=0;
+            // Where it really was a moment ago, in the colours of its family.
+            for(int n=3;n>0&&flight>.02f;n--){
+                var (then,tip)=Stand(Mathf.Max(up,t-.026f*n));
+                G.Rotate(tip,then.center);
+                Picture(then,picture,Alpha(n==1?Ivory:n==2?look.accent:look.main,(.46f-.1f*n)*flight));
+                GUI.matrix=matrix;
             }
+            G.Rotate(angle,at.center);
+            float size=at.width/tall.width;
             Picture(new Rect(at.x+18*size*way,at.y+20*size,at.width,at.height),picture,C(0x01051d,.55f));
             Picture(at,picture,Color.white);
             GUI.matrix=matrix;
+
+            (Rect,float) Stand(float m)
+            {
+                float k=LeapPath.Out(m,up),h=LeapPath.Home(m,fall,end),inside=Mathf.Clamp01(h);
+                var r=Mix(Mix(Padded(hole),tall,k),Padded(home),h);
+                float rise=LeapPath.Arc(m,up,LeapRise),dive=LeapPath.Arc(m,fall+.12f,end-fall-.12f);
+                // A slow push in while it plays, and a stretch along its way while it flies.
+                float grown=1+.035f*Ease(up+LeapRise,fall,m)*(1-inside),pull=.05f*rise+.09f*dive;
+                var foot=new Vector2(r.x+r.width*(f.x0+f.x1)*.5f,r.y+r.height*f.y1);
+                float w=grown*(1-.6f*pull),v=grown*(1+pull);
+                r=new Rect(foot.x+(r.x-foot.x)*w,foot.y+(r.y-foot.y)*v-70*(rise+dive),r.width*w,r.height*v);
+                return (r,way*(-13*rise+22*dive)+tilt*Mathf.Max(inside,1-Mathf.Clamp01(k)));
+            }
         }
-        static float Overshoot(float p){p-=1;return 1+2.6f*p*p*p+1.6f*p*p;}
         static Rect Padded(Rect art){float pad=art.width*Prints.CutoutPad;return new Rect(art.x-pad,art.y-pad,art.width+2*pad,art.height+2*pad);}
-        // A torn strip across the whole screen with the name as large as it goes.
-        void LeapBand(float t,float shown,bool right,float side)
+        // The ribbon of its family across the whole screen, with the name as large as it goes.
+        void LeapBand(in Style look,float t,float shown,bool right,float side)
         {
-            float open=EaseOut(t/.3f)*shown;
-            if(open<=.01f)return;
+            float open=EaseOut((t-.05f)/.3f)*shown;
             // The name has the room beside the figure, and goes behind a very wide one.
             float way=right?-1:1,wide=Mathf.Clamp((right?side:1600-side)-50,600,860),middle=right?30+wide*.5f:1570-wide*.5f;
             var matrix=GUI.matrix;
             G.Rotate(-6*way,new Vector2(800,450));
-            float tall=340*open;
-            Box(R(-200,450-tall*.5f-16*open,2000,tall+32*open),Alpha(Ivory,open));
-            Box(R(-200,450-tall*.5f,2000,tall),Alpha(Color.Lerp(hue,Night,.42f),open));
-            for(int n=0;n<9;n++){
-                float x=Mathf.Repeat(n*250+t*170*way,2250)-250;
-                Stroke(new Vector2(x+60,450-tall*.5f+4),new Vector2(x-60,450+tall*.5f-4),Alpha(hue,.3f*open),46);
+            Strip(look,t,shown,way,450,340,dramatic?hue:Ivory);
+            if(open>.01f){
+                var words=R(middle-wide*.5f+(1-open)*260*way,310,wide,250);
+                string name=db.Name(Shot.id);
+                Text(R(words.x+7,words.y+8,words.width,words.height),name,132,Alpha(Night,open),Face.Smash,TextAnchor.MiddleCenter,true,56);
+                Text(words,name,132,Alpha(Color.white,open),Face.Smash,TextAnchor.MiddleCenter,true,56);
+                Box(Central(new Vector2(words.center.x,588),230,46),Alpha(Night,.72f*open),6);
+                Mid(R(words.x,566,words.width,44),"GẮT "+db.cards[Shot.id].atk,34,Alpha(Sun,open),Face.Number,20);
             }
-            var words=R(middle-wide*.5f+(1-open)*260*way,310,wide,250);
-            string name=db.Name(Shot.id);
-            Text(R(words.x+7,words.y+8,words.width,words.height),name,132,Alpha(Night,open),Face.Smash,TextAnchor.MiddleCenter,true,56);
-            Text(words,name,132,Alpha(Color.white,open),Face.Smash,TextAnchor.MiddleCenter,true,56);
-            Mid(R(words.x,566,words.width,44),"GẮT "+db.cards[Shot.id].atk,34,Alpha(Sun,open),Face.Number,20);
             GUI.matrix=matrix;
         }
     }

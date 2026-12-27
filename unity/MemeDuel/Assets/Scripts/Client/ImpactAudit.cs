@@ -344,7 +344,7 @@ namespace MemeDuel
                 for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
                     yield return Drawn;
                     Verify(!stage.Leaping&&stage.FigureAt.width==0,"no figure leaves a still card "+clip.label);
-                    if(!stage.Spotlight||stage.Elapsed<1.75f||stage.Elapsed>2.45f)continue;
+                    if(!stage.Spotlight||stage.BlowAge<.55f||stage.BlowAge>1.15f)continue; // Once the card has been stamped down.
                     Verify(!prints.Plays(stage.Shot.id),"a still card "+clip.label);
                     var now=StillPicture();
                     if(first==null){first=now;Snap("still-"+stage.SummonedCode);continue;}

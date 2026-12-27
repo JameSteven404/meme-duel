@@ -4,8 +4,9 @@ Nhạc: tạo bằng ACE Music (ACE-Step). Chủ dự án nghe và chọn từng
 Music: made with ACE Music (ACE-Step). Each piece was picked by the project owner.
 
 Tiếng động: dựng riêng cho game bằng tổng hợp âm, không dùng bản thu của người khác,
+một phần vẽ bằng máy tổng hợp Surge XT (Surge Synth Team, surge-synthesizer.github.io),
 trừ các nốt nhạc cụ lấy từ bộ tiếng MS Basic (MuseScore_General) theo giấy phép MIT dưới đây.
-Sound effects: synthesized for this game. Their instrument notes are played with the
+Sound effects: synthesized for this game, partly with Surge XT (Surge Synth Team). Their instrument notes are played with the
 MS Basic (MuseScore_General) SoundFont, used under the MIT license below.
 
 ========================================================================

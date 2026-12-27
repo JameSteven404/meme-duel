@@ -367,7 +367,7 @@ namespace MemeDuel
                     Verify(gif==scene>0,"a clip and nothing else gets the scene "+key);
                     if(gif){
                         bool big=stage.Channel>=0;
-                        Verify(first<(big?1.25f:.15f)&&(big||length>=1.1f&&length<(prints.Leaps(id)?2.4f:1.7f)),"the scene starts in time and stays short "+key+" "+first+" "+length);
+                        Verify(first<(big?1.3f:.15f)&&(big||length>=1.1f&&length<(prints.Leaps(id)?2.4f:1.7f)),"the scene starts in time and stays short "+key+" "+first+" "+length);
                         if(!prints.Leaps(id))Verify(samples>1&&worst<2&&lastStep>firstStep,"the scene shows the running clip "+key+" "+worst);
                         Verify(after>12,"the clip goes on when the card is on the table "+key+" "+after);
                     }

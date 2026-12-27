@@ -15,6 +15,21 @@
 
 Đơn vị là khung tương đương ở 30 hình mỗi giây từ lúc bắt đầu động tác. Phim có thêm khoảng đợi trước mỗi cảnh. Hai thang là cấu hình dự phòng của đường trình diễn. Kịch bản so sánh hiện có bảy tình huống lớn. Lá động giữ đồng hồ riêng để cảnh mở khung khớp nguồn GIF. Đặt thường, hiệu ứng ngắn và tắt chuyển động không đi qua bảng này.
 
+## Mỗi loại, mỗi tộc một kiểu (27/12)
+
+Màu, cách mở và họa tiết của dải màu được tính từ dữ liệu lá, không ghi tay cho từng lá. Bảng nằm ở [SummonLook.cs](../../unity/MemeDuel/Assets/Scripts/Studio/SummonLook.cs), phần vẽ ở [Ribbon.cs](../../unity/MemeDuel/Assets/Scripts/Studio/Ribbon.cs).
+
+| Điều nhìn thấy | Lấy từ | Số kiểu |
+| --- | --- | --- |
+| Màu dải và màu họa tiết | tộc bài | 36 cặp màu, không cặp nào quá giống nhau |
+| Cách dải mở ra | loại lá: thường, hiệu ứng, Tuner, Cắt ghép, Remix, Xếp chồng, Lập group, Kịch bản | 8 |
+| Họa tiết trên dải và mảnh văng ra | lối chơi của bộ (`strategy.tsv`): khung thoại, mũi tên quay lại, vạch sóng, hai người, cờ ca rô, dấu chân, mạng lan truyền | 7, thêm 1 cho lá trung lập |
+
+- Lá GIF được gọi thường: nhân vật rời lá từ 0,18 giây, lúc lá còn đang bay. Đường ra là lò xo nhún nhẹ, đường về có lấy đà, bóng mờ phía sau là vị trí thật của các khung trước.
+- Lá thường được gọi đặc biệt: một khung màu của tộc dựng lên ở ô đích, lá bước ra từ đó, chạm bàn thì có vòng sáng. Triệu hồi thường không có khung này.
+- Cảnh lớn: họa tiết bị hút vào tâm, tối và nín 0,085 giây, rồi nổ. Cú nổ mỗi cách gọi một kiểu. Chỉ một lần chớp, màn rung theo thanh Rung màn hình trong Cài đặt.
+- Phép thử thuần nằm ở `scripts/arena/LookTest.cs`, chạy cùng `check-collection.ps1`. Thêm tộc mới mà quên màu thì phép thử báo hỏng.
+
 ## Hình
 
 - Mặt bài dừng hẳn sau khi xoay. Vật liệu Xếp chồng lồng lên nhau. Tế ép từ hai phía. Đặc biệt dùng khe sáng mở ngang và ghi đúng phương thức ở cả hai dòng tên.
