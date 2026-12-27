@@ -11,7 +11,7 @@ Danh sách nằm ở một chỗ duy nhất là `unity/MemeDuel/Assets/Scripts/C
 
 ## Ảnh động trong lá và khi triệu hồi
 
-Lá quái có tệp GIF thật thì ảnh trong lá chạy liên tục ở mọi chỗ thấy mặt lá: trên tay, trên bàn, bảng đọc lá, Kho bài. Khi triệu hồi, chính GIF đó là cảnh triệu hồi: ảnh mở to giữa màn hình, khung lá khép lại quanh ảnh rồi lá đáp xuống ô.
+Lá quái có tệp GIF thật thì ảnh trong lá chạy liên tục ở mọi chỗ thấy mặt lá: trên tay, trên bàn, bảng đọc lá, Kho bài. Khi triệu hồi, chính GIF đó là cảnh triệu hồi: nhân vật bỏ nền, nhảy ra khỏi ô ảnh, đứng cao gần hết màn hình cạnh tên lá cỡ lớn rồi lao ngược vào lá trên ô. Clip không tách được nhân vật (ghi trong `arena/data/cutouts.json`) thì mở to cả khung ảnh giữa màn hình rồi khép lại thành lá.
 
 Mọi lá khác đứng yên hoàn toàn. Không còn chuyển động lắc, nhún dựng từ ảnh in, cũng không còn 18 cảnh 2D vẽ tay trước đây.
 
@@ -22,6 +22,7 @@ Cách thêm GIF thật:
 1. Đặt tệp vào `arena/local/motion`, tên tệp là mã lá, ví dụ `MM-02.gif`. Nhận `.gif`, `.mp4`, `.webm`, `.webp`, `.mkv`. Mỗi mã chỉ giữ một tệp.
 2. Ghi `title`, `author`, `source`, `license` của tệp vào `arena/data/motion.json`, theo mã lá, thêm `terms` là địa chỉ trang giấy phép nếu có. Muốn lấy đúng đoạn và đúng khung thì ghi thêm `start` (giây bắt đầu), `seconds` (dài mấy giây) và `window` là `[x, y, cạnh]` của ô vuông, tính theo điểm ảnh của tệp gốc. Phần ô vuông nằm ngoài hình được tô trắng, muốn màu khác thì thêm mã màu vào cuối `window`.
 3. Chạy `node scripts/arena/motion.mjs`. Máy cần có ffmpeg.
+4. Chạy `python scripts/arena/cutouts.py MM-02` để tách nhân vật, `--sheet <ảnh.jpg>` để xem kết quả, rồi `--pack` để đưa vào game. Hình đã tách nằm trong kho riêng `cutouts-gif` và theo cùng giấy phép với clip gốc.
 
 Cả `arena/local/motion` lẫn thư mục ảnh đã chuyển đều không nằm trong git. Dựng bản phát hành ở máy khác thì chép clip gốc của những lá đã có phép vào `arena/local/motion` rồi chạy lại bước 3. Bước kiểm sẽ dừng nếu thiếu clip đã có phép, hoặc clip trong game không khớp tệp gốc. Tên tác giả và giấy phép hiện ở trang **Ghi nguồn** (`Nguon-anh.html`) đi kèm game.
 

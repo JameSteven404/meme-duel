@@ -489,7 +489,7 @@ namespace MemeDuel
         // picture and the state that could still cover a player control.
         void ClearFlightState()
         {
-            ClipOnScreen=false;
+            ClipOnScreen=Leaping=false;FigureAt=default;nameBand=0;
             ClipRect=ClipArt=default;
         }
         void DrawFlights()
@@ -511,7 +511,7 @@ namespace MemeDuel
                 Signal(show,origin,alpha);
                 Traces(show,alpha);
                 PresentMaterials(show,alpha);
-                if(playsClip){if(t>=BigOpen&&t<exit)DrawBigClip(t,exit);}
+                if(playsClip){if(t>=BigOpen&&t<exit){if(leaps)DrawBigLeap(t,exit);else DrawBigClip(t,exit);}}
                 else if(show>=1.06f&&t<exit){
                     // The picture is a still. After the initial turn, keep the
                     // whole face stationary and large enough to read.
@@ -525,7 +525,7 @@ namespace MemeDuel
                 }
             }
             bool cut=playsClip&&!dramatic;
-            if(cut)DrawCutIn(t);
+            if(cut){if(leaps)DrawLeapIn(t);else DrawCutIn(t);}
             float start=dramatic?exit:cut?touchAt-.62f-.07f*secondary.Count:0;
             bool flying=(dramatic||simpleFly)&&t>=start;
             if(flying){

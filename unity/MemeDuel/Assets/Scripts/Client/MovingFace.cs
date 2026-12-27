@@ -24,6 +24,8 @@ namespace MemeDuel
         sealed class Clip
         {
             public int id,seen,next,shown=-1;
+            // A figure without its background: every picture is followed by its outline, see Breakout.cs.
+            public bool cut;
             public float from,used;
             public bool again,broken;
             public string path;
@@ -32,7 +34,7 @@ namespace MemeDuel
             public readonly Sheet[] sheets=new Sheet[2];
             // The worker owns the rest until its job is done.
             public Task<bool> job;
-            public byte[] file,one,pixels;
+            public byte[] file,one,pixels,alpha;
             public List<int> cuts;
             public int width,height;
         }
@@ -63,20 +65,20 @@ namespace MemeDuel
                 Debug.LogWarning("Không đọc được thư mục ảnh động. "+e.Message);
             }
         }
-        Clip Held(int id)
+        Clip Held(int id,bool cut=false)
         {
-            foreach(var c in clips)if(c.id==id)return c;
+            foreach(var c in clips)if(c.id==id&&c.cut==cut)return c;
             return null;
         }
         // Call it as soon as a card is on its way, before its face is drawn. It never waits.
-        public void Prepare(int id)=>Hold(id);
-        Clip Hold(int id)
+        public void Prepare(int id){Hold(id);if(Leaps(id))Hold(id,true);}
+        Clip Hold(int id,bool cut=false)
         {
-            if(!Plays(id))return null;
-            var c=Held(id);
+            if(!Plays(id)||cut&&!figures.ContainsKey(id))return null;
+            var c=Held(id,cut);
             if(c==null){
                 if(clips.Count>=Most&&!MakeRoom())return null;
-                clips.Add(c=new Clip{id=id,path=clipFiles[id]});
+                clips.Add(c=new Clip{id=id,cut=cut,path=cut?FigureFile(id):clipFiles[id]});
                 Decode(c,0);
             }
             c.seen=Time.frameCount;c.used=clipClock;
@@ -91,7 +93,7 @@ namespace MemeDuel
             return oldest>=0;
         }
         // Start again from the first picture. The one on screen stays until that one is ready.
-        public void Rewind(int id){var c=Hold(id);if(c!=null&&c.shown>=0)c.again=true;}
+        public void Rewind(int id,bool cut=false){var c=Hold(id,cut);if(c!=null&&c.shown>=0)c.again=true;}
 
         // Once per frame, before anything is drawn, so all copies show the same picture.
         void TickClips(float clock)
@@ -105,7 +107,7 @@ namespace MemeDuel
                 if(c.job!=null){
                     if(!c.job.IsCompleted)continue;
                     if(!c.job.Result){
-                        c.broken=true;c.job=null;c.shown=-1;c.file=c.one=c.pixels=null;
+                        c.broken=true;c.job=null;c.shown=-1;c.file=c.one=c.pixels=c.alpha=null;
                         Debug.LogWarning("Không đọc được ảnh động "+c.path);
                         continue;
                     }
@@ -138,20 +140,29 @@ namespace MemeDuel
                     }
                     c.one=new byte[longest];
                 }
-                if(c.cuts.Count<2)return false;
-                int n=c.next%(c.cuts.Count-1),size=c.cuts[n+1]-c.cuts[n];
-                Buffer.BlockCopy(c.file,c.cuts[n],c.one,0,size);
-                if(md_decode(c.one,(UIntPtr)size,out uint w,out uint h,out IntPtr pixels)!=0||pixels==IntPtr.Zero)return false;
-                try{
-                    if(c.pixels==null){c.width=(int)w;c.height=(int)h;c.pixels=new byte[w*h*4];}
-                    if(w!=c.width||h!=c.height)return false;
-                    Marshal.Copy(pixels,c.pixels,0,c.pixels.Length);
-                    return true;
-                }finally{md_pixels_release(pixels,w,h);}
+                int parts=c.cut?2:1,count=(c.cuts.Count-1)/parts;
+                if(count<1)return false;
+                int n=c.next%count*parts;
+                return ReadPart(c,n,false)&&(!c.cut||ReadPart(c,n+1,true));
             }catch(Exception){
                 // The print stands in for a file that cannot be read.
                 return false;
             }
+        }
+        static bool ReadPart(Clip c,int n,bool outline)
+        {
+            int size=c.cuts[n+1]-c.cuts[n];
+            Buffer.BlockCopy(c.file,c.cuts[n],c.one,0,size);
+            if(md_decode(c.one,(UIntPtr)size,out uint w,out uint h,out IntPtr pixels)!=0||pixels==IntPtr.Zero)return false;
+            try{
+                if(c.pixels==null){c.width=(int)w;c.height=(int)h;c.pixels=new byte[w*h*4];}
+                if(w!=c.width||h!=c.height)return false;
+                if(!outline){Marshal.Copy(pixels,c.pixels,0,c.pixels.Length);return true;}
+                c.alpha??=new byte[c.pixels.Length];
+                Marshal.Copy(pixels,c.alpha,0,c.alpha.Length);
+                for(int i=0;i<c.alpha.Length;i+=4)c.pixels[i+3]=c.alpha[i];
+                return true;
+            }finally{md_pixels_release(pixels,w,h);}
         }
         static void Upload(Clip c)
         {

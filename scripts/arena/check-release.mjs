@@ -88,6 +88,10 @@ if(step==='stage'){
     }
   }
   for(const [name,digest] of Object.entries(read(join(root,'arena/assets/sounds.json'))))names.set('Sound/'+name,digest);
+  // The figure of a GIF without its background. A trial clip has none here either.
+  const cut=read(join(root,'arena/assets/cutouts.json'));
+  names.set('Cutout/index.json',cut.files['index.json']);
+  for(const [code] of clips)if(cut.clips[code])names.set('Cutout/'+code+'.mjpg',cut.files[code+'.mjpg']);
   const paths=collect(join(assets,'StreamingAssets'),true);
   const more=[...paths.keys()].filter(name=>!names.has(name));
   assert(!more.length,'Tệp thừa trong StreamingAssets '+more.join(', '));
@@ -98,6 +102,7 @@ if(step==='stage'){
     media[name]=digest;
     names.delete(name);
   }
+  for(const [code] of clips)if(cut.clips[code])assert.equal(media['Motion/'+code+'.mjpg'],cut.clips[code],'Clip '+code+' đã đổi. Tách lại bằng scripts/arena/cutouts.py');
   assert.equal(names.size,0,'Thiếu tệp '+[...names.keys()].slice(0,5).join(', ')+([...names.keys()].some(name=>name.startsWith('Motion/'))?'. Đặt clip gốc vào arena/local/motion rồi chạy node scripts/arena/motion.mjs':''));
   // An older clip can still lie under a code whose record is new, so make each one again from its original.
   const again=join(build,'clip.mjpg');

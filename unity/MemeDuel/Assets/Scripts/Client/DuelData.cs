@@ -311,7 +311,7 @@ namespace MemeDuel
                 foreach(string code in index.expanded??Array.Empty<string>())expanded.Add(db.Id(code));
                 foreach(string code in index.light??Array.Empty<string>())light.Add(db.Id(code));
             }
-            ReadFrames();FindClips();
+            ReadFrames();FindClips();FindFigures();
         }
         public bool LightBackground(int id)=>light.Contains(id);
         public bool Pending(int id)=>id>=0&&pending.Contains(id)&&!Customized(id);
