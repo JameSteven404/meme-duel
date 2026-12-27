@@ -102,7 +102,7 @@ namespace MemeDuel
             Verify(!stage.Busy&&Board.rev==endStep&&stage.AtRest,"complete clip "+index);
             yield return Frames(Board.Over?23:8);
         }
-        IEnumerator FullMatchMovie()
+        IEnumerator FilmWayIn()
         {
             // Use the normal lobby and the same legal input path as the player audit.
             // Only the seed and which legal action to click come from the test.
@@ -125,6 +125,33 @@ namespace MemeDuel
             yield return Frames(24);
             yield return Press("ĐI TRƯỚC");
             yield return TossEnds(0);
+        }
+        // Every way from a menu to the table, and nothing of the matches themselves.
+        IEnumerator EntryMovie()
+        {
+            yield return FilmWayIn();
+            Mark("Mở bàn và chia bài");
+            for(int i=0;i<300&&dealing;i++)yield return Drawn;
+            yield return Frames(70);
+            Home();Mark("Vào thẳng một tập");
+            yield return Frames(24);
+            yield return Press("Danh sách tập");
+            yield return Frames(40);
+            yield return Press("Vào thẳng trận");
+            for(int i=0;i<300&&(page!=Place.Arena||dealing);i++)yield return Drawn;
+            yield return Frames(50);
+            Home();yield return Drawn;
+            Mark("Chơi tiếp ván đã lưu · giảm chuyển động");
+            profile.reduced=true;
+            yield return Frames(24);
+            LoadGame("chapter");
+            for(int i=0;i<300&&(page!=Place.Arena||dealing);i++)yield return Drawn;
+            yield return Frames(50);
+            filmingMatch=false;
+        }
+        IEnumerator FullMatchMovie()
+        {
+            yield return FilmWayIn();
             int turn=0,answers=0;
             while(!showResult){
                 Verify(frame<18000&&Board.rev<1000,"bounded match recording");
@@ -283,6 +310,7 @@ namespace MemeDuel
             recording=true;
             if(take=="match")yield return FullMatchMovie();
             else if(take=="menus")yield return MenuTour();
+            else if(take=="entry")yield return EntryMovie();
             else if(take=="feedback")yield return FeedbackTour();
             else if(take=="themes")yield return ThemeTour();
             else if(take=="candidates")yield return CandidateTour();

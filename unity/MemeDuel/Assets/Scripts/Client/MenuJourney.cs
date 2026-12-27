@@ -102,6 +102,9 @@ namespace MemeDuel
                 }
                 StartGame(-1,true);
             });
+            if(page!=Place.Toss)return;
+            if(curatedMatch)prints.PrepareFaces(db.PlayDeck(db.decks.Length+pickHome),db.PlayDeck(db.decks.Length+pickAway));
+            else prints.PrepareFaces(profile.custom??db.PlayDeck(profile.home),db.PlayDeck(profile.away));
         }
         void ReplacementPanel(bool story)
         {

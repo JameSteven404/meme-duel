@@ -82,7 +82,7 @@ namespace MemeDuel
         readonly List<(string label,int side,int turn,int id,Offering[] paid,ResolvedLink[] resolution)> history=
             new List<(string,int,int,int,Offering[],ResolvedLink[])>(160);
         string fatal,toast;
-        float toastEnd,wait,uiTime,transition;
+        float toastEnd,wait,uiTime;
         int w,h,episode=-1,archivePick;
         bool playingReplay,isReview,showResult,savedAtEnd,hasLoaded;
         int endStep,clipStart;
@@ -205,7 +205,7 @@ namespace MemeDuel
         }
         void Change(Place next)
         {
-            prints?.StopReadingFaces();
+            if(next!=Place.Toss&&!(next==Place.Arena&&passage!=null))prints?.StopReadingFaces();
             CancelCarry();StopFieldDrag();clearView=null;phaseMenu=null;
             EndDeal();
             if((page==Place.Arena&&next!=Place.Arena&&arenaNotice)||(localNotice&&next!=page))toastEnd=0;
@@ -213,8 +213,9 @@ namespace MemeDuel
             if(next!=Place.Arena){fromClipRoom=studying=false;}
             if(next!=Place.Arena&&next!=Place.ClipRoom)clipFromLibrary=false;
             if(next!=Place.Toss)toss=null;
+            if(next!=Place.Arena)passage=null;
             if(page==Place.Mascots&&next!=Place.Mascots)stage.stand=StoneArt.Shown(profile.stand);
-            page=next;overlay=Overlay.None;returnTo=Overlay.None;transition=0;
+            page=next;overlay=Overlay.None;returnTo=Overlay.None;
             if(next==Place.Home)inShelf=false;
             if(next==Place.Home||next==Place.Chapters)RefreshMenuSaves();
             GUIReset();
@@ -255,7 +256,7 @@ namespace MemeDuel
                 if(w!=Screen.width||h!=Screen.height){FinishDrag();w=Screen.width;h=Screen.height;stage.Resize(w/(float)Math.Max(1,h));}
                 bool fixedStep=recording||isAudit&&(scenario=="motion"||scenario=="popcat"||scenario=="chain"||scenario=="foils"||scenario=="ornaments"||scenario=="festival"||scenario=="impact"||scenario=="fight"||scenario=="burst"||scenario=="feedback"||scenario=="sounds"||scenario=="clip");
                 var dt=fixedStep?1f/(scenario=="motion"||scenario=="popcat"?60:movieRate):Mathf.Min(.085f,Time.unscaledDeltaTime);
-                uiTime+=dt;transition+=dt;
+                uiTime+=dt;
                 if(Journal.Warning!=null&&toastEnd<=Time.unscaledTime){Tell(Journal.Warning,5);Journal.DismissWarning();}
                 if(lan!=null||tunnel!=null||frames.Count!=0)PollRoom();
                 TickPlayerSettings();
@@ -278,9 +279,10 @@ namespace MemeDuel
                         }
                         stage.Tick(dt*tempo);
                     }
+                    TickPassage(dt);
                     if(page==Place.Arena){
                         TrackLife();
-                        if(dealing){if(!paused)TickDeal(dt*tempo);}
+                        if(dealing){if(!paused&&flying&&passage==null)TickDeal(dt*tempo);}
                         else if(!paused&&!stage.Busy&&(!isAudit||scenario!="long"&&scenario!="recovery"&&scenario!="room"))Advance(dt*tempo);
                     }else if(page==Place.Toss)TickToss(dt);
                     else if(page==Place.Lines)TalkTick(dt);
@@ -305,7 +307,7 @@ namespace MemeDuel
         void LateUpdate()
         {
             if(prints!=null&&prints.ReadingFaces){
-                if(page==Place.Arena&&!isReview&&!NetworkMatch&&!Board.Over)prints.ReadNextFace();
+                if(page==Place.Toss||passage?.Landed==false||page==Place.Arena&&!isReview&&!NetworkMatch&&!Board.Over)prints.ReadNextFace();
                 else prints.StopReadingFaces();
             }
             prints?.Trim();
@@ -331,7 +333,7 @@ namespace MemeDuel
                     Pop(Overlay.Help);
                 return;
             }
-            if(overlay!=Overlay.None)return;
+            if(overlay!=Overlay.None||passage?.Landed==false)return;
             if(page==Place.Home){LobbyKeys();return;}
             if(page==Place.Academy){StudyKeys();return;}
             if(page==Place.Mascots){
@@ -350,7 +352,7 @@ namespace MemeDuel
             if(page!=Place.Arena)return;
             if(canPlay&&(Input.GetMouseButtonDown(0)||Input.GetMouseButtonDown(1)))return;
             if(Input.GetKeyDown(KeyCode.Space)){
-                if(dealing)EndDeal();
+                if(dealing)SkipDeal();
                 else if(isReview)ToggleReview();
                 else if(stage.Busy)stage.CancelScene();
                 else if(human)CommandKey(KeyCode.Space);
@@ -387,7 +389,7 @@ namespace MemeDuel
             else if(page==Place.Toss){if(toss?.Online==true)Pop(Overlay.LeaveRoom);else if(match!=null)Home();else Change(Place.Setup);}
             else if(page==Place.Arena){
                 if(WithoutPanels)Overview(false);
-                else if(dealing)EndDeal();
+                else if(dealing)SkipDeal();
                 else if(stage.Busy){stage.CancelScene();replayFrozen=false;}
                 else if(isReview)ExitReview();
                 else if(PhaseMenu){phaseMenu=null;GUIReset();}
@@ -440,7 +442,7 @@ namespace MemeDuel
                 TrackFieldTap();
                 TrackCarry();
                 bool popup=overlay!=Overlay.None;
-                G.Block=popup||RoomInterrupted||Carrying||pendingDrop!=null;
+                G.Block=popup||passage!=null||RoomInterrupted||Carrying||pendingDrop!=null;
                 if(Carrying||pendingDrop!=null)CarryBoard();
                 else switch(page){
                     case Place.Home:Landing();break;
@@ -459,6 +461,8 @@ namespace MemeDuel
                     case Place.Library:DrawLibrary();break;
                     case Place.Framing:DrawFraming();break;
                 }
+                G.Block=popup;
+                if(!RoomInterrupted)DrawPassage();
                 G.Block=false;
                 if(page==Place.Toss&&!popup&&RoomInterrupted)BrokenLink();
                 if(pendingDrop!=null&&overlay==Overlay.None)DropMenu();
@@ -467,7 +471,7 @@ namespace MemeDuel
                     if(RoomInterrupted)BrokenLink();else NetworkBanner();
                 }
                 if(previous==page && popup && overlay!=Overlay.None)Popup();
-                bool covering=overlay==Overlay.Training||page==Place.Arena&&overlay==Overlay.None&&(dealing||stage.Spotlight||stage.FullOverlay||(showResult&&!toastOnResult));
+                bool covering=passage!=null||overlay==Overlay.Training||page==Place.Arena&&overlay==Overlay.None&&(dealing||stage.Spotlight||stage.FullOverlay||(showResult&&!toastOnResult));
                 if(!covering&&!RoomInterrupted&&!Carrying&&pendingDrop==null&&HasToast&&(!localNotice||overlay==Overlay.None)){
                     if(page==Place.Arena&&!showResult&&overlay==Overlay.None){
                         Border(ToastArea,Ink,Sky,8);

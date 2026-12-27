@@ -111,6 +111,7 @@ namespace MemeDuel
 
         void StartPractice(int index)
         {
+            if(Enter(()=>StartPractice(index)))return;
             var line=practice.clips[index];
             var t=line.tape;
             int other=db.Preset(t.decks[1].id);
@@ -124,7 +125,7 @@ namespace MemeDuel
                 SaveProfile();
                 OpenMatch(head,false);
                 SaveGame();
-                BeginDeal();audioBus.Cue("start");
+                BeginDeal();
             }catch(Exception e){Tell("Không mở được bài tập. "+e.Message);}
         }
 

@@ -40,6 +40,8 @@ namespace MemeDuel
         {
             if(recording)yield return ShowControl(key,column,15,8);
             else yield return Press(key,column);
+            // A match opens only once its page is covered.
+            while(passage?.enter!=null)yield return Drawn;
         }
         IEnumerator Observe(string key,int duration=36)
         {

@@ -43,6 +43,8 @@ namespace MemeDuel
                     " rev="+(Board?.rev??-1)+" busy="+(stage.Busy?"true":"false"));
             }
             yield return HitPoint(controls[i].rect.center,label);
+            // A match opens only once its page is covered.
+            while(passage?.enter!=null)yield return Drawn;
         }
         IEnumerator WaitForHuman(bool allowResult=true)
         {

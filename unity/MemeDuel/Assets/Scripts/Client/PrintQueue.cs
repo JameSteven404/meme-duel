@@ -13,12 +13,17 @@ namespace MemeDuel
         readonly Queue<int> later=new Queue<int>();
         readonly HashSet<int> unusedFaces=new HashSet<int>();
         int room;
+        string listed;
         internal int PreparedFaces{get;private set;}
         internal bool ReadingFaces=>later.Count!=0||previewUse==PreviewUse.Match;
 
         internal void PrepareFaces(Deck mine,Deck other)
         {
+            // The coin toss reads ahead for the match that follows it. Asking again keeps that work.
+            string wanted=string.Join(",",mine.main)+"|"+string.Join(",",other.main);
+            if(wanted==listed)return;
             StopReadingFaces();
+            listed=wanted;
             PreparedFaces=0;
             // Same cache as normal draws. Reserve slots for the inspector and
             // other cards. Don't grow the cache proactively on small devices.
@@ -42,6 +47,7 @@ namespace MemeDuel
             Pair(mine.extra,other.extra);
         }
 
+        internal bool Loaded(int id)=>cache.ContainsKey(id);
         // Use the album's one decode worker and one upload buffer. Never wait.
         // A face needed sooner takes the normal path and always wins the race.
         internal void ReadNextFace()
@@ -53,7 +59,7 @@ namespace MemeDuel
         internal void StopReadingFaces()
         {
             later.Clear();
-            room=0;
+            room=0;listed=null;
             if(previewUse==PreviewUse.Match)previewUse=PreviewUse.Discard;
             // Keep only textures the player actually saw. An evicted face may
             // already be absent. The read path removes hits from unusedFaces.

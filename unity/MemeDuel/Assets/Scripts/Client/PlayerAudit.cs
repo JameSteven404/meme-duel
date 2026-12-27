@@ -123,6 +123,7 @@ namespace MemeDuel
             if(scenario=="ending"){yield return EndingTest();yield break;}
             if(scenario=="sounds"){yield return SoundTest();yield break;}
             if(scenario=="toss"){yield return TossTest();yield break;}
+            if(scenario=="entry"){yield return PassageTest();yield break;}
             if(scenario=="foils"){yield return FoilReel(false);yield break;}
             if(scenario=="academy"){yield return AcademyTest();yield break;}
             if(scenario=="practice"){yield return PracticeTest();yield break;}

@@ -25,7 +25,7 @@ namespace MemeDuel
             { "chain", ("hieu-ung", 2) }, { "trap", ("hieu-ung", 2) }, { "succeed", ("giai", 1) }, { "negated", ("vo-hieu", 1) },
             { "attack", ("lao", 2) }, { "slam", ("trung", 3) }, { "directHit", ("danh-thang", 2) }, { "finishHit", ("danh-thang", 2) },
             { "damage", ("mat-diem", 1) }, { "heal", ("hoi-diem", 1) }, { "coin", ("tung-xu", 1) }, { "coinland", ("xu-roi", 1) },
-            { "turn", ("den-luot", 1) }, { "clock", ("sap-het-gio", 1) }, { "quake", ("san-sup", 1) },
+            { "passage", ("vao-tran", 1) }, { "table", ("mo-san", 1) }, { "turn", ("den-luot", 1) }, { "clock", ("sap-het-gio", 1) }, { "quake", ("san-sup", 1) },
             { "cadence", ("nhac-vu-cong", 1) }, { "win", ("thang", 1) }, { "lose", ("thua", 1) }, { "tie", ("hoa", 1) },
             { "boom", ("m-doong", 1) }, { "horn", ("m-coi", 1) }, { "scratch", ("m-xuoc", 1) }, { "trombone", ("m-quac", 1) }
         };

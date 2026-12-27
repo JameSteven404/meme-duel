@@ -6,17 +6,21 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        bool dealing;
+        // The hands fly to their places. Until they lie there, and until the table shows, nobody may act.
+        bool flying;
+        bool dealing=>flying||passage?.Landed==true;
         float dealClock;
         int dealSound,dealWarmup;
         const float DealLength=2.08f,CardInterval=.088f,CardTravel=.38f,RivalOffset=.041f;
 
         void BeginDeal()
         {
-            dealing=!profile.reduced && !profile.shortEffects;
+            flying=!profile.reduced && !profile.shortEffects;
             dealClock=0;dealSound=0;dealWarmup=0;
+            // Behind the cover the fanfare waits for the deal.
+            if(passage==null||!flying)audioBus.Cue("start");
         }
-        void EndDeal(){dealing=false;dealClock=0;}
+        void EndDeal(){flying=false;dealClock=0;if(passage?.Landed==true)ClosePassage();}
         void TickDeal(float dt)
         {
             dealClock+=dt;
@@ -108,7 +112,7 @@ namespace MemeDuel
                 Mid(R(200-(1-inTime)*60,338,1200,78),"KHAI TRẬN",60,Alpha(Color.white,a),Face.Bold);
                 Mid(R(200-(1-inTime)*60,412,1200,40),Board.active==0?"BẠN ĐI TRƯỚC":"ĐỐI THỦ ĐI TRƯỚC",25,Alpha(Team(Board.active),a),Face.Bold);
             }
-            if(Button(R(1384,812,200,48),"Bỏ qua   [Space]",null,true,14))EndDeal();
+            if(Button(R(1384,812,200,48),"Bỏ qua   [Space]",null,true,14))SkipDeal();
         }
     }
 }

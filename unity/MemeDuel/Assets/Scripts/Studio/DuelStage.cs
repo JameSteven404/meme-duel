@@ -309,6 +309,12 @@ namespace MemeDuel
             else Look(Vector3.back*.684f,23.703f,Tilt,0,Lens);
         }
 
+        // 1 is close over the middle of the table, 0 the place it is played from.
+        public void Approach(float near)
+        {
+            LookBase();
+            if(near>0)Look(Vector3.back*(Stone?.441f:.684f),(Stone?23.9f:23.703f)*(1-.42f*near),Tilt+7*near,0,Lens);
+        }
         public void State(Board prompt)
         {
             ClearPreview();

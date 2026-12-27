@@ -31,7 +31,7 @@ namespace MemeDuel
         void Hud()
         {
             PrepareHud();
-            if(dealing){Opening();return;}
+            if(flying){Opening();return;}
             FadingHud();
             if(stage.FullOverlay){stage.DrawPrints();CutsceneKeys(stage.Responding?Sky:Sun);return;}
             if(stage.Spotlight){stage.DrawPrints();SummonCaption();return;}
@@ -255,7 +255,7 @@ namespace MemeDuel
             // The dealt cards take over from the flying ones without a jump in their rims.
             // While a card is carried its targets lead, so the other playable cards dim, and come back after.
             float lit=handHover.Read(!Carrying&&pendingDrop==null,uiTime,profile.reduced);
-            if(dealing)lit=Mathf.InverseLerp(1.36f,1.6f,dealClock);
+            if(flying)lit=Mathf.InverseLerp(1.36f,1.6f,dealClock);
             // A fading print is translucent, so its rim leaves first and returns last.
             float leave=Mathf.InverseLerp(.6f,1,HudAlpha);
             lit*=leave;

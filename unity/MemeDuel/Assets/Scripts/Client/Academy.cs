@@ -82,6 +82,7 @@ namespace MemeDuel
             Packet opened;
             try{opened=Engine.Lesson(studyPick,step);}
             catch(InvalidOperationException e){Tell(e.Message,5);return;}
+            if(page!=Place.Arena&&Enter(()=>StartStudy(step,revisit)))return;
             episode=runAt=exampleId=-1;
             match=new MatchFile{home="Bạn",away="Máy tập",mine=profile.familiar,rival=RivalPet(profile.familiar)};
             studying=true;studyEnding=studySummary=false;studyStep=step;

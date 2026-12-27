@@ -19,7 +19,7 @@ namespace MemeDuel
             ("linkup",0,"chuoi-1"),("linkup",1,"chuoi-2"),("linkup",2,"chuoi-3"),("linkup",3,"chuoi-4"),("linkup",7,"chuoi-4"),
             ("succeed",0,"giai"),("negated",0,"vo-hieu"),("attack",0,"lao"),("slam",0,"trung"),
             ("directHit",0,"danh-thang"),("finishHit",0,"danh-thang"),("damage",0,"mat-diem"),("heal",0,"hoi-diem"),
-            ("coin",0,"tung-xu"),("coinland",0,"xu-roi"),("turn",0,"den-luot"),("clock",0,"sap-het-gio"),("quake",0,"san-sup"),
+            ("coin",0,"tung-xu"),("coinland",0,"xu-roi"),("passage",0,"vao-tran"),("table",0,"mo-san"),("turn",0,"den-luot"),("clock",0,"sap-het-gio"),("quake",0,"san-sup"),
             ("cadence",0,"nhac-vu-cong"),("win",0,"thang"),("lose",0,"thua"),("tie",0,"hoa"),
             ("horn",0,"m-coi"),("companion",0,"m-meo")};
         // Every way to summon and what it must sound like, in the full scene and without it.

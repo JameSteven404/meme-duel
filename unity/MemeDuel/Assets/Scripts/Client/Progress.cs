@@ -374,6 +374,8 @@ namespace MemeDuel
         void RestartMatch(bool shuffle)
         {
             if(!RematchAllowed())return;
+            prints.PrepareFaces(match.tape.decks[0],match.tape.decks[1]);
+            if(Enter(()=>RestartMatch(shuffle)))return;
             // Respect the saved lists even if the player has since changed a preset
             // or deleted a local deck from the collection. A rematch gets a fresh draw.
             var last=match.tape;
@@ -397,7 +399,7 @@ namespace MemeDuel
                 OpenMatch(first,false);
                 SaveGame();
                 if(episode==0&&profile.coach)Hint();
-                BeginDeal();audioBus.Cue("start");
+                BeginDeal();
             }catch(Exception e){Tell("Chưa thể đấu lại. "+e.Message);}
         }
         bool allowQuit,interruptQuit;

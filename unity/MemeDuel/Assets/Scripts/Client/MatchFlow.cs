@@ -47,7 +47,6 @@ namespace MemeDuel
             OpenMatch(start,false);
             SaveGame();
             BeginDeal();
-            audioBus.Cue("start");
         }
         void StartGame(int chapter,bool replace=false,int answer=0,string accepted=null)
         {
@@ -77,6 +76,8 @@ namespace MemeDuel
             // Chapter 1 offers a reproducible learning line with the cat deck. Other rounds honour
             // the player's current deck. This is labelled on the campaign screen.
             if(chapter==0){home=db.Preset("meo");built=null;}
+            if(!NetworkMatch)prints.PrepareFaces(built??db.PlayDeck(home),db.PlayDeck(away));
+            if(Enter(()=>StartGame(chapter,true,answer,accepted)))return;
             try{
                 var started=Engine.Start(db,home,away,seed,first,built);
                 match=new MatchFile {
@@ -89,7 +90,6 @@ namespace MemeDuel
                 if(chapter==0&&profile.coach)Hint();
                 if(!NetworkMatch)prints.PrepareFaces(built??db.PlayDeck(home),db.PlayDeck(away));
                 BeginDeal();
-                audioBus.Cue("start");
             }catch(Exception e){Tell(e.Message);}
         }
         void OpenMatch(Packet initial,bool playback)
@@ -101,6 +101,7 @@ namespace MemeDuel
             stage.CancelScene();
             Change(Place.Arena);
             Apply();
+            if(!playback)LandPassage();else passage=null;
             stage.ResetCompanions();
             stage.State(Board);
             if(Board.rev==0)QueueSeal();else waitingForSeal=false;
@@ -115,6 +116,7 @@ namespace MemeDuel
                 if(saved==null||saved.tape==null)throw new InvalidOperationException("Chưa có ván để tiếp tục.");
                 var next=Engine.Resume(saved.tape);
                 if(next.state.Over){LoadReplay(saved);return;}
+                if(Enter(()=>LoadGame(file)))return;
                 match=saved;episode=match.episode;queuedAnswer=match.answer;
                 OpenMatch(next,false);
                 Tell("Đã trở lại lượt "+Board.turn+".");arenaNotice=true;

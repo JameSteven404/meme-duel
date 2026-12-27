@@ -248,9 +248,8 @@ namespace MemeDuel
                 if(e.serial!=0){history.Clear();eventsSeen=0;Observe(next,false);}
                 ConfirmRoomFrame(e,digest);
                 if(view.Over)QueueSeal();
-                if(e.serial==0)BeginDeal();
+                if(e.serial==0)BeginDeal();else audioBus.Cue("start");
                 SetRoomClock(e);
-                audioBus.Cue("start");
                 return;
             }
             if(e.serial<roomSerial||view.rev<Board.rev||view.rev>Board.rev+1||Board.Over&&!view.Over)throw new InvalidDataException();
