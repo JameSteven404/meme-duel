@@ -100,7 +100,7 @@ namespace MemeDuel
         static bool RecordingSlot(MatchFile game,Board state,out string slot)
         {
             slot=null;
-            string empty=null,replace=null;
+            string empty=null,stale=null,replace=null;
             long oldest=long.MaxValue;
             var times=new HashSet<long>();
             for(int i=0;i<RecordLimit;i++){
@@ -109,6 +109,8 @@ namespace MemeDuel
                 try{
                     var old=Journal.Read<MatchFile>(file);
                     if(old==null){empty??=file;continue;}
+                    // No version of the game after the new rules can play this one.
+                    if(old.tape!=null&&old.tape.version>0&&old.tape.version<Tape.Current){stale??=file;continue;}
                     if(!UsableRecording(old))continue;
                     times.Add(old.closedUtc);
                     if(old.closedUtc==game.closedUtc&&old.outcome==state.winner&&
@@ -119,7 +121,7 @@ namespace MemeDuel
                     continue;
                 }
             }
-            slot=empty??replace;
+            slot=empty??stale??replace;
             if(slot==null)return false;
             // Two distinct results can share the same coarse system tick.
             if(game.closedUtc<=0||game.closedUtc>DateTime.MaxValue.Ticks||times.Contains(game.closedUtc)){

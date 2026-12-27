@@ -145,7 +145,8 @@ namespace MemeDuel
     // same lock in every window. Never publish a change if Journal.Store fails.
     internal sealed class AlbumBank
     {
-        internal const string FileKey="collection";
+        // "collection" already holds the saved decks and pins of CollectionRoom.
+        internal const string FileKey="ledger";
         public readonly AlbumRules Rules;
         readonly Random random;
         internal AlbumBank(AlbumRules rules,Random source)

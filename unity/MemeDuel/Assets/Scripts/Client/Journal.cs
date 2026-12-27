@@ -33,7 +33,7 @@ namespace MemeDuel
         static string SaveLabel(string file)
         {
             if(file=="player")return "hồ sơ";
-            if(file=="collection")return "“Bộ sưu tập”";
+            if(file=="collection"||file=="ledger")return "“Bộ sưu tập”";
             if(file=="framing")return "“Căn ảnh”";
             if(file=="last"||file.StartsWith("replay-",StringComparison.Ordinal))return "“Ván đã chơi”";
             if(file.StartsWith("practice-",StringComparison.Ordinal))return "“Tập mở màn”";

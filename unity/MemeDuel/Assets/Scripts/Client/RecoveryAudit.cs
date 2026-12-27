@@ -132,11 +132,35 @@ namespace MemeDuel
                     "skip and rematch drain the result without a second award");
                 using(var lease=Journal.Lock("recordings"))
                     Verify(lease.CanWrite,"replay lock released after a failed rename");
+                CheckOldShelf(tape);
             }finally{
                 FinishMoveSave();
                 Journal.Root=root;
                 toastEnd=0;
             }
+        }
+
+        // Matches of the rules before these can no longer be played back. A shelf
+        // full of them must still take new matches, and a damaged file stays.
+        void CheckOldShelf(Tape tape)
+        {
+            string root=Journal.Root;
+            try{
+                Journal.Root=Path.Combine(root,"old-shelf");
+                MatchFile Made(int version,long time)
+                {
+                    var file=JsonUtility.FromJson<MatchFile>(JsonUtility.ToJson(match));
+                    file.tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(tape));
+                    file.tape.version=version;file.closedUtc=time;file.outcome=0;
+                    return file;
+                }
+                for(int i=0;i<RecordLimit;i++)Journal.Store(RecordingKey(i),Made(i<2?Tape.Current:Tape.Current-1,1000+i));
+                File.WriteAllText(Journal.PathOf(RecordingKey(2)),"{bad");
+                Verify(RecordingSlot(Made(Tape.Current,5000),Board,out var slot)&&slot==RecordingKey(3),
+                    "a match of the old rules gives way before a playable one");
+                for(int i=3;i<RecordLimit;i++)Journal.Store(RecordingKey(i),Made(Tape.Current,1000+i));
+                Verify(RecordingSlot(Made(Tape.Current,5000),Board,out slot)&&slot==RecordingKey(0),"then the oldest match");
+            }finally{Journal.Root=root;}
         }
 
         // Window A stops after replacing table, before its main thread sees

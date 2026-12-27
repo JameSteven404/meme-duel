@@ -279,7 +279,12 @@ internal static class CollectionTest
         Check(bank.Read().balance==0&&!File.Exists(SourcePath),"empty wallet");
         Throws<InvalidOperationException>(()=>bank.Open(focus.key,1,bank.Read().Version),"overspending before play");
         Check(!File.Exists(SourcePath),"no empty file written");
+        // The deck shelf of the library lives in the same folder.
+        Directory.CreateDirectory(Journal.Root);
+        string shelf=Journal.PathOf("collection"),decks="{\"pins\":[\""+item+"\"],\"slots\":[]}";
+        File.WriteAllText(shelf,decks);
         Check(bank.Win("chapter/0",new[]{item,item}),"earn once");
+        Check(File.ReadAllText(shelf)==decks,"a reward leaves the saved decks alone");
         var version=bank.Read().Version;
         CheckSame(()=>{
             Check(!other.Win("chapter/0",new[]{item}),"no second payment");
@@ -343,7 +348,7 @@ internal static class CollectionTest
         File.WriteAllText(SourcePath,"{bad");
         Check(bank.Read().Version==bought.Version&&Journal.NeedsRecovery(AlbumBank.FileKey),"backup recovered");
         Check(bank.Win("after-recovery"),"commit backup safely");
-        Check(Directory.GetFiles(Journal.Root,"collection.json.old-*").Length==1,"damaged bytes retained");
+        Check(Directory.GetFiles(Journal.Root,AlbumBank.FileKey+".json.old-*").Length==1,"damaged bytes retained");
         File.WriteAllText(SourcePath,"{bad");File.WriteAllText(SourcePath+".bak","{bad backup");
         CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("fail-closed"),"both copies damaged"),"no reset on corrupt save");
     }
