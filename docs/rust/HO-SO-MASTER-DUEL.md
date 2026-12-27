@@ -376,3 +376,15 @@ Trong trận to hơn menu khoảng 4 LU.
 
 - Truyện của một tộc có thể dựng từ kho lá sẵn có: khoảng 15 câu, 3 nền, tối đa 4 lá mỗi cảnh. Lá GIF có hình đã tách nền dùng làm thủ lĩnh, lá tĩnh giữ nguyên trong khung.
 - Ô chọn cổng nên có biểu tượng báo trước bên trong có gì, và chồng ô cho truyện nhiều chương.
+
+## 15. Đường từ giao diện vào trận (đo từ hai bản ghi ngày 27/12, 4 khung/giây)
+
+1. Bấm Play: bảng chọn trượt đi, nền tối dần trong khoảng 0,5 giây, hiện dấu tam giác nhỏ và chữ CONNECTING.
+2. Mờ sang một đường hầm tím đen. Lá bài (cả lưng lẫn mặt) lộn vòng từ giữa ra ngoài, có vệt sáng xanh tím. Dải chữ báo ai đi trước hiện khoảng 2,75 giây.
+3. Đường hầm lặp trong lúc chờ: tổng khoảng 5 giây ở trận này, 8,5 giây ở trận kia. Chữ CONNECTING ở góc chỉ có khi còn chờ.
+4. Vệt sáng thưa đi, giữa tối lại, một điểm sáng nở thành lỗ tròn trong khoảng 0,75 giây và thấy mặt bàn bên trong. Camera ở sát bàn rồi lùi ra trong khoảng 1,25 giây.
+5. Bàn trống đứng yên, ánh sáng bay tới bốn góc và bộ bài hiện ra (khoảng 1 giây), rút tay bài, chữ DUEL bay vào từng chữ (khoảng 1,75 giây), rồi tới linh thú, bảng LP và DRAW PHASE.
+
+Tiếng: đoạn hầm nhỏ và đều, tăng dần khoảng 7 dB, tụt gần như lặng ngay lúc bàn mở, rồi tới các cú đập của bộ bài và chữ DUEL.
+
+Rút ra: ba bước che, giữ, mở. Chỉ đoạn giữ co giãn theo máy và mạng, nên lúc nhanh lúc chậm vẫn là một cảnh.
