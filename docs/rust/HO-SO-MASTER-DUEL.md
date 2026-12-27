@@ -190,7 +190,7 @@ Menu phụ (trượt từ mép phải, nền sau mờ): Cài đặt, Trợ giúp
 
 Lúc chạm, lúc rung và lúc sân tối đo bằng độ đổi giữa hai khung liền nhau, sai số khoảng 0,05 giây. Các mốc còn lại đọc trên tấm ảnh bước 0,1 hoặc 0,2 giây. Mỗi cảnh mới đo **một lần**. Đây là số để học nhịp, không phải hình để chép.
 
-**Chưa có số nào về tiếng.** Cả bốn bản ghi tiếng đêm 26/12 đều câm, nhiều khả năng vì Master Duel đang bị tắt tiếng riêng trong Windows. Ghi lại sau.
+Số về tiếng nằm ở mục 13.
 
 ### Triệu hồi (mốc 0 là lúc bấm ô đặt lá)
 
@@ -281,4 +281,68 @@ Tôi chưa mở gói nào, vì vé và ngọc là của chủ dự án. Phần n
 - Kho 1.000 lá theo cùng tỉ lệ sẽ là khoảng 380 N, 290 R, 210 SR, 120 UR.
 - Ghép một lá tốn 30 điểm cùng bậc. Phân rã trả 10 (thường), 15 (bóng), 30 (hoàng gia). Điểm không đổi được giữa các bậc.
 
-**Nhạc trận** đổi khi có lá rất mạnh ra sân hoặc LP tụt nhiều ([nguồn viết lại](https://game-news24.com/2022/01/26/the-new-yu-gi-oh-card-game-is-taking-over-steam-charts/)). Ngưỡng cụ thể chưa rõ, sẽ nghe lại khi ghi được tiếng.
+**Nhạc trận** có bài riêng cho lúc cao trào. Hai lần đổi nhạc nghe được ghi ở mục 13.
+
+## 13. Tiếng, đo từ ba bản ghi ngày 27/12
+
+Nguồn: menu 4 phút 44 giây, một trận thua 19 phút 53 giây, một trận thắng 19 phút 10 giây, đều là Solo với máy. Đã quy về âm lượng 100% của Windows; chưa ghi lại mức các thanh âm lượng trong game. Hiệu ứng được tách bằng cách trừ nhạc lặp. Bản ghi nằm ngoài kho, chỉ dùng để đo, không chép tiếng nào vào game.
+
+### Độ to chung
+
+| | Độ to | Biên độ to nhỏ | Đỉnh |
+| --- | --- | --- | --- |
+| Menu | −26,6 LUFS | 6,8 LU | −5,8 dBFS |
+| Trận thua | −22,7 LUFS | 5,5 LU | −5,3 dBFS |
+| Trận thắng, gồm cả menu trước trận | −22,8 LUFS | 5,3 LU | −5,1 dBFS |
+
+Trong trận to hơn menu khoảng 4 LU.
+
+### Nhạc
+
+- Nhạc thường lặp mỗi 105,4 giây, nhạc cao trào mỗi 90,7 giây. Hai trận dùng cùng hai bài. Mỗi vòng nhạc thường có một đoạn lắng sẵn.
+- **Đổi sang nhạc cao trào, thấy hai lần:**
+  - Trận thua: máu tôi tụt từ 3500 xuống 400. Nhạc cũ nhỏ dần khoảng 3 giây rồi bài mới vào.
+  - Trận thắng: ngay khi tôi vào Battle Phase, máu còn 7500 và 8000. Lúc đó tổng công trên sân là 10.000, hơn máu đối thủ. Nhạc cũ tắt trong khoảng 1 giây.
+- Vậy máu thấp **không phải** điều kiện duy nhất. Có thể game xét "đòn này đủ kết liễu", nhưng mới là phỏng đoán: chưa tìm được nguồn nêu điều kiện.
+- Nhạc cao trào chạy tới hết trận, không quay lại bài cũ khi sang lượt.
+- Nhạc hạ khoảng 3 dB trong cảnh boss và lúc quái vỡ. Không hạ khi đổi lượt hay khi bị đánh thẳng 1500.
+
+### Từng loại tiếng
+
+Đỉnh là mức trung bình trong 10 mili giây. "Trầm" là phần năng lượng dưới 120 Hz, "Cao" là trên 6 kHz.
+
+| Tiếng | Số mẫu | Đỉnh | Dài | Đỉnh rơi vào | Trầm | Cao |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bấm xác nhận | 3 | −27 dB | 0,1 s | 0,03 s | 0% | 92% |
+| Bấm chọn lá | 3 | −33 dB | 0,2 s | 0,10 s | 0% | 60% |
+| Tuyên bố đánh | 5 | −24 dB | 0,8 s | 0,4 s | 1% | 29% |
+| Rút bài | 1 | −17 dB | 1,6 s | 0,2 s | 14% | 0% |
+| Úp lá | 3 | −20 dB | 1,5 s | 0,1 s | 41% | 2% |
+| Triệu hồi thường | 5 | −18 dB | 0,9 s | 0,3 s | 38% | 5% |
+| Gọi đặc biệt | 4 | −17 dB | 1,7 s | 0,9 s | 46% | 5% |
+| Bật bẫy | 1 | −24 dB | 2,3 s | 1,5 s | 3% | 16% |
+| Đổi lượt | 5 | −20 dB | 1,8 s | 0,4 s | 62% | 5% |
+| Vào Battle Phase | 3 | −23 dB | 1,2 s | 0,3 s | 49% | 13% |
+| Cảnh boss Synchro | 1 | −15 dB | 10,2 s | 9,4 s | 56% | 8% |
+| Cảnh boss Xyz | 1 | −17 dB | 7,9 s | 7,3 s | 31% | 19% |
+| Phép phá lá | 1 | −14 dB | 3,3 s | 0,8 s | 54% | 6% |
+| Đánh vỡ quái | 5 | −15 dB | 3,8 s | 2,1 s | 49% | 5% |
+| Bị đánh thẳng 1500 | 1 | −14 dB | 2,9 s | 0,7 s | 53% | 3% |
+| Đánh thẳng 1700 | 2 | −18 dB | 3,3 s | 0,6 s | 52% | 3% |
+| Đánh thẳng 2500 | 1 | −17 dB | 3,1 s | 0,8 s | 50% | 3% |
+| Đòn kết liễu | 1 | −17 dB | 5,6 s | 4,2 s | 64% | 2% |
+| Chữ VICTORY | 1 | −18 dB | 4 s | 1,5 s | 29% | 0% |
+
+### Rút ra cho Meme Duel
+
+- **Tiếng bấm nhỏ hơn tiếng va chạm khoảng 10 dB và gần như chỉ có âm cao.** Tiếng đánh, tiếng gọi quái thì khoảng một nửa là âm trầm. Hai nhóm không giẫm lên nhau.
+- **Đòn to không vặn to hơn.** 1700 và 2500 gần bằng nhau; bị đánh 1500 còn to hơn. Độ nặng đến từ âm trầm, số máu đỏ và sân nứt.
+- **Đỉnh đến muộn ở tiếng dài.** Boss đập xuống ở giây 9,4 trong 10,2; quái vỡ ở giây 2,1. Phần trước là lấy đà.
+- **Kết trận có khoảng lặng.** Đòn cuối, nhạc tắt, sân vỡ, rồi tiếng thắng hoặc thua khoảng 4 tới 6 giây. Sau đó **im hẳn** cho tới khi bấm nút.
+
+### Hình thấy thêm ở hai trận này
+
+- Vết nứt trên sân ở lại và nhiều dần sau mỗi đòn lớn. Đòn cuối làm nứt toạc sân bên thua.
+- Máu thấp thì số chuyển đỏ (thấy ở 400 và 800, chưa thấy ở 2500).
+- Đòn đủ kết liễu hiện dải "Final Blow!" chạy dọc hai mép màn hình ngay từ lúc tuyên bố đánh.
+- Đang bị đánh mà bên thủ gọi thêm quái: game hỏi "Replay happens. Continue to attack?" NO / YES, đồng ý thì chọn lại mục tiêu.
