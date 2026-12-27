@@ -57,7 +57,7 @@ namespace MemeDuel
         // Seconds left for each player. Missing in a file saved before duels had a clock.
         public float[] clock;
     }
-    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field, Toss, Themes }
+    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field, Toss, Themes, Book }
     internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status, Journey, ConfirmChapter }
     [DefaultExecutionOrder(-500)]
     internal sealed partial class DuelClient:MonoBehaviour
@@ -210,6 +210,7 @@ namespace MemeDuel
             EndDeal();
             if((page==Place.Arena&&next!=Place.Arena&&arenaNotice)||(localNotice&&next!=page))toastEnd=0;
             if(page==Place.ClipRoom&&next!=Place.ClipRoom)CloseClipRoom();
+            if(page==Place.Book&&next!=Place.Book)ClearBook();
             if(next!=Place.Arena){fromClipRoom=studying=false;}
             if(next!=Place.Arena&&next!=Place.ClipRoom)clipFromLibrary=false;
             if(next!=Place.Toss)toss=null;
@@ -326,6 +327,7 @@ namespace MemeDuel
             if(Input.GetKeyDown(KeyCode.Escape)){Back();return;}
             if(page==Place.Field){FieldKeys();return;}
             if(page==Place.Themes){if(overlay==Overlay.None)ThemeKeys();return;}
+            if(page==Place.Book){if(overlay==Overlay.None)BookKeys();return;}
             if(Input.GetKeyDown(KeyCode.F1)){
                 if(overlay==Overlay.Help)ClosePopup();
                 else if((overlay==Overlay.Pause||overlay==Overlay.None)&&!RoomInterrupted&&
@@ -382,6 +384,7 @@ namespace MemeDuel
             if(overlay!=Overlay.None){ClosePopup();return;}
             if(page==Place.Home)Pop(Overlay.ConfirmQuit);
             else if(page==Place.Themes)LeaveThemes();
+            else if(page==Place.Book)LeaveBook();
             else if(page==Place.Academy)StudyBack();
             else if(page==Place.Rooms&&(editInvite||showCode))ConcealRoomCodes();
             else if(page==Place.Rooms&&RoomLocked)Pop(Overlay.LeaveRoom);
@@ -452,6 +455,7 @@ namespace MemeDuel
                     case Place.Mascots:Wardrobe();break;
                     case Place.Field:FieldPicker();break;
                     case Place.Themes:ThemeRoom();break;
+                    case Place.Book:BookRoom();break;
                     case Place.Chapters:Chapters();break;
                     case Place.Lines:Talk();break;
                     case Place.Archive:Archive();break;

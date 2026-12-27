@@ -77,7 +77,7 @@ namespace MemeDuel
             if(Arrow(R(Edge,32,48,48),-1))Back();
             Picture(R(120,36,238,40),Tile("meme-duel"));
             Box(R(376,36,2,40),Thin);
-            Text(R(400,28,page==Place.Setup?208:832,56),caption,28,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,16);
+            Text(R(400,28,page==Place.Setup?208:page==Place.Book?500:832,56),caption,28,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,16);
             if(Button(R(1248,32,144,48),"Cách chơi",null,true,16))Pop(Overlay.Help);
             if(Button(R(1408,32,144,48),"Cài đặt",null,true,16))Pop(Overlay.Options);
         }

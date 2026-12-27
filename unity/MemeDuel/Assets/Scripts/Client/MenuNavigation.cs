@@ -73,16 +73,19 @@ namespace MemeDuel
                 default:GoRooms();break;
             }
         }
-        int DockCount=>8;
-        int DockIndex(int n)=>n;
+        // Keep the original route ids (including story and help) stable.
+        static readonly int[] dockItems={0,14,1,2,3,4,5,6,7};
+        int DockCount=>dockItems.Length;
+        int DockIndex(int n)=>dockItems[n];
         string DockLabel(int item)=>item switch {
             0=>"Kho bài",1=>"Linh thú",2=>DuelStage.AllDecor?"Trang trí sân":"Bộ chủ đề",3=>"Xem triệu hồi",4=>"Ván đã chơi",
-            5=>"Danh sách tập",6=>freePending?"Chọn trận mới":OpenVerified?StockLabel:FullArtLabel,_=>"Tra cứu luật"
+            5=>"Danh sách tập",6=>freePending?"Chọn trận mới":OpenVerified?StockLabel:FullArtLabel,14=>BookCopy("book.title"),_=>"Tra cứu luật"
         };
         void OpenDock(int item)
         {
             switch(item){
                 case 0:OpenLibrary(false);break;
+                case 14:OpenBook();break;
                 case 1:wardrobeFromSetup=false;Change(Place.Mascots);break;
                 case 2:
                     if(DuelStage.AllDecor){stage.studioIndex=profile.familiar;TryField();}
@@ -197,7 +200,7 @@ namespace MemeDuel
                 int item=DockIndex(i);
                 var r=R(Edge+span*i,762,span-gap,106);
                 bool hot=menuFocus==4+i||menuFocus<0&&Hot(r);
-                var tone=item==0||item==6?Sun:item==1||item==5?Rose:item==4||item==7?Sky:Mint;
+                var tone=item==0||item==6?Sun:item==1||item==5?Rose:item==4||item==7?Sky:item==14?Violet:Mint;
                 FocusFrame(r,4+i);
                 Color fill=hot?Color.Lerp(Card,tone,.17f):C(0x141d3e);
                 Border(r,fill,hot?tone:C(0x374578),7,2);
