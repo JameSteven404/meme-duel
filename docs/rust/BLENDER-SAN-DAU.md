@@ -47,6 +47,32 @@ if ($LASTEXITCODE) { throw 'Cần sửa mô hình trước khi chép' }
 
 `--staged` ưu tiên các tệp `.bytes` đang thử và đọc các mô hình còn lại từ repo. Mỗi script có thể xuất nhiều mô hình cùng lần. Khi đã kiểm tra hình và âm thanh, chép riêng các tệp `.bytes` cần đổi vào [Resources/Studio](../../unity/MemeDuel/Assets/Resources/Studio/). Giữ nguyên `.meta` của mô hình cũ. Chạy lại lệnh kiểm tra không kèm `--staged`.
 
+## Dựng lại năm sân có chiều sâu
+
+Sân meme và bốn sân đá không phải mô hình trong game. Mỗi sân là một ảnh dựng sẵn từ đúng góc nhìn của trận, trải lên một lưới độ sâu. Bệ linh thú và mộ là các mảnh ảnh nền trong suốt, ghép được với mọi sân. Mã nguồn nằm ở [arena/blender/field](../../arena/blender/field/), tệp cho game nằm ở `unity/MemeDuel/Assets/StreamingAssets/Field`.
+
+| Script | Tệp làm ra |
+|---|---|
+| `meme.py`, `sandstone.py`, `slate.py`, `jade.py`, `cement.py` | `<sân>-near.jpg`, `<sân>-far.jpg`, `<sân>.rel` và `<sân>.png` để làm ảnh nhỏ |
+| `stand0.py` tới `stand4.py` | `stand<số>-near.piece`, `stand<số>-far.piece`. Số 0 là phím F |
+| `popcat.py` | mọi tệp `ring0-*.piece`, gồm bốn nấc há miệng |
+| `ring1.py` tới `ring4.py` | `ring<số>-near.piece`, `ring<số>-far.piece` |
+| `photos.py` | 15 ảnh nhỏ `photo-*.jpg` trong tủ trang trí |
+
+Sau dấu `--` là thư mục nhận tệp, cỡ ảnh, số mẫu và chữ `final`. Bản trong game dùng cỡ 1 và 128 mẫu. Muốn xem nháp thì dùng cỡ 0,4 và 24 mẫu.
+
+```powershell
+blender -b --python-exit-code 1 --python arena/blender/field/meme.py -- arena/out/field 1 128 final
+```
+
+Chép các tệp mới vào `StreamingAssets/Field`, trừ `.png`, rồi làm lại ảnh nhỏ. Lệnh này cần Python có `numpy` và `ffmpeg` trong PATH.
+
+```powershell
+python arena/blender/field/photos.py arena/out/field unity/MemeDuel/Assets/StreamingAssets/Field
+```
+
+Hình dán và emoji vẽ bằng SVG trong `arena/blender/field/art`. Sửa `.svg` rồi chạy `node arena/blender/field/draw.mjs <tên>` để làm lại `.png`.
+
 ## Kiểm tra chuyển động
 
 Lệnh kiểm tra giải mã MDA1, đối chiếu thứ tự với [FieldScenery.cs](../../unity/MemeDuel/Assets/Scripts/Studio/FieldScenery.cs), rà GUID trong Unity, kích thước, tên khớp, chỉ số đỉnh, chiều mặt và pháp tuyến. Lệnh kiểm thêm khoảng hở của ba đèn, tầm với càng gắp, guồng nước và các vòng cổng sao theo [PropMotion.cs](../../unity/MemeDuel/Assets/Scripts/Studio/PropMotion.cs). Khi đổi biên độ trong game, cập nhật phép kiểm tương ứng.

@@ -9,13 +9,14 @@ namespace MemeDuel
         // The outline and paper stock are independent. Up to three small
         // swatches are reused by every card in hand, plus one inspection pass.
         readonly RenderTexture[] foilMaps=new RenderTexture[4];
-        readonly float[] foilPhases={-1,-1,-1,-1};
+        readonly int[] foilSteps={-1,-1,-1,-1};
         Material coating;
         int inspectionTier,inspected=-1,lastFaceFrame=-5;
         Vector2 inspectedView;
         bool heldToInspect,dragToInspect,reduceFoil;
         Vector2 grabbedAt,view,viewTarget;
-        float phase;
+        // The coat catches one fixed light. Only a tilt in the reader moves it.
+        const float phase=.72f;
         static readonly int FoilProperty=Shader.PropertyToID("_FoilView");
         static readonly int LightProperty=Shader.PropertyToID("_DuelLightPhase");
         public bool HeldToInspect=>heldToInspect;
@@ -29,10 +30,10 @@ namespace MemeDuel
                 default:return 0;
             }
         }
-        public void LightTick(float clock,float dt,bool reduced)
+        public void LightTick(float clock,float dt,bool reduced,bool playClips)
         {
             reduceFoil=reduced;
-            phase=reduced?.72f:clock;
+            clipsOn=playClips;TickClips(clock);RefreshTable();
             Shader.SetGlobalFloat(LightProperty,phase);
             if(Time.frameCount>lastFaceFrame+2)ReleaseInspection();
             float response=1-Mathf.Exp(-dt*(heldToInspect?22f:12f));
@@ -80,17 +81,29 @@ namespace MemeDuel
             return flip;
         }
         readonly CardStage stage=new CardStage();
-        RenderTexture translation;
-        Texture translatedFace;
-        int translatedCode=-1;
+        // Enough for every material of a summon.
+        sealed class TypesetFace { public RenderTexture face; public Texture print; public int id=-1,code,used; }
+        readonly TypesetFace[] typeset=new TypesetFace[12];
         Texture PrintInLanguage(int id)
         {
             Texture print=Get(id);
             if(DuelLanguage.Native)return print;
-            if(translation&&translation.IsCreated()&&translatedFace==print&&translatedCode==DuelLanguage.Current)return translation;
-            if(!translation)translation=new RenderTexture(FaceW,FaceH,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB){
-                name="Meme Duel • typeset face",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp
+            if(!print)return print;
+            TypesetFace slot=null;
+            for(int i=0;i<typeset.Length;i++){
+                var t=typeset[i]??=new TypesetFace();
+                if(t.id==id){slot=t;break;}
+                if(slot==null||t.used<slot.used)slot=t;
+            }
+            slot.used=Time.frameCount;
+            if(slot.id==id&&slot.face&&slot.face.IsCreated()&&slot.print==print&&slot.code==DuelLanguage.Current)return slot.face;
+            if(!slot.face)slot.face=new RenderTexture(FaceW,FaceH,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB){
+                name="Meme Duel • typeset face",wrapMode=TextureWrapMode.Clamp,useMipMap=true,autoGenerateMips=true
             };
+            var translation=slot.face;
+            translation.filterMode=print.filterMode;
+            translation.anisoLevel=print.anisoLevel;
+            translation.mipMapBias=print.mipMapBias;
             var old=RenderTexture.active;
             var saved=GUI.matrix;
             var srgb=GL.sRGBWrite;
@@ -98,12 +111,13 @@ namespace MemeDuel
             try{
                 GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
                 Graphics.Blit(print,translation);
+                // The text and boxes are already in display colours, as on the table.
+                GL.sRGBWrite=false;
                 RenderTexture.active=translation;
                 GL.LoadPixelMatrix(0,FaceW,FaceH,0);
                 GUI.matrix=Matrix4x4.identity;
                 DrawCardLanguage(new Rect(0,0,FaceW,FaceH),id);
-                translatedCode=DuelLanguage.Current;
-                translatedFace=print;
+                slot.id=id;slot.code=DuelLanguage.Current;slot.print=print;
             }finally{
                 GUI.matrix=saved;
                 GL.PopMatrix();
@@ -119,14 +133,16 @@ namespace MemeDuel
             bool flip=WatchFace(rect,canFlip);
             if(Event.current.type!=EventType.Repaint)return flip;
             int grade=Stock(id);
-            Texture image=PrintInLanguage(id);
-            Texture mask=grade>1?Subject(id):null;
+            // The raised outline belongs to the still picture.
+            var moved=MovingFace(id);
+            Texture image=moved??PrintInLanguage(id);
+            Texture mask=grade>1&&moved==null?Subject(id):null;
             if(!stage.Draw(rect,image,mask,grade,view,phase))
                 DrawFace(rect,id,rect.width*.052f);
             return flip;
         }
         readonly Texture[] foilFaces=new Texture[4];
-        RenderTexture Surface(int grade,int id,bool large,Vector2 angle,bool raised=true)
+        RenderTexture Surface(int grade,int id,bool large,Vector2 angle,bool raised=true,Texture moved=null)
         {
             if(grade<=0)return null;
             int slot=large?3:grade-1;
@@ -145,30 +161,30 @@ namespace MemeDuel
                     wrapMode=TextureWrapMode.Clamp,name="Meme Duel • Paper "+slot};
                 if(!rt.Create())return null;
             }
-            float t=large?phase:Mathf.Floor(phase*24)/24;
-            Texture image=Get(id);
-            if(!fresh&&foilFaces[slot]==image&&t==foilPhases[slot]&&(!large||grade==inspectionTier&&angle==inspectedView))return rt;
+            int step=moved==null?0:ClipStep(id);
+            Texture image=moved??Get(id);
+            if(!fresh&&foilFaces[slot]==image&&step==foilSteps[slot]&&(!large||grade==inspectionTier&&angle==inspectedView))return rt;
             if(large){inspectionTier=grade;inspectedView=angle;}
             foilFaces[slot]=image;
-            foilPhases[slot]=t;
+            foilSteps[slot]=step;
             var prev=RenderTexture.active;var srgb=GL.sRGBWrite;
             try{
-                Texture mask=grade>1?Subject(id):null;
+                Texture mask=grade>1&&moved==null?Subject(id):null;
                 coating.SetFloat("_Relief",raised?1:0);
                 coating.SetTexture("_Subject",mask);
                 coating.SetFloat("_HasSubject",mask?1:0);
-                coating.SetVector(FoilProperty,new Vector4(grade,angle.x,angle.y,t));
+                coating.SetVector(FoilProperty,new Vector4(grade,angle.x,angle.y,phase));
                 GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
                 Graphics.Blit(image,rt,coating);
             }finally{RenderTexture.active=prev;GL.sRGBWrite=srgb;}
             return rt;
         }
-        void DrawPaper(Rect rect,int id,float opacity,Vector2 angle)
+        void DrawPaper(Rect rect,int id,float opacity,Vector2 angle,Texture moved)
         {
             if(id<0||rect.width<58||opacity<=.42f)return;
             int grade=Stock(id);
             if(grade<=0)return;
-            var texture=Surface(grade,id,rect.width>=205,angle);
+            var texture=Surface(grade,id,rect.width>=205,angle,true,moved);
             float amount=opacity*Mathf.Lerp(.55f,1,Mathf.InverseLerp(80,240,rect.width));
             Picture(rect,texture,Alpha(Color.white,amount));
         }
@@ -176,7 +192,7 @@ namespace MemeDuel
         {
             stage.Dispose();
             FreeSubjects();
-            if(translation){translation.Release();Object.Destroy(translation);}
+            foreach(var t in typeset)if(t?.face){t.face.Release();Object.Destroy(t.face);}
             if(coating)Object.Destroy(coating);
             foreach(var map in foilMaps)if(map){map.Release();Object.Destroy(map);}
         }

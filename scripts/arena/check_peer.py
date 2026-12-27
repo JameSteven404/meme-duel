@@ -2,7 +2,6 @@
 import argparse
 from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor
-import hashlib
 import ipaddress
 import json
 import os
@@ -40,16 +39,12 @@ def validate(report, seat):
     check(type(count) is int and count >= 0, "Invalid reconnect count.")
     rows = report["steps"]
     check(isinstance(rows, list) and len(rows) > 1, "Missing positions.")
-    digest = hashlib.blake2s()
     for row in rows:
-        check(isinstance(row, str) and re.fullmatch("[0-9a-f]{24} [0-9A-F]{64}", row),
-              "Invalid public digest.")
-        digest.update(row[:24].encode("ascii"))
-    check(digest.hexdigest() == report["trace"], "Invalid final digest.")
+        check(isinstance(row, str) and re.fullmatch("[0-9A-F]{64} [01]", row), "Invalid public digest.")
 
 
 def redact(output, seat):
-    """Only keep the two public fingerprints of each unique position."""
+    """Keep only the public fingerprint of each position, and whether the other seat must see it too."""
     steps = []
     reconnects = 0
     result = None
@@ -60,38 +55,51 @@ def redact(output, seat):
             continue
         check(type(row["seat"]) is int and row["seat"] == seat, "Unexpected seat.")
         if row["kind"] == "complete":
-            check(row["moves"] == len(steps) - 1 and row["reconnects"] == reconnects,
-                  "Inconsistent match counters.")
-            result = dict(seat=seat, winner=row["winner"], trace=row["trace"],
-                          steps=steps, reconnects=reconnects)
+            check(row["reconnects"] == reconnects, "Inconsistent match counters.")
+            result = dict(seat=seat, winner=row["winner"], steps=steps, reconnects=reconnects)
             continue
-        check(row["kind"] == "step" and type(row["resumed"]) is bool, "Unexpected event.")
-        rev = row["rev"]
-        check(type(rev) is int and rev >= 0, "Invalid revision.")
-        step = row["hash"] + " " + row["unity"]
+        check(row["kind"] == "step" and type(row["resumed"]) is bool and type(row["asked"]) is bool,
+              "Unexpected event.")
+        serial = row["serial"]
+        check(type(serial) is int and serial >= 0, "Invalid serial.")
+        step = f'{row["position"]} {int(row["asked"])}'
         if row["resumed"]:
             reconnects += 1
-            if rev == len(steps) - 1:
+            if serial == len(steps) - 1:
                 check(step == steps[-1], "Position changed during resume.")
                 continue
-        check(rev == len(steps), "Missing or repeated revision.")
+        check(serial == len(steps), "Missing or repeated packet.")
         steps.append(step)
     check(result is not None, "Incomplete match.")
     validate(result, seat)
     return result
 
 
+def meet(asked, seen):
+    """Where one player is asked at rest, and at a natural end, the other one looks at the same table.
+
+    Each seat only hears what changed for it, so the two lists differ in length. Every such
+    position of one must appear in the other's list, in the same order."""
+    count = at = 0
+    for number, row in enumerate(asked):
+        if row.endswith("1"):
+            while at < len(seen) and seen[at][:64] != row[:64]:
+                at += 1
+            check(at < len(seen), f"Different public positions at packet {number}.")
+            count += 1
+    return count
+
+
 def compare(host, guest, minimum):
     validate(host, 0)
     validate(guest, 1)
-    check(len(host["steps"]) == len(guest["steps"]), "Different revision counts.")
-    for rev, (a, b) in enumerate(zip(host["steps"], guest["steps"])):
-        check(a == b, f"Different public positions at revision {rev}.")
-    check(host["trace"] == guest["trace"] and host["winner"] == guest["winner"],
+    shared = meet(host["steps"], guest["steps"]) + meet(guest["steps"], host["steps"])
+    check(shared > 0, "No shared positions.")
+    check(host["steps"][-1][:64] == guest["steps"][-1][:64] and host["winner"] == guest["winner"],
           "Different final results.")
     count = host["reconnects"]
     check(count == guest["reconnects"] and count >= minimum, "Reconnect count mismatch or too low.")
-    print(f'PASS {len(host["steps"])} public positions, {count} reconnects, winner {host["winner"]}.')
+    print(f'PASS {shared} shared public positions, {count} reconnects, winner {host["winner"]}.')
 
 
 @contextmanager
@@ -159,10 +167,12 @@ def main():
     for action in ("host", "join", "reverse-wsl", "loopback"):
         cmd = sub.add_parser(action)
         cmd.add_argument("peer", type=Path)
+        if action == "loopback":
+            cmd.add_argument("--matches", type=int, default=1)
         if action in ("join", "host"):
             cmd.add_argument("out", type=Path)
             cmd.add_argument("--deck", default="meo" if action == "host" else "ai-hoi")
-            cmd.add_argument("--drop", type=int, metavar="REV")
+            cmd.add_argument("--drop", type=int, metavar="ANSWERS")
         if action == "host":
             cmd.add_argument("--ip", required=True)
         if action == "reverse-wsl":
@@ -188,16 +198,21 @@ def main():
                    "-d", args.distro, "--exec"]
             ip = windows_host(wsl, args.mode)
             command = [*wsl, "timeout", "150", args.linux_peer]
-        with host(exe, ip, "meo", []) as (p, note):
-            # Drain stdout concurrently. Windows pipes can fill after a few turns.
-            with ThreadPoolExecutor(max_workers=1) as pool:
-                left = pool.submit(finish, p, 0)
-                try:
-                    right = guest(command, "ai-hoi", note.read_bytes(), ["1"])
-                    compare(left.result(), right, 1)
-                finally:
-                    if p.poll() is None:
-                        p.kill()
+        # One match covers the default pair. More of them go round every preset deck.
+        decks = [d["id"] for d in json.loads(
+            (Path(__file__).parents[2] / "arena/data/decks.json").read_bytes())]
+        for n in range(getattr(args, "matches", 1)):
+            pair = (decks[n % len(decks)], decks[n * 7 % len(decks)]) if n else ("meo", "ai-hoi")
+            with host(exe, ip, pair[0], []) as (p, note):
+                # Drain stdout concurrently. Windows pipes can fill after a few turns.
+                with ThreadPoolExecutor(max_workers=1) as pool:
+                    left = pool.submit(finish, p, 0)
+                    try:
+                        right = guest(command, pair[1], note.read_bytes(), ["1"])
+                        compare(left.result(), right, 1)
+                    finally:
+                        if p.poll() is None:
+                            p.kill()
         return
 
     check(not args.out.exists(), "Choose a new report filename.")

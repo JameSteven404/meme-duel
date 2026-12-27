@@ -1,7 +1,7 @@
-import {catalog,by,node,para,block,issueList,link,types,subtypes} from './dom.mjs';
+import {catalog,by,node,para,block,issueList,link,records} from './dom.mjs';
 import {limits,changedKeys,reviewIssues,indexEvidence,trialNotes,validateShape} from '../shared/proposal.mjs';
 
-const identityNotes=indexEvidence(catalog.cards.map(c=>[c.code,{name:c.name,...c.evidence.review}]));
+const identityNotes=indexEvidence([...catalog.cards.map(c=>[c.code,{name:c.name,...c.evidence.review}]),...catalog.shelved]);
 
 const sourceFields = {
     reason:['Lý do và tình huống cần sửa','Nước nào khó đối phó? Đối thủ còn cách nào chặn?',3],
@@ -26,14 +26,10 @@ export function installSource(change) {
         by('contributor').append(label);
     }
 }
-const fieldNames={name:'Tên',kind:'Loại',style:'Phân loại',level:'Cấp',atk:'Công',def:'Thủ',
-    scale:'Thang',tuner:'Tuner',skill:'Hiệu ứng',route:'Phối hợp',theme:'Chủ đề'};
+const fieldNames={name:'Tên',theme:'Hệ',level:'Cấp',atk:'Công',def:'Thủ',tuner:'Tuner',effect:'Hiệu ứng'};
 function format(card,key) {
-    if (key==='kind') return types[card.kind]||card.kind;
-    if (key==='style') return subtypes[card.style]||card.style;
     if (key==='tuner') return card.tuner?'Có':'Không';
-    if (key==='skill' && card.title) return card.title;
-    if (key==='route' && card.routeTitle) return card.routeTitle;
+    if (key==='effect') return records.get(card.effect)?.name??card.effect;
     return String(card[key]??'');
 }
 export function sourceRecord(c,packet) {
@@ -72,9 +68,9 @@ export function showReview(packet,view,additional=[]) {
     const root=by('delta');
     const fresh=packet.intent==='new';
     root.replaceChildren(node('strong',(fresh?'Lá mới từ mẫu ':'Chỉnh lá ')+packet.code));
-    const keys=packet.draft?changedKeys(view.base,packet.draft):[];
+    const keys=packet.draft?changedKeys(view.original,packet.draft):[];
     const lines=keys.map(key=>{
-        const from=format(view.base,key), to=format(view.ok?view.card:packet.draft,key);
+        const from=format(view.original,key), to=format(packet.draft,key);
         return fieldNames[key]+' · '+from+' → '+to;
     });
     if (packet.art) lines.push('Ảnh riêng · SHA-256 '+packet.art.sha256.slice(0,12)+'…');

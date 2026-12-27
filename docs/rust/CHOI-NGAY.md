@@ -16,57 +16,79 @@ Mở **Choi-ngay.html** để xem hướng dẫn có hình khi ngoại tuyến.
 
 ## Thử trong vài phút
 
-1. Ở sảnh, chọn **Hướng dẫn chơi**. Lần đầu, bấm **Swole Doge → Triệu hồi thường** theo mũi tên vàng. Đọc **Kết quả**, bấm **Bước tiếp theo** rồi kéo **Cheems** vào ô sáng. **Thả tay rồi chọn Gọi đặc biệt • Công**. Bạn vừa gọi hai quái trong một lượt.
-2. Chọn **Xem tổng kết → Tập đấu với máy** để giữ bộ vừa học. Bấm **Bắt đầu bài tập** hoặc **Tiếp tục ván tập** nếu đã lưu. Trong ván với máy, nhấn **H** để xem gợi ý, **Enter** để làm theo hoặc tự đi nước khác. **F1** mở luật chơi.
-3. Trong pha Chính, **kéo lá vào ô sáng rồi thả**. Bảng **Chọn cách ra bài** hiện các lệnh hợp lệ. Với quái gọi thường, bạn có thể ngửa công hoặc úp thủ. Nhấn **Esc** hoặc bấm chuột phải để hủy trước khi xác nhận.
-4. Muốn đặt nhanh, **bấm lá rồi bấm lệnh** để game tự xếp ô thông thường. Chỉ cần chọn thêm khi vị trí có tác dụng, có mục tiêu hoặc cần nguyên liệu. Muốn cố định cả lệnh và ô, kéo chính nút lệnh vào ô sáng.
-5. Nhìn **Lượt của bạn** hoặc **Lượt đối thủ** để biết ai đang đi. Khi thấy **Bạn có thể đáp trả**, chọn hiệu ứng hoặc **Không đáp trả** ngay cả trong lượt đối thủ. Trỏ vào lá rồi bấm **Đọc toàn bộ** nếu lời hiệu ứng dài.
-6. Nếu đi đầu, sau khi ra bài hãy bấm **Kết thúc lượt**. Từ lượt 2, khi đến lượt bạn, chọn **Vào giao tranh**. Kéo quái thế công đến quái địch. Khi sân bên kia trống quái, kéo đến linh thú dưới thanh LP để đánh trực tiếp. Hạ LP đối thủ từ 8.000 về 0 để thắng.
+1. Ở sảnh, bấm **Hướng dẫn chơi**. Trong bài đầu, bấm **Đăng meme** cạnh **Where Banana** rồi chọn **Kết thúc lượt**. Trên màn tổng kết, chọn **Bài tiếp theo**.
+2. Ở bài 2, chọn **Vào khẩu chiến** rồi bấm **Tấn công**. Where Banana có 2.000 Gắt, đánh bại **Mèo Xoay Ú Ì Á** có 300 Gắt. Đối thủ mất 1.700 Fan, còn 6.300. Cho **Mèo Trọc Bingus** đánh thẳng thêm 1.550, đối thủ còn 4.750 Fan. Nhấn **H** để xem gợi ý và **F1** để mở luật chơi.
+3. Trong pha đăng bài, **kéo lá vào ô sáng rồi thả**. Bảng **Chọn cách ra bài** hiện các lệnh hợp lệ. Khi đăng meme, bạn có thể đăng ngửa ở thế gắt hoặc úp ở thế lì. Nhấn **Esc** hoặc bấm chuột phải để hủy trước khi xác nhận.
+4. Muốn đặt nhanh, **bấm lá rồi chọn lệnh hiện ngay trên lá** để game tự xếp ô thông thường. Chỉ cần chọn thêm khi vị trí có tác dụng, có mục tiêu hoặc cần nguyên liệu. Muốn cố định cả lệnh và ô, kéo chính nút lệnh vào ô sáng.
+5. Nhìn **Lượt của bạn** hoặc **Lượt đối thủ** để biết ai đang đi. Khi thấy **Đến lượt bạn đáp trả**, game đang chờ bạn chọn dùng lá hoặc bỏ qua. Nút tròn bên phải sân luôn mang màu của người giữ lượt. Trỏ vào lá rồi bấm **Đọc toàn bộ** nếu lời hiệu ứng dài.
+6. Đấu tự do bắt đầu bằng **Tung đồng xu**: chọn **Mặt mèo** hoặc **Đuôi mèo**, ai có mặt nằm trên thì được chọn đi trước hay đi sau. Mỗi bên có 5 phút suy nghĩ, đầu mỗi lượt được cộng lại một phần, hết giờ là thua. Nếu đi đầu, sau khi ra bài hãy bấm **Kết thúc lượt**. Từ lượt 2, khi đến lượt bạn, chọn **Vào khẩu chiến**. Kéo meme thế gắt đến meme địch. Khi sân bên kia trống meme, kéo đến linh thú dưới thanh Fan để đánh trực tiếp. Hạ Fan đối thủ từ 8.000 về 0 để thắng.
 7. Sau ván, vào **Ván đã chơi** ở sảnh. Dùng **←** và **→** để xem lại từng nước. Ván LAN không được ghi lại.
 
-## Đọc chuỗi ba mắt xích
+## Nhường chỗ một meme
 
-1. **LẬP CHUỖI 1 → 2 → 3.** Mỗi lần đáp trả thêm một mắt xích. Chọn **Không đáp trả** một lần là đủ để **CHỐT CHUỖI**. Hết cách đáp, game tự chốt.
-2. **GIẢI QUYẾT 3 → 2 → 1.** Game xét lá cuối trước. Nếu lá 3 vô hiệu bẫy 2, quái bạn gọi ở bước 1 vẫn vào sân.
+Nếu trên sân có ba meme và bạn muốn đăng một meme độ hot 5, hãy bấm lá trên tay rồi chọn **Đăng meme** ngay trên lá. Bảng **Chọn meme nhường chỗ** mở ở **0 / 1**. Bấm meme bạn muốn dùng, kiểm tra tên và vị trí rồi chọn **Nhường chỗ và gọi**. Hai meme còn lại ở lại sân.
 
-Bấm một lá lúc đang lập hoặc giải chuỗi để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng mắt xích đó. Sau khi giải xong, bấm **Đã giải chuỗi** cạnh thanh lượt để xem nguyên nhân.
+- Bấm **Đọc** để xem lá. Bấm lại meme đã chọn để bỏ chọn. **Quay lại** hủy trước khi trả phí.
+- Nếu cần hai meme, bạn phải tự chọn cả hai. **1 / 2** nghĩa là vẫn thiếu một meme. Nếu đã kéo đến ô có meme, game chỉ cho chọn cách trả phí hợp lệ với ô đó.
+- Với một số kiểu triệu hồi, **Chọn ô trên sân** đưa bạn về bàn. Bấm một ô sáng để chốt nước.
+- Khi có nhiều bản phép Kịch bản hoặc Cắt ghép, hãy chọn đúng bản ở tay hay trên sân. Nếu thấy **Nguyên liệu 1 / 1 · Phép 0 / 1**, bạn đã đủ meme và còn thiếu một bản phép. Phép được dùng trước. Meme nguyên liệu chỉ rời chỗ khi phép giải thành công.
 
-Mở **Nhật ký → Đã giải chuỗi → Xem chuỗi** để phân biệt **bị vô hiệu** (lá khác chặn), **mất mục tiêu** (đích không còn hợp lệ) và **ván kết thúc** (chưa kịp xử lý). **Chuyển động → Giảm** tắt phim chuỗi nhưng vẫn giữ nhật ký.
+## Đọc luồng rep
 
-Từ sảnh, vào **Xem triệu hồi → Giao tranh và đáp trả** hoặc **Hướng dẫn chơi → Danh sách bài → Nâng cao → Bài 12 “Mắt xích thứ ba”**, rồi bấm **Thử đáp trả**. Lần này bạn trả trước 600 LP cho Y U NO (#2). Chọn **Dừng ở #3** thì #3 chặn #2, Swole Doge vào sân. Bấm **Thử cách khác** để quay về #3 rồi chọn **Nối #4**. Lúc này #4 chặn #3, #2 chặn #1, Swole Doge xuống mộ. Bấm **Xem chuỗi** để xem nguyên nhân. Bài thử không ghi vào ván chơi.
+Viền vàng báo lá có hiệu ứng dùng được ngay. Viền xanh báo bạn có thể gọi, úp hoặc đánh. Khi bảng **Xem luồng rep** hiện bên phải, bấm vào đó để đọc từng lá. Bấm **Về bàn đấu** để trở lại đúng nước đang chờ. Chọn **Không đáp trả** để bỏ qua cơ hội này. Luồng bắt đầu giải quyết khi **hai bên liên tiếp bỏ qua**. Nếu có thêm lá kích hoạt, hai bên lại có cơ hội đáp trả.
+
+Trong ván tự do, bấm **Đáp trả** ở góc dưới bên phải để đổi chế độ. **Tự động** hỏi khi có lá dùng được, trừ lúc hết pha. **Luôn hỏi** cho bạn cơ hội đáp cả lúc hết pha. **Không hỏi** tự bỏ qua các lần đáp sau. Đổi chế độ vẫn giữ câu hỏi đang mở. Ván mới trở về **Tự động**.
+
+### Vì sao Cà khịa không làm bạn mất 700 Fan?
+
+Trong một bài học, mở **Tạm dừng → Danh sách bài → Nâng cao → Bài 13**. Chọn **Vào bài học** hoặc **Tập lại bài này**. Nếu đang ở màn tổng kết, bạn có thể chọn thẳng **Nâng cao**.
+
+Đối thủ dùng **Cà khịa** (1). Bấm **Kích hoạt** để dùng **Phản Đối!** (2). Đối thủ cũng dùng Phản Đối! (3). Mở **Xem luồng rep** để đọc ba lá rồi bấm **Về bàn đấu**. Bấm **Kích hoạt** lần nữa để dùng Phản Đối! thứ hai của bạn (4).
+
+**Giải quyết từ 4 về 1.** Lá 4 chặn lá 3 nên lá 2 vẫn chặn được Cà khịa. Bạn còn đủ 8.000 Fan. Trong bài học, game đợi bạn đi đúng nước mẫu. Trong ván tự do, bạn có thể giữ bẫy cho lần sau.
+
+Bấm một lá lúc đang lập hoặc giải luồng rep để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng rep đó. Sau khi giải xong, bấm **Đã giải luồng rep** ở bên phải bàn để xem nguyên nhân.
+
+Mở **Nhật ký → Đã giải luồng rep → Xem luồng rep** để phân biệt **bị vô hiệu** (lá khác chặn), **mất mục tiêu** (đích không còn hợp lệ) và **ván kết thúc** (chưa kịp xử lý). **Chuyển động → Giảm** tắt phim luồng rep nhưng vẫn giữ nhật ký.
+
+Từ sảnh, bạn cũng có thể chọn **Xem triệu hồi → Khẩu chiến và đáp trả → Tập đáp trả** để mở thẳng bài 13.
 
 ## Tra cứu ngay trên bàn
 
-- Trong **Trạng thái sân**, chọn quái ngửa để so chỉ số **Gốc** và **Hiện tại**. Mục **Giới hạn và hiệu ứng** cho biết vì sao quái chưa thể đánh. Bấm tên lá làm thay đổi chỉ số để đọc hiệu ứng của nó. **Thay đổi tích lũy** gộp phần tăng giảm không ghi riêng theo từng lá.
+- Trong **Trạng thái sân**, chọn meme ngửa để so chỉ số **Gốc** và **Hiện tại**. Mục **Giới hạn và hiệu ứng** cho biết vì sao meme chưa thể đánh. Bấm tên lá làm thay đổi chỉ số để đọc hiệu ứng của nó. **Thay đổi tích lũy** gộp phần tăng giảm không ghi riêng theo từng lá.
 - **Nhật ký → Xem nguyên liệu** cho biết từng lá đã dùng đến từ tay hay từ ô nào trên sân.
-- Khi đấu với máy, **Tạm dừng → Xem bộ của bạn** hiện bộ chính và bộ phụ lúc vào trận, không theo thứ tự rút.
+- Khi đấu với máy, **Tạm dừng → Xem bộ của bạn** hiện bộ chính và xưởng chế lúc vào trận, không theo thứ tự rút.
 
 ## Điều chỉnh cho dễ chơi
 
+Để tắt rung và rút ngắn hoạt ảnh ngay khi đấu với máy, chọn **Tạm dừng → Giảm chuyển động**. Trong ván với bạn, mở **Phòng LAN** hoặc **Internet** rồi bật **Giảm chuyển động**. Lựa chọn chỉ thay đổi màn hình của bạn và được lưu cho các ván sau.
+
 Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy, bạn cũng có thể vào **Tạm dừng → Cài đặt**.
 
-- Trong **Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Bạn cũng có thể bật **Gợi ý trên bàn**, chỉnh **Rung bàn** hoặc chọn **Chuyển động → Giảm** để tắt rung và rút gọn hoạt ảnh.
-- Vào **Linh thú → Bộ sân** để thử Turbo, Lân, Mực hoặc Luna. **Dùng trọn bộ** lưu linh thú và sân đi kèm. **CHỌN** kèm tên chỉ đổi linh thú. Bạn cũng có thể chọn một trong bốn bạn ở **Ban đầu**. Bệ luôn theo nửa sân của chủ nhân. Trong **Xem gần**, kéo để xoay, bấm **Góc trên sân** để nhìn từ cao và **Thử bệ** để xem bệ phản ứng.
-- Vào **Linh thú → Xem thử sân**. Chọn riêng **Sân của bạn** ở dưới và **Sân đối thủ** ở trên. Bạn có thể phối **Toàn cầu**, **Phố đèn lồng**, **Vịnh san hô** và **Trạm quỹ đạo**. **Dùng sân này** chỉ lưu nửa của bạn. Khi vào trận, mỗi người dùng kiểu sân mình đã chọn.
-- Chọn **Phố đèn lồng** ở hàng trên, bấm mái hiên góc trên trái rồi chọn **Xem gần**. Kéo chuột để xoay, bấm **Phát lại** để xem ba đèn lồng đung đưa. Dùng **←** và **→** để đổi món, **Home** để về góc mặc định và **Esc** để trở về sân.
-- Trong trận, bấm trực tiếp vào vật trang trí khi rảnh tay. Nếu bảng thông tin che mất một góc, bấm **Góc toàn sân** ở dưới bên trái. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
+- Trong **Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Hàng **Giới hạn giờ với máy** tắt hoặc bật đồng hồ khi đấu với máy. Bạn cũng có thể bật **Gợi ý trên bàn**, chỉnh **Rung bàn** hoặc chọn **Chuyển động → Giảm** để tắt rung và rút gọn hoạt ảnh.
+- Vào **Linh thú** để đổi bạn đồng hành: bốn bạn ở **Ban đầu**, và Turbo, Lân, Mực, Luna ở **Bốn bạn khác**. Bấm **CHỌN** kèm tên để dùng. Trong **Xem gần**, kéo để xoay, bấm **Góc trên sân** để nhìn từ cao và **Thử bệ** để xem bệ phản ứng.
+- Mọi trận dùng chung **Sân meme**. Các sân, bệ và kiểu mộ khác đang cất đi, sẽ trở lại khi bộ mặc định hoàn chỉnh. Hồ sơ cũ đã chọn sân khác vẫn mở được và hiện Sân meme.
+- Mộ là con Popcat: lá xuống mộ thì mèo há miệng nuốt từng lá rồi ngậm lại, rê chuột vào mèo để thấy lá trên cùng, bấm vào mèo để mở danh sách.
+- Trên sân, bạn có thể bấm vào linh thú. Nếu bảng thông tin che mất một góc, bấm nút **Tạm dừng** ở góc trên bên trái rồi chọn **Góc toàn sân**. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
 - **Âm thanh** có thanh riêng cho âm lượng tổng, nhạc và hiệu ứng. Bấm **Lật bài** để nghe thử.
 - **Hiển thị** cho phép chỉnh kích thước cửa sổ, chất lượng đồ họa và giới hạn FPS. Nhấn **F11** để đổi chế độ toàn màn hình.
 
 ## Thử một bộ khác
 
 - Vào **Đấu tự do → 4 bộ đủ ảnh**. Thử Mèo Meme đấu với Ai Hỏi ở mức **Tập sự**. Bốn bộ này đã được đối chiếu cả hình và nguồn. Muốn theo cốt truyện, chọn **Chơi cốt truyện** ở sảnh.
-- Vào **Đấu tự do → 35 bộ mẫu**, chọn bộ của bạn rồi bấm **Học cách đánh**. Mở Bộ Tộc Mixi để tập gọi đồng đội theo thứ tự, hoặc chọn Chicken Gang để thử ghép ba quái cấp 2. Tự đổi nước, xem bộ phụ hoặc chơi tiếp có thể gặp những lá còn chờ ảnh.
-- Trong **Kho bài**, bấm **Sửa bộ** để chỉnh bộ hiện tại. Mở **Tủ bộ bài** nếu muốn chọn bộ mẫu, bộ đã lưu hoặc tạo bộ trống. Tìm lá theo hiệu ứng như “rút 1 lá”. Khi bộ hợp lệ, bấm **Rút thử 5 lá** để xem tay mở đầu và **Rút lại** để thử tay khác mà vẫn giữ nguyên bộ.
-- Chọn **Xem triệu hồi → Đồng bộ** để xem hai mèo gọi Hoàng Thượng. Muốn xem hết cảnh, vào **Cài đặt → Trận đấu** và chọn **Đầy đủ** cho cả **Chuyển động** và **Triệu hồi 2D**.
+- Vào **Đấu tự do → 35 bộ mẫu**, chọn bộ của bạn rồi bấm **Học cách đánh**. Mở Bộ Tộc Mixi để tập gọi đồng đội theo thứ tự, hoặc chọn Chicken Gang để thử ghép ba meme độ hot 2. Tự đổi nước, xem xưởng chế hoặc chơi tiếp có thể gặp những lá còn chờ ảnh.
+- Ở **Bộ của bạn**, chọn một trong **4 bộ đủ ảnh** rồi bấm **Chỉnh bộ trong kho bài**. Chọn **Rút thử 5 lá** và **Rút lại** để so các tay mở đầu. Để trở lại bộ cá nhân, mở **35 bộ mẫu** rồi bấm **Chỉnh bộ trong kho bài**.
+- Trong **Kho bài**, bấm kính lúp hoặc **Ctrl+F** rồi thử tìm “rút 1 lá”. Nhấn **Esc** để rời ô tìm kiếm, **F** để ghim lá đang xem. Hai thẻ **Meme tĩnh** và **Meme GIF** tách riêng hai tộc meme. Chọn **Xem trên sân** để xem ví dụ của lá đó.
+- Chọn **Sửa bộ → Tủ bộ bài** để mở bộ khác hoặc tạo bộ trống. **Chờ ảnh** tính từng bản của lá trong cả bộ chính và xưởng chế. Bộ chính có từ 40 đến 60 lá, xưởng chế tối đa 15 lá. Bấm **Lưu bản sao** để giữ bộ cũ.
+- Chọn **Xem triệu hồi → Remix** để xem hai mèo gọi Hoàng Thượng. Muốn xem hết cảnh, vào **Cài đặt → Trận đấu** và chọn **Đầy đủ** cho cả **Chuyển động** và **Triệu hồi 2D**.
 - Chọn **Kho bài → Phóng to**. Bấm ngắn để lật hoặc giữ và kéo chuột lên xuống, sang trái, sang phải để soi mặt thẻ. R có tên bạc, SR có ánh lam và UR có viền cầu vồng. Chọn **Chuyển động → Giảm** nếu bạn chỉ muốn soi bằng tay.
-- Trong **Kho bài**, tìm “Kẻ Nhảy Múa” hoặc “Vũ Công Người Brazil” để thấy X1–X6. Tên cũ có thể gõ không dấu. **Ricardo Milos** còn trả về Trang Bị US18.
-- Bấm **Xem triệu hồi → Xem Phá Phong Ấn** để xem đủ sáu mặt gốc của Vũ Công Người Brazil. Trong trận thật, bạn cần đủ sáu mã X1–X6 tính cả trên tay và ngửa trên sân.
+- Trong **Kho bài**, tìm “Kẻ Nhảy Múa” hoặc “Vũ Công Người Brazil” để thấy X1–X5. Tên cũ có thể gõ không dấu. **Ricardo Milos** còn trả về Phép Đạo Cụ US18.
+- Bấm **Xem triệu hồi → Xem Phá Đảo** để xem đủ năm mặt gốc của Vũ Công Người Brazil. Trong trận thật, bạn cần đủ năm mã X1–X5 trên tay cùng lúc.
 - Muốn ghép clip thật, chọn **Xem triệu hồi → Clip X1 của bạn**. Gói này không kèm video cá nhân. Bạn có thể mở MP4 có sẵn trên máy, dừng ở đúng nhịp ra đòn rồi chọn **Áp dụng và xem**. Tiếng clip chỉ bật khi bạn chọn.
 
 ## Đấu với bạn
 
-1. Hai máy Windows giải nén cùng bản, dùng chung mạng riêng. Mỗi người vào **Linh thú** để chọn bạn đồng hành và nửa sân, sau đó vào **Đấu với bạn** chọn bộ. So tám ký tự sau chữ **BẢN** trên hai máy. Để xem đủ ảnh, cả hai cùng dùng nhóm 4 bộ.
+1. Hai máy Windows giải nén cùng bản, dùng chung mạng riêng. Mỗi người vào **Linh thú** để chọn bạn đồng hành, sau đó vào **Đấu với bạn** chọn bộ. So tám ký tự sau chữ **BẢN** trên hai máy. Để xem đủ ảnh, cả hai cùng dùng nhóm 4 bộ.
 2. Chủ phòng chọn **Tạo phòng**, chọn đúng Wi-Fi hoặc Ethernet rồi bấm **Tạo phòng LAN**. Sao chép lời mời và gửi riêng cho bạn.
 3. Khách chọn **Vào phòng**, dán nguyên dòng bằng **Ctrl+V**. Giữ máy chủ mở suốt ván. Nếu muốn đối chiếu sau khi nối lại, chờ bàn cập nhật rồi cùng mở **Phòng LAN**, so số ván, nước và mã bàn. Nếu mất kết nối, xem mục **Đấu LAN trên hai máy** trong **Choi-ngay.html**. Không cần mở cổng ra Internet.
 
@@ -74,7 +96,7 @@ Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy,
 
 | Tệp bên cạnh game | Việc bạn có thể làm |
 | --- | --- |
-| [Luật chơi](LUAT.md) | Xem điều kiện thắng, cách gọi quái, cách đáp trả và xử lý giao tranh. |
+| [Luật chơi](LUAT.md) | Xem điều kiện thắng, cách gọi meme, cách đáp trả và xử lý khẩu chiến. |
 | `Bo-bai.html` | Tra mã in, xem từng bộ và những lá phối hợp. |
 | `Doi-chieu-meme.html` | Xem bằng chứng, ghi góp ý và xuất ra tệp riêng. |
 | `Gom-anh.html` | Lấy danh sách đã đánh số, kiểm trước ảnh và gửi chung một ZIP. Có thể bỏ qua số chưa tìm thấy. |

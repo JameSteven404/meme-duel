@@ -30,12 +30,58 @@ namespace MemeDuel
             var custom=profile.custom=db.decks[profile.home].Copy();
             custom.id="player";custom.name="Bộ đã chỉnh";
             profile.reduced=true;
-            profile.first=0;seedForTest=981;
+            opener=0;seedForTest=981;
             yield return Drawn;
             Verify(!OpenVerified,"custom deck takes priority");Snap("home");
             yield return Press(FullArtLabel);
             Verify(page==Place.Setup&&curatedMatch,"shortcut");
             Snap("picks");
+            const string edit="Chỉnh bộ trong kho bài";
+            yield return Press("Chọn "+db.curated[2].deck.name);
+            yield return Press(edit);
+            Verify(page==Place.Library&&libraryRoom.MatchesDeck(db.curated[2].deck),"edit selected reviewed deck with a custom deck saved");
+            yield return Press("Rút thử 5 lá");
+            Verify(libraryRoom.ShowingSample(0)&&libraryRoom.FullyIllustratedHand,"test draw from the reviewed deck");
+            Snap("reviewed-draw");
+            yield return Press("Quay lại");
+            yield return Press("Tủ bộ bài");
+            var decks=controls.FindAll(c=>c.label.StartsWith("Mở bộ ",StringComparison.Ordinal));
+            Verify(decks.Count==db.curated.Length&&decks.Count==4,"all four illustrated plans on the same page");
+            foreach(var (label,box) in decks){
+                Verify(box.xMin>=184&&box.xMax<=1416&&box.yMin>=232&&box.yMax<=792,"plan inside the shelf");
+                Verify(!decks.Exists(c=>c.label!=label&&box.Overlaps(c.rect)),"deck choices do not overlap");
+            }
+            Snap("reviewed-plans");
+            yield return Press("Mở bộ "+db.curated[0].deck.name);
+            yield return Press("DÙNG BỘ NÀY");
+            var choice=ReadProfile();
+            Verify(page==Place.Setup&&curatedMatch&&pickHome==0&&choice.verifiedHome==db.curated[0].deck.id&&
+                choice.preferVerified&&choice.custom?.id==custom.id&&profile.custom==custom,"chosen deck and private copy persist independently");
+            yield return Press("Bộ của máy");
+            Verify(!controls.Exists(c=>c.label==edit),"the opponent's list cannot overwrite the player's deck");
+            yield return Press("Bộ của bạn");
+            yield return Press(StockLabel);
+            yield return Press(edit);
+            Verify(libraryRoom.MatchesDeck(custom),"stock editor still opens private copy");
+            yield return Press("DÙNG BỘ NÀY");
+            Verify(page==Place.Setup&&!curatedMatch&&ReadProfile().custom?.id==custom.id,"use private deck again");
+            custom=profile.custom;
+            var customText=JsonUtility.ToJson(custom);
+            yield return Press("deck 1");
+            var parked=ReadProfile();
+            Verify(parked.custom==null&&parked.home==1&&JsonUtility.ToJson(parked.parked)==customText,"keep an unpublished deck after a preset click");
+            yield return Press("deck 3");
+            yield return Press("Đổi bộ của máy");
+            yield return Press("deck 1");
+            yield return Press("Đổi bộ của bạn");
+            profile=ReadProfile();
+            Verify(profile.home==3&&profile.away==1&&JsonUtility.ToJson(profile.parked)==customText,"changing either side does not overwrite the parked deck");
+            Snap("pinned");
+            yield return Press("Bộ tự chọn");
+            custom=profile.custom;
+            var active=ReadProfile();
+            Verify(active.parked==null&&JsonUtility.ToJson(active.custom)==customText,"one click brings the exact custom deck back");
+            yield return Press(FullArtLabel);
             int n=db.decks.Length,seen=0;
             foreach(var row in db.curated){
                 Verify(db.PlayIndex(row.deck.id)==n&&db.PlayIndex(row.plan.id)==n,"lookup "+n);
@@ -65,8 +111,8 @@ namespace MemeDuel
             yield return Press("Chi tiết chủ lực");Snap("seal");
             Verify(overlay==Overlay.Inspect&&inspectId==db.Id("X1"),"seal cover");
             yield return Press("Gốc meme");Snap("origin-seal");
-            yield return Press("Mảnh X6");
-            Verify(detailPiece==db.Id("X6")&&inspectId==db.Id("X1")&&seeSource,"sixth fragment");
+            yield return Press("Mảnh X5");
+            Verify(detailPiece==db.Id("X5")&&inspectId==db.Id("X1")&&seeSource,"last fragment");
             yield return Press("Mảnh X1");
             Verify(seeSource&&db.Evidence(inspectId).meme=="Ricardo Milos"&&db.Evidence(inspectId).Page.EndsWith("#X1"),"original meme");
             yield return Press("Về chi tiết lá");
@@ -85,8 +131,8 @@ namespace MemeDuel
             yield return Press("VÀO TRẬN");
             Verify(page==Place.Arena&&match.tape.decks[0].id=="verified-phong-an"&&
                 match.tape.decks[1].id=="verified-dau-do"&&ActiveFile=="table","verified start");
-            EndDeal();Snap("match");Hint();Do(picked);
-            Verify(match.tape.moves.Length==1,"one legal play");
+            EndDeal();Snap("match");Answer(Engine.Hint());
+            Verify(Board.rev>0&&match.tape.Length==Board.rev,"one legal play");
             Home();yield return Drawn;
             var restored=ReadProfile();
             Verify(restored.custom?.name==custom.name&&profile.custom==custom,"preserve edited deck");
@@ -130,7 +176,8 @@ namespace MemeDuel
             PlayClip(0);playingReplay=false;
             var replay=match;
             OpenPile(0,Zone.Extra);yield return Drawn;
-            string missingName=db.Name(db.Id("BR-E6"));
+            int unproven=db.Id(Array.Find(replay.tape.decks[0].extra,c=>!prints.Matched(db.Id(c))));
+            string missingName=db.Name(unproven);
             bool Listed()=>controls.Exists(control=>control.label==missingName);
             Verify(!showAllPrints&&!Listed(),"initial extra deck sample");
             Snap("shelf-extra");
@@ -139,7 +186,7 @@ namespace MemeDuel
             Snap("shelf-stock");
             yield return Press(missingName);
             yield return Press("Gốc meme");
-            Verify(seeSource&&inspectId==db.Id("BR-E6"),"source disclosure");
+            Verify(seeSource&&inspectId==unproven,"source disclosure");
             yield return Press("Về chi tiết lá");
             yield return Press("Quay lại");
             Verify(overlay==Overlay.Pile&&Listed(),"preserve source filter after inspection");

@@ -85,7 +85,7 @@ namespace MemeDuel
             Verify(paper.x>.999f&&paper.y>.999f&&paper.z>.999f&&paper.w==0,"paper ignores sparse black text");
             Verify(id>=0&&missing>=0&&prints.Pending(missing),"fixture IDs");
             var window=Prints.ArtWindow;
-            Verify(Mathf.RoundToInt(window.x*Prints.FaceW)==30&&Mathf.RoundToInt((1-window.yMax)*Prints.FaceH)==122&&
+            Verify(Mathf.RoundToInt(window.x*Prints.FaceW)==63&&Mathf.RoundToInt((1-window.yMax)*Prints.FaceH)==122&&
                 Mathf.RoundToInt(window.width*Prints.FaceW)==600&&Mathf.RoundToInt(window.height*Prints.FaceH)==600,
                 "custom and high-resolution thumbnails use the full illustration");
             OpenLibrary(false);
@@ -157,7 +157,7 @@ namespace MemeDuel
             File.Delete(testPath);
             var third=new Prints(db);
             Verify(third.IsPrivate(missing)&&!third.Pending(missing)&&third.Frame(missing).output==ImageFile.Hash(png),"import reload");
-            Verify(third.Get(missing).width==660&&third.Customized(missing),"apply to face");
+            Verify(third.Get(missing).width==Prints.FaceW&&third.Customized(missing),"apply to face");
             Verify(third.Frame(id).output==digest,"per card separation");
             // Move only the isolated audit profile's copy, never a user file.
             var blob=ImageFile.Local(stable,true);
@@ -195,8 +195,8 @@ namespace MemeDuel
             framer.BuiltIn(false);SaveFraming();
             // Imported files have no inherited verification, even if the
             // player selected the same bytes as a shipped photo.
-            int local=db.Id("MM-01");
-            int lesson=Array.FindIndex(practice.clips,p=>Array.IndexOf(p.shown,"MM-01")>=0);
+            const int lesson=0;
+            int local=db.Id(practice.clips[lesson].goal);
             PickTraining(lesson);
             int beforeCopy=practiceMatches[lesson];
             Verify(prints.Matched(local)&&beforeCopy>0,"source matches before import");
@@ -233,7 +233,7 @@ namespace MemeDuel
             yield return Press("Mảnh X2");
             Verify(libraryRoom.HasSource(piece)&&libraryRoom.Showing(first),"reference navigation preserves the edit target");
             Snap("reference-x2");
-            yield return Press("Xem sáu lá và clip X1");
+            yield return Press("Xem năm lá và clip X1");
             yield return WaitForOriginalPieces();Snap("private-clip-room");
             yield return Press("Về gốc meme");
             Verify(libraryRoom.HasSource(piece)&&prints.PrivateArt(piece),"return to X2 without changing it");

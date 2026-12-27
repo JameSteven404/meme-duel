@@ -1,0 +1,26 @@
+{
+ "note": "Lá GIF trong skip không tách được nhân vật, nên giữ cảnh GIF trong khung. keep là đoạn khung hình tách sạch, từ khung đầu tới trước khung cuối. Lá ảnh tĩnh không có ở đây vì ảnh tĩnh đứng yên. Xem scripts/arena/cutouts.py.",
+ "skip": {
+  "CE1-MM1": "mặt mèo sát ống kính, bị cắt cả bốn phía",
+  "CE1-MM2": "nền đổi liên tục, có chữ in sẵn, nhiều khung mất con mèo",
+  "CK-02": "clip đổi cảnh giữa chừng, nhân vật nhảy cỡ"
+ },
+ "keep": {
+  "BR-01": [
+   0,
+   42
+  ],
+  "MM-01": [
+   26,
+   44
+  ],
+  "MX2": [
+   5,
+   47
+  ],
+  "RP9": [
+   0,
+   30
+  ]
+ }
+}

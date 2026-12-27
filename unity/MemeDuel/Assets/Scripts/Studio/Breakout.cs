@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using static MemeDuel.G;
+using static MemeDuel.Swatch;
+
+namespace MemeDuel
+{
+    internal sealed partial class Prints
+    {
+        // The figure of a GIF without its background, made by scripts/arena/cutouts.py --pack. Only a card whose
+        // picture really moves has one. Places count from the top left of the cut picture, 0 to 1, over the whole
+        // clip. A side where the clip itself cuts the figure is true here.
+        [Serializable] internal sealed class Figure
+        {
+            public string code;
+            public float x0,y0,x1,y1;
+            public bool foot,left,right;
+        }
+        [Serializable] sealed class FigureList { public Figure[] figures; }
+        // The cut picture is larger than the clip by this share of its side, for the white rim.
+        internal const float CutoutPad=30f/480;
+        // The picture window from the top left of the whole card.
+        internal static readonly Rect Window=new Rect((float)OffsetX/FaceW,(float)(FaceH-OffsetY-Edge)/FaceH,(float)Edge/FaceW,(float)Edge/FaceH);
+        readonly Dictionary<int,Figure> figures=new Dictionary<int,Figure>();
+
+        static string FigureFolder=>Path.Combine(Application.streamingAssetsPath,"Cutout");
+        static string FigurePath(string code)=>Path.Combine(FigureFolder,code+".mjpg");
+        string FigureFile(int id)=>FigurePath(figures[id].code);
+        void FindFigures()
+        {
+            try{
+                string list=Path.Combine(FigureFolder,"index.json");
+                if(!File.Exists(list))return;
+                foreach(var f in JsonUtility.FromJson<FigureList>(File.ReadAllText(list)).figures)
+                    if(library.Id(f.code) is var id&&ClipInstalled(id)&&File.Exists(FigurePath(f.code)))figures[id]=f;
+            }catch(Exception e) when(e is IOException||e is UnauthorizedAccessException||e is ArgumentException){
+                Debug.LogWarning("Không đọc được hình nhân vật tách nền. "+e.Message);
+            }
+        }
+        // A still picture never leaves its card.
+        internal bool Leaps(int id)=>figures.ContainsKey(id)&&Plays(id);
+        internal Figure Cutout(int id)=>figures[id];
+        internal int FigureStep(int id){var c=Held(id,true);return c==null||c.broken?-1:c.shown;}
+        // This moment of the figure with its white rim, or null until the first picture is read.
+        internal Texture MovingFigure(int id){var c=Hold(id,true);return c==null||c.shown<0?null:c.picture;}
+    }
+
+    // A GIF does not stay in its card. The card lies on the table, the figure jumps out of its picture, fills the
+    // height of the screen beside its own name, and dives back in. That dive is the landing of the summon.
+    internal sealed partial class DuelStage
+    {
+        // An ordinary summon, from the hand to the contact.
+        const float Leap=1.95f;
+        const float LeapUp=.26f,LeapRise=.34f,LeapFall=.42f;
+        const float BigFall=.5f;
+        bool leaps;
+        // How much of the name and the figure is there. The phase button makes way for them.
+        float nameBand;
+        // For the checks: the figure on this frame, and whether it is out of its card.
+        internal Rect FigureAt{get;private set;}
+        internal bool Leaping{get;private set;}
+        float LeapStart=>dramatic?BigOpen:LeapUp;
+
+        void WarmLeap()
+        {
+            if(clipOpen||Elapsed<LeapStart)return;
+            clipOpen=true;prints.Rewind(Shot.id,true);
+        }
+        static Rect ArtOf(Rect card)=>R(card.x+card.width*Prints.Window.x,card.y+card.height*Prints.Window.y,
+            card.width*Prints.Window.width,card.height*Prints.Window.height);
+        static Rect Mix(Rect a,Rect b,float f)
+        {
+            // Sizes change by equal steps to the eye, not by equal pixels.
+            float side=a.width*Mathf.Pow(b.width/a.width,f);
+            return Central(Vector2.LerpUnclamped(a.center,b.center,f),side,side);
+        }
+        // The square of the cut picture, so that the figure stands on its side of the screen. A side cut by the
+        // clip lies on the edge of the screen, where nobody sees the cut.
+        Rect Tall(Prints.Figure f,out bool right)
+        {
+            right=f.right&&!f.left||f.left==f.right&&Shot.side==1;
+            float side=Mathf.Min((f.foot?800:730)/(f.y1-f.y0),(f.left&&f.right?1000:860)/(f.x1-f.x0));
+            float foot=f.foot?908:842,middle=(f.x0+f.x1)*.5f;
+            float x=f.left&&!right?-8-f.x0*side:f.right&&right?1608-f.x1*side:(right?1130:470)-middle*side;
+            return new Rect(x,foot-f.y1*side,side,side);
+        }
+        void DrawLeapIn(float t)
+        {
+            var goal=OnTable(destination,destination.guard,false);
+            Pose? from=settling?goal:starts.Count>0?starts[0]:null;
+            float down=Ease(0,LeapUp-.02f,t);
+            var pose=from.HasValue&&!from.Value.back?Between(from.Value,goal,down):goal;
+            // A light card is down a little early and the real one comes up under the print.
+            float fade=force>0?1:1-Mathf.InverseLerp(touchAt-.12f,touchAt,t);
+            if(fade<1)destination.face.enabled=destination.shadow.enabled=true;
+            float fall=touchAt-LeapFall;
+            float dark=Ease(LeapUp,LeapUp+.2f,t)*(1-Ease(fall+.1f,touchAt-.06f,t));
+            Box(R(0,0,1600,900),Alpha(Night,.62f*dark));
+            var card=Central(pose.at,pose.size.x,pose.size.y);
+            if(from.HasValue&&!from.Value.back||t>.05f)FlatPrint(Shot.id,card,pose.angle,fade,hue,.9f*dark,-1,fade);
+            ClipOnScreen=true;ShownId=Shot.id;ClipRect=card;ClipArt=ArtOf(card);
+            DrawLeap(t,LeapUp,fall,touchAt,ArtOf(card),ArtOf(card),pose.angle);
+        }
+        void DrawBigLeap(float t,float exit)
+        {
+            float fall=exit-BigFall;
+            var card=FaceRect(origin-Vector2.up*15,597);
+            Box(R(0,0,1600,900),Alpha(Night,.5f*Ease(BigOpen,BigOpen+.2f,t)*(1-Ease(fall,exit,t))));
+            ClipOnScreen=true;ShownId=Shot.id;ClipRect=card;ClipArt=ArtOf(card);
+            float whole=EaseOut((t-fall)/.3f);
+            if(whole>0)FlatPrint(Shot.id,FaceRect(card.center,597*Mathf.Lerp(.55f,1,whole)),-1,whole,hue,.5f*whole);
+            // It comes out of the point where the materials met, and goes into the finished card.
+            DrawLeap(t,BigOpen,fall,exit,Central(origin,60,60),ArtOf(card),-1);
+        }
+        void DrawLeap(float t,float up,float fall,float end,Rect hole,Rect home,float tilt)
+        {
+            if(t<up)return;
+            var f=prints.Cutout(Shot.id);
+            var picture=prints.MovingFigure(Shot.id);
+            var tall=Tall(f,out bool right);
+            float way=right?-1:1;
+            float rise=Mathf.Clamp01((t-up)/LeapRise),back=Mathf.InverseLerp(fall,end,t);
+            // The window it left stays empty and lit.
+            float empty=Mathf.Min(1,rise*4)*(1-Ease(.8f,1,back));
+            var matrix=GUI.matrix;
+            if(hole==home){
+                G.Rotate(tilt,ClipRect.center);
+                Box(home,Alpha(Color.Lerp(Night,hue,.35f),empty));
+                Border(home,Color.clear,Alpha(Ivory,empty),2,2);
+                GUI.matrix=matrix;
+            }
+            nameBand=EaseOut((t-up)/.3f)*(1-Ease(.55f,.9f,back));
+            LeapBand(t-up,1-Ease(0,.42f,back),right,right?tall.x+tall.width*f.x0:tall.x+tall.width*f.x1);
+            for(int n=0;n<14;n++){
+                // A burst around the window as it goes.
+                float u=Mathf.Clamp01((t-up)/.32f);
+                if(u>=1)break;
+                var dir=Rot2(n*Tau/14+.2f);
+                float reach=hole.width*.6f+EaseOut(u)*(150+n%3*50);
+                Stroke(hole.center+dir*Mathf.Lerp(hole.width*.5f,reach,u),hole.center+dir*reach,Alpha(n%2==0?Ivory:hue,1-u),7*(1-u)+1);
+            }
+            if(!picture)return;
+            // Out with an overshoot, a slow push in while it plays, a small lift, and back faster and faster.
+            float k=back>0?1:Overshoot(rise);
+            var stand=Mix(Padded(hole),tall,Mathf.Min(k,1));
+            float grown=1+Mathf.Max(0,k-1)+.035f*Mathf.InverseLerp(up+LeapRise,fall,t);
+            float wind=Ease(0,.24f,back)*(1-Ease(.24f,.5f,back)),dive=Mathf.InverseLerp(.2f,1,back);dive*=dive;
+            var at=Mix(stand,Padded(home),dive);
+            grown=Mathf.Lerp(grown+.05f*wind,1,dive);
+            var foot=new Vector2(at.x+at.width*(f.x0+f.x1)*.5f,at.y+at.height*f.y1);
+            at=new Rect(foot.x+(at.x-foot.x)*grown,foot.y+(at.y-foot.y)*grown,at.width*grown,at.height*grown);
+            float arc=Sin(Mathf.PI*Mathf.Min(1,rise))*(back>0?0:1)+Sin(Mathf.PI*dive);
+            at.y-=70*arc+26*wind;
+            float angle=way*(-13*Sin(Mathf.PI*rise)*(back>0?0:1)+22*Sin(Mathf.PI*dive))+tilt*Mathf.Max(dive,1-Mathf.Min(1,rise*2.2f));
+            FigureAt=Rect.MinMaxRect(at.x+at.width*f.x0,at.y+at.height*f.y0,at.x+at.width*f.x1,at.y+at.height*f.y1);
+            Leaping=rise>=1&&back<=0;
+            G.Rotate(angle,at.center);
+            float size=at.width/tall.width,flight=Mathf.Clamp01(arc);
+            for(int n=2;n>0&&flight>.02f;n--){
+                var trail=Mix(at,Padded(back>0?tall:hole),.11f*n);
+                Picture(trail,picture,Alpha(n==1?hue:Ivory,.34f*flight));
+            }
+            Picture(new Rect(at.x+18*size*way,at.y+20*size,at.width,at.height),picture,C(0x01051d,.55f));
+            Picture(at,picture,Color.white);
+            GUI.matrix=matrix;
+        }
+        static float Overshoot(float p){p-=1;return 1+2.6f*p*p*p+1.6f*p*p;}
+        static Rect Padded(Rect art){float pad=art.width*Prints.CutoutPad;return new Rect(art.x-pad,art.y-pad,art.width+2*pad,art.height+2*pad);}
+        // A torn strip across the whole screen with the name as large as it goes.
+        void LeapBand(float t,float shown,bool right,float side)
+        {
+            float open=EaseOut(t/.3f)*shown;
+            if(open<=.01f)return;
+            // The name has the room beside the figure, and goes behind a very wide one.
+            float way=right?-1:1,wide=Mathf.Clamp((right?side:1600-side)-50,600,860),middle=right?30+wide*.5f:1570-wide*.5f;
+            var matrix=GUI.matrix;
+            G.Rotate(-6*way,new Vector2(800,450));
+            float tall=340*open;
+            Box(R(-200,450-tall*.5f-16*open,2000,tall+32*open),Alpha(Ivory,open));
+            Box(R(-200,450-tall*.5f,2000,tall),Alpha(Color.Lerp(hue,Night,.42f),open));
+            for(int n=0;n<9;n++){
+                float x=Mathf.Repeat(n*250+t*170*way,2250)-250;
+                Stroke(new Vector2(x+60,450-tall*.5f+4),new Vector2(x-60,450+tall*.5f-4),Alpha(hue,.3f*open),46);
+            }
+            var words=R(middle-wide*.5f+(1-open)*260*way,310,wide,250);
+            string name=db.Name(Shot.id);
+            Text(R(words.x+7,words.y+8,words.width,words.height),name,132,Alpha(Night,open),Face.Smash,TextAnchor.MiddleCenter,true,56);
+            Text(words,name,132,Alpha(Color.white,open),Face.Smash,TextAnchor.MiddleCenter,true,56);
+            Mid(R(words.x,566,words.width,44),"GẮT "+db.cards[Shot.id].atk,34,Alpha(Sun,open),Face.Number,20);
+            GUI.matrix=matrix;
+        }
+    }
+}

@@ -21,7 +21,8 @@ function names(file,id){
 // swapping the actual .bytes files without changing their names or GUIDs.
 const models=['ArcadeDock','SilkDock','CoralDock','OrbitDock'];
 const pigments=['PadMat','FestGold','Lagoon','OdGold'];
-const labels=names('Studio/Podiums','dockNames');
+// The first stand, the key cap, exists only in the pictures of the table.
+const labels=names('Studio/Podiums','dockNames').slice(1);
 const joints=['Body','Meter','Pulse'];
 const sub=(a,b)=>a.map((v,k)=>v-b[k]);
 const cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u];

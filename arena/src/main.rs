@@ -1,6 +1,6 @@
 //! Development tools. Run from the repository root. The game itself loads the Rust DLL.
 use meme_duel_core::*;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::path::Path;
@@ -17,18 +17,19 @@ fn main() -> Result<()> {
             args.get(4)
                 .map(|s| s.parse())
                 .transpose()?
-                .unwrap_or(20261215),
+                .unwrap_or(20261225),
+            args.get(5).map(|s| s.parse()).transpose()?.unwrap_or(1),
         ),
         Some("art") => art::export(path),
         Some("framing-input") => art::framing_input(dir),
         Some("catalog") => {
             fs::create_dir_all(path)?;
-            fs::write(path.join("library.json"), serde_json::to_vec(catalog())?)?;
+            fs::write(path.join("library.json"), serde_json::to_vec(&library()?)?)?;
             Ok(())
         }
         _ => {
             println!(
-                "meme-lab balance <folder> [seeds] [base-seed] | art <folder> | framing-input <code> | catalog <folder>"
+                "meme-lab balance <folder> [seeds] [base-seed] [bot 0..2] | art <folder> | framing-input <code> | catalog <folder>"
             );
             Ok(())
         }
@@ -36,229 +37,147 @@ fn main() -> Result<()> {
 }
 mod art;
 
-#[derive(Clone, Default)]
+/// Danh mục cho bộ in lá và các trang tra cứu. Lá chưa có luật mới thì cất lại, giữ tên và tranh.
+fn library() -> Result<serde_json::Value> {
+    let mut book = serde_json::to_value(catalog())?;
+    for (at, card) in catalog().cards.iter().enumerate() {
+        if !card.held && !catalog().prints.contains(&at) {
+            book["cards"][at]["original"]["held"] = true.into();
+        }
+    }
+    Ok(book)
+}
+
+/// Một bộ mẫu đã đánh ra sao, đếm trên mọi ván của nó.
+#[derive(Default)]
 struct Stats {
     games: usize,
     wins: usize,
-    ties: usize,
-    starts: usize,
+    draws: usize,
+    firsts: usize,
     first_wins: usize,
     turns: usize,
-    extras: usize,
-    rituals: usize,
-    no_start: usize,
-    moves: usize,
-    offers: usize,
-    main: usize,
-    normal: usize,
-    special: usize,
-    replies: usize,
-    bonus: usize,
-    arch: usize,
+    summons: usize,
+    effects: usize,
 }
-fn balance(path: &Path, seeds: u64, base_seed: u64) -> Result<()> {
-    if !(1..=1000).contains(&seeds) {
-        return Err("seeds must be 1..1000".into());
+/// Mỗi cặp bộ mẫu đánh nhau, đổi người đi trước trên cùng hạt giống. Máy chỉ thấy phần bài được thấy.
+fn balance(path: &Path, seeds: u64, base_seed: u64, level: u8) -> Result<()> {
+    if !(1..=1000).contains(&seeds) || level > 2 || base_seed > u64::MAX / 2 {
+        return Err(
+            "lab balance <thư mục> [1..1000 hạt giống mỗi cặp] [hạt giống đầu] [máy 0..2]".into(),
+        );
     }
-    let c = catalog();
-    const SEED_STEP: u64 = 104729;
-    let last = c.decks.len().saturating_sub(1) as u64;
-    let max_offset = (seeds - 1) * SEED_STEP + last.saturating_sub(1) * 1009 + last * 41;
-    if base_seed.checked_add(max_offset).is_none() {
-        return Err("base-seed too high for this many games".into());
-    }
+    let pool = duel::pool();
+    let rows = &pool.rules.rows;
+    let mut stats: Vec<Stats> = pool.decks.iter().map(|_| Stats::default()).collect();
+    let mut used = vec![0usize; rows.len()];
+    let mut ends = BTreeMap::<String, usize>::new();
+    let mut lengths = vec![];
+    let (mut starts, mut draws) = (0, 0);
     fs::create_dir_all(path)?;
-    let mut results = BufWriter::new(File::create(path.join("games.csv"))?);
+    let mut games = BufWriter::new(File::create(path.join("games.csv"))?);
     writeln!(
-        results,
-        "home,away,seed,first,winner,turns,commands,reason,home_lp,away_lp"
+        games,
+        "home,away,seed,first,winner,turns,answers,reason,home_lp,away_lp"
     )?;
-    let mut stats = vec![Stats::default(); c.decks.len()];
-    let mut shown = vec![0usize; c.cards.len()];
-    let mut used = vec![0usize; c.cards.len()];
-    let mut play_count = BTreeMap::<String, usize>::new();
-    let mut turn_lengths = vec![];
-    let mut cap = 0;
-    let mut starts = 0;
-    let mut ties = 0;
-    let mut max_chain = 0;
-    let mut terminals = BTreeMap::<String, usize>::new();
-    for (i, d) in c.decks.iter().enumerate() {
-        for (j, e) in c.decks.iter().enumerate().skip(i + 1) {
-            for rep in 0..seeds {
-                // Same hands, swapped first player. Bot decisions depend only on visible information.
-                let seed = base_seed + rep * SEED_STEP + i as u64 * 1009 + j as u64 * 41;
-                for first in 0..2 {
-                    let mut g = Game::preset(&d.id, &e.id, seed, first)?;
-                    let mut played = [false; 2];
-                    let mut extra = [false; 2];
-                    let mut can_extra = [false; 2];
-                    let mut ritual = [false; 2];
-                    let mut seen = BTreeSet::new();
-                    while !g.over() {
-                        let s = g.actor();
-                        let v = g.view(s);
-                        if v.rev > 1800 {
-                            return Err(format!("loop {} {} seed {seed}", d.id, e.id).into());
-                        }
-                        let mut options = BTreeSet::new();
-                        for a in &v.actions {
-                            let id = v.source(*a);
-                            if id >= 0 {
-                                options.insert(id);
-                            }
-                            let via = v.via_id(*a);
-                            if via >= 0 {
-                                options.insert(via);
-                            }
-                            if matches!(a.verb, Verb::Fuse | Verb::Merge) {
-                                can_extra[s] = true
-                            }
-                        }
-                        for id in options {
-                            if seen.insert((v.turn, s, id)) {
-                                shown[id as usize] += 1
-                            }
-                        }
-                        let index = decide(&v).ok_or("missing choice")?;
-                        let a = v.actions[index];
-                        let id = v.source(a);
-                        let idx = [i, j][s];
-                        let r = &mut stats[idx];
-                        r.moves += 1;
-                        max_chain = max_chain.max(v.chain.len());
-                        if !matches!(
-                            a.verb,
-                            Verb::Turn | Verb::Attack | Verb::Discard | Verb::Detach | Verb::Set
-                        ) && id >= 0
-                        {
-                            used[id as usize] += 1
-                        }
-                        let via = v.via_id(a);
-                        if via >= 0 {
-                            used[via as usize] += 1
-                        }
-                        *play_count.entry(format!("{:?}", a.verb)).or_default() += 1;
-                        match a.verb {
-                            Verb::Summon => r.normal += 1,
-                            Verb::Special | Verb::Pendulum => r.special += 1,
-                            Verb::Trigger | Verb::Hand => r.replies += 1,
-                            Verb::Open | Verb::Cast | Verb::Ritual | Verb::Merge => r.main += 1,
-                            _ => {}
-                        }
-                        g.play(a)?;
-                        for event in g.events() {
-                            if event.side > 1 {
-                                continue;
-                            }
-                            if event.kind == "extra" {
-                                extra[event.side] = true
-                            }
-                            if event.kind == "extra"
-                                || event.kind == "summon"
-                                || event.kind == "setunit"
-                            {
-                                if g.turn() <= 2 {
-                                    played[event.side] = true
-                                }
-                                if event.id >= 0 {
-                                    let c = card(event.id as usize);
-                                    if c.style == "ritual" {
-                                        ritual[event.side] = true
-                                    }
-                                    if c.extra {
-                                        *play_count.entry(c.style.clone()).or_default() += 1;
-                                    }
-                                }
-                            }
-                            if event.kind == "roll" {
-                                stats[[i, j][event.side]].bonus += 1
-                            }
-                        }
+    for (i, d) in pool.decks.iter().enumerate() {
+        for (j, e) in pool.decks.iter().enumerate().skip(i + 1) {
+            for game in 0..seeds * 2 {
+                let seed = base_seed + game / 2 * 104_729 + i as u64 * 1009 + j as u64 * 41;
+                let first = (game % 2) as duel::Seat;
+                let lost = |why: &str| format!("{} gặp {}, hạt giống {seed}: {why}", d.id, e.id);
+                let mut m = duel::Match::start([d.clone(), e.clone()], seed, first, false)?;
+                while let Some(ask) = &m.duel.ask {
+                    let pick =
+                        duel::choose(&m.duel, level).ok_or_else(|| lost("máy không chọn"))?;
+                    let (seat, opt) = (ask.seat as usize, ask.opts[pick]);
+                    let s = &mut stats[[i, j][seat]];
+                    use duel::Act::*;
+                    match opt.act {
+                        Summon | Flip | OwnWay | Synchro | Xyz | Link => s.summons += 1,
+                        Activate => s.effects += 1,
+                        _ => {}
                     }
-                    let v = g.view(0);
-                    writeln!(
-                        results,
-                        "{},{},{seed},{first},{},{},{},{},{},{}",
-                        d.id, e.id, v.winner, v.turn, v.rev, v.reason, v.sides[0].lp, v.sides[1].lp
-                    )?;
-                    if v.winner == first as i32 {
-                        starts += 1
+                    if let (
+                        Summon | Set | Flip | OwnWay | Synchro | Xyz | Link | Activate,
+                        Some(u),
+                    ) = (opt.act, opt.card)
+                    {
+                        used[m.duel.live.c(u).print as usize] += 1;
                     }
-                    if v.winner < 0 {
-                        ties += 1
-                    }
-                    if v.turn == MAX_TURNS {
-                        cap += 1
-                    }
-                    *terminals.entry(v.reason.clone()).or_default() += 1;
-                    turn_lengths.push(v.turn);
-                    for (s, k) in [(0, i), (1, j)] {
-                        let r = &mut stats[k];
-                        let win = v.winner == s as i32;
-                        r.games += 1;
-                        r.wins += win as usize;
-                        r.ties += (v.winner < 0) as usize;
-                        r.starts += (s == first) as usize;
-                        r.first_wins += (s == first && win) as usize;
-                        r.turns += v.turn as usize;
-                        r.no_start += (!played[s]) as usize;
-                        r.extras += extra[s] as usize;
-                        r.offers += can_extra[s] as usize;
-                        r.rituals += ritual[s] as usize;
-                        r.arch += (win && v.reason.contains("Phong Ấn")) as usize;
-                    }
+                    m.duel.play(pick).map_err(|_| lost("nước đi bị từ chối"))?;
+                }
+                let end = &m.duel.base;
+                let (winner, why) = end.over.ok_or_else(|| lost("ván dừng giữa chừng"))?;
+                let why = serde_json::to_value(why)?
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_owned();
+                writeln!(
+                    games,
+                    "{},{},{seed},{first},{winner},{},{},{why},{},{}",
+                    d.id,
+                    e.id,
+                    end.turn,
+                    m.duel.moves.len(),
+                    end.p[0].lp,
+                    end.p[1].lp
+                )?;
+                *ends.entry(why).or_default() += 1;
+                lengths.push(end.turn);
+                starts += usize::from(winner == first as i8);
+                draws += usize::from(winner < 0);
+                for (seat, k) in [(0, i), (1, j)] {
+                    let (s, won) = (&mut stats[k], winner == seat);
+                    s.games += 1;
+                    s.wins += usize::from(won);
+                    s.draws += usize::from(winner < 0);
+                    s.firsts += usize::from(first as i8 == seat);
+                    s.first_wins += usize::from(won && first as i8 == seat);
+                    s.turns += usize::from(end.turn);
                 }
             }
         }
     }
+    let pct = |n: usize, of: usize| 100. * n as f64 / of.max(1) as f64;
     let mut file = BufWriter::new(File::create(path.join("decks.csv"))?);
-    writeln!(file,"deck,games,wins,draws,win_pct,win_first_pct,win_second_pct,avg_turns,no_open_unit_pct,extra_possible_pct,extra_summoned_pct,ritual_pct,replies_per_duel,special_per_duel,spells_per_duel,seal_wins")?;
-    let pct = |n: usize, t: usize| 100. * n as f64 / t.max(1) as f64;
-    for (d, r) in c.decks.iter().zip(stats) {
-        let n = r.games;
-        let x = n as f64;
+    writeln!(file, "deck,games,wins,draws,win_pct,win_first_pct,win_second_pct,avg_turns,summons_per_duel,effects_per_duel")?;
+    for (d, s) in pool.decks.iter().zip(&stats) {
+        let per = |n: usize| n as f64 / s.games as f64;
         writeln!(
             file,
-            "{},{n},{},{},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{}",
+            "{},{},{},{},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2}",
             d.id,
-            r.wins,
-            r.ties,
-            pct(r.wins, n),
-            pct(r.first_wins, r.starts),
-            pct(r.wins - r.first_wins, n - r.starts),
-            r.turns as f64 / x,
-            pct(r.no_start, n),
-            pct(r.offers, n),
-            pct(r.extras, n),
-            pct(r.rituals, n),
-            r.replies as f64 / x,
-            r.special as f64 / x,
-            r.main as f64 / x,
-            r.arch
+            s.games,
+            s.wins,
+            s.draws,
+            pct(s.wins, s.games),
+            pct(s.first_wins, s.firsts),
+            pct(s.wins - s.first_wins, s.games - s.firsts),
+            per(s.turns),
+            per(s.summons),
+            per(s.effects)
         )?;
     }
-    let mut usage = BufWriter::new(File::create(path.join("cards.csv"))?);
-    writeln!(usage, "code,id,family,presets,offered_turns,played")?;
-    for (idx, x) in c.cards.iter().enumerate() {
-        let count = c
-            .decks
-            .iter()
-            .filter(|d| d.main.contains(&x.id) || d.extra.contains(&x.id))
-            .count();
+    let mut file = BufWriter::new(File::create(path.join("cards.csv"))?);
+    writeln!(file, "code,decks,played")?;
+    for (r, n) in rows.iter().zip(&used) {
+        let has = |d: &&Deck| d.main.contains(&r.code) || d.extra.contains(&r.code);
         writeln!(
-            usage,
-            "{},{},{},{},{},{}",
-            x.code, x.id, x.family, count, shown[idx], used[idx]
+            file,
+            "{},{},{n}",
+            r.code,
+            pool.decks.iter().filter(has).count()
         )?;
     }
-    turn_lengths.sort_unstable();
-    let n = turn_lengths.len();
-    let summary = serde_json::json!({"games":n,"first_wins":starts,"first_pct":pct(starts,n),"draws":ties,
-        "turns_p50":turn_lengths[n/2],"turns_p95":turn_lengths[n*95/100],"max_chain":max_chain,
-        "turn_limit":cap,"ends":terminals,"actions":play_count,"seeds_per_pair":seeds,
-        "base_seed":base_seed,"seed_step":SEED_STEP,
-        "distinct_played":used.iter().filter(|u|**u>0).count(),"distinct_offered":shown.iter().filter(|u|**u>0).count()});
+    lengths.sort_unstable();
+    let n = lengths.len();
+    let summary = serde_json::json!({
+        "effects": pool.effects, "bot": level, "seeds_per_pair": seeds, "base_seed": base_seed,
+        "games": n, "first_wins": starts, "first_pct": pct(starts, n), "draws": draws, "ends": ends,
+        "turns_p50": lengths[n / 2], "turns_p95": lengths[n * 95 / 100],
+        "cards_played": used.iter().filter(|n| **n > 0).count(),
+    });
     fs::write(
         path.join("summary.json"),
         serde_json::to_vec_pretty(&summary)?,

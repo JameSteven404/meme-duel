@@ -1,5 +1,4 @@
 use meme_duel_core::*;
-use std::collections::HashSet;
 #[test]
 fn exported_inventory_is_complete() {
     let c = catalog();
@@ -14,22 +13,18 @@ fn exported_inventory_is_complete() {
         vec!["BD12"]
     );
     assert_eq!(c.cards.iter().filter(|v| v.extra).count(), 96);
-    let all: HashSet<_> = c.cards.iter().map(|v| v.skill).collect();
-    assert_eq!(
-        all.len(),
-        Skill::ALL.len(),
-        "{:?}",
-        Skill::ALL
-            .iter()
-            .filter(|s| !all.contains(s))
-            .collect::<Vec<_>>()
-    );
     for x in &c.cards {
-        assert!(!x.text.is_empty() && !x.role.is_empty());
-        if x.is_link() {
+        let ruled = duel::pool().rules.find(&x.code).is_some();
+        assert_eq!(
+            ruled,
+            !x.text.is_empty() && !x.role.is_empty(),
+            "{}",
+            x.code
+        );
+        if x.style == "link" {
             assert_eq!(x.level as usize, x.arrows.len(), "{}", x.code)
         }
-        assert!(x.kind == Kind::Monster || x.level == 0);
+        assert!(x.kind == "monster" || x.level == 0, "{}", x.code);
     }
     for d in &c.decks {
         c.validate(d).unwrap()
@@ -40,7 +35,8 @@ fn names_do_not_replace_ids() {
     let c = catalog();
     let (a, b) = (c.code("BR-03").unwrap(), c.code("RL3").unwrap());
     assert_ne!(a, b);
-    assert_eq!(card(a).name, card(b).name);
+    // Hai lá này từng trùng tên; luật mới đặt cho mỗi lá một tên riêng.
+    assert_ne!(card(a).name, card(b).name);
     assert_eq!((card(a).atk, card(b).atk), (1700, 300));
     let mut bad = c.decks[0].clone();
     bad.main[1] = bad.extra[0].clone();

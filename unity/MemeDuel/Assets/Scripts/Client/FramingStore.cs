@@ -244,7 +244,7 @@ namespace MemeDuel
     {
         [Serializable] sealed class CropIndex {public Crop[] frames=Array.Empty<Crop>();}
         readonly Dictionary<int,Crop> frames=new Dictionary<int,Crop>();
-        public const int Edge=600, OffsetX=30, OffsetY=340, FaceW=660, FaceH=1062;
+        public const int Edge=600, OffsetX=63, OffsetY=340, FaceW=726, FaceH=1062;
         readonly HashSet<int> unavailableCrops=new HashSet<int>();
         public bool NeedsRepair(int id)=>unavailableCrops.Contains(id);
         public bool Customized(int id)=>id>=0&&frames.ContainsKey(id)&&!NeedsRepair(id);

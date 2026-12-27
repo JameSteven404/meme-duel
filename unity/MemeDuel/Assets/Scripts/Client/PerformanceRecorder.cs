@@ -250,6 +250,7 @@ namespace MemeDuel
 
         static string Meaning(string name)
         {
+            if(name.StartsWith("summon_",StringComparison.Ordinal))return "Archive clip of that summon type, through landing.";
             switch(name){
                 case "home_warm":return "First two seconds after initial Home, including one-time counter setup on the first samples.";
                 case "home_idle":return "Home at rest, pointer parked and QA control strings disabled.";
@@ -268,11 +269,19 @@ namespace MemeDuel
                 case "archive_idle":return "Replay archive without interaction.";
                 case "replay_open":return "Initialize each replay from its recorded moves.";
                 case "replay_wait":return "Replay setup moves, inter-action waits and recovery.";
-                case "summon_ce1_sv_e1":return "Clip 2, Xyz with two overlays and the group project portrait, through landing.";
-                case "summon_mm_e4":return "Clip 9, heavy cat cut-in, board impact and neighboring motion.";
                 case "attack":return "Clip 12, attack and destruction in the shared zone.";
                 case "home_return":return "Close replay and repaint Home.";
                 case "home_after_replays":return "Final steady Home after the same player session.";
+                case "settle":return "Opening hand, settling before input.";
+                case "hover":return "Pointer over a fan of six cards in both directions.";
+                case "commands":return "Tap on Swole Doge, then hover both command icons.";
+                case "drag":return "Start dragging Swole Doge into the first slot.";
+                case "target":return "Move the preview from slot one to five.";
+                case "drop":return "Release and consider two stances.";
+                case "cancel":return "Use the visible cancel control.";
+                case "phase":return "Open and close the phase selector without a move.";
+                case "wait":return "Brief pause between repetitions.";
+                case "idle":return "Duel with coaching enabled, no input.";
                 default:throw new InvalidOperationException("Unknown performance phase "+name);
             }
         }

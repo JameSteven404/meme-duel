@@ -17,11 +17,11 @@ namespace MemeDuel
         public static bool Native=>Current==0;
 
 #pragma warning disable CS0649
-        [Serializable] sealed class DictionaryFile { public string code; public Pair[] lines; public Pattern[] formats; }
+        [Serializable] sealed class DictionaryFile { public string code; public Pair[] lines,words,names; public Pattern[] formats; }
         [Serializable] sealed class Pair { public string source,value; }
         // The Rust feed stays Vietnamese in every locale. Parse only complete,
         // known formats. Values such as deck names, card names and table hashes
-        // must pass through untouched, even if they include spaces or braces.
+        // must pass through whole, even if they include spaces or braces.
         [Serializable] sealed class Pattern
         {
             public string[] chunks,kinds;
@@ -71,6 +71,12 @@ namespace MemeDuel
                         case "label":
                             item=Translate(item,depth+1);
                             break;
+                        case "deck":
+                            item=DeckName(item);
+                            break;
+                        case "raw":
+                            item=Present(item);
+                            break;
                     }
                     if(args==null)args=new object[count];
                     args[i]=item;
@@ -86,14 +92,29 @@ namespace MemeDuel
         static readonly Dictionary<string,string> composed=new Dictionary<string,string>(StringComparer.Ordinal);
         static readonly Dictionary<char,List<Pair>> phrases=new Dictionary<char,List<Pair>>();
         static readonly HashSet<string> fixedNames=new HashSet<string>(StringComparer.Ordinal);
+        // The core reports a renamed card by the name it had before.
+        static readonly Dictionary<string,string> former=new Dictionary<string,string>(StringComparer.Ordinal);
+        // What each card is called in the language on screen, by its Vietnamese name. A language can lack one.
+        static readonly Dictionary<string,string> named=new Dictionary<string,string>(StringComparer.Ordinal);
         static readonly HashSet<string> translations=new HashSet<string>(StringComparer.Ordinal);
+        static readonly HashSet<string> stockDecks=new HashSet<string>(StringComparer.Ordinal);
+        static readonly HashSet<string> kept=new HashSet<string>(StringComparer.Ordinal);
+        // The phrases of card texts, and the cards that use them. See CardWords.
+        static readonly Dictionary<string,string> phrasebook=new Dictionary<string,string>(StringComparer.Ordinal);
+        static Entry[] printed=Array.Empty<Entry>();
         public static int LabelCount=>labels.Count;
 
         public static void Register(Library library)
         {
-            fixedNames.Clear();
-            foreach(var card in library.cards)fixedNames.Add(card.Name);
+            fixedNames.Clear();former.Clear();printed=library.cards;
+            foreach(var card in library.cards){
+                fixedNames.Add(card.Name);
+                if(card.former!=null)former[card.former]=card.Name;
+            }
             foreach(var code in Names)fixedNames.Add(code);
+            stockDecks.Clear();
+            foreach(string name in new[]{"Bạn","Máy tập","Bộ của tôi"})stockDecks.Add(name);
+            for(int i=0;i<library.PlayCount;i++)stockDecks.Add(library.PlayDeck(i).name);
         }
 
         public static bool Select(string code)
@@ -108,12 +129,16 @@ namespace MemeDuel
                 try{input=JsonUtility.FromJson<DictionaryFile>(file.text);}
                 catch(ArgumentException){return false;}
                 finally{Resources.UnloadAsset(file);}
-                if(input==null||input.code!=code||input.lines==null||input.lines.Length==0)return false;
+                if(input==null||input.code!=code||input.lines==null||input.lines.Length==0||input.words==null)return false;
             }
-            labels.Clear();composed.Clear();phrases.Clear();translations.Clear();
+            labels.Clear();composed.Clear();phrases.Clear();translations.Clear();phrasebook.Clear();named.Clear();
             formats=input?.formats??Array.Empty<Pattern>();
             Current=index;
             if(index==0)return true;
+            // Up to 1.7 s on one core, and the game stands still meanwhile.
+            SummonNames.Apply(index,"x","x");
+            System.Threading.Tasks.Parallel.ForEach(input.lines,p=>p.value=SummonNames.Apply(index,p.source,p.value));
+            foreach(var f in formats)f.value=SummonNames.Apply(index,string.Concat(f.chunks),f.value);
             // Whole messages take precedence. Also keep variants for all-caps
             // headings and labels that surround a number, card name or shortcut.
             foreach(var p in input.lines){
@@ -125,6 +150,21 @@ namespace MemeDuel
                 string a=p.source.Trim(),b=p.value.Trim();
                 if(a.Length>0&&a.Length<80)Add(a.ToUpperInvariant(),b.ToUpperInvariant());
             }
+            // The file goes by card code: the names are free to change in either language.
+            var byCode=new Dictionary<string,string>(StringComparer.Ordinal);
+            foreach(var p in input.names??Array.Empty<Pair>())byCode[p.source]=p.value;
+            foreach(var card in printed)if(byCode.TryGetValue(card.original.code,out string called)){named[card.Name]=called;translations.Add(called);}
+            // Typed straight into the code, so no language file has them.
+            foreach(string stat in new[]{"ATK","DEF","LP"})Add(stat,SummonNames.Apply(index,stat,stat));
+            // The number of a link monster is the size of its group.
+            string group=Exact("Link");
+            for(int n=1;n<=8;n++){
+                Add("Link "+n,group+" x"+n);
+                foreach(string gap in new[]{" ","   "})Add("LINK"+gap+n,group.ToUpperInvariant()+gap+"x"+n);
+            }
+            // The message that quotes a deck name, which can hold any word.
+            Array.Resize(ref formats,formats.Length+1);
+            formats[formats.Length-1]=new Pattern{chunks=new[]{"Đã chọn bộ ","."},kinds=new[]{"deck"},value=Exact("Đã chọn bộ")+" {0}."};
             foreach(var p in labels){
                 if(p.Key.Length<2||p.Key.Length>200||p.Key==p.Value||fixedNames.Contains(p.Key))continue;
                 char first=p.Key[0];
@@ -133,12 +173,38 @@ namespace MemeDuel
             }
             // Keep card and language names as single units in mixed labels.
             // Otherwise e.g. the last word in "Mèo Cau Có" becomes "Yes".
-            foreach(string name in fixedNames){
-                if(string.IsNullOrWhiteSpace(name)||name.Length<2)continue;
-                if(phrases.TryGetValue(name[0],out var list))list.Add(new Pair{source=name,value=name});
+            void Name(string name,string shown)
+            {
+                if(string.IsNullOrWhiteSpace(name)||name.Length<2)return;
+                if(!phrases.TryGetValue(name[0],out var list))phrases.Add(name[0],list=new List<Pair>());
+                list.Add(new Pair{source=name,value=shown});
             }
+            foreach(string name in fixedNames)Name(name,CardName(name));
+            foreach(var p in former)Name(p.Key,CardName(p.Value));
             foreach(var list in phrases.Values)list.Sort((x,y)=>y.source.Length.CompareTo(x.source.Length));
+            foreach(var p in input.words)phrasebook[p.source]=p.value;
+            var told=new string[printed.Length];
+            System.Threading.Tasks.Parallel.For(0,told.Length,i=>told[i]=CardWords.Write(printed[i].words,phrasebook,index,Known));
+            for(int i=0;i<told.Length;i++)Add(printed[i].text,told[i]);
             return true;
+        }
+        // A deck named by the player keeps the words the player typed. Only a deck that comes
+        // with the game has a translated name. Draw the result verbatim.
+        public static string DeckName(string name)=>!stockDecks.Contains(name)?name:Exact(name);
+        // A card's name on screen. Data, saved decks and the network keep the Vietnamese one. Draw the result verbatim.
+        public static string CardName(string name)=>name!=null&&named.TryGetValue(name,out string shown)?shown:name;
+        internal static bool Named(string name)=>named.ContainsKey(name);
+        // The same from the core, which writes the name a card had before.
+        internal static string Present(string name)=>CardName(former.TryGetValue(name,out string now)?now:name);
+        static string Known(string name)=>name!=null&&labels.TryGetValue(name,out string value)?value:name;
+        // The same for a whole message that quotes such a name.
+        public static string Keep(string message){kept.Add(message);return message;}
+        static string Rename(string text)
+        {
+            if(kept.Contains(text))return text;
+            if(composed.TryGetValue(text,out string shown))return shown;
+            if(composed.Count>=2048)composed.Clear();
+            return composed[text]=SummonNames.Apply(0,text,text);
         }
         static void Add(string source,string value)
         {
@@ -148,12 +214,23 @@ namespace MemeDuel
         }
         public static string Exact(string key)
         {
-            return !Native&&key!=null&&labels.TryGetValue(key,out string value)?value:key;
+            if(Native)return string.IsNullOrEmpty(key)?key:Rename(key);
+            return Known(key);
+        }
+        // A sentence of the rules core. Without a translation of every phrase it stays whole in Vietnamese.
+        public static string Sentence(string text,string words)
+        {
+            if(Native||string.IsNullOrEmpty(words)||translations.Contains(text)||labels.ContainsKey(text))return Exact(text);
+            string told=CardWords.Write(words,phrasebook,Current,Known);
+            if(told==null)translations.Add(text);else Add(text,told);
+            return told??text;
         }
         public static string Display(string source)=>Translate(source,0);
         static string Translate(string source,int depth)
         {
-            if(Native||string.IsNullOrEmpty(source)||fixedNames.Contains(source))return source;
+            if(string.IsNullOrEmpty(source))return source;
+            if(fixedNames.Contains(source))return CardName(source);
+            if(Native)return Rename(source);
             if(labels.TryGetValue(source,out string label))return label;
             if(translations.Contains(source))return source;
             if(composed.TryGetValue(source,out label))return label;
@@ -194,7 +271,7 @@ namespace MemeDuel
             int cursor=0;
             for(int i=0;i<text.Length;i++){
                 if(!phrases.TryGetValue(text[i],out var group))continue;
-                if(i>0&&char.IsLetter(text[i])&&char.IsLetter(text[i-1]))continue;
+                if(i>0&&(char.IsLetter(text[i])&&char.IsLetter(text[i-1])||char.IsDigit(text[i])&&char.IsDigit(text[i-1])))continue;
                 foreach(var p in group){
                     int end=i+p.source.Length;
                     if(end>text.Length||end<text.Length&&char.IsLetter(text[end-1])&&char.IsLetter(text[end]))continue;

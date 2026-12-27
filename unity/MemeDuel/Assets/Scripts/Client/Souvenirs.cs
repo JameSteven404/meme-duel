@@ -27,8 +27,8 @@ namespace MemeDuel
         }
         void Souvenirs()
         {
-            Sheet(R(131,75,1338,750),"KỶ VẬT MÙA 01");
-            Right(R(976,98,332,41),PrizeCount()+" / 8 đã nhận",18,Mint);
+            Sheet(R(136,72,1320,752),"KỶ VẬT MÙA 01");
+            Right(R(976,96,336,40),PrizeCount()+" / 8 đã nhận",18,Mint);
             const float x=184;
             Text(R(x,185,660,47),"Mỗi tập thắng tặng bạn một kỷ vật.",20,Pale,Face.Bold);
             for(int i=0;i<8;i++){
@@ -44,27 +44,27 @@ namespace MemeDuel
             }
             Text(R(x,704,725,65),"Kỷ vật hiện cạnh tên bạn khi vào trận. Bạn có thể đổi bất cứ lúc nào.",
                  18,Pale,Face.Plain,TextAnchor.MiddleLeft,true,15);
-            Box(R(964,202,1,572),Thin);
+            Box(R(968,200,1,576),Thin);
             var ep=season.episodes[tokenPick];
             bool got=Won(tokenPick),worn=profile.badge==tokenPick+1;
             var color=got?Mint:Mute;
-            Mid(R(994,201,420,40),"TẬP "+(tokenPick+1).ToString("00")+"    /    "+(got?"ĐÃ NHẬN":"CHƯA NHẬN"),16,color);
-            Picture(R(1113,262,184,184),Award(tokenPick),got?Color.white:C(0x92a2bf,.54f));
-            Mid(R(992,463,423,49),ep.prize,26,Ivory,Face.Smash,17);
+            Mid(R(992,200,424,40),"TẬP "+(tokenPick+1).ToString("00")+"    /    "+(got?"ĐÃ NHẬN":"CHƯA NHẬN"),16,color);
+            Picture(R(1112,264,184,184),Award(tokenPick),got?Color.white:C(0x92a2bf,.54f));
+            Mid(R(992,464,424,48),ep.prize,26,Ivory,Face.Smash,17);
             if(got&&(profile.answered&(1<<tokenPick))!=0){
                 bool second=(profile.choiceFlags&(1<<tokenPick))!=0;
-                Mid(R(985,526,435,36),second?ep.b:ep.a,17,Sun,Face.Bold,14);
+                Mid(R(984,528,440,32),second?ep.b:ep.a,17,Sun,Face.Bold,14);
                 var echo=DuelLanguage.Exact(ep.echo[second?1:0]).Split('|');
-                Text(R(997,566,419,83),echo[0]+"   “"+echo[1]+"”",17,Pale,Face.Plain,TextAnchor.UpperCenter,true,13);
+                Text(R(1000,568,416,80),echo[0]+"   “"+echo[1]+"”",17,Pale,Face.Plain,TextAnchor.UpperCenter,true,DuelLanguage.Native?13:11,true);
             }else{
-                Text(R(1007,541,399,85),got?ep.title:"Thắng tập “"+ep.title+"” để mở.",19,
+                Text(R(1008,544,400,80),got?ep.title:"Thắng tập “"+ep.title+"” để mở.",19,
                      Pale,Face.Bold,TextAnchor.MiddleCenter,true,15);
             }
-            if(Button(R(1008,657,397,54),got?(worn?"Tháo kỷ vật":"Đeo khi vào trận"):"Chưa mở",got?Sun:(Color?)null,got,18,true)){
+            if(Button(R(1008,648,400,64),got?(worn?"Tháo kỷ vật":"Đeo khi vào trận"):"Chưa mở",got?Sun:(Color?)null,got,18,true)){
                 profile.badge=worn?0:tokenPick+1;
                 SaveProfile();audioBus.Cue("flip");
             }
-            if(Button(R(1008,727,397,50),"Về danh sách tập"))ClosePopup();
+            if(Button(R(1008,728,400,48),"Về danh sách tập"))ClosePopup();
         }
     }
 }

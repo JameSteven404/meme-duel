@@ -1,10 +1,10 @@
 # Meme Duel · Tám linh thú, bốn bệ sân và bốn trang phục 3D
 
-**Bệ trong trận luôn theo sân của từng người.** Có 32 cách phối tám linh thú với bốn sân. Lựa chọn này chỉ thay đổi hình ảnh, chuyển động và âm thanh. Mọi cách phối đều giữ nguyên bộ bài, hiệu ứng lá và kết quả do lõi Rust tính.
+**Bệ là món riêng**, đổi ở **Trang trí sân → Bệ linh thú**. **Dùng trọn bộ** lấy linh thú kèm sân in và bệ của bộ đó. Có 32 cách phối tám linh thú với bốn sân in. Lựa chọn này chỉ thay đổi hình ảnh, chuyển động và âm thanh. Mọi cách phối đều giữ nguyên bộ bài, hiệu ứng lá và kết quả do lõi Rust tính.
 
 ## Chọn linh thú trong game
 
-Mở **Linh thú**. Mục **Ban đầu** trưng bày bốn linh thú gốc trên bệ của sân bạn đang dùng. Mục **Bộ sân** luôn trưng bày từng linh thú trên bệ đi kèm bộ đó. Bấm vào mẫu hoặc tên để thử, bấm vào bệ để xem phản ứng riêng.
+Mở **Linh thú**. Mục **Ban đầu** trưng bày bốn linh thú gốc trên bệ bạn đang chọn. Mục **Bộ sân** luôn trưng bày từng linh thú trên bệ đi kèm bộ đó. Bấm vào mẫu hoặc tên để thử, bấm vào bệ để xem phản ứng riêng.
 
 | Mã linh thú | Mẫu trong Bộ sân | Mã sân | Sân đi kèm | Bệ đi kèm |
 | --- | --- | --- | --- | --- |
@@ -14,9 +14,9 @@ Mở **Linh thú**. Mục **Ban đầu** trưng bày bốn linh thú gốc trên
 | 7 | [Luna](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Luna.cs) · thỏ phi hành gia | 3 | Trạm quỹ đạo | [Bệ quỹ đạo](../../arena/blender/stage/build_orbit_dock.py) |
 
 * **Dùng trọn bộ** lưu cả linh thú lẫn sân đi kèm. Chọn Luna theo cách này sẽ đặt cô thỏ lên bệ quỹ đạo.
-* **CHỌN MỰC** hoặc **CHỌN** kèm tên khác chỉ lưu linh thú. Nếu đang dùng Trạm quỹ đạo, vào trận bạn sẽ thấy Mực trên bệ quỹ đạo. Trong mục Bộ sân, Mực vẫn đứng trên bệ vỏ sò.
-* **NỬA SÂN BẠN** lưu ngay sân vừa chọn và giữ linh thú hiện tại. Để thử trước khi lưu, vào **Xem thử sân**. **Quay lại** bỏ thay đổi ở màn thử. **Dùng sân này** chỉ lưu nửa sân của bạn.
-* **Xem gần** cho phép kéo ngang để xoay và kéo dọc để đổi góc nhìn. **Góc trên sân** chuyển tới góc nhìn trong trận. **Góc mặc định** trả về chính diện. Với bốn bạn theo bộ, bấm **Theo bộ** hoặc **Sân của bạn** để so bệ mà vẫn giữ góc đang xem. **Thử bệ** cho nghe tiếng và xem chuyển động. Dùng hai mũi tên để chọn phản ứng rồi bấm tên phản ứng để phát. Tùy chọn giảm chuyển động tắt nút **Xoay 360°**.
+* **CHỌN MỰC** hoặc **CHỌN** kèm tên khác chỉ lưu linh thú. Nếu đang dùng trọn bộ của Luna, vào trận bạn sẽ thấy Mực trên bệ quỹ đạo. Trong mục Bộ sân, Mực vẫn đứng trên bệ vỏ sò.
+* **NỬA SÂN BẠN** lưu ngay sân vừa chọn và giữ linh thú hiện tại. Vào **Xem thử sân** để xem sân, bệ và mộ trên bàn thật. Bấm món nào là lưu món đó ngay, chỉ cho nửa sân của bạn. Hàng **Sân đối thủ** chỉ để xem thử.
+* **Xem gần** cho phép kéo ngang để xoay và kéo dọc để đổi góc nhìn. **Góc trên sân** chuyển tới góc nhìn trong trận. **Góc mặc định** trả về chính diện. Với bốn bạn theo bộ, bấm **Theo bộ** hoặc **Bệ của bạn** để so bệ mà vẫn giữ góc đang xem. **Thử bệ** cho nghe tiếng và xem chuyển động. Dùng hai mũi tên để chọn phản ứng rồi bấm tên phản ứng để phát. Tùy chọn giảm chuyển động tắt nút **Xoay 360°**.
 
 Xem mã xử lý ở [phòng linh thú](../../unity/MemeDuel/Assets/Scripts/Client/CompanionRoom.cs), [bệ trưng bày](../../unity/MemeDuel/Assets/Scripts/Studio/WardrobeStage.cs) và [màn thử sân](../../unity/MemeDuel/Assets/Scripts/Client/FieldPreview.cs).
 
@@ -35,7 +35,7 @@ Cảnh triệu hồi dùng hình ảnh 2D của chính lá bài. Với các lá 
 
 ## Gắn linh thú và bệ vào bàn
 
-[Đối tượng linh thú](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.cs) nhận một lưới cho từng khớp khi gọi `Setup`. [Bước đóng gói](../../unity/MemeDuel/Assets/Editor/BakeFamiliars.cs) dựng sẵn tám bộ lưới, lưu tạm trong `Resources/GeneratedFamiliars` và gỡ đúng tài nguyên đã tạo sau khi đóng gói xong. Hai bên có thể dùng chung lưới với tư thế và bệ độc lập. Khi chạy trong trình biên tập hoặc khi thiếu bộ lưới, Unity dựng từ mã C# và lưu vào bộ nhớ dùng chung của sân. Mã 0–7 giữ nguyên khi lưu hồ sơ và gửi qua LAN. [Bệ](../../unity/MemeDuel/Assets/Scripts/Studio/Podiums.cs) lấy mã sân 0–3 của chính nửa bàn đó. Mỗi bên có trạng thái đèn và chuyển động riêng ngay cả khi trùng sân.
+[Đối tượng linh thú](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.cs) nhận một lưới cho từng khớp khi gọi `Setup`. [Bước đóng gói](../../unity/MemeDuel/Assets/Editor/BakeFamiliars.cs) dựng sẵn tám bộ lưới, lưu tạm trong `Resources/GeneratedFamiliars` và gỡ đúng tài nguyên đã tạo sau khi đóng gói xong. Hai bên có thể dùng chung lưới với tư thế và bệ độc lập. Khi chạy trong trình biên tập hoặc khi thiếu bộ lưới, Unity dựng từ mã C# và lưu vào bộ nhớ dùng chung của sân. Mã 0–7 giữ nguyên khi lưu hồ sơ và gửi qua LAN. [Bệ](../../unity/MemeDuel/Assets/Scripts/Studio/Podiums.cs) của bạn lấy mã bệ 0–4 trong hồ sơ, bệ của đối thủ theo sân của họ. Mỗi bên có trạng thái đèn và chuyển động riêng ngay cả khi trùng sân.
 
 Đặt một đối tượng con rỗng `holder` ở tâm mặt bệ, trục Y hướng lên, mặt nhìn về −Z. Trong [DuelStage](../../unity/MemeDuel/Assets/Scripts/Studio/DuelStage.cs), điểm đặt linh thú cao 0,285 m so với gốc bệ. Gắn linh thú vào đối tượng này để giữ chuyển động của nó độc lập với vòng đèn.
 
@@ -109,12 +109,12 @@ Tên tệp FBX quyết định biến thể. Khi đưa bản mới vào Unity, t
 Các mẫu nhỏ trong trận do [mã Unity](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Rig.cs) dựng. Để xem chúng trong Blender, đóng phiên Unity đang mở cùng dự án rồi chạy [ExportCompanionAssets](../../unity/MemeDuel/Assets/Scripts/Studio/ScenerySamples.cs) để lấy [các tư thế](../../unity/MemeDuel/Assets/Scripts/Familiars/DuelFamiliar.Export.cs) và âm thanh. Dùng [export-glb.mjs](../../scripts/arena/familiars/export-glb.mjs) để chuyển nhân vật thành GLB, [pedestals.mjs](../../scripts/arena/familiars/pedestals.mjs) để chuyển bệ và [gallery.mjs](../../scripts/arena/familiars/gallery.mjs) để ghép phòng xem. Cần có Node.js trên đường dẫn thực thi.
 
 ```powershell
-$unity = (Resolve-Path '..\tooling\Unity-6000.3.30f1\Editor\Unity.exe').Path
+. .\scripts\tools\env.ps1
+. .\scripts\tools\unity.ps1
 $project = (Resolve-Path '.\unity\MemeDuel').Path
-$flags = @('-batchmode','-quit','-projectPath',('"{0}"' -f $project),
-           '-executeMethod','MemeDuel.DuelStage.ExportCompanionAssets')
-$run = Start-Process -FilePath $unity -ArgumentList $flags -WindowStyle Hidden -Wait -PassThru
-if ($run.ExitCode -ne 0) { throw "Unity exit $($run.ExitCode)" }
+$log = Join-Path $PWD 'arena\out\Logs\companions.log'
+$code = Invoke-DuelUnity $env:UNITY_EDITOR $project $log @('-executeMethod','MemeDuel.DuelStage.ExportCompanionAssets')
+if ($code -ne 0) { throw "Unity exit $code" }
 foreach ($step in 'export-glb','pedestals','check-docks','gallery') {
     $options = if ($step -eq 'check-docks') { @('--glb', 'arena/out/guide/companions') } else { @() }
     node ".\scripts\arena\familiars\$step.mjs" @options
@@ -154,9 +154,9 @@ Mở tệp và nhấn **Space**. Ba đoạn trong NLA giữ tốc độ 60 khung
 Từ thư mục gốc kho mã, chạy [check.ps1](../../scripts/arena/familiars/check.ps1) trong PowerShell 5.1 trở lên trên Windows có Direct3D 11. Chọn thư mục thử trống lần đầu. Các lần sau có thể dùng lại thư mục đó để tận dụng bộ nhớ đệm Unity.
 
 ```powershell
-$unity = (Resolve-Path '..\tooling\Unity-6000.3.30f1\Editor\Unity.exe').Path
+. .\scripts\tools\env.ps1
 $workspace = Join-Path $PWD '..\tooling\MemeDuel-FamiliarCheck'
-.\scripts\arena\familiars\check.ps1 -Unity $unity -Workspace $workspace
+.\scripts\arena\familiars\check.ps1 -Workspace $workspace
 ```
 
 Thêm `-FloorSweep` để [đo khoảng hở dưới linh thú](../../scripts/arena/familiars/probes/DuelFamiliar.GroundAudit.cs) ở bảy góc nhìn. Phép thử duyệt các đỉnh sau khi biến đổi, kể cả khi đỡ đòn. Nếu thấy linh thú lún, mở `Floor/worst.csv` để xác định bộ phận và thời điểm, rồi đối chiếu `Floor/frames.csv`. Trong bản 11 có 405.104 tư thế được đo. Đây là các mẫu rời rạc.

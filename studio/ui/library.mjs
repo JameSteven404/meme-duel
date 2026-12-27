@@ -3,7 +3,7 @@ import {by,button,block,node,normalize,catalog,types,icon} from './dom.mjs';
 const pageSize=24;
 const visible = new Map(catalog.cards.map(c=>{
     const terms = normalize([
-        c.code,c.name,c.family,c.theme,c.title,c.evidence.label,c.evidence.review.meme,c.evidence.ticket
+        c.code,c.name,c.theme,c.evidence.label,c.evidence.review.meme,c.evidence.ticket
     ].join(' '));
     // Keep old names separate so the family “Phong Ấn” on X2–X6 cannot complete X1's old name.
     const alias = catalog.printAliases[c.code];

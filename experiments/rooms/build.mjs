@@ -16,8 +16,7 @@ if (!["memory", "room_run", "room_size", "room_input"].every(x => exports.includ
 }
 if (WebAssembly.Module.imports(module).length) throw new Error("Unexpected host function");
 const hash = createHash("sha256").update(bytes).digest("hex");
-const manifest = JSON.parse(fs.readFileSync(path.join(root, "arena/data/presets.json"), "utf8"));
-const ids = manifest.decks.map(d => d.id);
+const ids = JSON.parse(fs.readFileSync(path.join(root, "arena/data/decks.json"), "utf8")).map(d => d.id);
 if (new Set(ids).size !== ids.length) throw new Error("Duplicate deck ID");
 const out = path.join(home, "build");
 fs.mkdirSync(out, { recursive: true });

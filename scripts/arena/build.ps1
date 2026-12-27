@@ -9,17 +9,16 @@ param(
     [switch] $OnlineBeta,
     [string] $VCRuntime,
     [string] $Tunnel,
-    [switch] $RoomLab,
     [switch] $Timings,
     [string] $LogName = 'unity-build'
 )
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot '..\tools\unity.ps1')
 if ($OnlineBeta -and (!$ReleaseZip -or !$VCRuntime -or !$Tunnel)) {
     throw 'For an online beta pass -ReleaseZip, -VCRuntime and -Tunnel.'
 }
-if ($Timings -and ($RoomLab -or $ReleaseZip)) { throw 'Use -Timings for a separate profiling player only.' }
+if ($Timings -and $ReleaseZip) { throw 'Use -Timings for a separate profiling player only.' }
 if ($ReleaseZip -and $StageOnly) {throw 'A ZIP needs a full Windows player.'}
-if ($RoomLab -and $ReleaseZip) {throw 'The loopback test player cannot be released.'}
 if ($LogName -notmatch '^[A-Za-z0-9_-]{1,60}$') {throw 'Invalid log name'}
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $project=Join-Path $root 'unity\MemeDuel'
@@ -78,9 +77,8 @@ try {
     if (!$SkipRust) {
         cargo build --workspace --locked --release
         Assert-DuelSuccess 'Rust'
-        # A retired print may still appear in the lead-in to someone else's example.
-        cargo run --release --locked -p meme-duel-core --example album_lines -- --check
-        Assert-DuelSuccess 'Album (regenerate with cargo run --release --locked -p meme-duel-core --example album_lines)'
+        cargo run --release --locked -p meme-duel-core --example samples -- --check
+        Assert-DuelSuccess 'Sample duels (regenerate with cargo run --release --locked -p meme-duel-core --example samples)'
     }
     $lab=Join-Path $target 'release\meme-lab.exe'
     Copy-DuelFile (Join-Path $target 'release\meme_duel_core.dll') (Join-Path $plugin 'meme_duel_core.dll')
@@ -101,17 +99,15 @@ try {
         node scripts/arena/story.mjs
         Assert-DuelSuccess 'Season'
     }
+    node scripts/arena/audio.mjs
+    Assert-DuelSuccess 'Approved sounds'
     node scripts/arena/foil/pack.mjs --unity
     Assert-DuelSuccess 'Foil masks'
     node scripts/arena/languages.mjs --unity
     Assert-DuelSuccess 'Game languages'
-    Copy-DuelFile (Join-Path $root 'arena\data\practice-archive.json') (Join-Path $art 'practice-archive.json')
     Copy-DuelFile (Join-Path $root 'arena\data\practice.json') (Join-Path $art 'practice.json')
     Copy-DuelFile (Join-Path $root 'arena\data\album-lines.json') (Join-Path $art 'album-lines.json')
     Copy-DuelFile (Join-Path $root 'arena\data\search.txt') (Join-Path $art 'search.txt')
-    Copy-DuelFile (Join-Path $root 'arena\data\academy.json') (Join-Path $art 'academy.json')
-    Copy-DuelFile (Join-Path $root 'arena\data\chain-study.json') (Join-Path $art 'chain-study.json')
-    Copy-DuelFile (Join-Path $root 'arena\data\tutorials.json') (Join-Path $art 'tutorials.json')
     Copy-DuelFile (Join-Path $root 'arena\data\showcase.json') (Join-Path $art 'showcase.json')
     foreach ($item in (Get-ChildItem -File -Path 'arena\assets\*.png','arena\assets\fonts\*.ttf')) {
         Copy-DuelFile $item.FullName (Join-Path $art $item.Name)
@@ -149,8 +145,8 @@ try {
     $logs=Join-Path $out 'Logs'
     [void][IO.Directory]::CreateDirectory($logs)
     $log=Join-Path $logs "$LogName.log"
-    $method=if ($RoomLab) {'MemeDuel.ArenaBuild.BuildRoomLab'} elseif ($Timings) {'MemeDuel.ArenaBuild.BuildTimings'} else {'MemeDuel.ArenaBuild.BuildWindows'}
-    $flags=@('-batchmode','-quit','-nographics','-projectPath',('"{0}"' -f $project),'-logFile',('"{0}"' -f $log),'-executeMethod',$method)
+    $method=if ($Timings) {'MemeDuel.ArenaBuild.BuildTimings'} else {'MemeDuel.ArenaBuild.BuildWindows'}
+    $flags=@('-nographics','-executeMethod',$method)
     $playerArgs=@('--player')
     if ($ReleaseZip) {
         $package='Release-'+[Guid]::NewGuid().ToString('N')
@@ -165,20 +161,20 @@ try {
         $flags+=@('-duelPackage',$package)
         $playerArgs+="--package=$package"
     }
-    $proc=Start-Process -FilePath $Unity -ArgumentList $flags -PassThru -WindowStyle Hidden
-    $proc.WaitForExit()
-    if ($proc.ExitCode -ne 0 -or (Select-String -LiteralPath $log -Pattern 'Shader error in |error CS[0-9]{4}:' -Quiet)) {
+    $code=Invoke-DuelUnity $Unity $project $log $flags
+    if ($code -ne 0 -or (Select-String -LiteralPath $log -Pattern 'Shader error in |error CS[0-9]{4}:' -Quiet)) {
         Select-String -LiteralPath $log -Pattern 'error CS|error [A-Z]|BuildFailed|compilation errors|Shader error|Exception:|No valid Unity|Build completed|failed building' | Select-Object -Last 20
-        throw "Unity exited with $($proc.ExitCode). See $log"
+        throw "Unity exited with $code. See $log"
     }
-    $win=if ($ReleaseZip) {Join-Path $build 'Windows'} elseif ($RoomLab) {Join-Path $out 'RoomLab'} elseif ($Timings) {Join-Path $out 'Timings'} else {Join-Path $out 'Windows'}
+    $win=if ($ReleaseZip) {Join-Path $build 'Windows'} elseif ($Timings) {Join-Path $out 'Timings'} else {Join-Path $out 'Windows'}
     if (!(Test-Path -LiteralPath (Join-Path $win 'MemeDuel.exe'))) {throw 'No Windows player.'}
-    if ($Timings -or $RoomLab) {Write-Output (Join-Path $win 'MemeDuel.exe');return}
+    if ($Timings) {Write-Output (Join-Path $win 'MemeDuel.exe');return}
     $legal=Join-Path $win 'Licenses'
     [void][IO.Directory]::CreateDirectory($legal)
     foreach ($ofl in Get-ChildItem -File 'arena\assets\fonts\*OFL.txt'){
         Copy-DuelFile $ofl.FullName (Join-Path $legal $ofl.Name)
     }
+    Copy-DuelFile 'arena\assets\AM-THANH.txt' (Join-Path $legal 'AM-THANH.txt')
     if (Test-Path -LiteralPath 'LICENSE') {Copy-DuelFile 'LICENSE' (Join-Path $legal 'LICENSE.txt')}
     if (Test-Path -LiteralPath 'docs\rust\CHOI-NGAY.md') {Copy-DuelFile 'docs\rust\CHOI-NGAY.md' (Join-Path $win 'CHOI-NGAY.md')}
     if (!$SkipPrint -or $ReleaseZip) {
@@ -195,14 +191,20 @@ try {
     if ($ReleaseZip) {
         Assert-DuelPublicAssets (Join-Path $win 'MemeDuel_Data')
         $modeArgs=@()
-        if ($OnlineBeta) {
-            $modeArgs+=@('--online-beta')
-            foreach ($pair in @(
-                @{source=$VCRuntime;name='vcruntime140.dll'},
-                @{source=$Tunnel;name='iroh-tunnel.exe'},
-                @{source='docs\rust\PLAYTEST.html';name='PLAYTEST.html'},
-                @{source='docs\rust\INTERNET-BETA.md';name='INTERNET-BETA.md'}
-            )) {
+        if ($OnlineBeta) { $modeArgs+=@('--online-beta') }
+        elseif ($VCRuntime) { $modeArgs+=@('--vc-runtime') }
+        # The Rust plugins need the x64 runtime on clean Windows installations.
+        # A local/LAN package can include it without adding the internet helper.
+        if ($VCRuntime) {
+            $extras=@(@{source=$VCRuntime;name='vcruntime140.dll'})
+            if ($OnlineBeta) {
+                $extras+=@(
+                    @{source=$Tunnel;name='iroh-tunnel.exe'},
+                    @{source='docs\rust\PLAYTEST.html';name='PLAYTEST.html'},
+                    @{source='docs\rust\INTERNET-BETA.md';name='INTERNET-BETA.md'}
+                )
+            }
+            foreach ($pair in $extras) {
                 $file=Get-Item -LiteralPath $pair.source
                 if ($file.Name -ne $pair.name -or !$file.Length) {throw "Missing $($pair.name)"}
                 $dest=Join-Path $win $pair.name
@@ -212,7 +214,7 @@ try {
         }
         node scripts/arena/check-release.mjs player $package @modeArgs
         Assert-DuelSuccess 'Release output'
-        & (Join-Path $PSScriptRoot 'pack-player.ps1') -Package $package -OnlineBeta:$OnlineBeta
+        & (Join-Path $PSScriptRoot 'pack-player.ps1') -Package $package -OnlineBeta:$OnlineBeta -IncludeVCRuntime:([bool]$VCRuntime)
     }
     Write-Output (Join-Path $win 'MemeDuel.exe')
 } finally {

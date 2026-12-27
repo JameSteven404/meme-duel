@@ -8,8 +8,10 @@ namespace MemeDuel
         // Skin IDs are stable save/network values. Wardrobe pack IDs follow
         // the four originals. Mounts belong to seats, never to a pet model.
         static readonly string[] dockMeshes={"ArcadeDock","SilkDock","CoralDock","OrbitDock"};
-        static readonly string[] dockNames={"Bệ máy thùng","Trống hội","Bệ vỏ sò","Bệ quỹ đạo"};
+        static readonly string[] dockNames={"Phím F","Bệ máy thùng","Trống hội","Bệ vỏ sò","Bệ quỹ đạo"};
         public static int PackPet(int style)=>DuelFamiliar.Originals+style;
+        // The stand that belongs to a printed field. The first stand is the meme table's.
+        public static int DockOf(int field)=>field+1;
         public static string StandName(int style)=>dockNames[style];
         public int PodiumStyle(int seat)=>platforms[seat].Style;
         public float PodiumLight(int seat)=>platforms[seat].Light;
@@ -40,14 +42,15 @@ namespace MemeDuel
                 public readonly Vector3 home;
                 public Shell(int style,Transform mount,Color accent)
                 {
-                    root=StudioModel.Ornament(dockMeshes[style],mount,accent);
+                    // shortcut: the giant key exists only in the picture of the meme table, a printed field shows the arcade dock for it.
+                    root=StudioModel.Ornament(dockMeshes[Mathf.Max(0,style-1)],mount,accent);
                     meter=root.Find("Meter");pulse=root.Find("Pulse");
                     home=pulse.localPosition;
                     parts=root.GetComponentsInChildren<Renderer>(true);
                 }
             }
             readonly Transform parent;
-            readonly Shell[] variants=new Shell[FieldCount];
+            readonly Shell[] variants=new Shell[StoneArt.Count];
             readonly MaterialPropertyBlock light=new MaterialPropertyBlock();
             static readonly int tint=Shader.PropertyToID("_Color"),effect=Shader.PropertyToID("_Response");
             Shell current;
@@ -57,14 +60,28 @@ namespace MemeDuel
             public float Light { get;private set; }
             public float Angle { get;private set; }
             public int Style { get;private set; }=-1;
-            public Pedestal(Transform mount){parent=mount;}
+            readonly bool drawn;
+            // On the stone table the stand is part of the picture. Only its answer to a tap is left here.
+            readonly Renderer glow,foot;
+            public Pedestal(Transform mount,bool inPicture=false)
+            {
+                parent=mount;drawn=!inPicture;
+                if(drawn)return;
+                glow=StudioModel.Bind(StudioModel.Node("Stand glow",mount,Vector3.up*.29f),
+                    StudioModel.Shape("Stone.stand",()=>Band(1.12f,1.12f,1.12f,-.03f,.30f,1)),StudioModel.Paint("Atmosphere","0",Color.white));
+                // The companion is not in the picture, so its shadow on the stand is drawn here.
+                foot=StudioModel.Bind(StudioModel.Node("Stand shadow",mount,new Vector3(.07f,.32f,-.07f)),
+                    StudioModel.Shape("Stone.foot",SoftFoot),StudioModel.Paint("Atmosphere","0",Color.white));
+                StudioModel.Tint(foot,SoftShade);
+            }
+            public bool Shaded=>foot&&foot.enabled;
             public void Dress(int style,Color color,int sign=1)
             {
                 if(Style==style&&accent==color&&direction==sign)return;
                 if(current!=null)current.root.gameObject.SetActive(false);
                 current=variants[style]??=new Shell(style,parent,color);
                 Style=style;direction=sign;accent=color;
-                current.root.gameObject.SetActive(true);
+                current.root.gameObject.SetActive(drawn);
                 time=Angle=Light=focus=lastFocus=0;
                 current.pulse.localPosition=current.home;
                 current.meter.localRotation=Quaternion.identity;
@@ -72,7 +89,7 @@ namespace MemeDuel
             }
             public void Cast(CommandBuffer buffer,Material depth)
             {
-                if(current==null||!parent.gameObject.activeInHierarchy)return;
+                if(current==null||!drawn||!parent.gameObject.activeInHierarchy)return;
                 foreach(var part in current.parts)buffer.DrawRenderer(part,depth,0,0);
             }
             // The mounts are circular. Intersect the upper face, then
@@ -103,6 +120,9 @@ namespace MemeDuel
                 light.SetVector(effect,new Vector4(focus,Light,-1,0));
                 foreach(var part in current.parts)part.SetPropertyBlock(light);
                 lastFocus=focus;
+                if(!glow)return;
+                glow.enabled=focus>0||Light>0;
+                StudioModel.Tint(glow,Swatch.Alpha(Color.Lerp(accent,Color.white,.35f),Mathf.Clamp01(.35f*focus+.8f*Light)));
             }
             public void Tick(float delta,bool still)
             {

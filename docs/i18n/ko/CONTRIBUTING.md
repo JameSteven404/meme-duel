@@ -14,7 +14,7 @@
 
 ### 밈의 원본부터 확인하기
 
-예전 카드명과 해외에서 널리 쓰이는 밈 이름을 모두 검색해 보세요. **Kẻ Nhảy Múa**로 검색하면 X1–X6이 표시되고, **Ricardo Milos**로 검색하면 US18도 나옵니다. 이름을 바꿔도 카드 ID와 이미지를 유지하고 기존 대전을 계속 재생할 수 있게 해 주세요. 옛 이름을 [검색용 별칭 목록](../../../arena/data/print-aliases.json)에 추가하세요. 베트남어 발음 구별 기호를 붙이거나 뺀 이름, 개별 카드 코드로 모두 검색되는지 확인합니다.
+예전 카드명과 해외에서 널리 쓰이는 밈 이름을 모두 검색해 보세요. **Kẻ Nhảy Múa**로 검색하면 X1–X5가 표시되고, **Ricardo Milos**로 검색하면 US18도 나옵니다. 이름을 바꿔도 카드 ID와 이미지를 유지하고 기존 대전을 계속 재생할 수 있게 해 주세요. 옛 이름을 [검색용 별칭 목록](../../../arena/data/print-aliases.json)에 추가하세요. 베트남어 발음 구별 기호를 붙이거나 뺀 이름, 개별 카드 코드로 모두 검색되는지 확인합니다.
 
 원본을 확인할 수 있는 출처와 커뮤니티에서 다시 사용한 예시를 첨부해 주세요. 영상이라면 해당 장면의 시점을 적고, 밈을 알아보는 데 꼭 필요한 부분을 설명하세요. 알맞은 파일이 없다면 이미지 칸은 비워 두세요. [번호별 이미지 접수 도구](../../../docs/rust/NHAN-ANH.md)로 여러 원본을 한꺼번에 모을 수 있습니다. ZIP 내보내기와 Studio 편집은 모두 내 PC에서 이루어집니다.
 
@@ -43,9 +43,9 @@
 
 | 분야 | 먼저 볼 곳과 확인 사항 |
 |---|---|
-| 효과, 종류, 비용 | [카드별 설정](../../../arena/data/rules.tsv), [스킬](../../../arena/core/src/skills.rs), [효과 처리](../../../arena/core/src/resolve.rs)를 확인하세요. 허용되는 행동, 거부되는 행동, 상대 행동에 대한 대응을 모두 테스트합니다. |
+| 효과, 종류, 비용 | [카드별 설정](../../../arena/data/rules.tsv), [스킬](../../../arena/data/effects.jsonl), [효과 처리](../../../arena/core/src/duel/ops.rs)를 확인하세요. 허용되는 행동, 거부되는 행동, 상대 행동에 대한 대응을 모두 테스트합니다. |
 | 기본 덱과 AI | [덱](../../../arena/data/presets.json), [전략](../../../arena/data/strategy.tsv), [AI 설계](../../../docs/rust/BOT.md)를 확인하세요. 상대 덱과 난수 시드, 선후공 순서를 동일하게 맞춰 비교합니다. |
-| 대전, 저장, 네트워크 | [플레이어별 공개 범위](../../../arena/core/src/view.rs), [대전방 구조](../../../arena/room/README.md)를 확인하세요. 같은 시드와 입력으로 같은 결과를 재현할 수 있게 합니다. AI와 원격 플레이어 모두 자기 패의 내용만 볼 수 있어야 합니다. |
+| 대전, 저장, 네트워크 | [플레이어별 공개 범위](../../../arena/core/src/duel/view.rs), [대전방 구조](../../../arena/room/README.md)를 확인하세요. 같은 시드와 입력으로 같은 결과를 재현할 수 있게 합니다. AI와 원격 플레이어 모두 자기 패의 내용만 볼 수 있어야 합니다. |
 | 화면과 연출 | [클라이언트](../../../unity/MemeDuel/Assets/Scripts/Client/), [2D 일러스트](../../../unity/MemeDuel/Assets/Scripts/Illustrations/)를 확인하세요. 작은 창, 동작 줄이기, 음소거 상태에서 테스트합니다. 스크린샷에서는 개인 정보를 지워 주세요. |
 | 웹 | [소스 코드](../../../src/)와 [테스트](../../../tests/)를 참고하세요. TypeScript의 strict 모드를 사용합니다. `src/engine/`의 규칙은 DOM, 네트워크, `Math.random`에 의존하지 않도록 합니다. |
 
@@ -55,7 +55,7 @@
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 공유 데이터와 웹 검사는 Node.js 24 이상을 사용합니다. 이미지를 검사하려면 PATH에 `ffmpeg`, `ffprobe` 두 도구도 등록해야 합니다.

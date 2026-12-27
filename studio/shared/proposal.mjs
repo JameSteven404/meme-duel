@@ -2,12 +2,11 @@
 // Never accept executable text as an effect, images, approval or asserted results.
 import {hasPrivateCredit} from '../../scripts/arena/inbox/credit.mjs';
 
-export const fields = ['name', 'kind', 'style', 'level', 'atk', 'def', 'tuner', 'scale', 'skill', 'route', 'theme'];
-export const numeric = ['level', 'atk', 'def', 'scale'];
+export const fields = ['name', 'theme', 'level', 'atk', 'def', 'tuner', 'effect'];
+export const numeric = ['level', 'atk', 'def'];
 export const limits = {meme: 140, example: 512, credit: 260, context: 1200, reason: 1600, effect: 2000};
 export const maxProposalBytes = 65536;
 export const defaults = () => Object.fromEntries(Object.keys(limits).map(key => [key, '']));
-export const fromCard = card => Object.fromEntries(fields.map(k => [k, card[k]]));
 export const changedKeys = (base, draft) => fields.filter(k => draft[k] !== base[k]);
 // A draft may contain unfinished numeric fields. Keep their input text until
 // the user fixes it. Review and simulation still require typed integers.
@@ -77,7 +76,7 @@ export function trialNotes(packet,view) {
     const prose=packet.source.effect.trim();
     if (prose) notes.push('Đề nghị cơ chế mới chỉ được lưu bằng chữ. Máy chưa mô phỏng phần này.');
     if (packet.trial && packet.draft && view?.ok) {
-        const edits=changedKeys(view.base,packet.draft);
+        const edits=changedKeys(view.original,packet.draft);
         if (edits.length===1 && edits[0]==='name')
             notes.push('Đổi tên chỉ thay chữ trên lá và trong nhật ký. Hai bản dùng cùng luật nên loạt đấu chỉ để đối chứng.');
         else if (!edits.length && prose)
@@ -117,7 +116,7 @@ function publicPage(s) {
 
 export function validateShape(packet) {
     shape(packet, ['format', 'version', 'rules', 'engine', 'code', 'purpose', 'intent', 'draft', 'source', 'art', 'trial'], 'tệp');
-    need(packet.format === 'meme-duel-studio' && packet.version === 1 && packet.rules === 2,
+    need(packet.format === 'meme-duel-studio' && packet.version === 2 && packet.rules === 3,
         'Studio chưa hỗ trợ định dạng hoặc phiên bản luật này.');
     need(typeof packet.code === 'string' && /^[A-Z0-9-]{1,24}$/.test(packet.code) &&
          typeof packet.engine === 'string' && /^[0-9a-f]{64}$/.test(packet.engine), 'Thiếu mã mẫu hoặc phiên bản bộ thử.');
@@ -147,7 +146,7 @@ export function validateShape(packet) {
         shape(trial, ['home','away','bot','pairs','seed'], 'trận thử');
         text(trial.seed,16,'mã xáo');
         need([trial.home,trial.away].every(v=>typeof v==='string' && /^[a-z0-9-]{1,48}$/.test(v)) &&
-            Number.isInteger(trial.bot) && trial.bot>=0 && trial.bot<=3 &&
+            Number.isInteger(trial.bot) && trial.bot>=0 && trial.bot<=1 &&
             ((Number.isInteger(trial.pairs) && trial.pairs>=1 && trial.pairs<=16) ||
                 (saving && unfinished(trial.pairs))) &&
             (saving ? !/[\r\n\t]/.test(trial.seed) : /^[\da-f]{16}$/i.test(trial.seed)),
@@ -190,9 +189,7 @@ export function reviewIssues(packet, view) {
     if (fresh && (view?.locked || !packet.draft || titleKey(packet.draft.name)===titleKey(view?.base?.name)))
         errors.push('Cần tên meme khác tên mẫu cho lá mới.');
     if (packet.trial && view?.ok && !view.locked) {
-        const home=view.decks.find(d=>d.id===packet.trial.home);
-        if (!home) errors.push('Bộ thử không chứa mã mẫu. Chọn lại bộ ở Đấu thử.');
-        else if (home.blocked) errors.push(home.blocked+' Hãy đổi bộ ở Đấu thử.');
+        if (!view.decks.some(d=>d.id===packet.trial.home)) errors.push('Bộ thử không chứa mã mẫu. Chọn lại bộ ở Đấu thử.');
     }
     if (!s.reason.trim()) errors.push('Mô tả lý do và tình huống bạn muốn thay đổi.');
     if (fresh || packet.art || (packet.draft && packet.draft.name !== view?.base?.name)) {
@@ -203,7 +200,7 @@ export function reviewIssues(packet, view) {
     // An old draft can still be opened and corrected before sharing.
     if (hasPrivateCredit(s.credit)) errors.push('Gỡ đường dẫn trên máy hoặc thông tin riêng khỏi ghi công ảnh.');
     if (!packet.art && !fresh && !s.effect.trim() && (!packet.draft ||
-        !view?.base || !changedKeys(view.base,packet.draft).length) && !s.context.trim() && !s.example.trim())
+        !view?.original || !changedKeys(view.original,packet.draft).length) && !s.context.trim() && !s.example.trim())
         errors.push('Chưa có thay đổi. Hãy điều chỉnh lá hoặc ghi cụ thể đề xuất ở phần nguồn và hiệu ứng.');
     return errors;
 }

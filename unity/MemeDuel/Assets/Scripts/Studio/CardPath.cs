@@ -1,0 +1,184 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using static MemeDuel.G;
+using static MemeDuel.Swatch;
+
+namespace MemeDuel
+{
+    // A card that changes place stays one object. It leaves from the rectangle where it was
+    // last drawn, arrives on the one where it will be drawn next, and has one size in between.
+    internal sealed partial class DuelStage
+    {
+        internal readonly struct Pose
+        {
+            public readonly Vector2 at,size;
+            public readonly float angle;
+            public readonly bool back;
+            public Pose(Vector2 at,Vector2 size,float angle,bool back){this.at=at;this.size=size;this.angle=angle;this.back=back;}
+            public static Pose Mix(in Pose a,in Pose b,float f)=>new Pose(Vector2.Lerp(a.at,b.at,f),
+                Vector2.Lerp(a.size,b.size,f),Mathf.LerpAngle(a.angle,b.angle,f),f<.5f?a.back:b.back);
+        }
+        // The hand as it was last drawn, a raised card included. Whoever draws the hand sets it.
+        internal Func<Board,int,int,Pose?> HandPrint;
+        // One start for the destination, then one for each partner. Null when nobody saw it leave.
+        readonly List<Pose?> starts=new List<Pose?>(7);
+        readonly HashSet<int> left=new HashSet<int>();
+        Station letGo,activated;
+        bool settling;
+        Pose? activeFrom,activeTo;
+        readonly List<Pose?> linkFrom=new List<Pose?>(6);
+        // Replies that left a slot for the graveyard. They travel once the chain has closed.
+        readonly List<(int id,int side,int slot,Pose from,Pose to)> spent=new List<(int,int,int,Pose,Pose)>(6);
+        // The player dropped a card here. It only has to settle.
+        internal void LetGo(Station s)=>letGo=s;
+
+        Pose InHand(Board b,int seat,int index)
+        {
+            var hand=b.sides[seat].hand;
+            var drawn=HandPrint?.Invoke(b,seat,index);
+            if(drawn.HasValue)return drawn.Value;
+            var r=HandLayout.Bounds(seat,hand.Length,index,reviewHand);
+            return new Pose(r.center,r.size,HandLayout.Angle(seat,hand.Length,index),hand[index]<0);
+        }
+        Pose OnTable(Station s,bool guard,bool back)
+        {
+            if(s.zone==Zone.Grave&&Swallows(s.side))return OverMouth(s.side);
+            var r=PrintBounds(s,guard);
+            return new Pose(r.center,guard?new Vector2(r.height,r.width):r.size,s.side*180+(guard?90:0)+Lean(s),back);
+        }
+        static bool Fewer(int[] old,int[] now,int id)
+        {
+            int n=0;
+            foreach(int k in old)if(k==id)n++;
+            foreach(int k in now)if(k==id)n--;
+            return n>0;
+        }
+        // Where the card lay in the previous snapshot. The rival's hand only tells its size.
+        Pose? Origin(int seat,int id,float towards)
+        {
+            if(previousView==null)return null;
+            var old=previousView.sides[seat];var now=goalView.sides[seat];
+            if(id>=0&&old.hand.Length>0&&old.hand[0]>=0&&Fewer(old.hand,now.hand,id)){
+                for(int i=old.hand.Length-1;i>=0;i--)if(old.hand[i]==id&&left.Add(i))return InHand(previousView,seat,i);
+            }
+            if(id>=0)for(int n=0;n<old.supports.Length;n++){
+                var a=old.supports[n];var b=now.supports[n];
+                if(a.id!=-2&&(a.id==id||a.hidden&&(b.id==id||a.id<0&&b.id==-2))&&(b.id==-2||a.hidden&&!b.hidden))
+                    return OnTable(Find(Zone.Back,seat,n),false,a.hidden);
+            }
+            if(id>=0&&Fewer(old.grave,now.grave,id))return OnTable(Find(Zone.Grave,seat),false,false);
+            if(id>=0&&db.cards[id].extra&&old.extra.Length>now.extra.Length)
+                return OnTable(Find(Zone.Extra,seat),false,true);
+            if(old.hand.Length>0&&old.hand[0]<0&&old.hand.Length>now.hand.Length-gaining[seat]&&left.Count<old.hand.Length){
+                // Any back may leave. The nearest one crosses the fewest cards.
+                int pick=-1;float best=float.PositiveInfinity;
+                for(int i=0;i<old.hand.Length;i++){
+                    float d=Mathf.Abs(HandLayout.Center(seat,old.hand.Length,i,reviewHand).x-towards);
+                    if(d<best&&!left.Contains(i)){best=d;pick=i;}
+                }
+                left.Add(pick);
+                return InHand(previousView,seat,pick);
+            }
+            if(old.deck>now.deck+gaining[seat])return OnTable(Find(Zone.Deck,seat),false,true);
+            return null;
+        }
+        void ClearPaths()
+        {
+            starts.Clear();left.Clear();linkFrom.Clear();spent.Clear();
+            if(activated!=null)activated.face.enabled=activated.shadow.enabled=activated.occupied;
+            activated=null;activeFrom=activeTo=null;settling=false;
+        }
+        void PlanPaths()
+        {
+            var dropped=letGo;letGo=null;
+            if(reduced||previousView==null)return;
+            for(int i=0;i<replies.Count;i++){
+                // Links already shown by an earlier revision stay where they are.
+                bool fresh=false;
+                foreach(var beat in chainBeats)fresh|=beat.phase==LinkPhase.Attach&&beat.index==i;
+                linkFrom.Add(fresh?Origin(replies[i].side,replies[i].id,800):null);
+            }
+            if(wasReply&&!dramatic)foreach(var link in replies)Spend(link.side,link.id);
+            if(simpleFly){
+                settling=dropped==destination&&Shot.side==0;
+                starts.Add(settling?(Pose?)null:Origin(Shot.side,destination.id,Bounds(destination).center.x));
+                foreach(var s in secondary)starts.Add(Origin(s.side,s.id,Bounds(s).center.x));
+                return;
+            }
+            if(replyLength>0||Shot.id<0||Shot.kind!="spell"&&Shot.kind!="trap"&&Shot.kind!="cancel")return;
+            int seat=Shot.side;
+            activeFrom=Shot.kind=="trap"&&Shot.slot>=0?OnTable(Find(Zone.Back,seat,Shot.slot),false,
+                previousView.sides[seat].supports[Shot.slot].hidden):Origin(seat,Shot.id,800);
+            var now=goalView.sides[seat];
+            for(int n=0;n<now.supports.Length&&activated==null;n++)
+                if(now.supports[n].id==Shot.id&&!now.supports[n].hidden)activated=Find(Zone.Back,seat,n);
+            if(activated==null&&now.ground==Shot.id)activated=Find(Zone.Ground,seat);
+            if(activated!=null){
+                activeTo=OnTable(activated,false,false);
+                activated.face.enabled=activated.shadow.enabled=false;
+            }else if(Fewer(now.grave,previousView.sides[seat].grave,Shot.id)){
+                activeTo=OnTable(Find(Zone.Grave,seat),false,false);
+                if((heldPiles&(1<<seat))==0){
+                    heldPiles|=1<<seat;
+                    ShowZone(Find(Zone.Grave,seat),previousView.sides[seat]);
+                }
+            }
+        }
+        void Spend(int side,int id)
+        {
+            var old=previousView.sides[side];var now=goalView.sides[side];
+            if(!Fewer(now.grave,old.grave,id))return;
+            for(int n=0;n<old.supports.Length;n++){
+                var s=old.supports[n];
+                if(s.id==-2||now.supports[n].id!=-2||s.id!=id&&!(s.hidden&&s.id<0)||spent.Exists(c=>c.side==side&&c.slot==n))continue;
+                spent.Add((id,side,n,OnTable(Find(Zone.Back,side,n),false,s.hidden),OnTable(Find(Zone.Grave,side),false,false)));
+                return;
+            }
+        }
+        // The pile opens at .89 of the scene. The print fades over it.
+        void DrawSpent()
+        {
+            float alpha=1-Mathf.InverseLerp(.89f,1,ActionTime);
+            foreach(var c in spent){
+                // The cat takes the card over in the very frame its pile opens, so it arrives just before that.
+                bool cat=Swallows(c.side);
+                float f=Travel(ActionTime/(cat?.85f:.6f));
+                DrawPose(c.id,c.from,c.to,f,1,!cat?alpha:(heldPiles&(1<<c.side))!=0?1:0,Team(c.side),.5f*(1-f),-1);
+            }
+        }
+        // The card turns over on its way when the two ends show different sides of it.
+        void DrawPose(int id,in Pose a,in Pose b,float f,float scale,float alpha,Color edge,float aura,float reveal,float rise=0)
+        {
+            var p=Pose.Mix(a,b,f);
+            float width=p.size.x*(a.back!=b.back?Mathf.Max(.014f,Mathf.Abs(Cos(f*Mathf.PI))):1);
+            FlatPrint(p.back?-1:id,Central(p.at-Vector2.up*rise,width*scale,p.size.y*scale),p.angle,alpha,edge,aura,reveal,Mathf.InverseLerp(.9f,1,alpha));
+        }
+        // Quick to leave, slow to arrive.
+        static float Travel(float t){t=Mathf.Clamp01(t);return Mathf.SmoothStep(0,1,1-(1-t)*Mathf.Sqrt(1-t));}
+        void Fly(Station zone,float p,int order)
+        {
+            var goal=OnTable(zone,zone.guard,zone.concealed);
+            // Partners follow one after another, so two cards never cross on their way.
+            if(order>0)p=Mathf.InverseLerp(Mathf.Min(.4f,.2f*order),1,p);
+            // Light cards are down a little before the end, and the real card fades in under the print.
+            float landed=force>0?1:.86f;
+            float f=Travel(p/landed);
+            var start=order<starts.Count?starts[order]:null;
+            // The rise carries the weight: a heavy card drops through the last quarter.
+            float up=Ease(0,.38f,p/landed)*(1-Mathf.Pow(Mathf.InverseLerp(force>=.46f?.75f:.45f,1,p/landed),2));
+            float lift=(settling&&order==0?.09f:.06f)+.17f*force;
+            float alpha=1;
+            if(start==null){
+                if(!(settling&&order==0))alpha=Ease(0,.22f,p);
+                start=goal;
+            }
+            if(p>=landed&&force<=0){
+                zone.face.enabled=zone.shadow.enabled=true;
+                alpha=1-Mathf.InverseLerp(landed,1,p);
+            }
+            if(order==0)ShownId=goal.back||Pose.Mix(start.Value,goal,f).back?-1:zone.id;
+            DrawPose(zone.id,start.Value,goal,f,1+lift*up,alpha,hue,.51f*(1-f)*Ease(0,.15f,p),p,57*force*up);
+        }
+    }
+}

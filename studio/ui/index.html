@@ -92,17 +92,12 @@
                 <div class="flow">
                     <label>Tên lá<input id="name" maxlength="160" autocomplete="off" aria-describedby="identity"></label>
                     <div id="identity" class="warning" role="status" hidden></div>
-                    <div class="slot2">
-                        <label>Loại<select id="kind"></select></label>
-                        <label>Phân loại<select id="style"></select></label>
-                    </div>
-                    <label>Chủ đề<select id="theme"></select></label>
+                    <label>Hệ<select id="theme"></select></label>
                     <div id="stats" class="flow">
                         <div class="slot2">
                             <label class="attack"><span data-icon="power">Công · ATK</span><input type="number" id="atk" step="1" inputmode="numeric"></label>
                             <label class="defense"><span data-icon="shield">Thủ · DEF</span><input type="number" id="def" step="1" inputmode="numeric"></label>
                             <label><span id="rank">Cấp</span><input type="number" id="level" step="1" inputmode="numeric"></label>
-                            <label title="0 khi không có thang">Thang<input type="number" id="scale" step="1" inputmode="numeric"></label>
                         </div>
                         <label class="check"><input id="tuner" type="checkbox"><span>Quái điều hưởng <b>· Tuner</b></span></label>
                     </div>
@@ -113,11 +108,9 @@
             <section id="effects" role="tabpanel" aria-labelledby="tEffects" hidden>
                 <h2>Hiệu ứng</h2>
                 <div class="flow">
-                    <label>Tìm theo tên hoặc cách dùng<input type="search" id="findSkill" placeholder="Rút bài, hồi LP, chặn…" autocomplete="off"></label>
-                    <label><span id="skillCount">Hiệu ứng chính</span><select id="skill"></select></label>
-                    <div class="rule" id="skillText"></div>
-                    <label>Nhánh phối hợp<select id="route"></select></label>
-                    <div class="rule" id="routeText"></div>
+                    <label>Tìm theo tên lá hoặc cách dùng<input type="search" id="findEffect" placeholder="Rút, hồi LP, vô hiệu…" autocomplete="off"></label>
+                    <label><span id="effectCount">Mượn hiệu ứng của</span><select id="effect"></select></label>
+                    <div class="rule" id="effectText"></div>
                     <div id="finalText"></div>
                     <button class="next" data-tab="trial">Đấu thử với máy<span data-icon="right"></span></button>
                     <button class="plain" data-tab="proposal">Mô tả cơ chế chưa có</button>
@@ -130,7 +123,7 @@
                     <label>Bộ thử<select id="home"></select></label>
                     <label>Đối thủ<select id="away"></select></label>
                     <div class="slot2">
-                        <label>Máy hai bên<select id="bot"><option value="3">Tập sự</option><option value="0">Cốt truyện</option><option value="1">Mặc định</option><option value="2">Chuyên gia</option></select></label>
+                        <label>Máy hai bên<select id="bot"><option value="0">Mới</option><option value="1">Thường</option></select></label>
                         <label>Số cặp<input id="pairs" type="number" min="1" max="16" step="1" inputmode="numeric"></label>
                     </div>
                     <label>Mã xáo bài · 16 ký tự 0–9 hoặc a–f<input id="seed" autocomplete="off" spellcheck="false" maxlength="16"></label>
@@ -166,7 +159,7 @@
         <h3>Bắt đầu với một meme có thật</h3>
         <ol>
             <li>Tìm theo tên, hệ hoặc mã. Chọn <b>Đề xuất lá mới</b> để thử cơ chế của mẫu đang xem với một meme khác. Bạn cần dẫn chứng cộng đồng sử dụng meme ấy.</li>
-            <li>Đổi từng chỉ số hoặc hiệu ứng. Xem <b>Gốc</b> để so sánh. Cơ chế mô tả trong phần ghi chú chưa chạy trong trận.</li>
+            <li>Đổi từng chỉ số, hoặc mượn hiệu ứng của một lá khác. Xem <b>Gốc</b> để so sánh. Cơ chế mô tả trong phần ghi chú chưa chạy trong trận.</li>
             <li><b>Đấu thử</b> cho máy đánh hai lượt đi trước và đi sau. Kết quả ít ván dùng để tìm tình huống cần xem lại.</li>
             <li><b>Lưu nháp</b> cả khi còn lỗi. Khi đủ nguồn và lý do, <b>Xuất đề xuất</b> để người phụ trách chạy lại bằng Rust. Bạn tự chọn nơi chia sẻ tệp.</li>
         </ol>

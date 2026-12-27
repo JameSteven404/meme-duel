@@ -85,7 +85,7 @@ namespace MemeDuel
         {
             public void Cast(CommandBuffer buffer,Material depth)
             {
-                if(street!=null)return;
+                if(street!=null||!carrier.gameObject.activeInHierarchy)return;
                 foreach(var renderer in parts)buffer.DrawRenderer(renderer,depth,0,0);
             }
         }

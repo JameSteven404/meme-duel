@@ -13,6 +13,19 @@
     "it"
   ],
   "messages": {
+    "end.tie": [
+      "HÒA",
+      "DRAW",
+      "引き分け",
+      "무승부",
+      "平局",
+      "平手",
+      "EMPATE",
+      "EMPATE",
+      "ÉGALITÉ",
+      "UNENTSCHIEDEN",
+      "PAREGGIO"
+    ],
     "card.effect": [
       "HIỆU ỨNG",
       "EFFECT",

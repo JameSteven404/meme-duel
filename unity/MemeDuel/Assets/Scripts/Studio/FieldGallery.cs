@@ -83,26 +83,55 @@ namespace MemeDuel
         public void FieldOverview(bool wide)
         {
             if(!IsDuel||ViewingItem||Busy)return;
-            if(wide){MateLook(53);Look(new Vector3(0,.05f,-.45f),25.4f,53,0,31);}
+            if(wide&&Stone)Look(Vector3.back*.441f,30.4f,Tilt,0,Lens);
+            else if(wide){MateLook(53);Look(new Vector3(0,.05f,-.45f),25.4f,53,0,31);}
             else LookBase();
         }
 
         // Reframe the entire rectangle for the new azimuth. Include the high
         // roofs and the projecting lower plinths when fitting the safe area.
+        // The decoration room keeps its choices on the right and may look at one part only.
+        public const float ChoicePanel=376;
+        // A picture with depths can turn a little, never all the way round.
+        void AimPicture(float horizontal,float vertical)
+        {
+            yaw=Mathf.Clamp(Mathf.DeltaAngle(0,horizontal),-3,3);
+            tilt=Mathf.Clamp(vertical,Tilt-3,Tilt+3);
+            var middle=Vector3.back*.441f;
+            var q=Quaternion.Euler(tilt,yaw,0);
+            float slope=Mathf.Tan(Lens*.5f*Mathf.Deg2Rad),aside=ChoicePanel/900;
+            MateLook(tilt);
+            if(album!=Stands&&album!=Rings){
+                // Closer while it turns, so that the edge of the picture stays outside.
+                float distance=Mathf.Lerp(30.4f,27,Mathf.Abs(yaw)/3);
+                Look(middle+q*Vector3.right*(aside*slope*distance),distance,tilt,yaw,Lens);
+                return;
+            }
+            // The picture was taken from the player's place. Seen from anywhere else it tears, so a close look uses a longer lens.
+            var focus=album==Stands?new Vector3(MateX+.9f,.1f,MateZ):new Vector3(Pit.x-.2f,0,-2.1f);
+            var eye=middle-q*Vector3.forward*23.9f;
+            slope*=12.5f/Vector3.Distance(eye,focus);
+            var turn=Quaternion.FromToRotation(q*Vector3.forward,focus-eye)*q;
+            cam.fieldOfView=2*Mathf.Atan(slope)*Mathf.Rad2Deg;
+            cam.transform.SetPositionAndRotation(eye,turn*Quaternion.Euler(0,Mathf.Atan(aside*slope)*Mathf.Rad2Deg,0));
+        }
         public void AimField(float horizontal=0,float vertical=60)
         {
+            if(Stone){AimPicture(horizontal,vertical);return;}
             yaw=Mathf.DeltaAngle(0,horizontal);
             tilt=Mathf.Clamp(vertical,19,73);
             const float fov=31;
             var middle=new Vector3(0,.21f,-.58f);
-            var inv=Quaternion.Inverse(Quaternion.Euler(tilt,yaw,0));
-            float slope=Mathf.Tan(fov*.5f*Mathf.Deg2Rad),distance=21;
+            Vector3 low=new Vector3(-9.59f,-.22f,-5.97f),high=new Vector3(9.59f,1.18f,5.82f);
+            var q=Quaternion.Euler(tilt,yaw,0);
+            var inv=Quaternion.Inverse(q);
+            float slope=Mathf.Tan(fov*.5f*Mathf.Deg2Rad),distance=4,room=(1600-ChoicePanel)/900-.05f;
             for(int i=0;i<8;i++){
-                var v=inv*(new Vector3((i&1)==0?-9.59f:9.59f,(i&2)==0?-.22f:1.18f,(i&4)==0?-5.97f:5.82f)-middle);
-                distance=Mathf.Max(distance,Mathf.Max(Mathf.Abs(v.x)/1.674f,Mathf.Abs(v.y)/.802f)/slope-v.z);
+                var v=inv*(new Vector3((i&1)==0?low.x:high.x,(i&2)==0?low.y:high.y,(i&4)==0?low.z:high.z)-middle);
+                distance=Mathf.Max(distance,Mathf.Max(Mathf.Abs(v.x)/room,Mathf.Abs(v.y)/.782f)/slope-v.z);
             }
             MateLook(tilt);
-            Look(middle,distance,tilt,yaw,fov);
+            Look(middle+q*Vector3.right*(ChoicePanel/900*slope*distance),distance,tilt,yaw,fov);
         }
     }
 }

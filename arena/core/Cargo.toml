@@ -8,9 +8,6 @@ publish = false
 [lib]
 crate-type = ["rlib", "cdylib"]
 
-[features]
-studio = []
-
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true

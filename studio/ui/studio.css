@@ -1,4 +1,4 @@
-/* Desktop proof table. The print's 440 × 708 coordinate system is shared with the game. */
+/* Desktop proof table. The print's 484 × 708 coordinate system is shared with the game. */
 :root{
     --paper:#fffaf0;--edge:#354565;--quiet:#bdc7e0;--blue:#2946d2;
     --rule:#bebec5;--mid:#53566b;--pad:clamp(19px,2vw,38px);

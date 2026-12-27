@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -53,7 +54,8 @@ namespace MemeDuel
         void ClearChainPlayback()
         {
             chainBeats.Clear();
-            chainCursor=currentLink=paintedCount=0;
+            chainMid=float.NaN;chainRects.Clear();
+            chainCursor=currentLink=0;
             resultSound=wasReply=chainTableHeld=false;
         }
         void QueueLink(LinkPhase phase,int index,float length)
@@ -67,13 +69,14 @@ namespace MemeDuel
             wasReply=next.resolution?.Length>0;
             if(wasReply){
                 foreach(var result in next.resolution)replies.Add(result.link);
-            }else if(next.chain.Length>before.chain.Length){
+            }else if(next.chain.Length>0){
                 replies.AddRange(next.chain);
             }else return;
 
             // A normal pass adds no card. A reconnect may miss a whole revision.
             // Only display public links actually present in this snapshot.
-            int known=next.rev==before.rev+1?Mathf.Min(before.chain.Length,replies.Count):0;
+            // A chain that opened behind the film of the last one was never shown being built.
+            int known=!(before.resolution?.Length>0)?Mathf.Min(before.chain.Length,replies.Count):0;
             for(int i=0;i<known;i++){
                 var a=before.chain[i];var b=replies[i];
                 if(a.side!=b.side||a.id!=b.id||a.verb!=b.verb||a.from!=b.from){
@@ -84,7 +87,7 @@ namespace MemeDuel
                 QueueLink(LinkPhase.Attach,i,full?(i<5?.95f:.71f):.46f);
             if(wasReply){
                 bool single=replies.Count==1;
-                QueueLink(LinkPhase.Seal,replies.Count-1,full?(single?.36f:.86f):.32f);
+                QueueLink(LinkPhase.Seal,replies.Count-1,full?(single?.2f:.5f):.2f);
                 for(int i=replies.Count-1;i>=0;i--){
                     var outcome=next.resolution[i].outcome;
                     bool explain=outcome=="negated"||outcome=="lost";
@@ -94,6 +97,7 @@ namespace MemeDuel
                 }
             }
             if(chainBeats.Count>0)StartChainBeat(0);
+            else replies.Clear();
         }
         void StartChainBeat(int cursor)
         {
@@ -103,7 +107,6 @@ namespace MemeDuel
             linkPhase=beat.phase;
             resultSound=false;
             if(beat.phase==LinkPhase.Attach)sound?.Cue("linkup",currentLink);
-            else if(beat.phase==LinkPhase.Seal)sound?.Cue("resolve");
         }
         void RevealChainTable()
         {
@@ -115,6 +118,10 @@ namespace MemeDuel
             if(heldPiles!=0){
                 heldPiles=0;
                 HoldGraves();
+            }
+            foreach(var c in spent){
+                heldPiles|=1<<c.side;
+                ShowZone(Find(Zone.Grave,c.side),previousView.sides[c.side]);
             }
             if(destination!=null&&(simpleFly||dramatic))
                 destination.face.enabled=destination.shadow.enabled=false;
@@ -139,7 +146,7 @@ namespace MemeDuel
                 resultSound=true;
                 string outcome=OutcomeAt(currentLink);
                 if(outcome=="applied")sound?.Cue("succeed");
-                else if(outcome=="negated")sound?.Cue("negated");
+                else if(outcome=="negated"){sound?.Cue("negated");if(Boss(replies[currentLink].id))sound?.Cue("scratch");}
                 else if(outcome=="lost")sound?.Cue("lost");
             }
             return true;

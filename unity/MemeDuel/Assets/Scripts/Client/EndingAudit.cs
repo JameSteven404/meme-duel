@@ -1,0 +1,140 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace MemeDuel
+{
+    // Every way to finish a match goes through the same steps: the side that lost comes apart,
+    // the table stays still for a moment, one word, and only then the reason with its buttons.
+    internal sealed partial class DuelClient
+    {
+        static readonly float[] endingMarks={.05f,.2f,.35f,.55f,.8f,1.1f,1.3f,1.5f,1.8f,2.1f,2.4f,2.65f,2.8f,3.3f,3.9f,4.7f};
+        int CardsOf(int side)=>stage.slots.FindAll(s=>s.side==side&&s.occupied&&s.face.enabled).Count;
+        // Watches from the last move to the result.
+        IEnumerator WatchEnding(string name,int winner)
+        {
+            string word=winner==0?"BẠN THẮNG!":winner==1?"THUA RỒI":"HÒA";
+            var said=new HashSet<string>();
+            var before=G.Drawn;
+            G.Drawn=(source,rendered,area,style)=>{before?.Invoke(source,rendered,area,style);said.Add(source);};
+            bool began=false,spoke=false;int shot=0;
+            var steps=new HashSet<int>();
+            int[] cards=null;
+            try{
+                for(int k=0;k<1500&&!showResult;k++){
+                    said.Clear();
+                    yield return Drawn;
+                    if(showResult)break;
+                    Verify(!said.Contains("ĐẤU LẠI"),"no result before its time: "+name);
+                    if(!stage.Finale){Verify(!began,"nothing between the ending and the result: "+name);continue;}
+                    float t=stage.OutroTime;
+                    cards??=new[]{CardsOf(0),CardsOf(1)};
+                    began=true;
+                    if(shot<endingMarks.Length&&t>=endingMarks[shot])Snap("end-"+name+"-"+shot++);
+                    if(t<2.5f)Verify(!said.Contains(word),"the table first, then the word: "+name);
+                    if(t>2.8f&&t<4.5f){spoke=true;Verify(said.Contains(word),"the word of the end: "+name);}
+                    for(int side=0;side<2;side++){
+                        int left=stage.PiecesLeft(side);
+                        if(winner==side){
+                            Verify(CardsOf(side)>=cards[side]-1&&CardsOf(side)>0,"the winner keeps the table: "+name+" "+cards[side]+" → "+CardsOf(side));
+                            Verify(left==stage.PiecesOf(side)&&!stage.TableGone(side),"the winner's half stands: "+name);
+                            continue;
+                        }
+                        // One thing after the other: first the cards, then the ground under them, piece by piece.
+                        if(CardsOf(side)>0||stage.Broken>0)Verify(left==stage.PiecesOf(side),"the table waits for the cards: "+name+" "+t);
+                        if(t>1.35f)Verify(CardsOf(side)==0,"nothing of the losing side is left: "+name+" "+CardsOf(side));
+                        if(winner>=0)steps.Add(left);
+                        if(t>4.5f)Verify(left==0&&stage.TableGone(side),"the losing half is gone: "+name);
+                    }
+                }
+                if(winner>=0)Verify(steps.Count>=12,"the table falls in parts: "+name+" "+steps.Count);
+                Verify(began&&spoke&&showResult,"an ending before the result: "+name+" "+began+" "+spoke+" "+showResult);
+                said.Clear();yield return Drawn;
+                CheckResult(name,winner,word,said);
+            }finally{G.Drawn=before;}
+        }
+        void CheckResult(string name,int winner,string word,HashSet<string> said)
+        {
+            Verify(Board.winner==winner&&said.Contains(word)&&said.Contains(Board.reason)&&said.Contains("ĐẤU LẠI"),"word, reason and buttons: "+name);
+            foreach(string part in new[]{match.home,match.away,Board.sides[0].lp.ToString(),Board.sides[1].lp.ToString()})
+                Verify(said.Contains(part),"both players on the result: "+name+" "+part);
+            for(int side=0;side<2;side++)Verify(winner==side||stage.reduced||CardsOf(side)==0,"the cards do not come back: "+name);
+            Snap("end-"+name+"-result");
+        }
+        IEnumerator EndingTest()
+        {
+            profile.reduced=profile.shortEffects=false;profile.familiar=0;replies=Replies.Never;
+            // Out of time, with a full table on both sides.
+            yield return Crowded();
+            Verify(Timed,"a clock to run out");
+            match.clock[0]=.01f;
+            yield return WatchEnding("time",1);
+            // The crowd of the table does not matter to a new match.
+            yield return Crowded();
+            Verify(CardsOf(0)>0&&CardsOf(1)>0&&!stage.TableGone(0)&&!stage.TableGone(1),"a new match starts whole");
+            // The match stops without a move, as when someone gives up in a room.
+            Stopped(0,"Xin thua");
+            yield return WatchEnding("surrender",0);
+            // Nobody wins: both halves go.
+            yield return Crowded();
+            Stopped(-1,"LP về 0");
+            yield return WatchEnding("draw",-1);
+            // The last blow, dealt and taken.
+            yield return Before("a last blow",(before,p)=>before.state.actor==0&&p.state.winner==0&&p.state.reason=="LP về 0"&&
+                Array.Exists(Told(),e=>e.kind=="lp"&&e.why=="by_battle"));
+            Answer(cutPick);
+            Verify(Array.TrueForAll(Board.sides[1].hand,id=>id<0),"the rival's hand stays hidden");
+            yield return WatchEnding("win",0);
+            yield return Beaten();
+            yield return WatchEnding("lose",1);
+            // A skip goes straight to the result, which then says the word itself.
+            yield return Crowded();
+            Stopped(1,"Hết bài để rút");
+            while(stage.OutroTime<.4f)yield return Drawn;
+            stage.CancelScene();yield return Drawn;yield return Drawn;
+            Verify(showResult&&!stage.Announced(Board)&&stage.AtRest,"a skipped ending");
+            // Short effects and reduced motion have none.
+            foreach(bool less in new[]{false,true}){
+                yield return Crowded();
+                profile.reduced=less;profile.shortEffects=!less;Apply();yield return Drawn;
+                match.clock[0]=.01f;
+                for(int k=0;k<600&&!showResult;k++){Verify(!stage.Finale,"no ending wanted "+less);yield return Drawn;}
+                Verify(showResult&&CardsOf(0)>0,"straight to the result "+less);
+                profile.reduced=profile.shortEffects=false;Apply();
+            }
+            // In a replay the table comes back, and a step back brings every card.
+            OpenProbe("hit-final");
+            bool seen=false;
+            for(int k=0;k<1800&&!ReplayWon;k++){seen|=stage.Finale;yield return Drawn;}
+            yield return Drawn;
+            Verify(seen&&ReplayWon&&CardsOf(0)>0&&CardsOf(1)>0&&!stage.TableGone(0)&&!stage.TableGone(1)&&stage.AtRest,"a replay ends on its table");
+            Snap("end-replay");
+            Step(-1);yield return Drawn;
+            Verify(!Board.Over&&CardsOf(0)>0,"a step back from the end");
+            Home();
+        }
+        void Stopped(int winner,string reason)
+        {
+            packet=JsonUtility.FromJson<Packet>(JsonUtility.ToJson(packet));
+            packet.view=null;
+            packet.state.winner=winner;packet.state.reason=reason;packet.state.cues=Array.Empty<Cue>();
+            stage.PlayEnding(Board);wait=0;
+        }
+        // The rival's last blow, taken from a recorded match and played as a live one.
+        IEnumerator Beaten()
+        {
+            var tape=ProbeMoment("hit-final").tape;
+            var before=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(tape));
+            before.picks=before.picks[..^1];
+            episode=-1;
+            match=new MatchFile{episode=-1,first=tape.first,mine=0,rival=1,level=1,home=tape.decks[0].name,away=tape.decks[1].name,tape=before};
+            OpenMatch(Engine.Resume(before),false);
+            yield return Drawn;
+            var after=Engine.Review(tape,Board.rev,1);
+            // The core has to know the move as well, or the result could not be saved.
+            Engine.Resume(tape);
+            eventsSeen=after.told;Observe(after);
+        }
+    }
+}

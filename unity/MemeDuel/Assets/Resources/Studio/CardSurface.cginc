@@ -11,8 +11,8 @@ float3 MDFacet(float2 cell){
     return frac((v.xxy+v.yzz)*v.zyx);
 }
 float MDDistance(float2 uv){
-    float2 q=max(abs(uv-.5)*2.-float2(.897,.936),0.)*float2(1.,1.60909);
-    return (.103-length(q))*.5;
+    float2 q=max(abs(uv-.5)*2.-float2(.906,.936),0.)*float2(1.,1.46281);
+    return (.094-length(q))*.5;
 }
 half3 MDScreen(half3 ink){
     #ifndef UNITY_COLORSPACE_GAMMA
@@ -85,12 +85,12 @@ half4 MDTrim(float2 uv,float d,float grade){
 half4 MDSurface(float2 uv,float d,float4 optics,float detail,half3 source){
     float grade=optics.x,t=optics.w;
     if(grade<.5||d<.003)return 0;
-    float2 st=float2(uv.x,(1.-uv.y)*1.60909);
+    float2 st=float2(uv.x,(1.-uv.y)*1.46281);
     float2 angle=optics.yz;
     float2 light=float2(.38*cos(t*.83)+.12*sin(t*.43),.30*sin(t*.74)) + angle*1.35;
     float tilt=saturate(length(angle));
     float bright=.5+.5*cos(5.2*st.x-3.*st.y+light.x*4.+light.y*2.);
-    float2 art=(st-float2(.04545455,.18484848))*1.1;
+    float2 art=(st-float2(.08677686,.16804408))*1.21;
     half3 cold=half3(.77,.935,1.);
     half3 sun=half3(1.,.794,.20);
     half3 tint=0;
@@ -99,7 +99,7 @@ half4 MDSurface(float2 uv,float d,float4 optics,float detail,half3 source){
     if(d<.032 && grade<1.5){
         // A narrow pearly channel with paired corner cuts only on Rare.
         float rail=smoothstep(.004,.008,d)*(1.-smoothstep(.024,.029,d));
-        float2 edges=min(uv,1.-uv)*float2(1.,1.60909);
+        float2 edges=min(uv,1.-uv)*float2(1.,1.46281);
         float corner=1.-smoothstep(.085,.168,max(edges.x,edges.y));
         float notch=1.-smoothstep(.002,.005,abs(frac((edges.x+edges.y)*39.)-.5)*.023);
         float lip=smoothstep(.012,.014,d)*(1.-smoothstep(.019,.021,d));

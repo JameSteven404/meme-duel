@@ -2,7 +2,7 @@ import {by,block,dialog,catalog} from './dom.mjs';
 import {place} from './placement.mjs';
 
 const {renderCard,fitCard} = window.MemePrint;
-const frameWidth=440,frameHeight=708;
+const frameWidth=484,frameHeight=708;
 let last;
 function resize(host,width,height) {
     const scale=Math.max(.1,Math.min(width/frameWidth,height/frameHeight,1.5));

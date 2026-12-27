@@ -3,34 +3,38 @@ using UnityEngine;
 namespace MemeDuel
 {
     // Use the same anchors for the deal, hand, hit tests, flight and replay.
-    // The support row ends around y=749. Leave room for the rotated corners,
-    // trim and shadow on a 1600 x 900 canvas, even when the hand is full.
+    // The hand is the nearest thing to the player, so its cards are the largest. They
+    // start under the back row and run off the canvas. A raised card grows, so that its picture and
+    // numbers read without the large view, and shows all of itself.
     internal static class HandLayout
     {
+        // The fan is the original's: the pitch never shrinks before the row leaves
+        // the screen, each card leans a little more, and all tops lie on one large circle.
+        const float Curve=1960;
         public static float Spacing(int side,int count)=>side==0?
-            Mathf.Min(90,758f/Mathf.Max(1,count-1)):Mathf.Min(46,526f/Mathf.Max(1,count));
-        public static float Width(int side)=>side==0?79:38;
+            Mathf.Min(108,1300f/Mathf.Max(1,count-1)):Mathf.Min(89.6f,1100f/Mathf.Max(1,count-1));
+        public static float Width(int side)=>side==0?133:109.5f;
         public static float Height(int side)=>Width(side)*Prints.FaceH/Prints.FaceW;
-        public static float Top(bool replay)=>757;
-        public static float Lift(bool reduced)=>reduced?3:40;
+        public static float Top(bool replay)=>758;
+        public const float RaisedWidth=172,RaisedTop=896-RaisedWidth*Prints.FaceH/Prints.FaceW;
         public static Vector2 Center(int side,int count,int index,bool replay)
         {
-            float f=index-(count-1)*.5f;
-            float edge=Mathf.Abs(f)*2/Mathf.Max(1,count-1);
-            float y=side==0?Top(replay)+Height(0)*.5f+edge*edge*2:40-edge*edge;
-            return new Vector2(800+Spacing(side,count)*f,y);
+            float f=index-(count-1)*.5f,x=Spacing(side,count)*f,drop=x*x/(2*Curve)+Mathf.Clamp(count-5,0,2)*4.5f;
+            return new Vector2(800+x,side==0?Top(replay)+Height(0)*.5f+drop:80-Height(1)*.5f-drop);
         }
         public static float Angle(int side,int count,int index)
         {
             float f=index-(count-1)*.5f;
-            return side==0?Mathf.Clamp(f*1.25f,-4,4):180-Mathf.Clamp(f*1.7f,-5,5);
+            return side==0?f*2.7f:180-f*2.5f;
         }
         public static Rect Bounds(int side,int count,int index,bool replay,bool raised=false,bool reduced=false)
         {
             var v=Center(side,count,index,replay);
-            float w=raised&&side==0&&!reduced?102:Width(side);
+            float w=raised&&side==0?RaisedWidth:Width(side);
             float h=w*Prints.FaceH/Prints.FaceW;
-            return new Rect(v.x-w*.5f,v.y-Height(side)*.5f-(raised?Lift(reduced):0),w,h);
+            // A raised card shows whole wherever it lies in the fan.
+            float y=raised&&side==0?RaisedTop:v.y-Height(side)*.5f;
+            return new Rect(v.x-w*.5f,y,w,h);
         }
     }
 }

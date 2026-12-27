@@ -1,0 +1,19 @@
+// The names the player reads. SummonNames.cs is the only table; this reads its Vietnamese rules.
+import {readFileSync} from 'node:fs';
+const table=readFileSync(new URL('../../unity/MemeDuel/Assets/Scripts/Client/SummonNames.cs',import.meta.url),'utf8');
+// \b in JavaScript only knows ASCII letters, so "thủ" would end before its last letter.
+const word='[\\p{L}\\p{N}_]',edge=`(?:(?<=${word})(?!${word})|(?<!${word})(?=${word}))`;
+const rules=table.match(/\/\/ vi\r?\n@"([^"]+)"/)[1].split(/\r?\n/).filter(Boolean).map(line=>{
+  if(line.startsWith('@'))throw Error('Luật tiếng Việt không dùng cổng: '+line);
+  const cut=line.indexOf('|=>|'),at=cut<0?line.lastIndexOf('|'):cut;
+  return [new RegExp(line.slice(0,at).replaceAll('\\b',edge),'gu'),line.slice(at+(cut<0?1:4)).replaceAll('␠',' ')];
+});
+export const renamed=text=>text&&rules.reduce((value,[find,put])=>value.replace(find,put),text);
+export const search=table.match(/Search=([^;]+);/)[1].replace(/"\+\s*"/g,'').slice(1,-1).split('\\n');
+// Fusion, synchro, xyz, ritual, link, pendulum, as #rrggbb.
+export const bands=table.match(/Band=\{([^}]+)\}/)[1].split(',').map(value=>value.trim().replace('0x','#'));
+// The codes of the GIF memes. Clans.cs is the only list. Every other meme is a still one.
+const clanTable=readFileSync(new URL('../../unity/MemeDuel/Assets/Scripts/Client/Clans.cs',import.meta.url),'utf8');
+export const clans=new Set([...clanTable.match(/codes=([^;]+);/)[1].matchAll(/"([^"]*)"/g)].map(found=>found[1]).join('').split(' '));
+const clanNames=clanTable.match(/Moving="([^"]+)",Still="([^"]+)"/);
+export const clan=card=>card.kind==='monster'?clanNames[clans.has(card.original.code)?1:2]:'';

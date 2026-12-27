@@ -89,7 +89,7 @@ namespace MemeDuel
             contact=true;
             destination.face.enabled=destination.shadow.enabled=true;
             foreach(var slot in secondary)slot.face.enabled=slot.shadow.enabled=slot.occupied;
-            sound?.Cue(force>=.76f?"quake":force>=.46f?"slam":"land");
+            if(dramatic)sound?.Cue("slam"); // The sound of an ordinary summon already holds its landing.
             if(force>=.46f)CrackAt(destination.at,force,hue);
             MakeWave(destination.at,Impulse,destination);
         }
@@ -98,7 +98,7 @@ namespace MemeDuel
             if(power<=0)return;
             if(power>=.70f&&!reduced)WakePerimeter(origin);
             foreach(var s in slots){
-                if(!s.occupied||s==except)continue;
+                if(!s.occupied||s==except||s==defender||s.zone==Zone.Grave&&Swallows(s.side))continue;
                 var scale=s.zone==Zone.Deck||s.zone==Zone.Extra||s.zone==Zone.Grave?.53f:1;
                 s.face.transform.SetLocalPositionAndRotation(s.at+Vector3.up*s.lift,Quaternion.Euler(0,s.yaw,0));
                 poses.Add(new RestPose(s.face.transform,origin,power*scale,s==heart));
@@ -127,7 +127,7 @@ namespace MemeDuel
                 -(.41f*primary+.21f*echo)*Vector3.up;
             arena.localRotation=Quaternion.Euler(1.13f*primary+.39f*second,.35f*second,
                 -.95f*primary+.46f*second);
-            cam.fieldOfView=29.85f-1.2f*major-.48f*echo;
+            cam.fieldOfView=Lens*(1-.0402f*major-.0161f*echo);
             PeakBoard=Mathf.Max(PeakBoard,arena.localPosition.magnitude);
             foreach(var pose in poses)PeakNeighbor=Mathf.Max(PeakNeighbor,pose.Move(age));
         }
@@ -135,7 +135,7 @@ namespace MemeDuel
         {
             StopCracking();
             contact=false;
-            cam.fieldOfView=29.85f;
+            cam.fieldOfView=Lens;
             foreach(var p in poses)p.Rest();
             poses.Clear();
             arena.SetLocalPositionAndRotation(Vector3.zero,Quaternion.identity);

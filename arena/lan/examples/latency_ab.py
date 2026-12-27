@@ -50,11 +50,19 @@ def elapsed_ms(start):
 def run(dll, stats, idle=False):
     host = guest = 0
     try:
-        host = dll.lan_open(b'{"op":"host","ip":"127.0.0.1","first":0,"deck":"meo"}')
+        host = dll.lan_open(b'{"op":"host","ip":"127.0.0.1","deck":"meo"}')
         invite = receive(dll, host, "hosting")["invite"]
         join = json.dumps({"op": "join", "invite": invite, "deck": "ai-hoi"}).encode()
         start = time.perf_counter()
         guest = dll.lan_open(join)
+        receive(dll, host, "toss")
+        receive(dll, guest, "toss")
+        joined = elapsed_ms(start)
+        dll.lan_send(guest, b'{"op":"face","round":1,"face":0}')
+        receive(dll, host, "toss")
+        won = receive(dll, guest, "toss")["chooser"]
+        order = json.dumps({"op": "order", "round": 1, "first": won == 0}).encode()
+        dll.lan_send(guest if won else host, order)
         receive(dll, host, "state")
         initial = receive(dll, guest, "state")
         if idle:
@@ -67,14 +75,14 @@ def run(dll, stats, idle=False):
             stats["idleCpuMs"] = round(1000 * (time.process_time() - cpu), 3)
             stats["pingMs"] = heartbeats
             return
-        stats["join"].append(elapsed_ms(start))
+        stats["join"].append(joined)
         for n in range(55):
             start = time.perf_counter()
             if dll.lan_send(guest, b'{"op":"sync"}') != 1:
                 raise RuntimeError("could not queue sync")
             current = receive(dll, guest, "state")
             ms = elapsed_ms(start)
-            if current != initial or current["packet"]["state"]["rev"] != 0:
+            if current["packet"] != initial["packet"] or current["packet"]["rev"] != 0:
                 raise RuntimeError("unexpected change in the guest view")
             if n >= 5:
                 stats["sync"].append(ms)

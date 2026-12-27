@@ -29,6 +29,7 @@ pub(crate) const PING: u8 = 7;
 pub(crate) const PONG: u8 = 8;
 pub(crate) const BYE: u8 = 9;
 pub(crate) const RESULT_ACK: u8 = 10;
+pub(crate) const TOSS: u8 = 11;
 
 struct Pipe {
     stream: Stream,

@@ -59,7 +59,7 @@
       "id": "verified-meo",
       "theme": "Thú cưng",
       "plan": "Gọi đặc biệt Mèo Thỉnh Kinh (PT4) khi có mèo cấp 4 ngửa, rồi Đồng bộ 3 + 4 thành Mèo To Đùng (MM-E4).",
-      "backup": "Hộp Các-tông (MM-15) che cho một quái khỏi bị phá một lần và cộng 300 công cho quái Thú cưng ngửa."
+      "backup": "Hộp Các-tông (MM-15) che cho một quái khỏi bị phá lần đầu trong mỗi lượt."
     }
   },
   {
@@ -119,7 +119,7 @@
       "id": "verified-ai-hoi",
       "theme": "Đối đáp",
       "plan": "Gọi thường Hỏi chấm (AH-04) để kéo quái Đối đáp cấp 1–4 khác mã từ tay, rồi ghép cả hai thành Link 2 (AH-E2).",
-      "backup": "Úp Cú Tát Của Người Dơi (CP36) để chặn đòn và trả quái tấn công về tay hoặc bộ phụ."
+      "backup": "Úp Cú Tát Của Người Dơi (CP36) để chặn đòn và trả quái tấn công về tay."
     }
   },
   {
@@ -180,7 +180,7 @@
     "plan": {
       "id": "verified-dau-do",
       "theme": "Đối đáp",
-      "plan": "Đặt DD1 và DD2 làm thang 2 và 7, gọi Pendulum hai quái cấp 4 từ tay rồi chồng thành Xyz (DD-E5).",
+      "plan": "Gọi hai quái cấp 4 rồi chồng thành Xyz (DD-E5). Giữ một lá phép hoặc bẫy trên sân để nó thêm 500 thủ.",
       "backup": "Nếu lệch cấp, ghép ba quái ngửa thành Gấu Trúc Kim Quán Trường (DD-E4) để đánh hai lần."
     }
   },
@@ -238,8 +238,8 @@
     "plan": {
       "id": "verified-phong-an",
       "theme": "Trở lại",
-      "plan": "Bạn thắng khi gom đủ sáu mã X1–X6, tính cả mảnh trên tay lẫn mảnh ngửa trên sân.",
-      "backup": "Gọi thường từng mảnh để tìm mảnh kế và dùng Press F (Q13) đưa mảnh từ mộ về tay."
+      "plan": "Bạn thắng ngay khi gom đủ năm mảnh X1–X5 trên tay.",
+      "backup": "Dùng Press F (Q13) đưa mảnh từ mộ về tay."
     }
   }
 ]

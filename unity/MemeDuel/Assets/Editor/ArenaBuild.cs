@@ -36,15 +36,12 @@ namespace MemeDuel
         }
 
         [MenuItem("Meme Duel/Build Windows")]
-        public static void BuildWindows() => Build(false);
-
-        [MenuItem("Meme Duel/Build loopback tests")]
-        public static void BuildRoomLab() => Build(true);
+        public static void BuildWindows() => Build();
 
         public static void BuildTimings()
         {
             bool previous=PlayerSettings.enableFrameTimingStats;
-            try { PlayerSettings.enableFrameTimingStats=true;Build(false,true); }
+            try { PlayerSettings.enableFrameTimingStats=true;Build(true); }
             finally { PlayerSettings.enableFrameTimingStats=previous;AssetDatabase.SaveAssets(); }
         }
 
@@ -71,18 +68,18 @@ namespace MemeDuel
             }
         }
 
-        static void Build(bool lab,bool timings=false)
+        static void Build(bool timings=false)
         {
             Configure();
             if (!File.Exists("Assets/Plugins/x86_64/meme_duel_core.dll"))
                 throw new FileNotFoundException("Build the Rust core with scripts/arena/build.ps1 first.");
             var args = System.Environment.GetCommandLineArgs();
             int index = System.Array.IndexOf(args, "-duelPackage");
-            string name = lab ? "RoomLab" : timings ? "Timings" : "Windows";
+            string name = timings ? "Timings" : "Windows";
             if (index >= 0)
             {
                 string id = index+1 < args.Length ? args[index+1] : "";
-                if (lab || timings || !System.Text.RegularExpressions.Regex.IsMatch(id, @"\ARelease-[a-f0-9]{32}\z"))
+                if (timings || !System.Text.RegularExpressions.Regex.IsMatch(id, @"\ARelease-[a-f0-9]{32}\z"))
                     throw new System.ArgumentException("Invalid release directory");
                 name = Path.Combine("Releases", id, "Windows");
             }
@@ -94,10 +91,10 @@ namespace MemeDuel
                 scenes = new [] { Startup },
                 locationPathName = Path.Combine(folder, "MemeDuel.exe"),
                 target = BuildTarget.StandaloneWindows64,
-                extraScriptingDefines = lab ? new [] { "DUEL_ROOM_LAB" } : System.Array.Empty<string>(),
                 options = BuildOptions.None
             };
             using var familiars = BakeFamiliars.ForBuild();
+            using var menu = MenuResources.ForBuild();
             var result = (index >= 0 ? BuildPackage(options) : BuildPipeline.BuildPlayer(options)).summary;
             if (result.result != BuildResult.Succeeded)
                 throw new System.Exception("Build failed with " + result.totalErrors + " error(s)");

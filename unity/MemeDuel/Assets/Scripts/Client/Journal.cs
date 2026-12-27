@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -22,6 +23,17 @@ namespace MemeDuel
         public static void Protect(string file)=>preserve.Add(PathOf(file));
         public static string Warning {get;private set;}
         public static void DismissWarning()=>Warning=null;
+
+        // Two game windows share this folder. The system releases the handle
+        // even after a crash, so an old lock file never blocks a later save.
+        public static FileStream Lock(string file)
+        {
+            Directory.CreateDirectory(Root);
+            for(int tries=0;;tries++){
+                try{return new FileStream(Path.Combine(Root,file+".lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);}
+                catch(IOException) when(tries<50){Thread.Sleep(20);}
+            }
+        }
 
         static T Parse<T>(string path,Func<T,bool> accept) where T:class
         {

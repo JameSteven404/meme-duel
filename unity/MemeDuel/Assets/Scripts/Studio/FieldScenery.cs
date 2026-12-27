@@ -46,7 +46,7 @@ namespace MemeDuel
             if(playing[seat]!=null)playing[seat].holder.gameObject.SetActive(false);
             var scene=variants[seat,style]??=BuildScene(seat,style);
             playing[seat]=scene;
-            scene.holder.gameObject.SetActive(true);
+            scene.holder.gameObject.SetActive(!Stone);
             foreach(var p in scene.props)p.Reset(reduced);
         }
 
@@ -73,7 +73,9 @@ namespace MemeDuel
                     Aura(mount,new Vector3(.05f,-.009f,-.01f),3.04f,3.29f,C(0x010314,.92f),1);
                 }else if(j<2){
                     // Accessory mounts project clear of the playable 5x2 grid.
-                    mount.localPosition=new Vector3(side*(near?7.35f:6.45f),.055f,sign*(near?.848f:.71f));
+                    // The rival's companion stands on the far right, so that toy sits closer to the centreline.
+                    mount.localPosition=!near&&side>0?new Vector3(6.2f,.055f,.27f):
+                        new Vector3(side*(near?7.35f:6.45f),.055f,sign*(near?.848f:.71f));
                     mount.localRotation=Quaternion.Euler(0,side*14,0);
                     scale=code==1||code==5?1.32f:code==0||code==4?1.12f:.94f;
                     Aura(mount,new Vector3(.035f,-.04f,-.065f),1.65f,1.55f,C(0x010417,.82f),1);
@@ -151,6 +153,7 @@ namespace MemeDuel
                 var items=playing[n].props;
                 for(int j=0;j<items.Length;j++){
                     var item=items[j];
+                    if(!item.carrier.gameObject.activeInHierarchy)continue;
                     float distance=item.RayHit(ray,out int which);
                     if(distance<0||distance>=best)continue;
                     best=distance;segment=which;hit=n*ObjectsPerSeat+j;
