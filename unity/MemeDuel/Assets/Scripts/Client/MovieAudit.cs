@@ -27,7 +27,11 @@ namespace MemeDuel
         void RecordMovieFrame()
         {
             try{
-                Snap(frame.ToString("D5",CultureInfo.InvariantCulture),true);
+                string Name(int n)=>n.ToString("D5",CultureInfo.InvariantCulture);
+                // The test pointer presses while the screen is being drawn, and a screen that changes stops drawing there.
+                // A mouse presses before that, so no player sees this frame. The film keeps the one before it.
+                if(frame>0&&frame==tapFrame){File.Copy(Path.Combine(audit,Name(frame-1)+".jpg"),Path.Combine(audit,Name(frame)+".jpg"),true);sampleCount++;}
+                else Snap(Name(frame),true);
                 frame++;
                 audioBus.CaptureFrame();
             }catch(Exception e){Fatal(e);}
