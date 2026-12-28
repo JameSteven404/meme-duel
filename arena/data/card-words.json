@@ -789,7 +789,7 @@
    "切换{0}的模式",
    "切換{0}的模式",
    "[m:cambia|cambiar] el modo de {0}",
-   "[m:mude|mudar] o modo de {0}",
+   "[m:{0} [n0:muda|mudam] de modo|mudar o modo de {0}]",
    "[m:{0} [n0:change|changent] de mode|changer le mode de {0}]",
    "[m:{0} [n0:wechselt|wechseln] den Modus|den Modus von {0d} wechseln]",
    "[m:cambia|cambiare] il Mood di {0}"
@@ -868,8 +868,8 @@
    "{0}，{1}",
    "{0}, {1m0}",
    "{0}, {1m0}",
-   "{0}, {1}",
-   "{1}, {0}",
+   "{0}, {1m0}",
+   "{1m0}, {0}",
    "{0}, {1m0}"
   ],
   "coin": [
@@ -1134,16 +1134,16 @@
   ],
   "untargetable": [
    "không bị đối thủ chọn làm mục tiêu",
-   "can’t be targeted by your opponent",
+   "can’t be targeted by your opponent’s effects",
    "相手の効果の対象に[m:ならない|ならず]",
    "상대 효과의 대상이 되지 [m:않는다|않고]",
    "不能成为对手效果的目标",
    "不能成為對手效果的目標",
-   "tu rival no puede elegir esta carta como objetivo",
-   "não pode ser escolhid[g:o|a] como alvo pelo oponente",
-   "ne peut pas être ciblé[g:|e] par votre adversaire",
-   "kann vom Gegner nicht als Ziel gewählt werden",
-   "non può essere scelt[g:o|a] come bersaglio dall’avversario"
+   "tu rival no puede elegir esta carta como objetivo de sus efectos",
+   "não pode ser escolhid[g:o|a] como alvo dos efeitos do oponente",
+   "ne peut pas être ciblé[g:|e] par les effets de votre adversaire",
+   "kann nicht als Ziel für Effekte des Gegners gewählt werden",
+   "non può essere scelt[g:o|a] come bersaglio dagli effetti dell’avversario"
   ],
   "negated": [
    "bị vô hiệu hiệu ứng",
