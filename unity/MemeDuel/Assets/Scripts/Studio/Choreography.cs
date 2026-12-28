@@ -251,7 +251,8 @@ namespace MemeDuel
         }
         public void Play(Board previous,Board goal,bool full,bool review=false)
         {
-            bool up=AwaitsAnswer;float column=chainMid;
+            // Asked by its own clock: whoever calls has already said whether yet another answer comes after this one.
+            bool up=Responding&&stayed>0&&stayed<LongestStay;float column=chainMid;
             CancelScene();
             if(up){steady=true;chainMid=column;}
             reviewHand=review;

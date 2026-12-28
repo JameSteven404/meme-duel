@@ -32,7 +32,7 @@ namespace MemeDuel
             bool sealing=false,paused=false;int longest=0,kept=0;Board awaited=null;
             for(int k=0;k<9000&&(playingReplay||stage.Busy);k++){
                 yield return Drawn;
-                if(awaited!=null&&Board!=awaited){kept++;Verify(stage.Responding,"the panel stays up for the next answer");}
+                if(awaited!=null&&Board!=awaited){kept++;Verify(stage.Responding&&(stage.ShowingTurn||stage.CoverOpacity>.5f),"the panel stays up for the next answer");}
                 awaited=stage.AwaitsAnswer?Board:null;
                 if(!stage.Responding||stage.ShowingTurn||stage.Pointing)continue;
                 int link=stage.LinkNow;
