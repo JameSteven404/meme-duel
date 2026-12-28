@@ -193,9 +193,5 @@ fn random_duels_end_and_replay_the_same() {
     });
     let all = all.into_inner().unwrap();
     println!("ván, tổng số câu: {all:?}");
-    assert!(
-        all.get("Aborted")
-            .is_none_or(|a| a.0 as u64 * 20 < many + 40),
-        "{all:?}"
-    );
+    assert!(!all.contains_key("Aborted"), "{all:?}");
 }

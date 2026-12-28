@@ -8,6 +8,11 @@ publish = false
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+# Cargo skips the tests inside an example unless told otherwise.
+[[example]]
+name = "lan_peer"
+test = true
+
 [dependencies]
 meme-duel-room = { path = "../room" }
 meme-duel-core = { path = "../core" }

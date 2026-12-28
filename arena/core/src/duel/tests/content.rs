@@ -7,7 +7,7 @@ use std::sync::Mutex;
 
 const CARDS: &str = include_str!("../../../../data/effects.jsonl");
 /// Số lá còn trùng hiệu ứng với lá khác. Chỉ được giảm: chặng 2 viết hiệu ứng riêng cho từng lá.
-const SAME: usize = 151;
+const SAME: usize = 130;
 
 pub fn all() -> &'static Rules {
     &pool().rules
@@ -25,7 +25,7 @@ fn every_card_in_the_game_loads() {
         .into_iter()
         .partition(|b| b.contains("trùng hiệu ứng với"));
     assert!(bad.is_empty(), "{} lỗi:\n{}", bad.len(), bad.join("\n"));
-    assert!(same.len() <= SAME, "{} lá trùng hiệu ứng", same.len());
+    assert_eq!(same.len(), SAME, "số lá trùng hiệu ứng, giảm thì hạ SAME");
 }
 #[test]
 fn every_ready_deck_is_legal() {
@@ -150,8 +150,35 @@ fn real_decks_play_to_the_end() {
         never.join(", ")
     );
     if many >= 6000 {
+        // Có phép thử riêng ngay dưới.
+        never.retain(|n| !n.starts_with("AE-E5 "));
         assert!(never.is_empty(), "{never:?}");
     }
+}
+/// Hiệu ứng duy nhất mà 6.000 ván không gặp: ba quái cấp 3, thắng một trận đánh, rồi phải có phép cùng bộ trong mộ.
+#[test]
+fn gatsby_takes_a_spell_back_after_winning_a_battle() {
+    let mut s = State::empty(all(), 3, 0);
+    for seat in 0..2 {
+        for _ in 0..5 {
+            s.add(seat, "PT1", Zone::Deck);
+        }
+    }
+    let mine = s.unit(0, "AE-E5");
+    let foe = s.unit(1, "PT1");
+    let spell = s.grave(0, "AE-11");
+    let mut d = s.duel();
+    d.hit(mine, Some(foe));
+    while !d.may_use(mine) {
+        d.pass();
+    }
+    d.use_(mine);
+    if d.q().ask == Ask::Target {
+        d.take(spell);
+    }
+    d.calm();
+    assert_eq!(d.zone(foe), Zone::Grave);
+    assert_eq!(d.zone(spell), Zone::Hand);
 }
 /// Ghi lời in của cả kho ra `arena/out/loi-in.txt` để người đọc soát câu chữ.
 #[test]
