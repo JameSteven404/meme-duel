@@ -18,7 +18,7 @@ You can [test a LAN match on two PCs](docs/rust/QA.md#thử-trên-hai-máy-riên
 
 ## Try it
 
-**Playing over the Internet?** Both players need [Internet Beta v0.4.0-beta.1](https://github.com/JameSteven404/meme-duel/releases/tag/v0.4.0-beta.1). Extract the entire ZIP and select **Internet • Beta** in the friend lobby. Share the invitation privately with a trusted friend. Look for `iroh-tunnel.exe` next to the game to identify the beta. [Connection and privacy notes](docs/rust/INTERNET-BETA.md#windows-online-playtest) · [Offline feedback form](docs/rust/PLAYTEST.html).
+**Playing over the Internet?** Both players need [Internet Beta v0.4.0-beta.2](https://github.com/JameSteven404/meme-duel/releases/tag/v0.4.0-beta.2). Extract the entire ZIP and select **Internet • Beta** in the friend lobby. Share the invitation privately with a trusted friend. Look for `iroh-tunnel.exe` next to the game to identify the beta. [Connection and privacy notes](docs/rust/INTERNET-BETA.md#windows-online-playtest) · [Offline feedback form](docs/rust/PLAYTEST.html).
 
 **On Windows**, download the Meme-Duel-Windows-x64 ZIP from the latest release. Select **Extract All** and wait until extraction finishes. Run **MemeDuel.exe** beside **UnityPlayer.dll**. If Windows reports a missing DLL, [check the extracted folder](docs/rust/CHOI-NGAY.md#khi-windows-báo-thiếu-unityplayerdll). You can play without installing Rust or Unity. Both players need the same version for LAN.
 
