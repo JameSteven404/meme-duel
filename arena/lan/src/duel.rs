@@ -4,12 +4,15 @@ use super::clock::{Clock, BANK, FILM};
 use super::protocol::{preset, random, Command, Fault, Result, ResultAck, Style};
 use super::toss::Toss;
 use super::wire::STATE_LIMIT;
-use meme_duel_core::duel::{AskView, TAPE as RULES};
+use meme_duel_core::duel::{pool, told, AskView, TAPE as RULES};
 use meme_duel_room::Room;
 use serde::de::IgnoredAny;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, value::RawValue, Value};
 use std::time::Instant;
+
+/// Trần cho một danh sách và cho lời của một lá trong gói của khách. Gói thật dài nhất 83 sự kiện, 564 byte lời.
+const LONGEST: usize = 4096;
 
 #[derive(Deserialize)]
 struct Snapshot {
@@ -146,6 +149,11 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
         negated: bool,
     }
     let p: Packet = serde_json::from_str(event.packet.get()).map_err(|_| Fault::Protocol)?;
+    let whole: Value = serde_json::from_str(event.packet.get()).map_err(|_| Fault::Protocol)?;
+    // Ghi lại mà dài khác bản nhận là có khoá lặp, và Unity có thể đọc bản kia.
+    if whole.to_string().len() != event.packet.get().len() || !drawable("", &whole["state"]) {
+        return Err(Fault::Protocol);
+    }
     let (b, count) = (&p.state, p.state.actions.len());
     let over = b.winner != -2;
     let mine = b.actor == 1 && !over;
@@ -196,6 +204,44 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
         rev: p.rev,
         winner: b.winner,
     }))
+}
+
+/// Màn hình của khách vẽ được bàn này: ghế, ô và mã lá có thật, chữ là chữ của kho chứ không phải của người gửi.
+fn drawable(key: &str, v: &Value) -> bool {
+    match v {
+        Value::Array(all) => all.len() <= LONGEST && all.iter().all(|v| drawable(key, v)),
+        Value::Object(o) => {
+            let text = |k| o.get(k).and_then(Value::as_str).unwrap_or("");
+            let last = match text("zone") {
+                "monster" => 6,
+                "support" => 4,
+                "ground" => 0,
+                _ => i64::from(i8::MAX),
+            };
+            o.get("slot")
+                .and_then(Value::as_i64)
+                .is_none_or(|n| n <= last)
+                && told(text("words")).as_deref() == Some(text("text"))
+                && o.iter().all(|(k, v)| drawable(k, v))
+        }
+        Value::String(s) => match key {
+            "text" | "words" => s.len() <= LONGEST,
+            "name" => told(&format!("={s}")).is_some(),
+            _ => s.len() <= 32,
+        },
+        Value::Number(n) => n.as_i64().is_some_and(|n| match key {
+            "active" | "seat" => (0..=1).contains(&n),
+            "side" | "by" | "host_side" => (-1..=1).contains(&n),
+            "slot" => n >= -1,
+            "host_slot" | "places" => (-1..=6).contains(&n),
+            "id" | "hand" | "extra" | "grave" | "out" | "overlay" => {
+                (-2..pool().rules.rows.len() as i64).contains(&n)
+            }
+            _ => i32::try_from(n).is_ok(),
+        }),
+        Value::Bool(_) => true,
+        Value::Null => false,
+    }
 }
 
 #[derive(Deserialize)]

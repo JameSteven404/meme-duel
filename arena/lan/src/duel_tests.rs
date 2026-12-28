@@ -256,9 +256,9 @@ fn the_guest_refuses_another_seats_packet_and_every_leak() {
     }
     for (seat, id) in [(0, -1), (1, 101)] {
         for (key, value) in [
-            ("marks", json!([{"id":3,"text":"+500 ATK"}])),
+            ("marks", json!([{"id":3,"text":"500","words":"=500"}])),
             ("overlay", json!([-1])),
-            ("counters", json!([{"name":"x","n":1}])),
+            ("counters", json!([{"name":"1","n":1}])),
             ("negated", json!(true)),
         ] {
             let mut event = valid.clone();
@@ -281,6 +281,43 @@ fn the_guest_refuses_another_seats_packet_and_every_leak() {
     hide(&mut event, 0, "units/0", -1);
     event["packet"]["state"]["sides"][0]["units"][0]["atk"] = json!(1800);
     assert_eq!(verify(&event), Err(Fault::Protocol));
+}
+
+#[test]
+fn the_guest_refuses_what_its_screen_cannot_draw() {
+    let valid = seen(&open("meo", "ai-hoi", 1), 1);
+    let link = |seat: i32, slot: i32, id: i32, text: &str, words: &str| {
+        json!([{"seat":seat,"side":0,"zone":"support","slot":slot,"id":id,"effect":0,
+            "text":text,"words":words,"targets":[],"state":"waiting"}])
+    };
+    let deep = "^ 1\n".repeat(100_000) + "=1";
+    for (path, value, fine) in [
+        ("active", json!(7), false),
+        ("chain", link(1, 4, 0, "", ""), true),
+        ("chain", link(5, 4, 0, "", ""), false),
+        ("chain", link(-1, 4, 0, "", ""), false),
+        ("chain", link(0, 5, 0, "", ""), false),
+        ("chain", link(0, 0, 1_000_000, "", ""), false),
+        ("chain", link(0, 0, 0, "1", &deep), false),
+        ("chain", link(0, 0, 0, "Mua thẻ đi", ""), false),
+        ("chain", link(0, 0, 0, "Mua thẻ đi", "=Mua thẻ đi"), false),
+        ("fight/from/side", json!(9), false),
+        ("sides/0/grave", json!([1_000_000]), false),
+        (
+            "sides/0/units/0/counters",
+            json!([{"name":"Mua thẻ đi","n":1}]),
+            false,
+        ),
+        ("events", json!(vec![json!({}); 100_000]), false),
+    ] {
+        let mut event = valid.clone();
+        *event.pointer_mut(&format!("/packet/state/{path}")).unwrap() = value;
+        assert_eq!(verify(&event).is_ok(), fine, "{path}");
+    }
+    let twice = valid
+        .to_string()
+        .replacen("\"chain\":[]", "\"chain\":[],\"chain\":[]", 1);
+    assert_eq!(verify_guest(twice.as_bytes()), Err(Fault::Protocol));
 }
 
 #[test]

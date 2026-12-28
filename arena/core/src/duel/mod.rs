@@ -28,5 +28,5 @@ pub use pool::*;
 pub use run::*;
 pub use state::*;
 pub use stats::Stats;
-pub use text::card_text;
+pub use text::{card_text, told};
 pub use view::*;

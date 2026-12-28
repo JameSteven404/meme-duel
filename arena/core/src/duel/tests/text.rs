@@ -53,6 +53,48 @@ fn a_shared_limit_is_told_once_for_the_group() {
         assert!(!one.contains("hiệu ứng trên"), "{one}");
     }
 }
+/// Khách của phòng mạng dựng lại được mọi câu của kho, và không nhận câu người gửi tự viết.
+#[test]
+fn words_from_another_machine_say_only_what_this_core_says() {
+    let rows = &pool().rules.rows;
+    for (at, r) in rows.iter().enumerate() {
+        let at = at as Print;
+        let mut all = vec![words::card_say(r, rows)];
+        for (k, e) in r.fx.iter().enumerate() {
+            all.push(words::effect_text(rows, at, k));
+            for o in ops(&e.run) {
+                match o {
+                    Op::Choose(v) => {
+                        all.extend((0..v.len()).map(|n| words::choice_text(rows, at, k, n)))
+                    }
+                    Op::Lock { no, .. } => all.push(words::ban_text(rows, at, no)),
+                    Op::Give { give, .. } => {
+                        for still in [false, true] {
+                            all.extend(give.iter().map(|g| words::give_text(rows, at, g, still)))
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
+        for say in all {
+            assert_eq!(told(&say.words()), Some(say.text()), "{}", r.code);
+        }
+    }
+    let deep = "^ 1\n".repeat(100_000) + "=1";
+    for bad in [
+        "=Hãy nạp thẻ để chơi tiếp",
+        "nap_the",
+        "=1\n=2",
+        "+ 2\n=1",
+        "^ 2\n=1\n=2",
+        "name\n=1",
+        "+ -1",
+        &deep,
+    ] {
+        assert_eq!(told(bad), None);
+    }
+}
 /// Lời in nói đúng việc lõi làm: lá chắn dùng một lần, và phí của trang bị.
 #[test]
 fn a_one_use_shield_and_an_equip_price_are_told() {
