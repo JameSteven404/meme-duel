@@ -102,11 +102,19 @@ namespace MemeDuel
             StatPlate(u,r,above,slotWidth);
             if(u.id<0||u.hidden||changing<0)return false;
             // What the effect did, in plain numbers, above the card it did it to.
-            int gain=final.atk!=before.atk?final.atk-before.atk:final.def-before.def;
+            int atk=final.atk-before.atk,def=db.cards[u.id].style=="link"?0:final.def-before.def;
             // It stays for a moment after the numbers have stopped, then gives the picture back.
             float show=Mathf.Clamp01(changing/.08f)*(1-Mathf.Clamp01((changing-1.02f)/.2f));
-            if(gain==0||show<=0)return false;
-            Outlined(R(r.center.x-80,r.center.y-24-26*Mathf.SmoothStep(0,1,changing/.3f),160,48),(gain>0?"+":"")+gain,34,Alpha(gain>0?C(0x5fe3ff):C(0xff6b74),show),Face.Count,TextAnchor.MiddleCenter,0,4,true);
+            if(atk==0&&def==0||show<=0)return false;
+            float y=r.center.y-24-26*Mathf.SmoothStep(0,1,changing/.3f),apart=atk!=0&&def!=0?15:0;
+            void Say(string text,float at,bool up)=>
+                Outlined(R(r.center.x-80,at,160,48),text,28,Alpha(up?C(0x5fe3ff):C(0xff6b74),show),Face.Count,TextAnchor.MiddleCenter,16,4,true);
+            // The numbers go back by themselves when an effect runs out. Nothing gave the card anything.
+            if(final.marks?.Length<before.marks?.Length)Say(DuelLanguage.Display("Hết hiệu ứng"),y,atk+def>0);
+            else{
+                if(atk!=0)Say(SignedStat(atk)+" "+DuelLanguage.Exact("ATK"),y-apart,atk>0);
+                if(def!=0)Say(SignedStat(def)+" "+DuelLanguage.Exact("DEF"),y+apart,def>0);
+            }
             return true;
         }
         void StatPlate(in Fighter u,Rect r,bool above,float slotWidth)

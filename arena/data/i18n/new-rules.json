@@ -52,6 +52,19 @@
    "Alle 5 verschiedenen Teile auf der Hand",
    "Tutte e 5 le parti diverse in mano"
   ],
+  "unit.expired": [
+   "Hết hiệu ứng",
+   "Effect ended",
+   "効果終了",
+   "효과 종료",
+   "效果结束",
+   "效果結束",
+   "Efecto terminado",
+   "Efeito encerrado",
+   "Effet terminé",
+   "Effekt vorbei",
+   "Effetto finito"
+  ],
   "unit.barred": [
    "KHÔNG ĐÁNH",
    "CAN’T ATTACK",
