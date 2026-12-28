@@ -522,10 +522,13 @@ impl<'a> Mind<'a> {
             Op::Draw(d) => {
                 let [a, b] = self.dose(d, Side::Mine, cx);
                 let deck = self.s.p[cx.seat as usize].deck.len() as i32;
-                if a > 0 && deck <= a {
-                    return -WIN;
+                // Rút lá cuối chưa thua, nhưng Draw Phase sau thì thua: chỉ rút khi chính nước này thắng.
+                match deck - a {
+                    _ if a == 0 => -800 * b,
+                    ..0 => -WIN,
+                    0 => -5000,
+                    _ => 800 * (a - b),
                 }
-                800 * (a - b)
             }
             Op::Mill(d) => {
                 let [a, b] = self.dose(d, Side::Mine, cx);
@@ -582,7 +585,18 @@ impl<'a> Mind<'a> {
         v.iter().sum()
     }
     fn run(&self, v: &[Item], e: &Effect, cx: &Cx) -> i32 {
-        ops(v).map(|o| self.op(o, e, cx)).sum()
+        self.sum(&mut ops(v), e, cx)
+    }
+    /// Cộng điểm từng bước, dừng ở bước đầu tiên làm ván kết thúc như lõi (WIN-1).
+    fn sum(&self, v: &mut dyn Iterator<Item = &Op>, e: &Effect, cx: &Cx) -> i32 {
+        let mut all = 0;
+        for o in v {
+            match self.op(o, e, cx) {
+                n if n.abs() >= WIN => return n,
+                n => all += n,
+            }
+        }
+        all
     }
     /// Đòn đang đánh vào `seat` đau tới đâu.
     fn blow(&self, seat: Seat) -> i32 {
@@ -616,7 +630,10 @@ impl<'a> Mind<'a> {
         if let Some((cause, partner)) = self.s.heard(seat, u, e) {
             (cx.cause, cx.partner) = (cause, partner);
         }
-        let cost: i32 = e.cost.iter().map(|o| self.op(o, e, &cx)).sum();
+        let cost = self.sum(&mut e.cost.iter(), e, &cx);
+        if cost <= -WIN {
+            return cost;
+        }
         let ty = self.s.row(u).ty;
         let own = match (e.kind, ty) {
             _ if self.s.flips(u, e) => 300,

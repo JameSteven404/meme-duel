@@ -481,3 +481,45 @@ fn cam_kich_hoat_bay_chi_cam_bat_la() {
     assert!(d.may_use(open), "bẫy đã ngửa vẫn dùng được hiệu ứng");
     assert!(!d.may_use(set), "bẫy úp không được bật");
 }
+
+// ---- bot: ván dừng ở bước đầu tiên có người thua ----
+#[test]
+fn bot_khong_tra_het_lp_de_lat_bay() {
+    let mut s = bench(all(), "PT1", 4, 1);
+    (s.p[0].lp, s.p[1].lp) = (600, 300);
+    s.unit(0, "GS1");
+    let (trap, u) = (s.set(0, "PN16"), s.hand(1, "CKG10"));
+    let mut d = s.duel();
+    d.go(Act::Summon, u);
+    assert!(d.may_use(trap));
+    for level in 1..=3 {
+        let o = d.q().opts[choose(&d, level).unwrap()];
+        assert_eq!(o.act, Act::Pass, "mức {level}");
+    }
+}
+#[test]
+fn bot_dap_don_thang_du_phai_rut_la_cuoi() {
+    // (LP đối thủ, bộ bài còn mấy lá, có nên đáp không)
+    for (lp, left, fire) in [(600, 1, true), (4000, 1, false), (4000, 9, true)] {
+        let mut s = State::empty(all(), 4, 1);
+        (s.p[0].lp, s.p[1].lp) = (4000, lp);
+        for _ in 0..left {
+            s.deck(0, "AH-01");
+        }
+        for _ in 0..9 {
+            s.deck(1, "CK-04");
+        }
+        let (react, spell) = (s.open(0, "AH-19"), s.hand(1, "CK-11"));
+        let mut d = s.duel();
+        d.use_(spell);
+        assert!(d.may_use(react));
+        for level in 1..=3 {
+            let o = d.q().opts[choose(&d, level).unwrap()];
+            assert_eq!(
+                o.card == Some(react),
+                fire,
+                "LP {lp}, bộ {left}, mức {level}"
+            );
+        }
+    }
+}
