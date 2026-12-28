@@ -228,6 +228,136 @@ fn apprentice_takes_the_first_good_summon_while_tactician_compares() {
     assert_eq!(selected(255), selected(2));
 }
 
+/// Nước mỗi mức chọn ở câu đang hỏi, theo mã 1, 2, 3.
+fn minds(d: &Duel) -> [Opt; 3] {
+    [1, 2, 3].map(|level| d.q().opts[choose(d, level).unwrap()])
+}
+/// CP8 phá quái ngửa cuối cùng của mình trước, nên phần gây 300 sát thương không còn đủ điều kiện.
+#[test]
+fn a_condition_is_read_after_the_cards_before_it_have_left() {
+    // Đổi thứ tự trên tay để không đạt nhờ hai nước bằng điểm.
+    for hand in [["US13", "CP8"], ["CP8", "US13"]] {
+        let mut s = stage(3).at(Stage::Main2);
+        s.p[0].lp = 700;
+        s.p[1].lp = 300;
+        s.unit(0, "US3");
+        s.unit(1, "CK-02");
+        let cards = hand.map(|k| s.hand(0, k));
+        let win = cards[usize::from(hand[0] != "US13")];
+        let mut d = s.duel();
+        assert!(cards.iter().all(|u| d.can(Act::Activate, *u)));
+        for (o, level) in minds(&d).into_iter().zip(1..) {
+            assert_eq!((o.act, o.card), (Act::Activate, Some(win)), "mã {level}");
+        }
+        d.use_(win);
+        while d.ask.is_some() {
+            d.pass();
+        }
+        assert_eq!(d.base.over, Some((0, Reason::Lp)));
+    }
+}
+/// Còn một quái ngửa khác thì CP8 vẫn gây sát thương và vẫn được tính là nước thắng.
+#[test]
+fn a_condition_that_still_holds_keeps_its_damage() {
+    let mut s = stage(3).at(Stage::Main2);
+    s.p[1].lp = 300;
+    s.unit(0, "US3");
+    s.unit(0, "PT1");
+    s.unit(1, "TG-09");
+    let snap = s.hand(0, "CP8");
+    let d = s.duel();
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!((o.act, o.card), (Act::Activate, Some(snap)), "mã {level}");
+    }
+}
+/// PT29 gây 400 khi bị chọn làm mục tiêu, trước khi tính sát thương.
+#[test]
+fn no_bot_attacks_into_a_public_effect_that_ends_its_duel() {
+    let table = |burn: bool| {
+        let mut s = stage(3);
+        s.p[0].lp = 400;
+        s.p[1].lp = 450;
+        s.unit(0, "CKG2");
+        s.unit(1, "PT29");
+        let win = burn.then(|| s.hand(0, "CKG1"));
+        (s, win)
+    };
+    let (s, win) = table(true);
+    let d = s.duel();
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!((o.act, o.card), (Act::Activate, win), "mã {level}");
+    }
+    let (s, _) = table(false);
+    let d = s.at(Stage::BattleStep).duel();
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_ne!(o.act, Act::Attack, "mã {level}");
+    }
+    // Còn đủ LP chịu 400 thì đòn này vẫn thắng.
+    let (mut s, _) = table(false);
+    s.p[0].lp = 401;
+    let d = s.at(Stage::BattleStep).duel();
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o.act, Act::Attack, "mã {level}");
+    }
+}
+/// CK-02 gây 700 khi bị diệt: phá nó rồi mới đánh thẳng thì bot đã thua trước.
+#[test]
+fn a_lethal_line_counts_what_a_destroyed_monster_deals() {
+    let table = |lp: i32| {
+        let mut s = stage(3).at(Stage::BattleStep);
+        s.p[0].lp = lp;
+        s.p[1].lp = 1700;
+        s.unit(0, "CKG2");
+        s.unit(0, "CKG2");
+        s.unit(1, "CK-02");
+        s.duel()
+    };
+    for (o, level) in minds(&table(700)).into_iter().zip(1..) {
+        assert_ne!(o.act, Act::Attack, "mã {level}");
+    }
+    for (o, level) in minds(&table(701)).into_iter().zip(1..) {
+        assert_eq!(o.act, Act::Attack, "mã {level}");
+    }
+}
+/// Đổi hai quái ngang công để con còn lại đánh thẳng kết thúc ván.
+#[test]
+fn every_bot_trades_equal_attackers_when_the_next_blow_wins() {
+    for level in 1..=3 {
+        let mut s = stage(3);
+        for _ in 0..2 {
+            let u = s.unit(0, "PT1");
+            s.m(u).turned = true;
+        }
+        s.unit(1, "PT1");
+        s.p[1].lp = 950;
+        let mut d = s.duel();
+        let o = d.q().opts[choose(&d, level).unwrap()];
+        assert_eq!(o.act, Act::Go(Stage::BattleStart), "mã {level}");
+        while d.ask.is_some() && d.live.turn == 3 {
+            d.play(choose(&d, level).unwrap()).unwrap();
+        }
+        assert_eq!(d.base.over, Some((0, Reason::Lp)), "mã {level}");
+    }
+}
+/// Hai quái cùng sức đứng ở hai thế: nước đi phải theo bàn nhìn thấy, không theo mã nội bộ của lá.
+#[test]
+fn attack_order_ignores_internal_card_numbers() {
+    let mut s = stage(3).at(Stage::BattleStep);
+    s.unit(0, "CKG10");
+    s.unit(0, "CKG3");
+    let x = s.wall(1, "HY14", true);
+    let y = s.unit(1, "HY14");
+    s.p[1].lp = 450;
+    let mut t = s.clone();
+    t.cards.swap(x.0 as usize, y.0 as usize);
+    let (a, b) = (s.duel(), t.duel());
+    assert_eq!(a.view(0), b.view(0));
+    assert_eq!(a.ask, b.ask);
+    for level in 0..=3 {
+        assert_eq!(choose(&a, level), choose(&b, level), "mã {level}");
+    }
+}
+
 #[test]
 fn even_a_different_secret_deck_cannot_change_the_decision() {
     let mut s = stage(3);

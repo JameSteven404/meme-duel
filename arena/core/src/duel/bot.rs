@@ -11,6 +11,8 @@ use std::cell::OnceCell;
 const WIN: i32 = 1_000_000;
 /// Giá trị của lá chưa biết là gì, trên tay hay úp trên sân.
 const BLIND: i32 = 900;
+/// Đổi quái để mở đường cho đòn kết thúc ván: hơn mọi lợi ích thường, kém chính đòn thắng.
+const WAY: i32 = 10_000;
 
 /// Lệnh đưa lá rời khỏi chỗ đang đứng.
 fn removes(op: &Op) -> bool {
@@ -23,6 +25,18 @@ fn removes(op: &Op) -> bool {
             | Op::ToHand(_)
             | Op::Control { .. }
     )
+}
+/// Những lá các bước trước của một hiệu ứng đã đưa đi, và nơi chúng tới.
+type Gone = Vec<(Uid, Zone)>;
+/// Lá bị lệnh này chạm tới thì về đâu. `None` là vẫn ở trên sân.
+fn sends(op: &Op) -> Option<Zone> {
+    match op {
+        Op::Destroy(_) | Op::Send(_) | Op::Discard(_) | Op::Tribute(_) => Some(Zone::Grave),
+        Op::Banish(_) => Some(Zone::Out),
+        Op::ToHand(_) => Some(Zone::Hand),
+        Op::ToDeck(_) => Some(Zone::Deck),
+        _ => None,
+    }
 }
 struct Mind<'a> {
     s: &'a State,
@@ -286,11 +300,21 @@ impl<'a> Mind<'a> {
             let v = s.stats(u);
             blockers.push((if s.c(u).guard { v.def } else { v.atk }, u));
         }
-        attackers.sort_by_key(|(atk, _)| *atk);
-        blockers.sort_by_key(|(atk, _)| -*atk);
+        // Bằng nhau thì xét thế và ô đang thấy, không theo mã của lá. Quái thủ nhận đòn yếu trước.
+        attackers.sort_by_key(|&(atk, u)| (atk, s.c(u).slot));
+        blockers.sort_by_key(|&(power, u)| (-power, !s.c(u).guard, s.c(u).slot));
         let mut choice = None;
+        let mut hurt = 0;
         for (power, foe) in blockers {
-            let i = attackers.iter().position(|(atk, _)| *atk > power)?;
+            // Quái công ngang sức thì cả hai cùng bị diệt, vẫn mở được đường.
+            let trade = !s.c(foe).guard && power > 0;
+            let i = attackers
+                .iter()
+                .position(|&(atk, _)| atk > power || trade && atk == power)?;
+            hurt += self.recoil(foe, true);
+            if hurt >= s.p[self.me as usize].lp {
+                return None;
+            }
             let (atk, from) = attackers.remove(i);
             damage -= if s.c(foe).guard && !s.has(from, |g| *g == Give::Pierce) {
                 atk
@@ -351,8 +375,74 @@ impl<'a> Mind<'a> {
             .max()
             .unwrap_or(0)
     }
+    /// Sát thương bên đánh phải chịu từ hiệu ứng đang thấy của quái bị đánh.
+    /// `falls` tính cả hiệu ứng khi nó bị diệt.
+    fn recoil(&self, foe: Uid, falls: bool) -> i32 {
+        if !self.s.c(foe).up {
+            return 0;
+        }
+        let mut all = 0;
+        for (k, e) in self.s.row(foe).fx.iter().enumerate() {
+            let hit = match &e.on {
+                Some(On::Aimed(w)) => w.this && !self.s.negated(foe),
+                Some(On::Destroyed(w)) => falls && w.this && w.why.is_empty(),
+                _ => false,
+            };
+            if !hit || !self.s.limit_ok(foe, k) {
+                continue;
+            }
+            let cx = self.s.quiet_cx(foe);
+            if !self.s.conds(&e.cond, cx.seat, foe, false) {
+                continue;
+            }
+            for o in ops(&e.run) {
+                if let Op::Damage(d) = o {
+                    all += self.dose(d, Side::Theirs, &cx)[1];
+                }
+            }
+        }
+        all
+    }
+    /// `x` là quái cuối cùng chắn đường, và những con còn lại đánh thẳng đủ kết thúc ván.
+    fn opens(&self, u: Uid, x: Uid) -> bool {
+        let own = self.s.c(u).ctrl;
+        let kept = |g: &Give| {
+            matches!(
+                g,
+                Give::Shield(By::Battle | By::Any) | Give::NoDestroy(By::Battle | By::Any)
+            )
+        };
+        self.s.active == own
+            && self.s.units(1 - own).count() == 1
+            && !self.s.has(x, kept)
+            && self
+                .s
+                .units(own)
+                .filter(|v| *v != u && self.s.may_attack(*v))
+                .map(|v| self.s.stats(v).atk)
+                .sum::<i32>()
+                >= self.s.p[1 - own as usize].lp
+    }
     /// Kết quả cho bên đánh khi quái `u` đánh vào `foe`, hoặc đánh thẳng.
     fn clash(&self, u: Uid, foe: Option<Uid>) -> i32 {
+        let gain = self.blows(u, foe);
+        let Some(x) = foe.filter(|x| self.s.c(*x).up) else {
+            return gain;
+        };
+        // Hiệu ứng khi bị nhắm chạy trước lúc tính sát thương, khi bị diệt thì chạy sau.
+        let lp = self.s.p[self.s.c(u).ctrl as usize].lp;
+        let (c, v, atk) = (self.s.c(x), self.s.stats(x), self.s.stats(u).atk);
+        let falls = if c.guard {
+            atk > v.def
+        } else {
+            atk > 0 && atk >= v.atk
+        };
+        if self.recoil(x, falls && gain < WIN) >= lp {
+            return -WIN;
+        }
+        gain
+    }
+    fn blows(&self, u: Uid, foe: Option<Uid>) -> i32 {
         let atk = self.s.stats(u).atk;
         let own = self.s.c(u).ctrl as usize;
         let lp = self.s.p[1 - own].lp;
@@ -379,6 +469,7 @@ impl<'a> Mind<'a> {
         }
         match atk - v.atk {
             n if n >= lp => WIN,
+            0 if atk > 0 && self.opens(u, x) => WAY,
             0 if atk > 0 => self.worth(x) - self.worth(u),
             n if n > 0 => self.worth(x) + n / 2,
             n if -n >= self.s.p[own].lp => -WIN,
@@ -577,26 +668,72 @@ impl<'a> Mind<'a> {
             _ => op.sels().iter().map(|s| self.spread(op, s, e, cx)).sum(),
         }
     }
-    fn spread(&self, op: &Op, s: &Sel, e: &Effect, cx: &Cx) -> i32 {
+    /// Những lá một lệnh sẽ chạm tới, lá có lợi nhất cho người dùng đứng trước.
+    fn hits(&self, op: &Op, s: &Sel, e: &Effect, cx: &Cx) -> Vec<(i32, Uid)> {
         let (cards, n) = self.reach(s, e, cx);
-        let mut v: Vec<i32> = cards.iter().map(|u| self.touch(op, *u, cx)).collect();
-        v.sort_unstable_by_key(|x| -x);
+        let mut v: Vec<_> = cards.iter().map(|u| (self.touch(op, *u, cx), *u)).collect();
+        // Bằng điểm thì theo ô đang thấy, không theo mã của lá.
+        v.sort_by_key(|(x, u)| {
+            let c = self.s.c(*u);
+            (-x, c.ctrl, c.zone as u8, c.slot)
+        });
         v.truncate(n.unwrap_or(v.len()));
-        v.iter().sum()
+        v
+    }
+    fn spread(&self, op: &Op, s: &Sel, e: &Effect, cx: &Cx) -> i32 {
+        self.hits(op, s, e, cx).iter().map(|(x, _)| x).sum()
     }
     fn run(&self, v: &[Item], e: &Effect, cx: &Cx) -> i32 {
-        self.sum(&mut ops(v), e, cx)
+        self.sum(&mut ops(v), &mut vec![], e, cx)
     }
     /// Cộng điểm từng bước, dừng ở bước đầu tiên làm ván kết thúc như lõi (WIN-1).
-    fn sum(&self, v: &mut dyn Iterator<Item = &Op>, e: &Effect, cx: &Cx) -> i32 {
+    /// Điều kiện đứng sau đọc bàn khi những lá trong `gone` đã rời chỗ.
+    fn sum(&self, v: &mut dyn Iterator<Item = &Op>, gone: &mut Gone, e: &Effect, cx: &Cx) -> i32 {
         let mut all = 0;
         for o in v {
-            match self.op(o, e, cx) {
-                n if n.abs() >= WIN => return n,
-                n => all += n,
+            let n = if matches!(o, Op::If { .. }) && !gone.is_empty() {
+                let s = self.without(gone);
+                let _cold = s.freeze();
+                Mind::new(&s, self.me).op(o, e, cx)
+            } else {
+                self.op(o, e, cx)
+            };
+            if n.abs() >= WIN {
+                return n;
+            }
+            all += n;
+            if let Some(to) = sends(o) {
+                for s in o.sels() {
+                    gone.extend(self.hits(o, s, e, cx).iter().map(|(_, u)| (*u, to)));
+                }
             }
         }
         all
+    }
+    /// Bàn này sau khi các lá đó đã rời chỗ, chỉ để đọc điều kiện.
+    fn without(&self, gone: &Gone) -> State {
+        let mut s = self.s.clone();
+        for &(u, to) in gone {
+            let c = *s.c(u);
+            if c.zone == to {
+                continue;
+            }
+            let p = &mut s.p[c.ctrl as usize];
+            for list in [&mut p.hand, &mut p.grave, &mut p.out, &mut p.deck] {
+                list.retain(|x| *x != u);
+            }
+            let p = &mut s.p[c.owner as usize];
+            match to {
+                Zone::Grave => p.grave.push(u),
+                Zone::Out => p.out.push(u),
+                Zone::Hand => p.hand.push(u),
+                _ => p.deck.push(u),
+            }
+            let c = s.m(u);
+            (c.zone, c.ctrl) = (to, c.owner);
+            c.up = matches!(to, Zone::Grave | Zone::Out);
+        }
+        s
     }
     /// Đòn đang đánh vào `seat` đau tới đâu.
     fn blow(&self, seat: Seat) -> i32 {
@@ -630,7 +767,9 @@ impl<'a> Mind<'a> {
         if let Some((cause, partner)) = self.s.heard(seat, u, e) {
             (cx.cause, cx.partner) = (cause, partner);
         }
-        let cost = self.sum(&mut e.cost.iter(), e, &cx);
+        // Lá đã trả làm phí cũng không còn trên sân khi hiệu ứng xét điều kiện.
+        let mut gone = vec![];
+        let cost = self.sum(&mut e.cost.iter(), &mut gone, e, &cx);
         if cost <= -WIN {
             return cost;
         }
@@ -641,7 +780,7 @@ impl<'a> Mind<'a> {
             (Kind::Activate, _) => -200,
             _ => 0,
         };
-        self.run(&e.run, e, &cx) + cost + own
+        self.sum(&mut ops(&e.run), &mut gone, e, &cx) + cost + own
     }
 
     // ---- điểm của một lựa chọn ----
