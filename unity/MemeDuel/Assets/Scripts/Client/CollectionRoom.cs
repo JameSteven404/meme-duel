@@ -48,6 +48,8 @@ namespace MemeDuel
         readonly Dictionary<Deck, string> shelfIssues = new Dictionary<Deck, string>();
         readonly Dictionary<Deck, (int cover, int pending)> shelfArt = new Dictionary<Deck, (int, int)>();
         readonly HashSet<int> pins = new HashSet<int>();
+        // Pins of cards this version does not have. They stay in the file for the one that does.
+        readonly List<string> strayPins = new List<string>();
         readonly Dictionary<(string, int, int, bool), string> captions = new Dictionary<(string, int, int, bool), string>();
         readonly Dictionary<int, float> ellipsisWidths = new Dictionary<int, float>();
         float captionScale;
@@ -409,7 +411,6 @@ namespace MemeDuel
         {
             var ids = new HashSet<string>(StringComparer.Ordinal);
             return (data.pins != null || data.slots != null) &&
-                Array.TrueForAll(data.pins ?? Array.Empty<string>(), key => db.Id(key) >= 0) &&
                 Array.TrueForAll(data.slots ?? Array.Empty<Deck>(), deck => deck?.main != null && deck.extra != null &&
                     !string.IsNullOrEmpty(deck.id) && ids.Add(deck.id));
         }
@@ -420,6 +421,7 @@ namespace MemeDuel
         void LoadAlbum()
         {
             pins.Clear();
+            strayPins.Clear();
             slots.Clear();
             shelfIssues.Clear();
             readOnly = Journal.ViewOnly;
@@ -431,7 +433,8 @@ namespace MemeDuel
                     if (Journal.Has(FileKey)) throw new FormatException();
                     return;
                 }
-                foreach (string key in data.pins ?? Array.Empty<string>()) pins.Add(db.Id(key));
+                foreach (string key in data.pins ?? Array.Empty<string>())
+                    if (db.Id(key) >= 0) pins.Add(db.Id(key)); else strayPins.Add(key);
                 slots.AddRange(data.slots ?? Array.Empty<Deck>());
             }
             catch (Exception e)
@@ -448,7 +451,7 @@ namespace MemeDuel
             if (readOnly) { Note("Tủ bài đang ở chế độ chỉ đọc để giữ dữ liệu cũ.", true); return false; }
             try
             {
-                var ids = new List<string>(pins.Count);
+                var ids = new List<string>(strayPins);
                 foreach (int id in pins) ids.Add(db.cards[id].original.id);
                 ids.Sort(StringComparer.Ordinal);
                 string json = JsonUtility.ToJson(new Album { pins = ids.ToArray(), slots = slots.ToArray() });

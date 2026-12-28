@@ -247,9 +247,16 @@ namespace MemeDuel
                 "a replay that no longer opens goes first, not the oldest");
 
             var id=db.cards[0].original.id;
-            Pair("collection",new Shelf{pins=new[]{"no-such-card"},slots=new Deck[0]},
-                new Shelf{pins=new[]{id},slots=new[]{db.decks[0].Copy()}});
+            var twin=db.decks[0].Copy();
+            Pair("collection",new Shelf{pins=new string[0],slots=new[]{twin,twin}},
+                new Shelf{pins=new[]{id},slots=new[]{twin}});
             Verify(new CollectionRoom(db,prints).ReadAgain()==1,"the deck shelf reads its backup");
+            // A card this version does not have closes neither the shelf nor its decks.
+            Pair("collection",new Shelf{pins=new[]{id,"no-such-card"},slots=new[]{twin,db.decks[1].Copy()}},new Shelf{slots=new Deck[0]});
+            var shelf=new CollectionRoom(db,prints);
+            Verify(shelf.ReadAgain()==2&&shelf.KeepPrevious(db.decks[2],twin,out bool added)&&added&&shelf.ReadAgain()==3,
+                "an unknown pin leaves the shelf open");
+            Verify(Array.IndexOf(Journal.Read<Shelf>("collection").pins,"no-such-card")>=0,"and stays in the file");
 
             profile.deckLooks="{\"records\":[{\"deck\":\"\",\"parts\":[]}]}";CheckLooks();
             Verify(string.IsNullOrEmpty(profile.deckLooks)&&Journal.NeedsRecovery("player"),"a damaged map of outfits is set aside");
