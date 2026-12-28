@@ -36,6 +36,7 @@ namespace MemeDuel
                 case "negated":return "Bị chặn";
                 case "lost":return "Không xử lý được";
                 case "applied":return "Đã áp dụng";
+                case "blocked":return "Đã bị chặn";
                 case "ended":return "Chưa xử lý";
                 default:return null;
             }
@@ -44,7 +45,7 @@ namespace MemeDuel
         {
             switch(status){
                 case "negated":return C(0xff617e);
-                case "lost":return C(0xffc253);
+                case "lost":case "blocked":return C(0xffc253);
                 case "applied":return Mint;
                 case "ended":return Pale;
                 default:return accent;
@@ -106,8 +107,7 @@ namespace MemeDuel
             if(alpha<=.001f)return;
             var link=replies[index];
             string status=OutcomeAt(index);
-            bool held=status=="applied"&&goalView.resolution[index].blocked;
-            Color owner=Team(link.side),tone=ChainTone(held?"lost":status,owner);
+            Color owner=Team(link.side),tone=ChainTone(status,owner);
             bool active=index==currentLink&&!Sealing;
             float y=RowY(index);
             alpha*=active&&Attaching?Ease(0,.3f,t):Resolving&&index>currentLink&&!cause?.62f:1;
@@ -123,7 +123,7 @@ namespace MemeDuel
             float x=RowsX+176,width=row.xMax-x-18;
             Text(R(x,y-44,width,46),db.Shown(link.id),24,Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,false,15,true);
             Text(R(x,y+6,130,32),link.side==0?"Bạn":"Đối thủ",18,Alpha(owner,alpha),Face.Bold,TextAnchor.MiddleLeft,false,13);
-            string result=held?"Đã bị chặn":LinkResult(status);
+            string result=LinkResult(status);
             var plate=R(x+136,y+4,width-136,36);
             if(result==null){
                 // What it is aimed at decides whether to answer it.
