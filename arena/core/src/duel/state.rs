@@ -872,8 +872,23 @@ impl State {
         let by = self.actor;
         self.mv_by(u, to, slot, why, by);
     }
+    /// Chụp cả nhóm sắp rời chỗ cùng lúc: chỉ số của lá sau không được đổi vì lá trước đã đi (MOVE-7).
+    pub(super) fn shot(&self, all: impl Iterator<Item = Uid>) -> Vec<Seen> {
+        let _cold = self.freeze();
+        all.map(|u| self.look(u, true)).collect()
+    }
     pub(super) fn mv_by(&mut self, u: Uid, to: Zone, slot: u8, why: Why, by: Option<Seat>) {
-        let (was, left) = (self.look(u, true), self.spot(u));
+        self.mv_as(self.look(u, true), to, slot, why, by);
+    }
+    /// Dời lá đã chụp sẵn. Lá đã đổi chỗ từ lúc chụp thì đọc lại.
+    pub(super) fn mv_as(&mut self, was: Seen, to: Zone, slot: u8, why: Why, by: Option<Seat>) {
+        let u = was.obj.uid;
+        let was = if self.here(was.obj) {
+            was
+        } else {
+            self.look(u, true)
+        };
+        let left = self.spot(u);
         let old = *self.c(u);
         let ty = self.row(u).ty;
         let to = match to {
@@ -978,7 +993,7 @@ impl State {
         }
     }
     /// Thiếu bài cho một lần rút là thua (WIN-5); cả hai cùng thiếu là hoà (WIN-7).
-    pub(super) fn draw(&mut self, n: [usize; 2]) -> Go {
+    pub(super) fn draw(&mut self, n: [usize; 2], why: Why) -> Go {
         let short = |i: usize| self.p[i].deck.len() < n[i];
         match (short(0), short(1)) {
             (true, true) => return self.end(-1, Reason::Deck),
@@ -989,7 +1004,7 @@ impl State {
         for seat in [self.active, 1 - self.active] {
             for _ in 0..n[seat as usize] {
                 let u = *self.p[seat as usize].deck.last().expect("đã đếm");
-                self.mv(u, Zone::Hand, 0, Why::Effect);
+                self.mv(u, Zone::Hand, 0, why);
             }
         }
         Ok(())

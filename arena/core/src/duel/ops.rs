@@ -56,7 +56,8 @@ impl State {
             // Quái đang úp không nhận thay đổi chỉ số, và hiệu ứng nó tự cho mình cũng không còn chỗ bám.
             Op::Give { to, give, .. } => {
                 let bare = *to == Sel::This || give.iter().any(Give::stat);
-                c.up || !bare || c.zone != Zone::Monster
+                let idle = ty == Type::Link && give.iter().all(Give::guards);
+                !idle && (c.up || !bare || c.zone != Zone::Monster)
             }
             Op::Attach(_) => ty != Type::Token,
             _ => true,
@@ -336,7 +337,12 @@ impl State {
                     &|_, _| p.up_to,
                 )?
             };
-            out.extend(got.into_iter().map(|u| self.obj(u)));
+            // Hai người cùng chọn một lá thì lá đó vẫn chỉ bị tác động một lần.
+            for o in got.into_iter().map(|u| self.obj(u)) {
+                if !out.contains(&o) {
+                    out.push(o);
+                }
+            }
         }
         Ok(out)
     }
@@ -391,7 +397,7 @@ impl State {
         match op {
             Op::Draw(d) => {
                 let n = self.dose(d, me, cx).map(|n| n as usize);
-                self.draw(n)?;
+                self.draw(n, Why::Effect)?;
                 return Ok(n != [0; 2]);
             }
             Op::Mill(d) => {
@@ -464,9 +470,10 @@ impl State {
                     .filter(|o| void || !self.spared(o.uid, By::Effect))
                     .collect();
                 cx.it.clear();
-                for o in safe {
-                    self.mv(o.uid, Zone::Grave, 0, Why::ByEffect);
-                    cx.it.push(self.obj(o.uid));
+                let by = self.actor;
+                for was in self.shot(safe.iter().map(|o| o.uid)) {
+                    self.mv_as(was, Zone::Grave, 0, Why::ByEffect, by);
+                    cx.it.push(self.obj(was.obj.uid));
                 }
                 return Ok(!cx.it.is_empty());
             }
@@ -490,10 +497,13 @@ impl State {
                 let v = self.select(cx, s, op, cost)?;
                 let mut mixed: Vec<Seat> = vec![];
                 cx.it.clear();
-                for o in &v {
+                let (by, seen) = (self.actor, self.shot(v.iter().map(|o| o.uid)));
+                if cost {
+                    cx.paid.extend(&seen);
+                }
+                for (o, was) in v.iter().zip(seen) {
                     let (from, owner) = (self.c(o.uid).zone, self.c(o.uid).owner);
-                    self.pay_with(cx, o.uid);
-                    self.mv(o.uid, to, 0, why);
+                    self.mv_as(was, to, 0, why, by);
                     let now = self.obj(o.uid);
                     if from == Zone::Deck && to == Zone::Hand {
                         self.emit(Some(now), Fact::Shown); // INFO-7
@@ -512,6 +522,10 @@ impl State {
                 }
                 for seat in mixed {
                     self.shuffle(seat);
+                }
+                // Quái Extra Deck không bao giờ về tay, nên phần nối sau không coi là đã trả về tay (SET-4, DB 14027).
+                if matches!(op, Op::ToHand(_)) {
+                    return Ok(cx.it.iter().any(|o| self.c(o.uid).zone == Zone::Hand));
                 }
                 return Ok(!v.is_empty());
             }
@@ -728,8 +742,18 @@ impl State {
             }
             Op::Counter { on, name, n } => {
                 let mut v = self.select(cx, on, op, cost)?;
-                // Lá úp không mang dấu (CNT-2).
-                v.retain(|o| *n < 0 || self.c(o.uid).up);
+                // Lá úp không mang dấu (CNT-2). Không đủ dấu để gỡ thì không gỡ dấu nào.
+                let has = |s: &Self, o: &Obj| {
+                    let mine = s.counters.iter().find(|c| c.0 == *o && c.1 == *name);
+                    mine.map_or(0, |c| i32::from(c.2))
+                };
+                v.retain(|o| {
+                    if *n < 0 {
+                        has(self, o) + n >= 0
+                    } else {
+                        self.c(o.uid).up
+                    }
+                });
                 for o in &v {
                     let i = self
                         .counters
@@ -755,7 +779,10 @@ impl State {
                 // Quái đã thua trận vẫn xuống Mộ, không nằm lại chờ trận sau.
                 self.bury();
                 self.fight = None;
-                self.stage = Stage::BattleEnd;
+                if self.stage != Stage::BattleEnd {
+                    self.stage = Stage::BattleEnd;
+                    self.enters(Stage::BattleEnd);
+                }
             }
             Op::If { test, run } => {
                 return if self.conds(test, me, cx.src.uid, true) {
