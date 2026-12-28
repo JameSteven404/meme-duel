@@ -367,7 +367,8 @@ namespace MemeDuel
                     foreach(string problem in new[]{"book.version","book.damaged","book.unavailable"}){
                         room=bookProblem=problem;yield return Drawn;
                     }
-                    bookProblem=null;
+                    // What can be pressed next is what the last frame drew.
+                    bookProblem=null;yield return Drawn;
                 }
             }finally{
                 G.Drawn=prior;

@@ -276,7 +276,7 @@ namespace MemeDuel
                 var again=new RulesPages();
                 again.Load(longest,db.cards[longest],2);
                 Verify(ReferenceEquals(again.parts[0],book.parts[0])&&again.PageHeight==book.PageHeight,"the pages of a card are found once");
-                string all=string.Concat(book.parts),last=all.Substring(all.Length-30);
+                string last=book.parts[book.parts.Count-1].Trim();
                 var none=new List<string>();
                 book.Seek(new List<string>{last},none);
                 Verify(book.parts.Count>1&&book.at==book.parts.Count-1&&book.lit.Count==1,"the page with the effect opens by itself "+book.at);
