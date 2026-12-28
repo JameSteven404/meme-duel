@@ -36,7 +36,9 @@ namespace MemeDuel
             Text(R(170,74,970,56),BookPackTitle(PackNow.pack.key),32,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,19,true);
             if(Button(R(1234,76,198,52),BookCopy("book.close"),null,true,18)){BackPackDesk();return;}
             var cards=PackList;
-            int first=poolPick/PoolPage*PoolPage;
+            int first=poolPick/PoolPage*PoolPage,pages=(cards.Length+PoolPage-1)/PoolPage;
+            int turn=Scroll(R(132,52,1336,796),first/PoolPage,pages)*PoolPage;
+            if(turn!=first){poolPick=turn;return;}
             for(int g=-1;g<4;g++){
                 int n=g<0?PackNow.all.Length:PackNow.byGrade[g].Length;
                 string title=(g<0?BookCopy("book.all"):AlbumRules.Powers[g])+"  ·  "+n;
@@ -70,7 +72,7 @@ namespace MemeDuel
             }
             Text(R(168,764,902,56),BookCopy("book.into"),17,Pale,Face.Plain,TextAnchor.MiddleLeft,true,13,true);
             if(Arrow(R(1160,764,56,56),-1,first>0))poolPick=first-PoolPage;
-            Mid(R(1220,764,146,56),(1+first/PoolPage)+" / "+((cards.Length+PoolPage-1)/PoolPage),20,Ivory);
+            Mid(R(1220,764,146,56),(1+first/PoolPage)+" / "+pages,20,Ivory);
             if(Arrow(R(1376,764,56,56),1,first+PoolPage<cards.Length))poolPick=first+PoolPage;
         }
         static string BookPercent(int weight)

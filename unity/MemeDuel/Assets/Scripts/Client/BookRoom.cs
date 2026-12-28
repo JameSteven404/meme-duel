@@ -330,12 +330,14 @@ namespace MemeDuel
                 if(Button(R(646,526,308,66),BookCopy("book.packs"),Sun,true,20,true))BookSelect(BookPage.Packs);
                 return;
             }
-            int first=recordPick/RecordRows*RecordRows;
+            int first=recordPick/RecordRows*RecordRows,pages=(history.Count+RecordRows-1)/RecordRows;
+            int turn=Scroll(R(48,206,540,638),first/RecordRows,pages)*RecordRows;
+            if(turn!=first){MoveRecord(turn-first);return;}
             for(int i=first;i<Math.Min(first+RecordRows,history.Count);i++)
                 if(RecordRow(history[history.Count-1-i],i,206+112*(i-first)))return;
             if(history.Count>RecordRows){
                 if(Arrow(R(48,788,56,56),-1,first>0))MoveRecord(-RecordRows);
-                Mid(R(108,788,420,56),(1+first/RecordRows)+" / "+((history.Count+RecordRows-1)/RecordRows),20,Ivory);
+                Mid(R(108,788,420,56),(1+first/RecordRows)+" / "+pages,20,Ivory);
                 if(Arrow(R(532,788,56,56),1,first+RecordRows<history.Count))MoveRecord(RecordRows);
             }
             ReceiptPanel(history[history.Count-1-recordPick]);
