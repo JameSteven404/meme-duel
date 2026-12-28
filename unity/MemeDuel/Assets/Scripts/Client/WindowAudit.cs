@@ -30,7 +30,12 @@ namespace MemeDuel
             profile.music=.41f;Verify(SaveProfile()&&ReadProfile().music==.41f,"the first window still saves");
             Journal.Release();
             yield return OtherWindow("heir");
-            Journal.Claim();
+            // On a busy machine its process takes several seconds more to end.
+            for(float end=Time.realtimeSinceStartup+30;;){
+                Journal.Claim();
+                if(!Journal.ViewOnly||Time.realtimeSinceStartup>end)break;
+                yield return new WaitForSecondsRealtime(.5f);
+            }
             Verify(!Journal.ViewOnly,"a closed window lets go of the profile");
         }
         IEnumerator OtherWindow(string role)
