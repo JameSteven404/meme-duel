@@ -171,7 +171,8 @@ namespace MemeDuel
                 if(from.HasValue)Send(e.id,e.side,-20,from.Value,e.to,e.by==0||!causes?0:HitAt(e.by));
             }
             // A short summon still keeps the larger part of its time for the monster.
-            if(simpleFly&&!playsClip&&spent.Exists(c=>c.at<=0))payLead=Mathf.Min(.3f/touchAt,.4f);
+            // A figure that leaps out takes most of the time, and its price is down before it stands in the air.
+            if(simpleFly&&(!playsClip||leaps)&&spent.Exists(c=>c.at<=0))payLead=leaps?.23f:Mathf.Min(.3f/touchAt,.4f);
             // What an effect puts down comes when its line arrives.
             if(simpleFly&&causes)payLead=HitAt(Shot.by);
         }

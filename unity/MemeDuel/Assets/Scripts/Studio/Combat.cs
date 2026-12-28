@@ -316,7 +316,7 @@ namespace MemeDuel
             RingCoins(p);
             ThinPiles(p);
             SweepShards();
-            if(heldPiles!=0&&(strike.SplitCard&&Fighting?StrikeAge>=StrikeTiming.Split+ShardLife:p>=.89f))UpdateGraves();
+            if(heldPiles!=0&&(strike.SplitCard&&Fighting?StrikeAge>=StrikeTiming.Split+ShardLife:p>=(leaps&&exits.Count==0?.29f:.89f)))UpdateGraves();
         }
         void Fragments()
         {

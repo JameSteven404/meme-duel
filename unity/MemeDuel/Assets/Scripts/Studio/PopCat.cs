@@ -136,7 +136,7 @@ namespace MemeDuel
                 bool hidden=FullOverlay||Spotlight;
                 if(hidden)for(int i=0;i<m.bites.Count;i++)m.bites[i]=(m.bites[i].id,m.bites[i].at+dt,m.bites[i].flown);
                 bool coming=!hidden&&Busy&&!dramatic&&!reduced&&(ActionTime>.62f&&activated==null&&activeTo.HasValue&&Shot.side==seat||
-                    ActionTime>.35f&&spent.Exists(c=>c.pile&&c.side==seat)||ActionTime>.62f&&tales.Exists(t=>t.buried&&t.cue.side==seat));
+                    ActionTime>(leaps?.12f:.35f)&&(heldPiles&(1<<seat))!=0&&spent.Exists(c=>c.pile&&c.side==seat)||ActionTime>.62f&&tales.Exists(t=>t.buried&&t.cue.side==seat));
                 if(reduced)m.bites.Clear();
                 bool eating=m.bites.Count>0&&!hidden;
                 bool look=pit.occupied&&(pit.pointed||pit.glowing)&&!eating;
