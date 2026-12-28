@@ -31,6 +31,8 @@ namespace MemeDuel
         void Hud()
         {
             PrepareHud();
+            // Only Zones() lights the places, and nothing here draws them.
+            if(flying||stage.FullOverlay||stage.Spotlight||showResult)foreach(var s in stage.slots)stage.Light(s,false,false);
             if(flying){Opening();return;}
             FadingHud();
             // A film covers the table, so the revealed cards wait for its end.
@@ -261,7 +263,8 @@ namespace MemeDuel
             float keys=keyHover.Read(ShowKeys,uiTime,profile.reduced);
             // The dealt cards take over from the flying ones without a jump in their rims.
             // While a card is carried its targets lead, so the other playable cards dim, and come back after.
-            float lit=handHover.Read(!Carrying&&pendingDrop==null,uiTime,profile.reduced);
+            // A running scene leads too: nothing can be played until it ends.
+            float lit=handHover.Read(!Carrying&&pendingDrop==null&&!stage.Busy,uiTime,profile.reduced);
             if(flying)lit=Mathf.InverseLerp(1.36f,1.6f,dealClock);
             // A fading print is translucent, so its rim leaves first and returns last.
             float leave=Mathf.InverseLerp(.6f,1,HudAlpha);
@@ -282,8 +285,8 @@ namespace MemeDuel
                     var pose=handPoses[0][i];
                     var seen=new Rect(pose.at-pose.size*.5f,pose.size);
                     G.Rotate(pose.angle,pose.at);
-                    bool key=legal&&!isReview;
                     bool focus=strong||hover==i;
+                    bool key=legal&&!isReview&&!(focus&&stage.Busy);
                     // A usable card keeps its colour under the mouse. Only the ring gets wider.
                     Color trim=strong?FocusGold:key?PlayTone(Zone.Hand,i):Ivory;
                     float rim=focus?leave:lit;
@@ -339,21 +342,21 @@ namespace MemeDuel
                 if(stage.Acting(s))continue;
                 Rect hit=stage.Bounds(s),r=stage.SlotBounds(s);
                 var p=Board.sides[s.side];
-                bool home=s.side==0;
+                bool home=s.side==0,ready=home&&!stage.Busy;
                 int guide=AskAt(s.zone,s.side,s.zone==Zone.Grave||s.zone==Zone.Extra?-1:s.index);
                 if(isHint&&guide!=picked)guide=-1;
                 bool paying=Took(s.zone,s.side,s.index);
                 bool spot=guide<0&&OfferAt(s);
-                bool can=guide>=0||spot||home&&Usable(s.zone,s.index);
+                bool can=guide>=0||spot||ready&&Usable(s.zone,s.index);
                 bool over=!stage.PileMoving(s)&&Hot(hit);
                 bool chosen=selectedZone==s.zone&&selectedIndex==s.index&&selectedSide==s.side;
                 stage.Light(s,can,chosen||over||guide>=0&&picked==guide||home&&Answers(s.zone,s.index),
-                    home&&guide<0&&!spot&&Activates(s.zone,s.index));
+                    ready&&guide<0&&!spot&&Activates(s.zone,s.index));
                 if(stage.HasPreview(s))continue;
                 // The cat keeps its cards out of sight. They still count, and the pile still answers.
                 if(s.occupied&&!s.face.enabled&&!(s.zone==Zone.Grave&&stage.Swallows(s.side)))continue;
                 if(paying&&s.occupied)Tick(new Vector2(r.x+16,r.y+16));
-                else if(home&&guide<0&&!spot&&s.occupied&&Activates(s.zone,s.index))Bolt(new Vector2(r.x+12,r.center.y));
+                else if(ready&&guide<0&&!spot&&s.occupied&&Activates(s.zone,s.index))Bolt(new Vector2(r.x+12,r.center.y));
                 if(guide>=0&&s.occupied&&!Stone){
                     var led=guide==picked?Sun:Mint;
                     stage.SlotCorners(s,out var tl,out var tr,out var br,out var bl);

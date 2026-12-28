@@ -368,6 +368,8 @@ namespace MemeDuel
                 layers=Math.Min(6,Math.Max(0,count-1));
             // Only the top card shows at the bottom of a pit. A deck is a block of its own.
             if(Stone&&s.zone!=Zone.Unit)layers=0;
+            // The camera draws before Zones() decides again, so the same card keeps its light for that frame.
+            bool same=s.id==id&&!Busy;
             s.id=id;s.count=count;s.occupied=id!=-2;
             s.shadow.enabled=s.face.enabled=s.occupied;
             s.yaw=(s.side==1?180:0)+(s.guard?90:0)+Lean(s);
@@ -389,7 +391,7 @@ namespace MemeDuel
                 Tint(renderer,Swatch.C(n%2==0?0x8391b5:0xd7e0eb),prints.Get(overlay?p.units[j].overlay[n]:-1));
             }
             if(Stone&&s.occupied&&(s.zone==Zone.Deck||s.zone==Zone.Extra))StackBlock(s);
-            Light(s,false,false);
+            Light(s,same&&s.glowing,same&&s.pointed,same&&s.effect);
             if(s.occupied)prints.TintFace(s.face,s.concealed?-1:id);
             if(s.zone!=Zone.Grave||!Stone)return;
             (mouths[s.side]??=new Mouth()).pile=p.grave;
