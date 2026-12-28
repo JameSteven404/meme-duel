@@ -48,7 +48,9 @@ namespace MemeDuel
             if(!WithoutPanels)Overview(false);
             bool covered=stage.CoversPlayArea(Mouse)||InsideCommands||InsideDrawer||PhaseMenu||OnSeal&&SealReady||!WithoutPanels&&OverEffectReader||
                 isReview&&(ReplayBar.Contains(Mouse)||ReplayNote&&ReplaySide.Contains(Mouse));
-            Block=was||covered;
+            // Scenery is interactive in the wide view. Cards there cannot answer a hidden question.
+            bool blockCards=was||covered||WithoutPanels;
+            Block=blockCards;
             try{
                 // Keep the counters and clickable hand in front of a landing wave.
                 if(stage.Impacting)stage.DrawPrints();
@@ -58,7 +60,7 @@ namespace MemeDuel
                 if(Board!=snapshot)return;
                 if(!isReview)DrawThreat();
                 DrawTargets();
-                Block=was||covered;
+                Block=blockCards;
                 Hands(raisedIndex);
                 if(Board!=snapshot)return;
             }finally{Block=was;}

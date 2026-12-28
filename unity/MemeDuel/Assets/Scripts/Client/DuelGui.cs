@@ -303,7 +303,7 @@ namespace MemeDuel
             }
             return (cells,size);
         }
-        public static bool Button(Rect r,string label,Color? key=null,bool enabled=true,int size=17,bool arrow=false)
+        public static bool Button(Rect r,string label,Color? key=null,bool enabled=true,int size=17,bool arrow=false,bool quiet=false)
         {
             Place(r,label);
             bool hot=enabled&&Hot(r);
@@ -320,7 +320,7 @@ namespace MemeDuel
                 Text(R(r.x+16,r.y,r.width-56,r.height),label,size,c,Face.Bold,TextAnchor.MiddleLeft,false,13);
                 Chevron(new Vector2(r.xMax-24,r.center.y),1,c,Mathf.Min(r.height*.14f,8));
             }else Label(r,label,size,c);
-            return enabled&&Hit(r,label);
+            return enabled&&Hit(r,label,quiet);
         }
         public static bool Tab(Rect r,string label,bool selected,int size=16)
         {

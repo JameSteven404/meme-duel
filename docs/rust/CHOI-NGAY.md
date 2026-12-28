@@ -73,6 +73,17 @@ Mở **Cài đặt** ở góc trên bên phải sảnh. Trong trận với máy,
 - **Âm thanh** có thanh riêng cho âm lượng tổng, nhạc và hiệu ứng. Bấm **Lật bài** để nghe thử.
 - **Hiển thị** cho phép chỉnh kích thước cửa sổ, chất lượng đồ họa và giới hạn FPS. Nhấn **F11** để đổi chế độ toàn màn hình.
 
+## Mở gói và chế lá
+
+Ở sảnh, chọn **Sổ sưu tầm**. Trong bản thử, thắng một ván tự do mới với máy hoặc thắng lần đầu một tập sẽ nhận 50 Cá khô. Bạn vẫn có thể chơi mọi bộ mẫu ngay từ đầu.
+
+1. Vào **Gói bài**, chọn một chủ đề rồi xem **Danh sách lá** và **Tỉ lệ rút**. Gói lẻ có 8 lá, giá 100 Cá khô. Hộp 10 gói có 80 lá, giá 1.000 Cá khô. Bấm **Kiểm tra và mở** để xem số dư dự kiến. Bạn có thể hủy ở bước này.
+2. Bấm **Xác nhận mở** để lưu lá vào sổ. Chọn **Xé gói** để lật từng lá hoặc **Lật cả gói**. Bạn có thể xem thẳng tổng kết. Nếu thoát giữa chừng, mở mục **Đã mở** để xem lại miễn phí.
+3. Ở **Thẻ của tôi**, chọn **Có thể rã**. Chọn lá, kiểm tra lớp in và số lượng trước khi xác nhận **Phân rã**. Bạn giữ được mọi bản tặng. Ba bản Giấy mộc cùng bậc cho 30 Mực in, đủ chế một lá cùng bậc.
+4. Lọc theo bậc vừa nhận mực, chọn **Còn thiếu**, chọn lá muốn có rồi bấm **Chế lá**. Khi đang lọc lá còn thiếu, lá vừa chế sẽ chuyển sang danh sách **Đã có**.
+
+Nếu sổ vừa thay đổi trong cửa sổ khác, hãy xem lại số dư và chọn lại. Khi game báo đã ghi giao dịch nhưng chưa đọc lại được, hãy tải lại sổ và kiểm tra mục **Đã mở** trước khi mở thêm.
+
 ## Thử một bộ khác
 
 - Vào **Đấu tự do → 4 bộ đủ ảnh**. Thử Mèo Meme đấu với Ai Hỏi ở mức **Tập sự**. Bốn bộ này đã được đối chiếu cả hình và nguồn. Muốn theo cốt truyện, chọn **Chơi cốt truyện** ở sảnh.

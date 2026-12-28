@@ -238,8 +238,54 @@ namespace MemeDuel
             Verify(Board.rev==rev&&Picks==legal&&Picks[faces[0]]==ready&&picked<0,
                 "the display fixture restores the genuine pending question");
         }
+        IEnumerator OverviewDiscardAudit()
+        {
+            int draw=db.Id("MC10");
+            Packet Collect(Packet p){
+                if(p.state.actor==1)return Engine.Bot(p.state.rev,0);
+                var actions=p.view.actions;
+                int at=p.state.sides[0].hand.Length==7?Array.FindIndex(actions,a=>a.act=="activate"&&a.id==draw):-1;
+                if(at<0)at=Array.FindIndex(actions,a=>a.act=="go");
+                return Engine.Play(p.state.rev,Math.Max(0,at));
+            }
+            yield return InPosition(Search("two end discards",(_,p)=>p.state.actor==0&&p.view.ask.kind=="discard"&&
+                p.view.ask.max==2&&p.state.sides[0].hand.Length==8&&p.state.chain.Length==0,
+                "khoi","phong-an",1,18,96,Collect,9110));
+            for(int k=0;k<300&&(!DrawerOpen||trayBoard!=Board||!TraySettled);k++)yield return Drawn;
+            var board=Board;
+            int rev=board.rev,grave=board.sides[0].grave.Length,first=board.sides[0].hand[0];
+            Verify(DrawerOpen&&trayBoard==board&&TraySettled&&AskAt(Zone.Hand,0,0)>=0,"visible, settled discard");
+            yield return Press("Góc toàn sân");
+            Verify(WithoutPanels&&canPlay&&PointerReady,"wide view over a live question");
+            CommandKey(KeyCode.Alpha1);
+            Probe=CardPoint(0);ProbeClick=true;yield return Drawn;Probe=noPointer;
+            Verify(WithoutPanels&&Board==board&&Board.rev==rev&&Board.sides[0].hand.Length==8&&
+                Board.sides[0].grave.Length==grave&&!hasChoice,"hidden question ignores the hand key and click");
+            yield return Press("Trở về sân");
+            CommandKey(KeyCode.Alpha1);
+            Verify(Board.rev==rev+1&&Board.sides[0].hand.Length==7&&Board.sides[0].grave.Length==grave+1&&
+                Board.sides[0].grave[grave]==first,"same shortcut discards exactly once when visible");
+            yield return Decided();
+        }
+        IEnumerator ReaderFocusAudit()
+        {
+            yield return Reach("different hand faces",p=>Turn(p)&&p.state.rev==0&&p.state.sides[0].hand.Length==5&&
+                p.state.sides[0].hand[0]!=p.state.sides[0].hand[4]&&PickOf(p,"summon",Zone.Hand,0)>=0,"meo","meo");
+            var hand=Board.sides[0].hand;
+            Probe=CardPoint(4);yield return Drawn;yield return Drawn;
+            Verify(preview.id==hand[4],"hover reads the fifth card");
+            CommandKey(KeyCode.Alpha1);
+            for(float until=uiTime+1.1f;uiTime<until;)yield return Drawn;
+            Verify(selectedId==hand[0]&&reader.id==hand[0]&&preview.id<0&&Picks[picked].slot==0,
+                "a stationary mouse never covers the selected card's rules");
+            Probe=CardPoint(4)+new Vector2(6,0);yield return Drawn;
+            Verify(preview.id==hand[4]&&previewPages.id==hand[4]&&selectedId==hand[0],"moving the mouse previews again");
+            Probe=noPointer;
+        }
         IEnumerator CommandKeyAudit()
         {
+            yield return OverviewDiscardAudit();
+            yield return ReaderFocusAudit();
             foreach(bool hint in new[]{false,true}){
                 yield return OpeningHand();yield return WaitForHuman(false);
                 for(float until=uiTime+.21f;uiTime<until;)yield return Drawn;

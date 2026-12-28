@@ -166,6 +166,14 @@ namespace MemeDuel
             var finished=again.Read();
             Verify(made.power==plain.power&&finished.ink.Sum()==0&&finished.Owned(plain.id)==old-needed+1&&
                 finished.stock.Sum(s=>s.bound)==gift.Length,"salvage and craft against the same grade");
+            Verify(page==Place.Arena&&showResult&&savedAtEnd&&!needsSave,"saved chapter result ready");
+            needsSave=true;saveIssue="QA";
+            resultEnter=true;yield return Drawn;yield return Drawn;
+            Verify(page==Place.Arena&&showResult&&!needsSave,"Enter saves again instead of skipping a failed save");
+            resultEnter=true;
+            for(int k=0;k<120&&page!=Place.Lines;k++)yield return Drawn;
+            Verify(page==Place.Lines&&part==1&&lineNumber==0&&wallet.Read().Version==finished.Version,
+                "keyboard opens the winning dialogue without another reward");
             File.WriteAllText(Path.Combine(audit,"ledger.log"),"Power entries "+rules.Count+"; bound "+gift.Length+
                 "; receipts "+finished.rewards.Count+"; open "+finished.history.Count+"; drops "+finished.history.Sum(h=>h.cards.Length)+
                 "; revision "+finished.revision+"; backup reward restored once; replay did not duplicate; craft preserved gift."+pages);
