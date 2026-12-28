@@ -221,7 +221,7 @@ namespace MemeDuel
                     // Follow a rebounding attacker back to its own spot. Breaking
                     // at the target after the return would teleport it across the field.
                     var point=strike.Full?here:hit;
-                    if(!strike.Full||StrikeAge>=StrikeTiming.Split-.24f)
+                    if(!strike.Full||StrikeAge>=CracksFrom)
                         Smash(attacker,Shot.id,point,pose,size,BreakAge(after),-strikeUnit);
                 }
             }
@@ -246,18 +246,24 @@ namespace MemeDuel
                 if(Falls(defender)){
                     if(!strike.Full)at=dst+strikeUnit*.15f;
                     PlaceActing(defender,id,at,rot);
-                    if(!strike.Full||StrikeAge>=StrikeTiming.Split-.24f)
+                    if(!strike.Full||StrikeAge>=CracksFrom)
                         Smash(defender,id,at,rot,1,BreakAge(after),strikeUnit);
                     return;
                 }
             }
             PlaceActing(defender,id,at,rot);
         }
+        // The cracks run through the card from the blow on, long before it falls apart.
+        const float CracksFrom=.24f,CracksDone=.85f;
         void Smash(Station s,int id,Vector3 at,Quaternion pose,float size,float after,Vector3 way)
         {
-            s.face.enabled=s.shadow.enabled=false;
-            foreach(var under in s.stack)under.enabled=false;
-            BreakCard(id,at,pose,size*CardSize(s),after,way*(5.2f*blow)+Vector3.up*.9f,1.7f+1.2f*blow,Color.Lerp(Sun,hue,.35f));
+            s.face.enabled=false;
+            if(after>=0){
+                s.shadow.enabled=false;
+                foreach(var under in s.stack)under.enabled=false;
+            }
+            BreakCard(id,at,pose,size*CardSize(s),after,way*(5.2f*blow)+Vector3.up*.9f,1.7f+1.2f*blow,Alpha(Color.Lerp(Sun,hue,.35f),.15f),
+                strike.Full?Ease(CracksFrom,CracksDone,StrikeAge):1);
         }
         // The path of the card burns for as long as it is fast.
         void Streak(Vector3 head,Vector3 tail,float amount)

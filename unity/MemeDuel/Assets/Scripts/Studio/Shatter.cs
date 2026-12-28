@@ -21,7 +21,7 @@ namespace MemeDuel
             pieces=0;
         }
         // crack 1 with age 0 is a card that has just been hit and still holds together.
-        void BreakCard(int id,Vector3 at,Quaternion rotation,float size,float age,Vector3 push,float burst,Color glow)
+        void BreakCard(int id,Vector3 at,Quaternion rotation,float size,float age,Vector3 push,float burst,Color glow,float cracked=1)
         {
             if(age>=ShardLife)return;
             if(pieces==broken.Count)broken.Add(Bind(Node("Broken card",arena),Shape("Card.shards",CutCard),Paint("Shatter","pieces",Color.white)));
@@ -35,7 +35,8 @@ namespace MemeDuel
             fractureBlock.SetFloat(Age,Mathf.Max(0,age));
             fractureBlock.SetVector(Push,new Vector4(push.x,push.y,push.z,burst));
             fractureBlock.SetVector(Manner,new Vector4(1-Ease(.05f,.3f,age),3.4f,ShardLife,0));
-            fractureBlock.SetVector(Front,new Vector4(0,0,999,0));
+            // Cracked: how far the cracks have run from the middle of the card.
+            fractureBlock.SetVector(Front,new Vector4(at.x,at.z,cracked<1?1.5f*cracked:999,0));
             r.SetPropertyBlock(fractureBlock);
         }
         // Cells around uneven points, each a fan from its own middle. The middle knows how far the crack is.
