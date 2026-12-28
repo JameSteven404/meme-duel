@@ -67,8 +67,8 @@ namespace MemeDuel
             if(go>=0&&PhaseWay(new Vector2(both?971:1068,512),go,rows)){phaseMenu=null;Answer(go);return;}
             if(end>=0&&PhaseWay(new Vector2(both?1131:1068,512),end,rows)){phaseMenu=null;if(PhaseHint&&picked==end)Answer(end);else AskEnd(end);return;}
             // A press anywhere else only closes the choice. Nothing under it answers.
-            var all=R(-400,-400,2400,1700);
-            if(Hit(all,null,true)||Hit(all,null,true,1)){phaseMenu=null;GUIReset();}
+            var all=R(0,0,1600,900);
+            if(Hit(all,null,true,0,true)||Hit(all,null,true,1,true)){phaseMenu=null;GUIReset();}
         }
         bool PhaseWay(Vector2 at,int action,int rows)
         {

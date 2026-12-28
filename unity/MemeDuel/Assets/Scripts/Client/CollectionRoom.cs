@@ -1747,7 +1747,7 @@ namespace MemeDuel
             bool hover = Hot(close);
             Border(close, hover ? Rail : Card, hover ? Mint : Thin, 6);
             Mid(close, "×", 34, hover ? Mint : Ivory, Face.Bold);
-            if (Hit(close, "Đóng") || !panel.Contains(Mouse) && Hit(R(0, 0, 1600, 900))) Escape();
+            if (Hit(close, "Đóng") || !panel.Contains(Mouse) && Hit(R(0, 0, 1600, 900), bars: true)) Escape();
         }
 
         void Inspect(Action<int> openFraming)

@@ -253,7 +253,8 @@ namespace MemeDuel
         public static bool Inside=>Mouse.x>=0&&Mouse.y>=0&&Mouse.x<Size.x&&Mouse.y<Size.y;
         public static bool Hot(Rect r)=>!Block&&Inside&&r.Contains(Mouse);
         public static void ConsumePointer()=>Consumed=true;
-        public static bool Hit(Rect r,string note=null,bool quiet=false,int button=0)
+        // A press that only closes something may land on the black bars too.
+        public static bool Hit(Rect r,string note=null,bool quiet=false,int button=0,bool bars=false)
         {
             if(note!=null && !Block && Event.current.type==EventType.Repaint){
                 Inspected?.Invoke(note,r);
@@ -262,7 +263,7 @@ namespace MemeDuel
             var e=Event.current;
             bool click=Probe.HasValue?ProbeClick&&e.type==EventType.Repaint&&button==0:
                 e.type==EventType.MouseDown&&e.button==button;
-            if(!click||Consumed||!Hot(r))return false;
+            if(!click||Consumed||!Hot(r)&&!(bars&&!Block&&!Inside))return false;
             Consumed=true;
             if(!Probe.HasValue)e.Use();else ProbeClick=false;
             GUI.FocusControl(null);
