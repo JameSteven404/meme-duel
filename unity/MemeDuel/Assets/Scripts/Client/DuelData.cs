@@ -354,7 +354,7 @@ namespace MemeDuel
             SetupFace(tex,tag);
             try{
                 if(bytes==null || !tex.LoadImage(bytes,!personalize))
-                    throw new FileNotFoundException("Thiếu mặt bài "+tag+". Hãy chạy scripts/arena/build.ps1.");
+                    throw new FileNotFoundException("Thiếu mặt bài "+tag+". Hãy tải lại bản game đầy đủ.");
             }catch{
                 UnityEngine.Object.Destroy(tex);
                 throw;

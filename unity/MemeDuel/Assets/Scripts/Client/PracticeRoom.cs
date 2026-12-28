@@ -165,7 +165,7 @@ namespace MemeDuel
             if(match.tape.seed!=line.tape.seed)return;
             if(Board.turn>1){
                 // Say it once, in the match where the opening was missed.
-                if(coached!=null)trainingNotice="Qua lượt mở màn mà lá chính chưa ra sân. Mở Tạm dừng để đấu lại từ đầu.";
+                if(coached!=null)trainingNotice="Qua lượt mở màn mà lá chủ lực chưa ra sân. Mở Tạm dừng để đấu lại từ đầu.";
                 coached=null;return;
             }
             int goal=db.Id(line.goal);

@@ -221,7 +221,7 @@ namespace MemeDuel
             switch(p.act){
                 case "go":return p.stage=="battle_start"?"Vào giao tranh":p.stage=="end"?"Kết thúc lượt":p.stage=="battle_end"?"Sang Chính 2":"Tiếp tục";
                 case "summon":return "Triệu hồi thường";
-                case "set":return Board.actions[n].verb=="summon"?"Úp quái ở thế thủ":"Úp lá hỗ trợ";
+                case "set":return Board.actions[n].verb=="summon"?"Úp quái ở thế thủ":"Úp phép, bẫy";
                 case "flip":return "Triệu hồi lật";
                 case "turn":return Board.sides[0].units[p.slot].guard?"Chuyển sang công":"Chuyển sang thủ";
                 case "own_way":return "Gọi đặc biệt";

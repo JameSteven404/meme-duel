@@ -48,7 +48,7 @@ namespace MemeDuel
             var choice=await draft.Confirm();
             if(page!=Place.ClipRoom||clipDraft!=draft||choice==null)return;
             stage.Selection=choice;stage.PrintsOnly=false;
-            if(profile.reduced){Tell("Đã áp dụng. Tắt Giảm chuyển động trong Tùy chọn khi muốn xem cả cảnh.",6);return;}
+            if(profile.reduced){Tell("Đã áp dụng. Tắt Giảm chuyển động trong Cài đặt khi muốn xem cả cảnh.",6);return;}
             if(overlay!=Overlay.None){Tell("Đã áp dụng clip X1 cho lần mở game này.");return;}
             try{TrySealReplay();}
             catch(Exception){Tell("Chưa phát được cảnh Phá Phong Ấn.");}
@@ -108,7 +108,7 @@ namespace MemeDuel
                     privateArt|=prints.PrivateArt(id);
                     GUI.matrix=save;
                 }
-                Mid(R(104,560,864,56),busy?"Đang mở clip…":"Năm mảnh của Kẻ Nhảy Múa",29,Ivory,Face.Smash);
+                Mid(R(104,560,864,56),busy?"Đang mở clip…":"Năm mảnh của Vũ Công Người Brazil",29,Ivory,Face.Smash);
                 Mid(R(96,608,880,40),privateArt?"Có ảnh riêng. Vào Gốc meme để xem bản đi kèm.":"Chọn MP4 để xem và căn nhịp cú đánh.",19,privateArt?Sun:Pale);
             }
             if(loaded)ClipRuler(v,busy);
@@ -153,7 +153,7 @@ namespace MemeDuel
                     if(playing)v.Pause();else UseClip();
                     return;
                 }
-            }else if(Button(R(1072,608,448,64),profile.reduced?"Tùy chọn chuyển động":"Xem Phá Phong Ấn",Sun,!busy,20,true)){
+            }else if(Button(R(1072,608,448,64),profile.reduced?"Mở Cài đặt":"Xem Phá Phong Ấn",Sun,!busy,20,true)){
                 if(profile.reduced){Pop(Overlay.Options);return;}
                 TrySealReplay();return;
             }
@@ -170,7 +170,7 @@ namespace MemeDuel
                 Para(R(1304,752,216,56),info,16,Pale,Face.Plain,14);
                 Text(R(1072,808,448,32),profile.reduced?"Đang giảm chuyển động.":"Chỉ áp dụng trên máy này đến khi thoát.",15,Mute);
             }else{
-                string hint=profile.reduced?"Giảm chuyển động đang bật. Hãy tắt trong Tùy chọn nếu bạn muốn xem cảnh thắng.":
+                string hint=profile.reduced?"Giảm chuyển động đang bật. Hãy tắt trong Cài đặt nếu bạn muốn xem cảnh thắng.":
                     loaded?"Không có tiếng clip khả dụng. Game vẫn phát nhạc và hiệu ứng.":"Mặc định tắt tiếng clip. Lựa chọn chỉ có hiệu lực trên máy này đến khi thoát.";
                 Para(R(1072,760,440,72),hint,16,Mute,Face.Plain,14);
             }

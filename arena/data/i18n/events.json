@@ -376,17 +376,17 @@
    "Scala {0} • {1}"
   ],
   "event.setSupport": [
-   "Úp 1 lá hỗ trợ",
-   "Set 1 support card",
+   "Úp 1 lá phép, bẫy",
+   "Set 1 Spell or Trap",
    "魔法・罠カードを1枚セット",
    "마법·함정 카드 1장 세트",
-   "盖放1张辅助卡",
-   "覆蓋1張輔助卡",
-   "1 carta de apoyo colocada boca abajo",
-   "1 carta de suporte baixada",
-   "1 carte de soutien posée face verso",
-   "1 Unterstützungskarte verdeckt gesetzt",
-   "Posizionata 1 carta di supporto coperta"
+   "盖放1张魔法或陷阱",
+   "覆蓋1張魔法或陷阱",
+   "1 Mágica o Trampa colocada",
+   "1 Magia ou Armadilha baixada",
+   "1 Magie ou Piège posé",
+   "1 Zauber oder Falle gesetzt",
+   "Posizionata 1 Magia o Trappola"
   ],
   "event.reply": [
    "Đáp trả • {0}",

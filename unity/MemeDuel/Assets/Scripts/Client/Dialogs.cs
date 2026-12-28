@@ -390,7 +390,7 @@ namespace MemeDuel
             pilePage=G.Page(R(120,756,256,48),pilePage,pages);
             string hint=unverified>0?(showAllPrints?"Chọn một lá rồi bấm Gốc meme để xem phần còn thiếu.":
                 "Còn "+unverified+" lá chờ ảnh hoặc nguồn. Chọn Đủ bộ để xem cả danh sách."):
-                "Chuột phải để đọc chi tiết. Viền bạc hà là lựa chọn hợp lệ.";
+                "Chuột phải để đọc chi tiết. Lá viền xanh là lá chọn được.";
             Text(R(408,756,784,48),hint,16,Pale);
             if(Button(R(1256,768,224,48),"Quay lại",null))ClosePopup();
         }

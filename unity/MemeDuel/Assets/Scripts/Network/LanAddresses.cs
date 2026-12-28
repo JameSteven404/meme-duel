@@ -47,7 +47,7 @@ namespace MemeDuel
             if(invite.Length>160||colon<1||slash<=colon+1)
                 return "Lời mời cần đủ địa chỉ, cổng và mã theo mẫu IPv4:cổng/mã.";
             string ip=invite.Substring(0,colon).Trim();
-            if(!Private(ip)&&ip!="127.0.0.1")return "Kiểm tra địa chỉ IPv4 của máy chủ ở đầu lời mời.";
+            if(!Private(ip)&&ip!="127.0.0.1")return "Kiểm tra địa chỉ IPv4 của chủ phòng ở đầu lời mời.";
             string port=invite.Substring(colon+1,slash-colon-1).Trim();
             if(!int.TryParse(port,NumberStyles.None,CultureInfo.InvariantCulture,out int n)||n<1024||n>65535)
                 return "Kiểm tra số cổng giữa dấu hai chấm và dấu gạch chéo.";
@@ -105,7 +105,7 @@ namespace MemeDuel
                 case "code":return "Kiểm tra đủ địa chỉ, cổng và mã. Nếu phòng đã đóng, hãy xin lời mời mới.";
                 case "deck":return "Không tìm thấy bộ bài này. Hãy chọn lại bộ mẫu.";
                 case "bind":return "Không mở được địa chỉ này. Làm mới danh sách hoặc chọn mạng khác.";
-                case "connect":return "Không tới được máy chủ. Kiểm tra cùng mạng, quyền kết nối riêng và thử đổi chủ phòng.";
+                case "connect":return "Không tới được máy của chủ phòng. Kiểm tra hai máy cùng mạng, quyền kết nối mạng riêng, rồi thử đổi người mở phòng.";
                 case "full":return "Phòng này đã có hai người. Hãy dùng lời mời mới.";
                 case "version":return waitingForGuest
                     ?"Bạn đấu dùng bản game khác. Hãy so mã BẢN trên hai máy. Lời mời này vẫn dùng được đến khi hết giờ."

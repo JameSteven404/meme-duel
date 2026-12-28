@@ -214,7 +214,7 @@ namespace MemeDuel
                         break;
                     case "set":
                         if(e.Where==Zone.Unit)Add("setunit","Úp 1 quái",e.side,e.slot);
-                        else Add("set","Úp 1 lá hỗ trợ",e.side,e.Where==Zone.Ground?-1:e.slot);
+                        else Add("set","Úp 1 lá phép, bẫy",e.side,e.Where==Zone.Ground?-1:e.slot);
                         openCost.Clear();
                         break;
                     case "flipped":if(e.Where==Zone.Unit)Add("flip","Lật lên • "+name,e.side,e.slot);break;
