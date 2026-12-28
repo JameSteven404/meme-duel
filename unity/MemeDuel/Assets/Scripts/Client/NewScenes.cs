@@ -196,7 +196,7 @@ namespace MemeDuel
                         }
                         if(called!=null&&e.from.Where==Zone.None&&e.id==called.id&&e.Where!=Zone.Unit){
                             // Stopped before it stood. The first link of that window is the one that did it.
-                            var fallen=Made(e.Where==Zone.Out?"exile":e.Where==Zone.Grave?"break":"return","Bị chặn • "+name,called.side,called.slot);
+                            var fallen=Made(e.Where==Zone.Out?"exile":e.Where==Zone.Grave?"break":"return","Bị vô hiệu • "+name,called.side,called.slot);
                             fallen.to=e.Where;fallen.dest=e.side;fallen.by=openChain.Count>0?openChain[0].link.n:0;
                             cues.Add(fallen);called=null;
                         }else if(e.Where==Zone.Hand&&e.from.Where is Zone.Deck or Zone.Grave or Zone.Out){

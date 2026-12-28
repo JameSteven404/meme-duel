@@ -100,7 +100,7 @@ namespace MemeDuel
             {
                 case "applied":label="Đã áp dụng";tint=Mint;break;
                 case "blocked":label="Đã bị chặn";tint=Sun;break;
-                case "negated":label="Bị chặn";tint=RoseText;break;
+                case "negated":label="Bị vô hiệu";tint=RoseText;break;
                 case "lost":label="Không xử lý được";tint=Sun;break;
                 case "ended":label="Ván đấu đã kết thúc";tint=Pale;break;
                 default:label="—";tint=Pale;break;

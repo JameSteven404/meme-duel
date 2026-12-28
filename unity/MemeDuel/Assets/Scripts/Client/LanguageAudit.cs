@@ -48,7 +48,7 @@ namespace MemeDuel
                 "Đáp lại #8","Mở chuỗi","Chọn 3 lá làm nguyên liệu.","Cần chọn thêm 2 lá.","Chọn thêm 1 lá.","Enter để chọn nguyên liệu",
                 "Trả 800 LP","Đã dùng 2 nguyên liệu.","Loại Mèo Cau Có khỏi mộ để gọi đặc biệt.",
                 "Lượt 23 • Rút bài","Chọn lá bỏ xuống mộ để còn 6 lá trên tay","Úp 1 quái ở thế thủ",
-                "Mắt xích 2   /   Bị chặn","Bạn đánh trực tiếp từ ô quái 2 với 2200 công.",
+                "Mắt xích 2   /   Bị vô hiệu","Bạn đánh trực tiếp từ ô quái 2 với 2200 công.",
                 "Đối thủ đánh trực tiếp từ ô chung phải với 2400 công.","Thang 3 • Mèo Cau Có",
                 "Triệu hồi • Mèo Cau Có","Mèo Cau Có • 1800 công","Mèo Cau Có đã về tay địch.",
                 "Có 1.800 công. Bị phá lần đầu sẽ về bộ phụ.","Có 1.800 công. Khi đánh, tung 3 xu để tăng công.",
@@ -66,7 +66,7 @@ namespace MemeDuel
                 foreach(string raw in new[]{"Mèo Cau Có","A113 52F0",custom})
                     Verify(!source.Contains(raw)||value.Contains(DuelLanguage.CardName(raw)),code+" • verbatim "+value);
                 if(!DuelLanguage.Native){
-                    foreach(string token in new[]{"ô chung","ô quái","hàng sau","công.","Vào sân","công,","thủ.","Bị chặn","Nước đi","Mặt sấp","Đối thủ","Mã bàn","tấn công"," lá","bản ","bộ mẫu"," trên ","trở lại","khung","Bản ghi"})
+                    foreach(string token in new[]{"ô chung","ô quái","hàng sau","công.","Vào sân","công,","thủ.","Bị vô hiệu","Nước đi","Mặt sấp","Đối thủ","Mã bàn","tấn công"," lá","bản ","bộ mẫu"," trên ","trở lại","khung","Bản ghi"})
                         Verify(!value.Contains(token),code+" • "+value);
                 }
                 if(code=="en"&&source.StartsWith("Nước 7"))Verify(value.StartsWith("Move 7"),"water vs. move");

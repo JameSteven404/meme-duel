@@ -49,7 +49,7 @@ Trong một bài học, mở **Tạm dừng → Danh sách bài → Nâng cao �
 
 Bấm một lá lúc đang lập hoặc giải luồng rep để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng rep đó. Sau khi giải xong, bấm **Đã giải luồng rep** ở bên phải bàn để xem nguyên nhân.
 
-Mở **Nhật ký** rồi bấm dòng ghi **Luồng rep** để phân biệt **Bị chặn** (lá khác chặn), **Không xử lý được** (thường vì đích không còn hợp lệ) và **Ván đấu đã kết thúc** (chưa kịp xử lý). **Chuyển động → Giảm** tắt phim luồng rep nhưng vẫn giữ nhật ký.
+Mở **Nhật ký** rồi bấm dòng ghi **Luồng rep** để phân biệt **Bị vô hiệu** (lá khác vô hiệu nó), **Đã bị chặn** (gặp lá chắn không vỡ), **Không xử lý được** (thường vì đích không còn hợp lệ) và **Ván đấu đã kết thúc** (chưa kịp xử lý). **Chuyển động → Giảm** tắt phim luồng rep nhưng vẫn giữ nhật ký.
 
 Từ sảnh, bạn cũng có thể chọn **Xem triệu hồi → Khẩu chiến và đáp trả → Tập đáp trả** để mở thẳng bài 13.
 

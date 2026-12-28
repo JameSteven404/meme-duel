@@ -467,17 +467,17 @@
    "Tentativo di Evocazione • {0}"
   ],
   "event.negated": [
-   "Bị chặn • {0}",
-   "Stopped • {0}",
+   "Bị vô hiệu • {0}",
+   "Negated • {0}",
    "無効 • {0}",
    "무효 • {0}",
-   "已被阻止 • {0}",
-   "已被阻止 • {0}",
-   "Acción bloqueada • {0}",
-   "Ação bloqueada • {0}",
-   "Action bloquée • {0}",
-   "Gestoppt • {0}",
-   "Azione bloccata • {0}"
+   "被无效 • {0}",
+   "被無效 • {0}",
+   "Acción negada • {0}",
+   "Ação negada • {0}",
+   "Action annulée • {0}",
+   "Annulliert • {0}",
+   "Azione annullata • {0}"
   ],
   "event.battleCutShort": [
    "Pha giao tranh kết thúc sớm",
@@ -1481,17 +1481,17 @@
    "Anello della catena {0}   /   {1}"
   ],
   "client.chainBlocked": [
-   "Bị chặn",
+   "Bị vô hiệu",
    "Negated",
    "無効",
    "무효",
-   "已被阻止",
-   "已被阻止",
-   "Bloqueado",
-   "Bloqueado",
-   "Bloqué",
-   "Gestoppt",
-   "Bloccato"
+   "被无效",
+   "被無效",
+   "Negado",
+   "Negado",
+   "Annulé",
+   "Annulliert",
+   "Annullato"
   ],
   "client.replayTurns": [
    "{0} lượt",

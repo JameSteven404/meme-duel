@@ -33,7 +33,7 @@ namespace MemeDuel
         static string LinkResult(string status)
         {
             switch(status){
-                case "negated":return "Bị chặn";
+                case "negated":return "Bị vô hiệu";
                 case "lost":return "Không xử lý được";
                 case "applied":return "Đã áp dụng";
                 case "blocked":return "Đã bị chặn";

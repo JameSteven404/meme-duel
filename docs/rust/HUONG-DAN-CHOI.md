@@ -49,7 +49,8 @@ Bấm một lá lúc đang lập hoặc giải luồng rep để tạm dừng v�
 
 Mở **Nhật ký** rồi bấm dòng ghi **Luồng rep**. Đọc cột **Kết quả** và bấm lá trong cột **Nguyên nhân** nếu có.
 
-- **Bị chặn** nghĩa là một lá khác đã vô hiệu rep này.
+- **Bị vô hiệu** nghĩa là một lá khác đã vô hiệu rep này.
+- **Đã bị chặn** nghĩa là rep này gặp lá chắn không vỡ nên không làm được gì khác.
 - **Không xử lý được** xuất hiện khi hiệu ứng không làm được gì, thường vì đích đã chọn không còn hợp lệ. Nếu lá cần hồi sinh đã rời mộ, game không chọn lá khác thay thế.
 - Khi **ván đấu đã kết thúc**, các rep còn chờ sẽ không được xử lý.
 
