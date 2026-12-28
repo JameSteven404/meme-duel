@@ -43,7 +43,8 @@ namespace MemeDuel
         int ownPrice=-1;
         (int seat,int index)? carried;
         bool causes;
-        bool Lone=>Shot.way=="alone";
+        // Behind the film of a chain it only takes its turn after the links.
+        bool Lone=>Shot.way=="alone"&&!wasReply;
         bool Telling=>Lone&&Shot.kind=="effect";
         // A covered card on the table is held open long enough to be read.
         float Reading=>Array.Exists(goalView.cues,e=>e.kind=="shown"&&e.slot>=0&&e.id>=0)?.9f:0;
@@ -118,9 +119,12 @@ namespace MemeDuel
                 var links=wasReply?Array.ConvertAll(goalView.resolution,l=>l.link):goalView.chain;
                 for(int i=links.Length-1;i>=0;i--){
                     var link=links[i];
-                    if(link.acts>0&&link.id>=0)tales.Add(Begin(new Cue{kind="effect",side=link.side,id=link.id,
+                    // Told once: here, or by the panel.
+                    if(link.acts>0&&link.id>=0&&!chainBeats.Exists(b=>b.phase==LinkPhase.Resolve&&b.index==i))tales.Add(Begin(new Cue{kind="effect",side=link.side,id=link.id,
                         slot=link.from,zone=link.zone,by=link.n,aims=link.Points}));
                 }
+                int next=wasReply?Array.FindIndex(goalView.cues,e=>e.way=="alone"):-1;
+                if(next>=0)tales.Add(Begin(goalView.cues[next]));
             }
             if(tales.Count==0)return;
             Tale Of(int by)=>by>0?tales.Find(t=>t.cue.by==by):null;
@@ -128,7 +132,8 @@ namespace MemeDuel
             foreach(var t in tales)if(t.cue.aims!=null)foreach(var a in t.cue.aims)
                 if(a.Where==Zone.Grave)Touch(t,Find(Zone.Grave,a.side));
                 else if(a.OnTable&&Find(a.Where,a.side,Math.Max(0,a.slot)) is Station s&&Lies(previousView.sides[a.side],s)!=-2&&
-                    !exits.Exists(e=>e.zone==s&&e.by!=t.cue.by))Touch(t,s);
+                    // A later link has a lower number. What only that one takes away is still there for this one.
+                    !exits.Exists(e=>e.zone==s&&(e.by==0||e.by>t.cue.by)))Touch(t,s);
             foreach(var e in goalView.cues)if(Of(e.by) is Tale t){
                 if(e.kind is "draw" or "sent")Touch(t,PilePose(e.zone,e.side).at);
                 else if(e.kind is "damage" or "heal"&&e.way!="cost")Touch(t,DefendedUI(e.side));
@@ -169,7 +174,9 @@ namespace MemeDuel
                 Touch(t,s);
                 if(s!=destination)held.Add((s,e.by));
             }
-            if(!Lone)tales.RemoveAll(t=>t.reached.Count==0&&!changes.ContainsValue(t.cue.by)&&Tosses(t).Length==0);
+            // A card that only calls itself is told by its arrival.
+            if(!Lone)tales.RemoveAll(t=>t.reached.Count==0&&!changes.ContainsValue(t.cue.by)&&Tosses(t).Length==0&&
+                Array.Exists(goalView.cues,e=>e.kind is "summon" or "extra"&&e.by==t.cue.by&&e.id==t.cue.id));
             causes=changes.Count>0||tales.Exists(t=>t.reached.Count>0||!Lone);
             if(Lone)tales[0].hit=Telling?Arrives(tales[0]):.54f;
             else for(int i=0;i<tales.Count;i++){

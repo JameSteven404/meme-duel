@@ -38,7 +38,8 @@ namespace MemeDuel
                 int link=stage.LinkNow;
                 Verify(link>=1&&link<=stage.VisibleLinks,"visible link "+link);
                 if(stage.Attaching||stage.Sealing){
-                    if(solved.Count>0||stage.Attaching&&sealing){added.Clear();solved.Clear();sealing=false;}
+                    // A chain that stopped to ask is not closed a second time, so the first link of the next one starts over.
+                    if(solved.Count>0||stage.Attaching&&(sealing||link==1&&added.Count>1)){added.Clear();solved.Clear();sealing=false;}
                     for(int j=0;j<stage.VisibleLinks;j++)Verify(stage.OutcomeAt(j)==null,"no early verdict");
                     if(stage.Attaching&&(added.Count==0||added[added.Count-1]!=link)){
                         Verify(!sealing&&link==added.Count+1,"links come in order "+link);

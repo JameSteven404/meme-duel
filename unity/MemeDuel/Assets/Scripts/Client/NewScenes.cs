@@ -134,7 +134,8 @@ namespace MemeDuel
             void Claim(int n)
             {
                 var link=openChain[n-1];
-                if(link.outcome=="applied"||link.outcome==""&&mark<cues.Count)link.link.acts=link.link.acts==0?1:2;
+                // One that has told its work before a question and has nothing to add stays told.
+                if(link.outcome=="applied"&&link.link.acts==0||link.outcome is "applied" or ""&&mark<cues.Count)link.link.acts=link.link.acts==0?1:2;
                 openChain[n-1]=link;
                 if(shown&&revealedBy<0)revealedBy=link.link.id;
                 for(;mark<cues.Count;mark++){var c=cues[mark];c.by=openChain[n-1].link.n;cues[mark]=c;}
@@ -165,7 +166,9 @@ namespace MemeDuel
                 if(openChain.Count>0&&openChain.TrueForAll(l=>l.outcome.Length>0)){
                     // A lone effect that nobody answered needs no chain panel.
                     var first=openChain[0];
-                    if(openChain.Count==1&&first.outcome=="applied"&&first.link.id>=0&&Clear(first.link.n))Solo(first.link);
+                    if(openChain.Count==1&&first.outcome=="applied"&&first.link.id>=0&&(first.link.acts<0||Clear(first.link.n))){
+                        if(first.link.acts>=0)Solo(first.link);
+                    }
                     // shortcut: one packet shows its longest chain. A second one in the same answer only keeps its cues.
                     else if(film==null||openChain.Count>=film.Length)film=openChain.ToArray();
                 }

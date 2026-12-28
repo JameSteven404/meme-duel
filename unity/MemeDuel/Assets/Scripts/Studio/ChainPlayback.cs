@@ -105,7 +105,9 @@ namespace MemeDuel
                 bool single=replies.Count==1;
                 // A panel that only says that the chain is closed must still be seen.
                 bool only=chainBeats.Count==0&&Array.TrueForAll(next.resolution,OnTheTable);
-                QueueLink(LinkPhase.Seal,replies.Count-1,only?.6f:full&&!single?.5f:.2f);
+                // A chain that has already begun to do its work was closed before the question.
+                if(!Array.Exists(next.resolution,r=>r.link.acts is <0 or 2))
+                    QueueLink(LinkPhase.Seal,replies.Count-1,only?.6f:full&&!single?.5f:.2f);
                 for(int i=replies.Count-1;i>=0;i--){
                     var outcome=next.resolution[i].outcome;
                     bool explain=outcome=="negated"||outcome=="lost";
@@ -121,7 +123,7 @@ namespace MemeDuel
                 // The answer was to pass. All that is left is to take the panel away.
                 QueueLink(LinkPhase.Attach,replies.Count-1,.95f);
                 replyTime=replyLength-PanelFade;currentLink=replies.Count-1;linkPhase=LinkPhase.Attach;
-            }else replies.Clear();
+            }else if(!wasReply)replies.Clear();
         }
         // Long words stay longer. Those that a link above has just said need no second reading.
         float ReadTime(int index)
@@ -133,11 +135,11 @@ namespace MemeDuel
         // An earlier step has told this link, or the scene after the panel will. See PlanCause.
         bool OnTheTable(ResolvedLink r)
         {
-            if(r.outcome!="applied")return false;
+            if(r.outcome!="applied"||r.link.id<0)return false;
             if(r.link.acts<0)return true;
             // A blow or a big summon takes the whole scene for itself.
             if(Shot.kind=="attack"||Shot.kind is "summon" or "extra"&&(!string.IsNullOrEmpty(Shot.entry)||db.cards[Shot.id].level>=7))return false;
-            return r.link.id>=0&&(r.link.Points?.Length>0||Array.Exists(goalView.cues,e=>e.by==r.link.n&&e.kind is not ("spell" or "trap" or "effect")));
+            return r.link.Points?.Length>0||Array.Exists(goalView.cues,e=>e.by==r.link.n&&e.kind is not ("spell" or "trap" or "effect"));
         }
         void StartChainBeat(int cursor)
         {
