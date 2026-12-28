@@ -356,14 +356,9 @@ impl Eye<'_> {
                 let units = aims.iter().map(|t| self.s.c(t.uid).slot as i8);
                 units.chain(direct.then_some(-1)).collect()
             }
-            _ if self.s.c(u).zone == Zone::Extra => {
-                // Nguyên liệu chưa chọn: ô mở ra khi quái của mình rời sân cũng tính. Lõi vẫn hỏi lại nếu ô đó không được.
-                let own: Vec<Uid> = self.s.units(p.seat).collect();
-                let mut v = self.s.spots(p.seat, u, &[]);
-                v.extend(self.s.spots(p.seat, u, &own));
-                v.sort_unstable();
-                v.dedup();
-                v.into_iter().map(|k| k as i8).collect()
+            // Nguyên liệu chưa chọn. Chọn bộ không mở được ô đó thì lõi hỏi lại ô.
+            Act::Synchro | Act::Xyz | Act::Link => {
+                self.s.reach(u).into_iter().map(|k| k as i8).collect()
             }
             _ => vec![],
         }

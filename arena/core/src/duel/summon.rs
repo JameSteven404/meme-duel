@@ -24,6 +24,8 @@ struct Mix {
     sum: Sum,
     /// Lá đã rời sân để trả phí, ô của nó cũng trống (SUM-12).
     gone: Vec<Uid>,
+    /// Chỉ tính những bộ nguyên liệu mở được đúng ô này.
+    want: Option<u8>,
 }
 impl Mix {
     fn assign(&self, part: usize, took: usize, left: &[usize]) -> bool {
@@ -66,10 +68,10 @@ impl Mix {
     fn full(&self, s: &State, got: &[usize]) -> bool {
         let used = got.iter().map(|i| self.pool[*i]);
         let cards = || used.chain(self.gone.iter().copied()).collect::<Vec<_>>();
-        !got.is_empty()
-            && self.adds_up(got)
-            && self.assign(0, 0, got)
-            && !s.spots(self.seat, self.boss, &cards()).is_empty()
+        !got.is_empty() && self.adds_up(got) && self.assign(0, 0, got) && {
+            let open = s.spots(self.seat, self.boss, &cards());
+            self.want.map_or(!open.is_empty(), |k| open.contains(&k))
+        }
     }
     fn max(&self) -> usize {
         self.parts
@@ -517,6 +519,15 @@ impl State {
         };
         self.recipe(seat, boss, pool, sum)
     }
+    /// Ô mà ít nhất một bộ nguyên liệu hợp lệ đưa quái Synchro, Xyz, Link này vào được.
+    pub(super) fn reach(&self, boss: Uid) -> Vec<u8> {
+        let mut mix = self.mix(boss);
+        let opens = |k: &u8| {
+            mix.want = Some(*k);
+            mix.possible(self)
+        };
+        (0..7).filter(opens).collect()
+    }
     fn recipe(&self, seat: Seat, boss: Uid, mut pool: Vec<Uid>, sum: Sum) -> Mix {
         let needs = &self.row(boss).needs;
         pool.retain(|u| needs.iter().any(|p| self.suits(&p.of, *u, seat)));
@@ -546,6 +557,7 @@ impl State {
             pool,
             sum,
             gone: vec![],
+            want: None,
         }
     }
     fn level_of(&self, u: Uid) -> i32 {
@@ -730,6 +742,7 @@ impl State {
                 Sum::AtLeast(want)
             },
             gone: gone.to_vec(),
+            want: None,
         }
     }
     pub(super) fn rites(

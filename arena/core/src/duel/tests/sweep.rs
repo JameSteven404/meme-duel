@@ -712,3 +712,35 @@ fn goi_thuong_them_khong_cong_don() {
     d.calm();
     assert!(d.can(Act::Summon, c), "lượt sau gọi lại được");
 }
+/// ZONE-6: quái giữ ô Extra không làm nguyên liệu được thì ô Extra kia không sáng.
+#[test]
+fn o_extra_thu_hai_chi_sang_khi_vao_duoc() {
+    let mut s = real();
+    let held = s.extra(0, "CW-E5");
+    s.mv(held, Zone::Monster, 5, Why::Rule);
+    let ah = s.unit(0, "AH-10");
+    s.m(ah).slot = 3;
+    let boss = s.extra(0, "AH-E1");
+    let mut d = s.duel();
+    let v = d.view(0);
+    let link = v.actions.iter().find(|a| a.act == "link").unwrap();
+    assert_eq!(link.places, [1], "chỉ ô chính dưới mũi tên của CW-E5");
+    d.go(Act::Link, boss).calm();
+    assert_eq!(d.live.c(boss).slot, 1);
+}
+/// Ô chính vừa trống vì lá đứng đó làm nguyên liệu cũng sáng, dù mũi tên trỏ vào nó là của quái còn ở lại.
+#[test]
+fn o_do_nguyen_lieu_de_lai_cung_sang() {
+    let mut s = real();
+    let held = s.extra(0, "CW-E5");
+    s.mv(held, Zone::Monster, 5, Why::Rule);
+    let ah = s.unit(0, "AH-10");
+    s.m(ah).slot = 1;
+    let boss = s.extra(0, "AH-E1");
+    let mut d = s.duel();
+    let v = d.view(0);
+    let link = v.actions.iter().find(|a| a.act == "link").unwrap();
+    assert_eq!(link.places, [1]);
+    d.go(Act::Link, boss).calm();
+    assert_eq!(d.live.c(boss).slot, 1);
+}
