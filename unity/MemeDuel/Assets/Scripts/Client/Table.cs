@@ -376,12 +376,12 @@ namespace MemeDuel
                 else if(s.zone==Zone.Unit && s.occupied){
                     var u=p.units[s.index];
                     bool counts=StoneStats(s,ref u,stage.PrintBounds(s,s.guard),s.side==1,r.width);
-                    var tag=counts?"":u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
+                    var tag=counts?"":UnitTag(s,u);
                     if(tag!=""){
                         // The rival's numbers take the upper edge.
                         var word=R(r.center.x-36,s.side==1?r.yMax-24:r.y-1,72,22);
                         Box(word,Ink,4);
-                        Mid(word,tag,13,u.muted?RoseText:Ivory);
+                        Mid(word,tag,13,tag is "KHÓA" or "BỊ CHẶN"?RoseText:Ivory);
                     }
                 }else if((s.zone==Zone.Unit||s.zone==Zone.Back)&&!s.occupied){
                     Color tone=can?Mint:C(0xb4ceff,.46f);

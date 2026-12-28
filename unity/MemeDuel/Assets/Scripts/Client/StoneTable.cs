@@ -144,6 +144,17 @@ namespace MemeDuel
             if(!link)Value(true,u.def,entry.def,d);
         }
 
+        // An attack counts once it has been fought out or stopped, not when it is declared.
+        string UnitTag(Station s,in Fighter u)
+        {
+            var stopped=stage.Stopped(s);
+            if(stopped==true)return "BỊ CHẶN";
+            if(u.muted)return "KHÓA";
+            if(s.count>0)return "X "+s.count;
+            var from=packet.view?.fight?.from;
+            bool open=stopped==false||from!=null&&from.Where==Zone.Unit&&from.side==s.side&&from.slot==s.index;
+            return u.used&&!open?"ĐÃ ĐÁNH":"";
+        }
         void StoneMarks(Station s,Rect r,bool can,bool over)
         {
             var p=Board.sides[s.side];
@@ -162,8 +173,8 @@ namespace MemeDuel
                 bool above=s.side==1;
                 var card=stage.PrintBounds(s,s.guard);
                 bool counts=StoneStats(s,ref u,card,above,r.width);
-                var tag=counts?"":u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
-                if(tag!="")Outlined(R(card.center.x-60,card.center.y-13,120,26),tag,16,u.muted?RoseText:Ivory,Face.Bold);
+                var tag=counts?"":UnitTag(s,u);
+                if(tag!="")Outlined(R(card.center.x-60,card.center.y-13,120,26),tag,16,tag is "KHÓA" or "BỊ CHẶN"?RoseText:Ivory,Face.Bold);
             }else if(s.zone==Zone.Deck||s.zone==Zone.Extra){
                 string name=s.zone==Zone.Deck?"BỘ":"PHỤ",count=InPile(s).ToString();
                 if((profile.coach||over)&&page==Place.Arena){

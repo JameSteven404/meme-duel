@@ -18,6 +18,15 @@ namespace MemeDuel
         float StrikePoint=>strike.Full?strike.WindUp:touchAt*(Direct?ArrivalAt:FightAt);
         public float StrikeAge=>Elapsed-StrikePoint;
         bool Connected=>Direct&&Shot.n>0;
+        // Whether an effect that stops the attack of this monster has reached it. Null: nothing stops it now.
+        internal bool? Stopped(Station s)
+        {
+            if(!Busy||reduced||goalView==null)return null;
+            foreach(var e in goalView.cues)if(e.kind=="stopped"&&s==Find(Zone.Unit,e.side,e.slot))
+                // The same moment at which Rebound() throws it back.
+                return ActionTime>=(causes?HitAt(e.by):.36f);
+            return null;
+        }
         // What a fighter counts for, shown at the place it struck from until its card breaks: the numbers decide the blow.
         internal bool InFight(Station s,out Fighter u,out int seat)
         {
