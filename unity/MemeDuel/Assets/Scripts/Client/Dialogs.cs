@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using static MemeDuel.G;
 using static MemeDuel.Swatch;
 using static MemeDuel.DuelStage;
@@ -34,17 +35,21 @@ namespace MemeDuel
                 $"Library setup (ms) • examples {examplesMs:0.0} • index {indexMs:0.0} • open {clock.Elapsed.TotalMilliseconds-examplesMs-indexMs:0.0}"));
         }
         // A match reads the copy in the profile, not the shelf. Saving that deck has to change both.
-        bool RefreshOwnDeck(Deck deck,bool legal)
+        bool RefreshOwnDeck(Deck known,Deck deck,bool legal)
         {
             var custom=profile.custom;var parked=profile.parked;
             bool active=custom?.id==deck.id;
             if(!active&&parked?.id!=deck.id)return true;
             if(!legal)return false;
+            // A list played but never saved exists nowhere else. It goes to the shelf before another version replaces it.
+            var mine=active?custom:parked;
+            if(!SameList(mine,known)&&!libraryRoom.KeepPrevious(mine,deck,out _))return false;
             if(active)profile.custom=deck.Copy();else profile.parked=deck.Copy();
             if(SaveProfile())return true;
             profile.custom=custom;profile.parked=parked;
             return false;
         }
+        bool SameList(Deck a,Deck b)=>a.main.Concat(a.extra).Select(db.Id).SequenceEqual(b.main.Concat(b.extra).Select(db.Id));
         void EscapeLibrary(){if(!libraryRoom.Escape())Change(returnPlace);}
         void DrawLibrary()
         {

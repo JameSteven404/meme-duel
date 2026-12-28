@@ -76,8 +76,15 @@ namespace MemeDuel
                 yield return Press("Lưu bộ");
                 string now=JsonUtility.ToJson(profile.custom);
                 Verify(now!=played&&libraryRoom.Shelved(profile.custom)&&JsonUtility.ToJson(ReadProfile().custom)==now,"a match plays the list just saved "+save);
-                Verify(libraryRoom.KeepPrevious(custom,profile.custom,out bool twice)&&!twice&&libraryRoom.ReadAgain()==shelved+1,"no second entry for the same deck "+save);
+                Verify(libraryRoom.ReadAgain()==shelved+1,"no second entry for the same deck "+save);
             }
+            // A list played but never saved has the ID of an older one on the shelf. Neither way of replacing it may lose it.
+            var latest=profile.custom;profile.custom=custom;
+            libraryRoom.ExchangeForTest();yield return Drawn;
+            yield return Press("Lưu bộ");
+            Verify(libraryRoom.Shelved(profile.custom)&&libraryRoom.ArchivedCopies(custom)==1,"saving the older version shelves the unsaved list first");
+            Verify(libraryRoom.KeepPrevious(latest,profile.custom,out bool stored)&&stored&&libraryRoom.ArchivedCopies(latest)==1,
+                "and so does choosing it");
             string legal=JsonUtility.ToJson(profile.custom);
             libraryRoom.ChangeDraftForTest();yield return Drawn;
             yield return Press("Lưu nháp");Snap("draft-kept");
