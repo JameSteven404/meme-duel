@@ -298,17 +298,25 @@ namespace MemeDuel
             foreach(string key in new[]{"hit-heavy","hit-final","heal"}){
                 heard.Clear();profile.familiar=0;
                 OpenProbe(key);
-                int launched=-1,cued=-1,met=-1,points=-1,horn=-1,n=0;
+                int launched=-1,cued=-1,met=-1,points=-1,still=-1,horn=-1,n=0;
+                float thud=0;
                 for(;n<1350&&(playingReplay||stage.Busy);n++){
                     int before=heard.Count;
                     yield return Drawn;
                     for(int i=before;i<heard.Count;i++){
                         if(heard[i]=="attack")launched=n;
-                        if(heard[i]=="damage")points=n;
+                        if(heard[i]=="damage"){
+                            points=n;
+                            string clip=Array.Find(audioBus.GetComponentsInChildren<AudioSource>(),
+                                s=>s.isPlaying&&s.clip&&(s.clip.name=="mat-diem-1"||s.clip.name.StartsWith("count ")))?.clip.name;
+                            Verify(clip!=null,"no counter sound in "+key);
+                            thud=(7+(clip[0]=='c'?int.Parse(clip.Substring(6)):0))*DuelAudio.CountTick;
+                        }
                         if(heard[i]=="horn")horn=n;
                         if(heard[i] is "directHit" or "finishHit")cued=n;
                     }
                     if(met<0&&stage.DirectContact)met=n;
+                    if(points>=0&&still<0&&stage.Striking&&stage.CounterTime>=1)still=n;
                     if(stage.Busy&&!Board.Over){
                         int low=Mathf.Min(stage.Points(0,Board.sides[0].lp),stage.Points(1,Board.sides[1].lp));
                         if(low<=2000)Verify(audioBus.Playing==Tune.Tense,"tense at "+low);
@@ -327,6 +335,7 @@ namespace MemeDuel
                 bool last=key=="hit-final";
                 Verify(heard.FindAll(k=>k=="damage").Count==1&&Math.Abs(points-met-(last?33:36))<=1,
                     "count cue follows the hit "+key+" "+points+"/"+met);
+                Verify(still>points&&Mathf.Abs((still-points)/30f-thud)<.06f,"the thud falls as the points stand still "+key+" "+points+"/"+still+" "+thud);
                 Verify(heard.FindAll(k=>k=="finishHit").Count==(last?1:0)&&
                     heard.FindAll(k=>k=="directHit").Count==(last?0:1),"one battle voice "+all);
                 Verify(heard.Contains("horn")==last&&heard.Contains("quake")==last&&heard.Contains("lose")==last,"only the last blow is a finish: "+all);

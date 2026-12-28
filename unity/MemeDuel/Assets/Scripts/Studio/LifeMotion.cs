@@ -12,8 +12,9 @@ namespace MemeDuel
         float Remaining=>Mathf.Max(.04f,bodyLength-ImpactTime);
         public float PointFeedback=>!Busy||Responding||Finale?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
         public float CounterTime=>strike.Full?Mathf.InverseLerp(strike.CountAt,strike.CountEnd,StrikeAge):
-            Mathf.InverseLerp(ImpactTime+Mathf.Min(.102f,.23f*Remaining),
-            ImpactTime+Mathf.Min(.802f,.903f*Remaining),Elapsed);
+            Mathf.InverseLerp(ImpactTime+Mathf.Min(.102f,.23f*Remaining),ImpactTime+CountLength,Elapsed);
+        // From the first tick to the last digit.
+        float CountLength=>strike.Full?strike.CountEnd-strike.CountAt:Mathf.Min(.802f,.903f*Remaining);
         public float EdgeIntensity(int seat)
         {
             if(!Busy||Responding||Finale||reduced)return 0;
@@ -55,7 +56,7 @@ namespace MemeDuel
             // A full take starts its first sample on the first changing digit.
             if(!countHeard&&(!strike.Full||StrikeAge>=strike.CountAt)){
                 countHeard=true;
-                if(lifeTo[0]<lifeFrom[0]||lifeTo[1]<lifeFrom[1])sound?.Cue("damage");
+                if(lifeTo[0]<lifeFrom[0]||lifeTo[1]<lifeFrom[1])sound?.Cue("damage",DuelAudio.TicksFor(CountLength));
                 if(lifeTo[0]>lifeFrom[0]||lifeTo[1]>lifeFrom[1])sound?.Cue("heal");
             }
             if(!lifeHit){lifeHit=true;ReactToPoints();}
