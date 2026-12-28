@@ -12,6 +12,7 @@ using UnityEngine;
 
 namespace UnityEngine
 {
+    internal struct Color {}
     internal static class Application { internal static string root; public static string persistentDataPath=>root??throw new InvalidOperationException("Private path only"); }
     internal static class Debug { public static void LogWarning(object text)=>Console.Error.WriteLine(text); }
     internal static class JsonUtility
@@ -40,6 +41,9 @@ namespace MemeDuel
     // Clans.Name runs unchanged. Only the display helper Clans.Line needs this stub.
     internal static class DuelLanguage { public static bool Native=>true; public static string Exact(string text)=>text; public static string Present(string text)=>text; }
     internal sealed class Happening { public string kind;public int n; }
+    // The colours of SummonNames are not under test.
+    internal static class G { public static Color C(int rgb)=>default; }
+    internal static class Swatch { public static readonly Color Sun=default,Rose=default; }
 }
 
 internal static class CollectionTest
@@ -519,14 +523,17 @@ internal static class CollectionTest
         }
         var forms=Rows("card-words.json","phrases");
         var themes=Rows("i18n/cards.json","messages").Where(r=>r.Key.StartsWith("family.")).Select(r=>r.Value).ToArray();
-        Check(themes.Length>=35,"themes read");
+        // A lesson that quotes the theme goes through the word swaps instead of the card phrases.
+        var lesson=Rows("i18n/lessons.json","messages")["lesson.fusion.1.why"];
+        Check(themes.Length>=35&&lesson.All(l=>l.Contains("Mèo Meme")),"themes read");
         for(int i=1;i<11;i++){
             var table=forms.ToDictionary(r=>r.Key,r=>r.Value[i]);
             string kind=CardWords.Write("monster",table,i,s=>s);
             foreach(var theme in themes){
                 string said=CardWords.Write("noun 10\nmonster\ngap 1\n="+theme[i]+new string('\n',8),table,i,s=>s);
-                Check(said.Contains(theme[i],StringComparison.OrdinalIgnoreCase)&&said.Contains(kind)&&
-                    new[]{""," ","の"}.All(gap=>!said.Contains(kind+gap+kind)),"theme and monster word: "+said);
+                Check(said.Contains(theme[i],StringComparison.OrdinalIgnoreCase),"theme kept: "+said);
+                foreach(string line in new[]{said,SummonNames.Apply(i,lesson[0],lesson[i].Replace("Mèo Meme",theme[i]))})
+                    Check(line.Contains(kind)&&new[]{""," ","の"}.All(gap=>!line.Contains(kind+gap+kind)),"theme and monster word: "+line);
             }
         }
     }
