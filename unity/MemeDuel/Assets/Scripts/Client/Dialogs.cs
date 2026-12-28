@@ -19,7 +19,7 @@ namespace MemeDuel
             if(libraryRoom==null){
                 examples=new AlbumExamples(db);
                 if(clock!=null)examplesMs=clock.Elapsed.TotalMilliseconds;
-                libraryRoom=new CollectionRoom(db,prints,examples,ShowExample,OpenClipRoom,preparedTitles);
+                libraryRoom=new CollectionRoom(db,prints,examples,ShowExample,OpenClipRoom,preparedTitles){RefreshOwn=RefreshOwnDeck};
                 preparedTitles=null;
                 if(clock!=null)indexMs=clock.Elapsed.TotalMilliseconds-examplesMs;
             }
@@ -32,6 +32,18 @@ namespace MemeDuel
             Change(Place.Library);
             if(clock!=null)Debug.Log(FormattableString.Invariant(
                 $"Library setup (ms) • examples {examplesMs:0.0} • index {indexMs:0.0} • open {clock.Elapsed.TotalMilliseconds-examplesMs-indexMs:0.0}"));
+        }
+        // A match reads the copy in the profile, not the shelf. Saving that deck has to change both.
+        bool RefreshOwnDeck(Deck deck,bool legal)
+        {
+            var custom=profile.custom;var parked=profile.parked;
+            bool active=custom?.id==deck.id;
+            if(!active&&parked?.id!=deck.id)return true;
+            if(!legal)return false;
+            if(active)profile.custom=deck.Copy();else profile.parked=deck.Copy();
+            if(SaveProfile())return true;
+            profile.custom=custom;profile.parked=parked;
+            return false;
         }
         void EscapeLibrary(){if(!libraryRoom.Escape())Change(returnPlace);}
         void DrawLibrary()
@@ -233,7 +245,7 @@ namespace MemeDuel
             Mid(readout,Mathf.RoundToInt(value*100)+"%",20,focused||overValue?tone:Ivory,Face.Bold);
             return overValue;
         }
-        static readonly string[] lessons={"Mục tiêu","Đặt và gọi bài","Giao tranh","Đáp trả","Bộ phụ","Lối chơi khác","Phối hợp","Thao tác"};
+        static readonly string[] lessons={"Mục tiêu","Đặt và gọi bài","Giao tranh","Cách đáp trả","Bộ phụ","Lối chơi khác","Phối hợp","Thao tác"};
         static readonly string[] guidance={
             "Mỗi bên có 8.000 LP và 5 lá trên tay. Bạn thắng khi LP của đối thủ về 0 hoặc khi họ phải rút mà bộ bài đã hết. Bộ Phong Ấn còn có cách thắng riêng.\n\nĐầu lượt của mình, bạn rút 1 lá. Riêng lượt đầu tiên của ván không rút và chưa được tấn công. Nút tròn bên phải bàn cho biết ai đang đi. Nút xanh dương có mũi tên chỉ xuống: lượt của bạn. Nút đỏ có mũi tên chỉ lên: lượt đối thủ.\n\nMỗi bên có 5 phút để nghĩ trong cả ván, chỉ trừ khi đang phải chọn. Đầu lượt mình được cộng 1 phút, đầu lượt đối thủ cộng 30 giây, tối đa 5 phút. Hết giờ là thua.",
             "Kéo lá tới ô muốn đặt rồi thả. Chọn gọi, úp hoặc kích hoạt trong các lệnh hiện ra. Nhấn Esc để hủy. Bạn cũng có thể bấm lá rồi bấm lệnh để tự xếp.\n\nQuái ở hàng trước, phép và bẫy ở hàng sau. Thường bạn cần hiến tế 1 quái để gọi quái cấp 5–6 và 2 quái để gọi quái từ cấp 7 trở lên. Bẫy chưa dùng được trong lượt vừa úp.",

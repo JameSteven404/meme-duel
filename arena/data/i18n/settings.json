@@ -26,6 +26,32 @@
    "Zeitlimit gegen den Bot",
    "Limite di tempo contro il bot"
   ],
+  "clock.story": [
+   "Mỗi bên có 5 phút để nghĩ. Hết giờ là thua.",
+   "Each player has 5 minutes to think. Run out and you lose.",
+   "持ち時間は各自5分。なくなると負けです。",
+   "생각할 시간은 각자 5분입니다. 시간이 다 되면 패배합니다.",
+   "每位玩家有5分钟思考时间。时间用尽即告负。",
+   "每位玩家有5分鐘思考時間。時間用盡即落敗。",
+   "Cada jugador tiene 5 minutos para pensar. Si se acaban, pierdes.",
+   "Cada jogador tem 5 minutos para pensar. Se acabarem, você perde.",
+   "Chacun a 5 minutes de réflexion. À zéro, vous perdez.",
+   "Jeder hat 5 Minuten Bedenkzeit. Bei null verlierst du.",
+   "Ognuno ha 5 minuti per pensare. A zero, perdi."
+  ],
+  "bot.easy": [
+   "Dễ",
+   "Easy",
+   "やさしい",
+   "쉬움",
+   "简单",
+   "簡單",
+   "Fácil",
+   "Fácil",
+   "Facile",
+   "Leicht",
+   "Facile"
+  ],
   "display": [
    "Hiển thị",
    "Display",

@@ -38,7 +38,7 @@ namespace MemeDuel
                 ("Úp quái ở thế thủ","Đăng úp ở thế lì"),("Chuyển sang công","Chuyển sang thế gắt"),("Tháo 1 nguyên liệu","Gỡ 1 lớp"),
                 ("Bẫy phản công","Bẫy chốt hạ"),("Phép nhanh","Phép rep ngay"),("Phép sân","Phép phông nền"),("Phép liên tục","Phép 24/7"),
                 ("Phép trang bị","Phép đạo cụ"),("Bộ phụ","Xưởng chế"),("Chờ","Đầu lượt"),("Chính 1","Khởi động"),("Giao tranh","Khẩu chiến"),
-                ("Chính 2","Hậu chiến"),("Mắt xích 2","Rep 2"),("Đủ 6 mảnh Phong Ấn","Đủ 6 phần Phá Đảo"),("Ô quái 3","Ô meme 3"),
+                ("Chính 2","Hậu chiến"),("CHỜ","ĐẦU LƯỢT"),("Mắt xích 2","Rep 2"),("Đủ 6 mảnh Phong Ấn","Đủ 6 phần Phá Đảo"),("Ô quái 3","Ô meme 3"),
                 ("Bạn đánh trực tiếp từ ô quái 2 với 2200 công.","Bạn đánh trực tiếp từ ô meme 2 với 2200 Gắt."),
                 // The same words in their ordinary meaning.
                 ("VSync đồng bộ khung hình với màn hình.","VSync đồng bộ khung hình với màn hình."),
@@ -100,6 +100,8 @@ namespace MemeDuel
                         Debug.Log("Name • "+code+" • "+old+" • "+DuelLanguage.Exact(old));
                     libraryRoom.CheckNameSearch();
                     Verify(DuelLanguage.Exact("Tuner")=="DJ","one word for the tuner in "+code);
+                    // A rule never ends inside a word, "Verteidigungsposition" once became "Chillsposition".
+                    Verify(!DuelLanguage.Exact("Thế thủ").Contains("Chills"),"stance in "+code);
                     foreach(string old in new[]{"ATK","DEF","LP"})
                         Verify(DuelLanguage.Exact(old)!=old&&DuelLanguage.Display(old+" 1800").StartsWith(DuelLanguage.Exact(old)),old+" in "+code);
                     foreach(string old in new[]{"Triệu hồi thường","Gọi đặc biệt","Triệu hồi lật","Hiến tế","Cấp","Hạng","Quái","Bộ phụ","Giao tranh","Chính 1","Chính 2",

@@ -82,12 +82,13 @@ namespace MemeDuel
             Packet opened;
             try{opened=Engine.Lesson(studyPick,step);}
             catch(InvalidOperationException e){Tell(e.Message,5);return;}
-            if(page!=Place.Arena&&Enter(()=>StartStudy(step,revisit)))return;
+            if(page!=Place.Arena&&Enter(()=>StartStudy(step,revisit),profile.familiar,RivalPet(profile.familiar)))return;
             episode=runAt=exampleId=-1;
             match=new MatchFile{home="Bạn",away="Máy tập",mine=profile.familiar,rival=RivalPet(profile.familiar)};
             studying=true;studyEnding=studySummary=false;studyStep=step;
             OpenMatch(opened,false);
-            if(!revisit)RememberStudy(studyPick,step+1);
+            // Going over a finished lesson again leaves it finished.
+            if(!revisit&&(ResumeStep>=0||!StudyDone(CurrentStudy)))RememberStudy(studyPick,step+1);
         }
         void RememberStudy(int pick,int next)
         {
@@ -177,6 +178,12 @@ namespace MemeDuel
             var tone=StudyColor;var r=StudyArea;var task=Exercise;
             int steps=CurrentStudy.turns.Length;
             float x=r.x+12,w=r.width-24,span=(w+4)/steps;
+            // No summary comes before the first lesson. Its opening words wait where the last event will stand.
+            if(studyPick==0&&Board.rev==0&&!HasToast){
+                var opening=R(r.x,384,r.width,98);
+                Pane(opening);
+                Para(R(opening.x+10,opening.y+5,opening.width-20,opening.height-10),CurrentStudy.intro,16,Ivory,Face.Plain,13);
+            }
             Pane(r);
             Text(R(x,r.y+8,w,24),"BÀI "+(studyPick+1).ToString("00")+"  /  BƯỚC "+(studyStep+1)+" TRÊN "+steps,15,tone,Face.Bold,TextAnchor.MiddleLeft,false,12);
             for(int i=0;i<steps;i++)Box(R(x+span*i,r.y+36,span-4,6),i<studyStep?Mint:i==studyStep?Sun:Card,3);

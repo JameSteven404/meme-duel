@@ -181,6 +181,12 @@ namespace MemeDuel
         internal bool Showing(int id)=>selected==id&&modal==Window.Inspect;
         internal bool HasSource(int id)=>sourceVisible&&sourceSelection==id;
         internal void ChangeDraftForTest()=>Edit(main[0],-1);
+        internal void ExchangeForTest()
+        {
+            int id=0;
+            while(db.cards[id].extra||counts[id]!=0||!CanAdd(id,true))id++;
+            Edit(main[0],id);
+        }
         internal string Draft=>string.Join("|",main)+" / "+string.Join("|",extra)+" / "+dirty;
     }
 

@@ -9,8 +9,9 @@ concurrency:
   cancel-in-progress: false
 
 on:
+  # Not reopened. Anyone can close and reopen their own issue all day.
   issues:
-    types: [opened, reopened]
+    types: [opened]
   workflow_run:
     workflows: ['Community PR signal']
     types: [requested]

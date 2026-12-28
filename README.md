@@ -18,9 +18,9 @@ Bạn có thể [thử một ván LAN trên hai máy](docs/rust/QA.md#thử-trê
 
 ## Chơi ngay trên Windows
 
-**Muốn chơi qua Internet?** Tải [Internet Beta v0.4.0-beta.2](https://github.com/JameSteven404/meme-duel/releases/tag/v0.4.0-beta.2) trên cả hai máy. Giải nén toàn bộ, mở **Đấu với bạn → Internet • Beta** rồi gửi lời mời riêng cho người bạn tin cậy. Gói Beta có `iroh-tunnel.exe` cạnh game. [Cách kết nối và giới hạn](docs/rust/INTERNET-BETA.md) · [Phiếu chơi thử](docs/rust/PLAYTEST.html) · [Thay đổi máy Tập sự](docs/rust/BOT-17.md).
+**Muốn chơi qua Internet?** Tải [Internet Beta v0.4.0-beta.2](https://github.com/JameSteven404/meme-duel/releases/tag/v0.4.0-beta.2) trên cả hai máy. Giải nén toàn bộ, mở **Đấu với bạn → Internet • Beta** rồi gửi lời mời riêng cho người bạn tin cậy. Gói Beta có `iroh-tunnel.exe` cạnh game. [Cách kết nối và giới hạn](docs/rust/INTERNET-BETA.md) · [Phiếu chơi thử](docs/rust/PLAYTEST.html) · [Ba mức máy](docs/rust/BOT-C3.md).
 
-**Bản 0.2.0** có tám linh thú và bốn bệ 3D theo sân. Vào **Linh thú → Bộ sân** để dùng trọn bộ hoặc ghép riêng. Giao diện mặc định là tiếng Việt. Chọn **VI · Tiếng Việt** trong sảnh để đổi ngôn ngữ. Khi đấu LAN, cả hai người cần dùng cùng phiên bản.
+Vào **Linh thú** để xem tám bạn đồng hành; năm bạn đi cùng bộ chủ đề thì dùng được, Lân, Mực và Luna chỉ xem thử. Mở **Bộ chủ đề** ở sảnh để dùng trọn bộ hoặc ghép riêng từng món của Hẻm mèo, Mái phố, Phố đêm, Vũ điệu ngọc và Phím kẹo. Giao diện mặc định là tiếng Việt. Chọn **VI · Tiếng Việt** trong sảnh để đổi ngôn ngữ. Khi đấu LAN, cả hai người cần dùng cùng phiên bản.
 
 Trong **Assets** của bản phát hành, tải gói **Meme-Duel-Windows-x64** có đuôi `.zip`. Nhấp phải tệp ZIP, chọn **Extract All / Giải nén tất cả** vào một thư mục mới và đợi cửa sổ giải nén đóng. Mở **MemeDuel.exe** từ thư mục có **UnityPlayer.dll** bên cạnh. [Cách xử lý nếu thiếu tệp](docs/rust/CHOI-NGAY.md#khi-windows-báo-thiếu-unityplayerdll). Game chạy trực tiếp, không cần cài Rust hay Unity. Trong sảnh, vào **Hướng dẫn chơi** để tập ra bài hoặc **Đấu tự do → 4 bộ đủ ảnh** để chơi với máy.
 
@@ -28,22 +28,22 @@ Trong **Assets** của bản phát hành, tải gói **Meme-Duel-Windows-x64** c
 
 | Bạn muốn | Bắt đầu từ đây |
 |---|---|
-| Lần đầu chơi trên Windows | Ở sảnh, chọn **HƯỚNG DẪN CHƠI**. [15 bài với 50 bước thực hành](docs/rust/HUONG-DAN-CHOI.md) được chia thành 3 cấp **Cơ bản**, **Phối hợp** và **Nâng cao**. Chọn sai thì thử lại ngay. Nhấn `H` để bật hoặc tắt gợi ý, `Esc` để về danh sách bài. Game nhớ bước bạn đang tập. |
+| Lần đầu chơi trên Windows | Ở sảnh, chọn **HƯỚNG DẪN CHƠI**. [15 bài với 50 bước thực hành](docs/rust/HUONG-DAN-CHOI.md) được chia thành 3 cấp **Cơ bản**, **Phối hợp** và **Nâng cao**. Chọn sai thì thử lại ngay. Gợi ý tự hiện ở mỗi bước: `Esc` để ẩn, `H` để hiện lại. Muốn về danh sách bài, bấm **Tạm dừng → Danh sách bài**. Game nhớ bước bạn đang tập. |
 | Chơi với máy trên Windows | Vào **Chơi cốt truyện** và dùng `H` để xem lời gợi ý đầu tiên. |
 | Soi một lá | Vào **Kho bài → Phóng to** rồi giữ và kéo trên mặt thẻ. Bấm ngắn để lật. Nhũ đổi theo góc nghiêng. Bật **Giảm chuyển động** để dừng ánh tự chuyển. |
-| Đọc hiệu ứng | **Kho bài → Phóng to → Xem trên sân** phát một ví dụ hợp lệ, hiện có cho 841 lá. **Lá phối hợp** tìm các lá có liên hệ. |
+| Đọc hiệu ứng | **Kho bài → Phóng to → Xem trên sân** phát một ví dụ hợp lệ, có cho cả 881 lá đang chơi. **Lá phối hợp** tìm các lá có liên hệ. |
 | Tập một bộ | **Đấu tự do → Học cách đánh**. Mỗi bộ có bài tập mở màn và bản lưu riêng. Bạn có thể đánh tiếp với máy. |
 | Xem chuyển động | **Xem triệu hồi** có 14 đoạn từ ván thật. Màn triệu hồi dùng chính mặt bài hoặc tranh 2D. Bàn cùng [tám linh thú và bốn bệ theo sân](docs/rust/LINH-THU.md) là 3D. |
 | Xem cảnh thắng năm mảnh | **Xem triệu hồi → Xem Phá Đảo**. Từ **Clip X1 của bạn**, bạn có thể [đánh dấu khung va chạm trong MP4 của mình](docs/rust/CLIP-X1.md). |
 | Đấu với bạn | [Tạo phòng hoặc vào phòng qua mạng riêng](docs/rust/LAN.md). Mỗi người chọn một bộ, một linh thú và nửa sân của mình. |
 | Đối chiếu ảnh meme | Mở **Doi-chieu-meme.html** cạnh game. Tra mã, tìm tên meme, xem bản in và xuất góp ý cho nhiều lá trong một tệp. [Cách đọc hồ sơ](docs/rust/NGUON-MEME.md). |
 | Soạn lá độc lập | [Meme Duel Studio](studio/README.md) chạy ngoại tuyến. Chọn một mẫu, thử hiệu ứng, so hai bản bằng máy rồi xuất đề xuất chờ duyệt. |
-| Góp lá, đổi hiệu ứng, cân bằng | Đọc [quy trình đề xuất](CONTRIBUTING.md) và [kết quả 35 bộ](docs/rust/CAN-BANG.md). Ý tưởng cộng đồng được thử riêng trước khi nhà phát triển chốt thông số. |
+| Góp lá, đổi hiệu ứng, cân bằng | Đọc [quy trình đề xuất](CONTRIBUTING.md) và [số đo rút bài trên lõi hiện tại](docs/rust/CAN-BANG-RUT-BAI.md). Ý tưởng cộng đồng được thử riêng trước khi nhà phát triển chốt thông số. |
 | Làm giao diện web | Xem [bản thử TypeScript](design/) hoặc chạy `npx vite design` sau `npm ci`. Bản web và bản Windows có luật, dữ liệu lưu và tình trạng mạng riêng. |
 
-**Nhánh `main`** có **881 lá đang chơi**, gồm 468 meme, 283 phép và 130 bẫy. 52 lá đang cất vẫn giữ tên và ảnh trong [kho 933 hồ sơ](arena/data/meme-review.json) để tra cứu. [Ảnh hưởng của lần thay bộ](docs/rust/CAN-BANG-TAM-RUT.md) đã được đo trên 30.720 cặp ván. Có 35 bộ mẫu, [4 bộ đủ ảnh đã đối chiếu](docs/rust/BON-BO.md), 8 tập truyện và 3 độ khó. Trong **Kho bài**, gõ tên meme hoặc mã lá rồi mở **Gốc meme** để xem nguồn. Có thể đấu với máy hoặc thử LAN. Đã thử hai tiến trình Windows và ghép máy chủ Linux trong WSL với bản chơi Windows trên cùng máy. Chưa xác nhận trên hai máy vật lý. Một số lá chờ đúng ảnh, vẫn xem được luật và sử dụng được trong trận.
+**Nhánh `main`** có **881 lá đang chơi**, gồm 468 meme, 283 phép và 130 bẫy. 52 lá đang cất vẫn giữ tên và ảnh trong [kho 933 hồ sơ](arena/data/meme-review.json) để tra cứu. [Ảnh hưởng của lần thay bộ](docs/rust/CAN-BANG-TAM-RUT.md) đã được đo trên 30.720 cặp ván theo luật cũ. Có 35 bộ mẫu, [4 bộ đủ ảnh đã đối chiếu](docs/rust/BON-BO.md), 8 tập truyện và 3 độ khó. Trong **Kho bài**, gõ tên meme hoặc mã lá rồi mở **Gốc meme** để xem nguồn. Có thể đấu với máy hoặc thử LAN. Đã thử hai tiến trình Windows và ghép máy chủ Linux trong WSL với bản chơi Windows trên cùng máy. Chưa xác nhận trên hai máy vật lý. Một số lá chờ đúng ảnh, vẫn xem được luật và sử dụng được trong trận.
 
-Xem [bảng đối chiếu 35 bộ](docs/rust/DOI-CHIEU-BOT.md) để biết mỗi mức máy chơi tốt với bộ nào và cách một lá hỗ trợ thay đổi tỉ lệ gom đủ năm mảnh. Dùng `node scripts/arena/balance-book.mjs` rồi mở `arena/out/guide/Can-bang.html` để lọc từng đối thủ mà không cần dựng game.
+[Bảng đối chiếu 35 bộ](docs/rust/DOI-CHIEU-BOT.md) là số đo của luật cũ, giữ để tham khảo. Số đo trên lõi hiện tại nằm ở [ba mức máy](docs/rust/BOT-C3.md) và [phép rút trên 39 bộ](docs/rust/CAN-BANG-RUT-BAI.md). Muốn lọc bảng cũ theo từng đối thủ, chạy `node scripts/arena/balance-book.mjs` rồi mở `arena/out/guide/Can-bang.html`.
 
 ### Nhận đúng năm mảnh
 
@@ -71,7 +71,7 @@ npx playwright install chromium
 .\arena\out\Windows\MemeDuel.exe
 ```
 
-Nếu Unity nằm ngoài thư mục Hub mặc định, truyền `-Unity 'đường-dẫn-tới-Unity.exe'`. Dùng `-StageOnly` để tạo DLL, bản in và dữ liệu Unity mà chưa mở Editor. `arena/out/Windows/Choi-ngay.html` là hướng dẫn đi kèm. Để chuyển máy, chạy `.\scripts\arena\build.ps1 -ReleaseZip`. Lệnh này dựng vào một thư mục phát hành mới, kiểm nội dung rồi tạo `arena/out/Meme-Duel-Windows.zip`. Máy dựng cần có [clip gốc của các lá Meme GIF đã được phép dùng](docs/rust/HAI-TOC-MEME.md#ảnh-động-khi-triệu-hồi). Giải nén toàn bộ gói trên mỗi máy. Vào **Đấu với bạn** và kiểm tra hai bên có cùng mã **BẢN** trước khi tạo phòng. [Cách kiểm tra trên hai máy](docs/rust/LAN.md).
+Nếu Unity nằm ngoài thư mục Hub mặc định, truyền `-Unity 'đường-dẫn-tới-Unity.exe'`. Dùng `-StageOnly` để tạo DLL, bản in và dữ liệu Unity mà chưa mở Editor. `arena/out/Windows/Choi-ngay.html` là hướng dẫn đi kèm. Để chuyển máy, chạy `.\scripts\arena\build.ps1 -ReleaseZip`. Lệnh này dựng vào một thư mục phát hành mới, kiểm nội dung rồi tạo `arena/out/Meme-Duel-Windows.zip`. Máy dựng cần có [clip gốc của các lá Meme GIF đã được phép dùng](docs/rust/HAI-TOC-MEME.md#ảnh-động-trong-lá-và-khi-triệu-hồi). Giải nén toàn bộ gói trên mỗi máy. Vào **Đấu với bạn** và kiểm tra hai bên có cùng mã **BẢN** trước khi tạo phòng. [Cách kiểm tra trên hai máy](docs/rust/LAN.md).
 
 ## Tìm đúng phần cần sửa
 

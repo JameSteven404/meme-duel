@@ -8,6 +8,8 @@ namespace MemeDuel
     {
         bool needsSave,recordedAtEnd;
         float rate=1;
+        // The light of the winning dance beats with its track. A fast review must not turn that into flashes.
+        float Pace=>stage.SealShown?Mathf.Min(rate,1):rate;
         bool replayFrozen,waitingForSeal;
         void QueueSeal()=>waitingForSeal=Sealed(Board)&&!profile.reduced&&(isReview||!profile.shortEffects);
         void ToggleReview()
@@ -78,7 +80,8 @@ namespace MemeDuel
             // the player's current deck. This is labelled on the campaign screen.
             if(chapter==0){home=db.Preset("meo");built=null;}
             if(!NetworkMatch)prints.PrepareFaces(built??db.PlayDeck(home),db.PlayDeck(away));
-            if(Enter(()=>StartGame(chapter,true,answer,accepted)))return;
+            int pet=RivalPet(profile.familiar,chapter<0?away:chapter);
+            if(Enter(()=>StartGame(chapter,true,answer,accepted),profile.familiar,pet))return;
             try{
                 // Behind the cover the core deals in one frame and the table is laid in the next.
                 var started=passage?.dealt;
@@ -86,12 +89,13 @@ namespace MemeDuel
                     var watch=System.Diagnostics.Stopwatch.StartNew();
                     started=Engine.Start(db,home,away,seed,first,built);
                     Debug.Log("Opening • core "+watch.ElapsedMilliseconds+" ms");
-                    if(passage!=null){passage.dealt=started;passage.enter=()=>StartGame(chapter,true,answer,accepted);return;}
+                    // The coin toss opened the passage before it knew the match.
+                    if(passage!=null){passage.dealt=started;passage.mine=profile.familiar;passage.rival=pet;passage.enter=()=>StartGame(chapter,true,answer,accepted);return;}
                 }
                 var laid=System.Diagnostics.Stopwatch.StartNew();
                 match=new MatchFile {
-                    episode=episode,answer=chapter<0?0:answer,first=first,mine=profile.familiar,rival=RivalPet(profile.familiar,chapter<0?away:chapter),
-                    level=ep!=null&&chapter<2?0:profile.difficulty,
+                    episode=episode,answer=chapter<0?0:answer,first=first,mine=profile.familiar,rival=pet,
+                    level=ep!=null?StoryLevel(chapter):profile.difficulty,
                     home=built?.name??db.PlayDeck(home).name,away=db.PlayDeck(away).name
                 };
                 OpenMatch(started,false);
@@ -129,7 +133,7 @@ namespace MemeDuel
                 var next=Engine.Resume(saved.tape);
                 if(next.state.Over){LoadReplay(saved);return;}
                 if(!NetworkMatch)prints.PrepareFaces(saved.tape.decks[0],saved.tape.decks[1]);
-                if(Enter(()=>LoadGame(file)))return;
+                if(Enter(()=>LoadGame(file),saved.mine,saved.rival))return;
                 match=saved;episode=match.episode;queuedAnswer=match.answer;
                 OpenMatch(next,false);
                 Tell("Đã trở lại lượt "+Board.turn+".");arenaNotice=true;

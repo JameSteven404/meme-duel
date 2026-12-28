@@ -137,8 +137,8 @@ namespace MemeDuel
             if(!wasReply)return;
             foreach(var e in goalView.cues)
                 if(e.kind=="trap"||e.kind=="cancel")pets[e.side].React("trap");
-            if(Shot.kind=="attack"||Shot.kind=="summon"||Shot.kind=="extra")
-                pets[Shot.side].React(Shot.kind);
+            // The cheer for a summon waits for its landing, see Motion.
+            if(Shot.kind=="attack")pets[Shot.side].React(Shot.kind);
         }
         bool PlayReply(ref float dt)
         {

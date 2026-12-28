@@ -63,7 +63,10 @@ export function flashes(raw,side=48){
 // pixels of the file. The colour, white unless given, fills the part of the square outside the picture.
 export function convert(from,to,{start=0,seconds:length=seconds,window}={}){
   const draft=to+'.tmp';
-  const [x,y,side,colour='white']=window??[];
+  const [x,y,side,colour='white',...more]=window??[];
+  // These four go into the text of a filter, where a comma would start another one that can read or write any file.
+  if(window&&(more.length||![x,y,side].every(Number.isInteger)||side<1||!/^(?:[a-z]+|0x[0-9a-f]{6})$/i.test(colour)))
+    throw Error('window của '+from+' phải là [x, y, cạnh] bằng số nguyên, thêm được một màu như white hoặc 0xfcfefc');
   // pad cannot take an odd size in 4:2:0, so the square is cut in RGB.
   const square=window?`format=rgb24,pad='max(iw,${x+side})-min(0,${x})':'max(ih,${y+side})-min(0,${y})':${Math.max(0,-x)}:${Math.max(0,-y)}:${colour},crop=${side}:${side}:${Math.max(0,x)}:${Math.max(0,y)},`:'';
   const make=(input,filter,...output)=>{

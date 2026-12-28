@@ -170,7 +170,9 @@ namespace MemeDuel
             float unit=Mathf.Clamp(Width(DuelLanguage.Display("LP"),16,Face.Bold)+5,35,54);
             Text(R(x,y+30,unit,32),"LP",17,OwnerText(seat),Face.Bold,TextAnchor.MiddleLeft,false,12);
             var pointsRect=R(x+unit,y+19,w-unit,47);
-            Text(pointsRect,points.ToString(),43,lit?Color.Lerp(Color.white,light,beat):Color.white,Face.Count,TextAnchor.MiddleRight,false,23);
+            // The last 1000 points are red on either side.
+            var rest=points<=1000?C(0xff4f51):Color.white;
+            Text(pointsRect,points.ToString(),43,lit?Color.Lerp(rest,light,beat):rest,Face.Count,TextAnchor.MiddleRight,false,23);
             FanMeter(R(x,y+65,w,8),points,p.lp,team,lit?change:0,beat);
             if(shown>=1)DrawClock(seat);
             var pet=stage.Badge(seat);

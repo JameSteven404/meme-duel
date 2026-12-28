@@ -112,6 +112,7 @@ namespace MemeDuel
                 if(preview)Journal.Root=Path.Combine(Journal.Root,"TablePreview");
                 Journal.Claim();
                 db=Engine.Load();
+                bool firstStart=!Journal.Has("player");
                 profile=ReadProfile();
                 committed=Copy(profile);
                 InitializePlayerSettings();
@@ -150,6 +151,8 @@ namespace MemeDuel
                 ShelveOutdated();
                 if(Journal.ViewOnly)Tell(Journal.Newer?Journal.ViewOnlyText:"Một cửa sổ Meme Duel khác đang dùng hồ sơ này. Cửa sổ này chỉ để xem.",9);
                 else if(preview)OpenTablePreview();
+                // Said on the lobby, before the first flash. A test starts with an empty profile too, and reads its own notices there.
+                else if(firstStart&&!isAudit)Tell("Game có cảnh ánh sáng chớp. Nếu bạn nhạy cảm với ánh sáng, hãy vào Cài đặt, mục Trận đấu, đặt Chuyển động là Giảm.",15);
                 hasLoaded=true;
                 if(!isAudit)Application.wantsToQuit+=ReadyToQuit;
                 Debug.Log("Meme Duel • native Rust v"+db.version+" • "+db.cards.Length+" cards • "+db.decks.Length+
@@ -286,10 +289,10 @@ namespace MemeDuel
                     clipDraft?.Tick(LocalClipVolume);
                     if(overlay!=Overlay.None){clipDraft?.Pause();dragCue=false;}
                 }
-                stage.PacePets(page!=Place.Arena||!isReview?1:replayFrozen?0:rate);
+                stage.PacePets(page!=Place.Arena||!isReview?1:replayFrozen?0:Pace);
                 if(overlay==Overlay.None){
                     bool paused=page==Place.Arena && isReview && replayFrozen;
-                    var tempo=page==Place.Arena && isReview?rate:1;
+                    var tempo=page==Place.Arena && isReview?Pace:1;
                     if(!paused){
                         if(page==Place.Arena&&waitingForSeal&&!dealing){
                             waitingForSeal=false;
@@ -309,7 +312,7 @@ namespace MemeDuel
                 // A slow machine must not get more time to think. Only a long freeze is forgiven.
                 TickClock(fixedStep?dt:Mathf.Min(.25f,Time.unscaledDeltaTime));
                 audioBus.SetPlayback(PausedAction,
-                    page==Place.Arena&&isReview?rate:1,stage.OutroTime);
+                    page==Place.Arena&&isReview?Pace:1,stage.OutroTime);
                 if(page==Place.Arena)FollowMusic();
                 stage.MixClip(page==Place.Arena&&!(isReview&&replayFrozen)?LocalClipVolume:0);
                 PrepareMatch();

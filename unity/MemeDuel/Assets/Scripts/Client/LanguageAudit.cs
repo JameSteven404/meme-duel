@@ -55,6 +55,9 @@ namespace MemeDuel
                 "Vào sân với 2.000 công, 1.800 thủ. Rút 2 lá.","So 7.800 LP của bạn với 6.500 LP của địch.",
                 "Mặt sấp. Rút 2 lá và mất 500 LP.","Xúc xắc • 5","3 mặt ngửa • +900 công","Xúc xắc ra 4, rút 1 lá.",
                 "Nước 7     /     Mã bàn  A113 52F0","Bước 8 • Nước đi không còn hợp lệ.",
+                "Mèo Cau Có tấn công","1–8  /  885 lá","Xem 885 lá","Bộ chính     /     Đang có 2 trên 3 bản cho phép","Bộ chính   ·   Đã có 2 bản",
+                "Đã khớp 40 / 50 lá","Đã khớp 40 / 50  ·  3 ảnh riêng","40 lá chính    /    15 lá phụ","Sang 35 bộ mẫu","Đã trở lại lượt 3.",
+                "Đã khóa mép. 35% ảnh nằm ngoài khung. Kéo để căn lại hoặc chọn Trọn ảnh nếu thiếu chữ.","Không phát được ván. Bản ghi hỏng ở nước 12.",
                 "Mở bộ khác sẽ bỏ thay đổi chưa lưu trong “"+custom+"”."
             }){
                 string value=DuelLanguage.Display(source);
@@ -63,7 +66,7 @@ namespace MemeDuel
                 foreach(string raw in new[]{"Mèo Cau Có","A113 52F0",custom})
                     Verify(!source.Contains(raw)||value.Contains(DuelLanguage.CardName(raw)),code+" • verbatim "+value);
                 if(!DuelLanguage.Native){
-                    foreach(string token in new[]{"ô chung","ô quái","hàng sau","công.","Vào sân","công,","thủ.","Bị chặn","Nước đi","Mặt sấp","Đối thủ","Mã bàn"})
+                    foreach(string token in new[]{"ô chung","ô quái","hàng sau","công.","Vào sân","công,","thủ.","Bị chặn","Nước đi","Mặt sấp","Đối thủ","Mã bàn","tấn công"," lá","bản ","bộ mẫu"," trên ","trở lại","khung","Bản ghi"})
                         Verify(!value.Contains(token),code+" • "+value);
                 }
                 if(code=="en"&&source.StartsWith("Nước 7"))Verify(value.StartsWith("Move 7"),"water vs. move");

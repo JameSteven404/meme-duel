@@ -68,6 +68,8 @@ if (!$env:ALLUSERSPROFILE) {$env:ALLUSERSPROFILE=$env:ProgramData}
 if (!$env:HOMEPATH) {$env:HOMEPATH=$env:USERPROFILE.Substring(2)}
 if (!$env:ProgramW6432) {$env:ProgramW6432=$env:ProgramFiles}
 if (!$env:PUBLIC) {$env:PUBLIC=Join-Path $env:SystemDrive 'Users\Public'}
+# Every run has its own folder, so clear the unmasked logs that killed runs left in the others.
+Get-ChildItem -LiteralPath (Split-Path -Parent $output) -Recurse -File -Filter '*.raw' | Remove-Item -Force -ErrorAction SilentlyContinue
 $log = Join-Path $output 'unity.log'
 $flags = @('-force-d3d11','-executeMethod','MemeDuel.FamiliarDiagnostics.Run',
            '-familiarOutput',('"{0}"' -f $output))

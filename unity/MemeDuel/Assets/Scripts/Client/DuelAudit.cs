@@ -420,6 +420,17 @@ namespace MemeDuel
             var two = db.cards[db.Id("PT27")];
             if(two.Connection(db.cards[db.Id("AE-01")])!="Nhóm Hội Anh Em")throw new Exception("Cross-group labels mismatch");
             Find("BR-13", 0); Find("BR-12", 0);
+            // A whole title also finds the longer ones, and a number after a filter counts.
+            Find("Thỏ Bảy Màu", 3); Find("Thắng Ngọt", 5); Find("Tuner 3", 7);
+            // Words an effect prints, though alone each is a filter.
+            foreach (var (text, code) in new[] { ("phép, bẫy", "PT23"), ("+300 công", "N19"), ("+300 công", "AE-16") })
+            {
+                query = text; Filter();
+                if (!results.Contains(db.Id(code))) off.Add(text + " lacks " + code);
+            }
+            query = "đồng xu"; Filter();
+            int loose = results.FindIndex(id => !HasWords(id, "dong xu"));
+            if (loose < 1 || results.FindLastIndex(id => HasWords(id, "dong xu")) > loose) off.Add("đồng xu, exact words first");
             Find("", db.Playable);
             if (off.Count > 0) throw new Exception("Search counts, found/expected: " + string.Join(", ", off));
             Select(db.Id("MM-01"), false);

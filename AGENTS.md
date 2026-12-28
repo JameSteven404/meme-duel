@@ -16,7 +16,7 @@ Game thẻ bài meme cho Windows: Unity 6000.3.30f1 (giao diện) gọi lõi lu�
 | Việc | Lệnh | Agent chỉ cần |
 | --- | --- | --- |
 | Kiểm công cụ | `. .\scripts\tools\env.ps1` | đọc dòng cuối |
-| Đo ba mức máy | `cargo run --release --locked -p meme-duel-core --example bot_ladder -- 156 20261227 4 > arena/out/bot-ladder.json` | so tỷ lệ thắng, khoảng tin cậy và độ trễ theo [BOT-C3](docs/rust/BOT-C3.md) |
+| Đo ba mức máy | `cmd /c "cargo run --release --locked -p meme-duel-core --example bot_ladder -- 156 20261227 4 > arena\out\bot-ladder.json"` | so tỷ lệ thắng, khoảng tin cậy và độ trễ theo [BOT-C3](docs/rust/BOT-C3.md) |
 | Đo vòng rút và ảnh hưởng tới 39 bộ | `python scripts/arena/draw_options.py` rồi thêm `--study burn`, `--study search` hoặc `--study league --out arena/out/<nhãn mới>` | so cùng hạt theo [CAN-BANG-RUT-BAI](docs/rust/CAN-BANG-RUT-BAI.md), kiểm công cụ bằng `python scripts/arena/test_draw_options.py` |
 | Soát lỗi trước khi commit | `node scripts/check.mjs` | đọc phần HỎNG, nếu có |
 | Tìm và tải ảnh, GIF | `python scripts/memes/find.py search <danh sách.tsv>` | nhìn tấm chọn, ghi số |
@@ -42,7 +42,7 @@ Game thẻ bài meme cho Windows: Unity 6000.3.30f1 (giao diện) gọi lõi lu�
 - Chỉ gọi nhiều agent cho việc cần suy nghĩ: thiết kế, cân bằng, soi lỗi khó. Đừng dùng agent để tải tệp hay dò trang web.
 - Gửi agent đường dẫn tệp, đừng chép lại nội dung.
 
-Python cho ảnh: `E:\MemeDuel\tools\venv-cutout\Scripts\python.exe`.
+Python cho ảnh: `E:\MemeDuel\tools\venv-cutout\Scripts\python.exe`. Dùng đúng tệp này thay chữ `python` ở các dòng `find.py`, `bulk.py`, `store.py` và `cutouts.py` trong bảng trên; `python` của máy không có Pillow, NumPy và SciPy.
 
 ## Làm chung trong một thư mục
 

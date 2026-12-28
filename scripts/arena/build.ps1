@@ -17,6 +17,13 @@ $ErrorActionPreference='Stop'
 if ($OnlineBeta -and (!$ReleaseZip -or !$VCRuntime -or !$Tunnel)) {
     throw 'For an online beta pass -ReleaseZip, -VCRuntime and -Tunnel.'
 }
+# This DLL runs on every player's PC. Check the owner and not the CN, which differs between Microsoft's own copies.
+if ($VCRuntime) {
+    $seal=Get-AuthenticodeSignature -LiteralPath $VCRuntime
+    if ($seal.Status -ne 'Valid' -or $seal.SignerCertificate.Subject -notmatch '(^|, )O=Microsoft Corporation(,|$)') {
+        throw 'vcruntime140.dll needs a valid Microsoft signature. Take it from the Visual Studio redistributables, see docs\rust\QA.md.'
+    }
+}
 if ($Timings -and $ReleaseZip) { throw 'Use -Timings for a separate profiling player only.' }
 if ($ReleaseZip -and $StageOnly) {throw 'A ZIP needs a full Windows player.'}
 if ($LogName -notmatch '^[A-Za-z0-9_-]{1,60}$') {throw 'Invalid log name'}

@@ -146,6 +146,7 @@ bấm Link\b|bấm Lập group
 \bLINK\b|LẬP GROUP
 ^Chờ • Xử lý đầu lượt$|Đầu lượt • Xử lý
 ^Chờ$|Đầu lượt
+^CHỜ$|ĐẦU LƯỢT
 [Pp]ha Chính 2|Hậu chiến
 Chính 1\b|Khởi động
 Chính 2\b|Hậu chiến
@@ -272,6 +273,7 @@ and Tribute it from|and have it Make Room from
 (and|also) Tribute (Magikarp Dùng Splash!|Magikarp)|=>|$1 have $2 Make Room
 Tribute (“[^”]+”)|Have $1 Make Room
 any Tributes|any memes Make Room
+needs Tributes totaling (\d+) Levels|needs memes totaling $1 Hype to Make Room
 Tribute (Khai Phá Giả|Eevee or Ditto) for|=>|Have $1 Make Room for
 You can Tribute it|It can Make Room
 You’ll Tribute it|It will Make Room
@@ -1838,7 +1840,7 @@ le défenseur central|le mème central en mode Cran
 Magikarp de 0 ATK en|Magikarp (0 de Clash) en
 troisième Maillon passe avant le deuxième|troisième Maillon passe avant la deuxième
 @^Gọi thường
-^Invoquez (?!normalement)|Postez␠
+^Invoquez (?![Nn]ormalement)|Postez␠
 @
 Faites une Invocation Normale pour|Postez un mème pour
 À l’Invocation Normale ou Flip|Au Post ou au Face Reveal
@@ -1851,7 +1853,7 @@ Invocations Normales|Posts
 ^Invocation Normale$|Poster un mème
 « Invocation Normale »|« Poster un mème »
 Invocation Normale utilisée|Post utilisé
-Invoquez normalement|Postez
+Invoquez [Nn]ormalement|Postez
 invoquer normalement|poster
 une Invocation Normale|un Post
 Une seule Invocation Normale|Un seul Post
@@ -1881,6 +1883,7 @@ d’Invoquer Spécialement|de taguer
 Invoquer Spécialement|taguer
 (?<=, )Invoquez Spécialement|taguez
 Invoquez Spécialement|Taguez
+puis Spécialement (?=\p{Lu})|puis taguez␠
 Toute Invocation Spéciale|Tout Tag
 d’Invocation Spéciale|de Tag
 l’Invocation Spéciale|le Tag
@@ -1893,6 +1896,7 @@ Magikarp comme Sacrifice|de dégager Magikarp
 le Sacrifice se fera|dégagez-le
 avant le Sacrifice|avant qu’un mème soit dégagé
 1 Sacrifice aux Niveaux 5 et 6|dégager 1 mème aux Buzz 5 et 6
+exige des Sacrifices totalisant|exige de dégager des mèmes totalisant
 Choisissez les Sacrifices|Choisissez les mèmes à dégager
 Choisissez (\d) Sacrifices?|Choisissez $1 mème à dégager
 Invocation Sacrifice|Dégager et poster
@@ -2152,6 +2156,7 @@ Hol Cheems per Spezialbeschwörung|Tagge Cheems
 Beschwöre ([^.]+?) als Spezialbeschwörung (links von A|direkt links von RL12|links|rechts)(?=\.)|=>|Tagge $1 $2 rein
 Beschwöre ([^.]+?) als Spezialbeschwörung(?= in | neben )|=>|Tagge $1
 beschwöre ([^.]+?) als Spezialbeschwörung(?= in )|tagge $1
+und dann ([^.]+?) als Spezialbeschwörung von der Hand(?=\.)|und tagge dann $1 von der Hand rein
 Beschwöre ([^.]+?) als Spezialbeschwörung|Tagge $1 rein
 beschwöre ([^.]+?) als Spezialbeschwörung|tagge $1 rein
 spezialbeschwören|reintaggen
@@ -2286,7 +2291,9 @@ die Kampfposition|den Modus
 seine Kampfposition|seinen Modus
 die Position(?= wechseln| des stärksten)|=>|den Modus
 Positionen und Kombinationen|Modus und Kombinationen
-Verteidigung|Chill
+^Verteidigungsposition$|Chill-Modus
+^Angriffsposition$|Diss-Modus
+Verteidigung(?!\p{L})|Chill
 @Công|công
 • Angriff|• Diss
 ^Angriff$|Diss
@@ -2347,6 +2354,7 @@ Zielstufe|Ziel-Hype
 Monsterstufe|Meme-Hype
 von der Meme-Hype|vom Meme-Hype
 muss der Stufe des|muss dem Hype des
+Die Stufen des Materials müssen|Der Hype des Materials muss
 Die Stufen der offenen Monster müssen die|Der Hype der offenen Monster muss den
 Die Stufen der beschworenen Monster müssen|Der Hype der beschworenen Monster muss
 Ihre Stufen ergeben|Ihr Hype ergibt

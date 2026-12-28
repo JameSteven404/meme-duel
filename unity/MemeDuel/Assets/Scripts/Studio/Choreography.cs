@@ -42,7 +42,9 @@ namespace MemeDuel
         public int Damage {get;private set;}
         public int Hurt {get;private set;}
         public float Fraction=>Duration>0?Mathf.Clamp01(Elapsed/Duration):1;
-        bool dramatic,hit,shown,simpleFly,reviewHand;
+        // The companion starts its jump this long before the card lands, and is at the top of it when it does.
+        const float CheerLead=.32f;
+        bool dramatic,hit,shown,simpleFly,reviewHand,cheers;
         // The cards that open with a boom, once each in a match.
         readonly System.Collections.Generic.HashSet<int> metBosses=new System.Collections.Generic.HashSet<int>();
         // A moving card shows itself on the whole screen once in a match. After that it only moves on its card.
@@ -163,7 +165,7 @@ namespace MemeDuel
             NeighborCount=0;
             gifts.Clear();giftsAt.Clear();
             ResetObjects();
-            destination=null;playsClip=clipOpen=leaps=false;
+            destination=null;playsClip=clipOpen=leaps=cheers=false;
             LookBase();
             if(last!=null)State(last);
         }
@@ -235,7 +237,7 @@ namespace MemeDuel
             if(unit||c.kind=="set")destination=unit||c.slot>=0?Find(unit?Zone.Unit:Zone.Back,c.side,c.slot):Find(Zone.Ground,c.side);
             dst=destination==null?Vector3.zero:destination.at+Vector3.up*destination.lift;
             if(enter){
-                if(!delayActors)pets[c.side].React(c.kind);
+                cheers=true;
                 if(destination!=null && destination.id==c.id && !destination.concealed){
                     var unitState=goal.sides[c.side].units[c.slot];
                     LiveAttack=unitState.atk;LiveGuard=unitState.def;
@@ -348,6 +350,7 @@ namespace MemeDuel
                 if((strikes||force>=.46f)&&before<moment&&Elapsed>moment+.026f)
                     Elapsed=moment+.012f;
             }
+            if(cheers&&Elapsed>=touchAt-CheerLead){cheers=false;pets[Shot.side].React(Shot.kind);}
             if(sealVictory){
                 float contact=bodyLength+(float)SealSource.Hit;
                 sealContactFrame=before<contact&&Elapsed>=contact-.00005f;

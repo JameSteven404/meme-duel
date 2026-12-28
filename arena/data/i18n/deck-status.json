@@ -26,6 +26,19 @@
    "Anpassen",
    "Da correggere"
   ],
+  "deckStatus.played": [
+   "Đã lưu vào tủ. Khi vào trận, bộ này vẫn là bản cũ.",
+   "Deck saved. Duels still use its older version.",
+   "デッキを保存しました。対戦では以前の内容のままです。",
+   "덱 보관함에 저장했어요. 대전에서는 아직 이전 덱을 사용해요.",
+   "已存入卡组库。对战时仍使用旧版本。",
+   "已存入牌組庫。對戰時仍使用舊版本。",
+   "Deck guardado. En los duelos sigue la versión anterior.",
+   "Deck salvo. Nos duelos, ainda vale a versão anterior.",
+   "Deck enregistré. Les duels utilisent encore l’ancienne version.",
+   "Deck gespeichert. In Duellen gilt noch die alte Version.",
+   "Deck salvato. Nei duelli resta la versione precedente."
+  ],
   "deckStatus.missing": [
    "Thiếu {0} lá chính",
    "Main Deck short by {0}",

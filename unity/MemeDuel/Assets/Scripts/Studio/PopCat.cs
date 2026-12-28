@@ -115,12 +115,14 @@ namespace MemeDuel
             bool opened=false,closed=false;
             for(int seat=0;seat<2;seat++){
                 var m=mouths[seat];
-                if(m==null)continue;
+                // A half that has fallen takes its cat along, also when a skip left the mouth half open.
+                if(m==null||Gone(seat)&&!table[seat].enabled)continue;
                 var pit=Find(Zone.Grave,seat);
                 if(!Swallows(seat)){m.known=m.pile;continue;}
                 if(m.known!=m.pile){
                     int now=m.pile.Length,kept=Kept(m.known,m.pile),flown=-1;
-                    if(!feeding||reduced||m.known==null)m.bites.Clear();
+                    // The last blow leaves the loser's cat no time to eat: its table falls first.
+                    if(!feeding||reduced||m.known==null||strike.Last&&goalView.winner!=seat)m.bites.Clear();
                     else{
                         // It opens for a card that leaves, too.
                         if(kept<m.known.Length)m.until=clock+.42f;

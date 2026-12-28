@@ -19,6 +19,8 @@ namespace MemeDuel
                     LoadAlbum();
                     if(readOnly)return false;
                     if(slots.Exists(d=>Same(previous.main,d.main)&&Same(previous.extra,d.extra)))return true;
+                    // An older list of the very deck the player has saved over.
+                    if(previous.id==next.id&&Shelved(next))return true;
                     var backup=previous.Copy();
                     backup.id=NewId();
                     backup.name=FreshName(backup.name);
@@ -34,6 +36,7 @@ namespace MemeDuel
             }
         }
 
+        internal bool Shelved(Deck deck)=>slots.Exists(d=>d.id==deck.id&&Same(deck.main,d.main)&&Same(deck.extra,d.extra));
         internal int ArchivedCopies(Deck deck)=>slots.FindAll(d=>d.id!=deck.id&&Same(deck.main,d.main)&&Same(deck.extra,d.extra)).Count;
     }
 }

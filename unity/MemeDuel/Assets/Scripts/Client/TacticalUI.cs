@@ -302,6 +302,7 @@ namespace MemeDuel
                 Picture(R(390,137,144,144),Award(episode));
                 Mid(R(435,394,730,32),"Đã nhận   /   "+Current.prize,20,Sun,Face.Bold,15);
             }
+            if(paidGame==match)Text(R(435,662,730,62),PaidLine(),20,Sun,Face.Bold,TextAnchor.MiddleCenter,false,13,true);
             if(MainButton(R(452,528,696,64),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23)){
                 if(story)BeginLines(episode,Board.winner==0?1:2);
                 else if(Training)RestartMatch(false);

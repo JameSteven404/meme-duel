@@ -42,6 +42,16 @@ namespace MemeDuel
                !string.IsNullOrEmpty(game.practice)||(file!="chapter"&&file!="table"))return null;
             return (game.episode>=0)==(file=="chapter")?WinKey(game):null;
         }
+        // What the ledger added last, and for which match. The result of any other match stays silent.
+        MatchFile paidGame;
+        int paidCoins;
+        string paidDeck;
+        // Labels and deck names are translated one by one. Draw the result verbatim.
+        string PaidLine()
+        {
+            string line=DuelLanguage.Display("Đã nhận   /")+"   +"+paidCoins+" "+DuelLanguage.Display(CardAlbum.Rules.Policy.currency);
+            return paidDeck==null?line:line+"   /   "+DuelLanguage.Display("Bộ bài")+": "+DuelLanguage.DeckName(paidDeck);
+        }
         bool CreditLocalWin(string file,MatchFile game,Board state)=>CreditLocalWin(file,game,state,out _);
         bool CreditLocalWin(string file,MatchFile game,Board state,out bool secured)
         {
@@ -57,13 +67,15 @@ namespace MemeDuel
                 var book=CardAlbum;
                 var prize=Array.Find(book.Rules.Policy.prizes,p=>p.episode==game.episode);
                 IEnumerable<string> gift=null;
+                string given=null;
                 if(prize!=null){
                     var deck=db.PlayDeck(db.PlayIndex(prize.deck));
                     gift=deck.main.Concat(deck.extra);
+                    given=deck.name;
                 }
                 // A different window may have restored a backup that predates
                 // this win. Only the receipts read under the lock are current.
-                book.Win(key,gift);
+                if(book.Win(key,gift,out int coins)){paidGame=game;paidCoins=coins;paidDeck=given;}
                 ClearPendingWin(key,game);
                 return true;
             }catch(Exception e){

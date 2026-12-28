@@ -118,7 +118,14 @@ namespace MemeDuel
                 RestartMatch(true);EndDeal();
             }
             Verify(Board.winner==0&&savedAtEnd,"actual chapter won and saved");
-            yield return Drawn;
+            var shown=new System.Collections.Generic.HashSet<string>();
+            var priorDraw=G.Drawn;
+            try{
+                G.Drawn=(source,text,r,style)=>{priorDraw?.Invoke(source,text,r,style);shown.Add(source);};
+                yield return Drawn;
+            }finally{G.Drawn=priorDraw;}
+            Verify(paidGame==match&&paidCoins==policy.win&&paidDeck==deck.name&&shown.Contains(PaidLine()),
+                "the result names the coins and the deck just paid");
             Snap("earned");
             var earned=wallet.Read();
             Verify(earned.balance==policy.win&&earned.rewards.SequenceEqual(new[]{"chapter/0"})&&

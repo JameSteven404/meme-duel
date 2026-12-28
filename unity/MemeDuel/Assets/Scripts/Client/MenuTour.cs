@@ -66,6 +66,7 @@ namespace MemeDuel
             Mark("Hoàn thành bài đầu");
             yield return Observe("lesson-finished",78);
             yield return Press("Về sảnh");
+            Verify(Routes[0]==Route.Lesson&&!Learning&&profile.lastLesson==book.lessons[1].key,"the next lesson keeps the main slot between two lessons");
             yield return Press("Hành trình của bạn");
             Verify(lessonCount==1,"journey counts the finished lesson");
             yield return Observe("earned",58);

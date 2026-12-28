@@ -95,7 +95,7 @@ namespace MemeDuel
             Para(R(640,344,568,168),topic.summary,23,Ivory,Face.Bold,18);
             Text(R(640,528,568,40),next>=0?"Tiếp theo":"Đã hoàn thành cả lộ trình",20,StudyColor,Face.Bold);
             Text(R(640,568,568,72),next>=0?book.lessons[next].title:"Tự thử một ván với máy",30,Ivory,Face.Smash,TextAnchor.MiddleLeft,true,19);
-            Para(R(640,664,856,80),next>=0?"Mở bài tiếp theo hoặc chọn bất kỳ bài nào bên trái để luyện lại.":
+            Para(R(640,664,856,80),next>=0?book.lessons[next].intro:
                 "Bạn đã nắm đủ luật. Chọn một bộ bài rồi vào ván thật.",20,Pale,Face.Plain,16);
             var main=R(640,760,408,64);
             if(Button(main,next<0?"ĐẤU TỰ DO":"BÀI TIẾP THEO",Sun,true,21,true)){NextStudy();return;}

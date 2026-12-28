@@ -113,10 +113,10 @@ namespace MemeDuel
 
         void StartPractice(int index)
         {
-            if(Enter(()=>StartPractice(index)))return;
             var line=practice.clips[index];
             var t=line.tape;
             int other=db.Preset(t.decks[1].id);
+            if(Enter(()=>StartPractice(index),profile.familiar,RivalPet(profile.familiar,other)))return;
             try{
                 Packet head=Engine.Start(db,index,other,checked((uint)t.seed),0,null);
                 episode=-1;queuedAnswer=0;trainingPick=index;

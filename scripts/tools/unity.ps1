@@ -3,14 +3,20 @@
 function Invoke-DuelUnity([string]$Editor, [string]$Project, [string]$Log, [string[]]$Flags) {
     $cli = if ($env:UNITY_CLI) { $env:UNITY_CLI } else { Join-Path $env:LOCALAPPDATA 'Unity\bin\unity.exe' }
     if (!(Test-Path -LiteralPath $cli)) { throw "Unity CLI not found at $cli. See docs\rust\CONG-CU.md" }
-    $line = @('run', "`"$Project`"", '--editor-path', "`"$Editor`"", '--log-file', "`"$Log`"", '--no-tail', '--non-interactive', '--') + $Flags
+    # Editor chép cả dòng lệnh, gồm mã đăng nhập mà CLI đưa cho nó, vào nhật ký. Nên nó ghi vào tệp .raw,
+    # còn $Log chỉ nhận bản đã che khi chạy xong. Lượt bị giết để lại tệp .raw, lượt sau dọn.
+    $raw = "$Log.raw"
+    [void][IO.Directory]::CreateDirectory((Split-Path -Parent $Log))
+    Remove-Item -LiteralPath $Log -Force -ErrorAction SilentlyContinue
+    Get-ChildItem -LiteralPath (Split-Path -Parent $Log) -File -Filter '*.raw' | Remove-Item -Force -ErrorAction SilentlyContinue
+    $line = @('run', "`"$Project`"", '--editor-path', "`"$Editor`"", '--log-file', "`"$raw`"", '--no-tail', '--non-interactive', '--') + $Flags
     $run = Start-Process -FilePath $cli -ArgumentList $line -PassThru -WindowStyle Hidden
     $null = $run.Handle # giữ handle để PowerShell 5.1 đọc được ExitCode
-    $run.WaitForExit()
-    # Editor chép cả dòng lệnh, gồm mã đăng nhập mà CLI đưa cho nó, vào nhật ký.
-    if (Test-Path -LiteralPath $Log) {
-        $text = [IO.File]::ReadAllText($Log)
-        [IO.File]::WriteAllText($Log, ($text -replace '(-accessToken\s+)\S+', '$1***'))
+    try { $run.WaitForExit() }
+    finally {
+        $text = if (Test-Path -LiteralPath $raw) { [IO.File]::ReadAllText($raw) } else { '' }
+        [IO.File]::WriteAllText($raw, ($text -replace '(-accessToken\s+)\S+', '$1***'))
+        Move-Item -LiteralPath $raw -Destination $Log -Force
     }
     $run.ExitCode
 }

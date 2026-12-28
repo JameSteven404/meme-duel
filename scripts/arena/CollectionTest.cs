@@ -323,11 +323,11 @@ internal static class CollectionTest
         Directory.CreateDirectory(Journal.Root);
         string shelf=Journal.PathOf("collection"),decks="{\"pins\":[\""+item+"\"],\"slots\":[]}";
         File.WriteAllText(shelf,decks);
-        Check(bank.Win("chapter/0",new[]{item,item}),"earn once");
+        Check(bank.Win("chapter/0",new[]{item,item},out int paid)&&paid==policy.win&&bank.Read().balance==paid,"earn once, and tell the sum added");
         Check(File.ReadAllText(shelf)==decks,"a reward leaves the saved decks alone");
         var version=bank.Read().Version;
         CheckSame(()=>{
-            Check(!other.Win("chapter/0",new[]{item}),"no second payment");
+            Check(!other.Win("chapter/0",new[]{item},out int again)&&again==0,"no second payment");
             Throws<InvalidDataException>(()=>bank.Win("bad",new[]{item,"?"}),"missing grant");
             Throws<InvalidOperationException>(()=>bank.Salvage(item,"N",0,1,version),"protected card");
             Throws<InvalidOperationException>(()=>bank.Craft(item,version),"zero ink");

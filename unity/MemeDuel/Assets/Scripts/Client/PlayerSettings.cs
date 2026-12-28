@@ -373,7 +373,7 @@ namespace MemeDuel
             }
             if(changed||readerChanged)SaveProfile();
             if(changed)Apply();
-            return "Giảm chuyển động sẽ tắt rung bàn và rút gọn hiệu ứng. Tắt rung riêng vẫn giữ phần trình diễn 2D.";
+            return "Giảm chuyển động sẽ tắt ánh sáng chớp, tắt rung bàn và rút gọn hiệu ứng. Tắt rung riêng vẫn giữ phần trình diễn 2D.";
         }
 
         void SettingsFooter(string hint)

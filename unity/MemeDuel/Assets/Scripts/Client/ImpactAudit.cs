@@ -170,8 +170,11 @@ namespace MemeDuel
                 ToggleReview();
                 for(int k=0;k<600&&!stage.SealShown;k++)yield return Drawn;
                 Verify(stage.SealShown&&audioBus.Performing,"replay the win");
-                NextRate();NextRate();yield return Drawn;
-                Verify(audioBus.ReplaySpeed==2,"speed up audio");
+                NextRate();NextRate();
+                float from=stage.OutroTime;
+                yield return Frames(movieRate);
+                Verify(rate==2&&audioBus.ReplaySpeed==1&&stage.OutroTime-from<1.05f,
+                    "a fast review keeps the win at its own speed "+(stage.OutroTime-from));
                 stage.CancelScene();yield return Drawn;
                 Verify(!audioBus.Performing,"cancel score");
             }
@@ -515,6 +518,16 @@ namespace MemeDuel
             Verify(playingReplay&&!replayFrozen&&!waitingForSeal&&stage.SealShown&&!audioBus.Paused&&audioBus.Performing,
                 "resume the pending finale");
             stage.CancelScene();
+            // Behind the great scene nobody sees the companion. It has to cheer when the card lands.
+            foreach(var clip in new[]{Arriving("fusion",true,"Triệu hồi Dung hợp"),Arriving("synchro",true,"Triệu hồi Đồng bộ")}){
+                OpenProbe(clip);
+                float cheer=-1;
+                for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
+                    yield return Drawn;
+                    if(cheer<0&&stage.SinceContact>=0)cheer=stage.pets[stage.Shot.side].CueAge;
+                }
+                Verify(Mathf.Abs(cheer-.32f)<.1f,"the companion jumps as the card lands "+clip.label+" "+cheer);
+            }
             int caseNumber=0;
             foreach(string key in new[]{"hit-heavy","hit-final","heal"}){
                 profile.familiar=caseNumber;profile.neon=true;profile.skin=caseNumber++%2;

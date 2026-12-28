@@ -93,6 +93,8 @@ namespace MemeDuel
         readonly AlbumExamples examples;
         readonly Action<int> showExample;
         readonly Action openSeal;
+        // Offers a saved deck, and whether it is legal, to the profile. False when the deck in use keeps its older list.
+        internal Func<Deck, bool, bool> RefreshOwn;
 
         // These two keys depend only on the bundled catalogue. Never read
         // private artwork, deck slots, the translated rules or the save here.
@@ -522,7 +524,10 @@ namespace MemeDuel
             foreach (var alias in aliases)
                 if (alias.typed == null || typed.Contains(alias.typed) || Regex.IsMatch(q, alias.words + @"\d"))
                     q = q.Replace(alias.words, alias.token);
-            return q.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            var tokens = q.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            // No card is two kinds at once. "Phép, bẫy" quotes what an effect prints.
+            return Array.FindAll(new[] { "@monster", "@spell", "@trap" }, kind => Array.IndexOf(tokens, kind) >= 0).Length > 1
+                ? phrase.Split(' ') : tokens;
         }
 
         bool HasWords(int id, string words) => RuleText(id).Contains(words) ||
@@ -536,21 +541,22 @@ namespace MemeDuel
             switch(token)
             {
                 case "@thangName": return c.Name.Normalize().ToLowerInvariant().Contains("thắng");
-                case "@extra": return c.extra;
-                case "@main": return !c.extra;
+                case "@extra": return c.extra && (number<0||c.level==number);
+                case "@main": return !c.extra && (number<0||c.level==number);
                 case "@gif": return Clans.Name(c) == Clans.Moving;
                 case "@still": return Clans.Name(c) == Clans.Still;
-                case "@tuner": return c.tuner;
+                case "@tuner": return c.tuner && (number<0||c.level==number);
                 case "@seal": return db.Evidence(id).SealPiece;
                 case "@monster": case "@spell": case "@trap": return token.Substring(1)==c.kind;
                 case "@speed": return number<0 || c.speed==number;
                 case "@level": return c.kind=="monster" && c.style!="xyz" && c.style!="link" && (number<0||c.level==number);
                 case "@rank": return c.style=="xyz" && (number<0||c.level==number);
-                case "@atk": return c.kind=="monster" && (number<0?RuleText(id).Contains("cong"):c.atk==number);
-                case "@def": return c.kind=="monster" && c.style!="link" && (number<0?RuleText(id).Contains("thu"):c.def==number);
+                case "@atk": return number<0 ? RuleText(id).Contains("cong") : c.kind=="monster" && c.atk==number;
+                // A whole word here, or every "thường" on a Spell or Trap would count.
+                case "@def": return number<0 ? RuleText(id).Contains(" thu ") : c.kind=="monster" && c.style!="link" && c.def==number;
                 default:
                     if (token.StartsWith("@id:", StringComparison.Ordinal)) return codes[id]==token.Substring(4);
-                    if (token.StartsWith("@name:", StringComparison.Ordinal)) return names[id]==token.Substring(6);
+                    if (token.StartsWith("@name:", StringComparison.Ordinal)) return (" "+names[id]+" ").Contains(" "+token.Substring(6)+" ");
                     if (token.StartsWith("@theme:", StringComparison.Ordinal)) return c.theme==token.Substring(7);
                     if (token.StartsWith("@role:", StringComparison.Ordinal)) return c.role==token.Substring(6);
                     return c.style==token.Substring(1) && (number<0||c.level==number);
@@ -602,6 +608,9 @@ namespace MemeDuel
             string literal = tokens.Length > 1 &&
                 Array.Exists(tokens, token => token.StartsWith("@", StringComparison.Ordinal)) &&
                 Array.Exists(tokens, token => token.Length > 0 && char.IsLetter(token[0])) ? phrase : null;
+            // Typed words outside every filter. A filter and its number read no rule text.
+            bool words = tokens.Length > 0 && tokens[0][0] != '@' ||
+                Array.Exists(tokens, token => char.IsLetter(token[0]));
             results.Clear();
             int Rank(int id)
             {
@@ -610,7 +619,7 @@ namespace MemeDuel
                 if (names[id] == phrase || localNames[id] == phrase) return 1;
                 if (codes[id].StartsWith(code, StringComparison.Ordinal)) return 2;
                 if (names[id].IndexOf(phrase, StringComparison.Ordinal) >= 0 || localNames[id].IndexOf(phrase, StringComparison.Ordinal) >= 0) return 3;
-                return 4;
+                return words && !HasWords(id, phrase) ? 5 : 4;
             }
             int Shelf(int id)
             {
@@ -852,7 +861,8 @@ namespace MemeDuel
             next.name = next.name.Trim();
             if (at < 0)
             {
-                next.id = NewId();
+                // A deck used before it was ever saved keeps its ID, so the shelf and the profile still mean the same one.
+                if (copy || string.IsNullOrWhiteSpace(next.id) || db.PlayIndex(next.id) >= 0) next.id = NewId();
                 next.name = FreshName(next.name);
                 slots.Add(next);
             }
@@ -868,7 +878,8 @@ namespace MemeDuel
             saved = next.Copy();
             dirty = false;
             undo.Clear();
-            Note(issue == null ? "Đã lưu vào tủ bài" : "Đã lưu bản nháp. Hoàn thiện bộ để thi đấu.");
+            if (RefreshOwn != null && !RefreshOwn(next, issue == null)) Note("Đã lưu vào tủ. Khi vào trận, bộ này vẫn là bản cũ.", true);
+            else Note(issue == null ? "Đã lưu vào tủ bài" : "Đã lưu bản nháp. Hoàn thiện bộ để thi đấu.");
         }
 
         void Choose(Action<Deck> choose)

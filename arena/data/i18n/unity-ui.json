@@ -1938,17 +1938,30 @@
    "Fatto"
   ],
   "player.152": [
-   "Giảm chuyển động sẽ tắt rung bàn và rút gọn hiệu ứng. Tắt rung riêng vẫn giữ phần trình diễn 2D.",
-   "Reduced motion shortens effects and turns off shake. To keep full 2D scenes, turn off shake alone.",
-   "動きを控えめにすると揺れが止まり、演出が短くなります。2D演出を最後まで見るには揺れだけをオフにします。",
-   "모션을 줄이면 화면 흔들림이 꺼지고 연출이 짧아집니다. 2D 연출을 끝까지 보려면 흔들림만 끄세요.",
-   "减少动态效果会关闭震动并缩短演出。只关闭震动可保留完整的2D演出。",
-   "減少動態效果會關閉震動並縮短演出。只關閉震動可保留完整的2D演出。",
-   "Reducir el movimiento quita la vibración y acorta los efectos. Desactiva solo la vibración para ver las escenas 2D completas.",
-   "Reduzir o movimento desliga o tremor e encurta os efeitos. Desative apenas o tremor para ver as cenas 2D completas.",
-   "Réduire les animations désactive les secousses et raccourcit les effets. Pour garder les scènes 2D complètes, désactivez seulement les secousses.",
-   "Weniger Bewegung verkürzt Effekte und schaltet die Felderschütterung aus. Für vollständige 2D-Szenen schalte nur die Felderschütterung aus.",
-   "Ridurre il movimento disattiva le scosse e abbrevia gli effetti. Per mantenere le scene 2D complete, disattiva solo le scosse."
+   "Giảm chuyển động sẽ tắt ánh sáng chớp, tắt rung bàn và rút gọn hiệu ứng. Tắt rung riêng vẫn giữ phần trình diễn 2D.",
+   "Reduced motion turns off flashing lights and shake, and shortens effects. To keep full 2D scenes, turn off shake alone.",
+   "動きを控えめにすると光の点滅と揺れが止まり、演出が短くなります。2D演出を最後まで見るには揺れだけをオフにします。",
+   "모션을 줄이면 강한 빛 효과와 화면 흔들림이 꺼지고 연출이 짧아집니다. 2D 연출을 끝까지 보려면 흔들림만 끄세요.",
+   "减少动态效果会关闭闪光和震动，并缩短演出。只关闭震动可保留完整的2D演出。",
+   "減少動態效果會關閉閃光和震動，並縮短演出。只關閉震動可保留完整的2D演出。",
+   "Reducir el movimiento quita los destellos y la vibración, y acorta los efectos. Desactiva solo la vibración para ver las escenas 2D completas.",
+   "Reduzir o movimento desliga as luzes piscantes e o tremor, e encurta os efeitos. Desative apenas o tremor para ver as cenas 2D completas.",
+   "Réduire les animations désactive les flashs lumineux et les secousses, et raccourcit les effets. Pour garder les scènes 2D complètes, désactivez seulement les secousses.",
+   "Weniger Bewegung schaltet Lichtblitze und die Felderschütterung aus und verkürzt Effekte. Für vollständige 2D-Szenen schalte nur die Felderschütterung aus.",
+   "Ridurre il movimento disattiva le luci lampeggianti e le scosse e abbrevia gli effetti. Per mantenere le scene 2D complete, disattiva solo le scosse."
+  ],
+  "motion.flashes": [
+   "Game có cảnh ánh sáng chớp. Nếu bạn nhạy cảm với ánh sáng, hãy vào Cài đặt, mục Trận đấu, đặt Chuyển động là Giảm.",
+   "This game has scenes with flashing lights. If you are sensitive to light, open Settings, then Duel, and set Motion to Reduced.",
+   "このゲームには光が点滅する場面があります。光に敏感な方は、設定の「デュエル」で「動き」を「控えめ」にしてください。",
+   "이 게임에는 강한 빛이 나오는 장면이 있어요. 빛에 약하다면 설정의 듀얼 탭에서 모션을 줄이기로 바꿔 주세요.",
+   "本游戏含有闪光画面。如果你对光线敏感，请在“设置”的“对战”中将“动态效果”设为“减少”。",
+   "本遊戲含有閃光畫面。如果你對光線敏感，請在「設定」的「對戰」中將「動態效果」設為「減少」。",
+   "Este juego tiene escenas con destellos. Si eres sensible a la luz, abre Configuración, luego Duelo, y pon Movimiento en Reducido.",
+   "Este jogo tem cenas com luzes piscantes. Se você é sensível à luz, abra Configurações, depois Duelo, e mude Movimento para Reduzido.",
+   "Ce jeu contient des flashs lumineux. Si vous êtes sensible à la lumière, ouvrez Paramètres, puis Duel, et réglez Animations sur Réduit.",
+   "Dieses Spiel enthält Lichtblitze. Wenn du lichtempfindlich bist, öffne Einstellungen, dann Duell, und stelle Bewegung auf Reduziert.",
+   "Questo gioco contiene luci lampeggianti. Se sei sensibile alla luce, apri Impostazioni, poi Duello, e imposta Movimento su Ridotto."
   ],
   "player.153": [
    "Âm lượng",
@@ -14627,29 +14640,29 @@
   ],
   "player.1132": [
    "VŨ CÔNG",
-   "VŨ CÔNG",
+   "THE BRAZILIAN",
    "ブラジル",
    "브라질",
    "巴西",
    "巴西",
-   "VŨ CÔNG",
-   "VŨ CÔNG",
-   "VŨ CÔNG",
-   "VŨ CÔNG",
-   "VŨ CÔNG"
+   "EL BAILARÍN",
+   "O DANÇARINO",
+   "LE DANSEUR",
+   "DER BRASILIANISCHE",
+   "IL BALLERINO"
   ],
   "player.1133": [
    "NGƯỜI BRAZIL",
-   "NGƯỜI BRAZIL",
+   "DANCER",
    "ダンサー",
    "댄서",
    "妖王",
    "猛男",
-   "NGƯỜI BRAZIL",
-   "NGƯỜI BRAZIL",
-   "NGƯỜI BRAZIL",
-   "NGƯỜI BRAZIL",
-   "NGƯỜI BRAZIL"
+   "BRASILEÑO",
+   "BRASILEIRO",
+   "BRÉSILIEN",
+   "TÄNZER",
+   "BRASILIANO"
   ],
   "player.1134": [
    "BẠN THẮNG",
