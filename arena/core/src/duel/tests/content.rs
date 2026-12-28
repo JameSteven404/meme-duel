@@ -150,8 +150,8 @@ fn real_decks_play_to_the_end() {
         never.join(", ")
     );
     if many >= 6000 {
-        // Có phép thử riêng ngay dưới.
-        never.retain(|n| !n.starts_with("AE-E5 "));
+        // Riêng hiệu ứng thứ hai của lá này có phép thử ngay dưới.
+        never.retain(|n| !(n.starts_with("AE-E5 ") && n.ends_with(" (1)")));
         assert!(never.is_empty(), "{never:?}");
     }
 }
