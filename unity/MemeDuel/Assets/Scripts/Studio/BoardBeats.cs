@@ -185,7 +185,7 @@ namespace MemeDuel
                 else if(Lone&&causes)Duration=full?1.75f:.7f;
                 else if(causes)Duration=full?taleLength:taleLength*.45f;
                 else if((turnBanner||phaseBanner)&&!dramatic)Duration=Mathf.Max(Duration,BannerSeconds(full));
-                else if(replies.Count>0&&!wasReply)Duration=exits.Count>0||drawPhase?(full?.78f:.4f):.10f;
+                else if(replies.Count>0&&!wasReply)Duration=exits.Count>0||drawPhase||Shot.kind is "stopped" or "spared"?(full?.78f:.4f):.10f;
                 else if(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")Duration=full?.92f:.43f;
                 else if(exits.Count>0)Duration=Mathf.Max(Duration,full?.78f:.4f);
                 else if(drawPhase&&!dramatic)Duration=Mathf.Max(Duration,full?.71f:.34f);

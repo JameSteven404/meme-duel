@@ -117,6 +117,21 @@ impl State {
             level,
         }
     }
+    /// Con số và tình trạng vô hiệu mà bàn đang ghi trên từng quái ngửa.
+    pub(super) fn shown(&self) -> Vec<(Obj, i32, i32, bool)> {
+        if self.dream {
+            return vec![];
+        }
+        let _cold = self.freeze();
+        let up = |u: &Uid| self.c(*u).zone == Zone::Monster && self.c(*u).up;
+        self.everyone()
+            .filter(up)
+            .map(|u| {
+                let v = self.look(u, true);
+                (v.obj, v.atk, v.def, self.negated(u))
+            })
+            .collect()
+    }
     /// `anywhere`: mô tả không ghi vùng thì vùng nào cũng được, thay vì chỉ vùng quái.
     pub(super) fn matches(
         &self,

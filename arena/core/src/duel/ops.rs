@@ -841,20 +841,25 @@ impl State {
     /// dùng hết mọi lá chắn đang có chứ không thành nhiều lần thoát (DB 23950, 24283).
     pub(super) fn spared(&mut self, u: Uid, by: By) -> bool {
         let fits = |b: &By| *b == By::Any || *b == by;
+        let o = self.obj(u);
         if self.has(u, |g| matches!(g, Give::NoDestroy(b) if fits(b))) {
+            self.hint(o, Fact::Spared(false));
             return true;
         }
-        let o = self.obj(u);
         let shield = |g: &Give| matches!(g, Give::Shield(b) if fits(b));
         // Lá chắn quái tự cho mình tắt khi nó bị vô hiệu (ATK-14).
         let mute = self.negated(u);
         let live = |m: &Mod| m.to == o && shield(&m.give) && !(m.own && mute);
         let had = self.mods.len();
         self.mods.retain(|m| !live(m));
-        let mut kept = self.mods.len() < had;
+        let broke = self.mods.len() < had;
+        let mut kept = broke;
         if !self.c(u).saved && self.has(u, shield) {
             self.m(u).saved = true;
             kept = true;
+        }
+        if kept {
+            self.hint(o, Fact::Spared(broke));
         }
         kept
     }

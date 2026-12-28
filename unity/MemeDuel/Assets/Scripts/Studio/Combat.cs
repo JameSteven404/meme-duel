@@ -312,9 +312,9 @@ namespace MemeDuel
         {
             if(reduced||dramatic)return;
             if(Shot.kind=="attack")StrikeMotion(p);
+            else Rebound(p);
             if(exits.Count>0)RemoveMotion(p);
             if(held.Count>0)TurnHeld(p);
-            if(causes)Rebound(p);
             RingCoins(p);
             ThinPiles(p);
             SweepShards();

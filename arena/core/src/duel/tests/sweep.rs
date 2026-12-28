@@ -712,6 +712,142 @@ fn goi_thuong_them_khong_cong_don() {
     d.calm();
     assert!(d.can(Act::Summon, c), "lượt sau gọi lại được");
 }
+
+// ---- bàn vẽ được đúng nguyên nhân ----
+/// Mọi sự kiện loại `kind` mà ghế `me` thấy từ đầu ván.
+fn told(d: &Duel, me: Seat, kind: &str) -> Vec<EventView> {
+    let mut d = d.clone();
+    d.seen = [0, 0];
+    let mut v = d.view(me).events;
+    v.retain(|e| e.kind == kind);
+    v
+}
+/// Lá, chỗ đứng và con số của từng sự kiện, đọc từ cả hai ghế.
+fn marks_of(d: &Duel, kind: &str) -> Vec<(i32, i8, i8, i32)> {
+    let one = |me| -> Vec<_> {
+        let all = told(d, me, kind);
+        all.iter()
+            .map(|e| (e.card.id, e.card.side, e.card.slot, e.n))
+            .collect()
+    };
+    assert_eq!(one(0), one(1));
+    one(0)
+}
+/// Lá chắn dùng một lần thì vỡ (1), lá chắn mỗi lượt có lại thì chỉ lóe (0).
+#[test]
+fn la_chan_cuu_quai_trong_tran_thi_bao_dung_la() {
+    for (code, broke) in [("LK-15", 1), ("US18", 0)] {
+        let mut s = real();
+        let (u, foe) = (s.unit(0, "AH-01"), s.unit(1, "CP11"));
+        let print = i32::from(s.c(u).print);
+        let quick = (broke == 1).then(|| s.hand(0, code));
+        if quick.is_none() {
+            s.gear(0, code, u);
+        }
+        let mut d = s.duel();
+        if let Some(q) = quick {
+            flow(&mut d, &[(q, 0)], &[u]);
+        }
+        assert!(marks_of(&d, "spared").is_empty());
+        d.hit(u, Some(foe)).calm();
+        assert_eq!(d.zone(u), Zone::Monster);
+        assert_eq!(marks_of(&d, "spared"), [(print, 0, 0, broke)], "{code}");
+    }
+}
+/// Hiệu ứng phá không được vì lá chắn: sự kiện đứng trước lúc mắt xích đó giải xong, và mắt xích đã làm việc của nó.
+#[test]
+fn la_chan_cuu_quai_khoi_hieu_ung_thi_ke_theo_mat_xich() {
+    let mut s = bench(all(), "PT1", 3, 0).at(Stage::BattleStep);
+    let (u, foe) = (s.unit(0, "AH-01"), s.unit(1, "CP11"));
+    s.gear(0, "US18", u);
+    let bomb = s.open(1, "5B11");
+    let mut d = s.duel();
+    d.hit(u, Some(foe));
+    while !d.idle() {
+        if d.may_use(bomb) {
+            d.use_(bomb);
+        } else {
+            d.pass();
+        }
+    }
+    assert_eq!(d.zone(u), Zone::Monster);
+    let kinds: Vec<_> = told(&d, 0, "spared")
+        .iter()
+        .chain(&told(&d, 0, "stopped"))
+        .map(|e| (e.card.slot, e.by))
+        .collect();
+    assert_eq!(kinds, [(0, 1), (0, 1)]);
+    let mut all = d.clone();
+    all.seen = [0, 0];
+    let line: Vec<_> = all.view(0).events.into_iter().map(|e| e.kind).collect();
+    let at = |k: &str| line.iter().position(|x| x == k).unwrap();
+    assert!(at("activated") < at("spared") && at("stopped") < at("resolved"));
+    assert_eq!(told(&d, 0, "resolved")[0].why, "applied");
+}
+/// Đúng mắt xích đã chặn đòn, dù mắt xích khác giải sau nó cũng làm việc của mình.
+#[test]
+fn don_bi_chan_thi_biet_mat_xich_nao_chan() {
+    let mut s = bench(all(), "PT1", 3, 0).at(Stage::BattleStep);
+    let (u, foe) = (s.unit(0, "AH-01"), s.unit(1, "CP11"));
+    let (first, last) = (s.set(1, "CKG17"), s.set(1, "PT13"));
+    let mut d = s.duel();
+    d.hit(u, Some(foe));
+    for t in [first, last] {
+        while !d.may_use(t) {
+            d.pass();
+        }
+        d.use_(t);
+    }
+    d.calm();
+    let mut all = d.clone();
+    all.seen = [0, 0];
+    let line: Vec<_> = all
+        .view(0)
+        .events
+        .into_iter()
+        .filter(|e| matches!(e.kind.as_str(), "stopped" | "resolved"))
+        .map(|e| (e.kind, e.n, e.card.slot))
+        .collect();
+    let slot = |u| d.live.c(u).slot as i8;
+    assert_eq!(line[0], ("stopped".into(), 0, slot(u)), "{line:?}");
+    assert_eq!((line[1].0.as_str(), line[1].1), ("resolved", 2));
+    assert_eq!(line.iter().filter(|e| e.0 == "stopped").count(), 1);
+}
+/// Số đổi vì hiệu ứng duy trì: sự kiện nằm trong mắt xích đặt lá đó xuống, hoặc mắt xích phá nó.
+#[test]
+fn so_doi_thi_biet_mat_xich_nao_doi() {
+    for (seat, up) in [(0, false), (1, true)] {
+        let mut s = bench(all(), "PT1", 3 + u16::from(seat), seat);
+        // AH-01 không thuộc hệ được cộng nên không được nhắc tới.
+        let u = s.unit(0, "5B5");
+        s.unit(0, "AH-01");
+        let base = s.stats(u).def;
+        let lasting = if up {
+            s.open(0, "5B11")
+        } else {
+            s.hand(0, "5B11")
+        };
+        let gun = s.open(1, "AH-14");
+        let mut d = s.duel();
+        let link = if up { (gun, 1) } else { (lasting, 0) };
+        flow(&mut d, &[link], &[lasting]);
+        assert_eq!(d.live.stats(u).def, base + if up { 0 } else { 250 });
+        let mut all = d.clone();
+        all.seen = [0, 0];
+        for me in [0, 1] {
+            let line: Vec<_> = all
+                .view(me)
+                .events
+                .into_iter()
+                .filter(|e| matches!(e.kind.as_str(), "activated" | "changed" | "resolved"))
+                .map(|e| (e.kind, e.card.slot, e.by))
+                .collect();
+            let slot = |u| d.live.c(u).slot as i8;
+            assert_eq!(line.len(), 3, "{line:?}");
+            assert_eq!(line[1], ("changed".into(), slot(u), seat as i8));
+        }
+    }
+}
 /// Chọn thủ rồi thì bàn vẽ thế thủ ngay lúc còn hỏi có ai chặn không.
 #[test]
 fn quai_dang_cho_goi_cho_biet_the_dung() {

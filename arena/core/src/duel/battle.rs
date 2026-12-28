@@ -135,6 +135,17 @@ impl State {
                     .is_some_and(|t| !self.here(t) || self.c(t.uid).ctrl == a.ctrl)
         })
     }
+    /// Quái đang có một đòn còn đi tiếp được và chưa tính sát thương.
+    pub(super) fn charging(&self) -> Option<Obj> {
+        let f = self.fight.as_ref().filter(|f| !f.calculated)?;
+        let ended = if self.stage == Stage::BattleStep {
+            // DMG-12
+            f.over || !self.here(f.from) || self.has(f.from.uid, |g| *g == Give::NoAttack)
+        } else {
+            self.broken()
+        };
+        (!ended).then_some(f.from)
+    }
     /// Sự kiện của nhịp hiện tại cho hai quái đang đánh nhau.
     pub(super) fn beat_events(&self) -> Vec<Event> {
         let at = match self.stage {

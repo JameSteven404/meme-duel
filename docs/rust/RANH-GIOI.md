@@ -84,7 +84,7 @@ Chỗ nối còn ba đường nữa:
 - `zone`: `monster`, `support`, `ground`, `hand`, `grave`, `out`, `extra`, `deck`.
 - `stage`: `draw`, `standby`, `main1`, `main2`, `hand_limit`, `end`, `turn_end`; chữ khác được vẽ là giao tranh.
 - `reason`: `lp`, `deck`, `win_card`, `surrender`, `time`, `aborted`.
-- Sự kiện `kind`: `moved`, `summoned`, `used`, `shown`, `set`, `flipped`, `turned`, `fight`, `lp`, `enter`, `tossed`, `targeted`, `activated`, `resolved`.
+- Sự kiện `kind`: `moved`, `summoned`, `used`, `shown`, `set`, `flipped`, `turned`, `fight`, `lp`, `enter`, `tossed`, `targeted`, `activated`, `resolved`, `spared` (`n` = 1 khi lá chắn mất luôn), `stopped`, `changed`. Ba loại cuối chỉ ghi cho người xem, không trigger nào nghe.
 - `style` của lá: `normal`, `effect`, `ritual`, `fusion`, `synchro`, `xyz`, `link`, `quickplay`, `continuous`, `equip`, `field`, `counter`.
 - Số đặc biệt: `id` -1 là lá úp, -2 là ô trống; `winner` -2 là đang đấu; `actor` -1 là không ai được hỏi.
 - Mọi câu tiếng Việt lõi gửi ra (lỗi ở `bridge.rs`, `duel/check.rs`, nhãn vai trò ở `face.rs`, dấu ở `stats.rs`). Unity dịch sang 10 ngôn ngữ còn lại bằng cách so đúng câu tiếng Việt với hàng đầu của `arena/data/i18n/*.json`. Sửa một dấu phẩy là 10 ngôn ngữ kia hiện tiếng Việt.

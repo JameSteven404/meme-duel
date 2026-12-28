@@ -976,12 +976,7 @@ impl State {
             }
         }
         self.pending = wait;
-        if self.stage == Stage::BattleStep
-            && self.fight.as_ref().is_some_and(|f| {
-                f.over || !self.here(f.from) || self.has(f.from.uid, |g| *g == Give::NoAttack)
-                // DMG-12
-            })
-        {
+        if self.stage == Stage::BattleStep && self.fight.is_some() && self.charging().is_none() {
             self.fight = None;
             self.settle();
         }
@@ -1073,6 +1068,8 @@ impl State {
         // ST-13 cũng áp dụng cho hiệu ứng của lá đã ngửa. Chỉ xét lúc
         // kích hoạt lá hoặc dùng từ sân. Nguồn ghi nhận sau khi trả phí.
         let gone = row.ty.stays() && (l.whole || on_field(l.from)) && !self.here(l.src);
+        // Bàn trước khi giải. Phép, bẫy duy trì có hiệu lực ngay khi `done`.
+        let (charge, before) = (self.charging(), self.shown());
         self.chain[i].done = true;
         let quiet = on_field(l.from)
             && self.here(l.src)
@@ -1132,6 +1129,16 @@ impl State {
             self.settle();
             // Quái đến ở mắt xích này rồi đi ở mắt xích sau vẫn là đã đổi (BAT-7).
             self.stir();
+            // Quái đánh rời sân hoặc đổi chủ thì sự kiện của việc đó đã nói rồi.
+            let halted = |o: &Obj| self.here(*o) && self.c(o.uid).ctrl == self.active;
+            if let Some(o) = charge.filter(|o| halted(o) && self.charging().is_none()) {
+                self.hint(o, Fact::Stopped);
+            }
+            for now in self.shown() {
+                if before.iter().any(|old| old.0 == now.0 && *old != now) {
+                    self.hint(now.0, Fact::Changed);
+                }
+            }
         }
         self.tell(
             Some(l.src),

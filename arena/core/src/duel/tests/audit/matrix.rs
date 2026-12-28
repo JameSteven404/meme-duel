@@ -53,11 +53,14 @@ enum Tag {
     Shuffled,
     Shown,
     Tossed,
+    Spared,
+    Stopped,
+    Changed,
 }
 use Tag::*;
-const TAGS: [Tag; 18] = [
+const TAGS: [Tag; 21] = [
     Moved, Used, Summoned, Set, Flipped, Turned, Attack, Aimed, Targeted, Beat, Fight, Lp,
-    Activated, Resolved, Enter, Shuffled, Shown, Tossed,
+    Activated, Resolved, Enter, Shuffled, Shown, Tossed, Spared, Stopped, Changed,
 ];
 
 impl Tag {
@@ -81,6 +84,9 @@ impl Tag {
             Fact::Shuffled(_) => Shuffled,
             Fact::Shown => Shown,
             Fact::Tossed(_) => Tossed,
+            Fact::Spared(_) => Spared,
+            Fact::Stopped => Stopped,
+            Fact::Changed => Changed,
         }
     }
 }
@@ -123,7 +129,7 @@ impl Cell {
             Enter | Moved | Turned => return self.place(),
             _ if when == TurnEnd => 'T',
             Set if !matches!(when, Main1 | Main2) => 'P',
-            Set | Attack if other => 'L',
+            Set | Attack | Stopped if other => 'L',
             Aimed if !other => 'L',
             Attack | Aimed if when != BattleStep => 'A',
             Fight if !when.damage() => 'D',
@@ -138,11 +144,10 @@ impl Cell {
             (Shuffled | Enter, _) => None,
             (_, None) => Some('N'),
             (Set, Some(z)) if !on_field(z) => Some('S'),
-            (Summoned | Flipped | Turned | Attack | Aimed | Beat | Fight, Some(z))
-                if z != Zone::Monster =>
-            {
-                Some('M')
-            }
+            (
+                Summoned | Flipped | Turned | Attack | Aimed | Beat | Fight | Stopped | Changed,
+                Some(z),
+            ) if z != Zone::Monster => Some('M'),
             _ => None,
         }
     }

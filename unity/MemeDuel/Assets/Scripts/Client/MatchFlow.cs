@@ -237,7 +237,7 @@ namespace MemeDuel
             for(int n=0;n<state.cues.Length;n++){
                 var evt=state.cues[n];
                 // Without words of its own a cue only serves the scene.
-                if(evt.kind is "sent" or "stopped"||evt.way=="alone"&&evt.text=="")continue;
+                if(evt.kind is "sent" or "stopped" or "spared" or "changed"||evt.way=="alone"&&evt.text=="")continue;
                 string label=evt.text;
                 if(string.IsNullOrWhiteSpace(label))
                     label=evt.kind=="attack"?db.Name(evt.id)+" tấn công":evt.id>=0?db.Name(evt.id):null;

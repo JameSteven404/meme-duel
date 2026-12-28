@@ -446,6 +446,9 @@ impl Eye<'_> {
             Fact::Shuffled(_) => ("shuffled", None, 0),
             Fact::Shown => ("shown", None, 0),
             Fact::Tossed(up) => ("tossed", None, i32::from(*up)),
+            Fact::Spared(broke) => ("spared", None, i32::from(*broke)),
+            Fact::Stopped => ("stopped", None, 0),
+            Fact::Changed => ("changed", None, 0),
         };
         let say = match (&n.fact, u16::try_from(id)) {
             (Fact::Activated { effect, .. }, Ok(print)) => {
@@ -579,10 +582,10 @@ impl Duel {
                         id: i32::from(s.c(t.card.uid).print),
                     },
                     how: word(&t.how),
+                    guard: t.guard,
                 }),
             fight: s
                 .fight
-                    guard: t.guard,
                 .as_ref()
                 .map_or(FightView::default(), |f| FightView {
                     from: eye.obj(f.from),
@@ -607,6 +610,7 @@ pub(super) fn observed(s: &State, p: &Prompt) -> State {
 
 fn project(s: &State, seat: Seat, seed: u64, prompt: Option<&Prompt>) -> State {
     let mut w = s.clone();
+    w.dream = true;
     let mut r = Rng(seed);
     // Rút theo Uid trong deck. Chỉ tráo mặt lá mà giữ dãy Uid thật vẫn để lộ thứ tự rút.
     for side in &mut w.p {

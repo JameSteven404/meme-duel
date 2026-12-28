@@ -232,6 +232,13 @@ pub enum Fact {
     Shuffled(Seat),
     Shown,
     Tossed(bool),
+    /// Ba việc sau chỉ `note` cho người xem, không trigger nào nghe.
+    /// Có thứ giữ lá này khỏi bị phá. `true`: lá chắn đó mất luôn, `false`: nó còn hoặc lượt sau lại có.
+    Spared(bool),
+    /// Mắt xích vừa giải làm đòn của quái này hết trước khi tính sát thương.
+    Stopped,
+    /// Mắt xích vừa giải làm công, thủ hoặc tình trạng vô hiệu của quái này đổi, kể cả qua hiệu ứng duy trì.
+    Changed,
 }
 /// Một mắt xích kết thúc ra sao.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -470,6 +477,8 @@ pub struct State {
     pub ghosts: Vec<Seen>,
     /// Có người ngồi máy khác: cửa sổ nào cũng hỏi, kể cả khi không có gì để đáp.
     pub decoy: bool,
+    /// Bản bot nghĩ thử: không ai xem, nên khỏi so bàn trước và sau mỗi mắt xích.
+    pub dream: bool,
     /// Ai đang gây ra việc: chủ mắt xích đang giải.
     pub actor: Option<Seat>,
     /// 0, 1, hoặc -1 là không ai thắng, kèm lý do.
@@ -612,6 +621,7 @@ impl State {
             ghosts: vec![],
             actor: None,
             over: None,
+            dream: false,
             answers: vec![],
             at: 0,
         }
@@ -826,6 +836,17 @@ impl State {
             Zone::Hand | Zone::Deck | Zone::Extra => false,
             z => c.up || !on_field(z),
         }
+    }
+    /// Chuyện của một lá mà chỉ người xem cần biết.
+    pub(super) fn hint(&mut self, card: Obj, fact: Fact) {
+        self.note(Event {
+            batch: self.batch,
+            card: Some(card),
+            was: None,
+            partner: None,
+            by: self.actor,
+            fact,
+        });
     }
     /// Ghi cho người xem.
     pub(super) fn note(&mut self, ev: Event) {
