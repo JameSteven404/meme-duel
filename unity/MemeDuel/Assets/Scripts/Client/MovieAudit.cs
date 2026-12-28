@@ -135,14 +135,14 @@ namespace MemeDuel
             yield return Frames(24);
             yield return Press("ĐI TRƯỚC");
             yield return TossEnds(0);
+            Mark("Mở bàn và chia bài");
+            for(int i=0;i<300&&dealing;i++)yield return Drawn;
+            Verify(!dealing,"the first deal ends");
         }
         // Every way from a menu to the table, and nothing of the matches themselves.
         IEnumerator EntryMovie()
         {
             yield return FilmWayIn();
-            Mark("Mở bàn và chia bài");
-            for(int i=0;i<300&&dealing;i++)yield return Drawn;
-            Verify(!dealing,"the first deal ends");
             yield return Frames(70);
             Home();Mark("Vào thẳng một tập");
             yield return Frames(24);
@@ -168,9 +168,10 @@ namespace MemeDuel
             int turn=0,answers=0;
             while(!showResult){
                 Verify(frame<18000&&Board.rev<1000,"bounded match recording");
-                if(!Board.Over&&Board.turn!=turn){
-                    turn=Board.turn;
-                    Mark("Lượt "+turn+(Board.active==0?" · Bạn":" · Đối thủ"));
+                var seen=stage.Current(Board);
+                if(!seen.Over&&seen.turn!=turn){
+                    turn=seen.turn;
+                    Mark("Lượt "+turn+(seen.active==0?" · Bạn":" · Đối thủ"));
                 }
                 if(!canPlay||moveSave!=null||SkippedReply>=0){yield return Drawn;continue;}
                 yield return Frames(12);
