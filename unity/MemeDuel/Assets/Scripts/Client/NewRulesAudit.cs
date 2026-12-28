@@ -222,8 +222,10 @@ namespace MemeDuel
             var names=new List<string>();
             if(links.Length>1)names.Add("chain-"+links.Length);
             if(Array.Exists(links,l=>l.outcome=="negated"))names.Add("negated");
-            if(Array.Exists(Board.cues,c=>c.way=="alone"))names.Add("alone");
+            bool turns=Array.Exists(Board.cues,c=>c.kind=="turn");
             foreach(var c in Board.cues){
+                // A card that tells its own effect looks different for a monster, a spell and a trap, and for each seat.
+                if(c.way=="alone")names.Add("alone-"+c.kind+"-"+c.side+(turns?"-turn":""));
                 if(c.kind=="attack")names.Add(c.target<0?"direct":"attack");
                 if(c.kind=="summon"||c.kind=="extra")names.Add(c.entry=="merge"?"fusion":c.entry=="ritual"?"ritual":c.entry=="fuse"?db.cards[c.id].style:c.paid.Length>0?"tribute":"summon");
                 if(c.kind is "break" or "exile" or "return" or "spell" or "trap" or "effect" or "turn")names.Add(c.kind);
@@ -232,7 +234,9 @@ namespace MemeDuel
             if(key==null)yield break;
             foreach(string n in names)filmed.Add(n);
             Verify(stage.Busy,"a scene for "+key);
-            if(links.Length>0)Verify(stage.ReplyCount==links.Length,"the stage shows every link of "+key);
+            // A film of the next turn waits for the end of this one.
+            if(links.Length>0&&stage.Current(Board)==Board)Verify(stage.ReplyCount==links.Length,"the stage shows every link of "+key);
+            if(links.Length==0&&Board.chain.Length>0&&Board.chain[0].quiet)Verify(stage.ReplyCount==0,"no panel for one link that nobody is asked about");
             float all=stage.Duration;
             bool paused=links.Length<2;
             var told=new HashSet<string>();
@@ -248,7 +252,12 @@ namespace MemeDuel
                     var now=Board.sides[side].units[k];
                     var seen=stage.Stats(stage.Find(Zone.Unit,side,k),now,out var before,out float age);
                     Verify(age<0&&(seen.id!=before.id||seen.atk==before.atk&&seen.def==before.def),"no number moves before the effect of "+key);
+                    var s=stage.Find(Zone.Unit,side,k);var was=stage.Before.sides[side].units[k];
+                    int row=side,at=k;
+                    bool ruled=Array.Exists(Board.cues,c=>c.kind is "flip" or "turncard"&&c.by==0&&c.side==row&&c.slot==at);
+                    Verify(ruled||stage.Responding&&links.Length==0||was.id<0||s.id!=was.id||s.guard==was.guard&&s.concealed==was.hidden&&seen.muted==was.muted,"no monster turns before the effect of "+key);
                 }
+                Verify(!stage.Announcing||stage.Shot.way!="alone","no band over a card that tells its effect "+key);
                 if(!paused&&stage.Resolving){
                     // The menu stops a chain halfway, and it goes on from the same link.
                     int at=stage.LinkNow;float beat=stage.BeatProgress;paused=true;
