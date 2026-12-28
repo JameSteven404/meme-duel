@@ -43,7 +43,6 @@ quái thủ 2\.100 và 1\.900|quái 2.100 và 1.900 thủ
 quái đang thủ ở giữa|meme giữa sân đang ở thế lì
 Hạ công(?= quái)|Hạ Gắt của
 hạ 500 công(?= quái)|hạ 500 Gắt của
-giảm 500 công địch|giảm 500 Gắt của địch
 Năm mảnh ghép đang|Năm phần đang
 Gọi một mảnh để tìm thêm mảnh Phong Ấn|Gọi một phần Phá Đảo để tìm phần khác
 tìm thêm mảnh|tìm thêm một phần
@@ -70,6 +69,9 @@ Gọi thường hoặc úp • Hiến tế (\d) quái|Đăng ngửa hoặc úp �
 một lần gọi thường hoặc úp quái|một lần đăng meme, ngửa hoặc úp
 gọi thường(/| hoặc )úp quái|=>|đăng meme
 Gọi thường (hoặc|hay) tự lật|=>|Đăng ngửa $1 tự hiện hình
+gọi thường(?= hoặc gọi (?:lật|đặc biệt))|=>|đăng
+gọi lật|hiện hình
+(hoặc|để) gọi đặc biệt(?=:)|=>|$1 tag vào sân
 [Gg]ọi thường (?=quái )|Đăng␠
 Gọi thường (?=(?!Usagi –)[\p{Lu}“])|Đăng␠
 gọi thường (?=[\p{Lu}“])|đăng␠
@@ -78,6 +80,10 @@ Gọi thường|Đăng meme
 gọi thường|đăng meme
 Triệu hồi thường|Đăng meme
 TRIỆU HỒI THƯỜNG|ĐĂNG MEME
+gọi đặc biệt mục tiêu đó|tag mục tiêu đó vào sân
+gọi đặc biệt (1 lá \x22.+?\x22+)(?=\.)|=>|tag $1 vào sân
+gọi đặc biệt (1 quái [^.;,:]*?từ (?:tay|bộ bài|mộ của bạn))|=>|tag $1 vào sân
+sắp gọi đặc biệt quái|sắp tag quái vào sân
 gọi đặc biệt lá này từ tay|tag lá này từ tay vào sân
 bạn được gọi đặc biệt từ tay|bạn được tag lá này từ tay
 được gọi đặc biệt từ tay|được tag từ tay vào sân
@@ -93,6 +99,8 @@ TRIỆU HỒI LẬT|HIỆN HÌNH
 (?<!\w)Úp quái|Đăng úp
 (?<!\w)Úp 1 quái ở|Đăng úp 1 meme ở
 (?<!\w)úp quái|đăng úp
+hiến tế quái (?=trên)|nhường chỗ bằng quái␠
+hoặc vật hiến tế|hoặc để nhường chỗ
 Hiến tế quái có cấp từ tay hoặc sân, tổng|Cho quái có cấp từ tay hoặc sân nhường chỗ, tổng
 hiến tế thừa|nhường thừa
 ^Hiến tế (.+?) để gọi|Cho $1 nhường chỗ để gọi
@@ -144,6 +152,7 @@ bấm Link\b|bấm Lập group
 (?<=TRIỆU HỒI )LINK|LẬP GROUP
 \bLINK( +)(?=\d)|GROUP$1x
 \bLINK\b|LẬP GROUP
+pha Chờ|pha Đầu lượt
 ^Chờ • Xử lý đầu lượt$|Đầu lượt • Xử lý
 ^Chờ$|Đầu lượt
 ^CHỜ$|ĐẦU LƯỢT
@@ -207,6 +216,7 @@ từ thủ sang công|từ thế lì sang thế gắt
 Chọn công, thủ, úp|Chọn gắt, lì, úp
 \bthế thủ(?!\w)|thế lì
 Thế thủ(?!\w)|Thế lì
+\bThế công\b|Thế gắt
 \bthế công\b|thế gắt
 \b(vào|[Rr]a|về|sang) thủ(?!\w)|=>|$1 thế lì
 \bsang công\b|sang thế gắt

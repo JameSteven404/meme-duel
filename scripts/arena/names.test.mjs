@@ -8,7 +8,17 @@ const print=name=>readFileSync(new URL('../../arena/print/'+name,import.meta.url
 test('the rules read the same in JavaScript as in the app', () => {
   for (const [old,now] of [['Đánh quái thủ vẫn gây sát thương chênh lệch.','Đánh meme ở thế lì vẫn gây sát thương chênh lệch.'],
     ['Công','Gắt'],['Bẫy phản công','Bẫy chốt hạ'],['Chưa thể tấn công đối thủ','Chưa thể tấn công đối thủ'],['Cầu thang','Cầu thang'],
-    ['Tay Phải của Vũ Công Người Brazil','Vẫy Tay Phải']]) assert.equal(renamed(old),now);
+    ['Tay Phải của Vũ Công Người Brazil','Vẫy Tay Phải'],['Thế công','Thế gắt'],
+    // Câu trên lá: động từ mới phải đứng đúng chỗ trong câu.
+    ['Nếu lá này được gọi thường hoặc gọi lật: rút 1 lá.','Nếu lá này được đăng hoặc hiện hình: rút 1 lá.'],
+    ['Trong pha Chờ của bạn: gọi đặc biệt mục tiêu đó ở thế thủ.','Trong pha Đầu lượt của bạn: tag mục tiêu đó vào sân ở thế lì.'],
+    ['Khi đối thủ sắp gọi đặc biệt quái: hiến tế quái trên tay.','Khi đối thủ sắp tag meme vào sân: nhường chỗ bằng meme trên tay.'],
+    ['Mỗi lượt chỉ gọi đặc biệt 1 lá "Hỏi "Ai" Chấm".','Mỗi lượt chỉ tag 1 lá "Hỏi "Ai" Chấm" vào sân.'],
+    ['Bạn có thể gọi đặc biệt 1 quái Mèo cấp 4 trở xuống từ tay, trừ "A".','Bạn có thể tag 1 meme Mèo độ hot 4 trở xuống từ tay vào sân, trừ "A".'],
+    ['Nếu lá này được dùng làm nguyên liệu (trừ gọi Xyz) hoặc vật hiến tế: rút 1 lá.','Nếu lá này được dùng làm nguyên liệu (trừ gọi meme Xếp chồng) hoặc để nhường chỗ: rút 1 lá.']]) {
+    assert.equal(renamed(old),now);
+    assert.equal(renamed(now),now);
+  }
   assert.ok(search.some(row=>row.startsWith('atk|gắt')));
 });
 
