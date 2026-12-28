@@ -1262,17 +1262,17 @@
    "Entrambi"
   ],
   "player.98": [
-   "Mỗi bản in gốc đều có ảnh và nguồn đối chiếu.",
-   "Each original card has artwork matched to a source.",
-   "すべての元カードで画像と出典を照合済みです。",
-   "모든 기본 카드의 이미지와 출처를 대조했어요.",
-   "每张原版卡的图片与来源均已核对。",
-   "每張原版卡的圖片與來源均已核對。",
-   "Cada carta original tiene una imagen cotejada con su fuente.",
-   "A imagem de cada carta original foi conferida com a fonte.",
-   "L’image de chaque carte d’origine a été vérifiée à partir d’une source.",
-   "Jeder Originaldruck hat ein geprüftes Bild mit Quelle.",
-   "Ogni carta originale ha un’immagine verificata e una fonte."
+   "Lá nào trong các bộ này cũng có ảnh meme.",
+   "Every card in these decks has its meme picture.",
+   "これらのデッキは、すべてのカードにミーム画像があります。",
+   "이 덱들은 모든 카드에 밈 이미지가 있어요.",
+   "这些卡组的每张卡都有梗图。",
+   "這些牌組的每張卡都有迷因圖。",
+   "Todas las cartas de estos decks tienen su imagen de meme.",
+   "Todas as cartas destes decks têm sua imagem de meme.",
+   "Chaque carte de ces decks a son image de mème.",
+   "Jede Karte dieser Decks hat ihr Meme-Bild.",
+   "Ogni carta di questi deck ha la sua immagine meme."
   ],
   "player.99": [
    "Mở “",
@@ -15263,7 +15263,7 @@
    "Coda di gatto"
   ],
   "toss.5": [
-   "Bạn được chọn",
+   "Bạn được quyền chọn",
    "You choose",
    "あなたが選べます",
    "내가 선택합니다",
@@ -15276,7 +15276,7 @@
    "Scegli tu"
   ],
   "toss.6": [
-   "Đối thủ được chọn",
+   "Đối thủ được quyền chọn",
    "Your opponent chooses",
    "相手が選びます",
    "상대가 선택합니다",

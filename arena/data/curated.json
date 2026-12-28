@@ -58,8 +58,8 @@
     "plan": {
       "id": "verified-meo",
       "theme": "Thú cưng",
-      "plan": "Gọi đặc biệt Mèo Thỉnh Kinh (PT4) khi có mèo cấp 4 ngửa, rồi Đồng bộ 3 + 4 thành Mèo To Đùng (MM-E4).",
-      "backup": "Hộp Các-tông (MM-15) che cho một quái ngửa khỏi bị phá đúng một lần."
+      "plan": "Gọi đặc biệt Mèo Thỉnh Kinh khi có mèo cấp 4 ngửa, rồi Đồng bộ 3 + 4 thành Mèo To Đùng.",
+      "backup": "Hộp Các-tông che cho một quái ngửa khỏi bị phá đúng một lần."
     }
   },
   {
@@ -118,8 +118,8 @@
     "plan": {
       "id": "verified-ai-hoi",
       "theme": "Đối đáp",
-      "plan": "Gọi thường Hỏi chấm (AH-04) để kéo thêm một quái Ai Hỏi cấp 1–4 từ tay, rồi ghép cả hai thành Link 2 (AH-E2).",
-      "backup": "Úp Cú Tát Của Người Dơi (CP36) để chặn đòn và trả quái tấn công về tay."
+      "plan": "Gọi thường Hỏi chấm để kéo thêm một quái Ai Hỏi cấp 1–4 từ tay, rồi ghép cả hai thành Link 2.",
+      "backup": "Úp Cú Tát Của Người Dơi để chặn đòn và trả quái tấn công về tay."
     }
   },
   {
@@ -180,8 +180,8 @@
     "plan": {
       "id": "verified-dau-do",
       "theme": "Đối đáp",
-      "plan": "Gọi hai quái cấp 4 rồi chồng thành Xyz (DD-E5). Giữ một lá phép hoặc bẫy trên sân để nó thêm 500 thủ.",
-      "backup": "Nếu lệch cấp, ghép ba quái ngửa thành Gấu Trúc Kim Quán Trường (DD-E4) để đánh hai lần."
+      "plan": "Gọi hai quái cấp 4 rồi chồng thành Xyz. Giữ một lá phép hoặc bẫy trên sân để nó thêm 500 thủ.",
+      "backup": "Nếu lệch cấp, ghép ba quái ngửa thành Gấu Trúc Kim Quán Trường để đánh hai lần."
     }
   },
   {
@@ -238,8 +238,8 @@
     "plan": {
       "id": "verified-phong-an",
       "theme": "Trở lại",
-      "plan": "Bạn thắng ngay khi gom đủ năm mảnh X1–X5 trên tay.",
-      "backup": "Dùng Press F (Q13) đưa mảnh từ mộ về tay."
+      "plan": "Bạn thắng ngay khi gom đủ năm mảnh trên tay.",
+      "backup": "Dùng Press F đưa mảnh từ mộ về tay."
     }
   }
 ]
