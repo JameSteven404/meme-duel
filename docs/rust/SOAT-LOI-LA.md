@@ -87,6 +87,7 @@ Sửa ở `text.rs`, `phrase.rs`, `card-words.json`, `CardWords.cs` và một d�
 - **Tên lá có sẵn nháy kép.** Trước đây in thành `""Doraemon Ơi!""`. Nay cặp nháy bọc cả tên thì bỏ, nháy nằm trong tên thì hạ xuống nháy trong của tiếng đó: `"Kurimanju 'Puhaa!'"`, 「栗まんじゅう『ハァーッ』」, „Die ‚Huh?‘-Katze“. Luật nằm ở `phrase::bare` và `CardWords.Bare`. Lõi vẫn gửi tên thô để giao diện tra bản dịch.
 - **Quái Nghi lễ, 4 lá: PK5, PK16, TG-11, TG-12.** Lời cũ không nói vì sao không có nút gọi. Nay mở đầu bằng "Không gọi thường hay úp được. Lần đầu phải gọi Nghi lễ bằng "Tiến Hoá"." Tên phép do `rite_way` tìm trong kho theo hệ và tên lá. Viết "lần đầu" vì đã ra sân đúng cách thì hồi sinh được (REV-1).
 - **Hai dòng duy trì tăng cùng một mức, 12 lá:** LC2, BR-24, CKG-E2, AE-E2, LC5, JJ29, TN1, MM-13, OP26, PK16, CE1-SV-E1, Q20. Hai dòng cộng dồn, nhưng đọc như in trùng. Nay dòng sau nói "được thêm +500 công" (`gain_more`). TL-E3 vẫn gộp thành một câu "+600".
+- **Mặt lá in sẵn.** 83 lá đổi lời tiếng Việt nên phải chạy lại `print.mjs` và `album.mjs` trước khi dựng bản. Thử trên `arena/print/card.js`: không lá nào tràn khung, chỉ PK5 (14,5 xuống 13,75) và TG-12 (16,5 xuống 16,25) phải thu nhỏ chữ.
 
 ## Nghi vấn đã loại
 
