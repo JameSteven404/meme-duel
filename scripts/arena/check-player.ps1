@@ -238,11 +238,13 @@ try {
 }
 $done=Join-Path $folder 'done.txt'
 $bad=@()
-$logs=@($log)
-if ($guestFolder) { $logs+=Join-Path $guestFolder "player.log" }
+# Every window of this run. A log that is missing must not hide what another window wrote.
+$logs=@('player.log','guest\player.log','viewer\player.log','heir\player.log' | ForEach-Object {Join-Path $folder $_} | Where-Object {Test-Path -LiteralPath $_})
 $fatalPlayerMessage='Exception|Shader error|Ignoring invalid matrix|(^|\s)Error:|Assertion failed|Could not load|MissingMethod|Missing sound '
-# A log that is missing must not hide what the other player wrote.
-$logs=@($logs | Where-Object {Test-Path -LiteralPath $_})
+# The game goes on without a file it cannot read and says so in Vietnamese. In a test that is a broken build.
+$fatalPlayerMessage+='|^Không đọc được (?!ảnh động )|^Chưa (đọc|lưu) được |^Dùng mặt bài 2D '
+# Only the clan scenario feeds the clip player bad files of its own.
+if ($Scenario -ne 'clan') { $fatalPlayerMessage+='|^(Không đọc được|Bỏ qua) ảnh động ' }
 if ($logs){
     $bad=@(Select-String -LiteralPath $logs -Pattern ($fatalPlayerMessage+'|Audit .*hero|Meme Duel.*Rust|LAN PASS|LAN round') -Encoding UTF8)
     $bad | Select-Object -First 15 | ForEach-Object { Write-Output $_.Line }
