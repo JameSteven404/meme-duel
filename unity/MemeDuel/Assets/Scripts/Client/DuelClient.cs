@@ -281,6 +281,7 @@ namespace MemeDuel
                 var dt=fixedStep?1f/(scenario=="motion"||scenario=="popcat"?60:movieRate):Mathf.Min(.085f,Time.unscaledDeltaTime);
                 uiTime+=dt;
                 if(Journal.Warning!=null&&toastEnd<=Time.unscaledTime){Tell(Journal.Warning,5);Journal.DismissWarning();}
+                if(page==Place.Home&&toastEnd<=Time.unscaledTime&&bank?.TakeLate() is int late&&late>0)Tell("Đã cộng bù "+late+" Cá khô của ván thắng trước.",6);
                 if(lan!=null||tunnel!=null||frames.Count!=0)PollRoom();
                 TickPlayerSettings();
                 if(stage.IsDuel)stage.DockCorners(page==Place.Arena);

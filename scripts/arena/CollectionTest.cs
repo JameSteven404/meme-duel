@@ -491,6 +491,18 @@ internal static class CollectionTest
         CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("other"),"complementary broken records"),
             "a backup never inherits fields from an incomplete primary");
     }
+    static void LateWins(AlbumRules rules)
+    {
+        // The game was closed right after these wins, and the next visit to the lobby pays them.
+        Reset("late-wins");
+        var bank=new AlbumBank(rules,new First());
+        bank.Win("duel/now");
+        Check(bank.TakeLate()==0,"a win paid on its own result is not told again");
+        foreach(string receipt in new[]{"duel/a","duel/a","duel/now","duel/b"})bank.Win(receipt,null,out _,late:true);
+        Throws<InvalidDataException>(()=>bank.Win("duel/bad",new[]{"?"},out _,late:true),"late win that cannot be written");
+        Check(bank.TakeLate()==2*rules.Policy.win&&bank.Read().balance==3*rules.Policy.win,"the sum told is the sum added late");
+        Check(bank.TakeLate()==0,"and it is told once");
+    }
     static void Ledger(AlbumRules rules)
     {
         Reset("two-windows");
@@ -715,6 +727,7 @@ internal static class CollectionTest
         UnavailableLedger(rules);
         ConcurrentOrders(rules);
         IncompleteLedger(rules);
+        LateWins(rules);
         Ledger(rules);
         BusyFile(rules);
         NewerFormat(rules);

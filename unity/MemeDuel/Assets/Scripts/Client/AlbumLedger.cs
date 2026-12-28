@@ -178,6 +178,9 @@ namespace MemeDuel
         internal const string FileKey="ledger";
         public readonly AlbumRules Rules;
         readonly Random random;
+        // Added for wins of an earlier visit, until the lobby has named the sum.
+        int late;
+        internal int TakeLate(){int sum=late;late=0;return sum;}
         internal AlbumBank(AlbumRules rules,Random source)
         {
             Rules=rules??throw new ArgumentNullException(nameof(rules));
@@ -222,7 +225,7 @@ namespace MemeDuel
         // never to menus, playback frames or a button that creates currency.
         internal bool Win(string receipt,IEnumerable<string> bound=null)=>Win(receipt,bound,out _);
         // The result shows the sum added here. A receipt that is already in the book adds 0.
-        internal bool Win(string receipt,IEnumerable<string> bound,out int paid)
+        internal bool Win(string receipt,IEnumerable<string> bound,out int paid,bool late=false)
         {
             AlbumRules.Require(AlbumRules.Key(receipt),"Thiếu mã ván đấu.");
             int sum=0;
@@ -244,6 +247,7 @@ namespace MemeDuel
                 return true;
             });
             paid=added?sum:0;
+            if(late)this.late+=paid;
             return added;
         }
 

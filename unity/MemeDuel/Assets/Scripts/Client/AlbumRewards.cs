@@ -52,8 +52,9 @@ namespace MemeDuel
             string line=DuelLanguage.Display("Đã nhận   /")+"   +"+paidCoins+" "+DuelLanguage.Display(CardAlbum.Rules.Policy.currency);
             return paidDeck==null?line:line+"   /   "+DuelLanguage.Display("Bộ bài")+": "+DuelLanguage.DeckName(paidDeck);
         }
-        bool CreditLocalWin(string file,MatchFile game,Board state)=>CreditLocalWin(file,game,state,out _);
-        bool CreditLocalWin(string file,MatchFile game,Board state,out bool secured)
+        // Read back from the disk, so no result page tells what it pays. The lobby does.
+        bool CreditLocalWin(string file,MatchFile game,Board state)=>CreditLocalWin(file,game,state,out _,late:true);
+        bool CreditLocalWin(string file,MatchFile game,Board state,out bool secured,bool late=false)
         {
             secured=true;
             string key=LocalWinKey(file,game,state);
@@ -75,7 +76,7 @@ namespace MemeDuel
                 }
                 // A different window may have restored a backup that predates
                 // this win. Only the receipts read under the lock are current.
-                if(book.Win(key,gift,out int coins)){paidGame=game;paidCoins=coins;paidDeck=given;}
+                if(book.Win(key,gift,out int coins,late)){paidGame=game;paidCoins=coins;paidDeck=given;}
                 ClearPendingWin(key,game);
                 return true;
             }catch(Exception e){

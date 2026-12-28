@@ -83,6 +83,7 @@ namespace MemeDuel
                     claimed.stock.Sum(s=>s.bound)==giftCount&&!Journal.Has(name),"revalidate and grant once from the retained win");
                 RecoverPendingWins();
                 Verify(CardAlbum.Read().Version==claimed.Version,"no duplicate when revisiting the lobby");
+                Verify(CardAlbum.TakeLate()==CardAlbum.Rules.Policy.win,"the lobby is given the sum to tell");
             }finally{Journal.Root=root;}
         }
 
