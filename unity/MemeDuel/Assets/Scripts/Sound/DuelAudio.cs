@@ -330,7 +330,9 @@ namespace MemeDuel
                     break;
                 case "boss": case "invade": case "fusion": case "ritual": case "synchro": case "xyz": case "link":
                     s = arrival;
-                    duckRemaining = Mathf.Max(duckRemaining, 1.9f);
+                    // Until the card lands, whichever way it came. Music that swelled back
+                    // in the pause before the blow would only drop again under it.
+                    duckRemaining = Mathf.Max(duckRemaining, 3.4f);
                     break;
                 case "quake": case "directHit": case "finishHit": case "slam":
                     s = body;
