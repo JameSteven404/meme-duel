@@ -11,7 +11,8 @@ namespace MemeDuel
     // only successive public projections. A skip, seek or reload discards all transient state.
     internal sealed partial class DuelStage
     {
-        readonly int[] lifeFrom=new int[2],lifeTo=new int[2];
+        // Old: before the price. From: when the effect or the blow lands.
+        readonly int[] lifeOld=new int[2],lifeFrom=new int[2],lifeTo=new int[2];
         readonly List<ChainLink> replies=new List<ChainLink>(6);
         readonly List<Removal> exits=new List<Removal>(10);
         Board goalView,previousView;
@@ -21,12 +22,17 @@ namespace MemeDuel
         string deferredSound;
         bool broke,drew,drawPhase,turnBanner,phaseBanner,sealVictory,deadly,beganOutro,wasReply;
         readonly int[] gaining=new int[2];
+        // The cues of those cards, and how many more are drawn in the turn that waits for this scene to end.
+        readonly List<Cue>[] gains={new List<Cue>(5),new List<Cue>(5)};
+        readonly int[] later=new int[2];
         // Places in a hand whose card is still on its way back from the field.
         readonly HashSet<(int side,int index)> homing=new HashSet<(int,int)>();
         public bool Responding => Busy && replyTime<replyLength;
         public float BeatProgress=>Responding?replyTime/replyLength:Finale?OutroTime/endingLength:Mathf.Clamp01(Elapsed/Mathf.Max(.01f,touchAt));
         public int LinkNow=>Responding?currentLink+1:0;
         public int ReplyCount=>replies.Count;
+        // The table from which the running scene starts.
+        internal Board Before=>previousView;
         internal bool InPanel(int id)=>Responding&&replies.Exists(r=>r.id==id);
         public bool Resolving=>Responding && linkPhase==LinkPhase.Resolve;
         public bool Finale=>Busy&&!Responding&&beganOutro;
@@ -47,40 +53,59 @@ namespace MemeDuel
             return Shot.id>=0&&replies.Count==0&&(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")&&
                 R(509,196,582,552).Contains(point);
         }
-        public bool FullOverlay=>Responding&&!ShowingTurn||Finale;
+        public bool FullOverlay=>Responding&&!ShowingTurn&&!Pointing||Finale;
         public int LifeChange(int side)=>!Busy||Responding?0:lifeTo[side]-lifeFrom[side];
         public bool HideDraw(int side,int index)
         {
             if(Gone(side))return true;
             if(!Busy||reduced||Finale)return false;
+            int rank=goalView.sides[side].hand.Length-later[side]-index;
+            if(rank<=0)return true;
             if(homing.Contains((side,index)))return Responding||!dramatic&&!Spotlight&&ActionTime<.93f;
-            if(gaining[side]<=0)return false;
-            int rank=goalView.sides[side].hand.Length-index;
             if(rank>gaining[side])return false;
             if(Responding)return true;
             if(Spotlight||dramatic)return false;
-            return DrawProgress(gaining[side]-rank)<1;
+            return DrawProgress(side,gaining[side]-rank)<1;
+        }
+        // Cards that the count of a deck has already lost, but that nobody has seen leaving it yet.
+        internal int Undrawn(int side)
+        {
+            int n=0;
+            // A table that is held as it was still has them.
+            if(Busy&&!reduced&&!Finale&&!dramatic&&!chainTableHeld)for(int i=0;i<gains[side].Count;i++)
+                if(gains[side][i].zone==Zone.Deck&&(Responding||DrawProgress(side,i)<=0))n++;
+            return n;
+        }
+        // Those outside the match count once they have arrived there.
+        internal int Banished(int side,int now)
+        {
+            if(!Busy||reduced||Finale||dramatic||previousView==null)return now;
+            now=goalView.sides[side].@out.Length;
+            bool coming=Responding||exits.Exists(e=>e.to==Zone.Out&&e.owner==side&&ActionTime<GoneAt(LeaveAt(e)))||
+                ActionTime<.87f&&spent.Exists(c=>!c.pile&&c.side==side);
+            return coming?Math.Min(now,previousView.sides[side].@out.Length):now;
         }
         void ClearBeats()
         {
             EndContact();
             CloseSeal();
             ShowWear(goalView);
-            ClearPaths();ClearCause();
+            ClearPaths();
             // The last table of a replay stays open to look at.
             if(reviewHand)ended=null;
-            if(goalView!=null&&(closing&&beganOutro||chainTableHeld||attacker!=null||exits.Count!=0||heldPiles!=0))State(goalView);
+            if(goalView!=null&&(closing&&beganOutro||chainTableHeld||attacker!=null||causes||exits.Count!=0||held.Count!=0||heldPiles!=0))State(goalView);
             previousView=goalView=null;
             attacker=defender=null;
-            heldPiles=0;
-            exits.Clear();broke=drew=false;
+            heldPiles=0;thinAt[0]=thinAt[1]=-1;
+            exits.Clear();broke=drew=false;shattered=-1;ClearCause();
             replies.Clear();
             ClearChainPlayback();
             replyTime=replyLength=bodyLength=endingLength=0;
             strike=default;
             if(sound!=null)sound.ResultBreath=0;
             deferredSound=null;beganOutro=sealVictory=closing=worded=quaked=deadly=turnBanner=phaseBanner=false;
-            gaining[0]=gaining[1]=0;homing.Clear();
+            for(int i=0;i<2;i++){gaining[i]=later[i]=0;gains[i].Clear();}
+            homing.Clear();
         }
         // The final response can resolve in the same revision that announces it.
         // Include that public card. Never infer an unpublished response from an AI move.
@@ -93,24 +118,25 @@ namespace MemeDuel
             previousView=before;goalView=next;
             for(int side=0;side<2;side++){
                 lifeTo[side]=next.sides[side].lp;
-                lifeFrom[side]=before==null?lifeTo[side]:before.sides[side].lp;
+                lifeOld[side]=lifeFrom[side]=before==null?lifeTo[side]:before.sides[side].lp;
+                later[side]=queued==null?0:Array.FindAll(queued.cues,c=>c.kind=="draw"&&c.side==side).Length;
             }
             if(reduced||before==null)return;
             ShowWear(before);
             drawPhase=false;
             foreach(var e in next.cues){
-                if(e.kind=="draw"){gaining[e.side]++;drawPhase=true;}
+                if(e.kind=="draw"){gaining[e.side]++;gains[e.side].Add(e);drawPhase=true;}
                 if(e.kind=="break"||e.kind=="exile"||e.kind=="return")QueueRemoval(e);
             }
             for(int i=0;i<2;i++){
-                gaining[i]=Math.Min(gaining[i],Math.Min(5,next.sides[i].hand.Length));
+                gaining[i]=Math.Min(gaining[i],Math.Min(5,next.sides[i].hand.Length-later[i]));
             }
             // Search effects can draw and immediately use the card. Never assign
             // a flight to a card that was already on the player's hand.
             int fresh=0;
             var oldHand=before.sides[0].hand;
             var newHand=next.sides[0].hand;
-            for(int i=newHand.Length-1;i>=0&&fresh<gaining[0];i--){
+            for(int i=newHand.Length-1-later[0];i>=0&&fresh<gaining[0];i--){
                 int known=0,seen=0;
                 for(int j=0;j<oldHand.Length;j++)if(oldHand[j]==newHand[i])known++;
                 for(int j=0;j<=i;j++)if(newHand[j]==newHand[i])seen++;
@@ -118,16 +144,18 @@ namespace MemeDuel
                 fresh++;
             }
             gaining[0]=fresh;
+            for(int i=0;i<2;i++)gains[i].RemoveRange(0,gains[i].Count-gaining[i]);
             foreach(var e in next.cues)if(e.kind=="return"&&e.n==1&&exits.Exists(x=>x.kind=="return"&&x.side==e.side&&x.id==e.id)){
                 int[] was=before.sides[e.side].hand,now=next.sides[e.side].hand;
                 // A back tells nothing, so the last ones that were not drawn stand for the returned cards.
-                for(int i=now.Length-1-gaining[e.side];i>=0;i--){
+                for(int i=now.Length-1-gaining[e.side]-later[e.side];i>=0;i--){
                     if(now[i]>=0&&(now[i]!=e.id||!Fewer(now,was,e.id)))continue;
                     if(homing.Add((e.side,i)))break;
                 }
             }
             turnBanner=before.turn!=next.turn;
-            phaseBanner=!turnBanner&&before.phase!=next.phase;
+            // The disc names a phase too, so its band gives way to an effect.
+            phaseBanner=!turnBanner&&before.phase!=next.phase&&!Lone&&!(next.resolution?.Length>0);
             BeginChainPresentation(before,next,full);
             sealVictory=full&&Sealed(next);
             deadly=full&&next.Over&&!sealVictory&&next.winner>=0&&next.sides[1-next.winner].lp==0;
@@ -153,16 +181,19 @@ namespace MemeDuel
                         Duration=strike.Duration;
                         if(last)endingLength=StrikeTiming.VerdictAt+WordLength;
                     }else Duration=Direct?.79f:.66f;
-                }else if((turnBanner||phaseBanner)&&!dramatic)Duration=Mathf.Max(Duration,BannerSeconds(full));
-                else if(replies.Count>0&&!wasReply)Duration=.10f;
-                else if(Telling)Duration=causes?(full?1.6f:.62f):full?.95f:.4f;
-                else if(causes)Duration=full?1.75f:.7f;
+                }else if(Telling||Worded)Duration=causes||Worded||Tosses(tales[0]).Length>0?(full?1.6f:.62f):full?.95f:.4f;
+                else if(Lone&&causes)Duration=full?1.75f:.7f;
+                else if(causes)Duration=full?taleLength:taleLength*.45f;
+                else if((turnBanner||phaseBanner)&&!dramatic)Duration=Mathf.Max(Duration,BannerSeconds(full));
+                else if(replies.Count>0&&!wasReply)Duration=exits.Count>0||drawPhase?(full?.78f:.4f):.10f;
                 else if(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")Duration=full?.92f:.43f;
                 else if(exits.Count>0)Duration=Mathf.Max(Duration,full?.78f:.4f);
                 else if(drawPhase&&!dramatic)Duration=Mathf.Max(Duration,full?.71f:.34f);
-                if((lifeFrom[0]!=lifeTo[0]||lifeFrom[1]!=lifeTo[1])&&full)
+                // What the arrival of a monster changes has its own time after the landing.
+                bool arrives=Shot.kind is "summon" or "extra";
+                if((lifeOld[0]!=lifeTo[0]||lifeOld[1]!=lifeTo[1])&&full&&!arrives)
                     Duration=Mathf.Max(Duration,.86f);
-                if(full&&!dramatic&&previousView!=null&&(Array.Exists(goalView.cues,e=>e.kind=="sent")||AnyChanged()))Duration=Mathf.Max(Duration,.8f);
+                if(full&&!dramatic&&!arrives&&previousView!=null&&(Array.Exists(goalView.cues,e=>e.kind=="sent")||AnyChanged()))Duration=Mathf.Max(Duration,.8f);
                 if(Shot.kind=="attack")StartStrike();
                 if(exits.Count>0||dramatic)HoldGraves();
                 // The same public update may take a card by battle, advance
@@ -182,11 +213,12 @@ namespace MemeDuel
         void FinishTiming()
         {
             bodyLength=Duration;Duration+=endingLength;
-            if((wasReply||turnFirst)&&replyLength>0){
+            if((wasReply||turnFirst||pointer!=null||exits.Count>0||held.Count>0)&&replyLength>0){
                 // Play() has planned landing positions from the final snapshot.
                 // Hold the public board at the decision until the last verdict.
                 chainTableHeld=true;
                 State(previousView);
+                if(pointer?.spot!=null)pointer.spot.face.enabled=pointer.spot.shadow.enabled=false;
             }
         }
         void ScheduleAfterReply()
@@ -212,7 +244,7 @@ namespace MemeDuel
             Shot=default;Damage=0;hit=dramatic=simpleFly=false;
             announced=null;
             previousView=null;goalView=b;
-            for(int i=0;i<2;i++)lifeFrom[i]=lifeTo[i]=b.sides[i].lp;
+            for(int i=0;i<2;i++)lifeOld[i]=lifeFrom[i]=lifeTo[i]=b.sides[i].lp;
             bodyLength=Elapsed=touchAt=0;
             endingLength=Duration=length;
         }
@@ -228,27 +260,37 @@ namespace MemeDuel
             if(sealVictory)OpenSeal();else BreakHalf(struck);
         }
 
-        float DrawProgress(int i)=>causes?Ease(ResultPart+.02f+.03f*i,ResultPart+.30f+.03f*i,ActionTime):Ease(turnBanner?.25f+.046f*i:.14f+.063f*i,.73f+.056f*i,ActionTime);
+        float DrawProgress(int seat,int i)
+        {
+            // The card that tells goes back to the hand itself.
+            if(carried==(seat,i))return ActionTime<.9f?0:1;
+            // The draw of a turn waits for no effect.
+            if(!causes||gains[seat][i].by==0)return Ease(turnBanner?.25f+.046f*i:.14f+.063f*i,.73f+.056f*i,ActionTime);
+            float from=HitAt(gains[seat][i].by),room=Mathf.Min(1,(.95f-from)/.42f);
+            return Ease(from+(.02f+.03f*i)*room,from+(.30f+.03f*i)*room,ActionTime);
+        }
         void DrawNewCards()
         {
             for(int seat=0;seat<2;seat++){
                 int shown=gaining[seat];
                 if(shown<1)continue;
                 var hand=goalView.sides[seat].hand;
-                var deck=PrintBounds(Find(Zone.Deck,seat),false);
-                var start=deck.center;
                 for(int i=0;i<shown;i++){
-                    float v=DrawProgress(i);
+                    float v=DrawProgress(seat,i);
                     if(v>=1||v<=0)continue;
-                    int k=hand.Length-shown+i;
+                    var cue=gains[seat][i];
+                    // A card from the graveyard or from outside the match is no secret.
+                    bool known=cue.zone!=Zone.Deck&&cue.id>=0;
+                    var deck=PilePose(cue.zone,seat);
+                    int k=hand.Length-later[seat]-shown+i;
                     float arc=Sin(Mathf.PI*v);
                     var pos=HandLayout.Center(seat,hand.Length,k,reviewHand);
-                    var point=Vector2.Lerp(start,pos,v)+new Vector2(seat==0?60:-60,seat==0?-62:32)*arc;
+                    var point=Vector2.Lerp(deck.at,pos,v)+new Vector2(seat==0?60:-60,seat==0?-62:32)*arc;
                     float angle=Mathf.Lerp(seat*180,HandLayout.Angle(seat,hand.Length,k),v);
-                    var rect=FaceRect(point,Mathf.Lerp(deck.height,HandLayout.Height(seat),v)+31*arc);
-                    bool open=seat==0&&v>=.5f;
-                    if(seat==0)rect=Central(point,rect.width*Mathf.Max(.034f,Mathf.Abs(Cos(v*Mathf.PI))),rect.height);
-                    FlatPrint(open?hand[k]:-1,rect,angle+(seat==0?-13:14)*arc,1,Team(seat),.56f*arc);
+                    var rect=FaceRect(point,Mathf.Lerp(deck.size.y,HandLayout.Height(seat),v)+31*arc);
+                    bool open=known||seat==0&&v>=.5f;
+                    if(seat==0&&!known)rect=Central(point,rect.width*Mathf.Max(.034f,Mathf.Abs(Cos(v*Mathf.PI))),rect.height);
+                    FlatPrint(known?cue.id:open?hand[k]:-1,rect,angle+(seat==0?-13:14)*arc,1,Team(seat),.56f*arc);
                 }
             }
         }
@@ -256,19 +298,21 @@ namespace MemeDuel
         {
             if(!Busy||Event.current.type!=EventType.Repaint||reduced)return;
             if(ShowingTurn){AnnouncePhase(LinkProgress);return;}
+            if(Pointing){DrawTale(pointer,LinkProgress,.36f);return;}
             if(Responding){DrawResponse();return;}
             if(Finale){DrawEnding();return;}
             if(Spotlight)return;
-            if(Striking){if(Direct)DirectGuide();else DrawStrike();WarnOfFinish();}
+            if(Striking){if(Direct)DirectGuide();else DrawStrike();WarnOfFinish();DrawShields();}
             if(drawPhase&&!dramatic)DrawNewCards();
             if(!dramatic && !Striking){
                 if(Announcing)AnnouncePhase(ActionTime);
                 if(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")ShowActivation();
                 DrawCause();
+                DrawShields();
             }
         }
         // The band crosses the whole centreline. The seal makes way for it.
-        public bool Announcing=>Busy&&!reduced&&!Responding&&!Finale&&!Spotlight&&!Striking&&!dramatic&&(turnBanner||phaseBanner);
+        public bool Announcing=>Busy&&!reduced&&!Responding&&!Finale&&!Spotlight&&!Striking&&!dramatic&&!Lone&&(turnBanner||phaseBanner);
         static float BannerAt(float p)=>Ease(0,.17f,p)*(1-Ease(.72f,1,p));
         float Banner=>ShowingTurn?BannerAt(LinkProgress):Announcing?BannerAt(ActionTime):0;
         public float BandOpacity=>Mathf.Max(Banner,nameBand);
@@ -289,11 +333,12 @@ namespace MemeDuel
         }
         void ShowActivation()
         {
-            if(Shot.id<0||replies.Count>0)return;
+            if(Shot.id<0||replies.Count>0&&!Lone)return;
             float p=ActionTime;
             bool cat=activated==null&&activeTo.HasValue&&Swallows(Shot.side);
+            var rests=causes?tales[0].at:null;
             // With something to show for it, the card lies down in its slot first and only leaves after its work.
-            float rise=Travel(p/(causes?.17f:.27f)),lie=causes&&causeAt!=null?Travel(Mathf.InverseLerp(.25f,.41f,p)):0,
+            float rise=Travel(p/(causes?.17f:.27f)),lie=rests!=null?Travel(Mathf.InverseLerp(.25f,.41f,p)):0,
                 leave=Travel(Mathf.InverseLerp(causes?.68f:.62f,cat?.87f:.94f,p));
             float a=Ease(0,causes?.10f:.16f,p)*(1-(causes?Ease(.27f,.41f,p):Ease(.72f,.94f,p)));
             if(p>=.93f&&activated!=null)activated.face.enabled=activated.shadow.enabled=true;
@@ -309,7 +354,7 @@ namespace MemeDuel
             Mid(R(544,616,512,56),kind+"    /    "+db.Name(Shot.id),20,Alpha(c,a),Face.Bold,13);
             float alpha=(activeFrom.HasValue?1:rise)*(cat?p<.5f||(heldPiles&(1<<Shot.side))!=0?1:0:activeTo.HasValue?1-Mathf.InverseLerp(.94f,1,p):1-leave);
             if(lie>0){
-                var slot=OnTable(causeAt,false,false);
+                var slot=OnTable(rests,false,false);
                 if(leave<=0)DrawPose(Shot.id,shown,slot,lie,1,1,c,.9f,p);
                 else DrawPose(Shot.id,slot,to,leave,1,alpha,c,.9f*(1-leave),p,0);
             }

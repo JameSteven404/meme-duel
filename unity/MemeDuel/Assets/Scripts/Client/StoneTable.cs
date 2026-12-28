@@ -93,10 +93,11 @@ namespace MemeDuel
         const float StatHalf=11.4f;
         static float StatScale(float slotWidth)=>Mathf.Clamp(slotWidth/157,.8f,1);
         static float StatLine(Rect card,bool above,bool guard)=>above?card.y-(guard?11:3.8f):card.yMax+(guard?11:3.8f);
-        void StoneStats(Station s,Fighter u,Rect r,bool above,float slotWidth)
+        // U becomes the monster as the table shows it now. True while the change of its numbers stands on the card.
+        bool StoneStats(Station s,ref Fighter u,Rect r,bool above,float slotWidth)
         {
-            if(Event.current.type!=EventType.Repaint)return;
-            var final=u;
+            if(Event.current.type!=EventType.Repaint)return false;
+            var final=stage.Goal(s,u);
             u=stage.Stats(s,u,out var before,out float changing);
             // No ground: the outline alone carries the numbers over stone, print and dark skins.
             // Attack always precedes defence. The one that counts in this stance is large and white.
@@ -104,7 +105,7 @@ namespace MemeDuel
             void Number(Rect at,string text,int px,Color ink)=>Outlined(at,text,px,ink,Face.Count,TextAnchor.MiddleCenter,0,line,true);
             if(u.id<0||u.hidden){
                 Outlined(R(x-r.width*.6f,y-14,r.width*1.2f,28),"THỦ  •  ÚP",Mathf.RoundToInt(17*k),Ivory,Face.Bold,TextAnchor.MiddleCenter,11,line);
-                return;
+                return false;
             }
             var entry=db.cards[u.id];
             bool link=entry.style=="link",guard=u.guard&&!link;
@@ -128,11 +129,14 @@ namespace MemeDuel
             }
             Value(false,u.atk,entry.atk,a);
             if(!link)Value(true,u.def,entry.def,d);
-            if(changing<0)return;
+            if(changing<0)return false;
             // What the effect did, in plain numbers, above the card it did it to.
             int gain=final.atk!=before.atk?final.atk-before.atk:final.def-before.def;
-            float show=Mathf.Clamp01(changing/.08f);
+            // It stays for a moment after the numbers have stopped, then gives the picture back.
+            float show=Mathf.Clamp01(changing/.08f)*(1-Mathf.Clamp01((changing-1.02f)/.2f));
+            if(gain==0||show<=0)return false;
             Outlined(R(x-80,r.center.y-24-26*Mathf.SmoothStep(0,1,changing/.3f),160,48),(gain>0?"+":"")+gain,34,Alpha(gain>0?C(0x5fe3ff):C(0xff6b74),show),Face.Count,TextAnchor.MiddleCenter,0,4,true);
+            return true;
         }
 
         void StoneMarks(Station s,Rect r,bool can,bool over)
@@ -151,26 +155,26 @@ namespace MemeDuel
                 var u=p.units[s.index];
                 // The rival's numbers stand above the card, towards their seat.
                 bool above=s.side==1;
-                var card=stage.PrintBounds(s,u.guard);
-                StoneStats(s,u,card,above,r.width);
-                var tag=u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
+                var card=stage.PrintBounds(s,s.guard);
+                bool counts=StoneStats(s,ref u,card,above,r.width);
+                var tag=counts?"":u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
                 if(tag!="")Outlined(R(card.center.x-60,card.center.y-13,120,26),tag,16,u.muted?RoseText:Ivory,Face.Bold);
             }else if(s.zone==Zone.Deck||s.zone==Zone.Extra){
-                string name=s.zone==Zone.Deck?"BỘ":"PHỤ";
+                string name=s.zone==Zone.Deck?"BỘ":"PHỤ",count=InPile(s).ToString();
                 if((profile.coach||over)&&page==Place.Arena){
                     // Centred on the leaning pile. The rival's deck always keeps clear of the card reader,
                     // so its label never moves when a card is read.
-                    float num=Width(s.count.ToString(),23,Face.Count),word=Width(name,13,Face.Bold),wide=Mathf.Clamp(word+num+24,100,124);
+                    float num=Width(count,23,Face.Count),word=Width(name,13,Face.Bold),wide=Mathf.Clamp(word+num+24,100,124);
                     float middle=r.center.x+(s.side==1?0:r.center.x<800?13:-13);
                     var tag=R(middle-wide*.5f,s.side==0?r.y+8:r.yMax-29,wide,27);
                     word=Mathf.Min(word,tag.width-num-14);
                     float at=tag.center.x-(word+6+num)*.5f;
                     Box(tag,Alpha(Ink,.94f),5);
                     Mid(R(at-2,tag.y,word+4,27),name,13,can?Mint:Pale,Face.Bold,10);
-                    Mid(R(at+word+4,tag.y-1,num+4,28),s.count.ToString(),23,can?Mint:Ivory,Face.Count,16);
+                    Mid(R(at+word+4,tag.y-1,num+4,28),count,23,can?Mint:Ivory,Face.Count,16);
                 }else{
                     float corner=r.center.x+(s.side==0&&r.center.x<800?-18:18);
-                    if(s.count>0)Outlined(R(corner-34,s.side==0?r.y-16:r.yMax-24,68,36),s.count.ToString(),32,can?Mint:Color.white,Face.Count,TextAnchor.MiddleCenter,0,2.6f);
+                    if(s.count>0)Outlined(R(corner-34,s.side==0?r.y-16:r.yMax-24,68,36),count,32,can?Mint:Color.white,Face.Count,TextAnchor.MiddleCenter,0,2.6f);
                     if(over)StoneName(r,name);
                 }
             }else if(s.zone==Zone.Ground){
@@ -186,7 +190,7 @@ namespace MemeDuel
                 if(s.count==0&&profile.coach&&cat)Outlined(R(r.xMax-56,r.yMax-32,66,28),"MỘ",16,Ivory,Face.Bold,TextAnchor.MiddleCenter,10);
                 else if(s.count==0&&profile.coach)Mid(R(r.center.x-33,r.center.y-14,66,28),"MỘ",15,Mute,Face.Bold,10);
                 else if(over)StoneName(r,"MỘ");
-                int gone=p.@out.Length;
+                int gone=stage.Banished(s.side,p.@out.Length);
                 var hole=stage.VoidBounds(s.side);
                 // Always clear of the card reader, so the mark never moves when a card is read.
                 if(s.side==1&&page==Place.Arena)hole.x=Mathf.Max(hole.x,ReaderFrame.xMax+20-hole.width*.5f);
@@ -200,6 +204,8 @@ namespace MemeDuel
                 }
             }
         }
+        // A drawn card counts for the deck until it has left it.
+        int InPile(Station s)=>s.count+(s.zone==Zone.Deck?stage.Undrawn(s.side):0);
         static void StoneName(Rect r,string name)
         {
             float w=Mathf.Max(56,Width(name,15,Face.Bold)+24);
@@ -226,6 +232,8 @@ namespace MemeDuel
         void StoneSeal(Rect area,Color rim,bool open)
         {
             if(Event.current.type!=EventType.Repaint)return;
+            // While the last blow of a turn is still to be seen, it is still that turn.
+            var Board=stage.Current(this.Board);
             bool mine=Board.active==0,hot=open&&OnSeal&&!Block;
             bool menu=open&&PhaseMenu;
             float focus=sealHover.Read(hot,uiTime,profile.reduced);

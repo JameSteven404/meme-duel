@@ -17,7 +17,7 @@ namespace MemeDuel
         bool Returning=>returningId>=0&&returningBoard==Board&&uiTime-returnStart<ReturnSeconds&&overlay==Overlay.None;
         bool HiddenByDrag(int handIndex)=>
             (Carrying||pendingDrop!=null)&&(carry??pendingDrop.owner).zone==Zone.Hand&&
-            (carry??pendingDrop.owner).index==handIndex||Returning&&returningSlot==handIndex;
+            (carry??pendingDrop.owner).index==handIndex||Placing&&plan.index==handIndex||Returning&&returningSlot==handIndex;
         static Rect FlyingCard(Vector2 point)
         {
             float w=HandLayout.Width(0)+12,h=w*Prints.FaceH/Prints.FaceW;

@@ -138,9 +138,11 @@ namespace MemeDuel
     [Serializable] internal struct Offering { public int id,slot; }
     [Serializable] internal struct Cue
     {
-        public string kind,text,entry,way;
+        // Said: the words of an effect that no panel has shown.
+        public string kind,text,entry,way,said;
         public Offering[] paid;
-        public int side,slot,id,n,dest,target;
+        // By: the link that did it, counted through the match. 0: the rules, a price or a blow.
+        public int side,slot,id,n,dest,target,by;
         // Where it lay and where it goes, when that is not a monster slot and a hand.
         public Zone zone,to;
         // What the effect points at.
@@ -164,10 +166,16 @@ namespace MemeDuel
         public Mark[] bans;
         public Fighter[] units;
         public Support[] supports;
+        public Side Copy()=>(Side)MemberwiseClone();
     }
     [Serializable] internal struct ChainLink
     {
         public int side,id,from;
+        // Its number among the links of the match, and where the card lay when it was used.
+        public int n;
+        public Zone zone;
+        // The only link so far, and not one to answer: the card tells it on the table, without the panel.
+        public bool quiet;
         // The effect being used, in the words of its card.
         public string verb,text,words;
         public Spot[] aims;
@@ -184,6 +192,7 @@ namespace MemeDuel
         public Move[] actions;
         public Cue[] cues;
         public bool Over => winner!=-2;
+        public Board Copy()=>(Board)MemberwiseClone();
     }
     [Serializable] internal sealed class Packet
     {

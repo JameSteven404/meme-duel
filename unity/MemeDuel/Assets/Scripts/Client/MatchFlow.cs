@@ -230,7 +230,8 @@ namespace MemeDuel
             int boundary=Array.FindIndex(state.cues,c=>c.kind=="turn");
             for(int n=0;n<state.cues.Length;n++){
                 var evt=state.cues[n];
-                if(evt.kind=="sent")continue;
+                // Without words of its own a cue only serves the scene.
+                if(evt.kind is "sent" or "stopped"||evt.way=="alone"&&evt.text=="")continue;
                 string label=evt.text;
                 if(string.IsNullOrWhiteSpace(label))
                     label=evt.kind=="attack"?db.Name(evt.id)+" tấn công":evt.id>=0?db.Name(evt.id):null;
@@ -250,6 +251,8 @@ namespace MemeDuel
             packet=next;raisedIndex=-1;
             int told=eventsSeen;
             TellEvents();
+            // The rival's packets end a plan, too.
+            KeepPlan();
             if(!film){
                 // Giving up or running out of time adds no event. Whatever is told now got lost with the connection, and still belongs in the log.
                 if(NetworkMatch&&RoomStopped(Board)&&told>=eventsSeen){Board.resolution=Array.Empty<ResolvedLink>();Board.cues=Array.Empty<Cue>();}
@@ -320,7 +323,7 @@ namespace MemeDuel
                     audioBus.Cue(DuelAudio.ResultCue(Board.winner));
                 }
             }else if(SkippedReply>=0){wait=.15f;Answer(SkippedReply);}
-            else if(Planned>=0){int n=Planned;plan=null;Answer(n);}
+            else if(Planned>=0){int n=Planned;plan.sent=true;Answer(n);}
             else if(!NetworkMatch&&Board.actor==1){
                 botFrames?.BeginBatch();
                 var next=BotMove();

@@ -8,7 +8,7 @@ namespace MemeDuel
     {
         // Rust can append the last response and resolve the whole chain in one
         // revision. The player still sees that response settle before reversal.
-        enum LinkPhase { Turn, Attach, Seal, Resolve }
+        enum LinkPhase { Turn, Point, Attach, Seal, Resolve }
         readonly struct ChainBeat
         {
             internal readonly LinkPhase phase;
@@ -23,6 +23,7 @@ namespace MemeDuel
         int chainCursor;
         bool resultSound,chainTableHeld,turnFirst;
         internal bool ShowingTurn=>Responding&&linkPhase==LinkPhase.Turn;
+        internal bool Pointing=>Responding&&linkPhase==LinkPhase.Point;
         LinkPhase linkPhase;
         internal bool Attaching=>Responding&&linkPhase==LinkPhase.Attach;
         internal bool Sealing=>Responding&&linkPhase==LinkPhase.Seal;
@@ -35,7 +36,7 @@ namespace MemeDuel
             }
         }
         internal bool ShowsOutcome=>Resolving&&LinkProgress>=.19f;
-        internal int VisibleLinks=>ShowingTurn?0:Attaching?currentLink+1:replies.Count;
+        internal int VisibleLinks=>ShowingTurn||Pointing?0:Attaching?currentLink+1:replies.Count;
         internal string OutcomeAt(int index)
         {
             if(!Resolving||index<currentLink||index>=replies.Count||
@@ -74,14 +75,16 @@ namespace MemeDuel
             if(turnFirst){QueueLink(LinkPhase.Turn,0,BannerSeconds(full));turnBanner=false;}
             if(wasReply){
                 foreach(var result in next.resolution)replies.Add(result.link);
-            }else if(next.chain.Length>0){
-                replies.AddRange(next.chain);
-            }else if(!turnFirst)return;
+            }else if(next.chain.Length>0&&!next.chain[0].quiet)replies.AddRange(next.chain);
+            PlanPointer(full);
+            if(replies.Count==0&&!turnFirst&&pointer==null)return;
 
             // A normal pass adds no card. A reconnect may miss a whole revision.
             // Only display public links actually present in this snapshot.
             // A chain that opened behind the film of the last one was never shown being built.
-            int known=!(before.resolution?.Length>0)?Mathf.Min(before.chain.Length,replies.Count):0;
+            // One that told itself on the table joins the panel when the first answer comes.
+            bool told=before.chain.Length>0&&before.chain[0].quiet;
+            int known=!told&&!(before.resolution?.Length>0)?Mathf.Min(before.chain.Length,replies.Count):0;
             for(int i=0;i<known;i++){
                 var a=before.chain[i];var b=replies[i];
                 if(a.side!=b.side||a.id!=b.id||a.verb!=b.verb||a.from!=b.from){
@@ -89,14 +92,15 @@ namespace MemeDuel
                 }
             }
             for(int i=known;i<replies.Count;i++)
-                QueueLink(LinkPhase.Attach,i,full?(i<5?.95f:.71f):.46f);
+                QueueLink(LinkPhase.Attach,i,full&&!(told&&i==0)?(i<5?.95f:.71f):.46f);
             if(wasReply){
                 bool single=replies.Count==1;
                 QueueLink(LinkPhase.Seal,replies.Count-1,full?(single?.2f:.5f):.2f);
                 for(int i=replies.Count-1;i>=0;i--){
                     var outcome=next.resolution[i].outcome;
                     bool explain=outcome=="negated"||outcome=="lost";
-                    float length=explain?1.62f:single?.66f:1.09f;
+                    // What an applied link did is told on the table afterwards.
+                    float length=explain?1.62f:single?.66f:.84f;
                     if(replies.Count>5)length*=.84f;
                     QueueLink(LinkPhase.Resolve,i,full?length:explain?.85f:.51f);
                 }
@@ -112,6 +116,7 @@ namespace MemeDuel
             linkPhase=beat.phase;
             resultSound=false;
             if(beat.phase==LinkPhase.Turn)sound?.Cue("turn");
+            if(beat.phase==LinkPhase.Point)sound?.Cue("chain");
             if(beat.phase==LinkPhase.Attach)sound?.Cue("linkup",currentLink);
         }
         void RevealChainTable()
@@ -121,17 +126,15 @@ namespace MemeDuel
             State(goalView);
             ShowWear(previousView);
             // Preserve the landing and removal animation's delayed faces.
-            if(heldPiles!=0){
-                heldPiles=0;
-                HoldGraves();
-            }
-            foreach(var c in spent){
-                heldPiles|=1<<c.side;
-                ShowZone(Find(Zone.Grave,c.side),previousView.sides[c.side]);
-            }
+            foreach(var c in spent)if(c.pile)heldPiles|=1<<c.side;
+            for(int side=0;side<2;side++)if((heldPiles&(1<<side))!=0)ShowZone(Find(Zone.Grave,side),previousView.sides[side]);
+            HoldSlots();
             if(destination!=null&&(simpleFly||dramatic))
                 Reveal(destination,false);
             foreach(var slot in secondary)Reveal(slot,false);
+            if(activated!=null)activated.face.enabled=activated.shadow.enabled=false;
+            // Without a film the companions have already moved.
+            if(!wasReply)return;
             foreach(var e in goalView.cues)
                 if(e.kind=="trap"||e.kind=="cancel")pets[e.side].React("trap");
             if(Shot.kind=="attack"||Shot.kind=="summon"||Shot.kind=="extra")

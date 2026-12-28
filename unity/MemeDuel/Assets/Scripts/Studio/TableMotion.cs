@@ -79,7 +79,11 @@ namespace MemeDuel
             if(!full)power*=.64f;
             force=power;
             // A small Pendulum portrait still gets a flat ripple, without a heavy board kick.
-            if(power<.32f&&!dramatic){force=0;return;}
+            if(power<.32f&&!dramatic){
+                force=0;
+                if(full&&previousView!=null&&(AnyChanged()||lifeOld[0]!=lifeTo[0]||lifeOld[1]!=lifeTo[1]))Duration=touchAt+.45f;
+                return;
+            }
             Duration=touchAt+(full&&power>=.76f?.79f:.60f);
         }
         float Impulse=>force<.32f?0:force*Shake;

@@ -183,7 +183,6 @@ namespace MemeDuel
                 logFocus=chainFocus=-1;
             }else if(!Array.Exists(Picks,p=>p.act=="back"))stepLog=history.Count;
             Observe(after,film);
-            KeepPlan();
             var next=packet.view.ask;
             // The room may still be sending, and then nothing is open to this player yet.
             if(pick.Card&&Board.actor==0&&next.kind==ask.kind&&next.id==ask.id&&next.picked==ask.picked+1)taken.Add(pick);

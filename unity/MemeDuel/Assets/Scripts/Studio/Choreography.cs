@@ -35,7 +35,8 @@ namespace MemeDuel
         public bool Busy => Duration>0 && Elapsed<Duration;
         internal float LandsIn=>(dramatic?staging.Open:touchAt)-Elapsed;
         public bool PlannedSpotlight=>Busy&&dramatic;
-        public bool Spotlight => PlannedSpotlight&&!contact&&!FullOverlay;
+        // While a card still points at the place, the table keeps its numbers.
+        public bool Spotlight => PlannedSpotlight&&!contact&&!FullOverlay&&!Pointing;
         public int Channel {get;private set;}
         public Cue Shot {get;private set;}
         public int Damage {get;private set;}
@@ -83,8 +84,71 @@ namespace MemeDuel
             land.enabled=flash.enabled=false;
             SweepShards();
         }
+        // What the next turn has already brought, when an effect or a blow is still to be seen in the old one.
+        // It plays right after. Skipping leaves its table.
+        Board queued;
+        bool queuedFull;
+        // The table of the running scene. The match itself can already be a turn further.
+        internal Board Current(Board match)=>queued!=null?goalView:match;
+        static int Rank(in Cue e)=>e.kind=="extra"?19:e.kind=="summon"?16:e.kind=="attack"?13:e.kind=="trap"?11:
+            e.kind=="cancel"?10:e.kind=="spell"||e.kind=="effect"&&e.way=="alone"?9:e.kind=="setunit"||e.kind=="set"?8:
+            e.kind=="flip"||e.kind=="turncard"?7:e.kind=="turn"?5:e.kind=="draw"?3:1;
+        // The table at the end of the old turn. Null: the packet is one scene.
+        // shortcut: only draws and changed monsters of the new turn are taken back. Add its other moves once a card acts by itself as a turn begins.
+        Board TurnEnd(Board was,Board now)
+        {
+            if(reduced||was==null||now.Over||was.turn==now.turn)return null;
+            int began=Array.FindIndex(now.cues,e=>e.kind=="turn");
+            if(began<=0)return null;
+            var early=new Cue[began];Array.Copy(now.cues,early,began);
+            bool film=now.resolution?.Length>0&&Array.FindIndex(now.cues,e=>e.by==now.resolution[0].link.n)<began;
+            if(!film&&!Array.Exists(early,e=>Rank(e)>5||e.kind is "break" or "exile" or "return" or "damage" or "heal"))return null;
+            queued=now.Copy();
+            queued.cues=new Cue[now.cues.Length-began];Array.Copy(now.cues,began,queued.cues,0,queued.cues.Length);
+            if(film)queued.resolution=Array.Empty<ResolvedLink>();
+            var end=now.Copy();
+            end.turn=was.turn;end.active=was.active;end.phase=was.phase;end.cues=early;end.chain=Array.Empty<ChainLink>();
+            if(!film)end.resolution=Array.Empty<ResolvedLink>();
+            // A change that no link aimed at belongs to an effect without targets, or to the card that broke in the fight.
+            bool wide=Array.Exists(early,e=>e.kind=="attack")?Array.Exists(early,e=>e.kind=="break"):!Array.Exists(early,e=>e.aims?.Length>0);
+            end.sides=Array.ConvertAll(now.sides,s=>s.Copy());
+            for(int side=0;side<2;side++){
+                var p=end.sides[side];int row=side;
+                p.deck+=Array.FindAll(queued.cues,e=>e.kind=="draw"&&e.zone==Zone.Deck&&e.side==row).Length;
+                p.units=(Fighter[])p.units.Clone();
+                for(int n=0;n<p.units.Length;n++){
+                    var old=was.sides[side].units[n];int at=n;
+                    ref var u=ref p.units[n];
+                    if(u.id<0||u.id!=old.id)continue;
+                    u.used=old.used;
+                    if(wide||Array.Exists(early,e=>e.aims!=null&&Array.Exists(e.aims,a=>a.Where==Zone.Unit&&a.side==row&&a.slot==at)))continue;
+                    u.atk=old.atk;u.def=old.def;u.muted=old.muted;
+                }
+            }
+            return end;
+        }
+        void NextTurn()
+        {
+            var end=goalView;var turn=queued;
+            // Its own copy: the cards of the new turn are not in the hand yet.
+            for(int side=0;side<2;side++){
+                var hand=end.sides[side].hand;
+                if(later[side]>0)Array.Resize(ref hand,Math.Max(0,hand.Length-later[side]));
+                end.sides[side].hand=hand;
+            }
+            queued=null;
+            Play(end,turn,queuedFull,reviewHand);
+        }
+        // A spell or a trap that already lay open tells its effect where it lies, like a monster.
+        static bool Open(Board b,in Cue e)
+        {
+            if(b==null)return false;
+            var p=b.sides[e.side];
+            return e.slot>=0?p.supports[e.slot].id==e.id&&!p.supports[e.slot].hidden:e.zone==Zone.Ground&&p.ground==e.id&&!p.groundHidden;
+        }
         public void CancelScene()
         {
+            var last=queued;queued=null;
             if(Busy)sound?.DropAction();
             if(Spotlight)sound?.Cue("skip");
             if(destination!=null)Reveal(destination,destination.occupied);
@@ -101,6 +165,7 @@ namespace MemeDuel
             ResetObjects();
             destination=null;playsClip=clipOpen=leaps=false;
             LookBase();
+            if(last!=null)State(last);
         }
         // A card that has not arrived has nothing under it yet either. One that only turns keeps what it stands on.
         void Reveal(Station s,bool on)
@@ -131,28 +196,31 @@ namespace MemeDuel
         {
             CancelScene();
             reviewHand=review;
+            if(TurnEnd(previous,goal) is Board end){goal=end;queuedFull=full;}
             State(goal);
             feeding=previous!=null;
             Shot=default;Damage=0;hit=shown=false;dramatic=false;simpleFly=false;
             Hurt=0;int priority=0;
             bool delayActors=!reduced&&previous!=null&&goal.resolution?.Length>0;
-            foreach(var e in goal.cues){
+            foreach(var cue in goal.cues){
+                var e=cue;
+                if(e.way=="alone"&&e.kind is "spell" or "trap"&&Open(previous,e))e.kind="effect";
                 if((e.kind=="extra"||e.kind=="summon"||e.kind=="flip") && e.id>=0 && e.slot>=0)
                     entries.Add(e);
                 if(e.kind=="damage"||e.kind=="heal"){
                     Damage=e.kind=="heal"?e.n:-e.n;Hurt=e.side;
                 }
                 if(!delayActors&&(e.kind=="trap"||e.kind=="cancel"))pets[e.side].React("trap");
-                int rank=e.kind=="extra"?19:e.kind=="summon"?16:e.kind=="attack"?13:e.kind=="trap"?11:
-                    e.kind=="cancel"?10:e.kind=="spell"||e.kind=="effect"&&e.way=="alone"?9:e.kind=="setunit"||e.kind=="set"?8:
-                    e.kind=="flip"||e.kind=="turncard"?7:e.kind=="turn"?5:e.kind=="draw"?3:1;
+                int rank=Rank(e);
                 if(rank>priority){Shot=e;priority=rank;}
             }
             PrepareBeats(previous,goal,full);
             if(priority==0){
                 // A phase change can be the entire public change, with no card cue.
-                Duration=touchAt=!reduced&&(phaseBanner||turnBanner)?BannerSeconds(full):full&&!reduced&&previous!=null&&AnyChanged()?.7f:.12f;
-                FinishTiming();Swallow(0);return;
+                PlanCause();
+                Duration=touchAt=causes?full?taleLength:taleLength*.45f:
+                    !reduced&&(phaseBanner||turnBanner)?BannerSeconds(full):full&&!reduced&&previous!=null&&AnyChanged()?.7f:.12f;
+                HoldSlots();FinishTiming();Swallow(0);return;
             }
             var c=Shot;
             bool enter=(c.kind=="extra"||c.kind=="summon") && c.id>=0;
@@ -192,10 +260,10 @@ namespace MemeDuel
                 if(full) Duration=(letGo!=null&&letGo==destination&&secondary.Count==0?.36f:.56f)+.07f*secondary.Count;
                 // Ordinary summons keep the table in view. Only the first public arrival
                 // plays its clip as a scene, never an incidental partner.
-                playsClip=full&&prints.Plays(c.id)&&(metClips.Add(c.id)||dramatic);
+                playsClip=full&&prints.Plays(c.id)&&(!metClips.Contains(c.id)||dramatic);
                 leaps=playsClip&&prints.Leaps(c.id);
                 if(playsClip&&!dramatic)Duration=(leaps?Leap:CutIn)+.07f*secondary.Count;
-                else if(full&&c.paid!=null&&Array.Exists(c.paid,o=>o.id>=0&&o.slot>=0))Duration+=.3f;
+                else if(full&&(c.paid!=null&&Array.Exists(c.paid,o=>o.id>=0&&o.slot>=0)||Array.Exists(goal.cues,e=>e.kind=="sent"&&e.by==0)))Duration+=.3f;
             }
             if(dramatic){
                 MaterialVersion++;
@@ -223,7 +291,8 @@ namespace MemeDuel
                     case "flip" when c.way=="flip":ScheduleSound(DuelAudio.Arrival(c.way,false));break;
                     case "flip":case "turncard":ScheduleSound("flip");break;
                     case "draw":ScheduleSound("draw");break;
-                    case "roll":ScheduleSound("coinland");break;
+                    // The coin of an effect is heard when it lands on the card.
+                    case "roll":if(reduced||!wasReply)ScheduleSound("coinland");break;
                     // The chain, the counter and the breaking card sound by themselves.
                     case "effect" when c.way=="alone":ScheduleSound("chain");break;
                     case "effect":case "damage":case "heal":case "break":break;
@@ -242,8 +311,11 @@ namespace MemeDuel
             // A chain that answers at once leaves no room for the cut-in.
             leaps&=dramatic||Duration>=Leap;
             playsClip&=dramatic||Duration>=CutIn;
+            // Only a clip that has really been shown counts as seen.
+            if(playsClip)metClips.Add(c.id);
             PlanLanding(enter,full);
             PlanPaths();
+            HoldSlots();
             FinishTiming();
             Motion(0);
             // This step can still be drawn in this frame: its cards must already be on their way.
@@ -289,12 +361,14 @@ namespace MemeDuel
                 // A fast review or one late frame can cross both impact and end.
                 if(reduced&&!lifeHit&&Shot.kind=="attack")Counters();
                 if(Connected&&lifeTo[Shot.dest]<=0)EndContact(true);
-                Duration=0;CancelScene();return;
+                Duration=0;
+                if(queued!=null)NextTurn();else CancelScene();
+                return;
             }
             if(endingLength>0&&Elapsed>=bodyLength){EnterEnding();if(sealVictory)SealBeat();else EndingBeat();return;}
             Counters();
             // Another cue may lead the scene, the turn itself above all. The card that leaves the deck still sounds.
-            if(!drew&&!dramatic&&Shot.kind!="draw"&&gaining[0]+gaining[1]>0&&DrawProgress(0)>0){drew=true;sound?.Cue("draw");}
+            if(!drew&&!dramatic&&Shot.kind!="draw"&&(gaining[0]>0&&DrawProgress(0,0)>0||gaining[1]>0&&DrawProgress(1,0)>0)){drew=true;sound?.Cue("draw");}
             if(force>0 && Elapsed>=touchAt){Landing(Elapsed-touchAt);return;}
             if(dramatic){
                 if(heldPiles!=0&&ArtClock>=.45f)UpdateGraves();

@@ -71,7 +71,7 @@ namespace MemeDuel
         void RollWear()
         {
             if(!Busy||goalView==null)return;
-            for(int side=0;side<2;side++)if(lifeFrom[side]!=lifeTo[side])
+            for(int side=0;side<2;side++)if(lifeOld[side]!=lifeTo[side])
                 DisplayWear(side,Points(side,lifeTo[side]));
         }
         void CrackAt(Vector3 pos,float power,Color tint,int struck=-1,bool arrival=false)

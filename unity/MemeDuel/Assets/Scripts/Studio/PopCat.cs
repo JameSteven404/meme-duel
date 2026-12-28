@@ -35,7 +35,8 @@ namespace MemeDuel
         // The card of this scene that has already flown to the mouth and waits over it, on top of any other.
         int? Waiting(int seat)
         {
-            for(int i=spent.Count-1;i>=0;i--)if(spent[i].side==seat)return spent[i].id;
+            for(int i=spent.Count-1;i>=0;i--)if(spent[i].side==seat&&spent[i].pile)return spent[i].id;
+            foreach(var t in tales)if(t.buried&&t.cue.side==seat)return t.cue.id;
             return activated==null&&activeTo.HasValue&&Shot.side==seat?Shot.id:(int?)null;
         }
         // Cards to be seen between the eyes and the throat. Two at once hide each other.
@@ -135,7 +136,7 @@ namespace MemeDuel
                 bool hidden=FullOverlay||Spotlight;
                 if(hidden)for(int i=0;i<m.bites.Count;i++)m.bites[i]=(m.bites[i].id,m.bites[i].at+dt,m.bites[i].flown);
                 bool coming=!hidden&&Busy&&!dramatic&&!reduced&&(ActionTime>.62f&&activated==null&&activeTo.HasValue&&Shot.side==seat||
-                    ActionTime>.35f&&spent.Exists(c=>c.side==seat));
+                    ActionTime>(leaps?.12f:.35f)&&(heldPiles&(1<<seat))!=0&&spent.Exists(c=>c.pile&&c.side==seat)||ActionTime>.62f&&tales.Exists(t=>t.buried&&t.cue.side==seat));
                 if(reduced)m.bites.Clear();
                 bool eating=m.bites.Count>0&&!hidden;
                 bool look=pit.occupied&&(pit.pointed||pit.glowing)&&!eating;

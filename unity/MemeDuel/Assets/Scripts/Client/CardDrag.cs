@@ -224,12 +224,15 @@ namespace MemeDuel
             AskDrop(c,goal);
         }
         // The rest of a drop: which place answers the core once it asks.
-        sealed class DropPlan { public int id; public Goal goal; }
+        // Hand: how many cards were held then, or -1 for a card from elsewhere. Sent: the place has been answered.
+        sealed class DropPlan { public int id,index,hand=-1; public Goal goal; public bool down,guard,sent; }
         DropPlan plan;
+        // The card stays where it was let go until its own scene takes it from there.
+        bool Placing=>plan!=null&&plan.hand==Board.sides[0].hand.Length&&!plan.goal.at.occupied;
         int Planned
         {
             get{
-                if(plan==null||!human)return -1;
+                if(plan==null||plan.sent||!human)return -1;
                 var ask=packet.view.ask;
                 if(ask.id!=plan.id)return -1;
                 var to=plan.goal.at;
@@ -242,13 +245,24 @@ namespace MemeDuel
             }
         }
         // A new command or a reply window ends the plan. Tributes, costs and targets may come before the place.
-        void KeepPlan(){if(packet.view==null||packet.view.ask.kind is "act" or "respond" or "trigger" or "order")plan=null;}
+        // After the place, only the stance of the card itself still keeps it in the hand.
+        void KeepPlan()
+        {
+            var ask=packet.view?.ask;
+            if(plan==null||ask!=null&&ask.kind is not ("act" or "respond" or "trigger" or "order")&&
+                (!plan.sent||ask.kind=="stance"&&ask.id==plan.id))return;
+            plan=null;stage.ClearPreview();
+        }
         void ResolveDrop(Carry c,int way,Goal goal)
         {
             stage.ClearPreview();
             if(c.board!=Board||c.page!=page||RoomInterrupted||!canPlay)return;
             if(goal.at!=null)stage.LetGo(goal.at);
             plan=new DropPlan{id=c.id,goal=goal};
+            if(goal.Own&&c.zone==Zone.Hand){
+                plan.hand=Board.sides[0].hand.Length;plan.index=c.index;
+                plan.down=Picks[way].act=="set";plan.guard=Board.actions[way].guard;
+            }
             Answer(way);
         }
         Rect DropBounds(Goal goal)

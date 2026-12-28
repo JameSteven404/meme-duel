@@ -148,7 +148,7 @@ namespace MemeDuel
                     "lp"=>"LP về 0","deck"=>"Hết bài để rút","win_card"=>"Đủ 5 mảnh Phong Ấn","surrender"=>"Xin thua","time"=>DuelClient.OutOfTime,
                     "aborted"=>"Ván bị dừng",_=>""},
                 sides=new[]{Table(v.sides[0],false,pool),Table(v.sides[1],true,pool)},
-                chain=Array.ConvertAll(v.chain,l=>new ChainLink{side=l.seat,id=l.id,from=l.slot,verb=Way(l.id),text=l.text,words=l.words}),
+                chain=Array.ConvertAll(v.chain,l=>new ChainLink{side=l.seat,id=l.id,from=l.slot,zone=l.Where,verb=Way(l.id),text=l.text,words=l.words}),
                 resolution=Array.Empty<ResolvedLink>(),cues=Array.Empty<Cue>()
             };
             // Same length and order as the new choices. The verbs only name a sign for a button or a phase.
