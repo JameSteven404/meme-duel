@@ -26,12 +26,24 @@ namespace MemeDuel
             {
                 if(deck==null||string.IsNullOrEmpty(deck.id)&&string.IsNullOrEmpty(deck.name)&&
                    (deck.main?.Length??0)==0&&(deck.extra?.Length??0)==0)return null;
-                try{Engine.Validate(deck);return deck;}
+                try{
+                    Engine.Validate(deck);
+                    // The core still knows cards by names this library has dropped.
+                    if(deck.main.Concat(deck.extra).Any(key=>db.Id(key)<0))
+                        throw new InvalidDataException("Không đọc được tùy chọn cũ. Đang dùng mặc định.");
+                    return deck;
+                }
                 catch(Exception e){Journal.Protect("player");Tell(e.Message);return null;}
             }
             player.custom=Validated(player.custom);
             player.parked=Validated(player.parked);
             return player;
+        }
+        // A damaged map of outfits must not shut the dressing room. The old file is kept.
+        void CheckLooks()
+        {
+            try{ReadLooks(profile.deckLooks);}
+            catch(Exception e){Journal.Protect("player");Debug.LogWarning(e.Message);profile.deckLooks=null;}
         }
         bool profileDirty;
         string saveIssue;

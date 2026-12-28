@@ -36,7 +36,7 @@ namespace MemeDuel
         void WindClock()
         {
             clockTurn=Board.turn;roomWarningSerial=-1;
-            if(!isReview&&!NetworkMatch&&(match.clock==null||match.clock.Length!=2))match.clock=new[]{FullClock,FullClock};
+            if(!isReview&&!NetworkMatch&&(match.clock?.Length!=2||!System.Array.TrueForAll(match.clock,t=>t>0&&t<=FullClock)))match.clock=new[]{FullClock,FullClock};
             ClockCaptured();
         }
         // In a room the host keeps the time and alone decides who has lost on it. This only counts along

@@ -282,19 +282,35 @@ namespace MemeDuel
         }
         public void Commit(int id,Crop user,byte[] original,byte[] png)
         {
+            var made=new List<string>();
+            try{Commit(id,user,original,png,made);}
+            catch{
+                // No frame refers to these pictures.
+                foreach(string file in made)try{File.Delete(file);}catch(IOException){}catch(UnauthorizedAccessException){}
+                throw;
+            }
+        }
+        void Commit(int id,Crop user,byte[] original,byte[] png,List<string> made)
+        {
+            string Blob(byte[] data,bool source){
+                string file=ImageFile.Local(ImageFile.Hash(data),source);
+                if(!File.Exists(file))made.Add(file);
+                return ImageFile.WriteBlob(data,source);
+            }
             var next=new Dictionary<int,Crop>(frames);
             if(user==null)next.Remove(id);
             else{
                 var f=user.Copy();
                 if(f.id!=library.cards[id].original.id)throw new InvalidDataException("Ảnh thuộc lá khác.");
-                if(f.IsPrivate)f.source=ImageFile.WriteBlob(original,true);
-                f.output=ImageFile.WriteBlob(png,false);
+                if(f.IsPrivate)f.source=Blob(original,true);
+                f.output=Blob(png,false);
                 if(!f.Valid)throw new InvalidDataException("Bố cục không hợp lệ.");
                 next[id]=f;
             }
             var values=new Crop[next.Count];next.Values.CopyTo(values,0);
             Array.Sort(values,(a,b)=>string.CompareOrdinal(a.id,b.id));
             Journal.Store("framing",new CropIndex{frames=values});
+            made.Clear();
             if(user==null)frames.Remove(id);else frames[id]=next[id];
             unavailableCrops.Remove(id);
             ArtRevision++;

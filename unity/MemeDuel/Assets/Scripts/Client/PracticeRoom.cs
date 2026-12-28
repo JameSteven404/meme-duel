@@ -148,11 +148,19 @@ namespace MemeDuel
             return (uint)hint<Picks.Length?hint:Engine.Hint();
         }
 
+        void Learned(string key)
+        {
+            if(Array.IndexOf(profile.learned,key)>=0)return;
+            profile.learned=new List<string>(profile.learned){key}.ToArray();SaveProfile();
+        }
         Board coached;
         // Between two films: hint every answer of the opening, and notice when the goal stands on the field.
         void Coach()
         {
-            if(!Training||match.openingCompleted||!canPlay||Carrying||coached==Board)return;
+            if(!Training)return;
+            // The match may have been saved when the profile could not be.
+            if(match.openingCompleted){Learned(match.practice);return;}
+            if(!canPlay||Carrying||coached==Board)return;
             var line=practice.clips[db.Preset(match.practice)];
             if(match.tape.seed!=line.tape.seed)return;
             if(Board.turn>1){
@@ -167,9 +175,7 @@ namespace MemeDuel
             coached=Board;
             if(!stands){Suggest();return;}
             match.openingCompleted=true;
-            if(Array.IndexOf(profile.learned,line.key)<0){
-                profile.learned=new List<string>(profile.learned){line.key}.ToArray();SaveProfile();
-            }
+            Learned(line.key);
             SaveGame();
             trainingNotice="Đã tập xong bộ "+db.PlayDeck(db.Preset(line.key)).name+". Bạn có thể đánh tiếp với máy.";
         }

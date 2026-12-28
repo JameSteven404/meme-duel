@@ -44,7 +44,7 @@ const load=file=>{
     if(params.length){
       const chunks=row[0].split(/\{[0-9]+\}/g);
       assert(chunks.some(Boolean)&&chunks.slice(1,-1).every(Boolean),context+' / delimiters');
-      assert(params.every(p=>['raw','num','label','zone','coin'].includes(p)),context+' / kind');
+      assert(params.every(p=>['raw','name','num','label','zone','coin'].includes(p)),context+' / kind');
       for(const value of row)assert(!/[{}]/.test(value.replace(/\{[0-9]+\}/g,'')),context+' / braces');
       assert(!templates.has(row[0]),context+' / duplicate template');
       templates.set(row[0],{chunks,kinds:params});

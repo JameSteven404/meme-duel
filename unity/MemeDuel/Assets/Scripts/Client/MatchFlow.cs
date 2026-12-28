@@ -140,7 +140,7 @@ namespace MemeDuel
         void PlayClip(int index,bool continuous=false)
         {
             if(index==reel.clips.Length){
-                try{LoadReplay(Journal.Read<MatchFile>("last",m=>m.tape?.Length>=0?true:throw new InvalidOperationException(OldSave)));}catch(Exception e){Tell(e.Message);}
+                try{LoadReplay(Journal.Read<MatchFile>("last",m=>m.tape?.Length>=0?Engine.Review(m.tape,m.tape.Length)!=null:throw new InvalidOperationException(OldSave)));}catch(Exception e){Tell(e.Message);}
                 return;
             }
             var clip=reel.clips[index];
@@ -180,14 +180,21 @@ namespace MemeDuel
             }
             catch(Exception ex){ExitReview();Tell("Không đọc được nước tiếp theo. "+ex.Message);return;}
             waitingForSeal=false;
-            if(by>0){eventsSeen=after.told;Observe(after);return;}
+            if(by>0){
+                // A step taken back leaves the log, as it did in play.
+                if(after.undone&&stepLog<history.Count){
+                    history.RemoveRange(stepLog,history.Count-stepLog);logFocus=chainFocus=-1;
+                }
+                if(after.fresh)stepLog=history.Count;
+                eventsSeen=after.told;Observe(after);return;
+            }
             stage.CancelScene();
             // A previous result may still ring after the scene has ended.
             audioBus.ResetReplaySound();
             stage.ResetCompanions();
             packet=after;ForgetScenes();stage.State(Board);GUIReset();
             if(restart&&Board.rev==0)QueueSeal();
-            history.Clear();logFocus=chainFocus=-1;Record(Board);
+            history.Clear();stepLog=0;logFocus=chainFocus=-1;Record(Board);
             wait=.35f;
         }
         const int LinkEvent=-2,TieEvent=-1,ChainEvent=-3;
@@ -198,7 +205,7 @@ namespace MemeDuel
         }
         void BeginHistory(Board first)
         {
-            history.Clear();logFocus=chainFocus=-1;
+            history.Clear();stepLog=0;logFocus=chainFocus=-1;
             Record(first);
         }
         void Record(Board state)

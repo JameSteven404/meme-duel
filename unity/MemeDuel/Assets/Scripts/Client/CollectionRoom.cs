@@ -405,6 +405,18 @@ namespace MemeDuel
             noticeUntil = Time.unscaledTime + (isWarning ? 4.2f : 2.1f);
         }
 
+        bool Sound(Album data)
+        {
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            return (data.pins != null || data.slots != null) &&
+                Array.TrueForAll(data.pins ?? Array.Empty<string>(), key => db.Id(key) >= 0) &&
+                Array.TrueForAll(data.slots ?? Array.Empty<Deck>(), deck => deck?.main != null && deck.extra != null &&
+                    !string.IsNullOrEmpty(deck.id) && ids.Add(deck.id));
+        }
+
+        // The number of decks on the shelf after reading it again, or -1 if it cannot be read.
+        internal int ReadAgain(){LoadAlbum();return readOnly?-1:slots.Count;}
+
         void LoadAlbum()
         {
             pins.Clear();
@@ -413,27 +425,14 @@ namespace MemeDuel
             readOnly = Journal.ViewOnly;
             try
             {
-                Album data = Journal.Read<Album>(FileKey);
+                Album data = Journal.Read<Album>(FileKey, Sound);
                 if (data == null)
                 {
                     if (Journal.Has(FileKey)) throw new FormatException();
                     return;
                 }
-                if (data.pins == null && data.slots == null) throw new FormatException();
-                var ids = new HashSet<string>(StringComparer.Ordinal);
-                foreach (string key in data.pins ?? Array.Empty<string>())
-                {
-                    int id = db.Id(key);
-                    if (id >= 0) pins.Add(id);
-                    else throw new FormatException("Không nhận ra mã lá đã ghim.");
-                }
-                foreach (Deck deck in data.slots ?? Array.Empty<Deck>())
-                {
-                    if (deck == null || deck.main == null || deck.extra == null ||
-                        string.IsNullOrEmpty(deck.id) || !ids.Add(deck.id))
-                        throw new FormatException();
-                    slots.Add(deck);
-                }
+                foreach (string key in data.pins ?? Array.Empty<string>()) pins.Add(db.Id(key));
+                slots.AddRange(data.slots ?? Array.Empty<Deck>());
             }
             catch (Exception e)
             {

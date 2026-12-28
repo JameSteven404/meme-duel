@@ -84,7 +84,7 @@ namespace MemeDuel
             if(Button(R(640,712,856,64),resume?"HỌC TIẾP • BƯỚC "+(ResumeStep+1):StudyDone(l)?"Tập lại bài này":"VÀO BÀI HỌC",Sun,true,22,true)){
                 StartStudy(Math.Max(0,ResumeStep));return;
             }
-            if(ResumeStep>0&&Button(R(640,792,240,48),"Tập lại bài này",null,true,17)){StartStudy(0);return;}
+            if(ResumeStep>0&&Button(R(640,792,240,48),"Tập lại bài này",null,true,17)){StartStudy(0,true);return;}
             Right(R(904,792,592,48),l.turns.Length+" bước",18,Pale);
         }
         void StudyRecap()

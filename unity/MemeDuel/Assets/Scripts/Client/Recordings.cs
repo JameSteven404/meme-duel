@@ -79,7 +79,7 @@ namespace MemeDuel
                 if(moveSave==null){
                     resultWrite=null;
                     job.shelf?.Dispose();
-                    if(!recordedAtEnd)RecordingWarning();
+                    if(recordedAtEnd)inShelf=false;else RecordingWarning();
                 }
             }
         }
@@ -89,6 +89,7 @@ namespace MemeDuel
             using(Journal.Lock("recordings")){
                 if(!RecordingSlot(match,Board,out var slot))return false;
                 if(slot!=null)Journal.Store(slot,match);
+                inShelf=false;
                 return true;
             }
         }
@@ -96,11 +97,21 @@ namespace MemeDuel
             item.KnownCompanions&&item.closedUtc>0&&item.closedUtc<=DateTime.MaxValue.Ticks&&
             item.outcome>=-1&&item.outcome<=1;
 
+        // Playing a tape through takes a moment, so each is tried once.
+        static readonly Dictionary<long,bool> opens=new Dictionary<long,bool>();
+        static bool Opens(MatchFile m)
+        {
+            if(opens.TryGetValue(m.closedUtc,out bool known))return known;
+            try{Engine.Review(m.tape,m.tape.Length);known=true;}catch(Exception){}
+            return opens[m.closedUtc]=known;
+        }
+
         // True with no destination means this exact save is already present.
         static bool RecordingSlot(MatchFile game,Board state,out string slot)
         {
             slot=null;
             string empty=null,stale=null,replace=null;
+            var whole=new List<(string file,MatchFile saved)>();
             long oldest=long.MaxValue;
             var times=new HashSet<long>();
             for(int i=0;i<RecordLimit;i++){
@@ -115,12 +126,15 @@ namespace MemeDuel
                     times.Add(old.closedUtc);
                     if(old.closedUtc==game.closedUtc&&old.outcome==state.winner&&
                        JsonUtility.ToJson(old.tape)==JsonUtility.ToJson(game.tape))return true;
+                    whole.Add((file,old));
                     if(old.closedUtc<oldest){oldest=old.closedUtc;replace=file;}
                 }catch(Exception){
                     // Leave a damaged file intact. Other slots and "last" are independent.
                     continue;
                 }
             }
+            // Cards can change under a tape of this version too. What no longer opens goes first.
+            if(empty==null&&stale==null)stale=whole.Find(e=>!Opens(e.saved)).file;
             slot=empty??stale??replace;
             if(slot==null)return false;
             // Two distinct results can share the same coarse system tick.
@@ -140,7 +154,8 @@ namespace MemeDuel
                 var file=RecordingKey(i);
                 if(!Journal.Has(file))continue;
                 try{
-                    var item=Journal.Read<MatchFile>(file);
+                    // A tape of older rules is whole, only unplayable. Its backup would be another match.
+                    var item=Journal.Read<MatchFile>(file,m=>UsableRecording(m)||m.tape?.version is >0 and <Tape.Current);
                     if(!UsableRecording(item))throw new FormatException("replay");
                     recorded.Add(item);
                 }catch(Exception){invalidRecords++;}

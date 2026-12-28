@@ -100,8 +100,8 @@ namespace MemeDuel
             if(!studying)return false;
             if(packet.step>=CurrentStudy.turns.Length){
                 // The last result stays on the table for a moment before the summary.
-                if(!studyEnding){studyEnding=true;wait=1.2f;}
-                else FinishStudy();
+                if(!studyEnding){studyEnding=true;wait=1.2f;FinishStudy();}
+                else LeaveStudy(true);
                 return true;
             }
             if(packet.step!=studyStep){
@@ -112,6 +112,7 @@ namespace MemeDuel
             if(canPlay&&!packet.auto&&studyHinted!=Board&&!Carrying&&pendingDrop==null&&!hasChoice){studyHinted=Board;Suggest();}
             return false;
         }
+        // Written before that moment, so that leaving during it loses nothing.
         void FinishStudy()
         {
             if(!StudyDone(CurrentStudy))profile.lessonsDone=new List<string>(profile.lessonsDone){CurrentStudy.key}.ToArray();
@@ -119,7 +120,6 @@ namespace MemeDuel
             int next=FollowingStudy();
             if(next>=0)SaveStep(profile,book.lessons[next].key,StepFor(profile,book.lessons[next]));
             SaveProfile();
-            LeaveStudy(true);
         }
         int FollowingStudy()
         {

@@ -126,6 +126,7 @@ namespace MemeDuel
                 profile.unlocked=Mathf.Clamp(profile.unlocked,0,7);
                 if(!Won(profile.badge-1))profile.badge=0;
                 season=JsonUtility.FromJson<Season>(Resources.Load<TextAsset>("Season").text);
+                CheckLooks();
                 reel=JsonUtility.FromJson<Highlights>(Resources.Load<TextAsset>("GameArt/showcase").text);
                 ReadPractice();
                 RecoverProgress();

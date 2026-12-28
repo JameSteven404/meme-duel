@@ -50,7 +50,7 @@ namespace MemeDuel
                     // Only the raw first field can include the separator itself
                     // (e.g. a player-provided name containing a bullet).
                     int end=i+1==count?text.Length-last.Length:
-                        kinds[i]=="raw"?text.LastIndexOf(next,StringComparison.Ordinal):text.IndexOf(next,pos,StringComparison.Ordinal);
+                        kinds[i] is "raw" or "name"?text.LastIndexOf(next,StringComparison.Ordinal):text.IndexOf(next,pos,StringComparison.Ordinal);
                     if(end<=pos||end>text.Length-last.Length)return null;
                     if(kinds[i]=="num"&&!Digits(text,pos,end))return null;
                     string item=text.Substring(pos,end-pos);
@@ -73,6 +73,9 @@ namespace MemeDuel
                             break;
                         case "deck":
                             item=DeckName(item);
+                            break;
+                        // The player's own words, even where a card has the same name.
+                        case "name":
                             break;
                         case "raw":
                             item=Present(item);

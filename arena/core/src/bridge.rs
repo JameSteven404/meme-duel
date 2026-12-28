@@ -1,6 +1,8 @@
 //! Single-session UTF-8 ABI. Unity owns neither the cards nor the rules.
 //! Every successful input returns the new observation for seat zero.
-use super::duel::{choose, pool, printed, slots, Lesson, Match, Tape, BOOK, PHRASES, TAPE};
+use super::duel::{
+    choose, pool, printed, slots, Act, Lesson, Match, Opt, Tape, BOOK, PHRASES, TAPE,
+};
 use super::*;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -39,7 +41,9 @@ impl Match {
     }
     /// Từ nước `step`, chỗ kế tiếp (hoặc trước đó, khi `by` âm) mà trên bàn có chuyện mới, và số sự kiện
     /// đã kể trước đó. Phần lớn câu trả lời chỉ là bỏ qua hay chọn ô, dừng ở từng câu thì không thấy gì.
-    fn walk(tape: &Tape, step: usize, by: i8) -> Result<(usize, usize), String> {
+    /// Hai dấu cuối giữ nhật ký như lúc chơi: ghế 0 đã Chọn lại bước đang dở lúc xuất phát,
+    /// và ghế 0 đã trả lời một câu mở bước mới.
+    fn walk(tape: &Tape, step: usize, by: i8) -> Result<(usize, usize, bool, bool), String> {
         let seen = |f: &Self| f.duel.view(0).events.len();
         let mut f = Self::open(Tape {
             moves: vec![],
@@ -47,13 +51,19 @@ impl Match {
             ..tape.clone()
         })?;
         let (mut told, mut last) = (seen(&f), (0, 0));
+        let (mut undone, mut fresh) = (false, false);
         for (i, &m) in tape.moves.iter().enumerate() {
             if by < 0 && i + 1 >= step {
                 break;
             }
             // Ghế 0 trả lời xong thì sự kiện của ghế đó đếm lại từ đầu.
-            if f.duel.ask.as_ref().is_some_and(|p| p.seat == 0) {
+            if let Some(ask) = f.duel.ask.as_ref().filter(|p| p.seat == 0) {
                 told = 0;
+                if i >= step {
+                    let back = |o: &Opt| o.act == Act::Back;
+                    undone |= !fresh && ask.opts.get(m as usize).is_some_and(back);
+                    fresh |= !ask.opts.iter().any(back);
+                }
             }
             f.answer(m.into())?;
             let now = seen(&f);
@@ -61,11 +71,12 @@ impl Match {
                 last = (i + 1, told);
             }
             if by > 0 && i + 1 > step && (now > told || i + 1 == tape.moves.len()) {
-                return Ok((i + 1, told));
+                return Ok((i + 1, told, undone, fresh));
             }
             told = now;
         }
-        Ok(if by > 0 { (step, told) } else { last })
+        let (at, told) = if by > 0 { (step, told) } else { last };
+        Ok((at, told, undone, fresh))
     }
     fn answer(&mut self, index: usize) -> Result<(), String> {
         let before = self.duel.moves.len();
@@ -297,10 +308,12 @@ fn run(input: &str) -> Result<String, String> {
         Request::Lesson { index, step } => *lock = Some(Table::Study(Lesson::open(index, step)?)),
         Request::Resume { tape } => *lock = Some(Table::open(tape, None)?),
         Request::Review { tape, step, by } if by != 0 => {
-            let (step, told) = Match::walk(&film(tape.clone())?, step, by)?;
+            let (step, told, undone, fresh) = Match::walk(&film(tape.clone())?, step, by)?;
             let mut packet: Value =
                 serde_json::from_str(&Table::open(tape, Some(step))?.packet()?).expect("gói");
             packet["told"] = told.into();
+            packet["undone"] = undone.into();
+            packet["fresh"] = fresh.into();
             return Ok(packet.to_string());
         }
         Request::Review { tape, step, .. } => return Table::open(tape, Some(step))?.packet(),
@@ -564,6 +577,73 @@ mod tests {
         assert!(run(&plan.to_string()).is_err());
     }
 
+    /// Xem lại một ván có Chọn lại thì nhật ký phải giống hệt ván không có nước nào bị rút lại.
+    #[test]
+    fn a_replay_forgets_the_step_that_was_taken_back() {
+        let is_back = |o: &Opt| o.act == Act::Back;
+        let mut undone = 0;
+        for seed in 0..5 {
+            let deck = |id: &str| pool().deck(catalog().preset(id).unwrap()).unwrap();
+            let start = Tape {
+                version: TAPE,
+                data: String::new(),
+                seed,
+                first: 0,
+                decks: [deck("bong-da"), deck("meo")],
+                decoy: false,
+                moves: vec![],
+                late: false,
+            };
+            let mut f = Match::open(start).unwrap();
+            // Các nước còn lại sau khi bỏ những bước đã rút, và chỗ bước đang dở bắt đầu.
+            let (mut clean, mut open, mut taken) = (vec![], 0, 0);
+            while clean.len() < 90 {
+                let Some(ask) = f.duel.ask.clone() else { break };
+                let back = ask.opts.iter().position(is_back).filter(|_| ask.seat == 0);
+                let undo = back.filter(|_| taken < 4 && !f.duel.view(0).events.is_empty());
+                if let Some(i) = undo {
+                    taken += 1;
+                    f.answer(i).unwrap();
+                    clean.truncate(open);
+                    continue;
+                }
+                if ask.seat == 0 && back.is_none() {
+                    open = clean.len();
+                }
+                let i = choose(&f.duel, 1).unwrap();
+                clean.push(i as u16);
+                f.answer(i).unwrap();
+            }
+            let log = |tape: &Tape| {
+                let (mut at, mut kept) = (0, 0);
+                let mut log: Vec<String> = vec![];
+                let mut cuts = 0;
+                while at < tape.moves.len() {
+                    let (to, told, undone, fresh) = Match::walk(tape, at, 1).unwrap();
+                    if undone {
+                        cuts += usize::from(kept < log.len());
+                        log.truncate(kept);
+                    }
+                    if fresh {
+                        kept = log.len();
+                    }
+                    let mut cut = tape.clone();
+                    cut.moves.truncate(to);
+                    let seen = Match::open(cut).unwrap().duel.view(0);
+                    log.extend(seen.events[told..].iter().map(|e| format!("{e:?}")));
+                    at = to;
+                }
+                (log, cuts)
+            };
+            let played = f.tape();
+            let mut straight = played.clone();
+            straight.moves = clean;
+            let (seen, cuts) = log(&played);
+            undone += cuts;
+            assert_eq!(seen, log(&straight).0, "hạt {seed}");
+        }
+        assert!(undone > 0, "không có bước nào rút lại sau khi đã trả giá");
+    }
     #[test]
     fn a_whole_match_by_the_new_rules() {
         let _session = SESSION.lock().unwrap();

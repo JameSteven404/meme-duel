@@ -214,6 +214,65 @@ namespace MemeDuel
             }finally{Journal.Root=root;}
         }
 
+        // Files that can be read, but whose content cannot be used.
+        void DamagedContent(Tape won)
+        {
+            void Pair(string file,object bad,object good)
+            {
+                File.WriteAllText(Journal.PathOf(file),JsonUtility.ToJson(bad));
+                File.WriteAllText(Journal.PathOf(file)+".bak",JsonUtility.ToJson(good));
+            }
+            MatchFile Kept(long at)=>new MatchFile{mine=0,rival=1,tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(won)),
+                closedUtc=at,outcome=0,home=won.decks[0].name,away=won.decks[1].name};
+            long now=DateTime.UtcNow.Ticks;
+            match.clock=new[]{float.NaN,-4f};WindClock();
+            Verify(match.clock[0]==FullClock&&match.clock[1]==FullClock,"an impossible clock starts again");
+
+            var broken=Kept(now);broken.tape.picks[^1]=9999;
+            Pair("last",broken,Kept(now));
+            Home();PlayClip(reel.clips.Length);
+            Verify(page==Place.Arena&&isReview&&endStep==won.picks.Length,"the last match opens from its backup");
+            ExitReview();
+
+            var undated=Kept(now);undated.closedUtc=-1;
+            Pair(RecordingKey(0),undated,Kept(now));
+            RefreshRecordings();
+            Verify(recorded.Exists(m=>m.closedUtc==now),"the shelf reads a backup");
+            for(int i=0;i<RecordLimit;i++){
+                var item=Kept(now+1+i);
+                if(i==7)item.tape.picks[^1]=9999;
+                File.WriteAllText(Journal.PathOf(RecordingKey(i)),JsonUtility.ToJson(item));
+            }
+            Verify(RecordingSlot(Kept(now+99),Engine.Review(won,won.Length).state,out var slot)&&slot==RecordingKey(7),
+                "a replay that no longer opens goes first, not the oldest");
+
+            var id=db.cards[0].original.id;
+            Pair("collection",new Shelf{pins=new[]{"no-such-card"},slots=new Deck[0]},
+                new Shelf{pins=new[]{id},slots=new[]{db.decks[0].Copy()}});
+            Verify(new CollectionRoom(db,prints).ReadAgain()==1,"the deck shelf reads its backup");
+
+            profile.deckLooks="{\"records\":[{\"deck\":\"\",\"parts\":[]}]}";CheckLooks();
+            Verify(string.IsNullOrEmpty(profile.deckLooks)&&Journal.NeedsRecovery("player"),"a damaged map of outfits is set aside");
+            Verify(SaveProfile()&&!Journal.NeedsRecovery("player"),"and the profile saves again");
+
+            StartPractice(0);EndDeal();
+            profile.learned=new string[0];match.openingCompleted=true;Coach();
+            Verify(Array.IndexOf(ReadProfile().learned,match.practice)>=0,"a mark that was lost comes back");
+            Home();
+
+            var frames=Journal.PathOf("framing");var photos=Path.Combine(Journal.Root,"photos");
+            int before=Directory.GetFiles(photos).Length;
+            File.SetAttributes(frames,FileAttributes.ReadOnly);
+            try{
+                int third=db.Id("Q20");bool refused=false;
+                using(var edit=new FramingSession(prints,db.cards[third],third)){
+                    edit.Shift(5,7);
+                    try{prints.Commit(third,edit.crop,null,edit.Capture());}catch(Exception){refused=true;}
+                }
+                Verify(refused&&!prints.Customized(third)&&Directory.GetFiles(photos).Length==before,"a frame that was not saved leaves no picture");
+            }finally{File.SetAttributes(frames,FileAttributes.Normal);}
+        }
+        [Serializable] sealed class Shelf{public string[] pins;public Deck[] slots;}
         IEnumerator RecoveryTest()
         {
             // Only create scratch files in a brand-new profile below an explicit test run.
@@ -411,6 +470,7 @@ namespace MemeDuel
             Verify(retrySave.tape.seed==match.tape.seed&&retryBoard.rev==0&&retrySave.answer==2,
                 "retry opens a valid fresh save");
             Debug.Log("Chapter retry PASS • restored deal, fresh deal, same decks and seat");
+            DamagedContent(chapter);
             Home();
             Debug.Log("Recovery PASS • profile, slots, retry, backup, corrupt data, nested pause, progress, photo repair and unsaved edits");
         }

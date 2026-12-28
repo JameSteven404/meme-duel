@@ -123,11 +123,11 @@ namespace MemeDuel
         void PollRoom()
         {
             try {
-                PollTunnel();
-                if(isAudit&&holdRoomInbox)return;
+                if(isAudit&&holdRoomInbox){PollTunnel();return;}
+                bool drained=false;
                 for(int i=0;i<12&&lan!=null;i++){
                     var e=lan.Poll();
-                    if(e==null)break;
+                    if(e==null){drained=true;break;}
                     switch(e.kind){
                         case "hosting":
                             if(roomSeat!=0||NetworkMatch)throw new InvalidDataException();
@@ -184,6 +184,8 @@ namespace MemeDuel
                         default:throw new InvalidDataException();
                     }
                 }
+                // A tunnel that has just died must not take a result that came through it.
+                if(drained||lan==null)PollTunnel();
                 if(frames.Count>0&&!dealing&&!stage.Busy&&overlay==Overlay.None&&!TossHolds(frames.Peek())){
                     bool catchUp=catchUpFrames>0;
                     if(catchUp)catchUpFrames--;

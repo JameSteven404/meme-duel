@@ -189,6 +189,8 @@ namespace MemeDuel
         public bool auto;
         // Only a replay: how many of the events the player has already seen.
         public int told;
+        // The player took back the step they were in, and then or otherwise began a new one.
+        public bool undone,fresh;
         [NonSerialized] public Position view;
         [NonSerialized] internal bool thought;
     }

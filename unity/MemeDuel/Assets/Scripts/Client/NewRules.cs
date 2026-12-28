@@ -128,7 +128,7 @@ namespace MemeDuel
     [Serializable] internal sealed class NewPacket
     {
         public int rules,rev,hint=-1,step,told;
-        public bool auto;
+        public bool auto,undone,fresh;
         public Position state;
 
         public Packet Read(int[] pool)
@@ -158,7 +158,7 @@ namespace MemeDuel
                     "summon"=>"summon","set"=>OfMonster(a)?"summon":"set","flip"=>"flip","turn"=>"turn","attack"=>"attack",
                     "own_way" or "synchro" or "xyz" or "link"=>"special",_=>"cast"},
                 guard=a.act=="set"});
-            return new Packet{state=board,view=v,hint=hint,step=step,auto=auto,told=told};
+            return new Packet{state=board,view=v,hint=hint,step=step,auto=auto,told=told,undone=undone,fresh=fresh};
         }
         public static string Way(int id)=>(id>=0?Engine.Kind(id):"") switch{"monster"=>"effect","trap"=>"trap",_=>"cast"};
         static bool OfMonster(Spot a)=>a.id>=0&&Engine.Kind(a.id)=="monster";

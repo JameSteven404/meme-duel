@@ -181,10 +181,10 @@
    "num"
   ],
   "client.discardEdits": [
-   "raw"
+   "name"
   ],
   "client.deleteDeck": [
-   "raw"
+   "name"
   ],
   "client.pierce": [
    "raw"

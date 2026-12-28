@@ -59,6 +59,7 @@ namespace MemeDuel
                 int shown=-1,furthest=-1;
                 while(page==Place.Arena){
                     yield return StudyReady();
+                    if(studyEnding)Verify(StudyDone(l)&&System.Array.IndexOf(ReadProfile().lessonsDone,l.key)>=0,"a finished lesson is written before its last moment");
                     if(page!=Place.Arena)break;
                     bool first=studyStep!=shown;
                     if(first){
