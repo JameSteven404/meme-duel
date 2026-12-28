@@ -136,10 +136,10 @@ fn verify(bytes: &[u8]) -> Result<()> {
         .ok_or(Fault::Protocol)
 }
 /// Gói máy chủ gửi cho khách. `None` là loại gói khác.
-pub(crate) fn receive(kind: u8, bytes: &[u8]) -> Option<Result<Option<ResultAck>>> {
+pub(crate) fn receive(kind: u8, body: &mut Vec<u8>) -> Option<Result<Option<ResultAck>>> {
     match kind {
-        wire::STATE => Some(verify_guest(bytes)),
-        wire::TOSS => Some(verify(bytes).map(|_| None)),
+        wire::STATE => Some(verify_guest(body)),
+        wire::TOSS => Some(verify(body).map(|_| None)),
         _ => None,
     }
 }
@@ -342,7 +342,7 @@ mod tests {
     #[test]
     fn the_guest_checks_the_toss_and_never_hears_a_deck() {
         let mut t = open();
-        let check = |v: &Value| receive(wire::TOSS, &serde_json::to_vec(v).unwrap()).unwrap();
+        let check = |v: &Value| receive(wire::TOSS, &mut serde_json::to_vec(v).unwrap()).unwrap();
         for _ in 0..2 {
             let good = seen(&t, 1);
             assert_eq!(check(&good), Ok(None));

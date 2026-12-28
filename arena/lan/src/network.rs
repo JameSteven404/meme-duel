@@ -264,7 +264,7 @@ fn guest(ui: &Worker, addr: SocketAddr, key: Key, deck: String, style: Style) ->
             if kind == wire::REJECT {
                 return Err(wire::decode(&body)?);
             }
-            let ack = receive(kind, &body).ok_or(Fault::Protocol)??;
+            let ack = receive(kind, &mut body).ok_or(Fault::Protocol)??;
             invite = None;
             deadline = None;
             ui.online();

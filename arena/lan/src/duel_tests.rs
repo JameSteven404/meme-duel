@@ -27,7 +27,7 @@ fn answer(table: &mut Duel, seat: usize) {
         .unwrap();
 }
 fn verify(v: &Value) -> Result<Option<ResultAck>> {
-    verify_guest(&serde_json::to_vec(v).unwrap())
+    verify_guest(&mut serde_json::to_vec(v).unwrap())
 }
 
 #[test]
@@ -111,9 +111,12 @@ fn every_deck_passes_the_guests_own_check() {
         let mut table = open(home, ids[(k + 7) % ids.len()], (k % 2) as u8);
         for _ in 0..60 {
             for seat in 0..2 {
-                let bytes = table.event(seat, false).unwrap();
+                let mut bytes = table.event(seat, false).unwrap();
                 longest = longest.max(bytes.len());
-                assert_eq!(verify_guest(&bytes).is_ok(), seat == 1);
+                assert_eq!(verify_guest(&mut bytes).is_ok(), seat == 1);
+                // Gói thật ra khỏi bước kiểm vẫn y như cũ, kể cả lời.
+                let kept: Value = serde_json::from_slice(&bytes).unwrap();
+                assert_eq!(kept["packet"], seen(&table, seat)["packet"]);
             }
             let Some(seat) = due(&table) else { break };
             answer(&mut table, seat);
@@ -173,7 +176,7 @@ fn all_1600_field_and_familiar_pairs_survive_a_resumed_snapshot() {
     for home in styles() {
         for away in styles() {
             table.styles = [home, away];
-            let bytes = table.event(1, true).unwrap();
+            let mut bytes = table.event(1, true).unwrap();
             let frame: State<'_> = serde_json::from_slice(&bytes).unwrap();
             assert_eq!(frame.home_skin, home.skin);
             assert_eq!(frame.away_skin, away.skin);
@@ -183,7 +186,7 @@ fn all_1600_field_and_familiar_pairs_survive_a_resumed_snapshot() {
             assert_eq!(frame.away_stand, away.stand);
             assert_eq!(frame.home_ring, home.ring);
             assert_eq!(frame.away_ring, away.ring);
-            assert_eq!(verify_guest(&bytes), Ok(None));
+            assert_eq!(verify_guest(&mut bytes), Ok(None));
         }
     }
 }
@@ -256,7 +259,7 @@ fn the_guest_refuses_another_seats_packet_and_every_leak() {
     }
     for (seat, id) in [(0, -1), (1, 101)] {
         for (key, value) in [
-            ("marks", json!([{"id":3,"text":"500","words":"=500"}])),
+            ("marks", json!([{"id":3,"text":"+500 ATK"}])),
             ("overlay", json!([-1])),
             ("counters", json!([{"name":"1","n":1}])),
             ("negated", json!(true)),
@@ -286,21 +289,17 @@ fn the_guest_refuses_another_seats_packet_and_every_leak() {
 #[test]
 fn the_guest_refuses_what_its_screen_cannot_draw() {
     let valid = seen(&open("meo", "ai-hoi", 1), 1);
-    let link = |seat: i32, slot: i32, id: i32, text: &str, words: &str| {
+    let link = |seat: i32, slot: i32, id: i32| {
         json!([{"seat":seat,"side":0,"zone":"support","slot":slot,"id":id,"effect":0,
-            "text":text,"words":words,"targets":[],"state":"waiting"}])
+            "text":"","words":"","targets":[],"state":"waiting"}])
     };
-    let deep = "^ 1\n".repeat(100_000) + "=1";
     for (path, value, fine) in [
         ("active", json!(7), false),
-        ("chain", link(1, 4, 0, "", ""), true),
-        ("chain", link(5, 4, 0, "", ""), false),
-        ("chain", link(-1, 4, 0, "", ""), false),
-        ("chain", link(0, 5, 0, "", ""), false),
-        ("chain", link(0, 0, 1_000_000, "", ""), false),
-        ("chain", link(0, 0, 0, "1", &deep), false),
-        ("chain", link(0, 0, 0, "Mua thẻ đi", ""), false),
-        ("chain", link(0, 0, 0, "Mua thẻ đi", "=Mua thẻ đi"), false),
+        ("chain", link(1, 4, 0), true),
+        ("chain", link(5, 4, 0), false),
+        ("chain", link(-1, 4, 0), false),
+        ("chain", link(0, 5, 0), false),
+        ("chain", link(0, 0, 1_000_000), false),
         ("fight/from/side", json!(9), false),
         ("sides/0/grave", json!([1_000_000]), false),
         (
@@ -314,10 +313,27 @@ fn the_guest_refuses_what_its_screen_cannot_draw() {
         *event.pointer_mut(&format!("/packet/state/{path}")).unwrap() = value;
         assert_eq!(verify(&event).is_ok(), fine, "{path}");
     }
-    let twice = valid
-        .to_string()
-        .replacen("\"chain\":[]", "\"chain\":[],\"chain\":[]", 1);
-    assert_eq!(verify_guest(twice.as_bytes()), Err(Fault::Protocol));
+}
+/// Chữ khách thấy do lõi của khách dựng từ `words`. Khoá lặp cũng chỉ còn đúng bản đã kiểm.
+#[test]
+fn the_host_cannot_put_its_own_words_on_the_guests_screen() {
+    let valid = seen(&open("meo", "ai-hoi", 1), 1).to_string();
+    let deep = "^ 1\n".repeat(100_000) + "=1";
+    for (words, text) in [
+        ("+ 2\n=1\n=2", "12"),
+        ("", ""),
+        ("=Mua thẻ đi", ""),
+        (&deep, ""),
+    ] {
+        let mark = json!({"id":3,"text":"Mua thẻ đi","words":words});
+        let twice = format!("\"bans\":[7],\"bans\":[{mark}]");
+        let mut body = valid.replacen("\"bans\":[]", &twice, 1).into_bytes();
+        assert_eq!(verify_guest(&mut body), Ok(None));
+        let body = String::from_utf8(body).unwrap();
+        assert!(!body.contains("Mua thẻ") && !body.contains("[7]"));
+        let v: Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(v["packet"]["state"]["sides"][0]["bans"][0]["text"], text);
+    }
 }
 
 #[test]

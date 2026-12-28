@@ -140,7 +140,7 @@ fn connected(
                     }
                 }
                 wire::STATE | wire::TOSS if host.is_none() => {
-                    let ack = receive(kind, &body).ok_or(Fault::Protocol)??;
+                    let ack = receive(kind, &mut body).ok_or(Fault::Protocol)??;
                     ui.enqueue(std::mem::take(&mut *body), ack)?;
                 }
                 wire::RESULT_ACK => {

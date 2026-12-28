@@ -8,7 +8,11 @@ use meme_duel_core::duel::{pool, told, AskView, TAPE as RULES};
 use meme_duel_room::Room;
 use serde::de::IgnoredAny;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, value::RawValue, Value};
+use serde_json::{
+    json,
+    value::{to_raw_value, RawValue},
+    Value,
+};
 use std::time::Instant;
 
 /// Trần cho một danh sách và cho lời của một lá trong gói của khách. Gói thật dài nhất 83 sự kiện, 564 byte lời.
@@ -81,8 +85,9 @@ struct State<'a> {
 }
 
 // The guest accepts exactly its own envelope, even before Unity verifies the board.
-pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
-    let event: State = serde_json::from_slice(bytes).map_err(|_| Fault::Protocol)?;
+// Unity then reads the packet as it was checked here, not the bytes that came in.
+pub(crate) fn verify_guest(body: &mut Vec<u8>) -> Result<Option<ResultAck>> {
+    let event: State = serde_json::from_slice(body).map_err(|_| Fault::Protocol)?;
     if event.kind != "state" || event.seat != 1 || event.round == 0 || event.first > 1 {
         return Err(Fault::Protocol);
     }
@@ -148,10 +153,9 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
         hidden: bool,
         negated: bool,
     }
-    let p: Packet = serde_json::from_str(event.packet.get()).map_err(|_| Fault::Protocol)?;
-    let whole: Value = serde_json::from_str(event.packet.get()).map_err(|_| Fault::Protocol)?;
-    // Ghi lại mà dài khác bản nhận là có khoá lặp, và Unity có thể đọc bản kia.
-    if whole.to_string().len() != event.packet.get().len() || !drawable("", &whole["state"]) {
+    let mut whole: Value = serde_json::from_str(event.packet.get()).map_err(|_| Fault::Protocol)?;
+    let p = Packet::deserialize(&whole).map_err(|_| Fault::Protocol)?;
+    if !drawable("", &mut whole["state"]) {
         return Err(Fault::Protocol);
     }
     let (b, count) = (&p.state, p.state.actions.len());
@@ -199,30 +203,41 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
             return Err(Fault::Protocol);
         }
     }
-    Ok(over.then_some(ResultAck {
+    let ack = over.then_some(ResultAck {
         round: event.round,
         rev: p.rev,
         winner: b.winner,
-    }))
+    });
+    let packet = &to_raw_value(&whole).map_err(|_| Fault::Internal)?;
+    let checked = State { packet, ..event };
+    *body = serde_json::to_vec(&checked).map_err(|_| Fault::Internal)?;
+    Ok(ack)
 }
 
-/// Màn hình của khách vẽ được bàn này: ghế, ô và mã lá có thật, chữ là chữ của kho chứ không phải của người gửi.
-fn drawable(key: &str, v: &Value) -> bool {
+/// Màn hình của khách vẽ được bàn này: ghế, ô và mã lá có thật. Lời thì khách tự dựng lại từ `words`,
+/// nên chủ phòng không đặt được chữ của mình lên đó.
+fn drawable(key: &str, v: &mut Value) -> bool {
     match v {
-        Value::Array(all) => all.len() <= LONGEST && all.iter().all(|v| drawable(key, v)),
+        Value::Array(all) => all.len() <= LONGEST && all.iter_mut().all(|v| drawable(key, v)),
         Value::Object(o) => {
-            let text = |k| o.get(k).and_then(Value::as_str).unwrap_or("");
-            let last = match text("zone") {
-                "monster" => 6,
-                "support" => 4,
-                "ground" => 0,
+            let last = match o.get("zone").and_then(Value::as_str) {
+                Some("monster") => 6,
+                Some("support") => 4,
+                Some("ground") => 0,
                 _ => i64::from(i8::MAX),
             };
+            if o.contains_key("text") || o.contains_key("words") {
+                let words = o.get("words").and_then(Value::as_str).unwrap_or("");
+                let text = told(words);
+                if text.is_none() {
+                    o.insert("words".into(), "".into());
+                }
+                o.insert("text".into(), text.unwrap_or_default().into());
+            }
             o.get("slot")
                 .and_then(Value::as_i64)
                 .is_none_or(|n| n <= last)
-                && told(text("words")).as_deref() == Some(text("text"))
-                && o.iter().all(|(k, v)| drawable(k, v))
+                && o.iter_mut().all(|(k, v)| drawable(k, v))
         }
         Value::String(s) => match key {
             "text" | "words" => s.len() <= LONGEST,
@@ -287,7 +302,7 @@ fn confirmation_requires_the_current_final_result_once() {
         rev: 0,
         winner: 1,
     };
-    assert_eq!(verify_guest(&table.event(1, false).unwrap()), Ok(None));
+    assert_eq!(verify_guest(&mut table.event(1, false).unwrap()), Ok(None));
     assert_eq!(table.acknowledge(expected), Ok(None));
     table
         .apply(0, Command::Surrender { round: 1, rev: 0 })
@@ -314,7 +329,7 @@ fn confirmation_requires_the_current_final_result_once() {
         assert_eq!(table.acknowledge(wrong), Ok(None));
     }
     for resumed in [false, true] {
-        let ack = verify_guest(&table.event(1, resumed).unwrap())
+        let ack = verify_guest(&mut table.event(1, resumed).unwrap())
             .unwrap()
             .unwrap();
         assert_eq!(ack, expected);
@@ -396,7 +411,7 @@ impl Duel {
     pub(crate) fn acknowledge(&mut self, ack: ResultAck) -> Result<Option<ResultAck>> {
         if self.acknowledged
             || !self.current.over
-            || verify_guest(&self.event(1, false)?)? != Some(ack)
+            || verify_guest(&mut self.event(1, false)?)? != Some(ack)
         {
             return Ok(None);
         }
@@ -515,7 +530,7 @@ impl Duel {
             state["actions"] = json!([]);
             state["chain"] = json!([]);
             value["hint"] = json!(-1);
-            serde_json::value::to_raw_value(&value).ok()
+            to_raw_value(&value).ok()
         });
         let [Some(home), Some(away)] = packets else {
             return Err(Fault::Internal);

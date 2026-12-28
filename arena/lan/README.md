@@ -1,6 +1,6 @@
 # Phòng LAN cho hai người
 
-Máy chủ giữ ván đấu trong RAM và gọi `meme-duel-room`. Hai máy cần cùng giao thức, phiên bản gói, `RULESET` và bản băm BLAKE2s của toàn bộ catalog tuần tự hóa, kể cả thứ tự lá, bộ mẫu và chiến thuật. Hai bên đối chiếu trước khi phát bài. Máy khách chỉ nhận quan sát của ghế 1, và từ chối gói có ghế, ô, mã lá không tồn tại hoặc lời mà lõi của mình không nói được. Seed, băng đấu và quan sát của ghế 0 ở lại máy chủ. **Chọn người mình tin làm chủ phòng** vì người kiểm soát máy đó có thể đọc bộ nhớ hoặc thay phần mềm.
+Máy chủ giữ ván đấu trong RAM và gọi `meme-duel-room`. Hai máy cần cùng giao thức, phiên bản gói, `RULESET` và bản băm BLAKE2s của toàn bộ catalog tuần tự hóa, kể cả thứ tự lá, bộ mẫu và chiến thuật. Hai bên đối chiếu trước khi phát bài. Máy khách chỉ nhận quan sát của ghế 1, từ chối gói có ghế, ô, mã lá không tồn tại, và tự dựng lại lời từ `words` nên chủ phòng không chèn được chữ của mình. Seed, băng đấu và quan sát của ghế 0 ở lại máy chủ. **Chọn người mình tin làm chủ phòng** vì người kiểm soát máy đó có thể đọc bộ nhớ hoặc thay phần mềm.
 
 Dùng IPv4 cụ thể thuộc 10/8, 172.16/12, 192.168/16 hoặc `127.0.0.1` khi thử trên một máy. Phần kết nối Rust dùng trực tiếp IPv4. Unity có thể tra địa chỉ máy cục bộ theo tên máy khi không tìm thấy giao diện mạng. Trò chơi không dò mạng, không sửa tường lửa và không cần máy trung gian. Giới hạn địa chỉ không chứng minh hai máy ở cùng Wi-Fi vì mạng riêng có thể được định tuyến qua VPN.
 
