@@ -17,7 +17,7 @@ namespace MemeDuel
         public bool occupied,guard,concealed,glowing,pointed,effect;
         // On the stone: a soft light around the place, and a tint inside it.
         public Renderer halo,fill;
-        public int look=-9;
+        public int look=-9,uncovered=-1;
         public float lift,yaw;
     }
     internal static class Swatch

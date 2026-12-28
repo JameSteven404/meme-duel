@@ -221,10 +221,7 @@ namespace MemeDuel
                 if(!(settling&&order==0))alpha=Ease(0,.22f,p);
                 start=goal;
             }
-            if(p>=landed&&force<=0){
-                Reveal(zone,true);
-                alpha=1-Mathf.InverseLerp(landed,1,p);
-            }
+            if(p>=landed&&force<=0)alpha=Uncover(zone,1-Mathf.InverseLerp(landed,1,p));
             if(!zone.concealed&&Shot.kind is "summon" or "extra"){
                 var look=new Style(db.cards[zone.id]);
                 bool called=Shot.kind=="extra"||Shot.way=="special";

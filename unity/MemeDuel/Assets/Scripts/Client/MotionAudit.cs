@@ -19,6 +19,10 @@ namespace MemeDuel
         {
             if(motionTake==null)return;
             motionLog.Append(string.Join(",",motionTake,motionFrame,source,id<0?"back":db.cards[id].original.code)).Append(',');
+            if(source=="flight"&&id>=0){
+                if(alpha<.999f&&flown.TryGetValue(id,out var last)&&last==(motionFrame-1,true))paling[id]=motionFrame;
+                flown[id]=(motionFrame,alpha>=.999f);
+            }
             if(source=="flight"&&id>=0&&leaving!=null&&!leaving.ContainsKey(id))leaving[id]=angle;
             foreach(float v in new[]{at.x,at.y,w,h,angle,alpha})motionLog.Append(v.ToString("0.###",CultureInfo.InvariantCulture)).Append(',');
             motionLog.Length--;motionLog.Append('\n');
@@ -27,11 +31,14 @@ namespace MemeDuel
         // The same card in two frames in a row must be nearly where it was, and nearly as large.
         readonly Dictionary<(string,int),(int frame,Vector2 at,float h)> lastFace=new Dictionary<(string,int),(int,Vector2,float)>();
         int motionBreaks;
+        // A print in flight, the frame in which it starts to fade, and the last frame of the same card on the table.
+        readonly Dictionary<int,(int frame,bool whole)> flown=new Dictionary<int,(int,bool)>();
+        readonly Dictionary<int,int> paling=new Dictionary<int,int>(),lain=new Dictionary<int,int>();
         void Follow(string source,int id,Vector2 at,float h,float alpha)
         {
             bool hand=source=="hand";
-            // The reader beside the table shows a print of its own. A large summon keeps its cuts.
-            if(id<0||alpha<.35f||hand&&at.y<600||!hand&&(source!="flight"||motionTake.Contains("-big-")))return;
+            // The reader and the chain list beside the table show prints of their own. A large summon keeps its cuts.
+            if(id<0||alpha<.35f||hand&&(at.y<600||at.x>1400)||!hand&&(source!="flight"||motionTake.Contains("-big-")))return;
             var key=(motionTake+source,id);
             bool known=lastFace.TryGetValue(key,out var was);
             if(known&&was.frame==motionFrame){lastFace[key]=(int.MaxValue,at,h);return;}
@@ -53,6 +60,14 @@ namespace MemeDuel
             yield return Drawn;
             foreach(var s in stage.slots){
                 if(!s.face.enabled||s.zone==Zone.Deck||s.zone==Zone.Extra||s.zone==Zone.Grave)continue;
+                // The camera draws the table before the prints, so a card uncovered under a fading print is missing for a frame.
+                if(s.id>=0&&!s.concealed){
+                    if(paling.TryGetValue(s.id,out int pale)&&pale==motionFrame&&!(lain.TryGetValue(s.id,out int seen)&&seen==motionFrame-1)){
+                        motionBreaks++;
+                        Debug.LogWarning("Motion blink "+motionTake+" "+motionFrame+" "+db.cards[s.id].original.code);
+                    }
+                    lain[s.id]=motionFrame;
+                }
                 stage.FaceCorners(s,out var tl,out var tr,out var br,out var bl);
                 LogPrint("table "+s.zone+s.side+s.index,s.concealed?-1:s.id,(tl+tr+br+bl)*.25f,
                     ((tr-tl).magnitude+(br-bl).magnitude)*.5f,((bl-tl).magnitude+(br-tr).magnitude)*.5f,
@@ -61,7 +76,7 @@ namespace MemeDuel
             if(picture)Snap(motionTake+"-"+motionFrame.ToString("D3"),true);
             motionFrame++;
         }
-        void BeginTake(string name){motionTake=name;motionFrame=0;}
+        void BeginTake(string name){motionTake=name;motionFrame=0;flown.Clear();paling.Clear();lain.Clear();}
         IEnumerator RollTake(string name,int tail=12)
         {
             // A drop starts at the preview. Continue the same timeline across the click,

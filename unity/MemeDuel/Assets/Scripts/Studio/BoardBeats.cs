@@ -343,7 +343,8 @@ namespace MemeDuel
             float rise=Travel(p/(causes?.12f:.27f)),lie=rests!=null?Travel(Mathf.InverseLerp(.34f,.42f,p)):0,
                 leave=Travel(Mathf.InverseLerp(causes?.68f:.62f,cat?.87f:.94f,p));
             float a=Ease(0,causes?.10f:.16f,p)*(1-(causes?Ease(.34f,.42f,p):Ease(.72f,.94f,p)));
-            if(p>=.93f&&activated!=null)activated.face.enabled=activated.shadow.enabled=true;
+            float rest=1-Mathf.InverseLerp(.94f,1,p);
+            if(p>=.93f&&activated!=null)rest=Uncover(activated,rest);
             string kind=Shot.kind=="trap"?"BẬT BẪY":Shot.kind=="cancel"?"BỊ CHẶN":"KÍCH HOẠT PHÉP";
             var c=Shot.kind=="spell"?Mint:Rose;
             Box(R(0,0,1600,900),C(0x040721,.53f*a));
@@ -354,7 +355,7 @@ namespace MemeDuel
             // The card passes over its name on the way in and out.
             Box(R(528,616,544,56),C(0x101629,.97f*a),4);
             Mid(R(544,616,512,56),kind+"    /    "+db.Name(Shot.id),20,Alpha(c,a),Face.Bold,13);
-            float alpha=(activeFrom.HasValue?1:rise)*(cat?p<.5f||(heldPiles&(1<<Shot.side))!=0?1:0:activeTo.HasValue?1-Mathf.InverseLerp(.94f,1,p):1-leave);
+            float alpha=(activeFrom.HasValue?1:rise)*(cat?p<.5f||(heldPiles&(1<<Shot.side))!=0?1:0:activeTo.HasValue?rest:1-leave);
             if(lie>0){
                 var slot=OnTable(rests,false,false);
                 if(leave<=0)DrawPose(Shot.id,shown,slot,lie,1,1,c,.9f,p);

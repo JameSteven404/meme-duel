@@ -230,6 +230,12 @@ namespace MemeDuel
             s.face.enabled=s.shadow.enabled=on;
             if(s.zone==Zone.Unit&&(on||Shot.kind!="turncard"))for(int n=0;n<s.stack.Length;n++)s.stack[n].enabled=on&&!s.concealed&&n<s.count;
         }
+        // The camera has drawn this frame already. A print fades only from the next frame on, or for one frame neither is there.
+        float Uncover(Station s,float fade)
+        {
+            if(!s.face.enabled){Reveal(s,true);s.uncovered=Time.frameCount;}
+            return s.uncovered==Time.frameCount?1:fade;
+        }
         internal bool EarlyStack=>destination!=null&&Shot.kind!="turncard"&&destination.zone==Zone.Unit&&!destination.face.enabled&&Array.Exists(destination.stack,r=>r.enabled);
         // A successful arrival carries the public cost from Rust. A rewind or a
         // reconnect in the middle of a chain needs no private move history.
