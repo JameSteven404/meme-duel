@@ -33,11 +33,11 @@
    "막힘",
    "被挡下",
    "被擋下",
-   "Bloqueado",
-   "Bloqueado",
-   "Bloqué",
+   "Repelido",
+   "Repelido",
+   "Repoussé",
    "Abgewehrt",
-   "Bloccato"
+   "Respinto"
   ],
   "chainUX.targetLost": [
    "Không xử lý được",
