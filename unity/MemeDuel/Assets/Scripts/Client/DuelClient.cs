@@ -402,6 +402,7 @@ namespace MemeDuel
                 else if(dealing)SkipDeal();
                 else if(stage.Busy){stage.CancelScene();replayFrozen=false;}
                 else if(isReview)ExitReview();
+                else if(showResult&&!NetworkMatch)LeaveResult();
                 else if(PhaseMenu){phaseMenu=null;GUIReset();}
                 else if(hasChoice)GUIReset();
                 else Pop(Overlay.Pause);
