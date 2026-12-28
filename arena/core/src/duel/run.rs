@@ -14,7 +14,7 @@ const BACKS: u8 = 3;
 pub const TAPE: u32 = 3;
 /// Luật hay thứ tự lựa chọn đổi mà dạng băng vẫn vậy thì tăng số này: dấu dữ liệu đổi theo,
 /// nên băng cũ bị từ chối và hai máy LAN khác luật không ghép được, thay vì chạy ra ván khác.
-const RULING: u64 = 1;
+const RULING: u64 = 2;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Refused {
@@ -181,9 +181,19 @@ impl Duel {
     }
     /// Bỏ được khi trong bước này chưa có gì không thể rút lại: chưa tung xu, chưa lộ lá kín, ghế kia chưa trả lời.
     fn may_back(&self, seat: Seat) -> bool {
+        use super::data::Zone;
+        // Lá của ghế kia vốn kín, nay đã nằm ở chỗ ai cũng thấy.
+        let bared = |n: &Note| {
+            let kept =
+                |w: Seen| on_field(w.zone) && !w.up || matches!(w.zone, Zone::Hand | Zone::Extra);
+            n.was.is_some_and(|w| w.ctrl != seat && kept(w))
+                && n.card.is_some_and(|o| self.live.public(o.uid))
+        };
         let shown = |n: &Note| {
             matches!(n.fact, Fact::Shown)
-                || matches!(n.fact, Fact::Moved { from, .. } if from == super::data::Zone::Deck)
+                || matches!(n.fact, Fact::Flipped) && n.was.is_some_and(|w| w.ctrl != seat)
+                || matches!(n.fact, Fact::Moved { from, .. } if from == Zone::Deck)
+                || matches!(n.fact, Fact::Moved { .. }) && bared(n)
         };
         !self.answers.is_empty()
             && self.backs < BACKS

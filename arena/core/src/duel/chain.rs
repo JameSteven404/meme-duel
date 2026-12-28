@@ -37,7 +37,11 @@ fn acts(e: &Effect, run: &[Item]) -> Vec<Does> {
                     out.extend(first.iter().filter(|d| rest.iter().all(|r| r.contains(d))));
                 }
             }
-            Op::ToHand(Sel::Pick(p)) if p.of.at.contains(&Zone::Deck) => out.push(Does::Search),
+            Op::ToHand(Sel::Pick(Pick { of, .. }) | Sel::All(of))
+                if of.at.contains(&Zone::Deck) =>
+            {
+                out.push(Does::Search)
+            }
             Op::Summon { what, .. } => {
                 out.push(Does::Summon);
                 let from = match what {
@@ -244,13 +248,13 @@ impl State {
         } else if w.host {
             c.host.is_some() && c.host == ev.card
         } else {
-            // Lá úp không nghe sự kiện (TRG-9). Bẫy úp và hiệu ứng nhanh thì `can` xét chỗ đứng.
+            // Lá úp không nghe sự kiện, dù có ghi rõ vùng (TRG-9). Bẫy úp và hiệu ứng nhanh thì `can` xét chỗ đứng.
             let place = !matches!(e.kind, Kind::Trigger | Kind::Flip)
                 || self.flips(u, e)
                 || if e.from.is_empty() {
                     self.working(u)
                 } else {
-                    e.from.contains(&c.zone)
+                    e.from.contains(&c.zone) && (!on_field(c.zone) || self.working(u))
                 };
             place
                 && w.of.as_ref().is_none_or(|f| {
@@ -623,17 +627,23 @@ impl State {
         let place = if whole {
             let spell = row.ty.class() == Class::Spell;
             let room = row.ty == Type::Field || !self.gaps(seat, Zone::Support).is_empty();
+            // Dòng "được kích hoạt từ tay" chỉ mở thêm chỗ kích hoạt: nơi nào dòng thường đã dùng được thì không mời lần thứ hai.
+            let plain = |x: &Effect| x.kind == Kind::Activate && x.from.is_empty();
+            let extra = e.from == [Zone::Hand] && row.fx.iter().any(plain);
             match c.zone {
+                Zone::Hand if extra => room && !(spell && own),
                 Zone::Hand => room && (spell && own || e.from.contains(&Zone::Hand)),
                 // Phép nhanh và bẫy phải đợi sang lượt sau (ST-4, ST-5). Phép khác thì không (ST-3).
-                Zone::Support | Zone::Ground => !c.up && (speed == 1 || c.placed < self.turn),
+                Zone::Support | Zone::Ground => {
+                    !c.up && !extra && (speed == 1 || c.placed < self.turn)
+                }
                 _ => false,
             }
         } else if e.from.is_empty() {
             // Trigger của chính lá vừa rời sân thì kích ở nơi nó tới.
             on_field(c.zone) && c.up || trigger.is_some() && !on_field(c.zone)
         } else {
-            e.from.contains(&c.zone)
+            e.from.contains(&c.zone) && (c.up || !on_field(c.zone))
         };
         if !place
             || !self.limit_ok(u, k)
@@ -1114,6 +1124,8 @@ impl State {
         }
         if !over {
             self.settle();
+            // Quái đến ở mắt xích này rồi đi ở mắt xích sau vẫn là đã đổi (BAT-7).
+            self.stir();
         }
         self.tell(
             Some(l.src),

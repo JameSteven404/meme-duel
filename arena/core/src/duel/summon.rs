@@ -22,6 +22,8 @@ struct Mix {
     parts: Vec<([usize; 2], Vec<bool>)>,
     worth: Vec<i32>,
     sum: Sum,
+    /// Lá đã rời sân để trả phí, ô của nó cũng trống (SUM-12).
+    gone: Vec<Uid>,
 }
 impl Mix {
     fn assign(&self, part: usize, took: usize, left: &[usize]) -> bool {
@@ -62,7 +64,8 @@ impl Mix {
         }
     }
     fn full(&self, s: &State, got: &[usize]) -> bool {
-        let cards = || got.iter().map(|i| self.pool[*i]).collect::<Vec<_>>();
+        let used = got.iter().map(|i| self.pool[*i]);
+        let cards = || used.chain(self.gone.iter().copied()).collect::<Vec<_>>();
         !got.is_empty()
             && self.adds_up(got)
             && self.assign(0, 0, got)
@@ -203,9 +206,12 @@ impl State {
             })
         };
         let kept = |k: u8| self.summon.as_ref().is_some_and(|t| t.slot == k);
-        let mine = [5, 6]
-            .into_iter()
-            .any(|k| holder(k).is_some_and(|x| self.c(x).ctrl == seat));
+        // Quái đang chờ lên ô phụ cũng đã giữ ô phụ của người gọi (ZONE-6).
+        let coming = |t: &Try| t.seat == seat && t.slot > 4;
+        let mine = self.summon.as_ref().is_some_and(coming)
+            || [5, 6]
+                .into_iter()
+                .any(|k| holder(k).is_some_and(|x| self.c(x).ctrl == seat));
         free.extend([5, 6].into_iter().filter(|k| {
             holder(*k).is_none()
                 && !kept(*k)
@@ -413,8 +419,10 @@ impl State {
     }
     fn used(&mut self, paid: &[Obj], boss: Uid, why: Why) {
         let boss = Some(self.obj(boss));
+        // Gọi thường, úp quái và lượt gọi bị vô hiệu vẫn là người đang lượt hiến tế.
+        let by = self.actor.or(Some(self.active));
         for o in paid {
-            self.tell(Some(*o), None, boss, self.actor, Fact::Used(why));
+            self.tell(Some(*o), None, boss, by, Fact::Used(why));
         }
     }
 
@@ -537,6 +545,7 @@ impl State {
             worth: pool.iter().map(worth).collect(),
             pool,
             sum,
+            gone: vec![],
         }
     }
     fn level_of(&self, u: Uid) -> i32 {
@@ -656,10 +665,12 @@ impl State {
     }
     /// Cùng rời đi một lúc.
     fn send(&mut self, all: &[Uid], why: Why) -> Vec<Obj> {
-        all.iter()
-            .map(|u| {
-                self.mv(*u, Zone::Grave, 0, why);
-                self.obj(*u)
+        let by = self.actor;
+        self.shot(all.iter().copied())
+            .into_iter()
+            .map(|was| {
+                self.mv_as(was, Zone::Grave, 0, why, by);
+                self.obj(was.obj.uid)
             })
             .collect()
     }
@@ -673,7 +684,10 @@ impl State {
                 && self.row(*u).ty.class() == Class::Monster
                 && (self.c(*u).ctrl == seat || self.c(*u).up || self.c(*u).zone != Zone::Monster)
         });
-        self.recipe(seat, boss, pool, Sum::Free)
+        Mix {
+            gone: gone.to_vec(),
+            ..self.recipe(seat, boss, pool, Sum::Free)
+        }
     }
     pub(super) fn fusions(&self, of: &Filter, with: &Filter, seat: Seat, gone: &[Uid]) -> Vec<Uid> {
         let mut v = self.p[seat as usize].extra.clone();
@@ -715,6 +729,7 @@ impl State {
             } else {
                 Sum::AtLeast(want)
             },
+            gone: gone.to_vec(),
         }
     }
     pub(super) fn rites(

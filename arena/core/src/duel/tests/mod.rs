@@ -10,6 +10,7 @@ mod fuzz;
 mod hidden;
 mod lessons;
 mod limits;
+mod nits;
 mod numbers;
 mod oddities;
 mod play;
