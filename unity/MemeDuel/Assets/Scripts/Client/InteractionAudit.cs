@@ -258,10 +258,11 @@ namespace MemeDuel
             yield return Press("Góc toàn sân");
             Verify(WithoutPanels&&canPlay&&PointerReady,"wide view over a live question");
             CommandKey(KeyCode.Alpha1);
+            Verify(WithoutPanels&&Board.rev==rev,"the hand key is quiet while the question is hidden");
             Probe=CardPoint(0);ProbeClick=true;yield return Drawn;Probe=noPointer;
-            Verify(WithoutPanels&&Board==board&&Board.rev==rev&&Board.sides[0].hand.Length==8&&
-                Board.sides[0].grave.Length==grave&&!hasChoice,"hidden question ignores the hand key and click");
-            yield return Press("Trở về sân");
+            Verify(!WithoutPanels&&Board==board&&Board.rev==rev&&Board.sides[0].hand.Length==8&&
+                Board.sides[0].grave.Length==grave&&!hasChoice,"the first press only brings the hidden question back");
+            for(int k=0;k<300&&(!DrawerOpen||trayBoard!=Board||!TraySettled);k++)yield return Drawn;
             CommandKey(KeyCode.Alpha1);
             Verify(Board.rev==rev+1&&Board.sides[0].hand.Length==7&&Board.sides[0].grave.Length==grave+1&&
                 Board.sides[0].grave[grave]==first,"same shortcut discards exactly once when visible");
