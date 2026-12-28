@@ -15366,6 +15366,19 @@
    "Dieses Fenster ist nur zum Ansehen. Schließe das andere und starte das Spiel neu, um zu spielen und zu speichern.",
    "Questa finestra è di sola lettura. Chiudi l’altra e riapri il gioco per giocare e salvare."
   ],
+  "save.newer": [
+   "Hồ sơ này đã mở bằng bản Meme Duel mới hơn. Bản này chỉ để xem, hãy mở bản mới để chơi và lưu.",
+   "A newer Meme Duel has used this profile. This version is view-only. Open the newer one to play and save.",
+   "このプロフィールは新しいバージョンの Meme Duel で使われています。このバージョンは見るだけです。新しい方を開くと、プレイと保存ができます。",
+   "이 프로필은 더 새로운 버전의 Meme Duel에서 사용되었어요. 이 버전은 보기 전용이에요. 새 버전을 열면 플레이하고 저장할 수 있어요.",
+   "此玩家档案已由更新版本的 Meme Duel 打开过。此版本仅供查看。请打开新版本，即可游玩和保存。",
+   "此玩家檔案已由較新版本的 Meme Duel 開啟過。此版本僅供檢視。請開啟新版本，即可遊玩和儲存。",
+   "Este perfil ya se usó con una versión más nueva de Meme Duel. Esta versión es solo para ver. Abre la más nueva para jugar y guardar.",
+   "Este perfil já foi usado em uma versão mais nova do Meme Duel. Esta versão é só para ver. Abra a mais nova para jogar e salvar.",
+   "Ce profil a déjà servi avec une version plus récente de Meme Duel. Cette version est en lecture seule. Ouvrez la plus récente pour jouer et sauvegarder.",
+   "Dieses Profil wurde schon mit einer neueren Version von Meme Duel benutzt. Diese Version ist nur zum Ansehen. Öffne die neuere, um zu spielen und zu speichern.",
+   "Questo profilo è già stato usato con una versione più recente di Meme Duel. Questa versione è di sola lettura. Apri quella più recente per giocare e salvare."
+  ],
   "player.1177": [
    "Chỉ xem, không lưu",
    "View only, not saved",

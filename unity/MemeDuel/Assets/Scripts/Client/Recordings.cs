@@ -112,7 +112,9 @@ namespace MemeDuel
             slot=null;
             string empty=null,stale=null,replace=null;
             var whole=new List<(string file,MatchFile saved)>();
-            long oldest=long.MaxValue;
+            // The clock of the machine can be wrong, so the order they came in goes before the time.
+            (long order,long closed) oldest=(long.MaxValue,long.MaxValue);
+            long newest=0;
             var times=new HashSet<long>();
             for(int i=0;i<RecordLimit;i++){
                 var file=RecordingKey(i);
@@ -127,7 +129,9 @@ namespace MemeDuel
                     if(old.closedUtc==game.closedUtc&&old.outcome==state.winner&&
                        JsonUtility.ToJson(old.tape)==JsonUtility.ToJson(game.tape))return true;
                     whole.Add((file,old));
-                    if(old.closedUtc<oldest){oldest=old.closedUtc;replace=file;}
+                    newest=Math.Max(newest,old.order);
+                    var age=(old.order,old.closedUtc);
+                    if(age.CompareTo(oldest)<0){oldest=age;replace=file;}
                 }catch(Exception){
                     // Leave a damaged file intact. Other slots and "last" are independent.
                     continue;
@@ -142,6 +146,7 @@ namespace MemeDuel
                 game.closedUtc=DateTime.UtcNow.Ticks;
                 while(times.Contains(game.closedUtc))game.closedUtc++;
             }
+            game.order=newest+1;
             game.outcome=state.winner;
             game.turns=state.turn;
             game.result=state.reason;
@@ -160,7 +165,7 @@ namespace MemeDuel
                     recorded.Add(item);
                 }catch(Exception){invalidRecords++;}
             }
-            recorded.Sort((a,b)=>b.closedUtc.CompareTo(a.closedUtc));
+            recorded.Sort((a,b)=>(b.order,b.closedUtc).CompareTo((a.order,a.closedUtc)));
             inShelf=true;
         }
         // Use the same local timestamp on the shelf and on the table.

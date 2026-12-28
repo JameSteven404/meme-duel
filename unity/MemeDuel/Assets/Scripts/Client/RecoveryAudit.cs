@@ -151,7 +151,8 @@ namespace MemeDuel
                 {
                     var file=JsonUtility.FromJson<MatchFile>(JsonUtility.ToJson(match));
                     file.tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(tape));
-                    file.tape.version=version;file.closedUtc=time;file.outcome=0;
+                    // The match copied here may have been given a place on another shelf already.
+                    file.tape.version=version;file.closedUtc=time;file.order=file.outcome=0;
                     return file;
                 }
                 for(int i=0;i<RecordLimit;i++)Journal.Store(RecordingKey(i),Made(i<2?Tape.Current:Tape.Current-1,1000+i));
@@ -160,6 +161,16 @@ namespace MemeDuel
                     "a match of the old rules gives way before a playable one");
                 for(int i=3;i<RecordLimit;i++)Journal.Store(RecordingKey(i),Made(Tape.Current,1000+i));
                 Verify(RecordingSlot(Made(Tape.Current,5000),Board,out slot)&&slot==RecordingKey(0),"then the oldest match");
+                // The clock ran a year ahead for the first matches, then it was set right.
+                long ahead=DateTime.UtcNow.AddYears(1).Ticks;
+                for(int i=0;i<RecordLimit;i++)Journal.Store(RecordingKey(i),Made(Tape.Current,ahead+i));
+                for(int i=0;i<RecordLimit;i++){
+                    var game=Made(Tape.Current,0);
+                    Verify(RecordingSlot(game,Board,out slot)&&slot==RecordingKey(i),"a wrong clock never drops the newest match");
+                    Journal.Store(slot,game);
+                }
+                RefreshRecordings();inShelf=false;
+                Verify(recorded.Count==RecordLimit&&recorded[0].order==RecordLimit&&recorded[^1].order==1,"the last match played comes first");
             }finally{Journal.Root=root;}
         }
 
@@ -247,9 +258,25 @@ namespace MemeDuel
                 "a replay that no longer opens goes first, not the oldest");
 
             var id=db.cards[0].original.id;
-            Pair("collection",new Shelf{pins=new[]{"no-such-card"},slots=new Deck[0]},
-                new Shelf{pins=new[]{id},slots=new[]{db.decks[0].Copy()}});
+            var twin=db.decks[0].Copy();
+            Pair("collection",new Shelf{pins=new string[0],slots=new[]{twin,twin}},
+                new Shelf{pins=new[]{id},slots=new[]{twin}});
             Verify(new CollectionRoom(db,prints).ReadAgain()==1,"the deck shelf reads its backup");
+            // A card this version does not have closes neither the shelf nor its decks.
+            Pair("collection",new Shelf{pins=new[]{id,"no-such-card"},slots=new[]{twin,db.decks[1].Copy()}},new Shelf{slots=new Deck[0]});
+            var shelf=new CollectionRoom(db,prints);
+            Verify(shelf.ReadAgain()==2&&shelf.KeepPrevious(db.decks[2],twin,out bool added)&&added&&shelf.ReadAgain()==3,
+                "an unknown pin leaves the shelf open");
+            Verify(Array.IndexOf(Journal.Read<Shelf>("collection").pins,"no-such-card")>=0,"and stays in the file");
+
+            var built=db.decks[3].Copy();built.main[0]=Array.Find(db.cards,c=>c.original.held).original.id;
+            var older=ReadProfile();older.custom=built;
+            Journal.Store("player",older);
+            outdated.Clear();
+            Verify(ReadProfile().custom==null&&outdated.Count==1,"a deck with a withdrawn card leaves the lobby");
+            ShelveOutdated();
+            Verify(shelf.ReadAgain()==4&&shelf.ArchivedCopies(built)==1,"and waits on the shelf");
+            Verify(SaveProfile()&&ReadProfile().custom==null&&outdated.Count==0,"the profile saves without it");
 
             profile.deckLooks="{\"records\":[{\"deck\":\"\",\"parts\":[]}]}";CheckLooks();
             Verify(string.IsNullOrEmpty(profile.deckLooks)&&Journal.NeedsRecovery("player"),"a damaged map of outfits is set aside");
@@ -271,6 +298,12 @@ namespace MemeDuel
                 }
                 Verify(refused&&!prints.Customized(third)&&Directory.GetFiles(photos).Length==before,"a frame that was not saved leaves no picture");
             }finally{File.SetAttributes(frames,FileAttributes.Normal);}
+
+            var dead=Kept(now);dead.tape.data="other rules";
+            Pair("table",dead,dead);
+            Verify(!Ongoing("table")&&Unfinished("table"),"a match that cannot go on is told");
+            File.WriteAllText(Journal.PathOf("last"),JsonUtility.ToJson(dead));
+            Verify(!Unfinished("table"),"a finished one is not");
         }
         [Serializable] sealed class Shelf{public string[] pins;public Deck[] slots;}
         IEnumerator RecoveryTest()

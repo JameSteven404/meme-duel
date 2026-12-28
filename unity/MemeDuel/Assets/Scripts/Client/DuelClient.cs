@@ -52,6 +52,8 @@ namespace MemeDuel
         public string home,away,result,practice;
         public bool openingCompleted;
         public long closedUtc;
+        // Counts up with every match put on the shelf. Zero in a file saved before that.
+        public long order;
         public int outcome,turns;
         public Tape tape;
         // Seconds left for each player. Missing in a file saved before duels had a clock.
@@ -144,7 +146,9 @@ namespace MemeDuel
                 if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)
                     Debug.LogWarning("Không có GPU. Không thể ghi bản dựng 3D.");
                 Change(Place.Home);
-                if(Journal.ViewOnly)Tell("Một cửa sổ Meme Duel khác đang dùng hồ sơ này. Cửa sổ này chỉ để xem.",9);
+                TellUnopened();
+                ShelveOutdated();
+                if(Journal.ViewOnly)Tell(Journal.Newer?Journal.ViewOnlyText:"Một cửa sổ Meme Duel khác đang dùng hồ sơ này. Cửa sổ này chỉ để xem.",9);
                 else if(preview)OpenTablePreview();
                 hasLoaded=true;
                 if(!isAudit)Application.wantsToQuit+=ReadyToQuit;

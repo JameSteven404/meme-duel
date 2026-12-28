@@ -9,6 +9,8 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
+        // Decks this version no longer accepts, until they are on the shelf.
+        readonly List<Deck> outdated=new List<Deck>();
         Profile ReadProfile()
         {
             Profile player;
@@ -33,11 +35,22 @@ namespace MemeDuel
                         throw new InvalidDataException("Không đọc được tùy chọn cũ. Đang dùng mặc định.");
                     return deck;
                 }
-                catch(Exception e){Journal.Protect("player");Tell(e.Message);return null;}
+                catch(Exception e){Journal.Protect("player");Tell(e.Message);outdated.Add(deck);return null;}
             }
             player.custom=Validated(player.custom);
             player.parked=Validated(player.parked);
             return player;
+        }
+        // The next save drops such a deck from the profile. On the shelf the player can change the card.
+        void ShelveOutdated()
+        {
+            if(outdated.Count==0||Journal.ViewOnly)return;
+            var shelf=new CollectionRoom(db,prints);
+            var none=new Deck{main=Array.Empty<string>(),extra=Array.Empty<string>()};
+            bool kept=true;
+            foreach(var deck in outdated)kept&=shelf.KeepPrevious(deck,none,out _);
+            outdated.Clear();
+            if(kept)Tell("Bộ cũ chứa lá không hợp lệ. Dữ liệu trong tủ vẫn được giữ.",9);
         }
         // A damaged map of outfits must not shut the dressing room. The old file is kept.
         void CheckLooks()
@@ -112,7 +125,27 @@ namespace MemeDuel
             // A crash after committing the chapter but before committing the profile
             // is recoverable from the legal winning tape. Never replay a reward twice.
             try{ReadMatch("chapter",out _);}
-            catch(Exception){Tell("Chưa đọc được ván cốt truyện cũ. Tệp này sẽ được giữ riêng.");}
+            catch(Exception e){Debug.LogWarning("Meme Duel • chapter: "+e.Message);}
+        }
+        // A match of other rules cannot go on, and its button leaves the menu. Say so once the menu shows.
+        void TellUnopened()
+        {
+            if(Unfinished("table"))Tell(OldSave,9);
+            else if(Unfinished("chapter"))Tell("Chưa đọc được ván cốt truyện cũ. Tệp này sẽ được giữ riêng.",9);
+        }
+        // Whether a match that no longer opens was still going on. A finished one is also among the recordings.
+        bool Unfinished(string file)
+        {
+            if(!Journal.NeedsRecovery(file))return false;
+            try{ReadMatch(file,out _);return false;}catch(Exception){}
+            MatchFile Raw(string key){try{return Journal.Read<MatchFile>(key);}catch(Exception){return null;}}
+            var game=Raw(file);
+            if(game==null)return true;
+            if(game.episode>=0&&(profile.completed>>game.episode&1)!=0)return false;
+            string moves=JsonUtility.ToJson(game.tape);
+            for(int i=-1;i<RecordLimit;i++)
+                if(JsonUtility.ToJson(Raw(i<0?"last":RecordingKey(i))?.tape)==moves)return false;
+            return true;
         }
 
         bool RestoreChapter(MatchFile completed)
@@ -471,10 +504,11 @@ namespace MemeDuel
         void ExitGame(){allowQuit=true;Application.Quit();}
         void OnApplicationQuit()
         {
-            StopRoom();
+            // Once its room is gone, a network match passes for a free one and could be saved as that.
             FinishMoveSave();
             if(needsSave||ClockUnsaved)SaveGame();
             if(profileDirty)SaveProfile();
+            StopRoom();
             OnlineTunnel.WaitClosed();
         }
     }

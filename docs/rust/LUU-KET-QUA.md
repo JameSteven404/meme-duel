@@ -17,6 +17,11 @@ sơ đợi khoảng 1,5 giây, rồi chuyển sang chế độ chỉ xem nếu t
 - Đóng cửa sổ đầu rồi mở lại game thì mới lưu được. Hồ sơ khác nhau vẫn chạy
   song song.
 
+Tệp `window.lock` cũng giữ số định dạng mới nhất đã ghi vào hồ sơ. Bản game có
+số `Journal.Format` thấp hơn chỉ được xem, vì nó sẽ bỏ mất phần nó không biết
+khi lưu. Bản nào bắt đầu lưu thứ mà bản phát hành trước sẽ làm mất thì tăng số
+này lên một. Các bản tới 0.4.0-beta.2 chưa có rào chắn này.
+
 `./scripts/arena/check-player.ps1 -Scenario windows -Label <nhãn>` mở hai tiến
 trình thật trên cùng hồ sơ và so mã băm từng tệp trước và sau. Các khóa và bản
 chờ mô tả bên dưới vẫn bảo vệ hồ sơ khi bị ngắt giữa chừng.
