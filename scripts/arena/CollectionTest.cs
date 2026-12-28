@@ -13,6 +13,7 @@ using UnityEngine;
 namespace UnityEngine
 {
     internal static class Application { internal static string root; public static string persistentDataPath=>root??throw new InvalidOperationException("Private path only"); }
+    internal static class Debug { public static void LogWarning(object text)=>Console.Error.WriteLine(text); }
     internal static class JsonUtility
     {
         static readonly JsonSerializerOptions Options=new JsonSerializerOptions{IncludeFields=true,IgnoreReadOnlyProperties=true};
@@ -266,6 +267,22 @@ internal static class CollectionTest
             "fresh confirmations still earn and redeem the guarantee");
     }
 
+    static void BusyFile(AlbumRules rules)
+    {
+        Reset("busy-file");
+        var bank=new AlbumBank(rules,new First());
+        bank.Win("one");bank.Win("two");
+        var newest=bank.Read().Version;
+        FileStream Hold()=>new FileStream(SourcePath,FileMode.Open,FileAccess.Read,FileShare.None);
+        using(var hold=Hold()){
+            // The deck shelf and the frames read like this, once and outside a lock.
+            var read=Task.Run(()=>Journal.Read<AlbumLedger>(AlbumBank.FileKey).Version);
+            System.Threading.Thread.Sleep(60);hold.Dispose();
+            Check(read.Result==newest&&!Journal.NeedsRecovery(AlbumBank.FileKey),"a file that was busy for a moment is current, not damaged");
+        }
+        CheckSame(()=>{using(Hold())Throws<IOException>(()=>bank.Win("three"),"a win written over a busy ledger");},"a busy ledger keeps every byte");
+        Check(bank.Read().Version==newest&&bank.Win("three")&&bank.Read().rewards.Count==3,"the same win is paid later, on top of the others");
+    }
     static void Ledger(AlbumRules rules)
     {
         Reset("two-windows");
@@ -487,6 +504,7 @@ internal static class CollectionTest
         Policy(rules,json,mapped);
         RecoveredOrders(rules);
         Ledger(rules);
+        BusyFile(rules);
         Themes(rules,root);
         Reset("race");
         var bank=new AlbumBank(rules,new First());

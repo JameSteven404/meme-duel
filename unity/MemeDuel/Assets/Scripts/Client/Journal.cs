@@ -84,10 +84,19 @@ namespace MemeDuel
             }
         }
 
+        // A virus scan or a backup can hold a file for a moment.
+        static bool Busy(Exception e)=>e is IOException&&(e.HResult&0xffff) is 32 or 33;
+        static string Text(string path)
+        {
+            for(int tries=0;;tries++){
+                try{return File.ReadAllText(path,Utf8);}
+                catch(IOException e) when(Busy(e)&&tries<10){Thread.Sleep(20);}
+            }
+        }
         static T Parse<T>(string path,Func<T,bool> accept) where T:class
         {
             if(new FileInfo(path).Length>Limit)throw new InvalidDataException("Bản lưu vượt 4 MB.");
-            string data=File.ReadAllText(path,Utf8).Trim();
+            string data=Text(path).Trim();
             if(data.Length<3||data[0]!='{'||data[data.Length-1]!='}')
                 throw new InvalidDataException("Bản lưu bị thiếu dữ liệu.");
             var result=JsonUtility.FromJson<T>(data);
@@ -108,6 +117,8 @@ namespace MemeDuel
                 return primary;
             }
             catch(Exception error){
+                // A writer waits for a file that is only busy. The copy before it would replace it.
+                if(refresh&&Busy(error))throw;
                 fallback.Add(path);
                 if(!File.Exists(path+".bak"))throw;
                 try{
