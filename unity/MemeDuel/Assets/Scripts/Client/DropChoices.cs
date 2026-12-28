@@ -62,8 +62,9 @@ namespace MemeDuel
             d.action=d.options[d.cursor];
         }
         static readonly KeyCode[] dropKeys={
-            KeyCode.Escape,KeyCode.Return,KeyCode.KeypadEnter,KeyCode.LeftArrow,
-            KeyCode.UpArrow,KeyCode.RightArrow,KeyCode.DownArrow,KeyCode.Tab
+            // Moving and confirming at the same time only moves.
+            KeyCode.Escape,KeyCode.LeftArrow,KeyCode.UpArrow,KeyCode.RightArrow,
+            KeyCode.DownArrow,KeyCode.Tab,KeyCode.Return,KeyCode.KeypadEnter
         };
         bool ChoiceKeys()
         {

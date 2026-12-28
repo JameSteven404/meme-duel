@@ -60,7 +60,7 @@ namespace MemeDuel
 
         void OpenPlayerSettings()
         {
-            volumeFocus=previewIndex=0;
+            volumeFocus=previewIndex=0;settingsFocus=-1;
             settingsTab=page==Place.Arena||page==Place.ClipRoom?2:0;
             resetPending=false;
         }
@@ -77,6 +77,7 @@ namespace MemeDuel
         {
             TickSettingsInput();
             if(overlay!=Overlay.Options)resetPending=false;
+            if(displayPreview&&!isAudit&&(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter)))KeepDisplay();
             if(displayPreview&&(overlay!=Overlay.Options||Time.unscaledTime>=previewDeadline))RevertDisplay();
         }
 
@@ -102,18 +103,25 @@ namespace MemeDuel
 
         // Leave space for the title bar and borders, even if the taskbar
         // is on a side. Re-evaluate after moving between different monitors.
+        static Vector2Int WindowRoom(int workWidth,int workHeight)=>new Vector2Int(workWidth-36,workHeight-64);
         static int WindowLimit(int workWidth,int workHeight)
         {
-            int limit=Math.Min(workWidth-36,(workHeight-64)*16/9);
+            var room=WindowRoom(workWidth,workHeight);
+            int limit=Math.Min(room.x,room.y*16/9);
             return Math.Max(320,limit/16*16);
+        }
+        Vector2Int WorkArea()
+        {
+            if(!LiveDisplay)return new Vector2Int(1920,1032);
+            var work=Screen.mainWindowDisplayInfo.workArea;
+            if(work.width>0&&work.height>0)return new Vector2Int(work.width,work.height);
+            var screen=Screen.currentResolution;
+            return screen.width>0&&screen.height>0?new Vector2Int(screen.width,screen.height-48):new Vector2Int(1316,784);
         }
         int AvailableWidth()
         {
-            if(!LiveDisplay)return WindowLimit(1920,1032);
-            var work=Screen.mainWindowDisplayInfo.workArea;
-            if(work.width>0&&work.height>0)return WindowLimit(work.width,work.height);
-            var screen=Screen.currentResolution;
-            return screen.width>0&&screen.height>0?WindowLimit(screen.width,screen.height-48):1280;
+            var work=WorkArea();
+            return WindowLimit(work.x,work.y);
         }
         Vector2Int DisplayPixels(bool full,int preferred)
         {
@@ -138,8 +146,9 @@ namespace MemeDuel
         {
             // An F11 round trip should also preserve a manually resized window.
             // A monitor swap can make that exact size unusable.
-            int limit=AvailableWidth();
-            if(prior.x>=640&&prior.y>=360&&prior.x<=limit&&prior.y<=limit*9/16)return prior;
+            var work=WorkArea();
+            var room=WindowRoom(work.x,work.y);
+            if(prior.x>=640&&prior.y>=360&&prior.x<=room.x&&prior.y<=room.y)return prior;
             return DisplayPixels(false,profile.windowWidth);
         }
         void TogglePlayerFullscreen()
@@ -227,15 +236,31 @@ namespace MemeDuel
             EndVolumeDrag();
             StopAudioPreview();
             resetPending=false;
-            settingsTab=index;
+            settingsTab=index;settingsFocus=-1;settingsStep=0;
+        }
+        // The keyboard moves over the rows of the two tabs without faders, and left or right takes the next choice.
+        int settingsFocus=-1,settingsStep,settingsRow;
+        readonly int[] rowPicked=new int[7];
+        bool StepsHere(int by)
+        {
+            if(settingsStep!=by||settingsTab==0||settingsRow!=settingsFocus||Event.current.type!=EventType.Repaint)return false;
+            settingsStep=0;G.Touch?.Invoke();
+            return true;
         }
         Rect SettingsRow(int row,string label,float labelWidth=284)
         {
             float step=384f/SettingsRows,y=Mathf.Round(240+step*row+(step-48)/2);
+            settingsRow=row;
+            if(settingsTab!=0&&row==settingsFocus){
+                // The same mark as on a volume row.
+                var tone=settingsTab==1?Sky:Sun;
+                Box(R(329,y-1,942,50),Alpha(tone,.07f),5);
+                Box(R(329,y+5,4,38),tone,2);
+            }
             Text(R(344,y,labelWidth,48),label,19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14);
             return SettingsRows==7?R(648,y+1,608,46):R(648,y,608,48);
         }
-        static bool SettingsChoice(Rect area,int index,int count,string label,bool selected,bool enabled=true,int sampleSize=0,int size=17)
+        bool SettingsChoice(Rect area,int index,int count,string label,bool selected,bool enabled=true,int sampleSize=0,int size=17)
         {
             // Give the 24 px sample room for longer localized labels without
             // shrinking the preview below the size used by the effect reader.
@@ -261,7 +286,9 @@ namespace MemeDuel
                 }
                 Mid(R(r.x+26,r.y,r.width-38,r.height),label,size,ink,Face.Bold,13);
             }
-            return enabled&&Hit(r,label);
+            if(selected)rowPicked[settingsRow]=index;
+            int by=index-rowPicked[settingsRow];
+            return enabled&&(Hit(r,label)||by is 1 or -1&&StepsHere(by));
         }
         string DisplayOptions()
         {
@@ -281,8 +308,8 @@ namespace MemeDuel
                 int index=Array.IndexOf(windowSizes,width);
                 int last=windowSizes.Length-1,limit=AvailableWidth();
                 while(last>0&&windowSizes[last]>limit)last--;
-                if(Arrow(R(area.x,area.y,48,48),-1,index>0))PreviewDisplay(false,windowSizes[Math.Min(last,index-1)]);
-                if(Arrow(R(area.xMax-48,area.y,48,48),1,index<last))PreviewDisplay(false,windowSizes[index+1]);
+                if(Arrow(R(area.x,area.y,48,48),-1,index>0)||index>0&&StepsHere(-1))PreviewDisplay(false,windowSizes[Math.Min(last,index-1)]);
+                if(Arrow(R(area.xMax-48,area.y,48,48),1,index<last)||index<last&&StepsHere(1))PreviewDisplay(false,windowSizes[index+1]);
                 Mid(R(area.x+60,area.y,area.width-120,area.height),width==0?DuelLanguage.Exact("Tự động")+"   •   "+dimensions:dimensions,18,Ivory,Face.Bold,14);
             }
             bool changed=false;

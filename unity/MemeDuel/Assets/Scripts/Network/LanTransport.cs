@@ -63,6 +63,8 @@ namespace MemeDuel
             // Milliseconds left for each seat, whose time runs, and how long the film before that may take.
             public int[] clock;
             public int ticking=-1,grace;
+            // How long this waited for a frame of the game, in milliseconds.
+            public int age;
             [NonSerialized] public float arrived;
             public int homeSkin,awaySkin,homeFamiliar,awayFamiliar,homeStand,awayStand,homeRing,awayRing;
             LanDecor Home=>new LanDecor(homeSkin,homeFamiliar,homeStand,homeRing);

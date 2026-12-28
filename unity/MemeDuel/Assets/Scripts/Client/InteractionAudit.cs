@@ -207,7 +207,7 @@ namespace MemeDuel
                 Verify(!string.IsNullOrEmpty(excerpt),"the reply has a readable preview");
                 if(DuelLanguage.Native){
                     var expected=Question(out var sourceName);
-                    Verify(heading==expected&&headingSize>=15&&sourceCard==sourceName&&sourceSize>=15,
+                    Verify(heading==expected&&headingSize>=15&&sourceName.StartsWith(sourceCard.TrimEnd('…',' '))&&sourceSize>=15,
                         "separate question and source above a paged response");
                 }
                 if(DuelLanguage.Native&&excerpt.EndsWith("…",StringComparison.Ordinal))
@@ -269,6 +269,29 @@ namespace MemeDuel
                 yield return Decided();
             }
         }
+        IEnumerator PointerAudit()
+        {
+            for(int n=1;n<=20;n++)
+                Verify(HandLayout.Bounds(0,n,n-1,false,true).xMax<=ToolRow.x-4,"a hand of "+n+" leaves the tools free");
+            yield return OpeningHand();yield return WaitForHuman(false);
+            var hand=Board.sides[0].hand;
+            int other=System.Array.FindIndex(hand,id=>id!=hand[0]);
+            Probe=CardPoint(other);yield return Drawn;yield return Drawn;
+            Verify(preview.id==hand[other],"the reader follows the mouse");
+            CommandKey(KeyCode.Alpha1);yield return Drawn;yield return Drawn;
+            Verify(selectedId==hand[0]&&preview.id<0,"a card chosen with a key keeps the reader");
+            Probe=CardPoint(other)+new Vector2(4,0);yield return Drawn;yield return Drawn;
+            Verify(preview.id==hand[other],"the reader follows the mouse once it moves");
+            Probe=noPointer;GUIReset();yield return Drawn;
+            var before=replies;
+            phaseMenu=Board;yield return Drawn;
+            Verify(PhaseMenu,"the ways out are open");
+            yield return HitPoint(ReplyArea.center,"beside the ways out");
+            Verify(replies==before&&!PhaseMenu,"a press outside only closes the ways out");
+            yield return HitPoint(ReplyArea.center,"Đáp trả");
+            Verify(replies!=before,"the next press reaches the switch");
+            replies=before;
+        }
         IEnumerator InteractionTest()
         {
             if(!recording){
@@ -321,7 +344,7 @@ namespace MemeDuel
             }
             Home();yield return Drawn;
             if(recording)Mark("Thả vào ô rồi chọn cách ra bài");
-            else yield return CommandKeyAudit();
+            else{yield return CommandKeyAudit();yield return PointerAudit();}
             yield return OpeningHand();
             CheckSlotGeometry();
             yield return Observe("before",35);

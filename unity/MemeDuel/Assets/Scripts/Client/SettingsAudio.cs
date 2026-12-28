@@ -97,7 +97,14 @@ namespace MemeDuel
                 SwitchSettingsTab((settingsTab+(shift?2:1))%3);
                 return;
             }
-            if(settingsTab!=0)return;
+            if(settingsTab!=0){
+                // The last row of the display tab only shows numbers.
+                int rows=settingsTab==1?4:7;
+                if(key==KeyCode.DownArrow)settingsFocus=(settingsFocus+1)%rows;
+                else if(key==KeyCode.UpArrow)settingsFocus=(Mathf.Max(settingsFocus,0)+rows-1)%rows;
+                else if(key is KeyCode.LeftArrow or KeyCode.RightArrow)settingsStep=key==KeyCode.LeftArrow?-1:1;
+                return;
+            }
             EndVolumeDrag();
             switch(key){
                 case KeyCode.UpArrow:volumeFocus=(volumeFocus+2)%3;break;

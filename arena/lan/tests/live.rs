@@ -49,7 +49,10 @@ impl Client {
             return unsafe {
                 let v = serde_json::from_slice::<Value>(CStr::from_ptr(p).to_bytes());
                 lan_release(p);
-                v.expect("valid event")
+                let mut msg = v.expect("valid event");
+                // Thời gian gói nằm chờ mỗi lần mỗi khác.
+                msg.as_object_mut().unwrap().remove("age");
+                msg
             };
         }
         panic!("no event within deadline")

@@ -157,7 +157,7 @@ namespace MemeDuel
                                     interrupted=(roomOrder,roomRound,Board.rev);
                                 recovering=false;ClearRoomOrder();
                             }
-                            e.arrived=Time.realtimeSinceStartup;
+                            e.arrived=Time.realtimeSinceStartup-e.age*.001f;
                             frames.Enqueue(e);
                             break;
                         case "resultAck":

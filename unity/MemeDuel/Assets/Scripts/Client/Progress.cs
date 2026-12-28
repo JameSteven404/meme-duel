@@ -257,6 +257,7 @@ namespace MemeDuel
             match.tape=Engine.Recorded();
             if(match.tape.Length!=Board.rev||!CompatibleSlot(ActiveFile,match))
                 throw new InvalidDataException("Bản ghi chưa khớp với ván đang mở.");
+            ClockCaptured();
         }
         void SaveFailed(Exception error)
         {
@@ -423,7 +424,7 @@ namespace MemeDuel
             if(overlay==Overlay.ConfirmQuit)return false;
             FinishDrag();
             FinishMoveSave();
-            if(needsSave)SaveGame();
+            if(needsSave||ClockUnsaved)SaveGame();
             if(profileDirty)SaveProfile();
             if(!Unsaved&&!RoomLocked)return true;
             // Alt+F4 may interrupt a confirmation, a deck example or the image editor.
@@ -460,7 +461,7 @@ namespace MemeDuel
         {
             StopRoom();
             FinishMoveSave();
-            if(needsSave)SaveGame();
+            if(needsSave||ClockUnsaved)SaveGame();
             if(profileDirty)SaveProfile();
         }
     }

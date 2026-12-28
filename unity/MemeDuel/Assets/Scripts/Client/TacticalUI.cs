@@ -261,6 +261,15 @@ namespace MemeDuel
             Box(R(c.x-16,c.y+6,32,8),Sun,2);
             for(int i=0;i<5;i+=2)Diamond(c.x+peaks[i].x,c.y+peaks[i].y-2,5,Ivory);
         }
+        // Enter presses the coloured button, on the next repaint only.
+        bool resultEnter;
+        bool MainButton(Rect r,string label,Color tone,bool enabled,int size)
+        {
+            if(Button(r,label,tone,enabled,size,true))return true;
+            if(!resultEnter||!enabled||Block||Event.current.type!=EventType.Repaint)return false;
+            resultEnter=false;G.Touch?.Invoke();
+            return true;
+        }
         void ResultView()
         {
             Box(R(0,0,1600,900),C(0x020617,DuelStage.EndShade));
@@ -284,7 +293,7 @@ namespace MemeDuel
             bool story=episode>=0;
             if(needsSave&&!string.IsNullOrEmpty(saveIssue)){
                 Text(R(442,429,717,75),saveIssue,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,13);
-                if(Button(R(452,528,696,64),"Thử lưu kết quả",Sun,true,20,true))SaveGame();
+                if(MainButton(R(452,528,696,64),"Thử lưu kết quả",Sun,true,20))SaveGame();
                 if(Button(R(452,608,696,48),"Rời không lưu"))Pop(Overlay.Abandon);
                 return;
             }
@@ -293,7 +302,7 @@ namespace MemeDuel
                 Picture(R(390,137,144,144),Award(episode));
                 Mid(R(435,394,730,32),"Đã nhận   /   "+Current.prize,20,Sun,Face.Bold,15);
             }
-            if(Button(R(452,528,696,64),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23,true)){
+            if(MainButton(R(452,528,696,64),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23)){
                 if(story)BeginLines(episode,Board.winner==0?1:2);
                 else if(Training)RestartMatch(false);
                 else if(RematchAllowed())OpenToss(()=>RestartMatch(true));

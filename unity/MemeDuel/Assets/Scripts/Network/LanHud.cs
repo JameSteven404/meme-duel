@@ -13,7 +13,15 @@ namespace MemeDuel
         // Round one has no board yet. A confirmation covers the toss and
         // hides BrokenLink, so the status strip must carry its countdown.
         bool RoomStarting=>page==Place.Rooms&&(recovering||frames.Count>0)||
-            page==Place.Toss&&toss?.Online==true&&recovering;
+            page==Place.Toss&&toss?.Online==true&&(recovering||BoardWaits);
+        // A dialog over the coin holds the board back while its clock already runs.
+        bool BoardWaits
+        {
+            get{
+                foreach(var e in frames)if(e.kind=="state")return true;
+                return false;
+            }
+        }
         bool UnseenRoomResult=>ResultKnown&&(!NetworkMatch||!showResult&&!stage.FullOverlay);
         const string ConfirmingMove="Đang xác nhận nước đi…";
         string RoomWait=>recovering?"Đang nối lại…":lan==null?"Đã ngắt kết nối":
@@ -138,7 +146,7 @@ namespace MemeDuel
                 orderSent?"Đang xác nhận bộ bài…":retryVote?VoteAgain:theirReady?"Người kia đã sẵn sàng":
                 myReady?"Đã chọn bộ. Đợi bạn đấu…":roomSeat==0?"Bạn đấu đã nhận kết quả. Ván sau tung xu lại.":"Tái đấu sẽ tung xu lại";
             Mid(R(456,568,688,40),label,16,recovering||AwaitingReceipt||retryVote?Sun:theirReady?Mint:Pale);
-            if(Button(R(456,624,384,56),myReady?"Đã sẵn sàng":orderSent?"Đang gửi…":"TÁI ĐẤU",Mint,canChange,21,true))RequestRematch();
+            if(MainButton(R(456,624,384,56),myReady?"Đã sẵn sàng":orderSent?"Đang gửi…":"TÁI ĐẤU",Mint,canChange,21))RequestRematch();
             if(Button(R(864,624,288,56),"Rời phòng")){
                 if(AwaitingReceipt||recovering||myReady||orderSent||frames.Count>0)Pop(Overlay.LeaveRoom);
                 else Home();

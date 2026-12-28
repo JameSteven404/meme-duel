@@ -186,7 +186,10 @@ namespace MemeDuel
             yield return Drawn;Snap("toss-choice-"+round);
             bool chooses=toss.chooser==0;
             Verify(controls.Exists(c=>c.label=="ĐI TRƯỚC")==chooses,"only the winner chooses the turn");
-            if(chooses)yield return Press(first?"ĐI TRƯỚC":"ĐI SAU");
+            if(chooses){
+                yield return NetworkWait(()=>OrderOpen,"the order can be chosen");
+                yield return Press(first?"ĐI TRƯỚC":"ĐI SAU");
+            }
             yield return NetworkWait(()=>toss==null||toss.first>=0,"the turn is chosen");
             if(toss!=null){Verify(toss.first==(first?0:1),"the winner's word decides who begins");Snap("toss-order-"+round);}
         }

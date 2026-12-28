@@ -187,17 +187,27 @@ namespace MemeDuel
             if(id<0||id!=s.id||s.side!=0&&s.concealed)PointAtCard(-1);
             else PointAtCard(id,s.zone==Zone.Unit?s.index:-1,s.side,s.zone,s.zone==Zone.Back?s.index:-1);
         }
+        // The page on screen, for the page keys.
+        RulesPages shownRules;
+        void TurnRules(int by)
+        {
+            if(shownRules!=null)shownRules.at=Mathf.Clamp(shownRules.at+by,0,shownRules.parts.Count-1);
+        }
+        Vector2 pointerAtSelection;
         void ShowBoardRules()
         {
+            shownRules=null;
             var selection=(selectedZone,selectedSide,selectedIndex,selectedId,isHint);
             if(readerBoard!=Board||readerSelection!=selection){
                 if(readerBoard!=Board||readerSelection.zone!=selectedZone||
                    readerSelection.index!=selectedIndex||readerSelection.side!=selectedSide)reader.Rewind();
-                readerBoard=Board;readerSelection=selection;
+                readerBoard=Board;readerSelection=selection;pointerAtSelection=Mouse;
                 preview=(-2,-1,0);approachUntil=0;
                 previewPages.Rewind();
             }
             bool reading=ReaderFrame.Contains(Mouse);
+            // A card chosen with a key keeps the reader until the mouse moves.
+            bool resting=selectedId>=0&&Mouse==pointerAtSelection;
             if(!Block&&overlay==Overlay.None&&(selectedId<0||selectedZone!=Zone.None)){
                 bool selected=cardUnderPointer==selectedId&&selectedId>=0&&
                     (pointedSlot<0?selectedZone!=Zone.Unit:selectedZone==pointedZone&&selectedIndex==pointedSlot&&selectedSide==pointedSide);
@@ -213,7 +223,7 @@ namespace MemeDuel
                     preview=(-2,-1,0);
                 }else if(preview.id>=0&&(reading||uiTime<approachUntil)){
                     previewUntil=uiTime+1f;
-                }else if(cardUnderPointer==-1||selected){
+                }else if(cardUnderPointer==-1||selected||resting){
                     preview=(-2,-1,0);
                 }else if(cardUnderPointer>=0){
                     preview=(cardUnderPointer,pointedUnit,pointedSide);previewZone=pointedZone;previewSlot=pointedSlot;
@@ -266,7 +276,7 @@ namespace MemeDuel
         {
             if(id<0)return;
             var c=db.cards[id];
-            pages??=reader;
+            pages??=reader;shownRules=pages;
             pages.Load(id,c,profile.readerScale);
             int index=pinned?(selectedZone==Zone.Unit?selectedIndex:-1):unitIndex;
             int side=pinned?selectedSide:owner;

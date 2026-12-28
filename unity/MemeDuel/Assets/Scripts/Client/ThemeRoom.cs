@@ -178,9 +178,12 @@ namespace MemeDuel
             if(ready&&order.Cost>0)CostTag(R(row.xMax-348,row.y+5,95,70),order.Cost,order.Cost<=themeLedger.balance);
             if(Button(R(row.xMax-232,row.y+10,220,60),key,bundle?Sun:tone,enabled,19,true))PrepareOutfit(order.part);
         }
+        ThemeOrder shownOutfit;
         void ConfirmOutfit()
         {
             var order=pendingOutfit;
+            // The price has to be seen before a press can accept it.
+            if(Event.current.type==EventType.Repaint)shownOutfit=order;
             Box(R(0,0,1600,900),C(0x020615,.82f));
             Border(R(500,210,600,460),Card,Thin,8,2);
             Text(R(536,230,528,46),"Mở trang trí",29,Sun,Face.Bold);
@@ -196,7 +199,7 @@ namespace MemeDuel
             Text(R(536,463,300,44),"Số dư còn lại",17,Pale,Face.Bold);
             CostTag(R(936,461,122,44),themeLedger.balance-order.Cost);
             if(Button(R(536,548,222,62),"Hủy",null,true,19)){pendingOutfit=null;return;}
-            if(Button(R(774,548,290,62),"Xác nhận mở",Sun,true,19,true))CompleteOutfit(order);
+            if(Button(R(774,548,290,62),"Xác nhận mở",Sun,shownOutfit==order,19,true))CompleteOutfit(order);
         }
     }
 }

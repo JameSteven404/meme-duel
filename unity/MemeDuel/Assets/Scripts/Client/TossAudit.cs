@@ -72,6 +72,15 @@ namespace MemeDuel
             profile.reduced=true;OpenToss(()=>StartGame(-1,true));yield return Drawn;
             yield return Press(CoinSides[1]);yield return Drawn;
             Verify(CoinLanded,"no flight with reduced motion");Snap("reduced");
+            Home();OpenToss(()=>StartGame(-1,true));yield return Drawn;
+            yield return Press(CoinSides[1]);
+            yield return Press("ĐI TRƯỚC");
+            Verify(toss.chooser==0&&toss.first<0,"the second press of a double click chooses nothing");
+            while(!OrderOpen)yield return Drawn;
+            yield return Press("ĐI TRƯỚC");
+            Verify(toss.first==0,"the order is chosen a moment later");
+            Home();OpenToss(()=>StartGame(-1,true));yield return Drawn;
+            yield return Press(CoinSides[1]);yield return Drawn;
             profile.reduced=false;
             clinks.Clear();
             audioBus.Heard=cue=>{if(cue=="coinland")clinks.Add(toss.age);};

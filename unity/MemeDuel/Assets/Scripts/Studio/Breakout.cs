@@ -174,13 +174,20 @@ namespace MemeDuel
         }
         static Rect Padded(Rect art){float pad=art.width*Prints.CutoutPad;return new Rect(art.x-pad,art.y-pad,art.width+2*pad,art.height+2*pad);}
         // The ribbon of its family across the whole screen, with the name as large as it goes.
+        float bandTilt;
+        bool OnLeapBand(Vector2 p)
+        {
+            float a=bandTilt*Mathf.Deg2Rad;
+            return Mathf.Abs(Mathf.Cos(a)*(p.y-450)-Mathf.Sin(a)*(p.x-800))<170;
+        }
         void LeapBand(in Style look,float t,float shown,bool right,float side)
         {
             float open=EaseOut((t-.05f)/.3f)*shown;
             // The name has the room beside the figure, and goes behind a very wide one.
             float way=right?-1:1,wide=Mathf.Clamp((right?side:1600-side)-50,600,860),middle=right?30+wide*.5f:1570-wide*.5f;
             var matrix=GUI.matrix;
-            G.Rotate(-6*way,new Vector2(800,450));
+            bandTilt=-6*way;
+            G.Rotate(bandTilt,new Vector2(800,450));
             Strip(look,t,shown,way,450,340,dramatic?hue:Ivory);
             if(open>.01f){
                 var words=R(middle-wide*.5f+(1-open)*260*way,310,wide,250);

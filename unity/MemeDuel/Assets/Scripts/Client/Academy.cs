@@ -109,7 +109,7 @@ namespace MemeDuel
                 // Repeating a previous step must not move the resume point back.
                 if(ResumeStep>=0&&ResumeStep<studyStep)RememberStudy(studyPick,studyStep+1);
             }
-            if(canPlay&&!packet.auto&&studyHinted!=Board&&!Carrying){studyHinted=Board;Suggest();}
+            if(canPlay&&!packet.auto&&studyHinted!=Board&&!Carrying&&pendingDrop==null&&!hasChoice){studyHinted=Board;Suggest();}
             return false;
         }
         void FinishStudy()

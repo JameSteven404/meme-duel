@@ -266,7 +266,7 @@ namespace MemeDuel
             bool Key(KeyCode k)=>Input.GetKeyDown(k);
             bool enter=Key(KeyCode.Return)||Key(KeyCode.KeypadEnter);
             if(pendingOutfit!=null){
-                if(enter){FeedbackTap();CompleteOutfit(pendingOutfit);}
+                if(enter&&shownOutfit==pendingOutfit){FeedbackTap();CompleteOutfit(pendingOutfit);}
                 return;
             }
             if(enter){FeedbackTap();PrepareOutfit(chooseWhole?ThemeSets.All:themePiece);return;}

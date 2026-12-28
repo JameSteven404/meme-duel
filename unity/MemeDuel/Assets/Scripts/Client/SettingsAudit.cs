@@ -154,6 +154,15 @@ namespace MemeDuel
             var manual=RestoreWindowSize(new Vector2Int(1271,721));
             Verify(manual.x==1271&&manual.y==721&&RestoreWindowSize(new Vector2Int(3840,2160)).x==960,
                 "F11 restores manual size and falls back on smaller displays");
+            Verify(RestoreWindowSize(new Vector2Int(1800,800))==new Vector2Int(1800,800),"a low and wide window keeps its size");
+            int quality=profile.graphicsQuality,pace=System.Array.IndexOf(frameLimits,profile.fpsLimit);
+            for(int k=0;k<4;k++)SettingsKey(KeyCode.DownArrow);
+            Verify(settingsFocus==3,"the arrows reach the last row that can change");
+            SettingsKey(KeyCode.RightArrow);yield return Drawn;yield return Drawn;
+            Verify(profile.graphicsQuality==quality+1&&settingsStep==0,"right takes the next choice once");
+            SettingsKey(KeyCode.LeftArrow);yield return Drawn;yield return Drawn;
+            Verify(profile.graphicsQuality==quality&&frameLimits[pace]==profile.fpsLimit,"left goes back and touches no other row");
+            Snap("settings-keys");
             yield return Press("Toàn màn hình");
             Back();yield return Drawn;
             Verify(!displayPreview&&!profile.fullscreen&&overlay==Overlay.Options,"Esc rolls back display only");

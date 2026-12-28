@@ -21,13 +21,23 @@ namespace MemeDuel
         bool Timed=>Duelling&&match?.clock!=null&&(NetworkMatch||!Training&&!studying&&!profile.untimed);
         // Films, the deal, a save in progress and the pause menu, with every panel opened from it, cost nobody anything.
         // Behind a panel the machine does not move, so it does not pay.
-        bool ClockRuns=>Timed&&!Board.Over&&!dealing&&!waitingForSeal&&!stage.Busy&&moveSave==null&&
+        bool ClockRuns=>Timed&&!Board.Over&&!dealing&&!LeavingTable&&!AnswersItself&&!waitingForSeal&&!stage.Busy&&moveSave==null&&
             (overlay==Overlay.None||Board.actor==0&&returnTo!=Overlay.Pause&&
             overlay is not (Overlay.Pause or Overlay.Options or Overlay.Language or Overlay.Help or Overlay.ConfirmNew or Overlay.ConfirmQuit));
+        // The cards are closing over a match that a rematch has just ended.
+        bool LeavingTable=>passage?.Landed==false;
+        // The game gives this answer by itself, after a short pause that is not the player's.
+        bool AnswersItself=>SkippedReply>=0||Planned>=0;
+        // The time already spent on this answer counts too, or quitting would give it back.
+        // Nothing is written when it has not moved: a second copy of one move would push the previous one out of the backup.
+        bool ClockUnsaved=>Timed&&!NetworkMatch&&!Board.Over&&!Journal.ViewOnly&&match.clock[0]+match.clock[1]!=clockSaved;
+        float clockSaved;
+        void ClockCaptured(){if(match.clock?.Length==2)clockSaved=match.clock[0]+match.clock[1];}
         void WindClock()
         {
             clockTurn=Board.turn;roomWarningSerial=-1;
             if(!isReview&&!NetworkMatch&&(match.clock==null||match.clock.Length!=2))match.clock=new[]{FullClock,FullClock};
+            ClockCaptured();
         }
         // In a room the host keeps the time and alone decides who has lost on it. This only counts along
         // from the last packet, and tells the host when the player can see what is asked.
@@ -73,8 +83,10 @@ namespace MemeDuel
         // Before the move that starts a turn is saved, so that quitting right after it loses nothing.
         void CreditTurn()
         {
-            if(!Timed||NetworkMatch||clockTurn==Board.turn)return;
+            if(clockTurn==Board.turn)return;
+            // Turns played without a limit are not paid back when it is switched on.
             clockTurn=Board.turn;
+            if(!Timed||NetworkMatch)return;
             for(int k=0;k<2;k++)match.clock[k]=Mathf.Min(FullClock,match.clock[k]+(k==Board.active?OwnTurnGain:RivalTurnGain));
         }
         static bool ClockWarning(ref float before,float left)
@@ -103,7 +115,8 @@ namespace MemeDuel
             float before=match.clock[seat],left=match.clock[seat]=Mathf.Max(0,before-dt);
             if(seat==0&&ClockWarning(ref before,left))audioBus.Cue("clock");
             if(left>0)return;
-            if(overlay!=Overlay.None)ClosePopup();
+            // A panel can have pages of its own, and each closes one at a time.
+            for(int k=0;k<8&&overlay!=Overlay.None;k++)ClosePopup();
             Observe(Engine.Expire(Board.rev,seat));
         }
         Rect ClockArea(int seat)

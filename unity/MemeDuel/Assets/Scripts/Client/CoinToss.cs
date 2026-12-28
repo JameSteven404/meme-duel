@@ -152,6 +152,8 @@ namespace MemeDuel
             int left=Mathf.Max(0,Mathf.CeilToInt(toss.until-Time.realtimeSinceStartup));
             Mid(R(760,824,80,40),"0:"+left.ToString("00"),24,left<=LastSeconds?Rose:Pale,Face.Number);
         }
+        // A coin that lands at once must not take the second press of a double click for the order.
+        bool OrderOpen=>!toss.sent&&toss.age>CoinFlight+.25f;
         void CoinRoom()
         {
             Header("TUNG ĐỒNG XU");
@@ -188,8 +190,8 @@ namespace MemeDuel
             TossTime();
             if(!mine){if(toss.Online)Mid(R(200,728,1200,80),"Đối thủ đang chọn…",24,Pale,Face.Bold);return;}
             Mid(R(200,672,1200,40),"Người đi trước không rút bài và không được đánh ở lượt đầu.",20,Pale,Face.Plain,14);
-            if(Button(R(480,728,316,80),"ĐI TRƯỚC",Sun,!toss.sent,26))TakeOrder(0);
-            else if(Button(R(804,728,316,80),"ĐI SAU",null,!toss.sent,26))TakeOrder(1);
+            if(Button(R(480,728,316,80),"ĐI TRƯỚC",Sun,!toss.sent,26)){if(OrderOpen)TakeOrder(0);}
+            else if(Button(R(804,728,316,80),"ĐI SAU",null,!toss.sent,26)&&OrderOpen)TakeOrder(1);
         }
     }
 }

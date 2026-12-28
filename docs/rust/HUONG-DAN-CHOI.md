@@ -68,12 +68,13 @@ Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả → T�
 | Chuột phải vào lá đang nhìn thấy | Đọc chi tiết lá của mình hoặc lá ngửa của đối thủ. |
 | **H** trong ván với máy | Xem nước gợi ý. Đọc lý do rồi nhấn **Enter** nếu muốn làm theo. |
 | **Tập lại bước** và **Bước trước** trong bài học | Làm lại bước hiện tại hoặc bước vừa qua. |
-| Phím cách trong hiệu ứng | Bỏ qua hoạt ảnh. Khi đã hiện kết quả, nhấn phím cách hoặc Enter để đi tiếp. |
+| Phím cách trong hiệu ứng | Bỏ qua hoạt ảnh. Khi đã hiện kết quả, nhấn **Enter** để bấm nút vàng hoặc nút **TÁI ĐẤU**. |
+| **Page Up** và **Page Down** trong trận | Lật trang khi hiệu ứng của lá dài hơn một trang. |
 | Esc | Đóng bảng đang mở hoặc mở **Tạm dừng**. |
 
 Ví dụ, nếu Hoàng Thượng có 2.600 Gắt thay vì 2.300, hãy tìm dòng **Hộp Các-tông · GẮT +300** trong **Trạng thái sân**. Dòng **Thay đổi tích lũy** gộp phần tăng giảm không ghi riêng theo từng lá.
 
-Trong **Cài đặt → Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Bạn cũng có thể giảm chuyển động hoặc tắt riêng rung bàn. Mục **Âm thanh** chỉnh âm lượng tổng, nhạc và hiệu ứng. Mục **Hiển thị** chỉnh độ phân giải cửa sổ, chất lượng đồ họa và giới hạn FPS.
+Trong **Cài đặt → Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Bạn cũng có thể giảm chuyển động hoặc tắt riêng rung bàn. Mục **Âm thanh** chỉnh âm lượng tổng, nhạc và hiệu ứng. Mục **Hiển thị** chỉnh độ phân giải cửa sổ, chất lượng đồ họa và giới hạn FPS. Trong Cài đặt, nhấn **Tab** để đổi mục, mũi tên lên xuống để đổi dòng, trái phải để đổi lựa chọn.
 
 Từ sảnh, vào **Linh thú** để xem bạn đồng hành. Mở **Bộ chủ đề** để xem trang trí của bộ bài đang chọn và số Cá khô còn lại.
 

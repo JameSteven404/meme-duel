@@ -40,10 +40,17 @@ namespace MemeDuel
             var under=R(1352,RecentArea.yMax,232,48);
             if(!human&&!stage.Busy&&!HasToast)
                 Outlined(under,PhaseWait,18,Ivory,Face.Bold,TextAnchor.MiddleCenter,12);
+            // With the ways out opened by the player, a press here only closes them, as anywhere else.
+            bool held=Block;
+            Block|=PhaseMenu&&!PhaseHint;
             if(studying)StudyPanel();else ReplySwitch();
-            if(StoneTool(0,"H","Gợi ý","Gợi ý nước đi   [H]",canPlay)){Hint();return;}
-            if(StoneTool(1,"i","Trạng thái sân","Trạng thái sân",true)){OpenStatus();return;}
-            if(StoneTool(2,"≡","Nhật ký","Nhật ký",true)){OpenLog();return;}
+            bool hint=StoneTool(0,"H","Gợi ý","Gợi ý nước đi   [H]",canPlay);
+            bool status=StoneTool(1,"i","Trạng thái sân","Trạng thái sân",true);
+            bool log=StoneTool(2,"≡","Nhật ký","Nhật ký",true);
+            Block=held;
+            if(hint){Hint();return;}
+            if(status){OpenStatus();return;}
+            if(log){OpenLog();return;}
             if(PhaseMenu){PhaseWays();return;}
             phaseReveal.Close();
             if(SealReady&&OnSeal&&Hit(SealArea,"Chuyển pha")){GUIReset();phaseMenu=Board;return;}

@@ -21,7 +21,9 @@ fn timed(client: &mut Session, kind: &str, seconds: u64) -> (Instant, Value) {
             continue;
         };
         let received = Instant::now();
-        let event: Value = serde_json::from_slice(raw.as_bytes()).unwrap();
+        let mut event: Value = serde_json::from_slice(raw.as_bytes()).unwrap();
+        // Thời gian gói nằm chờ mỗi lần mỗi khác.
+        event.as_object_mut().unwrap().remove("age");
         if event["kind"] == "ping" && kind != "ping" {
             continue;
         }

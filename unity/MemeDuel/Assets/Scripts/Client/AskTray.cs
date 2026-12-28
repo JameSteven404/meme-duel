@@ -310,7 +310,7 @@ namespace MemeDuel
                 return;
             }
             Text(R(head.x,head.y,width,28),words,19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
-            SummaryText(R(head.x,head.y+28,width,28),name,19,Mint,Face.Bold,13,verbatim:true);
+            SummaryText(R(head.x,head.y+28,width,28),name,19,Mint,Face.Bold,15,verbatim:true);
         }
         bool AskKey(Rect r,int n)
         {

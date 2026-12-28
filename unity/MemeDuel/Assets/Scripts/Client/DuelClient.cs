@@ -285,12 +285,13 @@ namespace MemeDuel
                     if(page==Place.Arena){
                         TrackLife();
                         if(dealing){if(!paused&&flying&&passage==null)TickDeal(dt*tempo);}
-                        else if(!paused&&!stage.Busy&&(!isAudit||scenario!="long"&&scenario!="recovery"&&scenario!="room"))Advance(dt*tempo);
+                        else if(!paused&&!stage.Busy&&!LeavingTable&&(!isAudit||scenario!="long"&&scenario!="recovery"&&scenario!="room"))Advance(dt*tempo);
                     }else if(page==Place.Toss)TickToss(dt);
                     else if(page==Place.Lines)TalkTick(dt);
                     else if(page==Place.Mascots&&spinPet&&!profile.reduced)stage.spin=Mathf.Repeat(stage.spin+dt*51,360);
                 }
-                TickClock(dt);
+                // A slow machine must not get more time to think. Only a long freeze is forgiven.
+                TickClock(fixedStep?dt:Mathf.Min(.25f,Time.unscaledDeltaTime));
                 audioBus.SetPlayback(PausedAction,
                     page==Place.Arena&&isReview?rate:1,stage.OutroTime);
                 if(page==Place.Arena)FollowMusic();
@@ -319,6 +320,7 @@ namespace MemeDuel
         void CheckKeys()
         {
             if(isAudit)return;
+            resultEnter=false;
             if(Input.GetKeyDown(KeyCode.F11))ToggleScreen();
             if(prints.HeldToInspect){
                 if(Input.GetKeyDown(KeyCode.Escape))prints.ReleaseInspection();
@@ -326,7 +328,7 @@ namespace MemeDuel
             }
             if(CarryKeys())return;
             if(Input.GetKeyDown(KeyCode.Escape)){Back();return;}
-            if(page==Place.Field){FieldKeys();return;}
+            if(page==Place.Field){if(overlay==Overlay.None)FieldKeys();return;}
             if(page==Place.Themes){if(overlay==Overlay.None)ThemeKeys();return;}
             if(Input.GetKeyDown(KeyCode.F1)){
                 if(overlay==Overlay.Help)ClosePopup();
@@ -353,6 +355,9 @@ namespace MemeDuel
             if(page==Place.Toss){if(Input.GetKeyDown(KeyCode.Space))SkipCoin();return;}
             if(page!=Place.Arena)return;
             if(canPlay&&(Input.GetMouseButtonDown(0)||Input.GetMouseButtonDown(1)))return;
+            if(showResult&&!isReview){resultEnter=Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter);return;}
+            if(Input.GetKeyDown(KeyCode.PageDown)){TurnRules(1);return;}
+            if(Input.GetKeyDown(KeyCode.PageUp)){TurnRules(-1);return;}
             if(Input.GetKeyDown(KeyCode.Space)){
                 if(dealing)SkipDeal();
                 else if(isReview)ToggleReview();

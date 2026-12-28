@@ -181,6 +181,7 @@ namespace MemeDuel
             Border(R(320,240,960,384),C(0x101e41),Thin,12);
             for(int i=1;i<SettingsRows;i++)Box(R(344,240+384f*i/SettingsRows,912,1),Thin);
             string hint=settingsTab==0?SoundOptions():settingsTab==1?DisplayOptions():DuelOptions();
+            if(Event.current.type==EventType.Repaint)settingsStep=0;
             SettingsFooter(hint);
         }
         bool Toggle(int row,string name,string no,string yes,ref bool value)

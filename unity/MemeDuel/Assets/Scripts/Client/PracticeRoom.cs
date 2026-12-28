@@ -160,9 +160,12 @@ namespace MemeDuel
                 if(coached!=null)trainingNotice="Qua lượt mở màn mà lá chính chưa ra sân. Mở Tạm dừng để đấu lại từ đầu.";
                 coached=null;return;
             }
-            coached=Board;
             int goal=db.Id(line.goal);
-            if(!Array.Exists(Board.sides[0].units,u=>u.id==goal&&!u.hidden)){Suggest();return;}
+            bool stands=Array.Exists(Board.sides[0].units,u=>u.id==goal&&!u.hidden);
+            // A hint must not close what the player has just opened.
+            if(!stands&&(pendingDrop!=null||hasChoice))return;
+            coached=Board;
+            if(!stands){Suggest();return;}
             match.openingCompleted=true;
             if(Array.IndexOf(profile.learned,line.key)<0){
                 profile.learned=new List<string>(profile.learned){line.key}.ToArray();SaveProfile();
