@@ -90,6 +90,24 @@ fn words_from_another_machine_say_only_what_this_core_says() {
         assert_eq!(told(bad), None);
     }
 }
+/// Tên lá có sẵn nháy kép thì không bọc thêm lớp nữa. Mảnh gửi đi vẫn là tên thô, vì giao diện tra bản dịch theo tên.
+#[test]
+fn a_name_with_quotes_is_not_quoted_twice() {
+    let rows = &pool().rules.rows;
+    let say = |code: &str| words::card_say(rows.iter().find(|r| r.code == code).unwrap(), rows);
+    for (code, raw, shown) in [
+        ("DO1", r#"="Doraemon Ơi!""#, r#"trừ "Doraemon Ơi!"."#),
+        ("CW8", r#"=Kurimanju "Puhaa!""#, r#""Kurimanju 'Puhaa!'""#),
+    ] {
+        let say = say(code);
+        assert!(say.text().contains(shown), "{}", say.text());
+        assert!(say.words().lines().any(|l| l == raw), "{}", say.words());
+    }
+    for r in rows {
+        let text = card_text(r, rows);
+        assert!(!text.contains("\"\""), "{}: {text}", r.code);
+    }
+}
 /// Bẫy và phép nhanh dùng được từ tay: một câu cho cả lá, không chép lại hiệu ứng.
 #[test]
 fn a_hand_trap_says_so_once() {
@@ -317,6 +335,9 @@ fn rebuild<'a>(lines: &mut impl Iterator<Item = &'a str>) -> String {
         k => {
             let (_, vi) = PHRASES.iter().find(|p| p.0 == k).expect(k);
             assert_eq!(slots(vi), kids.len(), "{k}");
+            if k == "name" {
+                return format!("\"{}\"", phrase::bare(&kids[0]));
+            }
             // Thay từng chỗ từ trái sang, để tên lá có dấu ngoặc nhọn không bị thay lần nữa.
             let mut out = String::new();
             for (i, part) in vi.split('{').enumerate() {

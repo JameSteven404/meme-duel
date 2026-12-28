@@ -26,7 +26,7 @@ namespace MemeDuel
             {
                 var said=new Said{text=""};
                 if(node.raw!=null){
-                    said.text=name?DuelLanguage.Present(node.raw).Replace(' ',NameGap):label(node.raw);
+                    said.text=name?Bare(DuelLanguage.Present(node.raw)).Replace(' ',NameGap):label(node.raw);
                     said.many=int.TryParse(node.raw,out int n)&&n!=1;
                     return said;
                 }
@@ -54,6 +54,17 @@ namespace MemeDuel
                 }
                 if(own>=0)said.gender=own;
                 return said;
+            }
+            // A name with quotes of its own goes between the quotes of the phrase. A pair around the whole
+            // name is dropped and any other quotes step down to the inner kind of the same language.
+            static string Bare(string name)
+            {
+                const string open="\"“„«「",close="\"”“»」";
+                int last=name.Length-1;
+                if(last>0&&open.IndexOf(name[0])>=0&&close.IndexOf(name[last])>=0&&name.IndexOfAny((open+close).ToCharArray(),1)==last)
+                    return name.Substring(1,last-1).Trim();
+                name=name.Replace('"','\'').Replace('“','‘').Replace('”','’').Replace('„','‚').Replace('「','『').Replace('」','』');
+                return Regex.Replace(Regex.Replace(name,@"«\s*","“"),@"\s*»","”");
             }
             Said Slot(Node node,int i,Tone tone)=>Say(node.kids[i],tone,node.key=="name");
             // Reads up to the end of the text or of the current choice.

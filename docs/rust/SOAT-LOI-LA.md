@@ -84,6 +84,7 @@ Sửa ở `text.rs`, `phrase.rs`, `card-words.json` và `CardWords.cs`, không �
 
 - **`lure`, 16 lá.** Câu cũ "buộc đối thủ phải đánh nó trước" sai hai chỗ: đối thủ được quyền không đánh, và khi lá còn ngửa thì đòn nào cũng phải nhắm vào nó, không riêng đòn đầu. Nay là "quái của đối thủ nếu tấn công thì phải tấn công lá này". Hai lá như vậy cùng ở trên sân thì câu vẫn đúng: bên thủ chọn lá chịu đòn (BAT-15).
 - **`act_spell`, `act_trap`, 47 lá.** "Khi đối thủ kích hoạt phép" nay là "kích hoạt lá phép", bẫy cũng vậy. `chain.rs` chỉ nhận lúc bật cả lá, không tính hiệu ứng của phép đã ngửa sẵn. Đợt trước xếp điểm này vào nghi vấn đã loại vì lời không trái lõi, nhưng thiếu chữ "lá" thì người chơi không biết. Tiếng Đức nay ghi "eine Zauberkarte oder eine Fallenkarte", nên mục D18 cũng xong.
+- **Tên lá có sẵn nháy kép.** Trước đây in thành `""Doraemon Ơi!""`. Nay cặp nháy bọc cả tên thì bỏ, nháy nằm trong tên thì hạ xuống nháy trong của tiếng đó: `"Kurimanju 'Puhaa!'"`, 「栗まんじゅう『ハァーッ』」, „Die ‚Huh?‘-Katze“. Luật nằm ở `phrase::bare` và `CardWords.Bare`. Lõi vẫn gửi tên thô để giao diện tra bản dịch.
 
 ## Nghi vấn đã loại
 

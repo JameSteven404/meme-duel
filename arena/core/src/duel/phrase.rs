@@ -103,10 +103,20 @@ fn fill(mut form: &str, kid: impl Fn(usize) -> String) -> String {
     while let Some((plain, more)) = form.split_once('{') {
         let (i, more) = more.split_once('}').expect("mẫu câu");
         out += plain;
-        out += &kid(i.parse().expect("mẫu câu"));
+        let kid = kid(i.parse().expect("mẫu câu"));
+        // Chỉ mẫu `name` có nháy đứng ngay trước chỗ trống.
+        out += &if out.ends_with('"') { bare(&kid) } else { kid };
         form = more;
     }
     out + form
+}
+/// Tên lá để đặt giữa nháy kép: cặp nháy bọc cả tên thì bỏ, nháy kép bên trong thành nháy đơn.
+pub(super) fn bare(name: &str) -> String {
+    name.strip_prefix('"')
+        .and_then(|s| s.strip_suffix('"'))
+        .filter(|s| !s.contains('"'))
+        .unwrap_or(name)
+        .replace('"', "'")
 }
 /// Chữ mà `words` của máy khác nói ra, ngược với [`Say::words`]. Mảnh lạ, sai số chỗ, thừa dòng hay lồng
 /// quá sâu thì không nhận. `known` xét mảnh in nguyên văn.
