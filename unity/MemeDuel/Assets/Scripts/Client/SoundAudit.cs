@@ -378,9 +378,24 @@ namespace MemeDuel
                 heard.Clear();
                 Board.cues=new[]{new Cue{kind=kind,text="",entry="",side=0,slot=-1,id=-1,dest=0,target=-1,paid=Array.Empty<Offering>()}};
                 stage.Play(Board,Board,true);
+                // A card that is set knocks when it is down, not when it leaves the hand.
+                bool laid=kind is "setunit" or "set";
+                Verify(!laid||heard.Count==0,"early knock of "+kind);
+                for(int n=0;laid&&heard.Count==0&&n<30;n++)stage.Tick(1/30f);
                 Verify(string.Join(" ",heard)==sound,"cue "+kind+": "+string.Join(" ",heard));
+                Verify(!laid||stage.LandsIn is >.05f and <.12f,"knock of "+kind+" "+stage.LandsIn);
                 stage.CancelScene();
             }
+            // The card drawn at the start of a turn is heard too, after the turn itself.
+            heard.Clear();
+            Board.sides[1].hand=new[]{-1};
+            Board.cues=Array.ConvertAll(new[]{"turn","draw"},kind=>
+                new Cue{kind=kind,text="",entry="",side=1,slot=-1,id=-1,dest=1,target=-1,paid=Array.Empty<Offering>()});
+            stage.Play(Board,Board,true);
+            Verify(string.Join(" ",heard)=="turn","the turn comes first: "+string.Join(" ",heard));
+            for(int n=0;heard.Count<2&&n<30;n++)stage.Tick(1/30f);
+            Verify(string.Join(" ",heard)=="turn draw","draw of a new turn: "+string.Join(" ",heard));
+            stage.CancelScene();
             // A long result stays with its match, and the decorating screen belongs to the lobby.
             audioBus.Cue("lose");
             Home();

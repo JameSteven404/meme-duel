@@ -12,7 +12,7 @@ namespace MemeDuel
         internal enum Tune { Menu, Duel, Tense, Boss }
         static readonly string[] Songs = { "nhac-sanh", "nhac-tran", "nhac-cang", "nhac-boss" };
         // How long after its start each file lands its blow.
-        internal const float HitLead = .19f, SummonLead = .22f, BossLead = .96f;
+        internal const float HitLead = .19f, SummonLead = .22f, BossLead = .96f, SetLead = .09f;
         const float JokeGap = 8f;
         static readonly Dictionary<string, (string file, int takes)> Files = new Dictionary<string, (string, int)>
         {
