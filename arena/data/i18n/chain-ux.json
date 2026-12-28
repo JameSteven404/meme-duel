@@ -26,6 +26,19 @@
    "Angewendet",
    "Applicato"
   ],
+  "chainUX.blocked": [
+   "Đã bị chặn",
+   "Blocked",
+   "防がれた",
+   "막힘",
+   "被挡下",
+   "被擋下",
+   "Bloqueado",
+   "Bloqueado",
+   "Bloqué",
+   "Abgewehrt",
+   "Bloccato"
+  ],
   "chainUX.targetLost": [
    "Không xử lý được",
    "Had no effect",

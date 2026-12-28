@@ -39,6 +39,7 @@ namespace MemeDuel
     internal sealed class PrintInfo { public string id,code,family; public bool held; }
     // Clans.Name runs unchanged. Only the display helper Clans.Line needs this stub.
     internal static class DuelLanguage { public static bool Native=>true; public static string Exact(string text)=>text; public static string Present(string text)=>text; }
+    internal sealed class Happening { public string kind;public int n; }
 }
 
 internal static class CollectionTest
@@ -491,6 +492,23 @@ internal static class CollectionTest
         CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("other"),"complementary broken records"),
             "a backup never inherits fields from an incomplete primary");
     }
+    // The core tests pin the events themselves: hieu_ung_pha_bi_can_het_thi_mat_xich_chi_co_su_kien_la_chan.
+    static void ShieldedLinks()
+    {
+        bool Held(bool fresh,string story)
+        {
+            var all=story.Split(' ').Select(s=>s.Split(':')).Select(s=>new Happening{kind=s[0],n=int.Parse(s[1])}).ToArray();
+            return ChainShield.Held(all,all.Length-1,fresh);
+        }
+        Check(Held(false,"activated:1 spared:0 resolved:1"),"all it met was a shield");
+        Check(Held(false,"activated:1 activated:2 stopped:0 resolved:2 spared:0 spared:0 resolved:1"),"the work of the link above is not its own");
+        Check(!Held(true,"activated:1 resolved:1"),"no shield at all");
+        Check(!Held(true,"activated:1 spared:1 resolved:1"),"a shield that broke");
+        Check(!Held(true,"activated:1 stopped:0 spared:0 resolved:1"),"it stopped the attack");
+        Check(!Held(true,"activated:1 spared:0 lp:-300 resolved:1"),"it dealt damage as well");
+        Check(Held(true,"spared:0 resolved:1"),"played before the list began, and only now at work");
+        Check(!Held(false,"spared:0 resolved:1"),"half of its work was told before the list began");
+    }
     // "Mèo Meme" ends in the very word the game shows for a monster.
     static void ThemeNames(string root)
     {
@@ -749,6 +767,7 @@ internal static class CollectionTest
         ConcurrentOrders(rules);
         IncompleteLedger(rules);
         LateWins(rules);
+        ShieldedLinks();
         ThemeNames(root);
         Ledger(rules);
         BusyFile(rules);

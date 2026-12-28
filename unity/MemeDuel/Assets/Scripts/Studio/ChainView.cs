@@ -106,7 +106,8 @@ namespace MemeDuel
             if(alpha<=.001f)return;
             var link=replies[index];
             string status=OutcomeAt(index);
-            Color owner=Team(link.side),tone=ChainTone(status,owner);
+            bool held=status=="applied"&&goalView.resolution[index].blocked;
+            Color owner=Team(link.side),tone=ChainTone(held?"lost":status,owner);
             bool active=index==currentLink&&!Sealing;
             float y=RowY(index);
             alpha*=active&&Attaching?Ease(0,.3f,t):Resolving&&index>currentLink&&!cause?.62f:1;
@@ -122,7 +123,7 @@ namespace MemeDuel
             float x=RowsX+176,width=row.xMax-x-18;
             Text(R(x,y-44,width,46),db.Shown(link.id),24,Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,false,15,true);
             Text(R(x,y+6,130,32),link.side==0?"Bạn":"Đối thủ",18,Alpha(owner,alpha),Face.Bold,TextAnchor.MiddleLeft,false,13);
-            string result=LinkResult(status);
+            string result=held?"Đã bị chặn":LinkResult(status);
             var plate=R(x+136,y+4,width-136,36);
             if(result==null){
                 // What it is aimed at decides whether to answer it.

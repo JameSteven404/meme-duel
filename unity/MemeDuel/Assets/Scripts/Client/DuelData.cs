@@ -185,7 +185,14 @@ namespace MemeDuel
         public Spot[] Points=>acts==1?aims:null;
         public string Said=>string.IsNullOrEmpty(text)?"":DuelLanguage.Sentence(text,words);
     }
-    [Serializable] internal struct ResolvedLink { public ChainLink link; public string outcome; public int cause; }
+    [Serializable] internal struct ResolvedLink
+    {
+        public ChainLink link;
+        public string outcome;
+        public int cause;
+        // Applied, but all it met was a shield that held. See ChainShield.
+        public bool blocked;
+    }
     [Serializable] internal sealed class Board
     {
         public int rev,turn,active,actor,winner;
