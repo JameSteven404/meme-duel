@@ -13,7 +13,9 @@ namespace MemeDuel
             bool frozen=PausedAction;
             float speed=table&&isReview?Pace:1;
             int actor=table&&stage.Busy&&stage.ClipOnScreen?stage.Shot.id:-1;
-            prints.SceneTime(actor,frozen,speed,dt);
+            // Twice as fast, eight of the thirteen figures that leap out of their card flash more than three times
+            // a second (WCAG 2.3.1), so a GIF never runs faster than it was drawn.
+            prints.SceneTime(actor,frozen,UnityEngine.Mathf.Min(speed,1),dt);
             prints.LightTick(uiTime,dt,profile.reduced,!profile.reduced&&!profile.stillCards);
             // Prepare the buses before the first cue at the new speed. The
             // ordinary post-tick update can then align with the latest picture.
