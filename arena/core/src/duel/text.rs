@@ -280,11 +280,16 @@ impl Vi<'_> {
         let optional = e.kind != Kind::Activate && !e.must;
         if optional && e.cost.is_empty() && e.target.is_empty() {
             match e.run.first() {
-                Some(Item::Op(Op::Give { .. })) => run = say(K::cause_to, [run]),
+                // "cấm đối thủ" là việc của người dùng, còn "cả hai không được" vẫn cần "khiến".
                 Some(Item::Op(Op::Lock {
-                    who: Side::Theirs | Side::Both,
-                    ..
+                    who: Side::Theirs, ..
                 })) => run = say(K::cause_ban, [run]),
+                Some(Item::Op(
+                    Op::Give { .. }
+                    | Op::Lock {
+                        who: Side::Both, ..
+                    },
+                )) => run = say(K::cause_to, [run]),
                 _ => bare(&mut run),
             }
         }

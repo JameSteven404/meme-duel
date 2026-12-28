@@ -157,6 +157,18 @@ fn print_the_sum_only_for_identical_unconditional_attack_bonuses() {
     assert_eq!(text.matches("300").count(), 2, "{text}");
 }
 
+/// Chưa lá nào cấm cả hai bên một cách tuỳ chọn, nhưng câu vẫn phải đọc được.
+#[test]
+fn an_optional_ban_reads_for_either_side() {
+    let mute = include_str!("skills.jsonl")
+        .lines()
+        .find(|l| l.contains(r#""code":"Mute""#))
+        .unwrap();
+    let both = mute.replace(r#""who":"theirs""#, r#""who":"both""#);
+    assert!(print(mute)[0].contains("bạn có thể cấm đối thủ kích hoạt lá bẫy"));
+    assert!(print(&both)[0].contains("bạn có thể khiến cả hai không được kích hoạt lá bẫy"));
+}
+
 /// Từ nối trong một dãy việc, kể cả các dãy nằm bên trong.
 fn joins(run: &[Item], want: Join) -> usize {
     let here = run.iter().filter(|i| **i == Item::Join(want)).count();
