@@ -403,6 +403,20 @@ internal static class CollectionTest
         File.WriteAllText(SourcePath,JsonUtility.ToJson(main));
         Check(bank.Win("queued")&&!bank.Win("queued")&&bank.Read().balance==3*rules.Policy.win,
             "the queued win can be applied once with the compatible ledger");
+        // Two bad copies are not the same as one bad copy and one that is only busy or newer.
+        // The message for a damaged book asks to move both files away.
+        File.WriteAllText(SourcePath,"{bad}");
+        CheckSame(()=>{
+            using(new FileStream(SourcePath+".bak",FileMode.Open,FileAccess.Read,FileShare.None)){
+                Throws<IOException>(()=>bank.Win("busy-backup"),"award while the backup is busy");
+                Check(Problem(bank)=="book.unavailable","a busy backup may still be good");
+            }
+        },"a damaged book waits for its busy backup");
+        Check(bank.Read().Version==main.Version&&bank.Win("repair")&&!Journal.NeedsRecovery(AlbumBank.FileKey),
+            "the next win puts the backup back in use");
+        main.schema++;
+        File.WriteAllText(SourcePath,"{bad}");File.WriteAllText(SourcePath+".bak",JsonUtility.ToJson(main));
+        Check(Problem(bank)=="book.version","a backup of a newer game asks for that game");
     }
     static void ConcurrentOrders(AlbumRules rules)
     {

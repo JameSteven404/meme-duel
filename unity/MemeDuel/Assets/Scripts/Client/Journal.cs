@@ -194,7 +194,10 @@ namespace MemeDuel
                     var backup=Parse(path+".bak",accept,decode);
                     if(warned.Add(path))Warning="Đang dùng bản dự phòng của "+SaveLabel(file)+". Tệp cũ được giữ riêng khi lưu.";
                     return backup;
-                }catch(Exception){throw new InvalidDataException("Không đọc được bản lưu hoặc bản dự phòng.",error);}
+                // A transaction must know a backup that is only busy or newer from one that is damaged too.
+                }catch(Exception e) when(decode==null||!Busy(e)&&e is not NotSupportedException){
+                    throw new InvalidDataException("Không đọc được bản lưu hoặc bản dự phòng.",error);
+                }
             }
         }
 
