@@ -176,9 +176,13 @@ namespace MemeDuel
         public Zone zone;
         // The only link so far, and not one to answer: the card tells it on the table, without the panel.
         public bool quiet;
+        // Its work, which a question can cut in two. 0: still to come, 1: begins in this step, 2: goes on in this step, -1: seen before.
+        public int acts;
         // The effect being used, in the words of its card.
         public string verb,text,words;
         public Spot[] aims;
+        // It points at its targets once, when its work begins.
+        public Spot[] Points=>acts==1?aims:null;
         public string Said=>string.IsNullOrEmpty(text)?"":DuelLanguage.Sentence(text,words);
     }
     [Serializable] internal struct ResolvedLink { public ChainLink link; public string outcome; public int cause; }

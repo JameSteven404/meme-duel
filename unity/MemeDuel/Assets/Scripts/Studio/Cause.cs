@@ -33,6 +33,8 @@ namespace MemeDuel
         readonly Dictionary<Station,int> changes=new Dictionary<Station,int>();
         // The first share in which anything changes, and the one in which the points do.
         float resultAt,lifeAt,taleLength;
+        // What each line still has to do to the points, in order.
+        readonly List<(float at,int side,int n)> lifeSteps=new List<(float,int,int)>(4);
         // The two sides of the coin that an effect tosses. Whoever tells of a toss sets them.
         internal Texture2D[] coin;
         // The share of the scene in which the last coin landed.
@@ -55,7 +57,7 @@ namespace MemeDuel
         }
         void ClearCause()
         {
-            tales.Clear();held.Clear();changes.Clear();pointer=null;carried=null;ownPrice=-1;
+            tales.Clear();held.Clear();changes.Clear();lifeSteps.Clear();pointer=null;carried=null;ownPrice=-1;
             resultAt=lifeAt=taleLength=0;causes=false;rang=-1;
         }
         static int Lies(Side p,Station s)=>s.zone==Zone.Unit?p.units[s.index].id:s.zone==Zone.Back?p.supports[s.index].id:p.ground;
@@ -109,12 +111,15 @@ namespace MemeDuel
         {
             if(reduced||previousView==null)return;
             if(Lone)tales.Add(Begin(Shot));
-            else if(wasReply&&!dramatic&&Shot.kind is not ("attack" or "summon" or "extra"))
-                for(int i=goalView.resolution.Length-1;i>=0;i--){
-                    var link=goalView.resolution[i].link;
-                    if(goalView.resolution[i].outcome=="applied"&&link.id>=0)tales.Add(Begin(new Cue{kind="effect",side=link.side,id=link.id,
-                        slot=link.from,zone=link.zone,by=link.n,aims=link.aims}));
+            else if(!dramatic&&Shot.kind is not ("attack" or "summon" or "extra")){
+                // A chain that stops to ask something first tells what it has done so far.
+                var links=wasReply?Array.ConvertAll(goalView.resolution,l=>l.link):goalView.chain;
+                for(int i=links.Length-1;i>=0;i--){
+                    var link=links[i];
+                    if(link.acts>0&&link.id>=0)tales.Add(Begin(new Cue{kind="effect",side=link.side,id=link.id,
+                        slot=link.from,zone=link.zone,by=link.n,aims=link.Points}));
                 }
+            }
             if(tales.Count==0)return;
             Tale Of(int by)=>by>0?tales.Find(t=>t.cue.by==by):null;
             foreach(var e in exits)if(Of(e.by) is Tale t)Touch(t,e.zone);
@@ -143,7 +148,7 @@ namespace MemeDuel
                     if(k>=0)By(Of(goalView.cues[k].by));
                     // The last link that changed it is the one that made it what it is now.
                     foreach(var e in goalView.cues)if(e.kind=="changed"&&e.side==side&&e.slot==n)By(Of(e.by));
-                    // A link that stopped halfway to ask is only told with its changes once it has ended.
+                    // A link that stopped halfway to ask is behind its changes, too.
                     if(Lone&&goalView.chain.Length>0&&!changes.ContainsKey(s))By(tales[0]);
                 }
                 if(!turns)continue;
@@ -177,9 +182,22 @@ namespace MemeDuel
             foreach(var e in goalView.cues){
                 if(e.kind is not ("damage" or "heal"))continue;
                 // The price is paid before the line leaves.
-                if(e.way!="cost")lifeAt=HitAt(e.by);
+                if(e.way!="cost")lifeSteps.Add((HitAt(e.by),e.side,e.kind=="heal"?e.n:-e.n));
                 else if(causes)lifeFrom[e.side]=Mathf.Max(0,lifeFrom[e.side]-e.n);
             }
+            if(lifeSteps.Count==0)return;
+            lifeSteps.Sort((a,b)=>a.at.CompareTo(b.at));
+            for(int i=0;i<2;i++)lifeTo[i]=lifeFrom[i];
+            NextLife();
+        }
+        // The next moment in which the points change. Those that change together count as one.
+        void NextLife()
+        {
+            lifeAt=lifeSteps[0].at;
+            for(;lifeSteps.Count>0&&lifeSteps[0].at<=lifeAt;lifeSteps.RemoveAt(0))
+                lifeTo[lifeSteps[0].side]=Mathf.Max(0,lifeTo[lifeSteps[0].side]+lifeSteps[0].n);
+            // The last one ends on what the rules say.
+            if(lifeSteps.Count==0)for(int i=0;i<2;i++)lifeTo[i]=goalView.sides[i].lp;
         }
         // An effect that calls monsters first shows its card and the places they are going to.
         void PlanPointer(bool full)
@@ -317,7 +335,6 @@ namespace MemeDuel
         }
         void DrawCause()
         {
-            if(replies.Count>0&&!wasReply&&!Lone)return;
             foreach(var t in tales)if(t.spot!=null||ActionTime>=t.start){
                 float span=t.end-t.start;
                 DrawTale(t,(ActionTime-t.start)/span,(t.hit-t.start)/span);

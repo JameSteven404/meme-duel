@@ -11,7 +11,7 @@ namespace MemeDuel
         // A monster changes the others when it lands, not while it is still in the air.
         float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:
             !reduced&&simpleFly&&Shot.kind is "summon" or "extra"?force>0?touchAt:touchAt*.963f:touchAt*(causes?lifeAt:.5f);
-        float Remaining=>Mathf.Max(.04f,bodyLength-ImpactTime);
+        float Remaining=>Mathf.Max(.04f,(lifeSteps.Count>0?touchAt*lifeSteps[0].at:bodyLength)-ImpactTime);
         public float PointFeedback=>!Busy||Responding||Finale?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
         public float CounterTime=>strike.Full?Mathf.InverseLerp(strike.CountAt,strike.CountEnd,StrikeAge):
             Mathf.InverseLerp(ImpactTime+Mathf.Min(.102f,.23f*Remaining),ImpactTime+CountLength,Elapsed);
@@ -47,6 +47,11 @@ namespace MemeDuel
         }
         void Counters()
         {
+            while(lifeSteps.Count>0&&Elapsed>=touchAt*lifeSteps[0].at){
+                for(int i=0;i<2;i++)lifeOld[i]=lifeFrom[i]=lifeTo[i];
+                NextLife();
+                lifeHit=countHeard=quipChecked=false;
+            }
             if(Elapsed<ImpactTime)return;
             if(reduced&&Connected)DefendAt(StrikeAge);
             if(!lifeHit&&reduced&&Shot.kind=="attack"){

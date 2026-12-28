@@ -112,9 +112,13 @@ namespace MemeDuel
             int payment=-1,mark=0;
             bool shown=false,standing=Standing();
             ResolvedLink[] film=null;
+            for(int k=0;k<openChain.Count;k++)if(openChain[k].link.acts>0){var seen=openChain[k];seen.link.acts=-1;openChain[k]=seen;}
             // What happened since the last word about the chain is the work of this link.
             void Claim(int n)
             {
+                var link=openChain[n-1];
+                if(link.outcome=="applied"||link.outcome==""&&mark<cues.Count)link.link.acts=link.link.acts==0?1:2;
+                openChain[n-1]=link;
                 for(;mark<cues.Count;mark++){var c=cues[mark];c.by=openChain[n-1].link.n;cues[mark]=c;}
             }
             // The card tells its effect on the table itself. A link from before the last question comes back for what it did.
@@ -122,7 +126,7 @@ namespace MemeDuel
             {
                 int told=cues.FindIndex(c=>c.by==link.n&&c.kind is "spell" or "trap" or "effect");
                 var cause=told>=0?cues[told]:new Cue{kind="effect",text="",entry="",side=link.side,dest=link.side,by=link.n,
-                    zone=link.zone,slot=link.zone is Zone.Unit or Zone.Back?link.from:-1,id=link.id,target=-1,paid=Array.Empty<Offering>(),aims=link.aims};
+                    zone=link.zone,slot=link.zone is Zone.Unit or Zone.Back?link.from:-1,id=link.id,target=-1,paid=Array.Empty<Offering>(),aims=link.Points};
                 cause.way="alone";cause.said=link.Said;
                 if(told>=0)cues[told]=cause;else cues.Insert(0,cause);
             }
@@ -278,6 +282,7 @@ namespace MemeDuel
                 // A link that stopped halfway to ask something has already done a part of its work.
                 for(int k=0;k<openChain.Count;k++)
                     if(packet.view.chain[k].state=="done"&&openChain[k].outcome==""){Claim(k+1);break;}
+                for(int k=0;k<openChain.Count;k++)Board.chain[k].acts=openChain[k].link.acts;
                 // One link that this player is not asked about needs no panel either.
                 var only=openChain[0].link;
                 if(openChain.Count==1&&only.id>=0&&!(only.side==1&&Asks&&packet.view.ask.kind=="respond")){
