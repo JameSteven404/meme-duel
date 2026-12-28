@@ -46,10 +46,11 @@ fn bots_finish_every_duel() {
     });
 }
 /// Cao thủ phải hơn hẳn Thường. Mỗi hạt giống đánh hai ván đổi ghế, nên bài tốt xấu tự bù.
+/// 120 ván, vì 24 ván thì may rủi lấn át chênh lệch.
 #[test]
 fn looking_ahead_beats_the_greedy_bot() {
     let won = AtomicU64::new(0);
-    let n = 2 * seeds(12, |s| {
+    let n = 2 * seeds(60, |s| {
         for me in 0..2 {
             let mut brains = [Some(1), Some(1)];
             brains[me] = Some(2);
@@ -339,6 +340,293 @@ fn every_bot_trades_equal_attackers_when_the_next_blow_wins() {
         assert_eq!(d.base.over, Some((0, Reason::Lp)), "mã {level}");
     }
 }
+/// Lá khác cùng hệ đi thì con còn lại mất phần công được cộng. Đổi quái rồi mới biết thì đã muộn.
+#[test]
+fn a_trade_counts_what_the_survivor_loses() {
+    let mut s = stage(3);
+    s.unit(0, "BR-05");
+    s.unit(0, "BR-05");
+    s.unit(1, "TG-09");
+    s.hand(0, "N13");
+    s.p[1].lp = 2000;
+    let mut d = s.duel();
+    while d.ask.is_some() && d.live.turn == 3 {
+        d.play(choose(&d, 2).unwrap()).unwrap();
+    }
+    assert_eq!(d.base.over, Some((0, Reason::Lp)));
+}
+/// TG-07 bị phá thì kéo theo một quái từ 1.800 công trở xuống: đổi ngang là mất cả hai con.
+#[test]
+fn no_bot_trades_into_a_monster_that_takes_another_with_it() {
+    let mut s = stage(3).at(Stage::BattleStep);
+    s.unit(0, "JJ31");
+    s.unit(0, "JJ31");
+    s.unit(1, "TG-07");
+    s.p[1].lp = 1500;
+    let d = s.duel();
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_ne!(o.act, Act::Attack, "mã {level}");
+    }
+}
+/// Con ngang công phải để dành cho quái thủ, vì quái thủ nuốt trọn đòn của con đánh nó.
+#[test]
+fn an_equal_attacker_is_not_spent_before_a_stronger_one() {
+    let mut s = stage(3).at(Stage::BattleStep);
+    s.unit(0, "TG-09");
+    s.unit(0, "TG-09");
+    s.unit(0, "TB19");
+    s.unit(0, "PT1");
+    s.unit(1, "PT1");
+    s.wall(1, "TG-09", true);
+    s.p[1].lp = 4100;
+    let mut d = s.duel();
+    while d.ask.is_some() && d.live.turn == 3 {
+        d.play(choose(&d, 2).unwrap()).unwrap();
+    }
+    assert_eq!(d.base.over, Some((0, Reason::Lp)));
+}
+/// Có con mạnh hơn diệt được thì không ai đổi quái.
+#[test]
+fn no_bot_trades_when_a_stronger_monster_does_the_job() {
+    for level in 1..=3 {
+        let mut s = stage(3).at(Stage::BattleStep);
+        s.unit(0, "PT1");
+        let big = s.unit(0, "TG-09");
+        s.unit(1, "PT1");
+        s.p[1].lp = 2000;
+        let mut d = s.duel();
+        let o = d.q().opts[choose(&d, level).unwrap()];
+        assert_eq!((o.act, o.card), (Act::Attack, Some(big)), "mã {level}");
+        while d.ask.is_some() && d.live.turn == 3 {
+            d.play(choose(&d, level).unwrap()).unwrap();
+        }
+        assert_eq!(d.base.over, Some((0, Reason::Lp)), "mã {level}");
+        assert_eq!(d.live.units(0).count(), 2, "mã {level}");
+    }
+}
+/// PT10 chỉ chặn một đòn mỗi lượt: đòn đổi quái thì bỏ qua, để dành cho đòn đánh thẳng.
+#[test]
+fn the_bot_saves_its_only_negation_for_the_killing_blow() {
+    for level in [1, 3] {
+        let mut s = stage(4).at(Stage::BattleStep);
+        s.p[0].lp = 1300;
+        let mine = s.unit(0, "CS4");
+        let shield = s.open(0, "PT10");
+        let even = s.unit(1, "CS4");
+        s.unit(1, "TG-09");
+        let mut d = s.duel();
+        d.hit(even, Some(mine));
+        while d.who() != 0 {
+            d.pass();
+        }
+        assert!(d.can(Act::Activate, shield));
+        let o = d.q().opts[choose(&d, level).unwrap()];
+        assert_eq!(o.act, Act::Pass, "mã {level}");
+    }
+}
+/// Thua quái bên kia và không làm được gì ngay thì úp, không đứng công chịu đòn.
+#[test]
+fn a_weaker_monster_is_set_in_front_of_a_stronger_one() {
+    let mut s = stage(3);
+    let mine = s.hand(0, "5B5");
+    s.unit(1, "BR-02");
+    let d = s.duel();
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o, Opt::card(Act::Set, mine), "mã {level}");
+    }
+}
+/// Hai quái đang bị đè thì gộp lại thành con vượt được quái bên kia.
+#[test]
+fn stuck_monsters_become_one_that_wins() {
+    let mut s = stage(3);
+    for _ in 0..2 {
+        s.unit(0, "BD1");
+    }
+    let boss = s.extra(0, "BD-E4");
+    s.unit(1, "CP11");
+    let d = s.duel();
+    assert!(d.can(Act::Xyz, boss));
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o, Opt::card(Act::Xyz, boss), "mã {level}");
+    }
+}
+/// Lá tìm được có thể là lá nên gọi thường, nên tìm trước.
+#[test]
+fn the_bot_searches_before_its_normal_summon() {
+    let mut s = stage(3);
+    s.hand(0, "CE1-MM4");
+    s.hand(0, "PT1");
+    let find = s.hand(0, "MM-18");
+    s.deck(0, "MM-01");
+    let d = s.duel();
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o, Opt::card(Act::Activate, find), "mã {level}");
+    }
+}
+/// Một quái úp không được làm cả dàn quái 1.400 công đứng im.
+#[test]
+fn a_face_down_monster_does_not_freeze_a_fair_attacker() {
+    let mut s = stage(3);
+    let mine = s.unit(0, "TB18");
+    s.wall(1, "GS15", false);
+    for (o, level) in minds(&s.clone().duel()).into_iter().zip(1..) {
+        assert_eq!(o.act, Act::Go(Stage::BattleStart), "mã {level}");
+    }
+    let d = s.at(Stage::BattleStep).duel();
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o, Opt::card(Act::Attack, mine), "mã {level}");
+    }
+}
+/// Lá tự gọi được thì để dành lượt gọi thường cho lá kia.
+#[test]
+fn a_card_that_calls_itself_leaves_the_normal_summon() {
+    let mut s = stage(3);
+    s.unit(0, "5B9");
+    let free = s.hand(0, "5B5");
+    let other = s.hand(0, "CS7");
+    let d = s.duel();
+    assert!(d.can(Act::OwnWay, free) && d.can(Act::Summon, other));
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o, Opt::card(Act::OwnWay, free), "mã {level}");
+    }
+}
+/// Con mạnh hơn chưa đánh thì giữ bẫy lại.
+#[test]
+fn a_trap_waits_for_the_stronger_attacker() {
+    let mut s = stage(4).at(Stage::BattleStep);
+    let small = s.unit(1, "CKG10");
+    s.unit(1, "TG-09");
+    let trap = s.set(0, "LK-14");
+    let mut d = s.duel();
+    d.go(Act::Attack, small);
+    while d.who() != 0 {
+        d.pass();
+    }
+    assert!(d.may_use(trap));
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o.act, Act::Pass, "mã {level}");
+    }
+}
+/// Không trả gần hết LP để chặn một quái thường 500 công.
+#[test]
+fn a_costly_negation_is_not_spent_on_a_tiny_summon() {
+    let mut s = stage(4);
+    s.p[0].lp = 900;
+    let no = s.set(0, "US20");
+    let foe = s.hand(1, "CKG10");
+    let mut d = s.duel();
+    d.go(Act::Summon, foe);
+    while d.who() != 0 {
+        d.pass();
+    }
+    assert!(d.may_use(no));
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o.act, Act::Pass, "mã {level}");
+    }
+}
+/// Gọi đặc biệt trước quái mạnh hơn thì đứng thủ.
+#[test]
+fn a_special_summon_that_would_lose_stands_in_defense() {
+    let mut s = stage(3);
+    s.p[0].normal = 0;
+    let mine = s.hand(0, "AH-05");
+    s.unit(1, "AH-03");
+    let mut d = s.duel();
+    let i = d.find(Act::OwnWay, Some(mine)).unwrap();
+    d.play(i).unwrap();
+    while d.q().ask == Ask::Slot {
+        d.play(0).unwrap();
+    }
+    assert_eq!(d.q().ask, Ask::Stance);
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o.n, 1, "mã {level}");
+    }
+}
+/// Tăng công tạm chỉ có nghĩa khi còn đánh được.
+#[test]
+fn a_turn_long_boost_waits_for_a_battle() {
+    for (turn, at) in [(1, Stage::Main1), (3, Stage::Main2)] {
+        let mut s = stage(turn).at(at);
+        s.unit(0, "5B5");
+        let boost = s.hand(0, "5B23");
+        let d = s.duel();
+        assert!(d.may_use(boost));
+        for (o, level) in minds(&d).into_iter().zip(1..) {
+            assert_ne!(o, Opt::card(Act::Activate, boost), "lượt {turn} mã {level}");
+        }
+    }
+}
+/// Trang bị đặt lên con nhờ nó mà thắng được đòn, không theo ô đứng.
+#[test]
+fn an_equip_goes_where_it_wins_a_fight() {
+    for two in [["CS1", "CS7"], ["CS7", "CS1"]] {
+        let mut s = stage(3);
+        let mine = two.map(|k| s.unit(0, k));
+        s.unit(1, "TG-09");
+        let gear = s.hand(0, "CS14");
+        let mut d = s.duel();
+        d.go(Act::Activate, gear);
+        assert_eq!(d.q().ask, Ask::Target);
+        let best = mine[usize::from(two[0] != "CS7")];
+        // Tập sự cố ý lấy lựa chọn có lợi đầu tiên.
+        for (o, level) in minds(&d).into_iter().zip(1..).take(2) {
+            assert_eq!(o.card, Some(best), "mã {level}");
+        }
+    }
+}
+/// Bỏ lá chưa dùng được, giữ bẫy.
+#[test]
+fn a_discard_takes_the_card_that_cannot_be_played() {
+    let mut s = stage(3);
+    let draw = s.hand(0, "PK21");
+    s.hand(0, "PK7");
+    let heavy = s.hand(0, "CP11");
+    let mut d = s.duel();
+    d.go(Act::Activate, draw);
+    assert!(matches!(d.q().ask, Ask::Cost | Ask::Discard));
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_eq!(o.card, Some(heavy), "mã {level}");
+    }
+}
+/// Đánh là thắng thì đánh, không đem quái đi dung hợp.
+#[test]
+fn a_fusion_does_not_spend_a_winning_attack() {
+    let mut s = stage(3);
+    s.unit(0, "TB9");
+    s.unit(0, "TB15");
+    s.extra(0, "TB-E1");
+    let fuse = s.hand(0, "CP27");
+    s.p[1].lp = 3400;
+    let d = s.duel();
+    assert!(d.may_use(fuse));
+    for level in [1, 2] {
+        let o = d.q().opts[choose(&d, level).unwrap()];
+        assert_eq!(o.act, Act::Go(Stage::BattleStart), "mã {level}");
+    }
+}
+/// Bẫy tay ở trên tay mới có ích.
+#[test]
+fn a_hand_trap_stays_in_the_hand() {
+    let mut s = stage(3);
+    let trap = s.hand(0, "AH-02");
+    s.unit(1, "AH-03");
+    let d = s.duel();
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_ne!(o.card, Some(trap), "mã {level}");
+    }
+}
+/// Lá Sân y hệt lá đang nằm thì giữ lại.
+#[test]
+fn a_second_copy_of_my_own_field_stays_in_hand() {
+    let mut s = stage(1);
+    s.open(0, "CP43");
+    let spare = s.hand(0, "CP43");
+    let d = s.duel();
+    assert!(d.may_use(spare));
+    for (o, level) in minds(&d).into_iter().zip(1..) {
+        assert_ne!(o, Opt::card(Act::Activate, spare), "mã {level}");
+    }
+}
 /// Hai quái cùng sức đứng ở hai thế: nước đi phải theo bàn nhìn thấy, không theo mã nội bộ của lá.
 #[test]
 fn attack_order_ignores_internal_card_numbers() {
@@ -461,27 +749,29 @@ fn a_visible_piercing_attack_ends_the_duel_first() {
 }
 
 /// Quái nhỏ nhất không lọt vào ba nước có điểm cao nhất. Dùng nó phá tường
-/// giữ được 4.000 sát thương đánh thẳng, đủ kết thúc lượt này.
+/// giữ được 4.000 sát thương đánh thẳng, đủ kết thúc lượt này. Chiến thuật cũng phải thấy.
 #[test]
-fn expert_saves_the_heavy_hitters_for_direct_damage() {
+fn the_heavy_hitters_are_saved_for_direct_damage() {
     let mut s = stage(3).at(Stage::BattleStep);
-    let first = s.unit(0, "TG-09");
+    s.unit(0, "TG-09");
     s.unit(0, "TB19");
     s.unit(0, "PT1");
     let small = s.unit(0, "CKG10");
     s.wall(1, "TL-02", true);
     s.p[1].lp = 3900;
-    let mut d = s.duel();
-    assert_eq!(mind(&d), (Act::Attack, Some(first)));
-    assert_eq!(
-        d.q().opts[choose(&d, 2).unwrap()],
-        Opt::card(Act::Attack, small)
-    );
-    assert_eq!(choose(&d, 255), choose(&d, 2));
-    while d.ask.is_some() && d.live.turn == 3 {
-        d.play(choose(&d, 2).unwrap()).unwrap();
+    let start = s.duel();
+    for level in [1, 2, 255] {
+        let mut d = start.clone();
+        assert_eq!(
+            d.q().opts[choose(&d, level).unwrap()],
+            Opt::card(Act::Attack, small),
+            "mã {level}"
+        );
+        while d.ask.is_some() && d.live.turn == 3 {
+            d.play(choose(&d, level).unwrap()).unwrap();
+        }
+        assert_eq!(d.base.over, Some((0, Reason::Lp)), "mã {level}");
     }
-    assert_eq!(d.base.over, Some((0, Reason::Lp)));
 }
 
 /// Cùng hai tên trong danh sách tìm bài nhưng Uid của chúng đổi chỗ. Người chơi
