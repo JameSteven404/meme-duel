@@ -121,13 +121,16 @@ namespace MemeDuel
             var seen=new HashSet<string>();
             for(int game=0;game<4;game++){
                 yield return Opening(game);
+                int still=0;
                 for(int step=0;step<320&&!Board.Over;step++){
                     for(int k=0;k<240&&!canPlay&&Board.actor==0;k++)yield return Drawn;
                     stage.CancelScene();wait=0;yield return Drawn;
                     int rev=Board.rev;
                     if(canPlay){Hint();yield return Drawn;Answer(picked);}else Advance(1);
                     for(int k=0;k<30&&Board.rev==rev;k++)yield return Drawn;
-                    if(Board.rev==rev){Debug.Log("Motion • game "+game+" stops at "+rev+" • actor "+Board.actor+" canPlay "+canPlay+" busy "+stage.Busy+" wait "+wait+" saving "+(moveSave!=null)+" overlay "+overlay+" awaits "+stage.AwaitsAnswer);break;}
+                    // The game may move on by itself in the frame before, and then its scene has to end first.
+                    if(Board.rev==rev){Verify(++still<8,"game "+game+" stops at "+rev+" • actor "+Board.actor+" busy "+stage.Busy+" wait "+wait);continue;}
+                    still=0;
                     var c=stage.Shot;
                     string key=string.Join("-",c.kind,c.entry??"",stage.PlannedSpotlight?"big":"small",c.side).Replace("--","-");
                     if(!stage.Busy||!seen.Add(key))continue;

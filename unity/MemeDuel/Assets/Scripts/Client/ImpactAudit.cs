@@ -187,7 +187,13 @@ namespace MemeDuel
             packet=Engine.Review(clip.tape,step);ForgetScenes();
             var a=Board;
             packet=Engine.Review(clip.tape,step,1);eventsSeen=packet.told;TellEvents(a);
+            // The rival may answer an attack first. The blow is the packet that takes the points.
+            for(int more=0;more<4&&Board.sides[seat].lp==a.sides[seat].lp;more++){
+                a=Board;ForgetScenes();
+                packet=Engine.Review(clip.tape,a.rev,1);eventsSeen=packet.told;TellEvents(a);
+            }
             var b=Board;
+            Verify(b.sides[seat].lp<a.sides[seat].lp,"a blow to sample in "+clip.key+" from step "+step);
             foreach(float dt in new[]{.01667f,.03333f,.057f,.085f,.124f,.17f}){
                 stage.Play(a,b,true,true);
                 Verify(!stage.Announced(b),"old verdict at the start of a new take "+dt);

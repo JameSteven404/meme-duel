@@ -381,7 +381,8 @@ namespace MemeDuel
             }
             foreach(string cue in new[]{"slam","shatter","linkup","succeed"})Verify(heard.Contains(cue),"never heard "+cue);
             // One cue of each kind on a quiet table. An empty answer means the scene itself makes the sound later.
-            stage.CancelScene();
+            // The cat of the last film may still be chewing, and it would close its mouth here.
+            stage.CancelScene();stage.ResetCompanions();
             Board.resolution=Array.Empty<ResolvedLink>();
             foreach(var (kind,sound) in new[]{("setunit","flip"),("set","flip"),("draw","draw"),("roll","coinland"),("spell","chain"),("trap","trap"),("effect",""),("damage",""),("heal",""),("break","")}){
                 heard.Clear();
