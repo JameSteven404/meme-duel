@@ -1,6 +1,6 @@
 # Phòng LAN cho hai người
 
-Máy chủ giữ ván đấu trong RAM và gọi `meme-duel-room`. Hai máy cần cùng giao thức, phiên bản gói, `RULESET` và bản băm BLAKE2s của toàn bộ catalog tuần tự hóa, kể cả thứ tự lá, bộ mẫu và chiến thuật. Hai bên đối chiếu trước khi phát bài. Máy khách chỉ nhận quan sát của ghế 1. Seed, băng đấu và quan sát của ghế 0 ở lại máy chủ. **Chọn người mình tin làm chủ phòng** vì người kiểm soát máy đó có thể đọc bộ nhớ hoặc thay phần mềm.
+Máy chủ giữ ván đấu trong RAM và gọi `meme-duel-room`. Hai máy cần cùng giao thức, phiên bản gói, `RULESET` và bản băm BLAKE2s của toàn bộ catalog tuần tự hóa, kể cả thứ tự lá, bộ mẫu và chiến thuật. Hai bên đối chiếu trước khi phát bài. Máy khách chỉ nhận quan sát của ghế 1, và từ chối gói có ghế, ô, mã lá không tồn tại hoặc lời mà lõi của mình không nói được. Seed, băng đấu và quan sát của ghế 0 ở lại máy chủ. **Chọn người mình tin làm chủ phòng** vì người kiểm soát máy đó có thể đọc bộ nhớ hoặc thay phần mềm.
 
 Dùng IPv4 cụ thể thuộc 10/8, 172.16/12, 192.168/16 hoặc `127.0.0.1` khi thử trên một máy. Phần kết nối Rust dùng trực tiếp IPv4. Unity có thể tra địa chỉ máy cục bộ theo tên máy khi không tìm thấy giao diện mạng. Trò chơi không dò mạng, không sửa tường lửa và không cần máy trung gian. Giới hạn địa chỉ không chứng minh hai máy ở cùng Wi-Fi vì mạng riêng có thể được định tuyến qua VPN.
 
@@ -96,7 +96,7 @@ Mỗi bước có 20 giây, bước hai thêm 5 giây cho cảnh xu bay. Hết g
 
 ## Truyền tin và giới hạn
 
-Mở đầu TCP có chỉ báo ngắn chưa xác thực cho trạng thái phòng. Sau đó [Snow](https://docs.rs/snow/0.10.3/snow/) chạy [Noise NNpsk0](https://noiseprotocol.org/noise.html#pre-shared-symmetric-keys) với 25519, ChaChaPoly và BLAKE2s. PSK được dẫn xuất từ 52 ký tự ngẫu nhiên độc lập do [getrandom](https://docs.rs/getrandom/latest/getrandom/) cấp. Vé nối lại là 32 byte ngẫu nhiên khác, chỉ trao trong kênh đã mã hóa. Mỗi lần nối bắt tay mới. Giao thức bảo vệ nội dung khi truyền, vẫn có thể quan sát địa chỉ, kích thước và thời điểm gửi.
+Mở đầu TCP có chỉ báo ngắn chưa xác thực cho trạng thái phòng. Sau đó [Snow](https://docs.rs/snow/0.10.3/snow/) chạy [Noise NNpsk0](https://noiseprotocol.org/noise.html#pre-shared-symmetric-keys) với 25519, ChaChaPoly và BLAKE2s. PSK được dẫn xuất từ 52 ký tự ngẫu nhiên độc lập do [getrandom](https://docs.rs/getrandom/latest/getrandom/) cấp. Vé nối lại là 32 byte ngẫu nhiên khác, chỉ trao trong kênh đã mã hóa. Mỗi lần nối bắt tay mới. Chủ chào mọi kết nối ngay, chỉ bắt tay với kết nối đã gửi đủ bản ghi đầu, và bỏ kết nối im lặng quá 3 giây, nên nó không chặn được khách thật. Giao thức bảo vệ nội dung khi truyền, vẫn có thể quan sát địa chỉ, kích thước và thời điểm gửi.
 
 Mỗi bản ghi có độ dài u16 theo thứ tự byte mạng. Phần mã hóa chứa loại, cờ nối và tối đa 60 KiB dữ liệu. Trạng thái tối đa 4 MiB, lệnh tối đa 4 KiB. Có thời hạn 3 giây cho một thông điệp hoàn chỉnh. Mỗi tiến trình có tối đa bốn worker. Mỗi phiên giữ tối đa 16 lệnh và 64 sự kiện đang chờ, với tổng dung lượng sự kiện tối đa 8 MiB. Khi một sự kiện bắt buộc vượt giới hạn, phiên kết thúc với lỗi `busy`.
 

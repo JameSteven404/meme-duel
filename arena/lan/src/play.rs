@@ -210,6 +210,7 @@ mod tests {
     use super::*;
     use crate::duel::Duel;
     use crate::protocol::Style;
+    use crate::wire::Caller;
     use crate::Session;
     use serde_json::Value;
     use std::net::{Ipv4Addr, TcpListener, TcpStream};
@@ -224,7 +225,8 @@ mod tests {
         let host = Session::spawn(move |ui| {
             let (stream, _) = socket.accept().unwrap();
             socket.set_nonblocking(true).unwrap();
-            let mut w = Wire::accept(stream, ui.stop(), false, &Zeroizing::new([7; 32]))?;
+            let caller = Caller::greet(stream, ui.stop(), false)?;
+            let mut w = caller.answer(&Zeroizing::new([7; 32]))?;
             let listener = Listener::new(socket, ui.stop(), 1)?;
             let decks = ["meo".into(), "ai-hoi".into()];
             let mut table = Duel::start(decks, first as u8, [Style::default(); 2])?;
