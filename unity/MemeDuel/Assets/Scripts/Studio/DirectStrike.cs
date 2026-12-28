@@ -139,9 +139,10 @@ namespace MemeDuel
             float visible=Ease(.016f,.074f,time)*(1-(strike.Full?Ease(.72f,1.06f,time):Ease(.82f,.98f,ActionTime)));
             if(visible<=0)return;
             bool local=Shot.dest==0;
-            var point=new Vector2(local?268:1344,local?752:161);
+            var point=new Vector2(local?268:1344,local?752:221);
             float scale=1+.43f*(1-Ease(.043f,.182f,time));
-            point.y-=(1-Mathf.Exp(-time*5.3f))*41;
+            // It rises away from the own points. The rival's stand above it already.
+            if(local)point.y-=(1-Mathf.Exp(-time*5.3f))*41;
             point.x+=Mathf.Exp(-time*17)*(local?-34:24);
             var matrix=GUI.matrix;
             G.Rotate(local?5:-5,point);
