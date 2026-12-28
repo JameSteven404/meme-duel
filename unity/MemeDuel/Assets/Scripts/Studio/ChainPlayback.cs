@@ -22,6 +22,14 @@ namespace MemeDuel
         readonly List<ChainBeat> chainBeats=new List<ChainBeat>(12);
         int chainCursor;
         bool resultSound,chainTableHeld,turnFirst;
+        // The next step of an open chain comes by itself in a moment. The panel stays up for it instead of
+        // going away and coming back, and the match may go on meanwhile.
+        const float LongestStay=.8f,PanelFade=.18f;
+        internal bool AnswerComes;
+        internal bool AwaitsAnswer=>Responding&&AnswerComes&&stayed>0&&stayed<LongestStay;
+        // This scene can stay, and it took over a panel that was up already.
+        bool stays,steady;
+        float stayed;
         internal bool ShowingTurn=>Responding&&linkPhase==LinkPhase.Turn;
         internal bool Pointing=>Responding&&linkPhase==LinkPhase.Point;
         LinkPhase linkPhase;
@@ -58,7 +66,7 @@ namespace MemeDuel
             chainBeats.Clear();
             chainMid=float.NaN;chainRects.Clear();
             chainCursor=currentLink=0;
-            resultSound=wasReply=chainTableHeld=turnFirst=false;
+            resultSound=wasReply=chainTableHeld=turnFirst=stays=steady=false;stayed=0;
         }
         void QueueLink(LinkPhase phase,int index,float length)
         {
@@ -109,7 +117,11 @@ namespace MemeDuel
                 }
             }
             if(chainBeats.Count>0)StartChainBeat(0);
-            else replies.Clear();
+            else if(steady){
+                // The answer was to pass. All that is left is to take the panel away.
+                QueueLink(LinkPhase.Attach,replies.Count-1,.95f);
+                replyTime=replyLength-PanelFade;currentLink=replies.Count-1;linkPhase=LinkPhase.Attach;
+            }else replies.Clear();
         }
         // Long words stay longer. Those that a link above has just said need no second reading.
         float ReadTime(int index)
@@ -163,6 +175,11 @@ namespace MemeDuel
         {
             if(!Responding)return false;
             replyTime+=dt;
+            if(stays&&AnswerComes&&stayed<LongestStay&&replyTime>=replyLength-PanelFade){
+                if(deferredSound!=null)ScheduleAfterReply();
+                stayed+=Mathf.Max(dt,.001f);
+                replyTime=replyLength-PanelFade;
+            }
             if(replyTime>=replyLength){
                 dt=replyTime-replyLength;
                 RevealChainTable();

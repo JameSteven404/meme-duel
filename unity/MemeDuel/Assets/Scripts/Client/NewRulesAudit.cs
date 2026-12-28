@@ -213,6 +213,8 @@ namespace MemeDuel
         {
             if(shownRev==Board)yield break;
             shownRev=Board;
+            // Each scene is watched by itself. The chain audit sees the panel wait for the next answer.
+            stage.AnswerComes=false;
             var links=Board.resolution;
             foreach(var l in links){
                 Verify(l.outcome is "applied" or "negated" or "lost","every link of a film has ended: "+l.outcome);

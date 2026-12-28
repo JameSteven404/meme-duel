@@ -212,6 +212,8 @@ namespace MemeDuel
         }
         void FinishTiming()
         {
+            // Only if the table has nothing of its own to tell after the panel.
+            stays=replies.Count>0&&!wasReply&&queued==null&&Duration<=.12f&&lifeFrom[0]==lifeTo[0]&&lifeFrom[1]==lifeTo[1];
             bodyLength=Duration;Duration+=endingLength;
             if((wasReply||turnFirst||pointer!=null||exits.Count>0||held.Count>0||simpleFly&&destination!=null)&&replyLength>0){
                 // Play() has planned landing positions from the final snapshot.

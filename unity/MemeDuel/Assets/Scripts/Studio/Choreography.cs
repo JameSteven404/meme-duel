@@ -251,7 +251,9 @@ namespace MemeDuel
         }
         public void Play(Board previous,Board goal,bool full,bool review=false)
         {
+            bool up=AwaitsAnswer;float column=chainMid;
             CancelScene();
+            if(up){steady=true;chainMid=column;}
             reviewHand=review;
             var whole=goal;queuedFull=full;
             if(TurnEnd(previous,goal) is Board end)goal=end;

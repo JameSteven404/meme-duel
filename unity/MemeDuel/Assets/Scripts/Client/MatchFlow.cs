@@ -267,6 +267,7 @@ namespace MemeDuel
                 return;
             }
             bool focus=isReview||!profile.shortEffects;
+            stage.AnswerComes=Board.chain.Length>0&&!Board.Over&&!NetworkMatch&&!Training&&!studying&&(isReview?playingReplay&&Board.rev<endStep:Board.actor==1);
             stage.Play(prev,Board,focus,isReview);
             GUIReset();
             Record(Board);
@@ -289,7 +290,7 @@ namespace MemeDuel
         {
             if(wait>.27f||wait<=.06f||isReview||NetworkMatch||studying||Training||
                moveSave!=null||needsSave||overlay!=Overlay.None||waitingForSeal||
-               stage.Busy||match?.level!=2||packet==null||packet.thought||Board.Over||Board.actor!=1||
+               stage.Busy&&!stage.AwaitsAnswer||match?.level!=2||packet==null||packet.thought||Board.Over||Board.actor!=1||
                Timed&&match.clock[1]<1)return;
             botFrames?.BeginThought();
             Engine.Think(Board.rev,match.level,botFrames);

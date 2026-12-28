@@ -51,7 +51,7 @@ namespace MemeDuel
             }
         }
 
-        float ResponseOpacity=>Ease(0,.18f,replyTime)*(1-Ease(replyLength-.18f,replyLength,replyTime));
+        float ResponseOpacity=>(steady?1:Ease(0,PanelFade,replyTime))*(1-Ease(replyLength-PanelFade,replyLength,replyTime));
         // How far the dark layer of a chain, a big summon or an ending covers the table.
         public float CoverOpacity=>Pointing?0:Responding?ResponseOpacity:Finale?closing?Ease(.95f,1.25f,OutroTime):Ease(0,.21f,OutroTime):Spotlight?SummonOpacity:0;
         void DrawResponse()

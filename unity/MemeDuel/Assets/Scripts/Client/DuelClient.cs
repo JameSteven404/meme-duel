@@ -306,7 +306,7 @@ namespace MemeDuel
                     if(page==Place.Arena){
                         TrackLife();
                         if(dealing){if(!paused&&flying&&passage==null)TickDeal(dt*tempo);}
-                        else if(!paused&&!stage.Busy&&!LeavingTable&&(!isAudit||scenario!="long"&&scenario!="recovery"&&scenario!="room"))Advance(dt*tempo);
+                        else if(!paused&&(!stage.Busy||stage.AwaitsAnswer)&&!LeavingTable&&(!isAudit||scenario!="long"&&scenario!="recovery"&&scenario!="room"))Advance(dt*tempo);
                     }else if(page==Place.Toss)TickToss(dt);
                     else if(page==Place.Lines)TalkTick(dt);
                     else if(page==Place.Mascots&&spinPet&&!profile.reduced)stage.spin=Mathf.Repeat(stage.spin+dt*51,360);

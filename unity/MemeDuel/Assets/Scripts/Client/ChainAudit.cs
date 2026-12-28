@@ -29,9 +29,11 @@ namespace MemeDuel
             yield return Demonstrate("Chuỗi dài");
             Verify(isReview&&reel.clips[archivePick].key=="chain","the chain clip opens");
             var added=new List<int>();var solved=new List<int>();
-            bool sealing=false,paused=false;int longest=0;
+            bool sealing=false,paused=false;int longest=0,kept=0;Board awaited=null;
             for(int k=0;k<9000&&(playingReplay||stage.Busy);k++){
                 yield return Drawn;
+                if(awaited!=null&&Board!=awaited){kept++;Verify(stage.Responding,"the panel stays up for the next answer");}
+                awaited=stage.AwaitsAnswer?Board:null;
                 if(!stage.Responding||stage.ShowingTurn||stage.Pointing)continue;
                 int link=stage.LinkNow;
                 Verify(link>=1&&link<=stage.VisibleLinks,"visible link "+link);
@@ -76,7 +78,7 @@ namespace MemeDuel
                 Verify(page==Place.Academy&&CurrentStudy.key=="chain","the lesson on chains");
                 Home();
             }
-            Debug.Log("Chain PASS • "+longest+" links in, sealed, "+solved.Count+" results on the panel");
+            Debug.Log("Chain PASS • "+longest+" links in, sealed, "+solved.Count+" results on the panel, kept up "+kept+" times");
         }
     }
 }
