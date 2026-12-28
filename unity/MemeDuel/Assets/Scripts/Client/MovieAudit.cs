@@ -16,7 +16,7 @@ namespace MemeDuel
         const int movieRate=30;
         bool recording,filmingMatch;
         float cursorOpacity;
-        int tapFrame=-100;
+        int tapFrame=-100,pressFrame=-100;
         Vector2 tip,tapAt;
         readonly List<string> segments=new List<string>();
         void Mark(string title)
@@ -31,7 +31,7 @@ namespace MemeDuel
                 // The test pointer presses while the screen is being drawn, and a screen that changes stops drawing there.
                 // A mouse presses before that, so no player sees this frame. The places it offers next light up one frame later.
                 // The film keeps the frame before both.
-                if(frame>0&&frame-tapFrame is 0 or 1){File.Copy(Path.Combine(audit,Name(frame-1)+".jpg"),Path.Combine(audit,Name(frame)+".jpg"),true);sampleCount++;}
+                if(frame>0&&frame-pressFrame is 0 or 1){File.Copy(Path.Combine(audit,Name(frame-1)+".jpg"),Path.Combine(audit,Name(frame)+".jpg"),true);sampleCount++;}
                 else Snap(Name(frame),true);
                 frame++;
                 audioBus.CaptureFrame();
@@ -40,7 +40,7 @@ namespace MemeDuel
         void MovieCursor()
         {
             if(Event.current.type!=EventType.Repaint)return;
-            float age=(frame-tapFrame)/11f;
+            float age=(frame-tapFrame)/6f;
             if(age>=0&&age<1f){
                 float radius=Mathf.Lerp(11,42,1-(1-age)*(1-age));
                 var a=tapAt+Vector2.right*radius;
@@ -76,16 +76,21 @@ namespace MemeDuel
         {
             if(cursorOpacity<=0)tip=target+new Vector2(-69,39);
             var from=tip;
+            // What it passes over stays dark. Only its goal lights up.
+            G.Probe=noPointer;
             for(int k=1;k<=travel;k++){
                 float u=k/(float)travel;
                 tip=Vector2.Lerp(from,target,Mathf.SmoothStep(0,1,u))+Vector2.up*Mathf.Sin(u*Mathf.PI)*18;
                 cursorOpacity=Mathf.Min(1,cursorOpacity+.2f);
-                G.Probe=tip;
+                if(k==travel)G.Probe=target;
                 yield return Drawn;
             }
-            yield return Frames(hold);
+            // A card in the hand takes a moment to rise. The ring then opens and closes on the screen that is pressed.
+            yield return Frames((label.StartsWith("hand",StringComparison.Ordinal)?Mathf.Max(hold,8):hold)-4);
             tapFrame=frame;tapAt=target;
-            G.Probe=target;G.ProbeClick=true;
+            yield return Frames(4);
+            pressFrame=frame;
+            G.ProbeClick=true;
             yield return Drawn;
             Verify(G.Consumed,"movie click "+label+" at "+frame);++clicks;
             if(fade){
