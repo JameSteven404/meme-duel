@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 namespace MemeDuel
@@ -10,6 +11,9 @@ namespace MemeDuel
         // From the menu to the table there may be no frame that shows a bare cut, and no hand that moves behind the cover.
         IEnumerator PassageTest()
         {
+            // Reading every drawn text for old names costs more than the frames that are timed here.
+            G.Drawn=null;
+            yield return MatchPrepared();
             profile.custom=null;profile.reduced=profile.shortEffects=false;profile.difficulty=1;replies=Replies.Never;
             var heard=new List<string>();
             seedForTest=8100;Change(Place.Setup);yield return Drawn;
@@ -21,7 +25,7 @@ namespace MemeDuel
             yield return Press("ĐI TRƯỚC");
             audioBus.Heard=heard.Add;
             for(int k=0;k<600&&passage==null;k++)yield return Drawn;
-            Verify(passage!=null&&page==Place.Toss,"the passage starts over the coin");Snap("cover");
+            Verify(passage!=null&&page==Place.Toss,"the passage starts over the coin");
             yield return Ride("toss",heard,false);
             Verify(match.first==0&&Board.turn==1,"the chosen player begins");
 
@@ -34,6 +38,7 @@ namespace MemeDuel
             Change(Place.Chapters);yield return Drawn;
             heard.Clear();StartGame(0,true);yield return Drawn;
             yield return Ride("skip",heard,true);
+            G.Drawn=CollectOldNames;
 
             // A saved match and a lesson have no deal, so the table is live as soon as it shows.
             Home();yield return Drawn;
@@ -57,18 +62,52 @@ namespace MemeDuel
             for(int k=0;k<300&&passage!=null;k++)yield return Drawn;
             Verify(passage==null&&page==Place.Home,"a failed start uncovers the menu");
             audioBus.Heard=null;Home();
+            var written=File.GetLastWriteTimeUtc(Journal.PathOf("player"));
+            Home();
+            Verify(File.GetLastWriteTimeUtc(Journal.PathOf("player"))==written,"nothing changed, nothing written");
         }
+        // A player spends longer in the menus than a test does.
+        IEnumerator MatchPrepared()
+        {
+            for(int k=0;k<3000&&!matchReady;k++)yield return Drawn;
+            Verify(matchReady,"the menus prepare the match");
+        }
+        // Main thread work of this frame, without the wait for the screen: from Update to the end of the GUI.
+        readonly System.Diagnostics.Stopwatch frameWork=new System.Diagnostics.Stopwatch();
         IEnumerator Ride(string name,List<string> heard,bool skip)
         {
             var rest=Vector2.zero;
             float landed=-1,opened=-1;
-            bool shot=false;
-            int flown=0;
-            var frames=new List<int>();
+            bool shot=false,wide=false,opens=false,snapped=false;
+            int flown=0,left=0;
+            // Each long frame as time/work and what was done in it. A frame's time is known one frame later.
+            var frames=new List<string>();
+            double work=0;string did="cover";
+            (bool dealt,bool set,int warm,int badges,int faces,int gc) seen=default;
+            void Look()
+            {
+                work=frameWork.Elapsed.TotalMilliseconds;
+                var now=(dealt:passage?.dealt!=null,set:page==Place.Arena,warm:stage.warmed,badges:(stage.Badge(0)?1:0)+(stage.Badge(1)?1:0),
+                    faces:prints.PreparedFaces,gc:GC.CollectionCount(0));
+                did=now.set&&!seen.set?"table":now.dealt&&!seen.dealt?"core":!now.set&&passage?.Cover>=1?"set-out":now.warm!=seen.warm?"warm"+seen.warm:"";
+                if(now.badges!=seen.badges)did+=" badge";
+                if(now.faces!=seen.faces)did+=" face";
+                if(now.gc!=seen.gc)did+=" gc";
+                if(passage?.Opening==true&&!opens){opens=true;did+=" open";}
+                seen=now;
+            }
+            void Note()
+            {
+                float ms=Time.unscaledDeltaTime*1000;
+                if(snapped)left++;
+                else if(ms>20||work>12)frames.Add(ms.ToString("0")+"/"+work.ToString("0")+" "+did.Trim());
+                snapped=false;
+            }
+            Look();did="cover";
             for(int k=0;k<1500&&passage!=null;k++){
                 bool before=page==Place.Arena;
                 yield return Drawn;
-                frames.Add(Mathf.RoundToInt(Time.unscaledDeltaTime*1000));
+                Note();Look();
                 if(passage==null)break;
                 flown=passage.shown.Count;
                 if(page!=Place.Arena){Verify(!before,"never back to the menu");continue;}
@@ -77,16 +116,17 @@ namespace MemeDuel
                     Verify(passage.Cover>=1,"the table arrives behind the cover "+passage.Cover);
                     if(skip){
                         yield return Press("Bỏ qua   [Space]");
+                        Look();snapped=true;
                         Verify(passage==null||passage.Opening,"one press opens the table");
                         if(passage==null)break;
                     }
                 }
                 if(passage.Opening&&opened<0)opened=Time.realtimeSinceStartup;
-                if(!shot&&!passage.Opening&&passage.sinceLanded>.3f){shot=true;Snap(name+"-tunnel");}
-                if(passage.Opening&&opened>0&&passage.Open>.35f&&passage.Open<.6f)Snap(name+"-open");
+                if(!shot&&!passage.Opening&&passage.sinceLanded>.3f){shot=snapped=true;Snap(name+"-tunnel");}
+                if(!wide&&passage.Open>.35f){wide=snapped=true;Snap(name+"-open");}
                 Verify(dealClock==0&&!canPlay,"nothing moves behind the cover");
             }
-            Debug.Log("Audit • passage "+name+" ms "+string.Join(" ",frames.FindAll(ms=>ms>20)));
+            Debug.Log("Audit • passage "+name+" ms/work "+string.Join(", ",frames)+" • "+left+" frames of the test itself left out");
             float gone=Time.realtimeSinceStartup;
             if(shot)Verify(flown>2,"the player's own cards fly past "+flown);
             Verify(passage==null&&page==Place.Arena&&landed>0,"the table is reached "+name);

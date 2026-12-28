@@ -255,6 +255,7 @@ namespace MemeDuel
         void Update()
         {
             if(fatal!=null||!hasLoaded)return;
+            if(isAudit)frameWork.Restart();
             try{
                 if(moveSave!=null&&moveSave.IsCompleted)FinishMoveSave(drain:false);
                 if(w!=Screen.width||h!=Screen.height){FinishDrag();w=Screen.width;h=Screen.height;stage.Resize(w/(float)Math.Max(1,h));}
