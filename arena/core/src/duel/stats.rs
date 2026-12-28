@@ -21,25 +21,36 @@ struct Layer {
     lasting: bool,
     change: Change,
 }
+fn newest(layers: &[Layer], test: fn(&Change) -> bool) -> Option<&Layer> {
+    layers
+        .iter()
+        .filter(|l| test(&l.change))
+        .max_by_key(|l| l.stamp)
+}
+fn origin(layers: &[Layer]) -> Option<&Layer> {
+    newest(layers, |c| matches!(c, Change::Original(_)))
+}
+/// "Trở thành" đang có hiệu lực.
+fn becomes(layers: &[Layer]) -> Option<&Layer> {
+    // "Gốc trở thành" từ hiệu ứng đã giải xoá "trở thành" có trước nó (ATK-6).
+    let wiped = origin(layers).filter(|l| !l.lasting).map_or(0, |l| l.stamp);
+    newest(layers, |c| matches!(c, Change::Is(_))).filter(|l| l.lasting || l.stamp >= wiped)
+}
+/// Cộng trừ có trước mốc này không còn được tính: "trở thành" từ hiệu ứng đã giải
+/// chứa sẵn chúng (ATK-4), loại duy trì thì không (ATK-7).
+fn after(layers: &[Layer]) -> u32 {
+    becomes(layers)
+        .filter(|l| !l.lasting)
+        .map_or(0, |l| l.stamp)
+}
 /// Số bên trong, có thể âm (ATK-11). Hiện ra thì lấy `max(0)`.
 fn value(printed: i32, layers: &[Layer]) -> i32 {
-    let newest = |test: fn(&Change) -> bool| {
-        layers
-            .iter()
-            .filter(|l| test(&l.change))
-            .max_by_key(|l| l.stamp)
-    };
     let number = |l: &Layer| match l.change {
         Change::Original(n) | Change::Is(n) | Change::Gain(n) => n,
         Change::Half => 0,
     };
-    let origin = newest(|c| matches!(c, Change::Original(_)));
-    // "Gốc trở thành" từ hiệu ứng đã giải xoá "trở thành" có trước nó (ATK-6).
-    let wiped = origin.filter(|l| !l.lasting).map_or(0, |l| l.stamp);
-    let is = newest(|c| matches!(c, Change::Is(_))).filter(|l| l.lasting || l.stamp >= wiped);
-    let start = is.or(origin).map_or(printed, number);
-    // "Trở thành" từ hiệu ứng đã giải chứa sẵn mọi cộng trừ trước nó (ATK-4), loại duy trì thì không (ATK-7).
-    let after = is.filter(|l| !l.lasting).map_or(0, |l| l.stamp);
+    let start = becomes(layers).or(origin(layers)).map_or(printed, number);
+    let after = after(layers);
     let gains: i32 = layers
         .iter()
         .filter(|l| matches!(l.change, Change::Gain(_)) && l.stamp >= after)
@@ -515,8 +526,8 @@ impl State {
         });
         last.map_or(self.row(u).atk, |l| l.1)
     }
-    pub(super) fn hidden_stats(&self, u: Uid) -> Stats {
-        let row = self.row(u);
+    /// Mọi thay đổi trên công, trên thủ, và hai số có đang đổi chỗ không.
+    fn layers(&self, u: Uid) -> (Vec<Layer>, Vec<Layer>, bool) {
         let (mut atk, mut def, mut swap) = (vec![], vec![], false);
         self.gifts(u, |s, g| {
             let n = |n: &Num| s.num(n, &s.quiet_cx(g.src), false);
@@ -540,6 +551,11 @@ impl State {
             }
             None::<()>
         });
+        (atk, def, swap)
+    }
+    pub(super) fn hidden_stats(&self, u: Uid) -> Stats {
+        let row = self.row(u);
+        let (atk, def, swap) = self.layers(u);
         let (a, d) = (value(row.atk, &atk), value(row.def, &def));
         if swap {
             Stats { atk: d, def: a }
@@ -567,10 +583,17 @@ impl State {
             || self.lasting().0.iter().any(|(src, _, e)| ops(&e.run).any(|o| matches!(o, Op::Lock { who, no, .. } if side(*who, seat, self.c(*src).ctrl) && test(no))))
     }
 
-    /// Mọi thứ đang tác động lên một quái ngửa, bằng lời.
+    /// Mọi thứ đang tác động lên một quái ngửa, bằng lời. Cộng trừ không còn được tính thì không kể.
     pub(super) fn marks(&self, u: Uid) -> Vec<Mark> {
         let mut out = vec![];
+        let (atk, def, _) = self.layers(u);
+        let (atk, def) = (after(&atk), after(&def));
         self.gifts(u, |s, g| {
+            if matches!(g.give, Give::Atk(_)) && g.stamp < atk
+                || matches!(g.give, Give::Def(_)) && g.stamp < def
+            {
+                return None;
+            }
             let print = s.c(g.src).print;
             let id = if g.lasting { i32::from(print) } else { -1 };
             out.push(Mark::new(
