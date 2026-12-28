@@ -60,6 +60,13 @@ namespace MemeDuel
             Line(p.x+3,p.y+4,p.x+14,p.y+19,Alpha(Ink,cursorOpacity),7);
             Line(p.x+6,p.y+8,p.x+14,p.y+19,Alpha(Ivory,cursorOpacity),3);
         }
+        // Cards the film has already stopped at. Null outside a filmed match.
+        HashSet<int> readCards;
+        // A viewer reads a card the first time it opens. Late in a long match nothing stops, so it stays under six minutes.
+        IEnumerator ReadCard(int id)
+        {
+            if(readCards!=null&&frame<9600&&readCards.Add(id))yield return Frames(60);
+        }
         IEnumerator Frames(int count)
         {
             for(int n=0;n<count;n++)yield return Drawn;
@@ -124,15 +131,15 @@ namespace MemeDuel
             Verify(page==Place.Setup,"free duel lobby");
             Mark("Chọn bộ bài");
             if(!curatedMatch)yield return Press(FullArtLabel);
-            yield return Frames(48);
+            yield return Frames(90);
             yield return Press("VÀO TRẬN");
             Verify(page==Place.Toss,"coin before the deal");
             Mark("Tung đồng xu");
-            yield return Frames(21);
+            yield return Frames(60);
             yield return Press(CoinSides[0]);
             for(int i=0;i<150&&!CoinLanded;i++)yield return Drawn;
             Verify(CoinLanded&&toss.chooser==0,"winning coin toss");
-            yield return Frames(24);
+            yield return Frames(75);
             yield return Press("ĐI TRƯỚC");
             yield return TossEnds(0);
             Mark("Mở bàn và chia bài");
@@ -165,6 +172,7 @@ namespace MemeDuel
         IEnumerator FullMatchMovie()
         {
             yield return FilmWayIn();
+            readCards=new HashSet<int>();
             int turn=0,answers=0;
             while(!showResult){
                 Verify(frame<18000&&Board.rev<1000,"bounded match recording");
@@ -190,7 +198,7 @@ namespace MemeDuel
             Mark("Kết quả");
             yield return Frames(90);
             Debug.Log("Full match PASS • "+turn+" turns • "+answers+" decisions • "+Board.reason);
-            filmingMatch=false;
+            filmingMatch=false;readCards=null;
         }
 
         IEnumerator FilmSearch(string code)
