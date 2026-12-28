@@ -238,7 +238,9 @@ namespace MemeDuel
         // The seconds of the scene in which this monster changes.
         float ChangeAt(Station s)=>changes.TryGetValue(s,out int by)?touchAt*HitAt(by):
             // What one card gave the others ends when that card breaks, not when it is struck.
-            Fighting&&strike.SplitCard&&s!=attacker&&s!=defender?StrikePoint+StrikeTiming.Split:Lands?LandTime:ImpactTime;
+            Fighting&&strike.SplitCard&&s!=attacker&&s!=defender?StrikePoint+StrikeTiming.Split:Lands?LandTime:
+            // The moment of the points moves on with every line. A number that has changed stays changed.
+            causes?touchAt*resultAt:ImpactTime;
         // The monster this scene ends with. The match itself can already be a turn further.
         internal Fighter Goal(Station s,Fighter now)=>
             Busy&&!reduced&&goalView!=null&&s.zone==Zone.Unit?goalView.sides[s.side].units[s.index]:now;
