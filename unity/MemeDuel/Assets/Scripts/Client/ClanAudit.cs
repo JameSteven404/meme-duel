@@ -276,7 +276,8 @@ namespace MemeDuel
             var cards=new List<(int,Rect)>();
             for(int i=0;i<units.Length;i++){
                 var u=Board.sides[1].units[i];
-                Verify(u.id==-2&&Array.IndexOf(Board.sides[0].hand,units[i])<0&&prints.Plays(units[i])==i<2,"a place for "+db.Name(units[i]));
+                // The reel changes with the cards, so a monster of the rival may lie here. A scene of the player's side does not show it.
+                Verify(stage.Shot.side==0&&Array.IndexOf(Board.sides[0].hand,units[i])<0&&prints.Plays(units[i])==i<2,"a place for "+db.Name(units[i]));
                 u.id=units[i];u.hidden=u.guard=false;Board.sides[1].units[i]=u;
             }
             stage.State(Board);
