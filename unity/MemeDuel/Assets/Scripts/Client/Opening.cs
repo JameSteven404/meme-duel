@@ -34,7 +34,8 @@ namespace MemeDuel
         // Skipping the deal never waits on this work. The normal draw path can still bake it.
         void PrepareOpening()
         {
-            if(!Stone||dealWarmup>=6||dealClock<.96f+.09f*dealWarmup||Event.current.type!=EventType.Repaint)return;
+            var hand=Board.sides[0].hand;
+            if(!Stone||dealWarmup>=6+hand.Length||dealClock<.96f+.09f*dealWarmup||Event.current.type!=EventType.Repaint)return;
             bool mine=Board.active==0;
             switch(dealWarmup++){
                 case 0: StoneArt.Glow();break;
@@ -50,6 +51,11 @@ namespace MemeDuel
                     Width(phase,19,Face.Count,true);
                     Width(phase,27,Face.Count,true);
                     if(mine)Width(PhaseAction,15,Face.Bold,true);
+                    break;
+                // Then the pages of each card in the hand, which the pointer crosses first.
+                default:
+                    int id=hand[dealWarmup-7];
+                    if(id>=0)new RulesPages().Load(id,db.cards[id],profile.readerScale);
                     break;
             }
         }
