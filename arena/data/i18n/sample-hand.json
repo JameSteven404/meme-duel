@@ -46,11 +46,11 @@
    "이름, 번호, 효과",
    "名称、编号、效果",
    "名稱、編號、效果",
-   "Nombre, ID, efecto",
-   "Nome, ID, efeito",
+   "Nombre, código, efecto",
+   "Nome, código, efeito",
    "Nom, ID, effet",
    "Name, ID, Effekt",
-   "Nome, ID, effetto"
+   "Nome, codice, effetto"
   ],
   "sample.hint": [
    "Đây là 5 lá trước lần rút đầu lượt. Rút lại không ảnh hưởng đến bộ hay ván đấu.",

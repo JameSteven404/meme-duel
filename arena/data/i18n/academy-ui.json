@@ -302,7 +302,7 @@
     "study.22": [
       "Đáp trả từ sân",
       "Respond from Field",
-      "場から応じる",
+      "場から対応",
       "필드에서 대응",
       "从场上回应",
       "從場上回應",
@@ -315,7 +315,7 @@
     "study.23": [
       "Đáp trả từ tay",
       "Respond from Hand",
-      "手札から応じる",
+      "手札から対応",
       "패에서 대응",
       "从手牌回应",
       "從手牌回應",
@@ -341,7 +341,7 @@
     "study.25": [
       "Không đáp trả",
       "Pass",
-      "応じない",
+      "対応しない",
       "대응 안 함",
       "不回应",
       "不回應",
@@ -725,7 +725,7 @@
       "Elige materiales e invoca del Deck Extra",
       "Escolha matérias e invoque do Deck Adicional",
       "Choisissez les Matériels pour l’Extra Deck",
-      "Wähle Material und rufe aus dem Extra Deck",
+      "Wähle Material und beschwöre aus dem Extra Deck",
       "Scegli i Materiali ed evoca dall’Extra Deck"
     ],
     "study.57": [
@@ -778,7 +778,7 @@
       "Em andamento • Passo ",
       "En cours • Étape ",
       "In Arbeit • Schritt ",
-      "In corso • Passaggio "
+      "In corso • Passo "
     ],
     "study.61": [
       "Đã hoàn thành",
@@ -804,7 +804,7 @@
       " passo(s) de treino",
       " étape(s) de pratique",
       " Übungsschritt(e)",
-      " passaggi di pratica"
+      " passi di pratica"
     ],
     "study.63": [
       "Bài ",
@@ -826,8 +826,8 @@
       "로비로",
       "返回大厅",
       "回到大廳",
-      "Volver a la sala",
-      "Voltar ao saguão",
+      "Volver al inicio",
+      "Voltar ao início",
       "Retour à l’accueil",
       "Zur Lobby",
       "Torna alla lobby"
@@ -869,7 +869,7 @@
       "CONTINUAR • PASSO ",
       "REPRENDRE • ÉTAPE ",
       "WEITER • SCHRITT ",
-      "RIPRENDI • PASSAGGIO "
+      "RIPRENDI • PASSO "
     ],
     "study.75": [
       "Tập lại từ đầu",

@@ -118,7 +118,7 @@
     "plan": {
       "id": "verified-ai-hoi",
       "theme": "Đối đáp",
-      "plan": "Gọi thường Hỏi chấm (AH-04) để kéo quái Đối đáp cấp 1–4 khác mã từ tay, rồi ghép cả hai thành Link 2 (AH-E2).",
+      "plan": "Gọi thường Hỏi chấm (AH-04) để kéo thêm một quái Ai Hỏi cấp 1–4 từ tay, rồi ghép cả hai thành Link 2 (AH-E2).",
       "backup": "Úp Cú Tát Của Người Dơi (CP36) để chặn đòn và trả quái tấn công về tay."
     }
   },

@@ -16,7 +16,7 @@
     "previous": [
       "Bước trước",
       "Previous step",
-      "前の手順",
+      "前のステップ",
       "이전 단계",
       "上一步",
       "上一步",
@@ -36,7 +36,7 @@
       "Haz clic en {0} para darle un escudo",
       "Clique em {0} para dar um escudo",
       "Cliquez sur {0} pour lui donner un bouclier",
-      "Klicke auf {0}, um einen Schild zu geben",
+      "Klicke auf {0}, um dieser Karte einen Schild zu geben",
       "Clicca su {0} per dare uno scudo"
     ],
     "material": [
@@ -47,7 +47,7 @@
       "选择{0}作为素材",
       "選擇{0}作為素材",
       "Elige {0} como material",
-      "Escolha {0} como material",
+      "Escolha {0} como matéria",
       "Choisissez {0} comme matériel",
       "Wähle {0} als Material",
       "Scegli {0} come materiale"
@@ -73,7 +73,7 @@
       "素材 {0} / {1}",
       "素材 {0} / {1}",
       "Material {0} / {1}",
-      "Material {0} / {1}",
+      "Matéria {0} / {1}",
       "Matériel {0} / {1}",
       "Material {0} / {1}",
       "Materiale {0} / {1}"

@@ -378,8 +378,8 @@
   "event.setSupport": [
    "Úp 1 lá hỗ trợ",
    "Set 1 support card",
-   "サポートカードを1枚セット",
-   "지원 카드 1장 세트",
+   "魔法・罠カードを1枚セット",
+   "마법·함정 카드 1장 세트",
    "盖放1张辅助卡",
    "覆蓋1張輔助卡",
    "1 carta de apoyo colocada boca abajo",
@@ -781,8 +781,8 @@
   "event.clearSupport": [
    "Gỡ hỗ trợ • {0}",
    "Support removed • {0}",
-   "サポートを除去 • {0}",
-   "지원 카드 제거 • {0}",
+   "魔法・罠を除去 • {0}",
+   "마법·함정 제거 • {0}",
    "移除辅助卡 • {0}",
    "移除輔助卡 • {0}",
    "Apoyo retirado • {0}",
@@ -794,8 +794,8 @@
   "event.revealSupport": [
    "Đã thấy các lá hỗ trợ đang úp",
    "Set support cards revealed",
-   "伏せてあるサポートカードを確認",
-   "세트된 지원 카드 확인",
+   "伏せてある魔法・罠カードを確認",
+   "세트된 마법·함정 카드 확인",
    "已查看盖放的辅助卡",
    "已查看覆蓋的輔助卡",
    "Se revelaron las cartas de apoyo boca abajo",
@@ -975,7 +975,7 @@
   ],
   "error.cpuDeck": [
    "Thiếu bộ của máy.",
-   "The CPU deck is missing.",
+   "The bot’s deck is missing.",
    "CPUのデッキがありません。",
    "봇 덱이 없어요.",
    "找不到电脑的卡组。",
@@ -1001,7 +1001,7 @@
   ],
   "error.cpuMoved": [
    "Lượt của máy đã thay đổi.",
-   "The CPU turn has changed.",
+   "The bot’s turn has changed.",
    "CPUの手番が変わりました。",
    "봇의 차례가 바뀌었어요.",
    "电脑的回合状态已变化。",
@@ -1049,7 +1049,7 @@
    "Use exatamente 40 cartas no Deck Principal e até 15 no Deck Adicional.",
    "Utilisez exactement 40 cartes dans le Deck principal et jusqu’à 15 dans l’Extra Deck.",
    "Das Main Deck muss genau 40 Karten enthalten, das Extra Deck höchstens 15.",
-   "Il deck principale deve contenere esattamente 40 carte e l’Extra Deck al massimo 15."
+   "Il Main Deck deve contenere esattamente 40 carte e l’Extra Deck al massimo 15."
   ],
   "error.cardKeyBlank": [
    "Mã lá bài không được để trống.",
@@ -1062,7 +1062,7 @@
    "O código da carta não pode ficar em branco.",
    "Le code de la carte ne peut pas être vide.",
    "Die Karten-ID darf nicht leer sein.",
-   "L’ID della carta non può essere vuoto."
+   "Il codice della carta non può essere vuoto."
   ],
   "error.cardMissing": [
    "Không có lá {0}.",
@@ -1101,7 +1101,7 @@
    "{0} está no Deck errado. Confira o Deck Principal e o Deck Adicional.",
    "{0} n’est pas dans le bon Deck. Vérifiez le Deck principal et l’Extra Deck.",
    "{0} ist im falschen Deck. Prüfe Main Deck und Extra Deck.",
-   "{0} è nel deck sbagliato. Controlla il deck principale e l’Extra Deck."
+   "{0} è nel deck sbagliato. Controlla il Main Deck e l’Extra Deck."
   ],
   "error.copyLimit": [
    "{0} chỉ dùng tối đa {1} bản.",
@@ -1127,7 +1127,7 @@
    "O Deck Principal precisa de pelo menos um monstro.",
    "Le Deck principal doit contenir au moins un monstre.",
    "Das Main Deck braucht mindestens ein Monster.",
-   "Il deck principale deve contenere almeno un mostro."
+   "Il Main Deck deve contenere almeno un mostro."
   ],
   "error.seat": [
    "Vị trí người chơi không hợp lệ.",
@@ -1327,7 +1327,7 @@
   "client.practicePersonal": [
    "{0}  ·  Ảnh riêng",
    "{0}  ·  Custom art",
-   "{0}  ·  個人画像",
+   "{0}  ·  カスタム画像",
    "{0}  ·  개인 이미지",
    "{0}  ·  自用图",
    "{0}  ·  自用圖",
@@ -1365,7 +1365,7 @@
   ],
   "client.practiceComplete": [
    "Đã tập xong {0}. Bạn có thể đánh tiếp với máy.",
-   "Finished “{0}”. You can keep playing against the CPU.",
+   "Finished “{0}”. You can keep playing against the bot.",
    "「{0}」の練習が完了しました。このままCPUと対戦を続けられます。",
    "‘{0}’ 연습을 마쳤어요. 봇과 계속 대전할 수 있어요.",
    "练习“{0}”已完成。可以继续和电脑对战。",
@@ -1393,14 +1393,14 @@
    "{0} đánh trực tiếp từ {1} với {2} công.",
    "{0} • Direct attack from {1} with {2} ATK.",
    "{0} • {1}から攻撃力{2}で直接攻撃。",
-   "{0} • {1}에서 공격력 {2}로 직접 공격.",
+   "{0} • {1}에서 공격력 {2}으로 직접 공격.",
    "{0}从{1}以{2}攻击力直接攻击。",
    "{0}從{1}以{2}攻擊力直接攻擊。",
    "{0} • Ataque directo desde la {1} con {2} ATK.",
    "{0} • Ataque direto da {1} com {2} ATK.",
    "{0} • Attaque directe depuis la {1} avec {2} ATK.",
-   "{0} • Direktangriff von {1} mit {2} ATK.",
-   "{0} • Attacco diretto di {1} con {2} ATK."
+   "{0} • Direktangriff ({1}) mit {2} ATK.",
+   "{0} • Attacco diretto dalla {1} con {2} ATK."
   ],
   "client.monsterZone": [
    "Ô quái {0}",
@@ -1420,7 +1420,7 @@
    "Left shared zone",
    "左の共用ゾーン",
    "왼쪽 공용 칸",
-   "左侧共享区",
+   "左侧共用区",
    "左側共用區",
    "Zona compartida izquierda",
    "Zona compartilhada à esquerda",
@@ -1433,7 +1433,7 @@
    "Right shared zone",
    "右の共用ゾーン",
    "오른쪽 공용 칸",
-   "右侧共享区",
+   "右侧共用区",
    "右側共用區",
    "Zona compartida derecha",
    "Zona compartilhada à direita",
@@ -1566,7 +1566,7 @@
    "从本机的卡组库中删除“{0}”。已选的对战卡组会保留。",
    "從這台裝置的牌組庫刪除「{0}」。已選的對戰牌組會保留。",
    "Se eliminará «{0}» de los decks de este equipo. El deck seleccionado para el duelo se conservará.",
-   "O deck “{0}” será removido da coleção deste computador. O deck selecionado para o duelo será mantido.",
+   "O deck “{0}” será removido dos decks salvos neste computador. O deck selecionado para o duelo será mantido.",
    "« {0} » sera retiré des decks de ce PC. Vous conserverez le deck choisi pour le duel.",
    "Lösche „{0}“ aus dem Deckspeicher auf diesem Gerät. Dein ausgewähltes Deck bleibt für Duelle erhalten.",
    "Elimina «{0}» dai deck salvati su questo dispositivo. Il deck scelto per duellare rimane disponibile."
@@ -1626,8 +1626,8 @@
   "client.lan": [
    "Nước {0}     /     Mã bàn  {1}",
    "Move {0}     /     Table ID  {1}",
-   "手順 {0}     /     卓コード  {1}",
-   "행동 {0}     /     대전 코드  {1}",
+   "{0}手目     /     卓コード  {1}",
+   "{0}수     /     대전 코드  {1}",
    "第{0}步     /     桌号  {1}",
    "第{0}步     /     桌號  {1}",
    "Jugada {0}     /     Mesa  {1}",
@@ -1647,7 +1647,7 @@
    "1 passo de treino",
    "1 étape pratique",
    "1 Übungsschritt",
-   "1 passaggio pratico"
+   "1 passo pratico"
   ],
   "client.quickFx": [
    "Rút gọn",
@@ -1796,7 +1796,7 @@
    "Vào sân với {0} công, {1} thủ. Không có hiệu ứng.",
    "Enters with {0} ATK and {1} DEF. No effect.",
    "攻撃力{0}、守備力{1}で登場。効果なし。",
-   "공격력 {0}, 수비력 {1}로 등장. 효과는 없어요.",
+   "공격력 {0}, 수비력 {1}으로 등장. 효과는 없어요.",
    "以{0}攻击力、{1}守备力登场。没有效果。",
    "以{0}攻擊力、{1}守備力登場。沒有效果。",
    "Entra con {0} ATK y {1} DEF. Sin efecto.",
@@ -1809,7 +1809,7 @@
    "Vào sân với {0} công, {1} thủ.",
    "Enters with {0} ATK and {1} DEF.",
    "攻撃力{0}、守備力{1}で登場。",
-   "공격력 {0}, 수비력 {1}로 등장해요.",
+   "공격력 {0}, 수비력 {1}으로 등장해요.",
    "以{0}攻击力、{1}守备力登场。",
    "以{0}攻擊力、{1}守備力登場。",
    "Entra con {0} ATK y {1} DEF.",
@@ -1877,7 +1877,7 @@
    "공격력 {0}. 파괴되면 상대가 700 LP를 잃어요.",
    "攻击力{0}。被破坏时，对手失去700 LP。",
    "攻擊力{0}。被破壞時，對手失去700 LP。",
-   "{0} ATK. Si es destruido, el oponente pierde 700 LP.",
+   "{0} ATK. Si es destruido, tu rival pierde 700 LP.",
    "{0} ATK. Se destruído, o oponente perde 700 LP.",
    "{0} ATK. S’il est détruit, l’adversaire perd 700 LP.",
    "{0} ATK. Bei Zerstörung verliert der Gegner 700 LP.",
@@ -1966,7 +1966,7 @@
    "{0} ATK. Flip 3 coins on attack to boost ATK.",
    "攻撃力{0}。攻撃時にコインを3枚投げて攻撃力アップ。",
    "공격력 {0}. 공격 시 동전 3개를 던져 공격력을 올려요.",
-   "攻击力{0}。攻击时投3枚硬币提高攻击力。",
+   "攻击力{0}。攻击时掷3枚硬币提高攻击力。",
    "攻擊力{0}。攻擊時擲3枚硬幣提高攻擊力。",
    "{0} ATK. Al atacar, lanza 3 monedas para aumentar el ATK.",
    "{0} ATK. Ao atacar, jogue 3 moedas para aumentar o ATK.",
