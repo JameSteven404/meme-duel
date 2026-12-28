@@ -605,12 +605,11 @@ namespace MemeDuel
             string code = phrase.Replace(" ", "");
             var tokens = Keywords(phrase);
             SelectSearchLocale();
-            string literal = tokens.Length > 1 &&
-                Array.Exists(tokens, token => token.StartsWith("@", StringComparison.Ordinal)) &&
-                Array.Exists(tokens, token => token.Length > 0 && char.IsLetter(token[0])) ? phrase : null;
             // Typed words outside every filter. A filter and its number read no rule text.
+            // A leading number is a word: "2 quái cấp 4" is how a card prints its recipe.
             bool words = tokens.Length > 0 && tokens[0][0] != '@' ||
                 Array.Exists(tokens, token => char.IsLetter(token[0]));
+            string literal = words && Array.Exists(tokens, token => token[0] == '@') ? phrase : null;
             results.Clear();
             int Rank(int id)
             {

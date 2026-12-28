@@ -423,7 +423,7 @@ namespace MemeDuel
             // A whole title also finds the longer ones, and a number after a filter counts.
             Find("Thỏ Bảy Màu", 3); Find("Thắng Ngọt", 5); Find("Tuner 3", 7);
             // Words an effect prints, though alone each is a filter.
-            foreach (var (text, code) in new[] { ("phép, bẫy", "PT23"), ("+300 công", "N19"), ("+300 công", "AE-16") })
+            foreach (var (text, code) in new[] { ("phép, bẫy", "PT23"), ("+300 công", "N19"), ("+300 công", "AE-16"), ("2 quái cấp 4", "AE-E4"), ("1 meme DJ", "TG-E2") })
             {
                 query = text; Filter();
                 if (!results.Contains(db.Id(code))) off.Add(text + " lacks " + code);
