@@ -53,12 +53,14 @@ namespace MemeDuel
             return true;
         }
         // The first use of a shader stops the picture. Each sequence is drawn once behind the cover of a match, one a frame.
-        int warmed;
+        internal int warmed;
         internal bool WarmScenes()
         {
-            if(warmed>8||reduced)return true;
+            if(warmed>12||reduced)return true;
             int step=warmed++;
             if(step==8){if(HitReady())Stamp(hitInk);}
+            // The first blow: its beam, the cracks, the chips and a card that breaks.
+            else if(step>8)Stamp(step==9?trails[0].sharedMaterial:step==10?blast.sharedMaterial:step==11?spall.sharedMaterial:StudioModel.Paint("Shatter","pieces",Color.white));
             else if(SignalReady()){printSignal.SetFloat("_Mode",step);printSignal.SetFloat("_Clock",.6f);Stamp(printSignal);}
             return false;
         }
