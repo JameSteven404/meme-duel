@@ -46,22 +46,12 @@ Ba cụm, chín dòng. Sửa một cụm là sửa mọi lá dùng cụm đó, n
 
 ## Đề xuất, chưa sửa
 
-### Tiếng Việt, thuộc `phrase.rs`
-
-Unity so khớp nguyên văn các câu này. Muốn đổi thì theo mục "Luật đổi chỗ nối" trong [RANH-GIOI.md](RANH-GIOI.md).
-
-| Số | Lá | Hiện có | Nên là | Vì sao |
-| --- | --- | --- | --- | --- |
-| D1 | Các lá ở S1 | không bị đối thủ chọn làm mục tiêu | không bị hiệu ứng của đối thủ chọn làm mục tiêu | Đối thủ vẫn tấn công được lá này |
-| D2 | MX17, US19, RL18, CP45, CP33, TL-09 | tung đồng xu, ngửa thì …, sấp thì rút 1 lá, đồng thời bạn chịu 300 sát thương, đồng thời nếu… | tung đồng xu (ngửa: …; sấp: …), đồng thời nếu… | Không biết mặt sấp dừng ở đâu. Lõi chỉ gây 300 sát thương khi ra sấp, còn vế "nếu" luôn được xét. Mười ngôn ngữ kia đã tách rõ |
-| D3 | OP23, RL20, PJ21, TG-19, JJ25 | kết thúc giao tranh | kết thúc pha giao tranh | Lõi kết thúc cả pha. "Trong giao tranh" ở lá khác lại nói về một trận đánh |
+Đã làm ở đợt soát cả 885 lá bên dưới: D1–D5, D8, D9, D11, D14, D16, D17. Còn lại:
 
 ### Nhiều ngôn ngữ
 
 | Số | Lá | Vấn đề | Đề xuất |
 | --- | --- | --- | --- |
-| D4 | CP8, PN17 | Chọn hai mục tiêu rồi viết "phá mục tiêu đó", sau mới tới "mục tiêu thứ hai". Cả 11 ngôn ngữ | `text.rs` dùng "mục tiêu thứ nhất" khi có hai nhóm mục tiêu |
-| D5 | PK13, TG-13, CP27 | "Trên tay hoặc trên sân" không nói sân của ai. Lõi chỉ nhận quái của người dùng. Cả 11 ngôn ngữ | "trên tay hoặc trên sân của bạn" |
 | D6 | Mọi lá có tên hệ kết thúc bằng "meme" | Chữ bị lặp: "Meme Cats memes", "meme de Gatos meme", "고양이 밈 밈", "ネコミームのミーム" | Đổi tên hệ ở `i18n/cards.json`, ví dụ "Cats", "Gatos", "고양이" |
 
 ### Từng ngôn ngữ
@@ -69,17 +59,25 @@ Unity so khớp nguyên văn các câu này. Muốn đổi thì theo mục "Lu�
 | Số | Ngôn ngữ | Lá | Hiện có | Đề xuất |
 | --- | --- | --- | --- | --- |
 | D7 | ja, ko | LC1, US5, PK18, RL12, CP30 | このカードをあおり力が…同じ数値になるようにする; 이 카드를 디스력이 … 같은 수치가 되게 할 수 있다 | このカードのあおり力を…同じ数値にする; 이 카드의 디스력을 … 같은 수치로 할 수 있다. Cần đổi cả cách ghép |
-| D8 | ko | MX6, VC3, VT10, TG-07, TG-E1, CE1-MM5, Q12, TG-14, CN3, CN6, VC27 | 상대 디스력 2000 이하인 앞면 밈 | 디스력 2000 이하인 상대 앞면 밈. Câu cũ dễ đọc thành "디스력 của đối thủ" |
-| D9 | ko | Lá chờ gọi quái hoặc tấn công | 선언한 때, 태그된 때, cạnh 발동했을 때 | 선언했을 때, 태그됐을 때 cho cùng một lối |
 | D10 | ko | PT8 | 소환된 경우 내 다른 … 있는 경우 | Thêm dấu phẩy sau 경우 đầu tiên |
-| D11 | zh-Hans, zh-Hant | CP37, TL-10, TB21, NG10, CE1-SV1, CP9 | 抽那些卡数量×1张卡 | 抽与那些卡相同数量的卡 |
 | D12 | zh-Hans, zh-Hant | CE1-MM1, LL15 và các lá nhắc gọi thường | 被发出, 被PO出 | Bài hướng dẫn gọi việc này là 发图, PO圖. Nên dùng một từ |
 | D13 | zh-Hant | Lá có rút bài và nhắc "lá khác" | 抽1張牌, cạnh 其他卡 | Chọn một chữ, 牌 hoặc 卡 |
-| D14 | es-419 | PK21, CE1-SV4, GS8, PN7, RL23, CP47, PN31, SV-04, PT8, PT30, VC21 | 1 otra carta, 1 otro meme | otra carta, otro meme. "1 otra" sai lối nói; cần bỏ số 1 lúc ghép |
 | D15 | es-419, it | US10, TB20, NR22, CE1-F1-2, VC26 | ese objetivo … y cambia el modo de ese objetivo | y cambia de modo. Câu cũ không sai, chỉ lặp và nặng |
-| D16 | fr | MM-04 và 17 lá cùng mẫu | Si vous n’avez pas de mèmes et votre adversaire a… | et que votre adversaire a… |
-| D17 | fr | Lá có "chỉ kích hoạt 1" hoặc "1 trong N hiệu ứng" | que 1 | qu’1, như cụm `summon_once` |
 | D18 | de | MX14, VC22, VT22, JJ30, VC28, TB3 | eine Zauberkarte oder eine Falle | eine Zauber- oder Fallenkarte, như các lá khác |
+
+## Đợt soát cả 885 lá theo khuôn chữ Master Duel
+
+Chữ sinh ở `text.rs`, `phrase.rs` và `card-words.json`, nên mỗi lỗi sửa một chỗ cho cả 11 ngôn ngữ. Khuôn đang dùng:
+
+- Hiệu ứng tuỳ chọn lập luồng luôn có "bạn có thể". Thiếu cụm này là hiệu ứng bắt buộc. Riêng việc bật cả lá phép, bẫy không cần cụm này.
+- Dấu hai chấm chỉ đứng sau điều kiện của hiệu ứng lập luồng. Điều kiện của hiệu ứng duy trì và cách tự gọi dùng dấu phẩy.
+- Giá phải trả và chọn mục tiêu đứng trước một dấu chấm phẩy duy nhất. "Sau đó", "nếu làm được thì", "đồng thời" giữ đúng như dữ liệu.
+- "Mỗi lượt 1 lần" là của từng lá. "Chỉ dùng hiệu ứng này của "…" 1 lần mỗi lượt" là theo tên.
+- "Nguyên liệu (trừ gọi Xyz)": lá nằm dưới quái Xyz không kích hoạt gì.
+- "Gọi thường thêm 1 lần" ghi rõ mỗi lượt chỉ được thêm 1 lần.
+- Quái bộ phụ "trả về bộ phụ", không ghi "lên tay".
+
+`words_agree_with_the_fields` trong `tests/text.rs` so trường của từng lá với cụm được in, nên lá mới viết sai khuôn là đỏ.
 
 ## Nghi vấn đã loại
 
