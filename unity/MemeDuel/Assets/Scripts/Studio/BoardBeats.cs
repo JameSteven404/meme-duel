@@ -93,7 +93,7 @@ namespace MemeDuel
             ClearPaths();
             // The last table of a replay stays open to look at.
             if(reviewHand)ended=null;
-            if(goalView!=null&&(closing&&beganOutro||chainTableHeld||attacker!=null||exits.Count!=0||held.Count!=0||heldPiles!=0))State(goalView);
+            if(goalView!=null&&(closing&&beganOutro||chainTableHeld||attacker!=null||causes||exits.Count!=0||held.Count!=0||heldPiles!=0))State(goalView);
             previousView=goalView=null;
             attacker=defender=null;
             heldPiles=0;thinAt[0]=thinAt[1]=-1;
