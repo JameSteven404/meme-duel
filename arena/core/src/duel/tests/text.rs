@@ -9,13 +9,8 @@ fn print(data: &str) -> Vec<String> {
 
 #[test]
 fn examples_read_as_agreed() {
-    let want = include_str!("examples.vi.txt");
-    for (got, want) in print(include_str!("examples.jsonl"))
-        .iter()
-        .zip(want.lines())
-    {
-        assert_eq!(got, want);
-    }
+    let want: Vec<&str> = include_str!("examples.vi.txt").lines().collect();
+    assert_eq!(print(include_str!("examples.jsonl")), want);
 }
 
 /// Đổi cách viết thì chạy lại với `MEME_BLESS=1`, rồi đọc phần khác nhau trong git.

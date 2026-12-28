@@ -1,4 +1,4 @@
-#requires -Version 7.2
+﻿#requires -Version 5.1
 # One completed recording at a time. Only the numbered JPGs can be removed,
 # after the archive has been closed, reopened and checked entry by entry.
 [CmdletBinding(SupportsShouldProcess)]
@@ -8,9 +8,11 @@ param(
     [switch] $RemoveFrames
 )
 $ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$sha = [Security.Cryptography.SHA256]::Create()
 $blocked = [IO.FileAttributes]::ReparsePoint -bor [IO.FileAttributes]::Offline
 function Assert-LocalPath([string] $Path) {
-    if (![IO.Path]::IsPathFullyQualified($Path) -or [IO.Path]::GetFullPath($Path) -cne $Path) {
+    if ($Path -notmatch '^([A-Za-z]:)?[\\/]' -or [IO.Path]::GetFullPath($Path) -cne $Path) {
         throw "Đường dẫn không rõ ràng $Path"
     }
     for ($p = $Path; $p; $p = [IO.Path]::GetDirectoryName($p)) {
@@ -18,10 +20,11 @@ function Assert-LocalPath([string] $Path) {
     }
 }
 function Assert-Idle([string] $Folder) {
-    if (!$IsWindows) { return }
+    # Windows PowerShell 5.1 has no $IsWindows.
+    if ($IsWindows -eq $false) { return }
     $owner = Get-CimInstance Win32_Process | Where-Object {
         $_.ProcessId -ne $PID -and $_.CommandLine -and
-        $_.CommandLine.Replace('/', '\').Contains($Folder, [StringComparison]::OrdinalIgnoreCase)
+        $_.CommandLine.Replace('/', '\').IndexOf($Folder, [StringComparison]::OrdinalIgnoreCase) -ge 0
     }
     if ($owner) { throw "Đang dùng $Folder" }
 }
@@ -36,7 +39,7 @@ $qa = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../arena/out/qa'))
 $source = [IO.Path]::GetFullPath((Join-Path $qa $Label))
 if ([IO.Path]::GetDirectoryName($source) -cne $qa) { throw 'Sai phạm vi QA' }
 Assert-LocalPath $source
-$dest = [IO.Path]::TrimEndingDirectorySeparator((Get-Item -LiteralPath $Destination -Force).FullName)
+$dest = (Get-Item -LiteralPath $Destination -Force).FullName -replace '(?<=[^:\\/])[\\/]$'
 Assert-LocalPath $dest
 if (![IO.Directory]::Exists($dest) -or $dest.Equals($qa, [StringComparison]::OrdinalIgnoreCase) -or
     $dest.StartsWith($qa + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
@@ -92,7 +95,7 @@ try {
         foreach ($file in $entries) {
             Assert-Unchanged $file
             $data = [IO.File]::ReadAllBytes($file.FullName)
-            $hashes[$file.Name] = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($data))
+            $hashes[$file.Name] = [BitConverter]::ToString($sha.ComputeHash($data))
             $entry = $zip.CreateEntry($file.Name, [IO.Compression.CompressionLevel]::NoCompression)
             $entry.LastWriteTime = $file.LastWriteTimeUtc
             $stream = $entry.Open()
@@ -109,7 +112,7 @@ try {
     }
 }
 Assert-LocalPath $partial
-[IO.File]::Move($partial, $target, $false)
+[IO.File]::Move($partial, $target)
 Assert-LocalPath $target
 $backup = Get-Item -LiteralPath $target
 $zip = [IO.Compression.ZipFile]::OpenRead($target)
@@ -119,7 +122,7 @@ try {
         $entry = $zip.GetEntry($file.Name)
         if (!$entry -or $entry.Length -ne $file.Length) { throw "Sai kích thước $file" }
         $stream = $entry.Open()
-        try { $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)) }
+        try { $hash = [BitConverter]::ToString($sha.ComputeHash($stream)) }
         finally { $stream.Dispose() }
         if ($hash -cne $hashes[$file.Name]) { throw "Sai nội dung $file" }
     }

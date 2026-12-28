@@ -133,6 +133,8 @@ namespace MemeDuel
             if(scenario=="long"){yield return LongTest();yield break;}
             if(scenario=="botframes"){yield return BotFramesTest();yield break;}
             if(scenario=="all"){yield return FramingTest();toastEnd=0;yield return Drawn;}
+            // A player older than check-player.ps1 must not pass a scenario it does not have.
+            Verify(scenario is "smoke" or "all","this build has no scenario "+scenario);
             Snap("home");
             GoSetup();yield return Drawn;yield return Drawn;Snap("setup");
             Change(Place.Mascots);yield return new WaitForSecondsRealtime(.48f);yield return Drawn;Snap("pets");

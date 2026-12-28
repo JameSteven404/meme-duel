@@ -276,7 +276,8 @@ namespace MemeDuel
             var cards=new List<(int,Rect)>();
             for(int i=0;i<units.Length;i++){
                 var u=Board.sides[1].units[i];
-                Verify(u.id==-2&&Array.IndexOf(Board.sides[0].hand,units[i])<0&&prints.Plays(units[i])==i<2,"a place for "+db.Name(units[i]));
+                // The reel changes with the cards, so a monster of the rival may lie here. A scene of the player's side does not show it.
+                Verify(stage.Shot.side==0&&Array.IndexOf(Board.sides[0].hand,units[i])<0&&prints.Plays(units[i])==i<2,"a place for "+db.Name(units[i]));
                 u.id=units[i];u.hidden=u.guard=false;Board.sides[1].units[i]=u;
             }
             stage.State(Board);
@@ -402,6 +403,18 @@ namespace MemeDuel
             Verify(reduced||big&&small,"the still card takes both entrances");
             profile.reduced=profile.stillCards=false;Apply();
         }
+        // The game ships one clip. The other cards of these scenes borrow it, so the test runs on the player everyone gets.
+        void LendClips()
+        {
+            string from=Prints.MotionFolder,to=Path.Combine(audit,"lent");
+            Directory.CreateDirectory(to);
+            foreach(string file in Directory.GetFiles(from,"*.mjpg"))File.Copy(file,Path.Combine(to,Path.GetFileName(file)));
+            foreach(var (code,_) in movers){
+                string file=Path.Combine(to,code+".mjpg");
+                if(!File.Exists(file))File.Copy(Path.Combine(from,"AE-04.mjpg"),file);
+            }
+            Prints.MotionFolder=to;prints.FindClips();
+        }
         IEnumerator ClanTest()
         {
             profile.reduced=false;profile.shortEffects=false;Shader.WarmupAllShaders();
@@ -420,6 +433,7 @@ namespace MemeDuel
             }
 
             yield return ClipPlayer(moving,other,quiet);
+            LendClips();
             yield return StillAndMoving();
 
             Home();OpenLibrary(false);yield return Drawn;

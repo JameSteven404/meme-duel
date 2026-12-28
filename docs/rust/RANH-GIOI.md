@@ -147,7 +147,7 @@ Lời hứa không giữ được ranh giới bằng một bài kiểm. Các bà
 | --- | --- | --- |
 | Tệp vàng `wire.keys.txt`: mọi tên trường và chữ so khớp của các gói | Đổi tên trường mà quên báo | Backend |
 | `samples -- --check` và phát lại các băng trong `fixtures/` ngay trong `check.mjs` | Đổi luật làm hỏng băng | Backend |
-| `cargo test` và clippy cho `studio/sim`, `node --test community/bot/test`, `languages.mjs` trong `check.mjs` | Ba phần hiện `check.mjs` bỏ qua | Backend |
+| `cargo test` và clippy cho `studio/sim` trong `check.mjs` | Phần hiện chỉ CI chạy | Backend |
 | Tệp vàng `wire.vi.txt`: mọi câu tiếng Việt lõi có thể gửi, đối chiếu với bảng dịch | Câu mới chưa có bản dịch | Backend sinh, frontend đối chiếu |
 | Dấu `built-from.txt` cạnh DLL, `check-player.ps1` từ chối khi lệch | Thử game trên DLL cũ | Frontend |
 | Bài kiểm chặn `organizationId`, `cloudProjectId` trong `ProjectSettings.asset` được đưa vào commit | Lộ mã tổ chức Unity lên kho công khai | Backend |

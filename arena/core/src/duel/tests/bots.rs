@@ -41,8 +41,8 @@ fn the_greedy_bot_beats_random_play() {
 /// Cả hai bên đều là bot: không ván nào được lặp vô tận.
 #[test]
 fn bots_finish_every_duel() {
-    seeds(100, |s| {
-        game(s, [Some(1), Some((s % 2) as u8)]);
+    seeds(150, |s| {
+        game(s, [Some(1), Some([0, 1, 3][(s % 3) as usize])]);
     });
 }
 /// Cao thủ phải hơn hẳn Thường. Mỗi hạt giống đánh hai ván đổi ghế, nên bài tốt xấu tự bù.
@@ -59,6 +59,22 @@ fn looking_ahead_beats_the_greedy_bot() {
     let won = won.into_inner();
     println!("Cao thủ thắng {won}/{n} ván gặp Thường");
     assert!(won * 100 > n * 55, "thắng {won}/{n}");
+}
+/// Tập sự phải dễ thắng hơn Chiến thuật, nếu không thì tên mức nói sai.
+/// Chênh lệch nhỏ (1.696 trên 3.000 ván), nên cần 800 ván mới vượt được may rủi.
+#[test]
+fn the_beginner_bot_is_the_weaker_one() {
+    let won = AtomicU64::new(0);
+    let n = 2 * seeds(400, |s| {
+        for me in 0..2 {
+            let mut brains = [Some(3), Some(3)];
+            brains[me] = Some(1);
+            won.fetch_add(u64::from(game(s, brains) == me as i8), Relaxed);
+        }
+    });
+    let won = won.into_inner();
+    println!("Chiến thuật thắng {won}/{n} ván gặp Tập sự");
+    assert!(won * 2 > n, "thắng {won}/{n}");
 }
 /// Đổi lá kín của đối thủ thì nước đi của bot không được đổi.
 #[test]

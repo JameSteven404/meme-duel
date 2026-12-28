@@ -132,6 +132,7 @@ namespace MemeDuel
             yield return FilmWayIn();
             Mark("Mở bàn và chia bài");
             for(int i=0;i<300&&dealing;i++)yield return Drawn;
+            Verify(!dealing,"the first deal ends");
             yield return Frames(70);
             Home();Mark("Vào thẳng một tập");
             yield return Frames(24);
@@ -139,6 +140,7 @@ namespace MemeDuel
             yield return Frames(40);
             yield return Press("Vào thẳng trận");
             for(int i=0;i<300&&(page!=Place.Arena||dealing);i++)yield return Drawn;
+            Verify(page==Place.Arena&&!dealing,"a chapter opens at the table");
             yield return Frames(50);
             Home();yield return Drawn;
             Mark("Chơi tiếp ván đã lưu · giảm chuyển động");
@@ -146,6 +148,7 @@ namespace MemeDuel
             yield return Frames(24);
             LoadGame("chapter");
             for(int i=0;i<300&&(page!=Place.Arena||dealing);i++)yield return Drawn;
+            Verify(page==Place.Arena&&!dealing,"a saved match opens at the table");
             yield return Frames(50);
             filmingMatch=false;
         }

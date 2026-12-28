@@ -200,4 +200,12 @@ public static class ArrivalTest
         StrikeTests(folder);
         return frames.Count;
     }
+
+    // check-arrivals.ps1 passes the folder with the real sounds, if any, before its scratch folder.
+    static void Main(string[] args)
+    {
+        int count=Check("");
+        if(args.Length>1)Need(Check(args[0])==count,"voice count");
+        Console.WriteLine($"PASS arrivals · {count} gestures · phase, strikes and quiet verdict · 6 frame rates · 4 playback speeds · 9 battle voices · audio onsets and peaks");
+    }
 }
