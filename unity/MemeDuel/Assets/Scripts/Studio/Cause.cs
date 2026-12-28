@@ -354,9 +354,16 @@ namespace MemeDuel
             // A card that has just been played crosses the table and lies down by itself.
             bool played=Lone&&!Telling;
             Vector2 source;
-            if(played)source=t.at!=null?Bounds(t.at).center:new Vector2(800,401);
-            else{
-                float seen=Ease(0,.09f,p)*(1-Ease(.84f,1,p));
+            void Glow(Rect card,float seen,float beat)
+            {
+                for(int n=0;n<3;n++)Border(Inset(card,-4-n*6*beat),Color.clear,Alpha(n==0?Ivory:tone,seen*(1-n*.3f)),7,4);
+            }
+            if(played){
+                source=t.at!=null?Bounds(t.at).center:new Vector2(800,401);
+                // It lights up once it lies in its place, just before its line leaves.
+                if(t.at!=null&&t.reached.Count>0)Glow(PrintBounds(t.at,false),Ease(.40f,.44f,p)*(1-Ease(.84f,1,p)),Ease(.40f,.46f,p)*(1-Ease(r,r+.25f,p)));
+            }else{
+                float seen=Ease(0,.09f,p)*(1-Ease(.84f,1,p)),named=seen;
                 Rect frame;
                 if(t.at==null){
                     var step=new Vector2(800,450)-t.from.at;
@@ -367,20 +374,22 @@ namespace MemeDuel
                     if(t.buried&&t!=pointer)alpha=(heldPiles&(1<<seat))!=0?1:cat?0:1-Mathf.InverseLerp(.89f,.97f,ActionTime);
                     if(back<=0)DrawPose(t.cue.id,t.from,raised,Travel(p/.20f),1,1,tone,.9f*Mathf.Clamp01(p/.1f),-1);
                     else DrawPose(t.cue.id,raised,t.home,back,1,alpha,tone,.9f*(1-back),-1);
+                    // The name does not stay behind when the card goes home.
+                    named*=1-Ease(0,.2f,back);
                     frame=Central(raised.at,raised.size.x,raised.size.y);
                 }else{
                     frame=PrintBounds(t.at,t.at.guard);
-                    float beat=Ease(0,.12f,p)*(1-Ease(r,r+.25f,p));
-                    for(int n=0;n<3;n++)Border(Inset(frame,-4-n*6*beat),Color.clear,Alpha(n==0?Ivory:tone,seen*(1-n*.3f)),7,4);
+                    Glow(frame,seen,Ease(0,.12f,p)*(1-Ease(r,r+.25f,p)));
                 }
                 source=frame.center;
                 DrawCoins(t,source,p,r);
-                // Its name lies on the card, clear of its numbers and of the cards beside it.
+                // Its name lies over the name line of the card, half outside, clear of the picture and of the numbers.
+                // On the table the rival's cards stand on their heads, a print that steps forward does not.
                 string name=db.Name(t.cue.id);
-                float w=Mathf.Min(Mathf.Max(110,Width(name,17,Face.Bold)+24),frame.width+44);
-                var tag=R(Mathf.Clamp(source.x-w*.5f,12,1588-w),seat==0?frame.y+6:frame.yMax-36,w,30);
-                Box(tag,Alpha(Ink,.93f*seen),5);
-                Mid(tag,name,17,Alpha(Color.white,seen),Face.Bold,10);
+                float w=Mathf.Clamp(Width(name,17,Face.Bold)+24,110,330);
+                var tag=R(Mathf.Clamp(source.x-w*.5f,12,1588-w),seat==0||t.at==null?frame.y-16:frame.yMax-16,w,30);
+                Box(tag,Alpha(Ink,.93f*named),5);
+                Mid(tag,name,17,Alpha(Color.white,named),Face.Bold,12);
             }
             if(played)DrawCoins(t,source,p,r);
             float start=Mathf.Max(played?.40f:.13f,Tosses(t).Length>0?r*CoinDown:0),run=Ease(start,r,p),line=Ease(start,start+.05f,p)*(1-Ease(r+.08f,r+.22f,p));
