@@ -50,7 +50,9 @@ namespace MemeDuel
             float scale=CardSize(s)*.5f;
             var x=Vector3.right*((guard?D:W)*scale);
             var z=Vector3.forward*((guard?W:D)*scale);
-            return Projected(ToUI(centre-x+z),ToUI(centre+x+z),ToUI(centre+x-z),ToUI(centre-x-z));
+            // A blow shakes the whole table, and the numbers stay with their card.
+            Vector2 At(Vector3 p)=>ToUI(arena.TransformPoint(p));
+            return Projected(At(centre-x+z),At(centre+x+z),At(centre+x-z),At(centre-x-z));
         }
 
         Renderer preview;

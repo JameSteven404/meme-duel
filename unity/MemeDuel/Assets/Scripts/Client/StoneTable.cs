@@ -99,13 +99,34 @@ namespace MemeDuel
             if(Event.current.type!=EventType.Repaint)return false;
             var final=stage.Goal(s,u);
             u=stage.Stats(s,u,out var before,out float changing);
+            StatPlate(u,r,above,slotWidth);
+            if(u.id<0||u.hidden||changing<0)return false;
+            // What the effect did, in plain numbers, above the card it did it to.
+            int atk=final.atk-before.atk,def=db.cards[u.id].style=="link"?0:final.def-before.def;
+            // It stays for a moment after the numbers have stopped, then gives the picture back.
+            float show=Mathf.Clamp01(changing/.08f)*(1-Mathf.Clamp01((changing-1.02f)/.2f));
+            if(atk==0&&def==0||show<=0)return false;
+            float y=r.center.y-24-26*Mathf.SmoothStep(0,1,changing/.3f),apart=atk!=0&&def!=0?15:0;
+            void Say(string text,float at,bool up)=>
+                Outlined(R(r.center.x-80,at,160,48),text,28,Alpha(up?C(0x5fe3ff):C(0xff6b74),show),Face.Count,TextAnchor.MiddleCenter,16,4,true);
+            // The numbers go back by themselves when an effect runs out. Nothing gave the card anything.
+            if(final.marks?.Length<before.marks?.Length)Say(DuelLanguage.Display("Hết hiệu ứng"),y,atk+def>0);
+            else{
+                if(atk!=0)Say(SignedStat(atk)+" "+DuelLanguage.Exact("ATK"),y-apart,atk>0);
+                if(def!=0)Say(SignedStat(def)+" "+DuelLanguage.Exact("DEF"),y+apart,def>0);
+            }
+            return true;
+        }
+        void StatPlate(in Fighter u,Rect r,bool above,float slotWidth)
+        {
+            if(Event.current.type!=EventType.Repaint)return;
             // No ground: the outline alone carries the numbers over stone, print and dark skins.
             // Attack always precedes defence. The one that counts in this stance is large and white.
             float x=r.center.x,y=StatLine(r,above,u.guard),k=StatScale(slotWidth),line=3*k;
             void Number(Rect at,string text,int px,Color ink)=>Outlined(at,text,px,ink,Face.Count,TextAnchor.MiddleCenter,0,line,true);
             if(u.id<0||u.hidden){
                 Outlined(R(x-r.width*.6f,y-14,r.width*1.2f,28),"THỦ  •  ÚP",Mathf.RoundToInt(17*k),Ivory,Face.Bold,TextAnchor.MiddleCenter,11,line);
-                return false;
+                return;
             }
             var entry=db.cards[u.id];
             bool link=entry.style=="link",guard=u.guard&&!link;
@@ -129,16 +150,27 @@ namespace MemeDuel
             }
             Value(false,u.atk,entry.atk,a);
             if(!link)Value(true,u.def,entry.def,d);
-            if(changing<0)return false;
-            // What the effect did, in plain numbers, above the card it did it to.
-            int gain=final.atk!=before.atk?final.atk-before.atk:final.def-before.def;
-            // It stays for a moment after the numbers have stopped, then gives the picture back.
-            float show=Mathf.Clamp01(changing/.08f)*(1-Mathf.Clamp01((changing-1.02f)/.2f));
-            if(gain==0||show<=0)return false;
-            Outlined(R(x-80,r.center.y-24-26*Mathf.SmoothStep(0,1,changing/.3f),160,48),(gain>0?"+":"")+gain,34,Alpha(gain>0?C(0x5fe3ff):C(0xff6b74),show),Face.Count,TextAnchor.MiddleCenter,0,4,true);
-            return true;
         }
 
+        const string NoAttack="KHÔNG ĐÁNH";
+        // A strong monster that stands still says why, from the moment the effect reaches it.
+        bool Barred(Station s,in Fighter u)
+        {
+            var marks=(stage.BeforeResult?stage.Before.sides[s.side].units[s.index]:u).marks;
+            return marks!=null&&Array.Exists(marks,m=>m.words!=null&&m.words.Contains("no_attack"));
+        }
+        // An attack counts once it has been fought out or stopped, not when it is declared.
+        string UnitTag(Station s,in Fighter u,bool barred)
+        {
+            var stopped=stage.Stopped(s);
+            if(stopped==true)return "BỊ CHẶN";
+            if(u.muted)return "KHÓA";
+            if(s.count>0)return "X "+s.count;
+            if(barred)return NoAttack;
+            var from=packet.view?.fight?.from;
+            bool open=stopped==false||from!=null&&from.Where==Zone.Unit&&from.side==s.side&&from.slot==s.index;
+            return u.used&&!open?"ĐÃ ĐÁNH":"";
+        }
         void StoneMarks(Station s,Rect r,bool can,bool over)
         {
             var p=Board.sides[s.side];
@@ -157,8 +189,10 @@ namespace MemeDuel
                 bool above=s.side==1;
                 var card=stage.PrintBounds(s,s.guard);
                 bool counts=StoneStats(s,ref u,card,above,r.width);
-                var tag=counts?"":u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
-                if(tag!="")Outlined(R(card.center.x-60,card.center.y-13,120,26),tag,16,u.muted?RoseText:Ivory,Face.Bold);
+                bool barred=!counts&&Barred(s,u);
+                var tag=counts?"":UnitTag(s,u,barred);
+                if(tag!="")Outlined(R(card.center.x-60,card.center.y-13,120,26),tag,16,tag is "KHÓA" or "BỊ CHẶN" or NoAttack?RoseText:Ivory,Face.Bold);
+                if(barred&&tag!=NoAttack)Outlined(R(card.center.x-60,card.center.y+9,120,26),NoAttack,16,RoseText,Face.Bold);
             }else if(s.zone==Zone.Deck||s.zone==Zone.Extra){
                 string name=s.zone==Zone.Deck?"BỘ":"PHỤ",count=InPile(s).ToString();
                 if((profile.coach||over)&&page==Place.Arena){
@@ -232,8 +266,8 @@ namespace MemeDuel
         void StoneSeal(Rect area,Color rim,bool open)
         {
             if(Event.current.type!=EventType.Repaint)return;
-            // While the last blow of a turn is still to be seen, it is still that turn.
-            var Board=stage.Current(this.Board);
+            // While the last blow of a turn or a phase is still to be seen, it is still that one.
+            var Board=stage.Named(this.Board);
             bool mine=Board.active==0,hot=open&&OnSeal&&!Block;
             bool menu=open&&PhaseMenu;
             float focus=sealHover.Read(hot,uiTime,profile.reduced);

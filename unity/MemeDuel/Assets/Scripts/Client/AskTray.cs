@@ -283,7 +283,9 @@ namespace MemeDuel
                 default:words="Chọn lá";break;
             }
             words=DuelLanguage.Display(words);
-            if(ask.max>1)words+="  "+ask.picked+"/"+ask.max;
+            // "0/4" would ask for four cards where fewer are enough.
+            if(ask.max>1&&ask.min==ask.max)words+="  "+ask.picked+"/"+ask.max;
+            else if(ask.picked>0)words+="  ("+ask.picked+")";
             source=name.Length>0?DuelLanguage.CardName(name):"";
             // What a link was aimed at was chosen in the open, and it decides whether to answer.
             if(ask.kind=="respond"&&packet.view.chain.Length>0){

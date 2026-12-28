@@ -206,7 +206,7 @@ namespace MemeDuel
             if(Tab(R(624,32,176,48),StockLabel,!curatedMatch))curatedMatch=false;
             if(Tab(R(808,32,208,48),FullArtLabel,curatedMatch))curatedMatch=true;
             if(curatedMatch!=wasCurated&&localNotice)toastEnd=0;
-            Right(R(1032,32,200,48),curatedMatch?"Meme đã đối chiếu":"Đã tập "+(profile.learned?.Length??0)+" / "+db.decks.Length+" bộ",16,Mint,Face.Bold,13);
+            if(!curatedMatch)Right(R(1032,32,200,48),"Đã tập "+(profile.learned?.Length??0)+" / "+db.decks.Length+" bộ",16,Mint,Face.Bold,13);
             if(Tab(R(Edge,136,316,48),"Bộ của bạn",!settingsAway)){settingsAway=false;deckPage=profile.home/10;}
             if(Tab(R(Edge+324,136,316,48),"Bộ của máy",settingsAway)){settingsAway=true;deckPage=profile.away/10;}
             if(curatedMatch)FullArtPicks();

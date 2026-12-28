@@ -70,6 +70,9 @@ namespace MemeDuel
             touchAt=Duration;
             force=PeakBoard=PeakNeighbor=0;
             NeighborCount=0;
+            // What a set card changes moves once it lies on the table, and stays long enough to be read.
+            if(full&&!reduced&&!causes&&exits.Count==0&&!drawPhase&&!turnBanner&&!phaseBanner&&destination!=null&&Shot.kind is "set" or "setunit"&&
+                previousView!=null&&AnyChanged()){touchAt=.43f;Duration=touchAt+.79f;}
             if(reduced||!enter||destination==null||destination.concealed||Shot.id<0)return;
             var c=db.cards[Shot.id];
             var power=c.atk>=3000||c.level>=8?1f:c.level>=7||c.atk>=2500?.84f:

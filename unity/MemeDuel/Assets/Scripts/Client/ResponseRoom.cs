@@ -9,8 +9,11 @@ namespace MemeDuel
     internal sealed partial class DuelClient
     {
         int chainPage;
+        Reveal threatReveal;
         void DrawThreat()
         {
+            // The card itself flies now, and after that the attack is over.
+            if(stage.Striking||packet.view.stage is "dmg_after" or "dmg_end")return;
             var blow=packet.view.fight;
             bool direct=!blow.to.Card;
             // The target may be gone. That does not make it a direct attack.
@@ -20,7 +23,10 @@ namespace MemeDuel
             var a=stage.Bounds(stage.Find(Zone.Unit,blow.from.side,blow.from.slot)).center;
             var b=direct?stage.DefendedUI(1-blow.from.side):stage.Bounds(stage.Find(Zone.Unit,blow.to.side,blow.to.slot)).center;
             var u=(b-a).normalized;
-            Ribbon(a+u*58,b-u*(direct?80:58),Charge(blow.from.side));
+            a+=u*58;b-=u*(direct?80:58);
+            // It runs out of the attacker instead of lying there at once.
+            int id=(blow.from.side*8+blow.from.slot)*16+(direct?15:blow.to.side*8+blow.to.slot);
+            Ribbon(a,Vector2.Lerp(a,b,threatReveal.Read(id,uiTime,.25f,profile.reduced)),Charge(blow.from.side));
         }
         // The cards on the table that the open chain points at, in the colour of the one who chose them.
         void DrawTargets()

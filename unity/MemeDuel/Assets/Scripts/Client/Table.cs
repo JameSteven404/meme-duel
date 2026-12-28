@@ -31,6 +31,8 @@ namespace MemeDuel
         void Hud()
         {
             PrepareHud();
+            // Only Zones() lights the places, and nothing here draws them.
+            if(flying&&dealClock<1||stage.FullOverlay||stage.Spotlight||showResult)foreach(var s in stage.slots)stage.Light(s,false,false);
             if(flying){Opening();return;}
             FadingHud();
             // A film covers the table, so the revealed cards wait for its end.
@@ -214,9 +216,18 @@ namespace MemeDuel
         // The strip under a raised card still belongs to it. Without that, a mouse on the
         // bottom edge would raise and drop the card on every frame.
         static Rect ToEdge(Rect r)=>R(r.x,r.y,r.width,Mathf.Max(r.height,900-r.y));
+        // Where or how to play one card is asked with that card, so no other card of the hand answers the mouse.
+        bool PlacesCard=>Asks&&packet.view.ask.kind is "stance" or "slot";
+        int CardToPlace
+        {
+            get{
+                var ask=packet.view?.ask;
+                return ask!=null&&PlacesCard&&ask.side==0&&ask.Where==Zone.Hand&&(uint)ask.slot<(uint)Board.sides[0].hand.Length?ask.slot:-1;
+            }
+        }
         int HoverHand()
         {
-            if(Block||!Inside||TrayOverHand||Mouse.y<HandLayout.RaisedTop-6)return -1;
+            if(Block||!Inside||TrayOverHand||PlacesCard||Mouse.y<HandLayout.RaisedTop-6)return -1;
             int n=Board.sides[0].hand.Length;
             float best=float.PositiveInfinity;
             int pick=-1;
@@ -240,7 +251,10 @@ namespace MemeDuel
         }
         void Hands(int hover)
         {
-            MoveHands(hover);
+            int held=CardToPlace;
+            // A raised card would cover the row of support places that it may go to.
+            bool rises=held>=0&&(packet.view.ask.kind=="stance"||Engine.Kind(packet.view.ask.id)=="monster");
+            MoveHands(rises?held:hover);
             int n=Board.sides[1].hand.Length;
             float gap=HandLayout.Spacing(1,n);
             var saved=GUI.matrix;
@@ -254,21 +268,33 @@ namespace MemeDuel
             }
             // Up to six backs are counted at a glance.
             if(n>6)Outlined(R(812+gap*.5f*n,14,56,40),n.ToString(),26,Color.white,Face.Count);
-            if(TrayOverHand)return;
+            // The hand gives way to the tray that opens in its place, and comes back after it.
+            float seen=handSeen.Read(!TrayOverHand,uiTime,profile.reduced,true);
+            if(seen<=0)return;
+            float shown=HudAlpha;
+            HudAlpha=shown*seen;
+            try{OwnHand(hover,held);}finally{HudAlpha=shown;}
+        }
+        void OwnHand(int hover,int held)
+        {
+            var saved=GUI.matrix;
+            bool painting=Event.current.type==EventType.Repaint;
             var hand=Board.sides[0].hand;
-            n=hand.Length;
+            int n=hand.Length;
             if(hover>=0)PointAtCard(hand[hover],zone:Zone.Hand,slot:hover);
             float keys=keyHover.Read(ShowKeys,uiTime,profile.reduced);
             // The dealt cards take over from the flying ones without a jump in their rims.
             // While a card is carried its targets lead, so the other playable cards dim, and come back after.
-            float lit=handHover.Read(!Carrying&&pendingDrop==null,uiTime,profile.reduced);
+            // A running scene leads too: nothing can be played until it ends.
+            float lit=handHover.Read(!Carrying&&pendingDrop==null&&!stage.Busy,uiTime,profile.reduced);
             if(flying)lit=Mathf.InverseLerp(1.36f,1.6f,dealClock);
             // A fading print is translucent, so its rim leaves first and returns last.
             float leave=Mathf.InverseLerp(.6f,1,HudAlpha);
             lit*=leave;
+            int front=held>=0?held:hover;
             for(int k=0;k<=n;k++){
-                int i=k==n?hover:k;
-                if(i<0||k<n&&i==hover||stage.HideDraw(0,i)||HiddenByDrag(i))continue;
+                int i=k==n?front:k;
+                if(i<0||k<n&&i==front||stage.HideDraw(0,i)||HiddenByDrag(i))continue;
                 bool selected=selectedZone==Zone.Hand&&selectedIndex==i;
                 bool cost=Took(Zone.Hand,0,i);
                 int aimed=AskAt(Zone.Hand,0,i);
@@ -276,18 +302,18 @@ namespace MemeDuel
                 bool legal=Usable(Zone.Hand,i);
                 bool raised=i==hover&&Lifts(i)||selected;
                 var r=HandLayout.Bounds(0,n,i,isReview,raised,profile.reduced);
-                bool strong=selected||aim;
+                bool strong=selected||aim||i==held;
                 if(painting){
                     // The print is on its way to r. Clicks already count at r.
                     var pose=handPoses[0][i];
                     var seen=new Rect(pose.at-pose.size*.5f,pose.size);
                     G.Rotate(pose.angle,pose.at);
-                    bool key=legal&&!isReview;
                     bool focus=strong||hover==i;
+                    bool key=legal&&!isReview&&!(focus&&stage.Busy);
                     // A usable card keeps its colour under the mouse. Only the ring gets wider.
                     Color trim=strong?FocusGold:key?PlayTone(Zone.Hand,i):Ivory;
                     float rim=focus?leave:lit;
-                    if((key&&rim>0||aim)&&!isReview)CardGlow(seen,Alpha(trim,(strong?.95f:RimPulse)*rim),strong?1.3f:1.5f);
+                    if((key&&rim>0||aim||i==held)&&!isReview)CardGlow(seen,Alpha(trim,(strong?.95f:RimPulse)*rim),strong?1.3f:1.5f);
                     else Box(R(seen.x-2,seen.y+1,seen.width+5,seen.height+4),C(0x03050a,.4f),8);
                     if(focus||key){
                         float ring=key||strong?focus?6:4:3;
@@ -336,24 +362,27 @@ namespace MemeDuel
         void Zones()
         {
             foreach(var s in stage.slots){
-                if(stage.Acting(s))continue;
+                if(stage.Acting(s)){
+                    if(stage.InFight(s,out var fighter,out int seat))StatPlate(fighter,stage.PrintBounds(s,fighter.guard),seat==1,stage.SlotBounds(s).width);
+                    continue;
+                }
                 Rect hit=stage.Bounds(s),r=stage.SlotBounds(s);
                 var p=Board.sides[s.side];
-                bool home=s.side==0;
+                bool home=s.side==0,ready=home&&!stage.Busy;
                 int guide=AskAt(s.zone,s.side,s.zone==Zone.Grave||s.zone==Zone.Extra?-1:s.index);
                 if(isHint&&guide!=picked)guide=-1;
                 bool paying=Took(s.zone,s.side,s.index);
                 bool spot=guide<0&&OfferAt(s);
-                bool can=guide>=0||spot||home&&Usable(s.zone,s.index);
+                bool can=guide>=0||spot||ready&&Usable(s.zone,s.index);
                 bool over=!stage.PileMoving(s)&&Hot(hit);
                 bool chosen=selectedZone==s.zone&&selectedIndex==s.index&&selectedSide==s.side;
                 stage.Light(s,can,chosen||over||guide>=0&&picked==guide||home&&Answers(s.zone,s.index),
-                    home&&guide<0&&!spot&&Activates(s.zone,s.index));
+                    ready&&guide<0&&!spot&&Activates(s.zone,s.index));
                 if(stage.HasPreview(s))continue;
                 // The cat keeps its cards out of sight. They still count, and the pile still answers.
                 if(s.occupied&&!s.face.enabled&&!(s.zone==Zone.Grave&&stage.Swallows(s.side)))continue;
                 if(paying&&s.occupied)Tick(new Vector2(r.x+16,r.y+16));
-                else if(home&&guide<0&&!spot&&s.occupied&&Activates(s.zone,s.index))Bolt(new Vector2(r.x+12,r.center.y));
+                else if(ready&&guide<0&&!spot&&s.occupied&&Activates(s.zone,s.index))Bolt(new Vector2(r.x+12,r.center.y));
                 if(guide>=0&&s.occupied&&!Stone){
                     var led=guide==picked?Sun:Mint;
                     stage.SlotCorners(s,out var tl,out var tr,out var br,out var bl);
@@ -370,12 +399,12 @@ namespace MemeDuel
                 else if(s.zone==Zone.Unit && s.occupied){
                     var u=p.units[s.index];
                     bool counts=StoneStats(s,ref u,stage.PrintBounds(s,s.guard),s.side==1,r.width);
-                    var tag=counts?"":u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
+                    var tag=counts?"":UnitTag(s,u,Barred(s,u));
                     if(tag!=""){
                         // The rival's numbers take the upper edge.
                         var word=R(r.center.x-36,s.side==1?r.yMax-24:r.y-1,72,22);
                         Box(word,Ink,4);
-                        Mid(word,tag,13,u.muted?RoseText:Ivory);
+                        Mid(word,tag,13,tag is "KHÓA" or "BỊ CHẶN" or NoAttack?RoseText:Ivory);
                     }
                 }else if((s.zone==Zone.Unit||s.zone==Zone.Back)&&!s.occupied){
                     Color tone=can?Mint:C(0xb4ceff,.46f);

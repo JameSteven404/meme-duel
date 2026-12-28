@@ -186,7 +186,7 @@ namespace MemeDuel
             }
             CoinFace(rest,320,toss.side);
             bool mine=toss.chooser==0;
-            Mid(R(200,152,1200,64),mine?"Bạn được chọn":"Đối thủ được chọn",40,Team(toss.chooser),Face.Bold,20);
+            Mid(R(200,152,1200,64),mine?"Bạn được quyền chọn":"Đối thủ được quyền chọn",40,Team(toss.chooser),Face.Bold,20);
             if(toss.first>=0){
                 Border(R(480,728,640,80),Band,Team(toss.first),10,2);
                 Mid(R(496,728,608,80),toss.first==0?"BẠN ĐI TRƯỚC":"ĐỐI THỦ ĐI TRƯỚC",32,Team(toss.first),Face.Bold,16);

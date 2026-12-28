@@ -18,6 +18,34 @@ namespace MemeDuel
         float StrikePoint=>strike.Full?strike.WindUp:touchAt*(Direct?ArrivalAt:FightAt);
         public float StrikeAge=>Elapsed-StrikePoint;
         bool Connected=>Direct&&Shot.n>0;
+        // The table that the disc, the turn strip and the clocks name. A packet can end a blow in the next phase
+        // already, and a chain is told before what follows it.
+        internal Board Named(Board match)=>Busy&&!reduced&&previousView!=null&&
+            (Responding?!turnFirst:Striking&&goalView.phase!="battle")?previousView:Current(match);
+        // Whether an effect that stops the attack of this monster has reached it. Null: nothing stops it now.
+        internal bool? Stopped(Station s)
+        {
+            if(!Busy||reduced||goalView==null)return null;
+            foreach(var e in goalView.cues)if(e.kind=="stopped"&&s==Find(Zone.Unit,e.side,e.slot))
+                // The same moment at which Rebound() throws it back.
+                return ActionTime>=(causes?HitAt(e.by):.36f);
+            return null;
+        }
+        // What a fighter counts for, shown at the place it struck from until its card breaks: the numbers decide the blow.
+        internal bool InFight(Station s,out Fighter u,out int seat)
+        {
+            bool strikes=s==attacker;
+            seat=strikes?Shot.side:Shot.dest;u=default;
+            if(previousView==null||!strikes&&s!=defender||exits.Exists(e=>e.zone==s&&ActionTime>=LeaveAt(e)))return false;
+            u=previousView.sides[seat].units[strikes?Shot.slot:Shot.target];
+            var now=Goal(s,u);
+            if(!u.hidden){
+                if(now.id==u.id)u=Stats(s,u,out _,out _);
+            }else if(faceDefender>=0&&ActionTime>=.38f*FightAt)
+                // Defend() has turned it face up by now. One that falls leaves only its printed numbers.
+                u=now.id==faceDefender?now:new Fighter{id=faceDefender,atk=db.cards[faceDefender].atk,def=db.cards[faceDefender].def,guard=u.guard};
+            return true;
+        }
         float Severity=>Connected?Mathf.Clamp01(Shot.n/3200f):0;
         float Power=>Connected?(deadly?1.18f:.64f+.46f*Severity):.18f;
 
@@ -111,9 +139,10 @@ namespace MemeDuel
             float visible=Ease(.016f,.074f,time)*(1-(strike.Full?Ease(.72f,1.06f,time):Ease(.82f,.98f,ActionTime)));
             if(visible<=0)return;
             bool local=Shot.dest==0;
-            var point=new Vector2(local?268:1344,local?752:161);
+            var point=new Vector2(local?268:1344,local?752:221);
             float scale=1+.43f*(1-Ease(.043f,.182f,time));
-            point.y-=(1-Mathf.Exp(-time*5.3f))*41;
+            // It rises away from the own points. The rival's stand above it already.
+            if(local)point.y-=(1-Mathf.Exp(-time*5.3f))*41;
             point.x+=Mathf.Exp(-time*17)*(local?-34:24);
             var matrix=GUI.matrix;
             G.Rotate(local?5:-5,point);
