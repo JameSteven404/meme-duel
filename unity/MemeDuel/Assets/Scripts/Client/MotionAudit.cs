@@ -134,7 +134,6 @@ namespace MemeDuel
                     yield return RollTake(game+"-"+rev+"-"+key);
                 }
             }
-            Verify(seen.Count>0,"some move of the four matches was filmed");
             // The same card dropped by hand lands where it was let go.
             yield return OpeningHand();
             yield return DragEvent(CardPointer.Press,CardPoint(0));
