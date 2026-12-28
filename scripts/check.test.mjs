@@ -24,7 +24,7 @@ test('an unknown job is refused instead of passing silently', () => {
 
 test('skipped tests are counted, not hidden', () => {
   assert.equal(skips('ℹ pass 4\nℹ skipped 0\n'),0);
-  assert.equal(skips('ℹ skipped 2\n# skipped 1\nOK (skipped=3)\n'),6);
+  assert.equal(skips('ℹ skipped 2\n# skipped 1\nOK (skipped=3)\n     Summary [  19.9s] 447 tests run: 447 passed, 8 skipped\n'),14);
 });
 
 test('every check has a caller or a reason', () => {

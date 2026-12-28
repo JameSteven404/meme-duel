@@ -32,8 +32,8 @@ export const jobs={
 const needs={csharp:[unity,'Unity 6000.3.30f1'],'bot-discord':[join(root,'community/bot/node_modules'),'npm ci --prefix community/bot'],
   ocgcore:[join(root,'experiments/ocgcore/generated/ocgcore.wasm'),'ocgcore.wasm, xem experiments/ocgcore/README.md']};
 const lacks=name=>needs[name]&&!existsSync(needs[name][0]);
-/** Số phép thử tự bỏ qua, theo dòng tổng kết của node --test và unittest. */
-export const skips=log=>[...log.matchAll(/^(?:#|ℹ) skipped (\d+)|^OK \(skipped=(\d+)\)/gm)].reduce((n,m)=>n+Number(m[1]??m[2]),0);
+/** Số phép thử tự bỏ qua, theo dòng tổng kết của node --test, unittest và nextest. */
+export const skips=log=>[...log.matchAll(/^(?:#|ℹ) skipped (\d+)|^OK \(skipped=(\d+)\)|^ +Summary .*, (\d+) skipped/gm)].reduce((n,m)=>n+Number(m[1]??m[2]??m[3]),0);
 
 /** Giữ những dòng nói lên lỗi, tối đa `most` dòng. */
 export function brief(log,most=25){
