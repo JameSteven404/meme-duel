@@ -234,7 +234,7 @@ namespace MemeDuel
         }
         void Home()
         {
-            FinishMoveSave();StopRoom();if(!Journal.ViewOnly)SaveProfile();stage.CancelScene();
+            FinishMoveSave();StopRoom();if(!Journal.ViewOnly&&ProfileChanged)SaveProfile();stage.CancelScene();
             episode=-1;match=null;isReview=false;Change(Place.Home);
             RecoverPendingWins();
         }
