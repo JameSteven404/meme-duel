@@ -16,7 +16,7 @@ namespace MemeDuel
         const int movieRate=30;
         bool recording,filmingMatch;
         float cursorOpacity;
-        int tapFrame=-100;
+        int tapFrame=-100,pressFrame=-100;
         Vector2 tip,tapAt;
         readonly List<string> segments=new List<string>();
         void Mark(string title)
@@ -29,8 +29,9 @@ namespace MemeDuel
             try{
                 string Name(int n)=>n.ToString("D5",CultureInfo.InvariantCulture);
                 // The test pointer presses while the screen is being drawn, and a screen that changes stops drawing there.
-                // A mouse presses before that, so no player sees this frame. The film keeps the one before it.
-                if(frame>0&&frame==tapFrame){File.Copy(Path.Combine(audit,Name(frame-1)+".jpg"),Path.Combine(audit,Name(frame)+".jpg"),true);sampleCount++;}
+                // A mouse presses before that, so no player sees this frame. The places it offers next light up one frame later.
+                // The film keeps the frame before both.
+                if(frame>0&&frame-pressFrame is 0 or 1){File.Copy(Path.Combine(audit,Name(frame-1)+".jpg"),Path.Combine(audit,Name(frame)+".jpg"),true);sampleCount++;}
                 else Snap(Name(frame),true);
                 frame++;
                 audioBus.CaptureFrame();
@@ -39,7 +40,7 @@ namespace MemeDuel
         void MovieCursor()
         {
             if(Event.current.type!=EventType.Repaint)return;
-            float age=(frame-tapFrame)/11f;
+            float age=(frame-tapFrame)/6f;
             if(age>=0&&age<1f){
                 float radius=Mathf.Lerp(11,42,1-(1-age)*(1-age));
                 var a=tapAt+Vector2.right*radius;
@@ -59,6 +60,13 @@ namespace MemeDuel
             Line(p.x+3,p.y+4,p.x+14,p.y+19,Alpha(Ink,cursorOpacity),7);
             Line(p.x+6,p.y+8,p.x+14,p.y+19,Alpha(Ivory,cursorOpacity),3);
         }
+        // Cards the film has already stopped at. Null outside a filmed match.
+        HashSet<int> readCards;
+        // A viewer reads a card the first time it opens. Late in a long match nothing stops, so it stays under six minutes.
+        IEnumerator ReadCard(int id)
+        {
+            if(readCards!=null&&frame<9600&&readCards.Add(id))yield return Frames(60);
+        }
         IEnumerator Frames(int count)
         {
             for(int n=0;n<count;n++)yield return Drawn;
@@ -75,16 +83,21 @@ namespace MemeDuel
         {
             if(cursorOpacity<=0)tip=target+new Vector2(-69,39);
             var from=tip;
+            // What it passes over stays dark. Only its goal lights up.
+            G.Probe=noPointer;
             for(int k=1;k<=travel;k++){
                 float u=k/(float)travel;
                 tip=Vector2.Lerp(from,target,Mathf.SmoothStep(0,1,u))+Vector2.up*Mathf.Sin(u*Mathf.PI)*18;
                 cursorOpacity=Mathf.Min(1,cursorOpacity+.2f);
-                G.Probe=tip;
+                if(k==travel)G.Probe=target;
                 yield return Drawn;
             }
-            yield return Frames(hold);
+            // A card in the hand takes a moment to rise. The ring then opens and closes on the screen that is pressed.
+            yield return Frames((label.StartsWith("hand",StringComparison.Ordinal)?Mathf.Max(hold,8):hold)-4);
             tapFrame=frame;tapAt=target;
-            G.Probe=target;G.ProbeClick=true;
+            yield return Frames(4);
+            pressFrame=frame;
+            G.ProbeClick=true;
             yield return Drawn;
             Verify(G.Consumed,"movie click "+label+" at "+frame);++clicks;
             if(fade){
@@ -118,25 +131,25 @@ namespace MemeDuel
             Verify(page==Place.Setup,"free duel lobby");
             Mark("Chọn bộ bài");
             if(!curatedMatch)yield return Press(FullArtLabel);
-            yield return Frames(48);
+            yield return Frames(90);
             yield return Press("VÀO TRẬN");
             Verify(page==Place.Toss,"coin before the deal");
             Mark("Tung đồng xu");
-            yield return Frames(21);
+            yield return Frames(60);
             yield return Press(CoinSides[0]);
             for(int i=0;i<150&&!CoinLanded;i++)yield return Drawn;
             Verify(CoinLanded&&toss.chooser==0,"winning coin toss");
-            yield return Frames(24);
+            yield return Frames(75);
             yield return Press("ĐI TRƯỚC");
             yield return TossEnds(0);
+            Mark("Mở bàn và chia bài");
+            for(int i=0;i<300&&dealing;i++)yield return Drawn;
+            Verify(!dealing,"the first deal ends");
         }
         // Every way from a menu to the table, and nothing of the matches themselves.
         IEnumerator EntryMovie()
         {
             yield return FilmWayIn();
-            Mark("Mở bàn và chia bài");
-            for(int i=0;i<300&&dealing;i++)yield return Drawn;
-            Verify(!dealing,"the first deal ends");
             yield return Frames(70);
             Home();Mark("Vào thẳng một tập");
             yield return Frames(24);
@@ -159,12 +172,14 @@ namespace MemeDuel
         IEnumerator FullMatchMovie()
         {
             yield return FilmWayIn();
+            readCards=new HashSet<int>();
             int turn=0,answers=0;
             while(!showResult){
                 Verify(frame<18000&&Board.rev<1000,"bounded match recording");
-                if(!Board.Over&&Board.turn!=turn){
-                    turn=Board.turn;
-                    Mark("Lượt "+turn+(Board.active==0?" · Bạn":" · Đối thủ"));
+                var seen=stage.Current(Board);
+                if(!seen.Over&&seen.turn!=turn){
+                    turn=seen.turn;
+                    Mark("Lượt "+turn+(seen.active==0?" · Bạn":" · Đối thủ"));
                 }
                 if(!canPlay||moveSave!=null||SkippedReply>=0){yield return Drawn;continue;}
                 yield return Frames(12);
@@ -183,7 +198,7 @@ namespace MemeDuel
             Mark("Kết quả");
             yield return Frames(90);
             Debug.Log("Full match PASS • "+turn+" turns • "+answers+" decisions • "+Board.reason);
-            filmingMatch=false;
+            filmingMatch=false;readCards=null;
         }
 
         IEnumerator FilmSearch(string code)

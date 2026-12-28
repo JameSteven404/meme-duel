@@ -311,6 +311,7 @@ namespace MemeDuel
                 if(overlay==Overlay.Pile){
                     yield return Drawn;
                     if(photo)Snap("pile-"+p.act);
+                    if(filmingMatch)yield return Frames(20);
                     yield return Press(db.Name(p.id));
                     yield return Drawn;
                 }
@@ -319,6 +320,7 @@ namespace MemeDuel
                 Verify(at>=0,"a command for "+p.act);
                 if(at/CommandsPerPage*CommandsPerPage!=FirstCommand){SetMethod(at);yield return Drawn;}
                 if(filmingMatch)yield return Frames(8);else yield return new WaitForSecondsRealtime(.25f);
+                yield return ReadCard(p.id);
                 yield return Drawn;
                 if(photo)Snap("command-"+p.act);
                 yield return Press(PickLabel(methods[at]));
@@ -331,6 +333,7 @@ namespace MemeDuel
                 yield return Drawn;
                 yield return Press("pick/"+face);
                 Verify(reply==face,"the pressed face is chosen");
+                yield return ReadCard(p.id);
                 yield return Press(ByEffect?"Kích hoạt":"Chọn");
                 yield break;
             }
