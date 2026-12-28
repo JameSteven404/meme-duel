@@ -204,7 +204,7 @@ impl Table {
             Self::Duel(d) => d.acknowledge(ack),
         }
     }
-    pub(crate) fn apply(&mut self, seat: usize, command: Command) -> Result<()> {
+    pub(crate) fn apply(&mut self, seat: usize, command: Command, at: Instant) -> Result<()> {
         let now = match self {
             Self::Toss(t) => t.round,
             Self::Duel(d) => d.round(),
@@ -229,7 +229,7 @@ impl Table {
             (Self::Toss(_), Command::Play { .. } | Command::Surrender { .. }) => Err(Fault::Turn),
             (Self::Toss(_), Command::Drop {}) => Err(Fault::Request),
             (Self::Duel(d), command) => {
-                d.apply(seat, command)?;
+                d.apply(seat, command, at)?;
                 if let Some(toss) = d.rematch()? {
                     *self = Self::Toss(toss);
                 }
@@ -265,14 +265,14 @@ mod tests {
             let (seat, side, first) = (n % 2, (n / 2 % 2) as u8, n / 4 % 2 == 0);
             let mut t = open();
             assert!(t.news(0) && t.news(1) && !t.news(0) && !t.news(1));
-            assert_eq!(t.apply(seat, order(true)), Err(Fault::Turn));
-            t.apply(seat, face(side)).unwrap();
+            assert_eq!(t.apply(seat, order(true), Instant::now()), Err(Fault::Turn));
+            t.apply(seat, face(side), Instant::now()).unwrap();
             let e = [seen(&t, 0), seen(&t, 1)];
             assert!(t.news(0) && t.news(1));
             assert_eq!(e[1]["faces"][seat], side);
             assert_eq!(e[1]["faces"][1 - seat], 1 - side);
             // Người kia cũng vừa bấm: không lỗi, không đổi kết quả, không thêm gói.
-            t.apply(1 - seat, face(side)).unwrap();
+            t.apply(1 - seat, face(side), Instant::now()).unwrap();
             assert!(!t.news(0) && !t.news(1));
             for key in ["faces", "side", "chooser", "stage", "round"] {
                 assert_eq!(e[0][key], e[1][key]);
@@ -281,8 +281,11 @@ mod tests {
             let winner = e[0]["chooser"].as_u64().unwrap() as usize;
             assert_eq!(e[0]["faces"][winner], e[0]["side"]);
             won[winner] += 1;
-            assert_eq!(t.apply(1 - winner, order(true)), Err(Fault::Turn));
-            t.apply(winner, order(first)).unwrap();
+            assert_eq!(
+                t.apply(1 - winner, order(true), Instant::now()),
+                Err(Fault::Turn)
+            );
+            t.apply(winner, order(first), Instant::now()).unwrap();
             let start = seen(&t, 1);
             let goes = if first { winner } else { 1 - winner };
             assert_eq!(
@@ -291,7 +294,7 @@ mod tests {
             );
             assert_eq!(start["packet"]["state"]["active"], goes);
             // Bấm muộn khi đã chia bài cũng chỉ bị bỏ qua.
-            t.apply(winner, order(!first)).unwrap();
+            t.apply(winner, order(!first), Instant::now()).unwrap();
             assert_eq!(seen(&t, 1)["first"], goes);
         }
         assert!(won.iter().all(|n| *n > 60), "xu lệch: {won:?}");
@@ -324,17 +327,17 @@ mod tests {
     fn only_toss_commands_of_this_round_count() {
         let mut t = open();
         let stale = Command::Face { round: 2, face: 0 };
-        assert_eq!(t.apply(0, stale), Err(Fault::Round));
-        assert_eq!(t.apply(0, face(2)), Err(Fault::Request));
+        assert_eq!(t.apply(0, stale, Instant::now()), Err(Fault::Round));
+        assert_eq!(t.apply(0, face(2), Instant::now()), Err(Fault::Request));
         let play = Command::Play {
             round: 1,
             rev: 0,
             index: 0,
         };
-        assert_eq!(t.apply(0, play), Err(Fault::Turn));
+        assert_eq!(t.apply(0, play, Instant::now()), Err(Fault::Turn));
         let deck = "meo".into();
         assert_eq!(
-            t.apply(0, Command::Rematch { round: 1, deck }),
+            t.apply(0, Command::Rematch { round: 1, deck }, Instant::now()),
             Err(Fault::Playing)
         );
         assert_eq!(seen(&t, 0)["stage"], "face");
@@ -375,7 +378,7 @@ mod tests {
                 bad.as_object_mut().unwrap().remove(key);
                 assert_eq!(check(&bad), Err(Fault::Protocol), "{key}");
             }
-            t.apply(1, face(1)).unwrap();
+            t.apply(1, face(1), Instant::now()).unwrap();
         }
         let mut bad = seen(&t, 1);
         bad["chooser"] = json!(1 - bad["chooser"].as_i64().unwrap());

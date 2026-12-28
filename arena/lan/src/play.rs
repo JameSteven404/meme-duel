@@ -47,11 +47,11 @@ fn apply(
     table: &mut Table,
     seat: usize,
     cmd: Command,
+    received: Instant,
     heard: Instant,
 ) -> Result<()> {
     // Đọc gói có thể kéo qua hạn. Tính lúc nhận đủ gói từ khách hoặc
-    // lúc chủ phòng lấy lệnh của mình, trước khi áp lệnh và đổi người hỏi.
-    let received = if seat == 0 { Instant::now() } else { heard };
+    // lúc chủ phòng bấm, trước khi áp lệnh và đổi người hỏi.
     match deadline(table, received, heard)? {
         Deadline::Open => (),
         Deadline::Waiting(_) => return Ok(()),
@@ -64,7 +64,7 @@ fn apply(
             w.send(table.kind(), &table.event(1, false)?)
         };
     }
-    match table.apply(seat, cmd) {
+    match table.apply(seat, cmd, received) {
         Ok(()) => publish(ui, w, table, false),
         Err(Fault::Internal) => Err(Fault::Internal),
         Err(e) if seat == 0 => ui.warn(e),
@@ -154,7 +154,7 @@ fn connected(
                 wire::REJECT if host.is_none() => ui.warn(wire::decode(&body)?)?,
                 wire::COMMAND => {
                     let (_, table) = host.as_mut().ok_or(Fault::Protocol)?;
-                    apply(ui, w, table, 1, wire::decode(&body)?, heard)?;
+                    apply(ui, w, table, 1, wire::decode(&body)?, heard, heard)?;
                 }
                 _ => return Err(Fault::Protocol),
             }
@@ -164,14 +164,14 @@ fn connected(
         if host.is_none() {
             flush_ack(ui, w, sent_ack)?;
         }
-        if let Some(cmd) = command {
+        if let Some((at, cmd)) = command {
             idle = false;
             // Local-only cable-pull test. A remote command can never trigger it.
             if matches!(cmd, Command::Drop {}) {
                 return Err(Fault::Offline);
             }
             if let Some((_, table)) = host.as_mut() {
-                apply(ui, w, table, 0, cmd, heard)?;
+                apply(ui, w, table, 0, cmd, at, heard)?;
             } else {
                 w.json(wire::COMMAND, &cmd)?;
             }

@@ -23,11 +23,28 @@ fn answer(table: &mut Duel, seat: usize) {
     let index = seen(table, seat)["packet"]["hint"].as_u64().unwrap() as u32;
     let (round, rev) = (table.round, table.revs[seat]);
     table
-        .apply(seat, Command::Play { round, rev, index })
+        .apply(seat, Command::Play { round, rev, index }, Instant::now())
         .unwrap();
 }
 fn verify(v: &Value) -> Result<Option<ResultAck>> {
     verify_guest(&mut serde_json::to_vec(v).unwrap())
+}
+
+/// Gói của khách đến dở thì lệnh của chủ phải nằm chờ. Quãng chờ đó không trừ vào giờ của chủ.
+#[test]
+fn an_answer_is_timed_when_it_was_given() {
+    let mut table = seeded("meo", "ai-hoi", 7);
+    let (now, second) = (Instant::now(), std::time::Duration::from_secs(1));
+    table.clock.ask(0, 0, now - 10 * second);
+    let index = seen(&table, 0)["packet"]["hint"].as_u64().unwrap() as u32;
+    let play = Command::Play {
+        round: 1,
+        rev: 0,
+        index,
+    };
+    table.apply(0, play, now - 7 * second).unwrap();
+    let left = table.clock.left(now)[0];
+    assert!(left == BANK - 3 * second, "{left:?}");
 }
 
 #[test]
@@ -138,7 +155,7 @@ fn surrender_in_the_middle_of_a_chain_ends_it_without_a_replay() {
     );
     let rev = table.revs[0];
     table
-        .apply(0, Command::Surrender { round: 1, rev })
+        .apply(0, Command::Surrender { round: 1, rev }, Instant::now())
         .unwrap();
     assert_eq!(table.current.tape, tape);
     for (seat, old) in before.iter().enumerate() {
@@ -341,7 +358,7 @@ fn voluntary_end_never_appends_to_tape_or_reuses_last_round_clicks() {
     let mut table = open("meo", "ai-hoi", 1);
     let tape = table.current.tape.clone();
     table
-        .apply(0, Command::Surrender { round: 1, rev: 0 })
+        .apply(0, Command::Surrender { round: 1, rev: 0 }, Instant::now())
         .unwrap();
     assert!(table.current.tape == tape);
     for seat in [1, 0] {
@@ -356,6 +373,7 @@ fn voluntary_end_never_appends_to_tape_or_reuses_last_round_clicks() {
                     round: 1,
                     deck: if seat == 1 { "meo" } else { "ai-hoi" }.into(),
                 },
+                Instant::now(),
             )
             .unwrap();
     }
@@ -373,7 +391,7 @@ fn voluntary_end_never_appends_to_tape_or_reuses_last_round_clicks() {
         rev: 0,
         index: 0,
     };
-    assert_eq!(table.apply(0, stale), Err(Fault::Round));
+    assert_eq!(table.apply(0, stale, Instant::now()), Err(Fault::Round));
     assert_eq!((table.revs, table.serials), ([0; 2], [0; 2]));
 }
 
@@ -399,10 +417,10 @@ fn running_out_of_time_loses_the_round_and_a_rematch_starts_a_fresh_clock() {
     assert!(start["ticking"] == 0 && start["grace"].as_u64().unwrap() > 25_000);
     // Báo chiếu xong bằng số cũ hay từ ghế không được hỏi thì đồng hồ vẫn chờ.
     let done = |serial| Command::Seen { round: 1, serial };
-    table.apply(0, done(9)).unwrap();
-    table.apply(1, done(0)).unwrap();
+    table.apply(0, done(9), Instant::now()).unwrap();
+    table.apply(1, done(0), Instant::now()).unwrap();
     assert!(seen(&table, 0)["grace"].as_u64().unwrap() > 25_000);
-    table.apply(0, done(0)).unwrap();
+    table.apply(0, done(0), Instant::now()).unwrap();
     assert_eq!(seen(&table, 0)["grace"], 0);
     assert!(
         !table.news(0) || !table.news(0),
@@ -436,7 +454,7 @@ fn running_out_of_time_loses_the_round_and_a_rematch_starts_a_fresh_clock() {
     for seat in 0..2 {
         let deck = "meo".into();
         table
-            .apply(seat, Command::Rematch { round: 1, deck })
+            .apply(seat, Command::Rematch { round: 1, deck }, Instant::now())
             .unwrap();
     }
     let mut next = Table::Toss(table.rematch().unwrap().unwrap());

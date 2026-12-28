@@ -305,7 +305,7 @@ fn confirmation_requires_the_current_final_result_once() {
     assert_eq!(verify_guest(&mut table.event(1, false).unwrap()), Ok(None));
     assert_eq!(table.acknowledge(expected), Ok(None));
     table
-        .apply(0, Command::Surrender { round: 1, rev: 0 })
+        .apply(0, Command::Surrender { round: 1, rev: 0 }, Instant::now())
         .unwrap();
     for wrong in [
         ResultAck {
@@ -343,12 +343,13 @@ fn confirmation_requires_the_current_final_result_once() {
                     round: 1,
                     deck: "meo".into(),
                 },
+                Instant::now(),
             )
             .unwrap();
     }
     table = Duel::begin(["meo".into(), "meo".into()], 1, 2, [Style::default(); 2]).unwrap();
     table
-        .apply(0, Command::Surrender { round: 2, rev: 0 })
+        .apply(0, Command::Surrender { round: 2, rev: 0 }, Instant::now())
         .unwrap();
     assert_eq!(table.acknowledge(expected), Ok(None));
     let second = ResultAck {
@@ -455,7 +456,8 @@ impl Duel {
         let now = Some((self.round, self.serials[seat], ready));
         std::mem::replace(&mut self.told[seat], now) != now
     }
-    fn show(&mut self, next: Snapshot) -> Result<()> {
+    /// `at`: lúc câu trả lời được đưa ra, có thể trước lúc nó được xử vì phải chờ gói của khách.
+    fn show(&mut self, next: Snapshot, at: Instant) -> Result<()> {
         for seat in 0..2 {
             if next.packets[seat].get() != self.current.packets[seat].get() {
                 self.serials[seat] += 1;
@@ -465,7 +467,7 @@ impl Duel {
         let heads = self.heads()?;
         self.revs = heads.each_ref().map(|h| h.rev);
         let now = Instant::now();
-        self.clock.stop(now);
+        self.clock.stop(at);
         // Ghế đang bị hỏi thấy bàn mới nhất, ghế kia có thể còn ở lượt trước.
         let [a, b] = heads.map(|h| h.state);
         let last = if a.turn > b.turn { &a } else { &b };
@@ -504,7 +506,7 @@ impl Duel {
     /// Ghế đang phải trả lời đã hết giờ.
     pub(crate) fn expire(&mut self) -> Result<()> {
         let (seat, _) = self.clock.due().ok_or(Fault::Over)?;
-        self.finish(1 - seat, "time")
+        self.finish(1 - seat, "time", Instant::now())
     }
     fn check(&self, seat: usize, round: u32, rev: u32) -> Result<()> {
         if round != self.round {
@@ -519,7 +521,7 @@ impl Duel {
         Ok(())
     }
     /// Xin thua hay hết giờ không phải một câu trả lời, nên không vào băng. Sự kiện giữ nguyên để phim không chiếu lại.
-    fn finish(&mut self, winner: usize, reason: &str) -> Result<()> {
+    fn finish(&mut self, winner: usize, reason: &str, at: Instant) -> Result<()> {
         let packets = self.current.packets.each_ref().map(|packet| {
             let mut value: Value = serde_json::from_str(packet.get()).ok()?;
             let state = &mut value["state"];
@@ -535,13 +537,14 @@ impl Duel {
         let [Some(home), Some(away)] = packets else {
             return Err(Fault::Internal);
         };
-        self.show(Snapshot {
+        let next = Snapshot {
             tape: self.current.tape.clone(),
             packets: [home, away],
             over: true,
-        })
+        };
+        self.show(next, at)
     }
-    pub(crate) fn apply(&mut self, seat: usize, command: Command) -> Result<()> {
+    pub(crate) fn apply(&mut self, seat: usize, command: Command, at: Instant) -> Result<()> {
         match command {
             Command::Play { round, rev, index } => {
                 self.check(seat, round, rev)?;
@@ -551,11 +554,11 @@ impl Duel {
                         "op":"play","tape":self.current.tape,"seat":seat,"rev":rev,"index":index
                     }),
                 )?;
-                self.show(next)?;
+                self.show(next, at)?;
             }
             Command::Surrender { round, rev } => {
                 self.check(seat, round, rev)?;
-                self.finish(1 - seat, "surrender")?;
+                self.finish(1 - seat, "surrender", at)?;
             }
             Command::Rematch { round, deck } => {
                 if round != self.round {
@@ -573,7 +576,7 @@ impl Duel {
             // Báo muộn cho gói cũ thì bỏ qua, không phải lỗi của người chơi.
             Command::Seen { round, serial } => {
                 if (round, serial) == (self.round, self.serials[seat]) {
-                    self.clock.seen(seat, Instant::now());
+                    self.clock.seen(seat, at);
                 }
             }
             Command::Sync {} => (),
