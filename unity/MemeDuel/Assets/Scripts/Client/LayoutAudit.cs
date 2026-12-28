@@ -65,9 +65,11 @@ namespace MemeDuel
             foreach(string code in DuelLanguage.Codes){
                 Verify(DuelLanguage.Select(code),"language "+code);
                 profile.language=code;
-                // The text of a tray button marked with a key is 106 wide.
-                foreach(string word in DuelLanguage.Display("Thế công").Split(' '))
-                    Verify(G.Width(word,G.Unbroken("Thế công",20,104),Face.Bold,true)<=104,"no word of a tray button is broken "+code);
+                // The text of a tray button marked with a key is 106 wide, the choice on the reply switch 90.
+                foreach(var (label,size,room) in new[]{("Thế công",20,104),("Tự động",16,88),("Luôn hỏi",16,88),("Không hỏi",16,88)})
+                    foreach(string word in DuelLanguage.Display(label).Split(' '))
+                        Verify(DuelLanguage.Script(word)!=0||G.Width(word,G.Unbroken(label,size,room),Face.Bold,true)<=room,
+                            "no word of a button is broken "+code+" "+word);
                 yield return Screens();
             }
             G.Drawn=old;G.Placed=null;

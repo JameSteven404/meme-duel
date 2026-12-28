@@ -43,8 +43,9 @@ namespace MemeDuel
             Pane(ReplyArea);
             Text(R(1420,752,74,40),"Đáp trả",15,Pale,Face.Bold,TextAnchor.MiddleLeft,false,11);
             string way=replies==Replies.Auto?"Tự động":replies==Replies.Always?"Luôn hỏi":"Không hỏi";
-            Text(ReplyValue,way,16,hot?Ivory:replies==Replies.Never?RoseText:Mint,Face.Bold,TextAnchor.MiddleRight,
-                Wraps(way,13,Face.Bold,ReplyValue),11);
+            bool two=Wraps(way,13,Face.Bold,ReplyValue);
+            Text(ReplyValue,way,two?Unbroken(way,16,ReplyValue.width-2):16,hot?Ivory:replies==Replies.Never?RoseText:Mint,
+                Face.Bold,TextAnchor.MiddleRight,two,11);
             if(!Hit(ReplyArea,"Đáp trả"))return;
             // The question on screen stays open, so passing through "Không hỏi" cannot throw it away.
             replies=(Replies)(((int)replies+1)%3);keepAsk=Board;askedOf=null;GUIReset();
