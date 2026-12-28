@@ -181,8 +181,8 @@ namespace MemeDuel
                         Duration=strike.Duration;
                         if(last)endingLength=StrikeTiming.VerdictAt+WordLength;
                     }else Duration=Direct?.79f:.66f;
-                }else if(Telling||Worded)Duration=causes||Worded||Tosses(tales[0]).Length>0?(full?1.6f:.62f):full?.95f:.4f;
-                else if(Lone&&causes)Duration=full?2.4f:.7f;
+                }else if(Telling||Worded)Duration=causes||Worded||Tosses(tales[0]).Length>0?(full?1.6f+Reading:.62f):full?.95f:.4f;
+                else if(Lone&&causes)Duration=full?2.4f+Reading:.7f;
                 else if(causes)Duration=full?taleLength:taleLength*.45f;
                 else if((turnBanner||phaseBanner)&&!dramatic)Duration=Mathf.Max(Duration,BannerSeconds(full));
                 else if(replies.Count>0&&!wasReply&&Shot.kind is not ("summon" or "extra"))Duration=exits.Count>0||drawPhase||Shot.kind is "stopped" or "spared"?(full?.78f:.4f):.10f;

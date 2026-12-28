@@ -45,6 +45,8 @@ namespace MemeDuel
         bool causes;
         bool Lone=>Shot.way=="alone";
         bool Telling=>Lone&&Shot.kind=="effect";
+        // A covered card on the table is held open long enough to be read.
+        float Reading=>Array.Exists(goalView.cues,e=>e.kind=="shown"&&e.slot>=0&&e.id>=0)?.9f:0;
         // An effect with nothing to point at still says what it does.
         bool Worded=>Lone&&!causes&&goalView.chain.Length==0&&!string.IsNullOrEmpty(Shot.said);
         internal bool BeforeResult=>Busy&&!reduced&&(Responding||causes&&ActionTime<resultAt);
@@ -172,7 +174,7 @@ namespace MemeDuel
             if(Lone)tales[0].hit=Telling?Arrives(tales[0]):.54f;
             else for(int i=0;i<tales.Count;i++){
                 // Each has its own moment, and a long chain does not hold up the match.
-                float one=1.25f,step=tales.Count<2?0:Mathf.Min(.75f,2f/(tales.Count-1));
+                float one=1.25f+Reading,step=tales.Count<2?0:Mathf.Min(.75f,2f/(tales.Count-1));
                 taleLength=one+step*(tales.Count-1);
                 var t=tales[i];
                 t.start=i*step/taleLength;t.end=(i*step+one)/taleLength;t.hit=Mathf.Lerp(t.start,t.end,Arrives(t));

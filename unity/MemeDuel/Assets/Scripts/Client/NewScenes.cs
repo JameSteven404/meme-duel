@@ -88,6 +88,8 @@ namespace MemeDuel
         // Cards of the rival that both players may see for a moment: found in the deck or shown by an effect.
         readonly List<int> revealed=new List<int>();
         Board revealedOn;
+        // The card whose effect shows them.
+        int revealedBy;
         float revealUntil;
         const float RevealSeconds=2.4f;
         void RevealStrip()
@@ -102,9 +104,10 @@ namespace MemeDuel
             else if(Event.current.type==EventType.Repaint){
                 int n=Math.Min(revealed.Count,5);
                 float left=800-(n*122-10)*.5f;
-                Box(R(left-14,326,n*122+18,216),Alpha(Ink,.88f),12);
+                Box(R(left-14,326,n*122+18,revealedBy<0?216:240),Alpha(Ink,.88f),12);
                 for(int k=0;k<n;k++)prints.DrawFace(R(left+k*122,336,112,164),revealed[k],5);
                 Text(R(left-10,502,n*122+10,34),"Đối thủ cho xem",16,RoseText,Face.Bold,TextAnchor.MiddleCenter,false,11);
+                if(revealedBy>=0)Mid(R(left-10,532,n*122+10,28),db.Name(revealedBy),15,Pale,Face.Plain,9);
             }
         }
         void KeepOwed()
@@ -132,6 +135,7 @@ namespace MemeDuel
                 var link=openChain[n-1];
                 if(link.outcome=="applied"||link.outcome==""&&mark<cues.Count)link.link.acts=link.link.acts==0?1:2;
                 openChain[n-1]=link;
+                if(shown&&revealedBy<0)revealedBy=link.link.id;
                 for(;mark<cues.Count;mark++){var c=cues[mark];c.by=openChain[n-1].link.n;cues[mark]=c;}
             }
             // The card tells its effect on the table itself. A link from before the last question comes back for what it did.
@@ -230,8 +234,9 @@ namespace MemeDuel
                             var look=Made("shown","Cho xem • "+name,e.side,e.OnTable?Math.Max(0,e.slot):-1);
                             look.zone=e.Where;cues.Add(look);
                         }
-                        if(e.side==1&&e.id>=0){
-                            if(!shown)revealed.Clear();
+                        // One that lies on the table is turned up there, for as long as the scene has the time.
+                        if(e.side==1&&e.id>=0&&(!e.OnTable||profile.reduced||profile.shortEffects)){
+                            if(!shown){revealed.Clear();revealedBy=-1;}
                             shown=true;revealed.Add(e.id);revealedOn=Board;revealUntil=uiTime+RevealSeconds;}
                         break;
                     case "set":
