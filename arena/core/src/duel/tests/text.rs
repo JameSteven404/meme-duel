@@ -107,6 +107,10 @@ fn a_name_with_quotes_is_not_quoted_twice() {
         let text = card_text(r, rows);
         assert!(!text.contains("\"\""), "{}: {text}", r.code);
     }
+    // Chỉ xét nháy của chính mẫu câu: mảnh đứng sát một tên lá giữ nguyên nháy của nó.
+    let name = |n: &str| phrase::say(phrase::K::name, [phrase::raw(n)]);
+    let two = phrase::say(phrase::K::on_field, [name("A"), name("B")]);
+    assert_eq!(two.text(), r#""A""B""#);
 }
 /// Quái Nghi lễ không có nút gọi thường, nên lời phải nói vậy và nói phép nào đưa nó ra sân.
 #[test]

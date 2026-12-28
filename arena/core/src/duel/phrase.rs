@@ -119,7 +119,11 @@ fn fill(mut form: &str, kid: impl Fn(usize) -> String) -> String {
         out += plain;
         let kid = kid(i.parse().expect("mẫu câu"));
         // Chỉ mẫu `name` có nháy đứng ngay trước chỗ trống.
-        out += &if out.ends_with('"') { bare(&kid) } else { kid };
+        out += &if plain.ends_with('"') {
+            bare(&kid)
+        } else {
+            kid
+        };
         form = more;
     }
     out + form
