@@ -38,7 +38,7 @@ namespace MemeDuel
     internal sealed class Entry { public string kind; public PrintInfo original; }
     internal sealed class PrintInfo { public string id,code,family; public bool held; }
     // Clans.Name runs unchanged. Only the display helper Clans.Line needs this stub.
-    internal static class DuelLanguage { public static bool Native=>true; public static string Exact(string text)=>text; }
+    internal static class DuelLanguage { public static bool Native=>true; public static string Exact(string text)=>text; public static string Present(string text)=>text; }
 }
 
 internal static class CollectionTest
@@ -491,6 +491,27 @@ internal static class CollectionTest
         CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("other"),"complementary broken records"),
             "a backup never inherits fields from an incomplete primary");
     }
+    // "Mèo Meme" ends in the very word the game shows for a monster.
+    static void ThemeNames(string root)
+    {
+        Dictionary<string,string[]> Rows(string file,string part)
+        {
+            return JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"arena/data",file))).RootElement.GetProperty(part).EnumerateObject()
+                .ToDictionary(p=>p.Name,p=>p.Value.EnumerateArray().Select(v=>v.ToString()).ToArray());
+        }
+        var forms=Rows("card-words.json","phrases");
+        var themes=Rows("i18n/cards.json","messages").Where(r=>r.Key.StartsWith("family.")).Select(r=>r.Value).ToArray();
+        Check(themes.Length>=35,"themes read");
+        for(int i=1;i<11;i++){
+            var table=forms.ToDictionary(r=>r.Key,r=>r.Value[i]);
+            string kind=CardWords.Write("monster",table,i,s=>s);
+            foreach(var theme in themes){
+                string said=CardWords.Write("noun 10\nmonster\ngap 1\n="+theme[i]+new string('\n',8),table,i,s=>s);
+                Check(said.Contains(theme[i],StringComparison.OrdinalIgnoreCase)&&said.Contains(kind)&&
+                    new[]{""," ","の"}.All(gap=>!said.Contains(kind+gap+kind)),"theme and monster word: "+said);
+            }
+        }
+    }
     static void LateWins(AlbumRules rules)
     {
         // The game was closed right after these wins, and the next visit to the lobby pays them.
@@ -728,6 +749,7 @@ internal static class CollectionTest
         ConcurrentOrders(rules);
         IncompleteLedger(rules);
         LateWins(rules);
+        ThemeNames(root);
         Ledger(rules);
         BusyFile(rules);
         NewerFormat(rules);
