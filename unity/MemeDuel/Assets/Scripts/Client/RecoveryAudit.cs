@@ -151,7 +151,8 @@ namespace MemeDuel
                 {
                     var file=JsonUtility.FromJson<MatchFile>(JsonUtility.ToJson(match));
                     file.tape=JsonUtility.FromJson<Tape>(JsonUtility.ToJson(tape));
-                    file.tape.version=version;file.closedUtc=time;file.outcome=0;
+                    // The match copied here may have been given a place on another shelf already.
+                    file.tape.version=version;file.closedUtc=time;file.order=file.outcome=0;
                     return file;
                 }
                 for(int i=0;i<RecordLimit;i++)Journal.Store(RecordingKey(i),Made(i<2?Tape.Current:Tape.Current-1,1000+i));

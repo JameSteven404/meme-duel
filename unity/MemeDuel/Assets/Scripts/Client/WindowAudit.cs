@@ -17,7 +17,7 @@ namespace MemeDuel
             StartGame(-1,true);EndDeal();yield return Drawn;
             Home();yield return Drawn;
             Verify(Ongoing("table"),"a match waits in the profile");
-            // The lock files hold nothing.
+            // The lock files hold nothing of the player.
             string Files()
             {
                 using(var hash=SHA256.Create())return string.Join("\n",Directory.GetFiles(Journal.Root,"*",SearchOption.AllDirectories)
