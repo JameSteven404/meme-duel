@@ -17,6 +17,10 @@ const tags=s=>(s.match(/\{[0-9]+\}/g)??[]).sort();
 const clean=s=>typeof s==='string'&&s.trim()&&!s.includes('\ufffd');
 const entries=new Map();
 const templates=new Map();
+// A card book can have two controls with the same Vietnamese caption and
+// different meanings. Keep its keys out of the free-text translation pass.
+const bookStrings=new Map();
+const bookFiles=new Set(['book-hall.json','book-cards.json','pack-reveal.json']);
 function add(key,row){
   assert.equal(row.length,locales.length,key);
   for(const [i,item] of row.entries()){
@@ -36,6 +40,19 @@ const load=file=>{
     if(file==='cards.json'&&key==='recipe.0'&&row.length===locales.length&&row.every(x=>x===''))continue;
     const context=file+' / '+key;
     const params=obj.parameters?.[key]??[];
+    const book=bookFiles.has(file);
+    if(book||file==='album-ledger.json'){
+      assert(!bookStrings.has(key),context+' / repeated key');
+      bookStrings.set(key,row);
+    }
+    if(book){
+      assert.equal(row.length,locales.length,context);
+      row.forEach((item,i)=>{
+        assert(clean(item),context+' / '+locales[i]);
+        assert.deepEqual(tags(item),tags(row[0]),context+' / '+locales[i]);
+      });
+      continue;
+    }
     add(context,row);
     // The neutral wire text is positional. The localized version can reorder
     // slots. Values are always data, never additional format expressions.
@@ -155,11 +172,14 @@ function glyphs(name){
 }
 for(const [code,font] of [['ja','JP'],['ko','KR'],['zh-Hans','SC'],['zh-Hant','TC']]){
   const held=glyphs('MemeDuelSans'+font+'.ttf'),missing=new Set();
-  for(const row of [...entries.values(),...Object.values(cards.phrases),...Object.values(named.names)])for(const c of row[locales.indexOf(code)])if(c>' '&&!held.has(c.codePointAt(0)))missing.add(c);
+  for(const row of [...entries.values(),...bookStrings.values(),...Object.values(cards.phrases),...Object.values(named.names)])for(const c of row[locales.indexOf(code)])if(c>' '&&!held.has(c.codePointAt(0)))missing.add(c);
   assert(!missing.size,code+' font lacks '+[...missing].join('')+'. Run scripts/arena/fonts/prepare.py');
 }
 if(args.includes('--unity')){
   mkdirSync(output,{recursive:true});
+  const bookPath=join(output,'book-ui.json');
+  const bookText=JSON.stringify({lines:Array.from(bookStrings,([key,values])=>({key,values}))})+'\n';
+  if(!existsSync(bookPath)||readFileSync(bookPath,'utf8')!==bookText)writeFileSync(bookPath,bookText);
   for(let i=1;i<locales.length;i++){
     const code=locales[i];
     const lines=[],formats=[],words=Object.entries(cards.phrases).map(([source,row])=>({source,value:row[i]}));

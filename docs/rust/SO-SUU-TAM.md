@@ -1,4 +1,16 @@
-# Sổ sưu tầm · Dữ liệu thử của Vòng 5
+# Sổ sưu tầm · Giao diện và dữ liệu thử của Vòng 6
+
+Từ sảnh, mở **Sổ sưu tầm** ở cạnh **Kho bài**. Kho bài quản lý bộ để chơi. Sổ theo dõi từng bản in đã nhận. [Hướng dẫn mở gói và chế lá](CHOI-NGAY.md#mở-gói-và-chế-lá) trình bày đường đi bằng chuột.
+
+| Vị trí | Phím |
+| --- | --- |
+| Ba mục trong sổ | Tab hoặc Shift + Tab đổi mục. Esc đóng lớp trên cùng rồi mới về sảnh. |
+| Gói bài | Lên và xuống chọn gói. Trái hoặc 1 chọn gói lẻ. Phải hoặc B chọn hộp. I xem danh sách, R xem tỉ lệ. Enter đi theo nút chính. |
+| Đang mở | Enter mở và lật lần lượt. Space lật cả gói. Tab tìm gói tiếp theo còn SR hoặc UR chưa lật. Esc chuyển tới tổng kết. |
+| Tổng kết | Tab đổi bộ lọc bậc, mũi tên chọn lá, Enter xem gần. Esc trở về. |
+| Thẻ của tôi | F lọc sở hữu, R lọc bậc, mũi tên chọn lá, Page Up và Page Down đổi trang. Dấu [ và ] đổi chồng bản in. Enter đọc, C chế, D phân rã. |
+| Xác nhận phân rã | Trái và phải chỉnh số bản. Enter xác nhận, Esc hủy. |
+| Đã mở | Lên và xuống chọn lần mở. Enter xem lại đúng biên nhận. |
 
 ## Người chơi nhận được gì
 
@@ -57,7 +69,7 @@ Bìa phản ánh số lá **đang giữ**. Phân rã bản cuối làm ô đó t
 
 ## Ghép vào giao diện
 
-Khi vào màn, đọc `var book=CardAlbum.Read()` và giữ `var version=book.Version` cùng giá, số dư, vật phẩm và bảo đảm đang hiển thị. Khi người chơi xác nhận, truyền đúng giá trị đã giữ cho `Open(packKey,quantity,version)`, `Salvage(id,power,coat,quantity,version)`, `Craft(id,version)` hoặc `Unlock(prices,version)`. Nếu sổ thay đổi, hiển thị lại thông tin mới và chờ xác nhận mới. Đọc lại sổ sau giao dịch thành công. Thưởng đã nối vào ván thật. Màn mở gói đang xây dựng. Phần trang trí C5 dùng chung ví.
+Khi vào màn, đọc `var book=CardAlbum.Read()` và giữ `var version=book.Version` cùng giá, số dư, vật phẩm và bảo đảm đang hiển thị. Khi người chơi xác nhận, truyền đúng giá trị đã giữ cho `Open(packKey,quantity,version)`, `Salvage(id,power,coat,quantity,version)`, `Craft(id,version)` hoặc `Unlock(prices,version)`. Nếu sổ thay đổi, hiển thị lại thông tin mới và chờ xác nhận mới. Đọc lại sổ sau giao dịch thành công. Thưởng đã nối vào ván thật. Sổ và Bộ chủ đề dùng chung ví. Lượt mở ghi đủ cả hộp trước khi lật lá đầu. Xem lại chỉ đọc lịch sử, kể cả khi một lá vừa được phân rã. Khi sổ đang dùng bản dự phòng, giao diện tạm khóa giao dịch và cho tải lại.
 
 `Version` gồm số thứ tự `revision` và mã riêng `stamp` cho từng lần ghi thành công. Sau phục hồi, hai sổ cùng số thứ tự có thể khác số dư hoặc khác lời hứa UR. Lệnh dùng xác nhận cũ sẽ bị từ chối trước khi trừ tiền hay đổi vật phẩm. Sổ cũ thiếu `stamp` vẫn đọc được, dùng chuỗi rỗng cho tới giao dịch mới đầu tiên.
 
@@ -66,6 +78,9 @@ Khi vào màn, đọc `var book=CardAlbum.Read()` và giữ `var version=book.Ve
 Đây là sổ cục bộ. Giới hạn mỗi tệp của Journal là 4 MiB. Lịch sử giữ đủ các lần mở, chưa phân trang trên đĩa. Chạm giới hạn thì từ chối ghi, không tự xóa lịch sử. Trước khi phát hành dài hạn cần phân trang và thử di chuyển hồ sơ lớn. Chưa có đồng bộ tài khoản hay đối chiếu ví qua mạng.
 
 ## Kiểm
+
+- `./scripts/arena/check-player.ps1 -Scenario book -Label book-01` kiểm luồng giao diện bằng hồ sơ mới. Kịch bản kiểm cả ví trống, đường đến ván tự do, hủy trước khi trừ, chống xác nhận lặp, duyệt lịch sử, chế, phân rã và 11 ngôn ngữ. Ảnh nằm ở `arena/out/qa/book-01`. `book-labels.tsv` ghi chữ đã đo, `book-sizes.tsv` ghi các chỗ vượt khung. Phần thử gián đoạn nằm trong `profile/book-recovery` của chính lượt đó.
+- `./scripts/arena/check-player.ps1 -Scenario movie -Take book -Label book-film-01 -Timeout 1800` quay luồng chơi bằng nút thật. Dùng `node scripts/review/reel.mjs arena/out/qa/book-film-01 book.mp4` để xuất kèm âm và chương. Đổi nhãn và tên tệp ở lượt tiếp theo. Đầu phim đã có 1.200 Cá khô do kịch bản QA chuẩn bị riêng, hạt ngẫu nhiên 607. Ván chơi thường không nhận khoản này.
 
 - `./scripts/arena/check-collection.ps1` dùng Roslyn đi kèm Unity, chạy mã giao dịch và Journal thật trong thư mục thử. Kiểm ngoài Player dùng System.Text.Json và chỉ đọc các trường cần thiết từ kho. Dùng chính Clans.cs để chia tộc. Thử bốn bộ tặng, bỏ lần lượt từng mã trong 94 mã, mất bản cuối rồi chế lại, kiểm không trả thưởng lặp. Quét các ngưỡng tỷ lệ, nhận lại, tranh chấp hai cửa sổ, bảo đảm gói, tệp chỉ đọc, phục hồi và cả hai tệp cùng hỏng. Kiểm thêm sổ cũ thiếu mã phiên. Khi khôi phục làm trùng số thứ tự, cả bốn lệnh từ xác nhận cũ phải bị từ chối và giữ nguyên từng byte của sổ.
 - `node scripts/arena/languages.mjs --unity` kiểm bản dịch, ký tự và gói dữ liệu.

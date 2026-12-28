@@ -301,7 +301,9 @@ namespace MemeDuel
             string words=DuelLanguage.Exact(card.text);
             var rules=DetailRules(words);
             float end=rules.body.yMax,air=Mathf.Min(24,(744-end)/4);
-            Text(R(x,153,490,32),card.original.code+"    /    "+card.original.rarity+"    /    "+DuelLanguage.Exact(card.kind=="monster"?Clans.Name(card):card.Kind),18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
+            int grade=page==Place.Book?CardAlbum.Rules.Grade(card.original.id):-1;
+            string badge=grade>=0?BookCopy("book.cards.grade")+" "+AlbumRules.Powers[grade]:card.original.rarity;
+            Text(R(x,153,490,32),card.original.code+"    /    "+badge+"    /    "+DuelLanguage.Exact(card.kind=="monster"?Clans.Name(card):card.Kind),18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
             Right(R(x+493,153,w-493,32),card.GroupNames,17,Sky,Face.Bold,11);
             // A short effect leaves room, and that room goes between the groups.
             Text(R(x,184+air,w,64),card.Name,40,Ivory,Face.Smash,TextAnchor.MiddleLeft,true,17);

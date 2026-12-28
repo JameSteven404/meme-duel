@@ -1005,6 +1005,13 @@ namespace MemeDuel
                 return;
             }
             if (modal != Window.None && modal != Window.Inspect) return;
+            if (modal == Window.Inspect && sourceVisible)
+            {
+                if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) ShowSource(false);
+                else if (e.keyCode != KeyCode.F) return;
+                e.Use();
+                return;
+            }
             bool editing = FocusedInput() != null;
             bool enter = e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter;
             bool tabKey = e.keyCode == KeyCode.Tab && !e.alt && !e.control && !e.command;

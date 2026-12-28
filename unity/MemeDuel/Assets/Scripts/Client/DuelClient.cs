@@ -59,7 +59,7 @@ namespace MemeDuel
         // Seconds left for each player. Missing in a file saved before duels had a clock.
         public float[] clock;
     }
-    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field, Toss, Themes }
+    internal enum Place { Home, Setup, Rooms, Library, Framing, Mascots, Chapters, Lines, Archive, ClipRoom, Arena, Academy, Field, Toss, Themes, Book }
     internal enum Overlay { None, Pause, Options, Help, Log, Pile, Inspect, ConfirmNew, ConfirmQuit, EndTurn, LeaveEditor, LeaveFraming, Chain, Souvenirs, Training, ConfirmTraining, Roster, Abandon, LeaveRoom, Surrender, Language, Status, Journey, ConfirmChapter }
     [DefaultExecutionOrder(-500)]
     internal sealed partial class DuelClient:MonoBehaviour
@@ -221,6 +221,7 @@ namespace MemeDuel
             EndDeal();
             if((page==Place.Arena&&next!=Place.Arena&&arenaNotice)||(localNotice&&next!=page))toastEnd=0;
             if(page==Place.ClipRoom&&next!=Place.ClipRoom)CloseClipRoom();
+            if(page==Place.Book&&next!=Place.Book)ClearBook();
             if(next!=Place.Arena){fromClipRoom=studying=false;}
             if(next!=Place.Arena&&next!=Place.ClipRoom)clipFromLibrary=false;
             if(next!=Place.Toss)toss=null;
@@ -274,7 +275,7 @@ namespace MemeDuel
             try{
                 if(moveSave!=null&&moveSave.IsCompleted)FinishMoveSave(drain:false);
                 if(w!=Screen.width||h!=Screen.height){FinishDrag();w=Screen.width;h=Screen.height;stage.Resize(w/(float)Math.Max(1,h));}
-                bool fixedStep=recording||isAudit&&(scenario=="motion"||scenario=="popcat"||scenario=="chain"||scenario=="foils"||scenario=="ornaments"||scenario=="festival"||scenario=="impact"||scenario=="fight"||scenario=="burst"||scenario=="feedback"||scenario=="sounds"||scenario=="clip");
+                bool fixedStep=recording||isAudit&&(scenario=="book"||scenario=="motion"||scenario=="popcat"||scenario=="chain"||scenario=="foils"||scenario=="ornaments"||scenario=="festival"||scenario=="impact"||scenario=="fight"||scenario=="burst"||scenario=="feedback"||scenario=="sounds"||scenario=="clip");
                 var dt=fixedStep?1f/(scenario=="motion"||scenario=="popcat"?60:movieRate):Mathf.Min(.085f,Time.unscaledDeltaTime);
                 uiTime+=dt;
                 if(Journal.Warning!=null&&toastEnd<=Time.unscaledTime){Tell(Journal.Warning,5);Journal.DismissWarning();}
@@ -352,12 +353,13 @@ namespace MemeDuel
                 if(overlay==Overlay.Help)ClosePopup();
                 // These pages have no "Cách chơi" to press either.
                 else if((overlay==Overlay.Pause||overlay==Overlay.None)&&!RoomInterrupted&&
-                    page is not (Place.Library or Place.Framing or Place.Lines or Place.Field))
+                    page is not (Place.Library or Place.Framing or Place.Lines or Place.Field)&&!(page==Place.Book&&(InPackReveal||BookBusy)))
                     Pop(Overlay.Help);
                 return;
             }
             if(page==Place.Field){if(overlay==Overlay.None)FieldKeys();return;}
             if(page==Place.Themes){if(overlay==Overlay.None)ThemeKeys();return;}
+            if(page==Place.Book){if(overlay==Overlay.None)BookKeys();return;}
             if(overlay!=Overlay.None||passage?.Landed==false)return;
             if(page==Place.Home){LobbyKeys();return;}
             if(page==Place.Academy){StudyKeys();return;}
@@ -398,8 +400,7 @@ namespace MemeDuel
                 for(int i=0;i<Math.Min(9,Board.sides[0].hand.Length);i++){
                     var key=(KeyCode)((int)KeyCode.Alpha1+i);
                     if(!Input.GetKeyDown(key))continue;
-                    if(FreeTurn)CommandKey(key);
-                    else if(!Touch(Zone.Hand,0,i))Select(Zone.Hand,0,i);
+                    CommandKey(key);
                     return;
                 }
                 if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter))CommandKey(KeyCode.Return);
@@ -410,6 +411,7 @@ namespace MemeDuel
             if(overlay!=Overlay.None){ClosePopup();return;}
             if(page==Place.Home)Pop(Overlay.ConfirmQuit);
             else if(page==Place.Themes)LeaveThemes();
+            else if(page==Place.Book)LeaveBook();
             else if(page==Place.Academy)StudyBack();
             else if(page==Place.Rooms&&(editInvite||showCode))ConcealRoomCodes();
             else if(page==Place.Rooms&&RoomLocked)Pop(Overlay.LeaveRoom);
@@ -482,6 +484,7 @@ namespace MemeDuel
                     case Place.Mascots:Wardrobe();break;
                     case Place.Field:FieldPicker();break;
                     case Place.Themes:ThemeRoom();break;
+                    case Place.Book:BookRoom();break;
                     case Place.Chapters:Chapters();break;
                     case Place.Lines:Talk();break;
                     case Place.Archive:Archive();break;

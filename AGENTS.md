@@ -26,6 +26,7 @@ Game thẻ bài meme cho Windows: Unity 6000.3.30f1 (giao diện) gọi lõi lu�
 | Kiểm kho ảnh | `python scripts/memes/store.py check` | đọc dòng cuối |
 | Tách nền nhân vật trong GIF để nhảy ra khỏi lá, xem tấm ảnh kiểm, đóng gói | `python scripts/arena/cutouts.py [mã…]`, `--sheet <ảnh.jpg>`, `--pack` | nhìn tấm ảnh, ghi lá bỏ vào `arena/data/cutouts.json` |
 | Kiểm bản nháp lá mới | `python scripts/memes/draft.py` | sửa dòng HỎNG |
+| Kiểm giao dịch trong Sổ sưu tầm và quay lại đường mở hộp | `./scripts/arena/check-player.ps1 -Scenario book -Label <nhãn>` rồi `-Scenario movie -Take book -Label <nhãn-mới> -Timeout 1800` | kiểm ảnh, `book-sizes.tsv`, lịch sử và số dư. Mỗi lượt dùng hồ sơ QA mới. |
 | Kiểm giao diện ngoài trận và quay đúng đường đã thử | `./scripts/arena/check-player.ps1 -Scenario menus -Label <nhãn>` rồi `-Scenario movie -Take menus -Label <nhãn-mới> -Timeout 1800` | xem ảnh các bước, kiểm mốc phim và âm, giữ riêng hồ sơ QA |
 | Kiểm nút, điều chỉnh âm, quyết định, dừng và tua theo hình | `./scripts/arena/check-player.ps1 -Scenario feedback -Label <nhãn>` rồi `-Scenario movie -Take feedback -Label <nhãn-mới> -Timeout 1800` | chạy thêm `-Scenario sounds`, so các mốc AV direct ở bốn tốc độ và nghe bản xuất |
 | Cắt phim ngắn và giữ mốc về đúng khung nguồn | `node scripts/review/highlights.mjs <mốc.json> <tệp-mới.mp4>` | đặt phim gốc cạnh phim đích, dùng cùng danh sách mốc cho trang góp ý, thử bằng `node --test scripts/review/highlights.test.mjs` |

@@ -5,6 +5,25 @@ using UnityEngine;
 
 namespace MemeDuel
 {
+    internal sealed partial class CollectionRoom
+    {
+        internal void CheckSourceKeys()
+        {
+            int count=pins.Count;
+            gridProbe=part=>{
+                if(part!="layout"||Event.current.type!=EventType.Repaint)return;
+                gridProbe=null;
+                var repaint=Event.current;
+                try{
+                    Event.current=new Event{type=EventType.KeyDown,keyCode=KeyCode.F};
+                    Keys();
+                    if(pins.Count!=count||!sourceVisible)throw new InvalidOperationException("Source changed pins");
+                    Event.current=new Event{type=EventType.KeyDown,keyCode=KeyCode.Return};
+                    Keys();
+                }finally{Event.current=repaint;}
+            };
+        }
+    }
     internal sealed partial class DuelClient
     {
         static void Verify(bool works,string test)
@@ -237,6 +256,9 @@ namespace MemeDuel
             yield return WaitForOriginalPieces();Snap("private-clip-room");
             yield return Press("Về gốc meme");
             Verify(libraryRoom.HasSource(piece)&&prints.PrivateArt(piece),"return to X2 without changing it");
+            libraryRoom.CheckSourceKeys();yield return Drawn;
+            Verify(libraryRoom.Showing(first)&&!libraryRoom.HasSource(piece),"Return leaves X2 for the original detail without pinning X1");
+            yield return Press("Gốc meme");yield return Press("Mảnh X2");
             yield return Press("Về chi tiết lá");Back();yield return Drawn;
             libraryRoom.InspectExample(piece);yield return Drawn;Snap("custom-x2");
             Back();yield return Drawn;
