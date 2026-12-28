@@ -113,6 +113,22 @@ namespace MemeDuel
             }
         }
 
+        // New headphones restart the sound engine. Every song and sound must be made again.
+        IEnumerator CheckDeviceChange()
+        {
+            Verify(AudioSettings.Reset(AudioSettings.GetConfiguration()),"sound engine restarted");
+            yield return Drawn;
+            for(int wait=0;wait<900&&!audioBus.MusicReady;wait++)yield return Drawn;
+            for(int wait=0;wait<3;wait++)yield return Drawn;
+            var songs=Array.FindAll(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.loop&&s.isPlaying);
+            Verify(songs.Length==1&&songs[0].clip,"music after a device change "+songs.Length);
+            SameSound(songs[0].clip,songs[0].clip.name);
+            audioBus.Cue("turn");
+            var voice=Array.Find(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.isPlaying&&s.clip&&s.clip.name=="den-luot-1");
+            Verify(voice!=null,"cue after a device change");
+            SameSound(voice.clip,"den-luot-1");
+        }
+
         static double CutWeight(int distance)
         {
             const int edge=3*48000/1000;
@@ -400,6 +416,7 @@ namespace MemeDuel
             profile.reduced=false;
             audioBus.Heard=null;
             CheckSoundTransport();
+            yield return CheckDeviceChange();
         }
     }
 }

@@ -23,7 +23,7 @@ namespace MemeDuel
         readonly AudioSource[] props = new AudioSource[ShortPropVoices + 2];
         int nextPropVoice;
         float nextProp;
-        readonly ConcurrentQueue<(string name, float[] pcm)> prepared = new ConcurrentQueue<(string, float[])>();
+        ConcurrentQueue<(string name, float[] pcm)> prepared;
         GameObject bus;
         AudioSource wind, links, arrival, accent, body, meter, joke, coin;
         AudioSource button, hover, clock, preview;
@@ -69,11 +69,20 @@ namespace MemeDuel
             }
             TimelineSources();
 
-            // Files are read and cues rendered off the main thread. Unity objects are touched only on the main thread.
+            folder = Path.Combine(Application.streamingAssetsPath, "Sound");
+            ReadSounds();
+            AudioSettings.OnAudioConfigurationChanged += Reload;
+            ApplyVolumes();
+        }
+
+        // Files are read and cues rendered off the main thread. Unity objects are touched only on the main thread.
+        void ReadSounds()
+        {
             lifetime = new CancellationTokenSource();
             var token = lifetime.Token;
-            var ready = prepared;
-            var from = folder = Path.Combine(Application.streamingAssetsPath, "Sound");
+            // A cancelled reader may still finish one sound, into the queue it started with.
+            var ready = prepared = new ConcurrentQueue<(string, float[])>();
+            var from = folder;
             loading = Task.Run(() =>
             {
                 foreach (var name in Everything())
@@ -82,7 +91,19 @@ namespace MemeDuel
                     ready.Enqueue((name, Load(from, name)));
                 }
             }, token);
-            ApplyVolumes();
+        }
+
+        // Plugging in headphones restarts Unity's sound engine, which empties every clip made
+        // by code and stops every voice. The songs fade back in once they are read again.
+        void Reload(bool deviceWasChanged)
+        {
+            lifetime.Cancel();
+            lifetime.Dispose();
+            foreach (var s in songs) s.clip = null;
+            foreach (var pair in clips) Destroy(pair.Value);
+            clips.Clear();
+            started = false;
+            ReadSounds();
         }
 
         AudioSource Source(bool loop = false)
@@ -435,6 +456,7 @@ namespace MemeDuel
         void OnDestroy()
         {
             capture = null;
+            AudioSettings.OnAudioConfigurationChanged -= Reload;
             lifetime?.Cancel();
             lifetime?.Dispose();
             foreach (var pair in clips) Destroy(pair.Value);
