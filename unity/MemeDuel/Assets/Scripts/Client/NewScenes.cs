@@ -118,6 +118,7 @@ namespace MemeDuel
                 place=was;
                 var home=Board.sides[gone.side];
                 if(gone.Where==Zone.Grave)home.grave=DuelStage.Without(home.grave,gone.id);
+                foreach(int under in was.overlay)home.grave=DuelStage.Without(home.grave,under);
             }
         }
         void TellEvents(Board before)
@@ -174,8 +175,8 @@ namespace MemeDuel
             for(int i=Math.Min(eventsSeen,all.Length);i<all.Length;i++){
                 var e=all[i];
                 string name=e.id>=0?db.Name(e.id):"Lá úp";
-                // Whatever comes after a payment is what it was for.
-                if(e.kind!="moved"||e.why!="material"&&e.why!="tribute")owed.Clear();
+                // Whatever comes after a payment is what it was for. What lay under a monster that paid moves right after it.
+                if(e.kind!="moved")owed.Clear();
                 Cue Made(string kind,string text,int side,int slot,int n=0)=>
                     new Cue{kind=kind,text=text,entry="",side=side,slot=slot,id=e.id,n=n,dest=side,target=-1,paid=Array.Empty<Offering>()};
                 void Add(string kind,string text,int side,int slot,int n=0)=>cues.Add(Made(kind,text,side,slot,n));
@@ -240,7 +241,10 @@ namespace MemeDuel
                             shown=true;revealed.Add(e.id);revealedOn=Board;revealUntil=uiTime+RevealSeconds;}
                         break;
                     case "set":
-                        if(e.Where==Zone.Unit)Add("setunit","Úp 1 quái",e.side,e.slot);
+                        if(e.Where==Zone.Unit){
+                            var laid=Made("setunit","Úp 1 quái",e.side,e.slot);
+                            laid.paid=openCost.ToArray();cues.Add(laid);
+                        }
                         else Add("set","Úp 1 lá hỗ trợ",e.side,e.Where==Zone.Ground?-1:e.slot);
                         openCost.Clear();
                         break;

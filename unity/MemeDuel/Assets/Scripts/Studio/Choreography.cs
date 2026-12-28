@@ -311,7 +311,8 @@ namespace MemeDuel
                     dramatic=false;
                 }
             }
-            Duration=reduced?.14f:.43f;
+            // Tributes leave before the covered card comes.
+            Duration=reduced?.14f:full&&c.kind=="setunit"&&c.paid.Length>0?.73f:.43f;
             hue=enter?new Style(db.cards[c.id]).glow:Team(c.side);
             if(!reduced && enter && destination!=null){
                 // Effects may resolve more than one summon at once. Animate each surviving card
