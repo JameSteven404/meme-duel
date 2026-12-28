@@ -231,11 +231,16 @@ impl State {
             Op::If { test, run } => {
                 self.conds(test, seat, cx.src.uid, true) && self.can_items(run, cx)
             }
+            // Lượt này không gọi thường được nữa thì có thêm lượt gọi cũng vô ích (RES-4).
+            Op::MoreSummon(_) => {
+                self.active == seat
+                    && !matches!(self.stage, Stage::End | Stage::HandLimit | Stage::TurnEnd)
+                    && !self.barred(seat, |n| *n == No::NormalSummon)
+            }
             Op::Damage(_)
             | Op::Gain(_)
             | Op::Negate(_)
             | Op::Lock { .. }
-            | Op::MoreSummon(_)
             | Op::EndBattle
             | Op::Later { .. }
             | Op::Win => true,

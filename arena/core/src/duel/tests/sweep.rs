@@ -607,3 +607,70 @@ fn muc_tieu_roi_san_khong_bien_thanh_danh_thang() {
     d.live.fight.as_mut().unwrap().to = None;
     assert!(d.view(0).fight.direct);
 }
+
+// ---- lời lá nói gì thì lõi làm nấy ----
+/// "Phép, bẫy trên sân" gồm cả phép sân, ngửa hay úp.
+#[test]
+fn phep_bay_tren_san_gom_ca_phep_san() {
+    let mut s = real();
+    let (keyboard, frog) = (s.unit(0, "LC4"), s.unit(0, "CP13"));
+    let (atk, def) = (s.stats(keyboard).atk, s.stats(frog).def);
+    s.open(0, "AH-18");
+    assert_eq!(s.stats(keyboard).atk, atk + 250);
+    assert_eq!(s.stats(frog).def, def + 500);
+    let crab = s.hand(0, "AH-20");
+    let hidden = s.add(1, "AH-18", Zone::Ground);
+    assert!(!s.c(hidden).up);
+    let mut d = s.duel();
+    flow(&mut d, &[(crab, 0)], &[]);
+    let shown = d.view(0);
+    assert!(
+        shown
+            .events
+            .iter()
+            .any(|e| e.kind == "shown" && e.card.side == 1),
+        "{:?}",
+        shown.events
+    );
+}
+/// RES-4: thêm lượt gọi thường mà lượt này không gọi được nữa thì đừng mời.
+#[test]
+fn them_luot_goi_thuong_chi_moi_khi_con_goi_duoc() {
+    let offered = |turn: Seat, stage: Stage, barred: bool| {
+        let mut s = bench(all(), "PT1", 3, turn).at(stage);
+        let (revive, back) = (s.set(0, "CP28"), s.grave(0, "BR-06"));
+        if barred {
+            s.bars.push(Bar {
+                seat: 0,
+                no: No::NormalSummon,
+                until: Until::TurnEnd,
+                turn: 3,
+            });
+        }
+        let mut d = s.duel();
+        let mut seen = false;
+        for _ in 0..60 {
+            let Some(q) = d.ask.clone() else { break };
+            if d.may_use(back) {
+                seen = true;
+                break;
+            }
+            let pick = |a: Act, u| q.opts.iter().position(|o| o.act == a && o.card == u);
+            let i = pick(Act::Activate, Some(revive))
+                .or_else(|| pick(Act::Card, Some(back)))
+                .or_else(|| pick(Act::Pass, None))
+                .or_else(|| (q.ask != Ask::Act).then_some(0))
+                .or_else(|| q.opts.iter().position(|o| matches!(o.act, Act::Go(_))));
+            let Some(i) = i else { break };
+            d.play(i).unwrap();
+            if d.live.turn > 3 {
+                break;
+            }
+        }
+        assert_eq!(d.live.c(back).zone, Zone::Monster, "chưa hồi sinh được");
+        seen
+    };
+    assert!(offered(0, Stage::Main1, false));
+    assert!(!offered(0, Stage::Main1, true));
+    assert!(!offered(1, Stage::Main1, false));
+}
