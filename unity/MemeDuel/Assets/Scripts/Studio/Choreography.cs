@@ -230,8 +230,14 @@ namespace MemeDuel
                     default:ScheduleSound("move");break;
                 }
             }
-            // With motion off, the compact attack fires its own break at contact.
-            if(reduced&&c.kind!="attack"&&previous!=null&&Array.Exists(goal.cues,e=>e.kind=="break"))sound?.Cue("shatter");
+            if(reduced&&previous!=null){
+                bool Told(string kind)=>Array.Exists(goal.cues,e=>e.kind==kind);
+                // With motion off, the compact attack fires its own break at contact.
+                if(c.kind!="attack"&&Told("break"))sound?.Cue("shatter");
+                // A card that changes place has no flight to wait for. Some scenes already opened with this sound.
+                if(c.kind is not ("draw" or "exile" or "return" or "sent" or "shown")&&(Told("draw")||Told("exile")||Told("return")))
+                    sound?.Cue(Told("draw")?"draw":"move");
+            }
             TimeBeats(full);
             // A chain that answers at once leaves no room for the cut-in.
             leaps&=dramatic||Duration>=Leap;

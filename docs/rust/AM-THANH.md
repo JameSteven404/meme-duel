@@ -68,7 +68,7 @@ Trong Cài đặt → Âm thanh, dùng ↑ ↓ để chọn thanh, ← → để
 
 Tiếng thao tác và nghe thử đi riêng với tiếng trong trận. Đổi tốc độ hoặc tạm dừng trận giữ nhịp của tiếng thao tác. Khi đánh trực tiếp ở tốc độ thường, gọi tiếng lấy đà trước điểm chạm 300 ms và tiếng trúng đòn trước 190 ms để phần mạnh của hai mẫu đến đúng nhịp. Khi giảm chuyển động, phát cú chạm ngắn thay cho phần lấy đà dài. Đổi cảnh hoặc xem lại phải dừng tiếng đã thuộc cảnh cũ. Tệp nhạc và mẫu gốc giữ nguyên.
 
-Tiếng úp lá gõ lúc lá chạm ô. Lá rút đầu lượt có tiếng rút riêng, sau tiếng đổi lượt. Tiếng mất điểm (`mat-diem`) được nối thêm nhịp tích lúc nạp để cú chốt rơi đúng lúc số dừng, tệp gốc không đổi. Nhạc giữ ở mức hạ từ tiếng gọi của cảnh lớn tới lúc lá chạm bàn, và từ đòn kết liễu tới lúc sân sụp. Đổi loa hay tai nghe thì mọi tiếng được nạp lại và nhạc bắt đầu lại từ đầu bài.
+Tiếng úp lá gõ lúc lá chạm ô. Lá rút đầu lượt có tiếng rút riêng, sau tiếng đổi lượt. Khi giảm chuyển động, các tiếng này phát ngay vì không có đường bay để chờ. Tiếng mất điểm (`mat-diem`) được nối thêm nhịp tích lúc nạp để cú chốt rơi đúng lúc số dừng, tệp gốc không đổi. Nhạc giữ ở mức hạ từ tiếng gọi của cảnh lớn tới lúc lá chạm bàn, và từ đòn kết liễu tới lúc sân sụp. Đổi loa hay tai nghe thì mọi tiếng được nạp lại và nhạc bắt đầu lại từ đầu bài.
 
 - Chạy `check-player.ps1 -Scenario feedback` để kiểm bàn phím, nghe thử, tạm dừng, tốc độ và nhịp đòn. Dùng nhãn hồ sơ mới ở mỗi lượt.
 - Chạy `-Scenario controls`, `-Scenario sounds`, `-Scenario settings` và `-Scenario toss` để kiểm riêng lựa chọn, âm thanh, thanh chỉnh và tung xu.

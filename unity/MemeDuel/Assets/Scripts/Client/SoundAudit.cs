@@ -419,6 +419,14 @@ namespace MemeDuel
             Verify(!heard.Contains("attack")&&heard.FindAll(c=>c=="slam").Count==1&&
                 heard.IndexOf("damage")>heard.IndexOf("slam")&&heard.IndexOf("horn")>heard.IndexOf("damage"),
                 "reduced direct strike before the meter and horn");
+            foreach(var (lead,other,want) in new[]{("turn","draw","turn draw"),("effect","return","move"),("effect","exile","move"),("return","effect","move")}){
+                heard.Clear();
+                Board.cues=Array.ConvertAll(new[]{lead,other},kind=>
+                    new Cue{kind=kind,text="",entry="",side=1,slot=-1,id=-1,dest=1,target=-1,paid=Array.Empty<Offering>()});
+                stage.Play(Board,Board,true);
+                Verify(string.Join(" ",heard)==want,"reduced "+lead+" "+other+": "+string.Join(" ",heard));
+                stage.CancelScene();
+            }
             foreach(float speed in new[]{.75f,2f}){
                 heard.Clear();
                 OpenProbe(Fight("fight-won",false,true));
