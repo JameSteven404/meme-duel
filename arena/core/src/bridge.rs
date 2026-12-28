@@ -91,6 +91,11 @@ impl Match {
         Err(BROKEN.into())
     }
 }
+/// Phần chọn nước không đổi ván, nên hỏng ở đó thì chỉ là chưa chọn được nước nào.
+fn choice(duel: &super::duel::Duel, level: u8) -> Option<usize> {
+    let think = std::panic::AssertUnwindSafe(|| choose(duel, level));
+    std::panic::catch_unwind(think).ok().flatten()
+}
 /// Đọc băng của lõi mới. Băng nằm trên máy người chơi, sửa được, nên bộ bài phải đúng luật.
 /// Album bên Unity ghi bộ bài bằng mã bền của thư viện, ở đây đổi sang mã lá.
 fn film(tape: Value) -> Result<Tape, String> {
@@ -257,8 +262,7 @@ fn run(input: &str) -> Result<String, String> {
                 .as_ref()
                 .is_some_and(|p| (p.rev, p.level) == (rev, level))
             {
-                let index = choose(&f.duel, level).ok_or("Ván đã kết thúc.")?;
-                *pending = Some(Thought { rev, level, index });
+                *pending = choice(&f.duel, level).map(|index| Thought { rev, level, index });
             }
             return Ok("{}".into());
         }
@@ -269,9 +273,14 @@ fn run(input: &str) -> Result<String, String> {
                     .take()
                     .filter(|p| (p.rev, p.level) == (rev, level))
                     .map(|p| p.index)
-                    .or_else(|| choose(&f.duel, level))
-                    .ok_or("Ván đã kết thúc.")?;
-                f.answer(pick)?
+                    .or_else(|| choice(&f.duel, level));
+                // Nước đã chọn làm hỏng lõi thì ván đứng ngay trước nước đó. Máy đi nước khác thay vì đứng lại.
+                let opts = f.duel.ask.as_ref().map_or(vec![], |p| p.opts.clone());
+                let rest =
+                    (0..opts.len()).filter(|i| Some(*i) != pick && opts[*i].act != Act::Back);
+                if !pick.into_iter().chain(rest).any(|i| f.answer(i).is_ok()) {
+                    return Err(BROKEN.into());
+                }
             }
             Table::Study(l) => {
                 l.game.due(1, rev)?;
@@ -298,7 +307,7 @@ fn run(input: &str) -> Result<String, String> {
         Request::Hint => {
             let hint = match lock.as_ref().ok_or(empty)? {
                 Table::New(f, _) if f.duel.ask.as_ref().is_some_and(|p| p.seat == 0) => {
-                    choose(&f.duel, 1)
+                    choice(&f.duel, 1)
                 }
                 Table::New(_, _) => None,
                 Table::Study(l) => l.next().map(|(n, _)| n),
@@ -516,6 +525,25 @@ mod tests {
         assert_eq!((json!(f.tape()), json!(f.duel.view(0))), (tape, view));
         let pick = choose(&f.duel, 0).unwrap();
         f.answer(pick).unwrap();
+    }
+    /// Nước máy chọn làm hỏng lõi thì máy đi nước khác, ván không dừng.
+    #[test]
+    fn a_crash_on_the_bots_answer_does_not_stop_the_match() {
+        let _session = SESSION.lock().unwrap();
+        let begin = json!({"op":"start","home":"ca-khia","away":"mixi","first":1,"seed":161017});
+        run(&begin.to_string()).unwrap();
+        if let Some(Table::New(f, pending)) = MATCH.lock().unwrap().as_mut() {
+            let ask = f.duel.ask.as_mut().unwrap();
+            ask.opts.push(ask.opts[0]);
+            let index = ask.opts.len() - 1;
+            *pending = Some(Thought {
+                rev: 0,
+                level: 2,
+                index,
+            });
+        }
+        let next = run(r#"{"op":"bot","rev":0,"level":2}"#).unwrap();
+        assert_eq!(serde_json::from_str::<Value>(&next).unwrap()["rev"], 1);
     }
     #[test]
     fn thinking_is_private_and_never_commits_a_move() {

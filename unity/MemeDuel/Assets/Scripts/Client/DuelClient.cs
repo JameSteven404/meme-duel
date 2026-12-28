@@ -259,13 +259,15 @@ namespace MemeDuel
             arenaNotice=false;toastOnResult=overResult;toast=msg;toastEnd=Time.unscaledTime+life;
         }
         void Fatal(Exception e){clipDraft?.Pause();stage?.MixClip(0);fatal=e.Message;Debug.LogException(e);if(isAudit)FailAudit(e.Message);}
-        // A table this machine cannot draw ends the room, not the game with its unsaved progress.
+        // A table this machine cannot draw or play ends the room or the match, not the game with its unsaved progress.
+        // The match keeps the moves saved so far, and home offers to go on from there.
         void Broken(Exception e)
         {
-            if(!NetworkMatch||isAudit){Fatal(e);return;}
+            bool room=NetworkMatch;
+            if(isAudit||!room&&page!=Place.Arena){Fatal(e);return;}
             Debug.LogException(e);
             try{Home();}catch(Exception again){Fatal(again);return;}
-            Tell(LanAddress.Explain("protocol"),6);
+            Tell(room?LanAddress.Explain("protocol"):"Lỗi lõi trận đấu. Có thể tải lại bản lưu.",6);
         }
         void Update()
         {

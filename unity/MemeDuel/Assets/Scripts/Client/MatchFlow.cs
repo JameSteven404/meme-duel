@@ -160,7 +160,9 @@ namespace MemeDuel
                 return;
             }
             var clip=reel.clips[index];
-            var initial=Engine.Review(clip.tape,clip.step);
+            Packet initial;
+            try{initial=Engine.Review(clip.tape,clip.step);}
+            catch(InvalidOperationException e){if(isReview)ExitReview();Tell("Không mở được bản lưu. "+e.Message);return;}
             archivePick=index;
             recordingCaption=null;
             runAt=continuous?index:-1;
