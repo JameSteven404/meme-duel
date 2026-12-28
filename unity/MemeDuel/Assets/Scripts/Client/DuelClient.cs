@@ -252,6 +252,14 @@ namespace MemeDuel
             arenaNotice=false;toastOnResult=overResult;toast=msg;toastEnd=Time.unscaledTime+life;
         }
         void Fatal(Exception e){clipDraft?.Pause();stage?.MixClip(0);fatal=e.Message;Debug.LogException(e);if(isAudit)FailAudit(e.Message);}
+        // A table this machine cannot draw ends the room, not the game with its unsaved progress.
+        void Broken(Exception e)
+        {
+            if(!NetworkMatch||isAudit){Fatal(e);return;}
+            Debug.LogException(e);
+            try{Home();}catch(Exception again){Fatal(again);return;}
+            Tell(LanAddress.Explain("protocol"),6);
+        }
         void Update()
         {
             if(fatal!=null||!hasLoaded)return;
@@ -300,7 +308,7 @@ namespace MemeDuel
                 if(page==Place.Arena)FollowMusic();
                 stage.MixClip(page==Place.Arena&&!(isReview&&replayFrozen)?LocalClipVolume:0);
                 if(isAudit)AuditUpdate(dt);
-            }catch(Exception e){Fatal(e);}
+            }catch(Exception e){Broken(e);}
         }
         float LocalClipVolume=>overlay==Overlay.None&&!recording&&(isAudit?scenario=="clipaudio":Application.isFocused)?audioBus.ClipGain:0;
         // The last match of the season is the boss. The calm song returns once the ending has played.
@@ -497,7 +505,7 @@ namespace MemeDuel
                 if(Event.current.type==EventType.Repaint)FinishFeedback();
                 if(recording)MovieCursor();
             }catch(ExitGUIException){throw;}
-            catch(Exception e){Fatal(e);}
+            catch(Exception e){Broken(e);}
             finally{
                 if(Event.current.rawType==EventType.MouseUp)pressBoard=null;
                 G.End();
