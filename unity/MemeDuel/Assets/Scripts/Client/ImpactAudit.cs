@@ -186,7 +186,7 @@ namespace MemeDuel
             int step=clip.step;
             packet=Engine.Review(clip.tape,step);ForgetScenes();
             var a=Board;
-            packet=Engine.Review(clip.tape,step,1);eventsSeen=packet.told;TellEvents();
+            packet=Engine.Review(clip.tape,step,1);eventsSeen=packet.told;TellEvents(a);
             var b=Board;
             foreach(float dt in new[]{.01667f,.03333f,.057f,.085f,.124f,.17f}){
                 stage.Play(a,b,true,true);
@@ -236,7 +236,7 @@ namespace MemeDuel
         {
             packet=Engine.Review(clip.tape,clip.step);ForgetScenes();
             var a=Board;
-            packet=Engine.Review(clip.tape,clip.step,1);eventsSeen=packet.told;TellEvents();
+            packet=Engine.Review(clip.tape,clip.step,1);eventsSeen=packet.told;TellEvents(a);
             var b=Board;
             int slams=0,sounds=0;
             audioBus.Heard=kind=>{if(kind=="slam")slams++;if(kind=="shatter")sounds++;};

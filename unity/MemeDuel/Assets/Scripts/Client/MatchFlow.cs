@@ -256,7 +256,7 @@ namespace MemeDuel
             var prev=Board;
             packet=next;raisedIndex=-1;
             int told=eventsSeen;
-            TellEvents();
+            TellEvents(prev);
             // The rival's packets end a plan, too.
             KeepPlan();
             if(!film){

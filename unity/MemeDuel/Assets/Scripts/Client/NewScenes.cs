@@ -13,6 +13,9 @@ namespace MemeDuel
         // a chain, a payment or a blow halfway, so all three wait here until they are complete.
         readonly List<ResolvedLink> openChain=new List<ResolvedLink>();
         readonly List<Offering> openCost=new List<Offering>();
+        // Monsters that have paid for one whose place is still being asked. The table keeps them until it comes.
+        // shortcut: a price out of the hand leaves at once, give it a place here if that ever looks wrong.
+        readonly List<(Happening gone,Fighter was)> owed=new List<(Happening,Fighter)>();
         Cue? openBlow;
         // Chosen before the link itself is told.
         readonly List<Spot> aimed=new List<Spot>();
@@ -22,7 +25,7 @@ namespace MemeDuel
         Spot called;
         void ForgetScenes()
         {
-            openChain.Clear();openCost.Clear();openBlow=null;revealed.Clear();aimed.Clear();called=null;
+            openChain.Clear();openCost.Clear();owed.Clear();openBlow=null;revealed.Clear();aimed.Clear();called=null;
             var all=packet.view?.events??Array.Empty<Happening>();
             eventsSeen=all.Length;
             if(packet.view==null)return;
@@ -62,7 +65,7 @@ namespace MemeDuel
         {
             if(e.why!="material"&&e.why!="tribute")return false;
             // All of one payment leaves the table together. Anything older belongs to a summon that was stopped.
-            if(e.batch!=payment){openCost.Clear();payment=e.batch;}
+            if(e.batch!=payment){openCost.Clear();owed.Clear();payment=e.batch;}
             openCost.Add(new Offering{id=e.id,slot=e.from.Where==Zone.Unit?e.from.slot:-1});
             return true;
         }
@@ -104,7 +107,21 @@ namespace MemeDuel
                 Text(R(left-10,502,n*122+10,34),"Đối thủ cho xem",16,RoseText,Face.Bold,TextAnchor.MiddleCenter,false,11);
             }
         }
-        void TellEvents()
+        void KeepOwed()
+        {
+            foreach(var (gone,was) in owed){
+                ref var place=ref Board.sides[gone.from.side].units[gone.from.slot];
+                if(place.id!=-2)continue;
+                place=was;
+                var home=Board.sides[gone.side];
+                if(gone.Where!=Zone.Grave)continue;
+                var pile=new List<int>(home.grave);
+                int top=pile.LastIndexOf(gone.id);
+                if(top>=0)pile.RemoveAt(top);
+                home.grave=pile.ToArray();
+            }
+        }
+        void TellEvents(Board before)
         {
             var all=packet.view.events;
             var cues=new List<Cue>();
@@ -157,12 +174,18 @@ namespace MemeDuel
             for(int i=Math.Min(eventsSeen,all.Length);i<all.Length;i++){
                 var e=all[i];
                 string name=e.id>=0?db.Name(e.id):"Lá úp";
+                // Whatever comes after a payment is what it was for.
+                if(e.kind!="moved"||e.why!="material"&&e.why!="tribute")owed.Clear();
                 Cue Made(string kind,string text,int side,int slot,int n=0)=>
                     new Cue{kind=kind,text=text,entry="",side=side,slot=slot,id=e.id,n=n,dest=side,target=-1,paid=Array.Empty<Offering>()};
                 void Add(string kind,string text,int side,int slot,int n=0)=>cues.Add(Made(kind,text,side,slot,n));
                 switch(e.kind){
                     case "moved":
-                        if(Pay(e,ref payment))break;
+                        if(Pay(e,ref payment)){
+                            if(before!=null&&e.from.Where==Zone.Unit&&before.sides[e.from.side].units[e.from.slot].id!=-2)
+                                owed.Add((e,before.sides[e.from.side].units[e.from.slot]));
+                            break;
+                        }
                         if(called!=null&&e.from.Where==Zone.None&&e.id==called.id&&e.Where!=Zone.Unit){
                             // Stopped before it stood. The first link of that window is the one that did it.
                             var fallen=Made(e.Where==Zone.Out?"exile":e.Where==Zone.Grave?"break":"return","Bị chặn • "+name,called.side,called.slot);
@@ -271,6 +294,8 @@ namespace MemeDuel
             }
             if(standing&&called==null){called=packet.view.summon;Arrive(called,packet.view.summon.how);openCost.Clear();}
             if(!standing)called=null;
+            if(standing||Board.Over)owed.Clear();
+            KeepOwed();
             if(Board.chain.Length==0||Board.Over)EndChain();
             else{
                 // The links on screen and the ones kept here must stay the same objects, or the stage
