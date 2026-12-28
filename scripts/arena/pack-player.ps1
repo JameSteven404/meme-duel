@@ -12,6 +12,7 @@ $tmp=Join-Path $build 'pending.zip'
 $zip=Join-Path $out 'Meme-Duel-Windows.zip'
 if ($OnlineBeta) {$zip=Join-Path $out 'Meme-Duel-Online-Beta-x64.zip'}
 [object[]]$records=Get-Content -LiteralPath (Join-Path $build 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if (!$OnlineBeta -and $records.name -ccontains 'iroh-tunnel.exe') {throw 'This is an online beta. Pack it with -OnlineBeta.'}
 $expected=@{}
 # Explorer can show the first files while thousands of game assets are still
 # extracting. Put UnityPlayer.dll first and expose the game entry point last.
@@ -21,7 +22,7 @@ $player='MemeDuel.exe'
 $required=@(
     $runtime,$player,'UnityCrashHandler64.exe','D3D12/D3D12Core.dll',
     'MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll','MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll',
-    'MemeDuel_Data/globalgamemanagers','MemeDuel_Data/resources.assets',
+    'MemeDuel_Data/globalgamemanagers','MemeDuel_Data/level0','MemeDuel_Data/resources.assets',
     'MemeDuel_Data/Managed/Assembly-CSharp.dll','MemeDuel_Data/Managed/mscorlib.dll','MemeDuel_Data/ScriptingAssemblies.json',
     'MemeDuel_Data/Plugins/x86_64/meme_duel_core.dll','MemeDuel_Data/Plugins/x86_64/meme_duel_image.dll',
     'MemeDuel_Data/Plugins/x86_64/meme_duel_clip.dll','MemeDuel_Data/Plugins/x86_64/meme_duel_lan.dll'

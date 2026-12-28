@@ -8,7 +8,7 @@ Trong gói Windows, mở `Choi-ngay.html` cạnh game và bấm **Đấu LAN tr�
 
 ## Chuẩn bị trên mỗi máy
 
-1. Từ sảnh, vào **Linh thú**. Thử bốn bạn ở **Ban đầu** hoặc Turbo, Lân, Mực, Luna ở **Bốn bạn khác**. Bấm **CHỌN** kèm tên để đổi linh thú.
+1. Từ sảnh, vào **Linh thú**. Xem bốn bạn ở **Ban đầu** hoặc Turbo ở **Bốn bạn khác**. Bấm **CHỌN** kèm tên để đổi linh thú. Bạn nào chưa mở thì nút ghi **Xem cách mở**. Lân, Mực và Luna chỉ xem thử được.
 2. Mỗi bên mang theo nửa sân, bệ linh thú và khung mộ cùng khu loại đã chọn. Nếu một kiểu đang được cất, game hiển thị kiểu mặc định. Bấm mũi tên góc trên bên trái để về sảnh.
 3. Vào **ĐẤU VỚI BẠN**. Chọn thẻ **35 bộ mẫu** hoặc **4 bộ đủ ảnh** ở bên trái. Khi dùng hồ sơ mới game đề xuất nhóm đã đủ ảnh. Dùng mũi tên hoặc cuộn để đổi trang. Bấm **Xem từng lá** để kiểm tra bộ bài. Kiểm tra linh thú trước khi kết nối. LAN chưa dùng bộ tự sửa.
 
@@ -36,7 +36,7 @@ Lời mời dùng **một lần**. Phòng chờ tối đa **10 phút**. Đồng 
 
 ## Trong và sau ván đấu
 
-- **Mỗi người có 300 giây.** Giờ chỉ trừ khi bạn đang phải chọn, không trừ lúc chiếu hiệu ứng. Đầu lượt của bạn được cộng 60 giây, đầu lượt đối thủ được cộng 30 giây, nhiều nhất là 300. Hết giờ thì thua ván. Mất kết nối thì đồng hồ dừng. Dấu **~** trước giờ đối thủ nghĩa là ước lượng. Khi vừa nối lại, đồng hồ này có thể lệch đến khi nhận cập nhật. Chủ phòng tính thời gian thực tế.
+- **Mỗi người có 300 giây.** Giờ chỉ trừ khi bạn đang phải chọn. Mỗi cảnh vừa chiếu được miễn 2 giây, nhiều nhất 30 giây một lần. Đầu lượt của bạn được cộng 60 giây, đầu lượt đối thủ được cộng 30 giây, nhiều nhất là 300. Hết giờ thì thua ván. Mất kết nối thì đồng hồ dừng. Dấu **~** trước giờ đối thủ nghĩa là ước lượng. Khi vừa nối lại, đồng hồ này có thể lệch đến khi nhận cập nhật. Chủ phòng tính thời gian thực tế.
 - Mở **Phòng LAN** để xem nhãn **Bộ mẫu** hoặc **Đủ ảnh** cạnh vị trí của hai người. Hai bộ có thể cùng tên Mèo Meme. Nhãn này cho biết lựa chọn đã được hai máy nhận trong ván đang diễn ra. Đổi bộ lúc chờ tái đấu chỉ có hiệu lực khi ván kế tiếp bắt đầu.
 - Khi muốn so hai màn hình, dừng đi bài, chờ hiệu ứng xong rồi cùng mở **Phòng LAN**. Đọc **Ván**, **Lượt** và **Mã bàn**. Nếu có dòng báo cập nhật, trở lại bàn, chờ xong rồi mở lại menu. Chỉ so khi không ai đang chọn dở, ví dụ lúc một bên đang được hỏi đi bài hay đáp trả. Nếu cùng ván, cùng lượt mà mã vẫn khác, ghi lại hai mã và các bước trước đó để báo lỗi. Không gửi lời mời.
 - Trên mỗi máy, bạn ở phía dưới với linh thú mình chọn. Đối thủ ở phía trên. Bạn thấy số lá trên tay đối thủ, còn mặt các lá ấy được giấu. Xem thêm [luật chơi](LUAT.md).

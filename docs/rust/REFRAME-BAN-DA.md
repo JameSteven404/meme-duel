@@ -25,7 +25,7 @@ Một phép thử dễ thấy nằm trong trận **Toang gặp CS**, lượt 2. 
 
 Các mốc trên là thời lượng chuyển động trong mã. Tốc độ dựng hình thực tế còn tùy máy. Khi mở bàn, game chuẩn bị chữ của các lá đang thấy trên tay mình và viền của hai lệnh thường gặp. Các hàng điểm ảnh của nút được tính song song trước khi chuyển lên GPU. Luật của game vẫn quyết định khi nào ghi nước đi, tính nguyên liệu và cho phép đáp trả.
 
-Để kiểm tra lại trên Windows, chạy `scripts/arena/check-player.ps1` với `-Player` trỏ tới tệp thực thi đã biên dịch. Chọn `-Scenario preview` để thử vào ván và chơi tiếp, `-Scenario gestures` để đo thời gian từng khung trong sáu lượt thao tác, hoặc `-Scenario movie -Take table` để ghi năm đoạn phim. Đặt `-Label` riêng cho từng lần chạy. Mỗi lần dùng một hồ sơ kiểm thử tách biệt.
+Để kiểm tra lại trên Windows, chạy `scripts/arena/check-player.ps1` với `-Player` trỏ tới tệp thực thi đã biên dịch. Chọn `-Scenario preview` để thử vào ván và chơi tiếp, `-Scenario gestures` để đo thời gian từng khung trong sáu lượt thao tác, hoặc `-Scenario movie -Take controls` để ghi phim các thao tác. Đặt `-Label` riêng cho từng lần chạy. Mỗi lần dùng một hồ sơ kiểm thử tách biệt.
 
 ## Thử đúng tay bài trong video
 

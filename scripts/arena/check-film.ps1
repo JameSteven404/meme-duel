@@ -50,7 +50,7 @@ function Test-DuelFilm([string]$Size,[string]$Expected,[string]$Marker='') {
     $tag="$Label-$Size"
     & (Join-Path $PSScriptRoot 'check-player.ps1') -Player $exe -Scenario festival -ExpectFilm $Expected -Label $tag -Width 1280 -Height 720
     $log=Join-Path $root "arena\out\qa\$tag\player.log"
-    $line=Select-String -LiteralPath $log -SimpleMatch 'SEAL p0-deal'
+    $line=Select-String -LiteralPath $log -Pattern '^SEAL \S+ .*film frames' | Select-Object -First 1
     if (!$line) {throw "Missing film measurements in $log"}
     Write-Output $line.Line
     (Select-String -LiteralPath $log -SimpleMatch 'Seal timing').Line

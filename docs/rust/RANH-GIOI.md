@@ -62,7 +62,7 @@ Unity gọi lõi Rust qua một hàm: `md_request(json)`. Bên Rust là [bridge.
 | `hint` | `{"hint": n}` | `Engine.Hint`, `AskTray.Suggest` | Có |
 | `play` | Gói sau khi trả lời | `Engine.Play`, `AskTray.Answer` | Có |
 | `bot` | Gói sau nước của máy | `Engine.Bot`, `AskTray.BotMove`, `NewScenes.TellEvents` | Có |
-| `save` | Băng `Tape{version,data,seed,first,decks,decoy,moves}` | `Engine.Save`, `Engine.Recorded` | Có |
+| `save` | Băng `Tape{version,data,seed,first,decks,decoy,late,moves}` | `Engine.Save`, `Engine.Recorded` | Có |
 | `resume` | Mở lại theo `tape.version` | `Engine.Resume`, `Engine.Wire` | Có |
 | `review` | Gói ở bước `step`, kèm `told` | `Engine.Review`, `MatchFlow.cs`, `AlbumExamples.cs` | Có |
 

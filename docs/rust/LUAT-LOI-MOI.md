@@ -892,7 +892,7 @@ Bộ tình huống nằm ở `duel/tests/`, viết như nhật ký ván đấu, 
 
 **Soát bước 26.** Đã sửa năm lỗi. Nặng nhất: quái Xyz bị lật úp vẫn giữ nguyên liệu, nhưng máy khách tưởng gói đó lộ bài kín nên bỏ ván. Bốn lỗi còn lại: xin thua giữa lúc chọn dở làm hai mã bàn khác nhau (giờ giữ mã cũ); phòng LAN bày danh sách bộ bài cũ (16 trên 39 bộ khác `decks.json`, giờ đọc `ready` qua `RoomDeck`); gói vừa có nước bị mất vừa có xin thua làm hổng nhật ký; và bốn lá đổi từ phép, bẫy sang quái làm sáng nhầm hàng ô khi mở game không có `-newRules`.
 
-**Soát PR sau bước 22.** Đã sửa bảy lỗi, phép thử ở `duel/tests/reviews.rs`. Hai chỗ giữ nguyên có chủ ý: quái đã thua trận không làm mục tiêu cho hiệu ứng nào (DMG-9; chưa đối chiếu mã ocgcore), và khi có nhiều quái "phải bị đánh" thì người đánh tự chọn, chưa phải bên thủ như BAT-15.
+**Soát PR sau bước 22.** Đã sửa bảy lỗi, phép thử ở `duel/tests/reviews.rs`. Một chỗ giữ nguyên có chủ ý: quái đã thua trận không làm mục tiêu cho hiệu ứng nào (DMG-9; chưa đối chiếu mã ocgcore). Khi có nhiều quái "phải bị đánh" thì nay bên thủ chọn, đúng BAT-15.
 
 - **Mặt lá in sẵn theo dữ liệu cũ.** 156 lá khác loại, 182 lá khác công, 15 lá khác cấp, 12 lá khác thủ. Lệnh `pool` đã sửa bảng đọc và các con số trên bàn, nhưng khung và chữ trong ảnh `StreamingAssets/Print` vẫn là bản cũ. `lab catalog` phải đọc `effects.jsonl` rồi in lại ảnh (làm cùng bước 29).
 - **Chưa dịch.** Chữ mới trên màn đấu và chữ của 885 lá chỉ có tiếng Việt, 10 ngôn ngữ kia chưa có.

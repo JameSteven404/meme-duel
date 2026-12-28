@@ -6,10 +6,10 @@ Trong ván tự do, bấm **Đáp trả** ở góc dưới bên phải để đ�
 
 ## Thử nhìn đúng một đòn đánh
 
-Ở lượt 2, đối thủ dùng **Counter-Terrorists Win** có 3.000 Gắt để đánh **Cứu** có 1.100 Gắt ở ô meme 3 của bạn. Khay ở mép dưới hiện **Nghỉ việc**, một phép rep ngay đã úp ở ô hỗ trợ 1. Lúc này cả hai bên có 8.000 Fan. Việc bấm tên lá chỉ mở lệnh. Bạn vẫn có thể đổi ý.
+Đối thủ dùng **Counter-Terrorists Win** có 2.200 Gắt để đánh **Cứu** có 800 Gắt của bạn đang ngửa ở thế công. Khay ở mép dưới hiện **Hộp Các-tông**, một phép rep ngay bạn đã úp từ lượt trước. Lúc này cả hai bên có 8.000 Fan. Việc bấm tên lá chỉ mở lệnh. Bạn vẫn có thể đổi ý.
 
-- **Chọn Nghỉ việc → Kích hoạt.** Ở tình huống này bạn đưa **Cứu** về tay, rút **Toang rồi** và đưa **Nghỉ việc** xuống mộ. Đòn đánh mất mục tiêu. Bạn vẫn còn **8.000 Fan**.
-- **Chọn Không đáp trả.** Bạn giữ **Nghỉ việc** úp trên sân. **Cứu** bị phá và bạn mất 1.900 Fan, còn **6.100 Fan**. Bạn chỉ từ chối cơ hội này. Ở cả hai nhánh, đối thủ đã dùng đòn và tiếp tục lượt.
+- **Chọn Hộp Các-tông → Kích hoạt.** **Cứu** được một khiên và không bị phá trong lần này. Bạn vẫn mất 1.400 Fan, còn **6.600 Fan**, và **Hộp Các-tông** xuống mộ.
+- **Chọn Không đáp trả.** Bạn giữ **Hộp Các-tông** úp trên sân. **Cứu** bị phá và bạn mất 1.400 Fan, còn **6.600 Fan**. Bạn chỉ từ chối cơ hội này. Ở cả hai nhánh, đối thủ đã dùng đòn và tiếp tục lượt.
 
 `InteractionAudit.cs` kiểm tra khi `Board.active == 1`, `Board.actor == 0` và có lựa chọn `pass`. Bài kiểm tra thu khay, chọn lại lá đang sáng, mở trạng thái đối thủ rồi trở về đúng nước trước khi xác nhận. Ảnh kiểm tra có tên `reply-prompt`, `reply-folded`, `status-away` và `resolved`.
 

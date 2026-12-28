@@ -17,7 +17,7 @@ Mỗi lá là **một dòng** trong [effects.jsonl](../../arena/data/effects.jso
 
 ## Kiểm
 
-1. Bộ kiểm khi nạp ([check.rs](../../arena/core/src/duel/check.rs)) từ chối dòng sai và nói sai ở đâu.
+1. Phép thử `content` chạy bộ kiểm ([check.rs](../../arena/core/src/duel/check.rs)), từ chối dòng sai và nói sai ở đâu. Game không chạy bộ kiểm này lúc nạp.
 2. Dựng bàn đúng tình huống rồi thử nước hợp lệ, bị cấm, bị vô hiệu, mất mục tiêu và trả phí. Mẫu ngắn ở [defects.rs](../../arena/core/src/duel/tests/defects.rs).
 3. Đổi hiệu ứng làm hỏng ván mẫu cũ, nên sinh lại trong cùng commit.
 

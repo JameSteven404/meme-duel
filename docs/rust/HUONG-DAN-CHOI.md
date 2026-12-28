@@ -72,7 +72,7 @@ Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả → T�
 | **Page Up** và **Page Down** trong trận | Lật trang khi hiệu ứng của lá dài hơn một trang. |
 | Esc | Đóng bảng đang mở hoặc mở **Tạm dừng**. |
 
-Ví dụ, nếu Hoàng Thượng có 2.600 Gắt thay vì 2.300, hãy tìm dòng **Hộp Các-tông · GẮT +300** trong **Trạng thái sân**. Dòng **Thay đổi tích lũy** gộp phần tăng giảm không ghi riêng theo từng lá.
+Ví dụ, nếu một meme khác của bạn được cộng 300 Gắt khi **Hoàng Thượng** đang ngửa trên sân, hãy tìm dòng ghi tên **Hoàng Thượng** trong **Trạng thái sân**. Dòng **Thay đổi tích lũy** gộp phần tăng giảm không ghi riêng theo từng lá.
 
 Trong **Cài đặt → Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Bạn cũng có thể giảm chuyển động hoặc tắt riêng rung bàn. Mục **Âm thanh** chỉnh âm lượng tổng, nhạc và hiệu ứng. Mục **Hiển thị** chỉnh độ phân giải cửa sổ, chất lượng đồ họa và giới hạn FPS. Trong Cài đặt, nhấn **Tab** để đổi mục, mũi tên lên xuống để đổi dòng, trái phải để đổi lựa chọn.
 

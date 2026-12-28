@@ -116,7 +116,7 @@ Mỗi nhãn có một thư mục trong `arena/out/qa`. Kiểm tệp kết quả,
 .\scripts\arena\movie.ps1 -Player $player -Take chain -Label "$batch-film" -Height 1080
 ```
 
-Để kiểm riêng [quyền đáp trả trong lượt đối thủ](QUYEN-DAP-TRA.md), chạy `.\scripts\arena\movie.ps1 -Player $player -Take response -Label "$batch-response" -Height 1080` trên bản dựng có `ResponseMovie`. Hai nhánh xuất phát từ cùng trạng thái. Kiểm cả điểm gốc, đích của phép, quái đã về tay hay xuống mộ và phía được đi tiếp.
+Để kiểm riêng [quyền đáp trả trong lượt đối thủ](QUYEN-DAP-TRA.md), chạy `.\scripts\arena\check-player.ps1 -Player $player -Scenario controls -Label "$batch-response"`. Xem các ảnh `reply-prompt`, `reply-folded` và `status-away`.
 
 ## Tự lưu giữa ván và đổi bộ
 
@@ -127,7 +127,7 @@ Trong ván ngoại tuyến, Unity chụp đúng trạng thái sau mỗi nước 
 | Bấm hai nước sát nhau trong một khung | `recovery` đối chiếu nước thứ hai trong tệp chính và nước thứ nhất trong `.bak`. |
 | Tạm dừng khi đang lưu | Dòng `Pause save` ghi thời gian thực hiện lệnh và giao việc ghi, rồi thời gian đến khung đầu tiên thấy ghi xong. Giá trị sau gồm cả thời gian chờ vẽ khung. |
 | Thoát ngay sau khi kết lượt | Yêu cầu thoát thông thường phải đợi ghi và kiểm sai sót. Nếu tệp chỉ đọc, giao diện báo lỗi và cho phép thử lại. Lỗi bị xóa khi lưu thành công. |
-| Đọc bản lưu có BR-12, BR-13, N4 hoặc N22 | Từng mã ở từng ghế đều mở tiếp được. Cả chia lại như cũ và xào mới đều phải dừng trước khi đổi ván, giữ nguyên trạng thái Rust và tệp trên đĩa. |
+| Đọc bản lưu có BR-12, BR-13, N4 hoặc N22 | Từng mã ở từng ghế đều bị từ chối kèm lý do. Tệp trên đĩa phải giữ nguyên. |
 | Chạy `long` | Tại các mốc kiểm, đọc từ đĩa, so số nước n trong tệp chính với n−1 trong bản dự phòng sau hai lần tự lưu liên tiếp. Nạp lại cùng mốc rồi so góc nhìn công khai. |
 
 Lưu thủ công thêm lần nữa có thể tạo hai tệp cùng số nước. Khi tiến trình bị dừng cưỡng bức trước khi thay tệp, lần mở tiếp theo có thể còn ở nước trước.

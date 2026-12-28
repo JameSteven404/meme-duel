@@ -24,7 +24,7 @@ Cách thêm GIF thật:
 3. Chạy `node scripts/arena/motion.mjs`. Máy cần có ffmpeg.
 4. Chạy `python scripts/arena/cutouts.py MM-02` để tách nhân vật, `--sheet <ảnh.jpg>` để xem kết quả, rồi `--pack` để đưa vào game. Hình đã tách nằm trong kho riêng `cutouts-gif` và theo cùng giấy phép với clip gốc.
 
-Cả `arena/local/motion` lẫn thư mục ảnh đã chuyển đều không nằm trong git. Dựng bản phát hành ở máy khác thì chép clip gốc của những lá đã có phép vào `arena/local/motion` rồi chạy lại bước 3. Bước kiểm sẽ dừng nếu thiếu clip đã có phép, hoặc clip trong game không khớp tệp gốc. Tên tác giả và giấy phép hiện ở trang **Ghi nguồn** (`Nguon-anh.html`) đi kèm game.
+Cả `arena/local/motion` lẫn thư mục ảnh đã chuyển đều không nằm trong git. Dựng bản phát hành ở máy khác thì chép clip gốc của những lá đã có phép vào `arena/local/motion` rồi chạy lại bước 3 và `--pack` ở bước 4. Bước kiểm sẽ dừng nếu thiếu clip đã có phép, hoặc clip trong game không khớp tệp gốc. Tên tác giả và giấy phép hiện ở trang **Ghi nguồn** (`Nguon-anh.html`) đi kèm game.
 
 Tệp được cắt vuông 480 × 480, tối đa 3 giây, 25 hình mỗi giây, không tiếng. Công cụ đo độ chớp theo WCAG 2.3.1: clip nào chớp quá ba lần một giây mới bị làm dịu, vì làm dịu khiến hình nhoè đi.
 

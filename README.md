@@ -41,7 +41,7 @@ Trong **Assets** của bản phát hành, tải gói **Meme-Duel-Windows-x64** c
 | Góp lá, đổi hiệu ứng, cân bằng | Đọc [quy trình đề xuất](CONTRIBUTING.md) và [kết quả 35 bộ](docs/rust/CAN-BANG.md). Ý tưởng cộng đồng được thử riêng trước khi nhà phát triển chốt thông số. |
 | Làm giao diện web | Xem [bản thử TypeScript](design/) hoặc chạy `npx vite design` sau `npm ci`. Bản web và bản Windows có luật, dữ liệu lưu và tình trạng mạng riêng. |
 
-**Nhánh `main`** có **881 lá đang chơi**, gồm 468 meme, 283 phép và 130 bẫy. 52 lá đang cất vẫn giữ tên và ảnh trong [kho 933 hồ sơ](arena/data/meme-review.json) để tra cứu và đọc lại ván cũ. [Ảnh hưởng của lần thay bộ](docs/rust/CAN-BANG-TAM-RUT.md) đã được đo trên 30.720 cặp ván. Có 35 bộ mẫu, [4 bộ đủ ảnh đã đối chiếu](docs/rust/BON-BO.md), 8 tập truyện và 3 độ khó. Trong **Kho bài**, gõ tên meme hoặc mã lá rồi mở **Gốc meme** để xem nguồn. Có thể đấu với máy hoặc thử LAN. Đã thử hai tiến trình Windows và ghép máy chủ Linux trong WSL với bản chơi Windows trên cùng máy. Chưa xác nhận trên hai máy vật lý. Một số lá chờ đúng ảnh, vẫn xem được luật và sử dụng được trong trận.
+**Nhánh `main`** có **881 lá đang chơi**, gồm 468 meme, 283 phép và 130 bẫy. 52 lá đang cất vẫn giữ tên và ảnh trong [kho 933 hồ sơ](arena/data/meme-review.json) để tra cứu. [Ảnh hưởng của lần thay bộ](docs/rust/CAN-BANG-TAM-RUT.md) đã được đo trên 30.720 cặp ván. Có 35 bộ mẫu, [4 bộ đủ ảnh đã đối chiếu](docs/rust/BON-BO.md), 8 tập truyện và 3 độ khó. Trong **Kho bài**, gõ tên meme hoặc mã lá rồi mở **Gốc meme** để xem nguồn. Có thể đấu với máy hoặc thử LAN. Đã thử hai tiến trình Windows và ghép máy chủ Linux trong WSL với bản chơi Windows trên cùng máy. Chưa xác nhận trên hai máy vật lý. Một số lá chờ đúng ảnh, vẫn xem được luật và sử dụng được trong trận.
 
 Xem [bảng đối chiếu 35 bộ](docs/rust/DOI-CHIEU-BOT.md) để biết mỗi mức máy chơi tốt với bộ nào và cách một lá hỗ trợ thay đổi tỉ lệ gom đủ năm mảnh. Dùng `node scripts/arena/balance-book.mjs` rồi mở `arena/out/guide/Can-bang.html` để lọc từng đối thủ mà không cần dựng game.
 
@@ -62,7 +62,7 @@ cargo run --locked --release -p meme-duel-core --example samples -- --check
 
 ## Dựng bản Windows
 
-Dùng Windows x64, Rust, Node.js 24 trở lên, PowerShell và Unity Editor **6000.3.30f1** có hỗ trợ build Windows. Đóng dự án đang mở trong Editor trước khi chạy batch. Mở PowerShell ở thư mục gốc repo.
+Dùng Windows x64, Rust, Node.js 24 trở lên, PowerShell và Unity Editor **6000.3.30f1** có hỗ trợ build Windows. Đóng dự án đang mở trong Editor trước khi chạy batch. Cần thêm bộ âm trong kho tài nguyên riêng, đặt ở `E:/MemeDuel/assets` hoặc nơi ghi trong biến `MEME_ASSETS`. Thiếu bộ âm này, `build.ps1` dừng ngay cả với `-StageOnly`. Mở PowerShell ở thư mục gốc repo.
 
 ```powershell
 npm ci

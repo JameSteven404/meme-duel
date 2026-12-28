@@ -35,7 +35,7 @@ cargo test --locked --manifest-path studio/sim/Cargo.toml --test contract
 {"op":"simulate","code":"MM-E1","draft":{"atk":2500},"home":"meo","away":"ai-hoi","seed":"0000000000000069","pairs":4,"bot":1}
 ```
 
-Ví dụ dùng luật Rust v2, bộ mẫu v2.1 và [bot Chiến thuật](BOT.md). Với từng seed từ 105 đến 108, cho mỗi bên đi trước một lần. Tổng cộng 8 ván cho mỗi bản, tức 16 ván. Chỉ bộ `home` được sửa. Ngay cả khi chọn hai bộ giống nhau, `away` vẫn dùng bản gốc.
+Số đo dưới đây lấy ở luật cũ, chạy lại sẽ ra số khác. Ví dụ dùng luật Rust v2, bộ mẫu v2.1 và [bot Chiến thuật](BOT.md). Với từng seed từ 105 đến 108, cho mỗi bên đi trước một lần. Tổng cộng 8 ván cho mỗi bản, tức 16 ván. Chỉ bộ `home` được sửa. Ngay cả khi chọn hai bộ giống nhau, `away` vẫn dùng bản gốc.
 
 | Mèo Meme | Công 2.300 | Công 2.500 |
 | --- | ---: | ---: |
@@ -47,7 +47,7 @@ Ví dụ dùng luật Rust v2, bộ mẫu v2.1 và [bot Chiến thuật](BOT.md)
 
 - `playedGames` đếm ván có dùng lá, `plays` đếm số lệnh kể cả lệnh bị chặn, `sets` đếm úp riêng. Dùng làm nguyên liệu, được gọi kèm hoặc hưởng hiệu ứng thường trực có thể không tăng `plays`. `changed` đếm kết quả khác nhau khi ghép đúng seed và bên đi trước, kể cả hòa.
 - Studio cảnh báo nếu bản thử được dùng trong **dưới một phần tư** số ván. Kiểm cả bản gốc như trường hợp 1/8 ở trên. Khi ít gặp lá, ưu tiên dựng lại nước đi hoặc thử đối thủ khác và lưu cả kết quả ban đầu. Hai ví dụ nhật ký được ưu tiên theo mức có dùng lá nên không đại diện cho cả mẫu.
-- Mặc định 4 cặp, tối đa 16 cặp mỗi yêu cầu. Giới hạn là 3.000 nước mỗi ván và 32.000 nước cho cả loạt. Nếu vượt tổng, giảm số cặp và ghi dải seed đã dùng. Cùng seed vẫn có thể khác tay đầu nếu đổi loại hoặc cấp làm thay đổi việc bảo đảm quái nhỏ.
+- Mặc định 4 cặp, tối đa 16 cặp mỗi yêu cầu. Giới hạn là 60.000 nước cho cả loạt. Nếu vượt tổng, giảm số cặp và ghi dải seed đã dùng.
 
 ## Vòng 3 · Kiểm các bộ bị ảnh hưởng và quyết định
 

@@ -13,7 +13,8 @@ const python=existsSync(join(tools,'venv-cutout/Scripts/python.exe'))?join(tools
 // Mỗi việc là một chuỗi lệnh chạy lần lượt; các việc chạy cùng lúc. Lệnh cargo dùng chung một khoá nên gom một việc.
 export const jobs={
   rust:[['cargo','fmt','--all','--check'],['cargo','clippy','--workspace','--all-targets','--locked','--quiet','--','-D','warnings'],
-    ['cargo','nextest','run','--workspace','--locked','--release','--no-fail-fast','--status-level','fail','--final-status-level','fail','--cargo-quiet']],
+    ['cargo','nextest','run','--workspace','--locked','--release','--no-fail-fast','--status-level','fail','--final-status-level','fail','--cargo-quiet'],
+    ['cargo','run','--release','--locked','--quiet','-p','meme-duel-core','--example','samples','--','--check']],
   'du-lieu':[['titles.mjs','--check'],['export.mjs','--check'],['effects.mjs','--check'],['sources.mjs','--inputs-only'],['foil/pack.mjs'],['web-frames.mjs'],['balance-book.mjs']].map(([f,...a])=>['node','scripts/arena/'+f,...a]),
   'kich-ban':[['node','--test',...['review','performance','balance-book','names','motion'].map(n=>`scripts/arena/${n}.test.mjs`)],['node','--test','scripts/check.test.mjs','scripts/tools/unity.test.mjs']],
   memes:[[python,'-X','utf8','-B','-m','unittest','discover','-s','scripts/memes']],

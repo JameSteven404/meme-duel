@@ -13,7 +13,7 @@ $files=@(
     $player,'CHOI-NGAY.md','UnityCrashHandler64.exe','D3D12/D3D12Core.dll',
     'MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll','MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll',
     'MemeDuel_Data/Managed/Assembly-CSharp.dll','MemeDuel_Data/Managed/mscorlib.dll',
-    'MemeDuel_Data/globalgamemanagers','MemeDuel_Data/resources.assets','MemeDuel_Data/ScriptingAssemblies.json',
+    'MemeDuel_Data/globalgamemanagers','MemeDuel_Data/level0','MemeDuel_Data/resources.assets','MemeDuel_Data/ScriptingAssemblies.json',
     'MemeDuel_Data/Plugins/x86_64/meme_duel_core.dll','MemeDuel_Data/Plugins/x86_64/meme_duel_image.dll',
     'MemeDuel_Data/Plugins/x86_64/meme_duel_clip.dll','MemeDuel_Data/Plugins/x86_64/meme_duel_lan.dll',
     'MemeDuel_Data/StreamingAssets/Print/1.jpg',$runtime
@@ -41,6 +41,7 @@ function New-TestArchive([string]$Mode,[switch]$OnlineBeta,[switch]$IncludeVCRun
         }
         [pscustomobject]@{name=$name;sha256=$digest}
     }
+    if ($Mode -eq 'beta') {$rows+=[pscustomobject]@{name='iroh-tunnel.exe';sha256='0'*64}}
     if ($Mode -eq 'duplicate') {$rows+=$rows[0]}
     $rows | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $build 'manifest.json') -Encoding ascii
     & $packer -Package $id -OnlineBeta:$OnlineBeta -IncludeVCRuntime:$IncludeVCRuntime | Out-Null
@@ -65,6 +66,7 @@ try {
         empty='Empty runtime file: UnityPlayer.dll'
         damage='ZIP content changed: UnityPlayer.dll'
         duplicate='Unexpected entry MemeDuel.exe'
+        beta='This is an online beta. Pack it with -OnlineBeta.'
     }
     foreach ($case in $failures.Keys) {
         $caught=$false

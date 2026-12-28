@@ -1,5 +1,7 @@
 # Phong Ấn và cơ hội gom đủ sáu mảnh
 
+> **Số đo của luật cũ.** Bộ nay có năm mảnh X1–X5. Phải có đủ năm mã trên tay cùng lúc, lá trên sân không được tính.
+
 > **Số đo của luật cũ.** Lõi và các chương trình đo trong bài đã xoá ở bước 30. Muốn chạy lại thì dùng commit `451d2438`.
 
 **Đối chiếu ngày 16/12** sau khi tạm rút bốn mã và cập nhật Tập sự nằm ở [bảng 34 đối thủ](DOI-CHIEU-BOT.md). Các con số dưới đây được giữ để so với bản cũ.

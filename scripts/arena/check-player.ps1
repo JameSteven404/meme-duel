@@ -22,6 +22,8 @@ param(
     [switch] $OnlineBeta
 )
 $ErrorActionPreference='Stop'
+# ValidateSet takes any case, the player only the exact word.
+$Scenario=$Scenario.ToLowerInvariant();$Take=$Take.ToLowerInvariant()
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if (!$Player) { $Player=Join-Path $root 'arena\out\Windows\MemeDuel.exe' }
 if ($OnlineBeta) {
@@ -239,7 +241,9 @@ $bad=@()
 $logs=@($log)
 if ($guestFolder) { $logs+=Join-Path $guestFolder "player.log" }
 $fatalPlayerMessage='Exception|Shader error|Ignoring invalid matrix|(^|\s)Error:|Assertion failed|Could not load|MissingMethod|Missing sound '
-if ((Test-Path -LiteralPath $log)){
+# A log that is missing must not hide what the other player wrote.
+$logs=@($logs | Where-Object {Test-Path -LiteralPath $_})
+if ($logs){
     $bad=@(Select-String -LiteralPath $logs -Pattern ($fatalPlayerMessage+'|Audit .*hero|Meme Duel.*Rust|LAN PASS|LAN round') -Encoding UTF8)
     $bad | Select-Object -First 15 | ForEach-Object { Write-Output $_.Line }
 }
