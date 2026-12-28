@@ -21,13 +21,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: scripts/arena
+          sparse-checkout: scripts
       - name: Test Windows ZIP on Windows PowerShell 5.1
         shell: powershell
         run: .\scripts\arena\pack-player.test.ps1
       - name: Test Windows ZIP on PowerShell 7
         shell: pwsh
         run: .\scripts\arena\pack-player.test.ps1
+      - name: Test the build scripts that only run on Windows
+        run: node --test scripts/arena/build.test.mjs scripts/review/player.test.mjs scripts/tools/unity.test.mjs
   rules:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -62,6 +64,7 @@ jobs:
           fi
           ffmpeg -version
           ffprobe -version
+          command -v python || sudo ln -s "$(command -v python3)" /usr/local/bin/python
       - run: npm ci
       - run: node scripts/arena/community-docs.mjs
       - name: Install isolated bot dependencies without lifecycle scripts
@@ -74,7 +77,8 @@ jobs:
       - run: node scripts/arena/sources.mjs --inputs-only
       - run: node scripts/arena/foil/pack.mjs
       - run: node scripts/arena/web-frames.mjs
-      - run: node --test scripts/arena/review.test.mjs scripts/arena/review-queue.test.mjs scripts/arena/performance.test.mjs scripts/arena/balance-book.test.mjs scripts/arena/names.test.mjs scripts/arena/motion.test.mjs
+      - run: node --test scripts/arena/review.test.mjs scripts/arena/review-queue.test.mjs scripts/arena/performance.test.mjs scripts/arena/balance-book.test.mjs scripts/arena/names.test.mjs scripts/arena/motion.test.mjs scripts/arena/credits.test.mjs scripts/arena/inbox/build-jpeg.test.mjs
+      - run: node --test scripts/check.test.mjs scripts/review/*.test.mjs
       - run: node scripts/arena/balance-book.mjs
       - run: node scripts/arena/languages.mjs
       - run: node experiments/rooms/cost/verify.mjs
