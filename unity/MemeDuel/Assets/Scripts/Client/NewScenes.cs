@@ -219,7 +219,7 @@ namespace MemeDuel
                         break;
                     case "flipped":if(e.Where==Zone.Unit)Add("flip","Lật lên • "+name,e.side,e.slot);break;
                     case "turned":Add("turncard","Đổi thế • "+name,e.side,e.slot);break;
-                    case "attack":charging=e.from;break;
+                    case "attack":charging=e;break;
                     case "fight":
                         charging=null;
                         // Both fighters are named, the attacker first. The blow lands with the damage, and
