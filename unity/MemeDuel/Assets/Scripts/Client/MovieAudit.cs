@@ -29,8 +29,9 @@ namespace MemeDuel
             try{
                 string Name(int n)=>n.ToString("D5",CultureInfo.InvariantCulture);
                 // The test pointer presses while the screen is being drawn, and a screen that changes stops drawing there.
-                // A mouse presses before that, so no player sees this frame. The film keeps the one before it.
-                if(frame>0&&frame==tapFrame){File.Copy(Path.Combine(audit,Name(frame-1)+".jpg"),Path.Combine(audit,Name(frame)+".jpg"),true);sampleCount++;}
+                // A mouse presses before that, so no player sees this frame. The places it offers next light up one frame later.
+                // The film keeps the frame before both.
+                if(frame>0&&frame-tapFrame is 0 or 1){File.Copy(Path.Combine(audit,Name(frame-1)+".jpg"),Path.Combine(audit,Name(frame)+".jpg"),true);sampleCount++;}
                 else Snap(Name(frame),true);
                 frame++;
                 audioBus.CaptureFrame();
