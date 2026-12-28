@@ -310,7 +310,7 @@ impl State {
             (c.attacks, c.turned, c.used, c.saved) = (0, false, 0, false);
         }
         for p in &mut self.p {
-            p.normal = 1;
+            (p.normal, p.boosted) = (1, false);
             p.called.clear();
         }
         self.phased.clear();

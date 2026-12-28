@@ -437,9 +437,15 @@ impl State {
             gone: [&cx.gone[..], gone].concat(),
             ..cx.clone()
         };
+        // Đã gọi bằng lượt thêm thì trong lượt không bật được hiệu ứng cùng loại nào nữa, dù còn
+        // phần rút hay tìm bài (DB 24288).
+        let me = &self.p[cx.seat as usize];
+        let spent =
+            me.boosted && me.normal == 0 && ops(&e.run).any(|o| matches!(o, Op::MoreSummon(_)));
         // Hiệu ứng bắt buộc vẫn kích dù biết trước là không làm được, như rút khi hết bộ bài (TRG-1).
         e.must
-            || self.enough_targets(e, &cx)
+            || !spent
+                && self.enough_targets(e, &cx)
                 && self.can_items(&e.run, &cx)
                 && self.can_draw(&e.run, &cx)
     }

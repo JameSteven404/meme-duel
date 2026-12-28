@@ -235,6 +235,7 @@ impl State {
             // Lượt này không gọi thường được nữa thì có thêm lượt gọi cũng vô ích (RES-4).
             Op::MoreSummon(_) => {
                 self.active == seat
+                    && !self.p[seat as usize].boosted
                     && !matches!(self.stage, Stage::End | Stage::HandLimit | Stage::TurnEnd)
                     && !self.barred(seat, |n| *n == No::NormalSummon)
             }
@@ -770,9 +771,13 @@ impl State {
                 self.counters.retain(|c| c.2 > 0);
                 return Ok(!v.is_empty());
             }
+            // Mỗi lượt chỉ được thêm một lần, dù dùng mấy lá (DB 24288).
             Op::MoreSummon(n) => {
-                let left = &mut self.p[me as usize].normal;
-                *left = left.saturating_add(*n);
+                let p = &mut self.p[me as usize];
+                if p.boosted {
+                    return Ok(false);
+                }
+                (p.boosted, p.normal) = (true, p.normal.saturating_add(*n));
             }
             Op::EndBattle => {
                 if self.stage.phase() != PhaseIs::Battle {

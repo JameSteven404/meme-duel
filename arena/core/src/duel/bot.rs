@@ -775,6 +775,7 @@ impl<'a> Mind<'a> {
                 Side::Theirs => 300,
                 Side::Both => 50,
             },
+            Op::MoreSummon(_) if self.s.p[cx.seat as usize].boosted => 0,
             Op::MoreSummon(_) => 400,
             Op::EndBattle => 300,
             Op::Win => WIN,

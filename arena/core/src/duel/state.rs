@@ -109,6 +109,8 @@ pub struct Player {
     pub lp: i32,
     /// Số lần gọi thường còn lại.
     pub normal: u8,
+    /// Lượt này đã được một hiệu ứng cho thêm lượt gọi thường.
+    pub boosted: bool,
     /// Tên đã gọi đặc biệt thành công trong lượt (OPT-7).
     pub called: Vec<Print>,
     pub deck: Vec<Uid>,
@@ -567,6 +569,7 @@ impl State {
         let p = || Player {
             lp: 8000,
             normal: 1,
+            boosted: false,
             called: vec![],
             deck: vec![],
             hand: vec![],

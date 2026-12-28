@@ -691,3 +691,24 @@ fn la_bi_vo_hieu_kich_hoat_khong_duoc_dem() {
     assert_eq!(copied(false), 1900, "CN3 còn úp thì vẫn được đếm");
     assert_eq!(copied(true), 1650, "CN3 bị vô hiệu kích hoạt");
 }
+/// DB 24288: mỗi lượt chỉ được thêm một lượt gọi thường, dù dùng mấy lá.
+#[test]
+fn goi_thuong_them_khong_cong_don() {
+    let mut s = real();
+    let (a, b, c) = (s.hand(0, "CE1-BR4"), s.hand(0, "BR-06"), s.hand(0, "PT1"));
+    let mut d = s.duel();
+    for u in [a, b] {
+        d.go(Act::Summon, u);
+        while !d.idle() {
+            if d.may_use(u) {
+                d.use_(u);
+            } else {
+                d.pass();
+            }
+        }
+    }
+    assert!(!d.can(Act::Summon, c), "đã gọi thường hai lần, hết lượt");
+    d.turn().turn();
+    d.calm();
+    assert!(d.can(Act::Summon, c), "lượt sau gọi lại được");
+}
