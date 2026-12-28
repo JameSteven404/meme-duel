@@ -4,6 +4,7 @@
 // Dùng: node scripts/images/check-lookup.mjs [catalog.json]
 //   catalog.json: [{ id, name }] là danh sách lá mà bộ đọc của bạn dùng (design, gacha, demo...). Bỏ trống thì
 //   lấy chính các lá trong index.json. Thoát mã 1 nếu có lá tra sai.
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -27,8 +28,8 @@ export function makeResolver(index) {
 // tự kiểm
 {
   const r = makeResolver({ thi: { name: 'Thì?', file: 'thi-1.webp' }, 'thi-mat-cuoi': { name: 'Thì? :)', file: 'tmc-1.webp' } });
-  console.assert(r({ id: 'thi-mat-cuoi', name: 'Thì? :)' }).file === 'tmc-1.webp', 'tra theo id');
-  console.assert(r({ id: 'thi-2', name: 'Thì? :)' }) === null, 'slug trùng thì không lấy ảnh');
+  assert(r({ id: 'thi-mat-cuoi', name: 'Thì? :)' }).file === 'tmc-1.webp', 'tra theo id');
+  assert(r({ id: 'thi-2', name: 'Thì? :)' }) === null, 'slug trùng thì không lấy ảnh');
 }
 
 if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) {
