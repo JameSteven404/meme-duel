@@ -171,6 +171,7 @@ namespace MemeDuel
 
         // How fast time runs for it: a replay can be slower, faster or stopped.
         internal float Pace=1;
+        internal float CueAge=>elapsed;
         void LateUpdate()
         {
             if (root == null || !Application.isPlaying || defending) return;

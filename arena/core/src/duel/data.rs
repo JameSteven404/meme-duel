@@ -194,6 +194,10 @@ pub enum Give {
     Hidden,
 }
 impl Give {
+    /// Chỉ đụng tới thủ, thứ mà quái Link không có (POS-7).
+    pub fn guards(&self) -> bool {
+        matches!(self, Self::Def(_) | Self::DefIs(_) | Self::Swapped)
+    }
     pub fn stat(&self) -> bool {
         matches!(
             self,

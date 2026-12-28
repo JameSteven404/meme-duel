@@ -27,6 +27,19 @@ test('a clip needs the right clan and its own licence', () => {
   assert.match(refuse(moving,undefined),/title, author, source, license/);
 });
 
+test('a window is whole numbers and a plain colour before it meets ffmpeg', () => {
+  // No such clip, so a window that gets through ends in a complaint about the file instead.
+  const none=join(tmpdir(),'motion-none.gif');
+  const refused=window=>{try{convert(none,none+'.mjpg',{window});}catch(e){return e.message.startsWith('window của ');}};
+  for(const window of [[0,0,240,'white,x'],[0,0,240,'white:1'],[0,0,240,"white'"],[0,0,240,'white;x'],[0,0,240,'white[x]'],[0,0,240,'white\nx'],
+    [0,0,240,5],[0,0,240,'white','x'],['0',0,240],[0,'0',240],[0,0,'240'],[0,.5,240],[0,0,0],[0,0],'abc'])
+    assert.equal(refused(window),true,JSON.stringify(window));
+  const records=JSON.parse(readFileSync(new URL('../../arena/data/motion.json',import.meta.url),'utf8'));
+  const used=Object.values(records).flatMap(record=>record.window?[record.window]:[]);
+  assert.ok(used.length);
+  for(const window of [[0,-80,320,'blue'],...used])assert.equal(refused(window),false,JSON.stringify(window));
+});
+
 test('a code has exactly one original', () => {
   const dir=mkdtempSync(join(tmpdir(),'motion-'));
   try{

@@ -42,7 +42,9 @@ namespace MemeDuel
         public int Damage {get;private set;}
         public int Hurt {get;private set;}
         public float Fraction=>Duration>0?Mathf.Clamp01(Elapsed/Duration):1;
-        bool dramatic,hit,shown,simpleFly,reviewHand;
+        // The companion starts its jump this long before the card lands, and is at the top of it when it does.
+        const float CheerLead=.32f;
+        bool dramatic,hit,shown,simpleFly,reviewHand,cheers;
         // The cards that open with a boom, once each in a match.
         readonly System.Collections.Generic.HashSet<int> metBosses=new System.Collections.Generic.HashSet<int>();
         // A moving card shows itself on the whole screen once in a match. After that it only moves on its card.
@@ -92,7 +94,8 @@ namespace MemeDuel
         internal Board Current(Board match)=>queued!=null?goalView:match;
         static int Rank(in Cue e)=>e.kind=="extra"?19:e.kind=="summon"?16:e.kind=="attack"?13:e.kind=="trap"?11:
             e.kind=="cancel"?10:e.kind=="spell"||e.kind=="effect"&&e.way=="alone"?9:e.kind=="setunit"||e.kind=="set"?8:
-            e.kind=="flip"||e.kind=="turncard"?7:e.kind=="turn"?5:e.kind=="draw"?3:1;
+            e.kind=="flip"||e.kind=="turncard"?7:e.kind=="turn"?5:e.kind=="draw"?3:
+            e.kind=="changed"?0:1;
         // The table at the end of the old turn. Null: the packet is one scene.
         // shortcut: only draws and changed monsters of the new turn are taken back. Add its other moves once a card acts by itself as a turn begins.
         Board TurnEnd(Board was,Board now)
@@ -109,8 +112,8 @@ namespace MemeDuel
             var end=now.Copy();
             end.turn=was.turn;end.active=was.active;end.phase=was.phase;end.cues=early;end.chain=Array.Empty<ChainLink>();
             if(!film)end.resolution=Array.Empty<ResolvedLink>();
-            // A change that no link aimed at belongs to an effect without targets, or to the card that broke in the fight.
-            bool wide=Array.Exists(early,e=>e.kind=="attack")?Array.Exists(early,e=>e.kind=="break"):!Array.Exists(early,e=>e.aims?.Length>0);
+            // A change that no link made belongs to the card that broke in the fight, or else to the new turn.
+            bool wide=Array.Exists(early,e=>e.kind=="attack")&&Array.Exists(early,e=>e.kind=="break");
             end.sides=Array.ConvertAll(now.sides,s=>s.Copy());
             for(int side=0;side<2;side++){
                 var p=end.sides[side];int row=side;
@@ -121,7 +124,7 @@ namespace MemeDuel
                     ref var u=ref p.units[n];
                     if(u.id<0||u.id!=old.id)continue;
                     u.used=old.used;
-                    if(wide||Array.Exists(early,e=>e.aims!=null&&Array.Exists(e.aims,a=>a.Where==Zone.Unit&&a.side==row&&a.slot==at)))continue;
+                    if(wide||Array.Exists(early,e=>e.kind=="changed"&&e.side==row&&e.slot==at))continue;
                     u.atk=old.atk;u.def=old.def;u.muted=old.muted;
                 }
             }
@@ -163,7 +166,7 @@ namespace MemeDuel
             NeighborCount=0;
             gifts.Clear();giftsAt.Clear();
             ResetObjects();
-            destination=null;playsClip=clipOpen=leaps=false;
+            destination=null;playsClip=clipOpen=leaps=cheers=false;
             LookBase();
             if(last!=null)State(last);
         }
@@ -235,7 +238,7 @@ namespace MemeDuel
             if(unit||c.kind=="set")destination=unit||c.slot>=0?Find(unit?Zone.Unit:Zone.Back,c.side,c.slot):Find(Zone.Ground,c.side);
             dst=destination==null?Vector3.zero:destination.at+Vector3.up*destination.lift;
             if(enter){
-                if(!delayActors)pets[c.side].React(c.kind);
+                cheers=true;
                 if(destination!=null && destination.id==c.id && !destination.concealed){
                     var unitState=goal.sides[c.side].units[c.slot];
                     LiveAttack=unitState.atk;LiveGuard=unitState.def;
@@ -295,7 +298,7 @@ namespace MemeDuel
                     case "roll":if(reduced||!wasReply)ScheduleSound("coinland");break;
                     // The chain, the counter and the breaking card sound by themselves.
                     case "effect" when c.way=="alone":ScheduleSound("chain");break;
-                    case "effect":case "damage":case "heal":case "break":break;
+                    case "effect":case "damage":case "heal":case "break":case "spared":break;
                     default:ScheduleSound("move");break;
                 }
             }
@@ -348,6 +351,7 @@ namespace MemeDuel
                 if((strikes||force>=.46f)&&before<moment&&Elapsed>moment+.026f)
                     Elapsed=moment+.012f;
             }
+            if(cheers&&Elapsed>=touchAt-CheerLead){cheers=false;pets[Shot.side].React(Shot.kind);}
             if(sealVictory){
                 float contact=bodyLength+(float)SealSource.Hit;
                 sealContactFrame=before<contact&&Elapsed>=contact-.00005f;

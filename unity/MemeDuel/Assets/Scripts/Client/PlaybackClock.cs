@@ -11,7 +11,7 @@ namespace MemeDuel
         {
             bool table=page==Place.Arena;
             bool frozen=PausedAction;
-            float speed=table&&isReview?rate:1;
+            float speed=table&&isReview?Pace:1;
             int actor=table&&stage.Busy&&stage.ClipOnScreen?stage.Shot.id:-1;
             prints.SceneTime(actor,frozen,speed,dt);
             prints.LightTick(uiTime,dt,profile.reduced,!profile.reduced&&!profile.stillCards);

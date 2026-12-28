@@ -403,7 +403,7 @@ namespace MemeDuel
             if(ViewingItem){TickExhibit(dt);return;}
             TickScenery(dt);
             // Freeze the light in place during pause or reduced motion, including a mid-duel toggle.
-            if(cove&&!reduced){
+            if(!Stone&&cove&&!reduced){
                 covePhase=Mathf.Repeat(covePhase+dt*.34f,Mathf.PI*2);
                 var flow=new Vector4(Mathf.Sin(covePhase),Mathf.Cos(covePhase));
                 coveLight.SetVector(Drift,flow);

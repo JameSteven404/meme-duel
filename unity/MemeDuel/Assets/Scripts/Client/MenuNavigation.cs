@@ -18,7 +18,17 @@ namespace MemeDuel
         static readonly Route[] freeFirst={Route.Free,Route.Story,Route.Lesson,Route.Friends};
         bool Learning=>profile.nextExercise>0&&!string.IsNullOrEmpty(profile.lastLesson);
         bool Newcomer=>string.IsNullOrEmpty(profile.lastLesson)&&(profile.lessonsDone?.Length??0)==0&&!storyPending&&!freePending;
-        Route[] Routes=>storyPending?storyFirst:freePending?freeFirst:Learning||Newcomer?learnFirst:storyFirst;
+        // Between two lessons no step is open. The next one keeps the main slot until the basics are done or an episode is won.
+        bool BasicsLeft
+        {
+            get{
+                if(profile.unlocked>0||string.IsNullOrEmpty(profile.lastLesson))return false;
+                book??=JsonUtility.FromJson<StudyBook>(Engine.BookJson());
+                foreach(var lesson in book.lessons)if(lesson.level==0&&Array.IndexOf(profile.lessonsDone??Array.Empty<string>(),lesson.key)<0)return true;
+                return false;
+            }
+        }
+        Route[] Routes=>storyPending?storyFirst:freePending?freeFirst:Learning||Newcomer||BasicsLeft?learnFirst:storyFirst;
         int SavedChapter=>menuStory?.episode??profile.unlocked;
         void RefreshMenuSaves()
         {

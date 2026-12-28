@@ -67,6 +67,24 @@ namespace MemeDuel
             Verify(page==Place.Setup&&!curatedMatch&&ReadProfile().custom?.id==custom.id,"use private deck again");
             custom=profile.custom;
             var customText=JsonUtility.ToJson(custom);
+            // Used before it was ever saved, then saved twice: one entry on the shelf, and the played list follows it.
+            yield return Press(edit);
+            int shelved=libraryRoom.ReadAgain();
+            for(int save=0;save<2;save++){
+                string played=JsonUtility.ToJson(profile.custom);
+                libraryRoom.ExchangeForTest();yield return Drawn;
+                yield return Press("Lưu bộ");
+                string now=JsonUtility.ToJson(profile.custom);
+                Verify(now!=played&&libraryRoom.Shelved(profile.custom)&&JsonUtility.ToJson(ReadProfile().custom)==now,"a match plays the list just saved "+save);
+                Verify(libraryRoom.KeepPrevious(custom,profile.custom,out bool twice)&&!twice&&libraryRoom.ReadAgain()==shelved+1,"no second entry for the same deck "+save);
+            }
+            string legal=JsonUtility.ToJson(profile.custom);
+            libraryRoom.ChangeDraftForTest();yield return Drawn;
+            yield return Press("Lưu nháp");Snap("draft-kept");
+            Verify(!libraryRoom.Shelved(profile.custom)&&JsonUtility.ToJson(ReadProfile().custom)==legal,"an unfinished list does not replace the played one");
+            while(page==Place.Library){Back();yield return Drawn;}
+            profile.custom=custom;
+            Verify(SaveProfile()&&page==Place.Setup&&!curatedMatch,"back to the first list");
             yield return Press("deck 1");
             var parked=ReadProfile();
             Verify(parked.custom==null&&parked.home==1&&JsonUtility.ToJson(parked.parked)==customText,"keep an unpublished deck after a preset click");

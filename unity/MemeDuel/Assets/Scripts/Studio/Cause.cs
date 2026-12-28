@@ -125,7 +125,7 @@ namespace MemeDuel
             foreach(var e in goalView.cues)if(Of(e.by) is Tale t){
                 if(e.kind is "draw" or "sent")Touch(t,PilePose(e.zone,e.side).at);
                 else if(e.kind is "damage" or "heal"&&e.way!="cost")Touch(t,DefendedUI(e.side));
-                else if(e.kind=="stopped")Touch(t,Find(Zone.Unit,e.side,e.slot));
+                else if(e.kind is "stopped" or "spared")Touch(t,Find(e.zone,e.side,e.slot));
                 else if(e.kind=="shown"&&e.slot>=0)Touch(t,Find(e.zone,e.side,e.slot));
             }
             for(int side=0;side<2;side++)for(int n=0;n<goalView.sides[side].units.Length;n++){
@@ -135,20 +135,21 @@ namespace MemeDuel
                 if(!turns&&was.muted==now.muted&&!Changed(was,now))continue;
                 var s=Find(Zone.Unit,side,n);
                 if(exits.Exists(e=>e.zone==s))continue;
-                int k=Array.FindIndex(goalView.cues,e=>e.kind is "flip" or "turncard" or "setunit"&&e.side==side&&e.slot==n),row=side,at=n;
+                int k=Array.FindIndex(goalView.cues,e=>e.kind is "flip" or "turncard" or "setunit"&&e.side==side&&e.slot==n);
                 // Turned up by its own player, it lies open before its effect speaks.
                 bool ruled=turns&&k>=0&&goalView.cues[k].by==0;
                 if(!ruled||was.muted!=now.muted||Changed(was,now)){
-                    // No event says who changed a number: the link that chose the monster, or else one with nothing to show for it.
-                    var t=(k>=0?Of(goalView.cues[k].by):null)??
-                        tales.Find(x=>x.cue.aims!=null&&Array.Exists(x.cue.aims,a=>a.Where==Zone.Unit&&a.side==row&&a.slot==at))??
-                        tales.Find(x=>x.reached.Count==0)??tales[tales.Count-1];
-                    Touch(t,s);changes[s]=t.cue.by;
+                    void By(Tale t){if(t!=null){Touch(t,s);changes[s]=t.cue.by;}}
+                    if(k>=0)By(Of(goalView.cues[k].by));
+                    // The last link that changed it is the one that made it what it is now.
+                    foreach(var e in goalView.cues)if(e.kind=="changed"&&e.side==side&&e.slot==n)By(Of(e.by));
+                    // A link that stopped halfway to ask is only told with its changes once it has ended.
+                    if(Lone&&goalView.chain.Length>0&&!changes.ContainsKey(s))By(tales[0]);
                 }
                 if(!turns)continue;
                 // It turns where it lies, not as a print of its own.
                 if(s==destination){Reveal(s,true);destination=null;simpleFly=false;}
-                held.Add((s,ruled?-1:changes[s]));
+                held.Add((s,ruled?-1:changes.TryGetValue(s,out int by)?by:0));
             }
             // A card that an effect puts face down is not there before.
             foreach(var e in goalView.cues)if(e.kind is "set" or "setunit"&&e.slot>=0&&Of(e.by) is Tale t){
@@ -255,10 +256,11 @@ namespace MemeDuel
         void Rebound(float p)
         {
             foreach(var e in goalView.cues){
-                if(e.kind!="stopped"||!causes)continue;
+                if(e.kind!="stopped")continue;
                 var s=Find(Zone.Unit,e.side,e.slot);
                 if(s==null||!s.occupied||held.Exists(h=>h.zone==s)||exits.Exists(x=>x.zone==s))continue;
-                float hit=HitAt(e.by),t=(p-hit)*touchAt;
+                // Without a line to wait for, the chain is still open and tells itself later.
+                float hit=causes?HitAt(e.by):.36f,t=(p-hit)*touchAt;
                 float off=t<0?.55f*Ease(hit*.4f,hit,p):t<.12f?Mathf.Lerp(.55f,-.25f,EaseOut(t/.12f)):-.25f*(1-Ease(.12f,.5f,t));
                 PlaceActing(s,s.concealed?-1:s.id,s.at+Vector3.up*(s.lift+.3f*Mathf.Abs(off))+Vector3.forward*(e.side==0?off:-off),Quaternion.Euler(0,s.yaw,0));
             }
@@ -291,37 +293,23 @@ namespace MemeDuel
                 Mid(tag,tossed[n].text,17,Alpha(side==0?Sun:Ivory,seen),Face.Bold,11);
             }
         }
-        static bool Shielded(in Fighter f)=>f.marks!=null&&Array.Exists(f.marks,m=>("\n"+m.words).Contains("\nshield "));
-        // A monster that should have been destroyed has used up its shield. The shield shows itself and breaks.
-        // shortcut: only a shield that is spent leaves a trace in the packet. One that comes back every turn needs an event of its own.
+        // Something kept a card from being destroyed: its shield shows itself. One that is used up breaks, any other fades whole.
         void DrawShields()
         {
-            if(previousView==null)return;
-            for(int side=0;side<2;side++)for(int n=0;n<goalView.sides[side].units.Length;n++){
-                var was=previousView.sides[side].units[n];var now=goalView.sides[side].units[n];
-                if(was.id<0||was.id!=now.id||!Shielded(was)||Shielded(now))continue;
-                var s=Find(Zone.Unit,side,n);int row=side,at=n;
-                float age;
-                if(Striking){
-                    if(s!=attacker&&s!=defender)continue;
-                    age=Elapsed-StrikePoint;
-                }else{
-                    // One that ran out with the turn has saved nobody.
-                    var t=tales.Find(x=>x.cue.aims!=null&&Array.Exists(x.cue.aims,a=>a.Where==Zone.Unit&&a.side==row&&a.slot==at))??
-                        (tales.Count>0&&previousView.turn==goalView.turn&&queued==null?tales[0]:null);
-                    if(t==null)continue;
-                    age=Elapsed-touchAt*t.hit;
-                }
+            foreach(var e in goalView.cues){
+                if(e.kind!="spared"||Find(e.zone,e.side,e.slot) is not Station s||!s.occupied)continue;
+                float age=Elapsed-(Striking&&e.by==0?StrikePoint:touchAt*HitAt(e.by));
                 if(age<=0||age>=.95f)continue;
+                bool breaks=e.n>0;
                 var middle=PrintBounds(s,s.guard).center;
-                float size=46*(1+.5f*(1-EaseOut(age/.12f))),apart=Ease(.3f,.95f,age),seen=1-Ease(.5f,.95f,age);
+                float size=46*(1+.5f*(1-EaseOut(age/.12f))),apart=breaks?Ease(.3f,.95f,age):0,seen=1-Ease(.5f,.95f,age);
                 for(int half=-1;half<=1;half+=2){
                     Vector2 At(float x,float y)=>middle+new Vector2(half*(x+.8f*apart),y+.5f*apart*apart)*size;
                     var edge=new[]{At(0,-1),At(.9f,-.82f),At(.86f,.2f),At(0,1.1f)};
                     // The crack is the same line on both halves.
                     var crack=new[]{edge[3],At(half*.16f,.5f),At(-half*.16f,0),At(half*.12f,-.45f),edge[0]};
                     for(int k=0;k<3;k++){Stroke(edge[k],edge[k+1],Alpha(Ink,.8f*seen),11);Stroke(edge[k],edge[k+1],Alpha(Sky,seen),6);}
-                    if(age>.26f)for(int k=0;k<4;k++)Stroke(crack[k],crack[k+1],Alpha(Ivory,seen),3);
+                    if(breaks&&age>.26f)for(int k=0;k<4;k++)Stroke(crack[k],crack[k+1],Alpha(Ivory,seen),3);
                 }
             }
         }

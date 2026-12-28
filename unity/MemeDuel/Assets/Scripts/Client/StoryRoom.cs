@@ -24,6 +24,11 @@ namespace MemeDuel
             return chapter==0?DuelLanguage.Display("Mèo Meme  •  Hướng dẫn"):
                 DuelLanguage.DeckName(profile.custom?.name??db.decks[profile.home].name);
         }
+        // The first two episodes meet an easier bot than any on the free duel page.
+        int StoryLevel(int chapter)=>chapter<2?0:profile.difficulty;
+        static string BotLabel(int level)=>DuelLanguage.Exact("Máy")+"  •  "+
+            DuelLanguage.Exact(level==0?"Dễ":level==3?"Tập sự":level==2?"Cao thủ":"Chiến thuật");
+        const string ClockNotice="Mỗi bên có 5 phút để nghĩ. Hết giờ là thua.";
         void Chapters()
         {
             Header("Danh sách tập");
@@ -64,13 +69,15 @@ namespace MemeDuel
             Text(R(768,160,752,40),"TẬP "+(chaptersPick+1).ToString("00")+"    /    "+e.scene.ToUpperInvariant(),17,Mint,Face.Bold);
             Text(R(768,200,752,80),e.title,42,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,23);
             var cardId=db.Id(e.card);
-            Para(R(768,304,464,176),e.pitch,24,Ivory,Face.Bold,18);
+            Para(R(768,304,464,120),e.pitch,24,Ivory,Face.Bold,18);
             Text(R(768,504,464,40),"Gặp  •  "+db.decks[db.Preset(e.away)].name,19,Rose,Face.Bold);
             Picture(R(768,560,48,48),Award(chaptersPick));
             Text(R(832,564,400,40),(Won(chaptersPick)?"Đã có":"Thắng nhận")+"  •  "+e.prize,
                 17,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);
             if(Hit(R(768,560,464,48),"Xem kỷ vật")){OpenSouvenirs(chaptersPick);return;}
             bool currentSave=storyPending&&chaptersPick==SavedChapter&&menuStory!=null;
+            Text(R(768,428,464,26),BotLabel(currentSave?menuStory.level:StoryLevel(chaptersPick)),17,Sun,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
+            if(!profile.untimed)Text(R(768,454,464,26),ClockNotice,16,Pale,Face.Plain,TextAnchor.MiddleLeft,false,12);
             string deckCaption=DuelLanguage.Exact(currentSave?"Bộ trong ván đã lưu":"Bộ của bạn");
             SummaryText(R(768,617,464,56),deckCaption+"  •  "+ChapterDeck(chaptersPick),16,currentSave?Sun:Mint,Face.Bold,14,TextAnchor.MiddleLeft,true);
             var art=R(1284,304,208,335);
@@ -165,6 +172,9 @@ namespace MemeDuel
             Mid(R(384,28,832,56),Current.title,41,Ivory,Face.Smash,23);
             float percent=deciding?1:Mathf.Min(1,(lineNumber+1f)/dialogue.Length);
             Box(R(480,96,640,3),Thin);Box(R(480,96,640*percent,3),Mint);
+            // A new player comes here straight from the lobby, without the list of episodes.
+            if(part==0)Text(R(384,106,832,32),BotLabel(StoryLevel(episode))+(profile.untimed?"":"     /     "+DuelLanguage.Exact(ClockNotice)),
+                17,Ivory,Face.Bold,TextAnchor.MiddleCenter,false,13,true);
             if(speaker>=0){
                 var at=stage.StudioPos(speaker);
                 Diamond(at.x,196+(profile.reduced?0:Mathf.Sin(uiTime*5)*5),17,Pet(speaker));

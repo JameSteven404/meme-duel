@@ -434,7 +434,7 @@ namespace MemeDuel
         {
             if(!RematchAllowed())return;
             prints.PrepareFaces(match.tape.decks[0],match.tape.decks[1]);
-            if(Enter(()=>RestartMatch(shuffle)))return;
+            if(Enter(()=>RestartMatch(shuffle),match.mine,match.rival))return;
             // Respect the saved lists even if the player has since changed a preset
             // or deleted a local deck from the collection. A rematch gets a fresh draw.
             var last=match.tape;

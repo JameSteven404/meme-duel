@@ -152,6 +152,9 @@ fn shape(r: &Row, say: &mut impl FnMut(String)) {
     if r.ty == Type::Xyz && r.needs.iter().any(|p| p.of.level != Some([r.level; 2])) {
         say("nguyên liệu Xyz phải ghi `level` đúng bằng Rank".into())
     }
+    if r.ty == Type::Xyz && r.needs.iter().map(|p| u32::from(p.n[0])).sum::<u32>() < 2 {
+        say("quái Xyz cần từ hai nguyên liệu".into())
+    }
     if r.arrows.len()
         != if r.ty == Type::Link {
             r.level as usize
@@ -285,6 +288,12 @@ fn steps(r: &Row, e: &Effect, say: &mut impl FnMut(&str)) {
     if all.iter().any(|o| matches!(o, Op::Negate(w) if !meets(w))) {
         say("không có gì để vô hiệu, `on` phải là việc bị vô hiệu")
     }
+    // Cửa sổ của lượt gọi còn treo chỉ dành cho việc vô hiệu nó (FET-21).
+    if matches!(e.on, Some(On::Summoning(_)))
+        && !all.iter().any(|o| matches!(o, Op::Negate(What::Summon)))
+    {
+        say("đáp `summoning` thì phải vô hiệu lượt gọi")
+    }
     if uses(Sel::Answered) && !pending {
         say("không có gì để đáp, `answered` cần `on` là việc còn treo")
     }
@@ -306,17 +315,23 @@ fn hidden(e: &Effect, all: &[&Op], say: &mut impl FnMut(&str)) {
     if e.target.iter().any(blind) {
         say("không được chọn lá kín của đối thủ")
     }
-    let mut shown = false;
+    // Lật tay cho xem thì mới biết tay, chưa biết bộ bài.
+    let mut shown: Vec<Zone> = vec![];
+    let known = |p: &Pick, shown: &[Zone]| p.of.at.iter().all(|z| shown.contains(z));
     for op in e.cost.iter().chain(all.iter().copied()) {
-        if !shown
-            && op
-                .sels()
-                .iter()
-                .any(|s| matches!(s, Sel::Pick(p) if blind(p)))
+        if op
+            .sels()
+            .iter()
+            .any(|s| matches!(s, Sel::Pick(p) if blind(p) && !known(p, &shown)))
         {
             say("không được chọn lá kín của đối thủ")
         }
-        shown |= matches!(op, Op::Reveal(Sel::All(f)) if kept(f));
+        // Lật tay mình thì không biết gì thêm về tay đối thủ.
+        if let Op::Reveal(Sel::All(f)) = op {
+            if kept(f) {
+                shown.extend(&f.at);
+            }
+        }
     }
 }
 
@@ -364,6 +379,47 @@ fn own_way(r: &Row, say: &mut impl FnMut(String)) {
     {
         say("chưa xây: trả phí `own_way` bằng quái trên sân".into())
     }
+    // Lá đang được gọi không tự trả phí cho mình được.
+    let own = |f: &Filter| f.side != Side::Theirs && f.at.contains(&Zone::Hand) && !f.other;
+    if w.cost
+        .iter()
+        .flat_map(Op::sels)
+        .any(|s| matches!(s, Sel::Pick(Pick { of, .. }) | Sel::All(of) if own(of)))
+    {
+        say("phí `own_way` lấy từ tay phải ghi `other`".into())
+    }
+    price(&w.cost, false, &mut |t| say(t.into()));
+    let json = serde_json::to_value(&w.cost).expect("dữ liệu thuần");
+    each(&json, &mut |key, v| {
+        if matches!(key, "pay" | "n") && v.as_i64().is_some_and(|n| n < 1) {
+            say(format!("`{key}` quá nhỏ: {v}"))
+        }
+    });
+}
+/// COST-2: lõi xét từng khoản phí riêng, nên những dạng phí tranh nhau cùng một lá hay một dấu thì chưa nhận.
+fn price(cost: &[Op], aimed: bool, say: &mut impl FnMut(&str)) {
+    let picks: Vec<&Pick> = cost
+        .iter()
+        .flat_map(Op::sels)
+        .filter_map(|s| match s {
+            Sel::Pick(p) => Some(p),
+            _ => None,
+        })
+        .collect();
+    if picks.len() > 1 {
+        say("chưa xây: hai khoản phí cùng phải chọn lá")
+    }
+    if aimed && picks.iter().any(|p| p.n > 1) {
+        say("chưa xây: phí chọn từ hai lá trở lên đi cùng mục tiêu")
+    }
+    if cost
+        .iter()
+        .filter(|o| matches!(o, Op::Counter { .. }))
+        .count()
+        > 1
+    {
+        say("hai lần gỡ dấu trong một phí: gộp thành một")
+    }
 }
 
 /// Những dòng đọc được mà lõi chưa chơi đúng, hoặc lời in chưa nói đúng. Cần tới thì xây luật rồi bỏ dòng chặn ở đây.
@@ -376,6 +432,8 @@ fn unbuilt(r: &Row, e: &Effect, say: &mut impl FnMut(&str)) {
     if e.cost.iter().filter(|o| matches!(o, Op::Pay(_))).count() > 1 {
         say("hai lần trả LP trong một phí: gộp thành một")
     }
+
+    price(&e.cost, !e.target.is_empty(), say);
 
     // Con số
     let picks = |n: &&Num| matches!(n, Num::Among { among: s, .. } | Num::Atk { atk_of: s, .. } | Num::Def { def_of: s } if matches!(**s, Sel::Pick(_)));
@@ -471,10 +529,17 @@ fn unbuilt(r: &Row, e: &Effect, say: &mut impl FnMut(&str)) {
             Op::Fuse { with, .. } | Op::RiteSummon { with, .. } if with.side != Side::Mine => {
                 say("nguyên liệu phải ghi `side` là `mine`")
             }
+            Op::RiteSummon { of, .. } if of.side != Side::Mine => {
+                say("quái Nghi lễ phải ghi `side` là `mine`")
+            }
             Op::Lock {
                 no: No::Activate(f),
                 ..
             } if f.at.is_empty() => say("cấm kích hoạt phải ghi `at`"),
+            Op::Lock {
+                no: No::SpecialSummon(f),
+                ..
+            } if f.pose.is_some() || f.face.is_some() => say("chưa xây: cấm gọi đặc biệt theo thế"),
             Op::Give { to, .. } if still && !matches!(to, Sel::This | Sel::Host | Sel::All(_)) => {
                 say("hiệu ứng duy trì chỉ ban cho `this`, `host` hoặc `all`")
             }
@@ -485,13 +550,33 @@ fn unbuilt(r: &Row, e: &Effect, say: &mut impl FnMut(&str)) {
     let at_once = |w: &[Item]| match w {
         [Item::Op(a), Item::Join(j), Item::Op(b)] => {
             let both = |f: fn(&Op) -> bool| f(a) && f(b);
-            matches!(j, Join::And | Join::Also) && both(|o| matches!(o, Op::Damage(_)))
+            *j != Join::Then && both(|o| matches!(o, Op::Damage(_)))
                 || *j == Join::And && (matches!(a, Op::Draw(_)) || matches!(b, Op::Draw(_)))
         }
         _ => false,
     };
-    if e.run.windows(3).any(at_once) {
+    let inner = run.iter().flat_map(|o| o.inner());
+    let runs: Vec<&[Item]> = std::iter::once(e.run.as_slice()).chain(inner).collect();
+    if runs.iter().any(|r| r.windows(3).any(at_once)) {
         say("chưa xây: hai lần gây sát thương cùng lúc, hoặc rút bài nối bằng `and`")
+    }
+    // TRG-22: lá chắn có thể giữ quái lại lúc phá, khi vế kia đã làm rồi.
+    let half = |w: &[Item]| match w {
+        [Item::Op(a), Item::Join(Join::And), Item::Op(b)] => {
+            matches!(a, Op::Destroy(_)) || matches!(b, Op::Destroy(_))
+        }
+        _ => false,
+    };
+    if runs.iter().any(|r| r.windows(3).any(half)) {
+        say("chưa xây: phá nối với việc khác bằng `and`")
+    }
+    // Hiệu ứng duy trì đọc số in trên lá để không quay vòng, nên lọc theo số sẽ sai khi số đã đổi.
+    let mut sized = false;
+    each(&json, &mut |k, v| {
+        sized |= matches!(k, "atk" | "level") && v.is_array()
+    });
+    if still && sized {
+        say("chưa xây: hiệu ứng duy trì lọc theo công hay cấp")
     }
     if run.iter().filter(|o| matches!(o, Op::Choose(_))).count() > 1 {
         say("chưa xây: hai lần chọn một trong một hiệu ứng")

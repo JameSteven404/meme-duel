@@ -144,7 +144,9 @@ namespace MemeDuel
         {
             var pet=pets[seat];
             if(!pet||!pet.isActiveAndEnabled)return;
-            MakeBadge(seat,petKinds[seat],pet);
+            // At rest with open eyes: the badge would keep a blink for the whole session.
+            pet.SetReducedMotion(true);
+            try{MakeBadge(seat,petKinds[seat],pet);}finally{pet.SetReducedMotion(reduced);}
         }
         public void SetCatOption(int option)
         {

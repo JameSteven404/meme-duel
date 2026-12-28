@@ -184,12 +184,16 @@ namespace MemeDuel
 
         // Idempotent receipts belong to completed games or earned deck grants,
         // never to menus, playback frames or a button that creates currency.
-        internal bool Win(string receipt,IEnumerable<string> bound=null)
+        internal bool Win(string receipt,IEnumerable<string> bound=null)=>Win(receipt,bound,out _);
+        // The result shows the sum added here. A receipt that is already in the book adds 0.
+        internal bool Win(string receipt,IEnumerable<string> bound,out int paid)
         {
             AlbumRules.Require(AlbumRules.Key(receipt),"Thiếu mã ván đấu.");
-            return Change(null,book=>{
+            int sum=0;
+            bool added=Change(null,book=>{
                 if(book.rewards.Contains(receipt))return false;
-                book.balance=checked(book.balance+Rules.Policy.win);
+                sum=Rules.Policy.win;
+                book.balance=checked(book.balance+sum);
                 if(bound!=null){
                     int n=0;
                     foreach(var id in bound){
@@ -203,6 +207,8 @@ namespace MemeDuel
                 book.rewards.Add(receipt);
                 return true;
             });
+            paid=added?sum:0;
+            return added;
         }
 
         public AlbumOpening Open(string key,int quantity,(int revision,string stamp) expected)

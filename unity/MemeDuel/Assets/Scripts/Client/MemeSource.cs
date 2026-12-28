@@ -56,20 +56,20 @@ namespace MemeDuel
             Text(R(x,y,w,38),personal?"Đang xem bản đi kèm  /  Trong trận dùng ảnh riêng":state,17,tint,Face.Bold,TextAnchor.MiddleLeft,false,13);
             bool renamed=!string.IsNullOrEmpty(alias);
             // These lines are about the real meme, so "vũ công" or "xếp hạng" keep their ordinary words.
-            bool plain=DuelLanguage.Native;
-            Text(R(x,y+42,w,renamed?41:79),string.IsNullOrWhiteSpace(meme)?code:meme,29,Ivory,Face.Smash,TextAnchor.MiddleLeft,true,16,plain);
-            if(renamed)Text(R(x,y+85,w,35),"Tên cũ · "+alias,17,Pale,Face.Bold,TextAnchor.MiddleLeft,false,12,plain);
+            // They exist in Vietnamese only and stay whole in the other languages.
+            Text(R(x,y+42,w,renamed?41:79),string.IsNullOrWhiteSpace(meme)?code:meme,29,Ivory,Face.Smash,TextAnchor.MiddleLeft,true,16,true);
+            if(renamed)Text(R(x,y+85,w,35),"Tên cũ · "+alias,17,Pale,Face.Bold,TextAnchor.MiddleLeft,false,12,DuelLanguage.Native);
             bool task=!string.IsNullOrEmpty(need);
             float edge=y+h-98;
             float area=edge-(y+132);
             bool combined=SealPiece;
             float split=task||combined?area*.50f:area;
             // Two notes do name a card type of the game.
-            Text(R(x,y+131,w,split-3),note,20,Ivory,Face.Plain,TextAnchor.UpperLeft,true,14,plain&&!GameWords);
+            Text(R(x,y+131,w,split-3),note,20,Ivory,Face.Plain,TextAnchor.UpperLeft,true,14,!DuelLanguage.Native||!GameWords);
             if(task){
                 float top=y+131+split;
                 Border(R(x,top,w,area-split),Night,Thin,10);
-                Text(R(x+13,top+9,w-26,area-split-18),need,17,Pale,Face.Plain,TextAnchor.UpperLeft,true,13,plain);
+                Text(R(x+13,top+9,w-26,area-split-18),need,17,Pale,Face.Plain,TextAnchor.UpperLeft,true,13,true);
             }
             else if(combined){
                 float top=edge-185;

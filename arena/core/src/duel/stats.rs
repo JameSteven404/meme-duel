@@ -117,6 +117,21 @@ impl State {
             level,
         }
     }
+    /// Con số và tình trạng vô hiệu mà bàn đang ghi trên từng quái ngửa.
+    pub(super) fn shown(&self) -> Vec<(Obj, i32, i32, bool)> {
+        if self.dream {
+            return vec![];
+        }
+        let _cold = self.freeze();
+        let up = |u: &Uid| self.c(*u).zone == Zone::Monster && self.c(*u).up;
+        self.everyone()
+            .filter(up)
+            .map(|u| {
+                let v = self.look(u, true);
+                (v.obj, v.atk, v.def, self.negated(u))
+            })
+            .collect()
+    }
     /// `anywhere`: mô tả không ghi vùng thì vùng nào cũng được, thay vì chỉ vùng quái.
     pub(super) fn matches(
         &self,
@@ -159,6 +174,10 @@ impl State {
         // Phần lớn lá nằm sai vùng, loại trước cho nhanh. `matches` vẫn xét lại đủ.
         let zone = self.c(u).zone;
         if zone != Zone::Monster && f.at.is_empty() || !f.at.is_empty() && !f.at.contains(&zone) {
+            return false;
+        }
+        // Lá bị vô hiệu kích hoạt còn nằm chờ dọn nhưng không được đếm là lá trên sân (NEG-2, DB 24148).
+        if on_field(zone) && self.voided(self.obj(u)) {
             return false;
         }
         self.matches(
@@ -413,10 +432,12 @@ impl State {
         let o = self.obj(u);
         let found = self.lasting();
         let (live, out) = &*found;
+        // Quái Link không có thủ để tăng, giảm hay hoán đổi (POS-7).
+        let link = self.row(u).ty == Type::Link;
         for m in self
             .mods
             .iter()
-            .filter(|m| m.to == o && !(m.own && out.contains(&u)))
+            .filter(|m| m.to == o && !(m.own && out.contains(&u)) && !(link && m.give.guards()))
         {
             let hit = f(
                 self,
@@ -436,7 +457,7 @@ impl State {
                 if let Op::Give { to, give, .. } = op {
                     if self.hits(to, src, u) {
                         let stamp = self.since(src, k);
-                        for give in give {
+                        for give in give.iter().filter(|g| !(link && g.guards())) {
                             let hit = f(
                                 self,
                                 Gift {
@@ -471,6 +492,9 @@ impl State {
         n
     }
     pub fn level(&self, u: Uid) -> i32 {
+        if let Some(s) = &self.c(u).marked {
+            return s.level;
+        }
         let mut n = self.row(u).level;
         self.gifts(u, |_, g| {
             if let Give::Level(k) = g.give {
@@ -524,6 +548,13 @@ impl State {
         }
     }
     pub fn stats(&self, u: Uid) -> Stats {
+        // Quái đã thua trận giữ chỉ số lúc tính sát thương tới khi rời sân (DMG-17).
+        if let Some(s) = &self.c(u).marked {
+            return Stats {
+                atk: s.atk,
+                def: s.def,
+            };
+        }
         let s = self.hidden_stats(u);
         Stats {
             atk: s.atk.max(0),
@@ -589,6 +620,12 @@ impl State {
             }
         }
         let live = self.lasting();
+        // Chỉ số quái tự đổi cho mình mất hẳn khi nó bị vô hiệu, hết vô hiệu cũng không trở lại (ATK-14, DB 18191).
+        let lost = |m: &Mod| m.own && m.give.stat() && live.1.contains(&m.to.uid);
+        let kept: Vec<Mod> = self.mods.iter().filter(|m| !lost(m)).cloned().collect();
+        if kept.len() < self.mods.len() {
+            self.mods = kept;
+        }
         let mut on: Vec<(Obj, u8)> = live.0.iter().map(|l| (self.obj(l.0), l.1)).collect();
         on.sort_by_key(|(o, k)| (o.uid.0, *k));
         self.began.retain(|b| on.contains(&(b.0, b.1)));
@@ -665,6 +702,8 @@ impl State {
             let kills: fn(&Give) -> bool = match give {
                 Give::AtkIs(_) => |g| matches!(g, Give::Atk(_) | Give::AtkIs(_)),
                 Give::DefIs(_) => |g| matches!(g, Give::Def(_) | Give::DefIs(_)),
+                // Công gốc mới xoá hẳn "công trở thành" cũ, hết hạn cũng không sống lại (ATK-6).
+                Give::OriginalAtk(_) => |g| matches!(g, Give::AtkIs(_)),
                 _ => |_| false,
             };
             self.mods.retain(|m| m.to != to || !kills(&m.give));

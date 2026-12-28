@@ -18,11 +18,11 @@ namespace MemeDuel
         readonly List<Spot> aimed=new List<Spot>();
         // Every link of the match has its own number, so a cue can name the one that did it.
         int linkCount;
-        // The attacker whose attack has not come to a blow yet, and the monster whose summon can still be stopped.
-        Spot charging,called;
+        // The monster whose summon can still be stopped.
+        Spot called;
         void ForgetScenes()
         {
-            openChain.Clear();openCost.Clear();openBlow=null;revealed.Clear();aimed.Clear();charging=called=null;
+            openChain.Clear();openCost.Clear();openBlow=null;revealed.Clear();aimed.Clear();called=null;
             var all=packet.view?.events??Array.Empty<Happening>();
             eventsSeen=all.Length;
             if(packet.view==null)return;
@@ -44,17 +44,15 @@ namespace MemeDuel
             // The list only goes back to this player's last answer. The blow may be older than that.
             var fight=packet.view.fight;
             if(openBlow==null&&!struck&&packet.view.stage=="dmg_calc"&&fight.from.Where==Zone.Unit)openBlow=Blown(fight.from,fight.to);
-            if(packet.view.stage=="battle_step"&&fight.from.Where==Zone.Unit)charging=fight.from;
             if(Standing())called=packet.view.summon;
         }
         // While a summon can still be stopped, its monster is in no zone of the rules. The table shows it where it is going.
-        // shortcut: the packet does not say its stance, so it stands in attack. Send the stance once cards are called in defence.
         bool Standing()
         {
             var s=packet.view.summon;
             if(s.id<0||s.how=="flip"||(uint)s.side>1||(uint)s.slot>6)return false;
             ref var place=ref Board.sides[s.side].units[s.slot];
-            if(place.id==-2)place=new Fighter{id=s.id,atk=db.cards[s.id].atk,def=db.cards[s.id].def,
+            if(place.id==-2)place=new Fighter{id=s.id,atk=db.cards[s.id].atk,def=db.cards[s.id].def,guard=s.guard,
                 marks=Array.Empty<Mark>(),overlay=Array.Empty<int>()};
             return place.id==s.id;
         }
@@ -109,8 +107,8 @@ namespace MemeDuel
         {
             var all=packet.view.events;
             var cues=new List<Cue>();
-            // Mark: the first cue that no link has claimed. Worked: the last link that did something.
-            int payment=-1,mark=0,worked=0;
+            // Mark: the first cue that no link has claimed.
+            int payment=-1,mark=0;
             bool shown=false,standing=Standing();
             ResolvedLink[] film=null;
             // What happened since the last word about the chain is the work of this link.
@@ -219,9 +217,14 @@ namespace MemeDuel
                         break;
                     case "flipped":if(e.Where==Zone.Unit)Add("flip","Lật lên • "+name,e.side,e.slot);break;
                     case "turned":Add("turncard","Đổi thế • "+name,e.side,e.slot);break;
-                    case "attack":charging=e;break;
+                    // An attack that a link stopped, a card that something kept on the table, and a monster that
+                    // a link gave other numbers. They have no words: the scene draws them.
+                    case "stopped":case "spared":case "changed":
+                        if(e.kind=="stopped")openBlow=null;
+                        var told=Made(e.kind,"",e.side,Math.Max(0,e.slot),e.n);
+                        told.zone=e.Where;cues.Add(told);
+                        break;
                     case "fight":
-                        charging=null;
                         // Both fighters are named, the attacker first. The blow lands with the damage, and
                         // the last blow of a match has nothing after its damage.
                         if(e.why=="calc"&&openBlow==null)openBlow=Blown(e,e.to);
@@ -258,20 +261,11 @@ namespace MemeDuel
                         Resolved(e);
                         if(e.n<1||e.n>openChain.Count)break;
                         Claim(e.n);
-                        if(openChain[e.n-1].outcome=="applied")worked=openChain[e.n-1].link.n;
                         break;
                 }
             }
             if(standing&&called==null){called=packet.view.summon;Arrive(called,packet.view.summon.how);openCost.Clear();}
             if(!standing)called=null;
-            if(charging!=null&&packet.view.fight.from.Where!=Zone.Unit){
-                // The attack is gone without a blow, and the attacker still stands there: a link stopped it.
-                // shortcut: the core does not say which one. The last that worked is right unless a later link did something else as well.
-                int id=Board.sides[charging.side].units[charging.slot].id;
-                if(worked>0&&id>=0&&!Board.Over)cues.Add(new Cue{kind="stopped",text="",entry="",side=charging.side,slot=charging.slot,id=id,
-                    dest=1-charging.side,target=-1,by=worked,paid=Array.Empty<Offering>()});
-                charging=null;
-            }
             if(Board.chain.Length==0||Board.Over)EndChain();
             else{
                 // The links on screen and the ones kept here must stay the same objects, or the stage

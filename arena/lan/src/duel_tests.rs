@@ -398,14 +398,26 @@ fn voluntary_end_never_appends_to_tape_or_reuses_last_round_clicks() {
 #[test]
 fn a_match_that_ends_inside_a_chain_still_reaches_the_guest() {
     let decks = &pool().decks;
-    let mut table = seeded(&decks[31].id, &decks[31 * 7 % decks.len()].id, 31);
+    let start = |seed: usize| {
+        let away = &decks[seed * 7 % decks.len()].id;
+        seeded(&decks[seed % decks.len()].id, away, seed as u64)
+    };
+    // Máy đấu đổi thì ván kết thúc giữa chuỗi cũng đổi, nên tìm lấy một ván thay vì ghim hạt giống.
+    let seed = (0..400)
+        .find(|&seed| {
+            let mut table = start(seed);
+            while let Some(seat) = due(&table) {
+                answer(&mut table, seat);
+            }
+            seen(&table, 1)["packet"]["state"]["chain"] != json!([])
+        })
+        .expect("một ván kết thúc giữa chuỗi");
+    let mut table = start(seed);
     while let Some(seat) = due(&table) {
         assert_eq!(verify(&seen(&table, 1)), Ok(None));
         answer(&mut table, seat);
     }
-    let end = seen(&table, 1);
-    assert_ne!(end["packet"]["state"]["chain"], json!([]));
-    assert!(verify(&end).unwrap().is_some());
+    assert!(verify(&seen(&table, 1)).unwrap().is_some());
 }
 
 #[test]

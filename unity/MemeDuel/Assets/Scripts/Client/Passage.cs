@@ -22,6 +22,8 @@ namespace MemeDuel
             public int[] faces;
             // The match that is ready but not on the table yet.
             public Packet dealt;
+            // The companions of that match, made behind the cover.
+            public int mine,rival;
             public readonly Dictionary<int,int> shown=new Dictionary<int,int>();
             float Rush=>Flies?1:.5f;
             public float CoverTime=>PassageCover*Rush;
@@ -36,11 +38,11 @@ namespace MemeDuel
         bool Passes=>!isAudit||scenario is "toss" or "entry"||filmingMatch||scenario=="lan"&&toss?.Online==true;
 
         // True when the page now has to be covered first. The same call comes again behind the cover.
-        bool Enter(Action go)
+        bool Enter(Action go,int mine=0,int rival=1)
         {
             if(ViewingOnly())return true;
             if(!Passes||passage!=null)return false;
-            passage=new Passage{enter=go,Flies=!profile.reduced};
+            passage=new Passage{enter=go,mine=mine,rival=rival,Flies=!profile.reduced};
             audioBus.Cue("passage");
             return true;
         }
@@ -70,7 +72,7 @@ namespace MemeDuel
             if(p==null)return;
             p.age+=dt;
             if(!p.Landed){
-                if(p.enter!=null&&p.Cover>=1&&stage.SetOut(profile.skin,profile.familiar,RivalPet(profile.familiar,episode<0?profile.away:episode))){var go=p.enter;p.enter=null;go();}
+                if(p.enter!=null&&p.Cover>=1&&stage.SetOut(profile.skin,p.mine,p.rival)){var go=p.enter;p.enter=null;go();}
                 // The match did not open: a question or an error waits on the page.
                 if(passage==p&&!p.Landed&&p.enter==null&&page!=Place.Toss)ClosePassage();
                 return;

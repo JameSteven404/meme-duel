@@ -20,8 +20,8 @@ Trong một ván tự do, bạn có thể đổi cách ra bài ngay trong cùng 
 
 | Bạn muốn làm gì? | Cách thực hiện |
 |---|---|
-| Tự chọn ô | Giữ chuột trái trên lá, kéo vào ô sáng rồi **thả trước, chọn lệnh sau**. Trong bảng **Chọn cách ra bài**, bấm **Đăng meme** để đăng ngửa ở thế gắt hoặc **Đăng úp ở thế lì** để úp ngang nếu lá cho phép. |
-| Để game xếp ô | Bấm lá rồi chọn lệnh hiện cạnh lá. Game tự chọn ô thông thường. Bạn vẫn có thể cần chọn vị trí cho Group, biên Spam hoặc một ô chung. |
+| Tự chọn ô | Giữ chuột trái trên lá, kéo vào ô sáng rồi **thả trước, chọn lệnh sau**. Trong các lệnh vừa hiện ra, bấm **Đăng meme** để đăng ngửa ở thế gắt hoặc **Đăng úp ở thế lì** để úp ngang nếu lá cho phép. |
+| Để game xếp ô | Bấm lá rồi chọn lệnh hiện cạnh lá. Game tự chọn ô thông thường. Bạn vẫn có thể cần chọn vị trí cho Group hoặc một ô chung. |
 | Chọn lệnh trước và tự đặt | Bấm lá rồi kéo thẳng **nút lệnh** tới ô sáng. Vì bạn đã chọn cách ra bài, game giữ lệnh đó khi thả. |
 | Hủy | Khi đang kéo, thả ngoài vùng sáng. Khi đang chọn cách đặt, nhấn **Esc** hoặc bấm chuột phải. Trước khi xác nhận, bạn vẫn giữ lá, nguyên liệu và lượt gọi. |
 
@@ -30,7 +30,7 @@ Các lệnh tùy thuộc vào lá và tình huống. Dùng phím mũi tên để
 ## Đọc bàn và đi hết một lượt
 
 1. **Xem ai đang đi.** Nhìn nút tròn bên phải bàn. Nút xanh dương có mũi tên hướng xuống là lượt của bạn. Nút đỏ có mũi tên hướng lên là lượt đối thủ. Nếu bảng hỏi đáp trả hiện ra ở giữa mép dưới trong lượt của đối thủ, game đang chờ bạn quyết định. Chủ lượt vẫn là đối thủ.
-2. **Đọc lá.** Trỏ vào một lá để xem hiệu ứng ở bảng trái. Cuộn trong bảng hoặc bấm số trang nếu có nhiều trang. Bấm vào phần chữ để mở chữ lớn. Lá có viền vàng có hiệu ứng dùng được ngay. Viền xanh là lá gọi, úp hoặc đánh được. Hiệu ứng ghi **Tự áp dụng** sẽ tự chạy khi đủ điều kiện.
+2. **Đọc lá.** Trỏ vào một lá để xem hiệu ứng ở bảng trái. Cuộn trong bảng hoặc bấm số trang nếu có nhiều trang. Bấm vào phần chữ để mở chữ lớn. Lá có viền vàng có hiệu ứng dùng được ngay. Viền xanh là lá gọi, úp hoặc đánh được.
 3. **Khi được đáp trả**, chọn lá trong khay ở mép dưới để đọc lệnh và phí. Khi bảng **Xem luồng rep** hiện bên phải, bấm vào đó để đọc từng lá. Bấm **Về bàn đấu** để trở lại đúng nước đang chờ. Chọn **Không đáp trả** để bỏ qua cơ hội này. Luồng bắt đầu giải quyết khi **hai bên liên tiếp bỏ qua**. Nếu có thêm lá kích hoạt, hai bên lại có cơ hội đáp trả. Luồng xử lý từ rep cuối về đầu. Phí đã trả vẫn mất nếu hiệu ứng bị chặn.
 4. **Khẩu chiến.** Lượt đầu tiên của ván chưa được đánh. Từ lượt 2, bấm nút tròn bên phải bàn, chọn **Vào khẩu chiến**, rồi chọn meme thế gắt, bấm **Tấn công** rồi chọn meme địch. Bạn cũng có thể kéo meme của mình thẳng tới mục tiêu. Khi đối thủ trống meme, chọn **Đánh trực tiếp** hoặc kéo đến linh thú bên dưới thanh Fan của họ.
 5. **Kết thúc lượt.** Sau khẩu chiến có thể **Sang Hậu chiến** để ra bài tiếp. Khi đã xong, bấm nút tròn rồi chọn **Kết thúc lượt**. Nếu còn quá sáu lá trên tay, chọn lá bỏ xuống mộ cho tới khi còn sáu.
@@ -47,7 +47,7 @@ Trong một bài học, mở **Tạm dừng → Danh sách bài → Nâng cao �
 
 Bấm một lá lúc đang lập hoặc giải luồng rep để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng rep đó. Sau khi giải xong, bấm **Đã giải luồng rep** ở bên phải bàn để xem nguyên nhân.
 
-Vào **Nhật ký → Đã giải luồng rep → Xem luồng rep**. Đọc cột **Kết quả** và bấm lá trong cột **Nguyên nhân** nếu có.
+Mở **Nhật ký** rồi bấm dòng ghi **Luồng rep**. Đọc cột **Kết quả** và bấm lá trong cột **Nguyên nhân** nếu có.
 
 - **Bị chặn** nghĩa là một lá khác đã vô hiệu rep này.
 - **Không xử lý được** xuất hiện khi hiệu ứng không làm được gì, thường vì đích đã chọn không còn hợp lệ. Nếu lá cần hồi sinh đã rời mộ, game không chọn lá khác thay thế.
@@ -62,17 +62,17 @@ Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả → T�
 | Thao tác | Tác dụng |
 |---|---|
 | **Trạng thái sân → Bạn** hoặc **Đối thủ** | Chọn meme ngửa để so chỉ số **Gốc** và **Hiện tại**. Mục **Giới hạn và hiệu ứng** cho biết meme có khiên, bị khóa hay đã hết lần tấn công. Bấm tên lá làm thay đổi chỉ số để đọc hiệu ứng của lá đó. |
-| **Nhật ký → Xem nguyên liệu** | Xem từng lá đã dùng đến từ tay hay từ ô nào trên sân. Bấm vào lá để đọc chi tiết. |
+| **Nhật ký** → mũi tên ở cuối dòng | Mở **Nguyên liệu đã dùng**, xem từng lá đến từ tay hay từ ô nào trên sân. Bấm vào lá để đọc chi tiết. |
 | **Tạm dừng → Xem bộ của bạn** khi đấu với máy | Xem **Bộ chính** và **Xưởng chế** lúc vào trận. Danh sách này không cho biết thứ tự rút. |
 | **F1** trong trận | Xem luật và cách chơi. |
 | Chuột phải vào lá đang nhìn thấy | Đọc chi tiết lá của mình hoặc lá ngửa của đối thủ. |
-| **H** trong ván với máy | Xem nước gợi ý. Đọc lý do rồi nhấn **Enter** nếu muốn làm theo. |
+| **H** trong ván với máy | Game mở sẵn lệnh nên dùng. Nhấn **Enter** nếu muốn làm theo. |
 | **Tập lại bước** và **Bước trước** trong bài học | Làm lại bước hiện tại hoặc bước vừa qua. |
 | Phím cách trong hiệu ứng | Bỏ qua hoạt ảnh. Khi đã hiện kết quả, nhấn **Enter** để bấm nút vàng hoặc nút **TÁI ĐẤU**. |
 | **Page Up** và **Page Down** trong trận | Lật trang khi hiệu ứng của lá dài hơn một trang. |
 | Esc | Đóng bảng đang mở hoặc mở **Tạm dừng**. |
 
-Ví dụ, nếu một meme khác của bạn được cộng 300 Gắt khi **Hoàng Thượng** đang ngửa trên sân, hãy tìm dòng ghi tên **Hoàng Thượng** trong **Trạng thái sân**. Dòng **Thay đổi tích lũy** gộp phần tăng giảm không ghi riêng theo từng lá.
+Ví dụ, nếu một meme khác của bạn được cộng 300 Gắt khi **Hoàng Thượng** đang ngửa trên sân, hãy tìm dòng ghi tên **Hoàng Thượng** trong **Trạng thái sân**. Phần tăng giảm không còn gắn với lá nào có dòng riêng, ghi **Đã giải xong**.
 
 Trong **Cài đặt → Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Bạn cũng có thể giảm chuyển động hoặc tắt riêng rung bàn. Mục **Âm thanh** chỉnh âm lượng tổng, nhạc và hiệu ứng. Mục **Hiển thị** chỉnh độ phân giải cửa sổ, chất lượng đồ họa và giới hạn FPS. Trong Cài đặt, nhấn **Tab** để đổi mục, mũi tên lên xuống để đổi dòng, trái phải để đổi lựa chọn.
 

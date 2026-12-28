@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { deliver, notification } from '../github.mjs';
 
 const repo = { full_name: 'JameSteven404/meme-duel', private: false, default_branch: 'main' };
@@ -38,6 +39,11 @@ test('opens and reopens issues without forwarding user bodies or URLs', async ()
     assert.deepEqual(payload.allowed_mentions, { parse: [] });
     assert.doesNotMatch(JSON.stringify(payload), /private text/);
   }
+});
+
+test('an issue is announced once, so closing and reopening it cannot flood the channel', () => {
+  const workflow = readFileSync(new URL('../../../.github/workflows/community-updates.yml', import.meta.url), 'utf8');
+  assert.equal(/^  issues:\r?\n    types: \[(.*)\]\r?$/m.exec(workflow)?.[1], 'opened');
 });
 
 test('suppresses untrusted formatting, secrets, addresses, user links and mentions', async () => {

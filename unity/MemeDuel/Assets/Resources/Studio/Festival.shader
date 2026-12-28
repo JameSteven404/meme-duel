@@ -80,6 +80,8 @@ Shader "MemeDuel/Festival"
                 float t=_Clock;
                 float2 uv=i.uv,p=(uv-.5)*float2(1.7777778,1.);
                 float b=(t-DROP)/BEAT,on=step(DROP,t)*step(t,HIT),step1=floor(b);
+                // Two beats a second, so what a beat adds to lamps, beams, floor and dancer stays below a flash:
+                // under .10 of relative luminance, or under a quarter of a ten degree view (WCAG 2.3.1).
                 float pulse=exp2(-frac(b)*4.2)*on;
                 float hall=smoothstep(DROP-.02,DROP+.05,t);
                 // The last beat before the turn is dark and silent.
@@ -96,7 +98,7 @@ Shader "MemeDuel/Festival"
                 float lamp=1.-smoothstep(.30,.40,max(in1.x,in1.y));
                 float3 c=lerp(float3(.022,.006,.030),float3(.050,.010,.045),uv.y);
                 float3 tone=neon((step1+floor(length(mid)*3.4))*.25);
-                c+=hall*lamp*tone*(.030+lit*(.10+.24*pulse));
+                c+=hall*lamp*tone*(.030+lit*(.10+.14*pulse));
                 // Specks of the mirror balls drift over everything behind the stage.
                 float2 s=float2(p.x+.10*t,p.y+.045*sin(p.x*3.+t))*8.5;
                 float2 sq=frac(s)-.5;
@@ -104,7 +106,7 @@ Shader "MemeDuel/Festival"
                 // Beams from the ceiling swing over in two beats.
                 for(int k=0;k<6;k++){
                     float x=(k-2.5)*.33,sway=.55*sin(b*TAU*.25+k*1.9);
-                    c+=hall*neon(k*.25+floor(b*.5)*.25)*beam(p,float2(x,.56),sway-.35*x,.085)*(.20+.32*pulse);
+                    c+=hall*neon(k*.25+floor(b*.5)*.25)*beam(p,float2(x,.56),sway-.35*x,.085)*(.20+.18*pulse);
                 }
                 float2 one=ball(p,float2(-.60,.355),.078,t),two=ball(p,float2(.60,.355),.078,t+3.);
                 float rope=step(.355,p.y)*(1.-smoothstep(.0015,.003,abs(abs(p.x)-.60)));
@@ -118,7 +120,7 @@ Shader "MemeDuel/Festival"
                     float2 id=floor(f),e=abs(frac(f)-.5);
                     float edge=1.-smoothstep(.44,.47,max(e.x,e.y*1.02));
                     float roll=rnd2(id+step1*float2(1.7,.9));
-                    float3 tile=neon(roll)*(.05+(.16+.55*pulse)*step(.40,rnd(roll*91.)));
+                    float3 tile=neon(roll)*(.05+(.16+.22*pulse)*step(.40,rnd(roll*91.)));
                     c=lerp(c,float3(.012,.006,.018)+tile*edge*hall,smoothstep(0.,.012,below));
                 }
                 c*=1.-.93*hush;
@@ -152,7 +154,7 @@ Shader "MemeDuel/Festival"
                         float2 r=float2(.017,.012);
                         float left=saturate(hole-body(_Dance.x,q+float2(-r.x,r.y))),right=saturate(hole-body(_Dance.x,q+float2(r.x,r.y)));
                         float face=hall*(1.-hush);
-                        float3 who=skin*lerp(.10,1.16+.22*pulse,max(face,finish));
+                        float3 who=skin*lerp(.10,1.16+.10*pulse,max(face,finish));
                         who+=(left*PINK+right*lerp(BLUE,GOLD,.35))*lerp(1.5,.62+.5*pulse,max(face,finish))*(1.-.55*hush);
                         c=lerp(c,who,hole*_Dance.y);
                     }

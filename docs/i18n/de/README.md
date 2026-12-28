@@ -12,9 +12,9 @@ Beschwöre Mèo “Hả?”, um Mèo Xoay Vòng Vòng aufs Feld zu holen. Nutze 
 
 Entpacke das gesamte ZIP-Archiv für Windows und starte **MemeDuel.exe** im entpackten Ordner. Wähle oben im Hauptmenü **VI · Tiếng Việt** und dann **Deutsch**. Das Spiel speichert deine Auswahl.
 
-**Deine erste Partie?** Öffne unter Windows im Hauptmenü **SPIELANLEITUNG**. Die [15 Lektionen mit 50 Übungsschritten](../../../docs/rust/HUONG-DAN-CHOI.md) führen dich durch die drei Stufen **Grundlagen**, **Kombos** und **Fortgeschritten**. Bei einem Fehler kannst du den Schritt gleich wiederholen. Mit `H` blendest du Tipps ein oder aus, mit `Esc` kehrst du zur Lektionsliste zurück. Das Spiel merkt sich, bei welchem Schritt du aufgehört hast.
+**Deine erste Partie?** Öffne unter Windows im Hauptmenü **SPIELANLEITUNG**. Die [15 Lektionen mit 50 Übungsschritten](../../../docs/rust/HUONG-DAN-CHOI.md) führen dich durch die drei Stufen **Grundlagen**, **Kombos** und **Fortgeschritten**. Bei einem Fehler kannst du den Schritt gleich wiederholen. Jeder Schritt zeigt seinen Tipp von selbst: `Esc` blendet ihn aus, `H` wieder ein. Zur Lektionsliste kommst du über **Pause → Lektionen**. Das Spiel merkt sich, bei welchem Schritt du aufgehört hast.
 
-Im Branch `main` findest du **881 spielbare Karten**, 35 Starterdecks, [vier weitere Decks mit vollständig geprüften, lokal verfügbaren Kartenbildern](../../../docs/rust/BON-BO.md), drei KI-Schwierigkeitsstufen und acht Episoden im Storymodus. In der Sammlung kannst du dir für 841 davon einen regelkonformen Spielzug als Wiederholung ansehen, auch wenn das Bild noch fehlt. Das Verzeichnis bewahrt außerdem Namen und Bilder von 52 Karten auf, die derzeit nicht im Spiel sind, und kommt damit auf insgesamt 933 Einträge.
+Im Branch `main` findest du **881 spielbare Karten**, 35 Starterdecks, [vier weitere Decks mit vollständig geprüften, lokal verfügbaren Kartenbildern](../../../docs/rust/BON-BO.md), drei KI-Schwierigkeitsstufen und acht Episoden im Storymodus. In der Sammlung kannst du dir für 881 davon einen regelkonformen Spielzug als Wiederholung ansehen, auch wenn das Bild noch fehlt. Das Verzeichnis bewahrt außerdem Namen und Bilder von 52 Karten auf, die derzeit nicht im Spiel sind, und kommt damit auf insgesamt 933 Einträge.
 
 So findest du dich in der Windows-Version zurecht.
 

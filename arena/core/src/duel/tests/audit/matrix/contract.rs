@@ -52,6 +52,19 @@ fn publish(s: &mut State, c: Cell, who: Seat, listeners: [Uid; 2]) {
         s.m(u).up = false;
     }
     let source = Some(s.obj(u));
+    // Chỉ dành cho người xem, không trigger nào nghe.
+    let quiet = match c.0 {
+        Spared => Some(Fact::Spared(true)),
+        Stopped => Some(Fact::Stopped),
+        Changed => Some(Fact::Changed),
+        _ => None,
+    };
+    if let Some(fact) = quiet {
+        s.actor = Some(who);
+        s.hint(s.obj(u), fact);
+        assert!(s.raw.is_empty());
+        return;
+    }
     let other = Some(s.obj(listeners[1 - who as usize]));
     let fact = match c.0 {
         Used => Fact::Used(Why::Material),
@@ -77,7 +90,7 @@ fn publish(s: &mut State, c: Cell, who: Seat, listeners: [Uid; 2]) {
         },
         Shown => Fact::Shown,
         Tossed => Fact::Tossed(true),
-        Enter | Moved | Shuffled => unreachable!(),
+        Enter | Moved | Shuffled | Spared | Stopped | Changed => unreachable!(),
     };
     let by = if matches!(c.0, Attack | Aimed) {
         s.active
@@ -316,7 +329,7 @@ fn a_newly_flipped_trap_cannot_reenter_the_same_chain() {
 #[test]
 fn every_cell_filters_events_for_both_seats() {
     let (tested, accepts) = all_cells();
-    assert_eq!((tested, accepts), (2411, 782));
+    assert_eq!((tested, accepts), (2733, 782));
     println!(
         "{tested} ô ở hai lượt đi trước và hai góc nhìn, {accepts} ô nhận ít nhất một điều kiện."
     );

@@ -28,6 +28,9 @@ namespace MemeDuel
         {
             var oldFree=Ongoing("table");var oldStory=Ongoing("chapter");
             Snap("home");
+            var read=new System.Collections.Generic.HashSet<string>();
+            var listener=G.Drawn;
+            G.Drawn=(source,shown,area,style)=>{read.Add(source);listener?.Invoke(source,shown,area,style);};
             yield return Press("HƯỚNG DẪN CHƠI");
             Verify(page==Place.Arena&&studying&&book.lessons.Length==15&&studyPick==0&&studyStep==0,"the first press opens a real table");
             Verify(db.cards[db.Id("AH-02")].kind=="monster","a lesson shows the words of the rules it plays");
@@ -55,6 +58,7 @@ namespace MemeDuel
             for(int i=0;i<book.lessons.Length;i++){
                 var l=book.lessons[i];
                 Verify(CurrentStudy==l&&studying&&studyStep==0,"open "+l.key);
+                Verify(read.Contains(l.intro),"the opening words come before the first move of "+l.key);
                 Verify(Board.sides[1].hand.Length==0||System.Array.TrueForAll(Board.sides[1].hand,x=>x==-1),"the rival's hand stays hidden");
                 int shown=-1,furthest=-1;
                 while(page==Place.Arena){
@@ -136,7 +140,11 @@ namespace MemeDuel
             Home();yield return Drawn;
             yield return Press("HƯỚNG DẪN CHƠI");
             Verify(page==Place.Academy,"a finished course opens the list");
+            G.Drawn=listener;
             yield return Press("Nâng cao");yield return Press("Bài 13");Snap("chain");
+            yield return Press("Tập lại bài này");yield return StudyReady();
+            Verify(studying&&StudyDone(CurrentStudy)&&StepFor(profile,CurrentStudy)==0,"going over a finished lesson leaves it finished");
+            LeaveStudy(false);yield return Drawn;
             Verify(ReadProfile().lessonsDone.Length==15,"all lessons are recorded");
             Verify(Ongoing("table")==oldFree&&Ongoing("chapter")==oldStory,"saved matches stay");
             Verify(left&&revisited>0,"resume and replay are covered separately");

@@ -7,8 +7,8 @@ Từ 25/12/2026 có hai phiên Claude làm song song. Tệp này ghi ai giữ t�
 | | Frontend | Backend |
 | --- | --- | --- |
 | Việc | Mọi thứ người chơi thấy và nghe: Unity, mặt lá in, trang Studio, bản dịch, hình, âm, tài liệu cho người chơi | Luật đấu, bot, dữ liệu lá và bộ, mô phỏng, mạng, thư viện gốc, công cụ dữ liệu, tối ưu và tìm lỗi |
-| Thư mục | `F:/worktrees/meme-duel-rust/meme-duel` | `F:/worktrees/backend/meme-duel` |
-| Nhánh | `codex/duel-readability` (PR #30 mang vào `main`) | `claude/backend` |
+| Thư mục | `E:/MemeDuel/worktrees/gif-r2` | `E:/MemeDuel/worktrees/loi-bot-luat` |
+| Nhánh | `claude/gif-r2` | `claude/loi-bot-luat` |
 | Thư mục dựng cargo | `target/` của thư mục này, `E:/MemeDuel/lab-target` | `E:/MemeDuel/backend-target` |
 | Unity và bản chơi | Có. Chỉ thư mục này dựng và chạy thử trong game | Không |
 
@@ -33,7 +33,7 @@ Một tệp chỉ có một bên ghi. Bên kia cần đổi thì nhắn: tệp, 
 | `arena/print/**`, `arena/assets/**`, `arena/brand/**`, `arena/blender/**` | Frontend |
 | `arena/data/i18n/**`, `art-inbox.json`, `art-pairs.json`, `attribution.json`, `illustrations.json`, `meme-review.json`, `motion.json`, `originals.json`, `portraits.json`, `print-aliases.json`, `studio-art.json`, `search.txt` | Frontend |
 | `studio/ui/**`, `studio/test/**`, `studio/shared/**`, `studio/build.mjs`, `review.mjs`, `art-index.mjs`, `studio/README*.md` | Frontend |
-| Phần còn lại của `scripts/arena/**` (in lá, album, ngôn ngữ, phông, truyện, nhãn hiệu, foil, `build.ps1`, `check-player.ps1`, `fixtures/`), `scripts/tools/unity.ps1` | Frontend |
+| Phần còn lại của `scripts/arena/**` (in lá, album, ngôn ngữ, phông, truyện, nhãn hiệu, foil, `build.ps1`, `check-player.ps1`), `scripts/tools/unity.ps1` | Frontend |
 | `community/bot/**` | Frontend |
 | `README*.md`, `CONTRIBUTING*.md`, `docs/i18n/**`, `docs/rust/LUAT.md`, `HUONG-DAN-CHOI.md`, `CHOI-NGAY.md`, `QA.md`, tệp này | Frontend |
 | `docs/rust/DAI-TU.md` | Mỗi bên chỉ sửa dòng của mình ở bảng "Đang làm" |
@@ -50,21 +50,24 @@ Ba chỗ một tệp có hai chủ, chia theo trường:
 
 Unity gọi lõi Rust qua một hàm: `md_request(json)`. Bên Rust là [bridge.rs](../../arena/core/src/bridge.rs) và [view.rs](../../arena/core/src/duel/view.rs); bên Unity là [DuelData.cs](../../unity/MemeDuel/Assets/Scripts/Client/DuelData.cs) và [NewRules.cs](../../unity/MemeDuel/Assets/Scripts/Client/NewRules.cs). Unity đọc JSON bằng `JsonUtility`: trường thiếu hay đổi tên không báo lỗi mà lặng lẽ thành 0 hoặc rỗng. Vì vậy mọi bài thử Rust vẫn đạt trong khi game đã vỡ.
 
-| `op` | Rust trả gì | C# đọc ở đâu | Còn nhánh luật cũ |
-| --- | --- | --- | --- |
-| `library` | `catalog()` trong `catalog.rs`: lá, bộ, `prints`, `ready`, `curated` | `Engine.Load`, lớp `Library`, `Entry` | Một kho cho cả hai lõi |
-| `pool` | `printed()` trong `duel/face.rs` cho từng lá | `Engine.Pool`, lớp `PoolCard` | Không |
-| `validate` | `"{}"` hoặc câu từ chối | `Engine.Validate` | Có, khi băng lưu là băng cũ |
-| `start` | Gói `{rules, rev, state}` với `state` là `View` | `Engine.Start` → `NewPacket.Read` | Có, chỉ các bài kiểm còn gọi |
-| `book` | Nguyên văn `academy.json` | `Engine.BookJson`, `Academy.cs` | Không |
-| `lesson` | Gói có thêm `hint`, `auto`, `step` | `Engine.Lesson`, `Academy.cs`, `AskTray.cs` | Không |
-| `observe` | Gói của bàn đang mở | Unity không gọi | Có |
-| `hint` | `{"hint": n}` | `Engine.Hint`, `AskTray.Suggest` | Có |
-| `play` | Gói sau khi trả lời | `Engine.Play`, `AskTray.Answer` | Có |
-| `bot` | Gói sau nước của máy | `Engine.Bot`, `AskTray.BotMove`, `NewScenes.TellEvents` | Có |
-| `save` | Băng `Tape{version,data,seed,first,decks,decoy,late,moves}` | `Engine.Save`, `Engine.Recorded` | Có |
-| `resume` | Mở lại theo `tape.version` | `Engine.Resume`, `Engine.Wire` | Có |
-| `review` | Gói ở bước `step`, kèm `told` | `Engine.Review`, `MatchFlow.cs`, `AlbumExamples.cs` | Có |
+| `op` | Rust trả gì | C# đọc ở đâu |
+| --- | --- | --- |
+| `library` | `catalog()` trong `catalog.rs`: lá, bộ, `prints`, `ready`, `curated` | `Engine.Load`, lớp `Library`, `Entry` |
+| `phrases` | Mọi cụm từ của lời in: `k`, `vi`, `slots` | Unity không gọi, chỉ để kiểm bảng dịch |
+| `pool` | `effects` và `printed()` trong `duel/face.rs` cho từng lá | `Engine.Pool`, lớp `PoolCard` |
+| `validate` | `"{}"` hoặc câu từ chối | `Engine.Validate` |
+| `start` | Gói `{rules, rev, state}` với `state` là `View` | `Engine.Start`, `MatchFlow.cs`, `PracticeRoom.cs` |
+| `book` | Nguyên văn `academy.json` | `Engine.BookJson`, `Academy.cs` |
+| `lesson` | Gói có thêm `hint`, `auto`, `step` | `Engine.Lesson`, `Academy.cs`, `AskTray.cs` |
+| `observe` | Gói của bàn đang mở | Unity không gọi |
+| `hint` | `{"hint": n}`, -1 là không có | `Engine.Hint`, `PracticeRoom.cs` |
+| `play` | Gói sau khi trả lời | `Engine.Play`, `AskTray.cs` |
+| `think` | `"{}"`. Nghĩ sẵn nước của máy cho đúng `rev` và `level`, chưa đánh lá nào | `Engine.Think`, `MatchFlow.cs` |
+| `bot` | Gói sau nước của máy, dùng nước đã nghĩ sẵn nếu khớp | `Engine.Bot`, `AskTray.BotMove`, `NewScenes.TellEvents` |
+| `expire` | Gói sau khi ghế `seat` hết giờ và thua. Unity giữ đồng hồ | `Engine.Expire`, `TurnClock.cs` |
+| `save` | Băng `Tape{version,data,seed,first,decks,decoy,late,moves}` | `Engine.Save`, `Engine.Recorded` |
+| `resume` | Gói của băng vừa mở. Băng khác phiên bản bị từ chối | `Engine.Resume`, `Engine.Wire` |
+| `review` | Gói ở bước `step`. Khi `by` khác 0 thì đi tới chỗ gần nhất có chuyện mới, kèm `told`, `undone`, `fresh` | `Engine.Review`, `MatchFlow.cs`, `AlbumExamples.cs` |
 
 Chỗ nối còn ba đường nữa:
 
@@ -81,7 +84,7 @@ Chỗ nối còn ba đường nữa:
 - `zone`: `monster`, `support`, `ground`, `hand`, `grave`, `out`, `extra`, `deck`.
 - `stage`: `draw`, `standby`, `main1`, `main2`, `hand_limit`, `end`, `turn_end`; chữ khác được vẽ là giao tranh.
 - `reason`: `lp`, `deck`, `win_card`, `surrender`, `time`, `aborted`.
-- Sự kiện `kind`: `moved`, `summoned`, `used`, `set`, `flipped`, `turned`, `fight`, `lp`, `enter`, `tossed`, `activated`, `resolved`.
+- Sự kiện `kind`: `moved`, `summoned`, `used`, `shown`, `set`, `flipped`, `turned`, `fight`, `lp`, `enter`, `tossed`, `targeted`, `activated`, `resolved`, `spared` (`n` = 1 khi lá chắn mất luôn), `stopped`, `changed`. Ba loại cuối chỉ ghi cho người xem, không trigger nào nghe.
 - `style` của lá: `normal`, `effect`, `ritual`, `fusion`, `synchro`, `xyz`, `link`, `quickplay`, `continuous`, `equip`, `field`, `counter`.
 - Số đặc biệt: `id` -1 là lá úp, -2 là ô trống; `winner` -2 là đang đấu; `actor` -1 là không ai được hỏi.
 - Mọi câu tiếng Việt lõi gửi ra (lỗi ở `bridge.rs`, `duel/check.rs`, nhãn vai trò ở `face.rs`, dấu ở `stats.rs`). Unity dịch sang 10 ngôn ngữ còn lại bằng cách so đúng câu tiếng Việt với hàng đầu của `arena/data/i18n/*.json`. Sửa một dấu phẩy là 10 ngôn ngữ kia hiện tiếng Việt.
@@ -91,7 +94,7 @@ Chỗ nối còn ba đường nữa:
 - **`"rules":3` ở cấp cao nhất của gói** và **`"version":3` của băng**: Unity đọc JSON theo tên trường và từ chối số khác. Backend được thêm khoá cấp cao, ở bất kỳ vị trí nào.
 - **`rev` cấp cao** là số câu trả lời của cả hai ghế. Unity dùng nó làm độ dài băng.
 - **`Tape` và `Deck`** (`duel/run.rs`): Rust từ chối khoá lạ, Unity chép một danh sách trường cố định. Thêm trường cũng là đổi, không phải "thêm".
-- **Thứ tự và số lựa chọn lõi đưa ra, câu hỏi tự động, cách dùng số ngẫu nhiên**: băng chỉ lưu số thứ tự câu trả lời. Đổi một trong các thứ này làm hỏng bản lưu của người chơi, kệ thước phim, `showcase.json`, `practice.json`, `album-lines.json` và các băng trong `scripts/arena/fixtures/`.
+- **Thứ tự và số lựa chọn lõi đưa ra, câu hỏi tự động, cách dùng số ngẫu nhiên**: băng chỉ lưu số thứ tự câu trả lời. Đổi một trong các thứ này làm hỏng bản lưu của người chơi, kệ thước phim, `showcase.json`, `practice.json` và `album-lines.json`.
 - **Thứ tự dòng của `effects.jsonl`** là số của lá trong mọi gói luật mới. Sửa tệp này còn đổi dấu dữ liệu: bản lưu đã có nước đi bị từ chối, hai máy LAN khác bản không ghép được.
 
 ## Luật đổi chỗ nối
@@ -100,7 +103,7 @@ Chỗ nối còn ba đường nữa:
 | --- | --- |
 | **Thêm** trường hay `op` mới mà phía kia chưa dùng | Backend cứ làm, đẩy lên, nhắn một dòng: tên trường, nghĩa |
 | **Đổi tên, đổi nghĩa, xoá**, hay đụng vào mục "đang đứng yên" | Ba bước: backend thêm cái mới cạnh cái cũ → frontend chuyển sang cái mới và nhắn "đã chuyển" → backend mới xoá cái cũ |
-| **Làm hỏng băng cũ** (đổi thứ tự lựa chọn, đổi hiệu ứng) | Backend sinh lại `showcase`, `practice`, `album-lines` trong cùng commit và ghi `Tape-Break: yes` ở cuối lời commit. Frontend ghi lại các băng trong `scripts/arena/fixtures/` |
+| **Làm hỏng băng cũ** (đổi thứ tự lựa chọn, đổi hiệu ứng) | Backend sinh lại `showcase`, `practice`, `album-lines` trong cùng commit và ghi `Tape-Break: yes` ở cuối lời commit |
 | **Câu tiếng Việt mới hay sửa câu** | Backend nhắn câu trước. Frontend thêm hàng dịch trước (hàng thừa không hại gì), rồi backend mới đổi câu |
 | **Thêm hay đổi tên thư viện gốc (DLL)** | Backend nhắn tên. Frontend thêm tệp `.meta` và dòng chép trong `build.ps1` trước khi gộp |
 
@@ -113,7 +116,7 @@ Ai đổi đầu vào thì chạy lệnh sinh trong cùng commit. Gặp xung đ�
 | `arena/data/effects.jsonl`, `decks.json` | `node scripts/arena/effects.mjs` | Backend |
 | `arena/data/source.json` | `node scripts/arena/export.mjs` | Backend |
 | `arena/data/album-lines.json`, `practice.json`, `showcase.json` | `cargo run --release --locked -p meme-duel-core --example samples` | Backend |
-| `arena/core/src/duel/tests/fixtures.vi.txt` | `MEME_BLESS=1 cargo test -p meme-duel-core duel::tests::text` | Backend |
+| `arena/core/src/duel/tests/fixtures.vi.txt` | `$env:MEME_BLESS=1; cargo test -p meme-duel-core duel::tests::text; Remove-Item Env:MEME_BLESS` | Backend |
 | `unity/MemeDuel/Assets/Resources/Season.json` | `node scripts/arena/story.mjs` | Frontend |
 | `arena/brand/*.svg`, `arena/assets/*.png` | `node scripts/arena/brand.mjs` | Frontend |
 | `arena/data/studio-art.json` | `node studio/art-index.mjs --write` | Frontend |
@@ -124,20 +127,17 @@ Mặt lá in sẵn là ảnh. Backend đổi chữ, chỉ số hay loại của 
 
 ## Gộp và thử
 
-1. Backend gộp `origin/codex/duel-readability` mới nhất vào `claude/backend`, chạy `node scripts/check.mjs` cho tới khi đạt, rồi đẩy lên.
+1. Backend gộp `origin/claude/gif-r2` mới nhất vào `claude/loi-bot-luat`, chạy `node scripts/check.mjs` cho tới khi đạt, rồi đẩy lên.
 2. Backend nhắn một dòng: mã commit, sửa gì, và "chỗ nối: không đổi" hoặc tên trường đã thêm.
-3. Frontend `git fetch`, gộp `origin/claude/backend`, dựng lại DLL, in lại mặt lá nếu chữ trên lá đổi, chạy các bài thử trong game.
+3. Frontend `git fetch`, gộp `origin/claude/loi-bot-luat`, dựng lại DLL, in lại mặt lá nếu chữ trên lá đổi, chạy các bài thử trong game.
 4. Hỏng thì frontend nhắn tệp, dòng và cách tái hiện. Backend sửa ở nhánh của mình.
 5. Sau mỗi lần frontend đẩy, backend gộp lại để hai nhánh không xa nhau.
 
 Chỉ chủ dự án gộp vào `main`.
 
-## Thứ tự xoá lõi cũ (bước 30)
+## Lõi cũ đã xoá (bước 30)
 
-1. Frontend chuyển các bài kiểm C# còn phát băng luật cũ (`Engine.Start(..., false)`, `OldClips(...)`, `scripts/arena/fixtures/old-*.json`) và gỡ các nhánh `Fresh`.
-2. Hai lệnh này phải in ra rỗng trên `origin/codex/duel-readability`:
-   `git grep -nE "Engine\.Start\([^;]*,false\)|OldClips\(" -- unity/MemeDuel/Assets/Scripts` và `git ls-files "scripts/arena/fixtures/old-*.json"`.
-3. Frontend nhắn "Unity hết gọi lõi cũ". Lúc đó backend mới xoá `Table::Old` và lõi cũ.
+Xong ngày 25/12/2026: `ccb2cc85` gỡ phía Unity, `82d33586` xoá phía Rust và `scripts/arena/fixtures/`. Băng của luật cũ bị từ chối bằng câu "Bản ghi thuộc phiên bản khác.", tệp của người chơi còn nguyên.
 
 ## Bài kiểm nên có, hiện chưa có
 
@@ -154,6 +154,4 @@ Lời hứa không giữ được ranh giới bằng một bài kiểm. Các bà
 
 ## Chờ chủ dự án quyết
 
-- Bản lưu và kệ thước phim của luật cũ: xoá lõi cũ thì các ván đó không mở lại được. Hiện tạm định: từ chối bằng một câu rõ ràng, giữ nguyên tệp.
-- Trong lúc đại tu, backend có được làm hỏng bản lưu của luật mới mỗi khi đổi hiệu ứng không.
 - Ai có tiếng nói cuối về câu chữ trên lá và lời bài học.

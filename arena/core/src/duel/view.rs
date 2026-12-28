@@ -92,6 +92,8 @@ pub struct SummonView {
     #[serde(flatten)]
     pub card: CardView,
     pub how: String,
+    /// Sẽ đứng thế thủ.
+    pub guard: bool,
 }
 /// Đòn đánh đang diễn ra. `to` để trống khi đánh trực tiếp, và cả khi mục tiêu đã rời sân: chỉ `direct` phân biệt được.
 #[derive(Clone, PartialEq, Debug, Default, Serialize)]
@@ -356,14 +358,9 @@ impl Eye<'_> {
                 let units = aims.iter().map(|t| self.s.c(t.uid).slot as i8);
                 units.chain(direct.then_some(-1)).collect()
             }
-            _ if self.s.c(u).zone == Zone::Extra => {
-                // Nguyên liệu chưa chọn: ô mở ra khi quái của mình rời sân cũng tính. Lõi vẫn hỏi lại nếu ô đó không được.
-                let own: Vec<Uid> = self.s.units(p.seat).collect();
-                let mut v = self.s.spots(p.seat, u, &[]);
-                v.extend(self.s.spots(p.seat, u, &own));
-                v.sort_unstable();
-                v.dedup();
-                v.into_iter().map(|k| k as i8).collect()
+            // Nguyên liệu chưa chọn. Chọn bộ không mở được ô đó thì lõi hỏi lại ô.
+            Act::Synchro | Act::Xyz | Act::Link => {
+                self.s.reach(u).into_iter().map(|k| k as i8).collect()
             }
             _ => vec![],
         }
@@ -449,6 +446,9 @@ impl Eye<'_> {
             Fact::Shuffled(_) => ("shuffled", None, 0),
             Fact::Shown => ("shown", None, 0),
             Fact::Tossed(up) => ("tossed", None, i32::from(*up)),
+            Fact::Spared(broke) => ("spared", None, i32::from(*broke)),
+            Fact::Stopped => ("stopped", None, 0),
+            Fact::Changed => ("changed", None, 0),
         };
         let say = match (&n.fact, u16::try_from(id)) {
             (Fact::Activated { effect, .. }, Ok(print)) => {
@@ -582,6 +582,7 @@ impl Duel {
                         id: i32::from(s.c(t.card.uid).print),
                     },
                     how: word(&t.how),
+                    guard: t.guard,
                 }),
             fight: s
                 .fight
@@ -609,6 +610,7 @@ pub(super) fn observed(s: &State, p: &Prompt) -> State {
 
 fn project(s: &State, seat: Seat, seed: u64, prompt: Option<&Prompt>) -> State {
     let mut w = s.clone();
+    w.dream = true;
     let mut r = Rng(seed);
     // Rút theo Uid trong deck. Chỉ tráo mặt lá mà giữ dãy Uid thật vẫn để lộ thứ tự rút.
     for side in &mut w.p {

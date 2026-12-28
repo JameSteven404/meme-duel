@@ -109,6 +109,8 @@ pub struct Player {
     pub lp: i32,
     /// Số lần gọi thường còn lại.
     pub normal: u8,
+    /// Lượt này đã được một hiệu ứng cho thêm lượt gọi thường.
+    pub boosted: bool,
     /// Tên đã gọi đặc biệt thành công trong lượt (OPT-7).
     pub called: Vec<Print>,
     pub deck: Vec<Uid>,
@@ -230,6 +232,13 @@ pub enum Fact {
     Shuffled(Seat),
     Shown,
     Tossed(bool),
+    /// Ba việc sau chỉ `note` cho người xem, không trigger nào nghe.
+    /// Có thứ giữ lá này khỏi bị phá. `true`: lá chắn đó mất luôn, `false`: nó còn hoặc lượt sau lại có.
+    Spared(bool),
+    /// Mắt xích vừa giải làm đòn của quái này hết trước khi tính sát thương.
+    Stopped,
+    /// Mắt xích vừa giải làm công, thủ hoặc tình trạng vô hiệu của quái này đổi, kể cả qua hiệu ứng duy trì.
+    Changed,
 }
 /// Một mắt xích kết thúc ra sao.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
@@ -468,6 +477,8 @@ pub struct State {
     pub ghosts: Vec<Seen>,
     /// Có người ngồi máy khác: cửa sổ nào cũng hỏi, kể cả khi không có gì để đáp.
     pub decoy: bool,
+    /// Bản bot nghĩ thử: không ai xem, nên khỏi so bàn trước và sau mỗi mắt xích.
+    pub dream: bool,
     /// Ai đang gây ra việc: chủ mắt xích đang giải.
     pub actor: Option<Seat>,
     /// 0, 1, hoặc -1 là không ai thắng, kèm lý do.
@@ -567,6 +578,7 @@ impl State {
         let p = || Player {
             lp: 8000,
             normal: 1,
+            boosted: false,
             called: vec![],
             deck: vec![],
             hand: vec![],
@@ -609,6 +621,7 @@ impl State {
             ghosts: vec![],
             actor: None,
             over: None,
+            dream: false,
             answers: vec![],
             at: 0,
         }
@@ -824,6 +837,17 @@ impl State {
             z => c.up || !on_field(z),
         }
     }
+    /// Chuyện của một lá mà chỉ người xem cần biết.
+    pub(super) fn hint(&mut self, card: Obj, fact: Fact) {
+        self.note(Event {
+            batch: self.batch,
+            card: Some(card),
+            was: None,
+            partner: None,
+            by: self.actor,
+            fact,
+        });
+    }
     /// Ghi cho người xem.
     pub(super) fn note(&mut self, ev: Event) {
         let card = ev.card.map(|o| o.uid);
@@ -872,8 +896,23 @@ impl State {
         let by = self.actor;
         self.mv_by(u, to, slot, why, by);
     }
+    /// Chụp cả nhóm sắp rời chỗ cùng lúc: chỉ số của lá sau không được đổi vì lá trước đã đi (MOVE-7).
+    pub(super) fn shot(&self, all: impl Iterator<Item = Uid>) -> Vec<Seen> {
+        let _cold = self.freeze();
+        all.map(|u| self.look(u, true)).collect()
+    }
     pub(super) fn mv_by(&mut self, u: Uid, to: Zone, slot: u8, why: Why, by: Option<Seat>) {
-        let (was, left) = (self.look(u, true), self.spot(u));
+        self.mv_as(self.look(u, true), to, slot, why, by);
+    }
+    /// Dời lá đã chụp sẵn. Lá đã đổi chỗ từ lúc chụp thì đọc lại.
+    pub(super) fn mv_as(&mut self, was: Seen, to: Zone, slot: u8, why: Why, by: Option<Seat>) {
+        let u = was.obj.uid;
+        let was = if self.here(was.obj) {
+            was
+        } else {
+            self.look(u, true)
+        };
+        let left = self.spot(u);
         let old = *self.c(u);
         let ty = self.row(u).ty;
         let to = match to {
@@ -978,7 +1017,7 @@ impl State {
         }
     }
     /// Thiếu bài cho một lần rút là thua (WIN-5); cả hai cùng thiếu là hoà (WIN-7).
-    pub(super) fn draw(&mut self, n: [usize; 2]) -> Go {
+    pub(super) fn draw(&mut self, n: [usize; 2], why: Why) -> Go {
         let short = |i: usize| self.p[i].deck.len() < n[i];
         match (short(0), short(1)) {
             (true, true) => return self.end(-1, Reason::Deck),
@@ -989,7 +1028,7 @@ impl State {
         for seat in [self.active, 1 - self.active] {
             for _ in 0..n[seat as usize] {
                 let u = *self.p[seat as usize].deck.last().expect("đã đếm");
-                self.mv(u, Zone::Hand, 0, Why::Effect);
+                self.mv(u, Zone::Hand, 0, why);
             }
         }
         Ok(())

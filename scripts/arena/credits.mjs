@@ -114,6 +114,6 @@ export function writeCredits(out,lib,style){
         <p>CE1-F1-1 · Contains public sector information licensed under the Open Government Licence v3.0.</p>`,
         head('<th>Nguồn và ghi công</th><th>Thay đổi ở bản game</th>')+art.map(c=>`<tr>${card(c)}<td>${link(c.page,c.domain||'Thiếu liên kết gốc')}
             ${c.author?`<span>${safe(c.author)}</span><small>${link(c.terms,c.license)}</small>${c.detail?`<small>${safe(c.detail)}</small>`:''}`:c.note?`<small>Ghi chú cũ · ${safe(c.note)}</small>`:'<small>Chưa xác nhận giấy phép</small>'}
-        </td><td>${c.label}${c.motion?`<em>Tranh động 2D</em>${safe(c.motion)}`:''}${c.clip?`<em>Ảnh động</em>${link(pageUrl(c.clip.source),c.clip.title)}<small>${safe(c.clip.author)} · ${link(c.clip.terms,c.clip.license)}</small>`:''}</td></tr>`).join('')+'</tbody></table>',style));
+        </td><td>${c.label}${c.motion?`<em>Tranh động 2D</em>${safe(c.motion)}`:''}${c.clip?`<em>Ảnh động</em>${link(pageUrl(c.clip.source),c.clip.title)}<small>${safe(c.clip.author)} · ${link(pageUrl(c.clip.terms),c.clip.license)}</small>`:''}</td></tr>`).join('')+'</tbody></table>',style));
     console.log('Ảnh in',art.length,'· có gốc để căn',art.filter(c=>c.raw).length,'· chờ',pending.length,'· có tên nguồn',tagged);
 }

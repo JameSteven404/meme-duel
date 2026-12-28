@@ -137,6 +137,23 @@ fn every_hit_leaves_the_lp_its_words_promise() {
         }
     }
 }
+/// Lời của một bước chỉ hiện khi tới lượt người học, sau khi đối thủ đã đi xong phần của mình.
+#[test]
+fn a_step_never_speaks_before_the_opponent_has_moved() {
+    for (key, step, lp) in [("guard", 2, 7400), ("handtrap", 1, 8000)] {
+        let mut l = Lesson::open(at(key), 0).unwrap();
+        while l.step() < step {
+            l.play(l.next().unwrap().0).unwrap();
+        }
+        let d = &l.game.duel;
+        assert_eq!((l.step(), d.lp(1)), (step, lp), "{key}");
+        assert_eq!(
+            (d.live.active, d.ask.as_ref().unwrap().seat),
+            (0, 0),
+            "{key}"
+        );
+    }
+}
 /// Những con số mà lời dạy nói tới.
 #[test]
 fn lessons_end_where_their_words_say() {
