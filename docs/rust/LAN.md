@@ -54,7 +54,7 @@ Lời mời dùng **một lần**. Phòng chờ tối đa **10 phút**. Đồng 
 | Dấu hiệu | Cách xử lý |
 | --- | --- |
 | Không chọn được địa chỉ | Bấm **Làm mới**, chọn đúng mạng đang dùng. Game nhận IPv4 riêng thuộc `10.x.x.x`, `172.16.x.x` đến `172.31.x.x` hoặc `192.168.x.x`. |
-| Địa chỉ trùng máy của bạn | Khi chơi hai máy, nhờ bạn đấu sao chép lời mời từ máy đang mở phòng. Nếu cùng thử hai cửa sổ trên một máy thì vẫn bấm **Vào phòng** được. |
+| Địa chỉ trùng máy của bạn | Khi chơi hai máy, nhờ bạn đấu sao chép lời mời từ máy đang mở phòng. Hai cửa sổ dùng chung một hồ sơ trên cùng máy không đấu với nhau được: cửa sổ mở sau chỉ để xem. |
 | Sai mã hoặc thiếu cổng | Sửa phần báo lỗi ngay trong ô nhập, hoặc bấm **Dán lời mời** để thay cả dòng. Nút **Xóa** làm trống ô. Nếu hết thời gian chờ, tạo phòng mới. |
 | Phòng đã có hai người | Lời mời đã dùng. Hãy đợi bạn đấu tạo phòng mới. |
 | Không tới được máy chủ | Kiểm tra cả hai đang cùng mạng. Nếu vẫn lỗi, chủ cũ bấm **Hủy chờ** rồi chọn **Vào phòng**. Người kia chọn **Tạo phòng** và gửi lời mời mới. |

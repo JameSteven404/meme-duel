@@ -93,6 +93,7 @@ namespace MemeDuel
         }
         void BeginLines(int chapter,int phase,string accepted=null)
         {
+            if(ViewingOnly())return;
             acceptedChapter=accepted;
             episode=chapter;part=phase;
             lineChoice=part==0?0:match?.answer??0;

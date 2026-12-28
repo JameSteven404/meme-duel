@@ -26,6 +26,32 @@ namespace MemeDuel
         public static bool NeedsRecovery(string file)=>Keep(PathOf(file));
         public static void Protect(string file)=>preserve.Add(PathOf(file));
         public static string Warning {get;private set;}
+
+        // The first window on a profile keeps this file open until its process ends, even after a crash.
+        // Any later window may read the profile and never writes to it.
+        public const string ViewOnlyText="Cửa sổ này chỉ để xem. Đóng cửa sổ kia rồi mở lại game để chơi và lưu.";
+        public static bool ViewOnly {get;private set;}
+        static FileStream claim;
+        public static void Claim()
+        {
+            Release();
+            for(int tries=0;;tries++){
+                try{
+                    Directory.CreateDirectory(Root);
+                    claim=new FileStream(Path.Combine(Root,"window.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
+                    return;
+                }catch(IOException e) when((e.HResult&0xffff)==32){
+                    // The last game may still be closing.
+                    if(tries==60){ViewOnly=true;return;}
+                    Thread.Sleep(25);
+                }catch(Exception e){
+                    // A folder that cannot be written reports its own error at the first save.
+                    Debug.LogWarning(e.Message);return;
+                }
+            }
+        }
+        public static void Release(){claim?.Dispose();claim=null;ViewOnly=false;}
+        static void RequireWriter(){if(ViewOnly)throw new InvalidOperationException(ViewOnlyText);}
         public static void DismissWarning()=>Warning=null;
 
         // Do not surface storage keys such as "collection" or "pending-<id>".
@@ -112,6 +138,7 @@ namespace MemeDuel
         // are identical to the foreground path. Recovery uses Store instead.
         public static Task StoreMove(string file,object data,string receipt=null)
         {
+            RequireWriter();
             var path=PathOf(file);
             if(Keep(path))throw new InvalidOperationException("Cần giữ lại bản lỗi trước khi lưu ván.");
             var bytes=Snapshot(data);
@@ -120,6 +147,7 @@ namespace MemeDuel
 
         public static void Store(string file,object data,string receipt=null,bool preservePrevious=false)
         {
+            RequireWriter();
             var bytes=Snapshot(data);
             var path=PathOf(file);
             bool keep=preservePrevious||Keep(path);
@@ -221,7 +249,7 @@ namespace MemeDuel
         public static void RecoverWaiting(string slot)
         {
             var root=Root;
-            if(!File.Exists(Waiting(root,slot)))return;
+            if(ViewOnly||!File.Exists(Waiting(root,slot)))return;
             using(Lock(root,slot+"-commit"))RecoverWaiting(root,slot);
         }
 
@@ -264,6 +292,7 @@ namespace MemeDuel
 
         public static void Write(string path,byte[] bytes,string backup=null,string receipt=null)
         {
+            RequireWriter();
             string root=Path.GetDirectoryName(path),file=Path.GetFileName(path);
             byte[] previous=null;
             if(file=="last.json"&&receipt!=null&&PublishLast(root,path,backup,bytes,receipt,out previous))return;

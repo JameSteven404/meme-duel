@@ -36,6 +36,7 @@ namespace MemeDuel
         // True when the page now has to be covered first. The same call comes again behind the cover.
         bool Enter(Action go)
         {
+            if(ViewingOnly())return true;
             if(!Passes||passage!=null)return false;
             passage=new Passage{enter=go,Flies=!profile.reduced};
             audioBus.Cue("passage");

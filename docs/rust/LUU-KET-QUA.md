@@ -5,6 +5,22 @@ một biên nhận theo số chương. Chơi lại, xem lại, luyện tập, đ
 thua đều không tự tạo thêm phần thưởng. Gặp lỗi ghi, hãy giữ nguyên thư mục
 hồ sơ để lần mở tiếp theo còn đủ dữ liệu đối chiếu.
 
+## Cửa sổ mở sau chỉ để xem
+
+Cửa sổ đầu tiên mở một hồ sơ sẽ giữ tệp `window.lock` trong thư mục hồ sơ tới
+khi tiến trình kết thúc, kể cả khi bị tắt đột ngột. Cửa sổ mở sau trên cùng hồ
+sơ đợi khoảng 1,5 giây, rồi chuyển sang chế độ chỉ xem nếu tệp vẫn bị giữ.
+
+- `Journal` chặn mọi lần ghi. Phục hồi kết quả và trả thưởng cũng bị bỏ qua.
+- Không bắt đầu hay chơi tiếp ván nào, không mở phòng. Kho bài và phim đã lưu
+  vẫn xem được.
+- Đóng cửa sổ đầu rồi mở lại game thì mới lưu được. Hồ sơ khác nhau vẫn chạy
+  song song.
+
+`./scripts/arena/check-player.ps1 -Scenario windows -Label <nhãn>` mở hai tiến
+trình thật trên cùng hồ sơ và so mã băm từng tệp trước và sau. Các khóa và bản
+chờ mô tả bên dưới vẫn bảo vệ hồ sơ khi bị ngắt giữa chừng.
+
 ## Từ nước cuối đến tủ phát lại
 
 1. Luồng Unity chốt băng, số bước và kết quả. Với ván tự do bình thường,

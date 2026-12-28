@@ -15339,6 +15339,45 @@
    "Révélez cette carte sans utiliser d’effet pour l’instant.",
    "Decke diese Karte auf, ohne schon einen Effekt zu nutzen.",
    "Scopri questa carta senza usare ancora alcun effetto."
+  ],
+  "player.1175": [
+   "Một cửa sổ Meme Duel khác đang dùng hồ sơ này. Cửa sổ này chỉ để xem.",
+   "Another Meme Duel window is using this profile. This window is view-only.",
+   "別の Meme Duel ウィンドウがこのプロフィールを使用中です。このウィンドウは見るだけです。",
+   "다른 Meme Duel 창이 이 프로필을 사용 중이에요. 이 창은 보기 전용이에요.",
+   "另一个 Meme Duel 窗口正在使用此玩家档案。此窗口仅供查看。",
+   "另一個 Meme Duel 視窗正在使用此玩家檔案。此視窗僅供檢視。",
+   "Otra ventana de Meme Duel está usando este perfil. Esta ventana es solo para ver.",
+   "Outra janela do Meme Duel está usando este perfil. Esta janela é só para ver.",
+   "Une autre fenêtre Meme Duel utilise ce profil. Cette fenêtre est en lecture seule.",
+   "Ein anderes Meme Duel-Fenster nutzt dieses Profil. Dieses Fenster ist nur zum Ansehen.",
+   "Un’altra finestra di Meme Duel sta usando questo profilo. Questa finestra è di sola lettura."
+  ],
+  "player.1176": [
+   "Cửa sổ này chỉ để xem. Đóng cửa sổ kia rồi mở lại game để chơi và lưu.",
+   "This window is view-only. Close the other one, then reopen the game to play and save.",
+   "このウィンドウは見るだけです。もう一方を閉じてゲームを開き直すと、プレイと保存ができます。",
+   "이 창은 보기 전용이에요. 다른 창을 닫고 게임을 다시 열면 플레이하고 저장할 수 있어요.",
+   "此窗口仅供查看。请关闭另一个窗口，再重新打开游戏，即可游玩和保存。",
+   "此視窗僅供檢視。請關閉另一個視窗，再重新開啟遊戲，即可遊玩和儲存。",
+   "Esta ventana es solo para ver. Cierra la otra y vuelve a abrir el juego para jugar y guardar.",
+   "Esta janela é só para ver. Feche a outra e abra o jogo de novo para jogar e salvar.",
+   "Cette fenêtre est en lecture seule. Fermez l’autre, puis relancez le jeu pour jouer et sauvegarder.",
+   "Dieses Fenster ist nur zum Ansehen. Schließe das andere und starte das Spiel neu, um zu spielen und zu speichern.",
+   "Questa finestra è di sola lettura. Chiudi l’altra e riapri il gioco per giocare e salvare."
+  ],
+  "player.1177": [
+   "Chỉ xem, không lưu",
+   "View only, not saved",
+   "見るだけ・保存なし",
+   "보기 전용, 저장 안 됨",
+   "仅供查看，不保存",
+   "僅供檢視，不儲存",
+   "Solo ver, sin guardar",
+   "Só ver, sem salvar",
+   "Lecture seule, sans sauvegarde",
+   "Nur ansehen, ohne Speichern",
+   "Sola lettura, senza salvare"
   ]
  }
 }

@@ -22,7 +22,7 @@ namespace MemeDuel
             if(!isAudit)return;
             audit=Path.GetFullPath(audit);Directory.CreateDirectory(audit);
             AudioListener.volume=0;
-            Journal.Root=Path.Combine(audit,"profile");
+            Journal.Root=Option("-duelProfile")??Path.Combine(audit,"profile");
             scenario=Option("-scenario")??"smoke";
             G.Probe=new Vector2(1,1);
             G.Drawn=CollectOldNames;
@@ -116,6 +116,9 @@ namespace MemeDuel
             if(scenario=="companions"){yield return CompanionTest();yield break;}
             if(scenario=="ornaments"){yield return InspectFields();yield break;}
             if(scenario=="controls"){yield return InteractionTest();yield break;}
+            if(scenario=="windows"){yield return WindowsTest();yield break;}
+            if(scenario=="viewer"){yield return ViewerTest();yield break;}
+            if(scenario=="heir"){Verify(!Journal.ViewOnly&&SaveProfile(),"the profile is free again");yield break;}
             if(scenario=="drag"){yield return DragTest();yield break;}
             if(scenario=="languages"){yield return LanguageTest();yield break;}
             if(scenario=="rarity"){yield return RarityTest();yield break;}

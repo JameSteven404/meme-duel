@@ -47,7 +47,8 @@ namespace MemeDuel
         {
             secured=true;
             string key=LocalWinKey(file,game,state);
-            if(key==null)return true;
+            // The window that owns the profile pays the reward.
+            if(key==null||Journal.ViewOnly)return true;
             try{
                 // Both destinations must be durable before a chapter proof
                 // may be removed, including a menu read after a failed retry.

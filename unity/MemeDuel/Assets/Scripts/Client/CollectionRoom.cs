@@ -410,7 +410,7 @@ namespace MemeDuel
             pins.Clear();
             slots.Clear();
             shelfIssues.Clear();
-            readOnly = false;
+            readOnly = Journal.ViewOnly;
             try
             {
                 Album data = Journal.Read<Album>(FileKey);
@@ -445,6 +445,7 @@ namespace MemeDuel
 
         bool Store()
         {
+            if (Journal.ViewOnly) { Note(Journal.ViewOnlyText, true); return false; }
             if (readOnly) { Note("Tủ bài đang ở chế độ chỉ đọc để giữ dữ liệu cũ.", true); return false; }
             try
             {

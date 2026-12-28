@@ -377,7 +377,7 @@ namespace MemeDuel
             if(Button(R(320,760,280,56),"Đặt lại mục này",null,true,18))resetPending=true;
             if(profileDirty&&volumeDrag<0&&heldVolumeKey==KeyCode.None){
                 if(Button(R(648,760,304,56),"Thử lưu lại",Sun,true,17))SaveProfile();
-            }else Mid(R(616,760,368,56),"Tự động lưu",16,Mute,Face.Plain,13);
+            }else Mid(R(616,760,368,56),Journal.ViewOnly?"Chỉ xem, không lưu":"Tự động lưu",16,Mute,Face.Plain,13);
             if(Button(R(1000,760,280,56),"Đã xong",Mint,true,20))ClosePopup();
         }
     }

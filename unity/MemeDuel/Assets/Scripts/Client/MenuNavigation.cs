@@ -208,6 +208,11 @@ namespace MemeDuel
                 G.Place(r,label);
                 if(Hit(r,label)){OpenDock(item);return;}
             }
+            if(Journal.ViewOnly){
+                var note=R(672,40,304,48);
+                Border(note,Ink,Sun,6,2);
+                Mid(Inset(note,8),"Chỉ xem, không lưu",18,Sun,Face.Bold,13);
+            }
             Border(R(1008,24,560,80),C(0x0b1024,.96f),Thin,6);
             FocusFrame(R(1024,40,256,48),head+1);
             LanguageButton(R(1024,40,256,48));

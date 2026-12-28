@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('smoke','toss','entry','newrules','preview','all','names','stone','popcat','measured','motion','burst','clan','click','movie','menus','feedback','long','framing','chain','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','fight','festival','curated','clip','clipaudio','clock','ending','sounds','botframes','themes','ledger','candidates')][string] $Scenario='smoke',
+    [ValidateSet('smoke','toss','entry','newrules','preview','all','names','stone','popcat','measured','motion','burst','clan','click','movie','menus','feedback','long','framing','chain','practice','drag','windows','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','performance','gestures','firstopen','lan','impact','fight','festival','curated','clip','clipaudio','clock','ending','sounds','botframes','themes','ledger','candidates')][string] $Scenario='smoke',
     [string] $Label,
     [int] $Width=1600, [int] $Height=900,
     [string] $Player,
@@ -186,13 +186,22 @@ try {
         Write-Output "QA process $($job.Id) -> $folder"
         if ($duo) { $guest=Start-DuelProbe $guestFlags }
         $stopAt=[DateTime]::UtcNow.AddSeconds($Timeout)
+        $opened=@()
         while (!$job.HasExited -or ($guest -and !$guest.HasExited)) {
             if ($guest -and $guest.HasExited -and $guest.ExitCode -ne 0) {throw "Guest failed. Inspect $guestFolder"}
             if ($job.HasExited -and $job.ExitCode -ne 0) {throw "Player failed. Inspect $log"}
             if ([DateTime]::UtcNow -gt $stopAt) { throw "Player audit timed out. Inspect $log" }
+            # The windows test asks for a second real window on the same profile.
+            foreach ($role in 'viewer','heir') {
+                if ($Scenario -ne 'windows' -or $role -in $opened -or !(Test-Path -LiteralPath (Join-Path $folder "open-$role.txt"))) {continue}
+                $opened+=$role
+                $guestFolder=Join-Path $folder $role
+                [void][IO.Directory]::CreateDirectory($guestFolder)
+                $guest=Start-DuelProbe (@($flags | ForEach-Object { if ($_ -eq 'windows') {$role} else {([string]$_).Replace($folder,$guestFolder)} })+@('-duelProfile',('"{0}"' -f (Join-Path $folder 'profile'))))
+            }
             Start-Sleep -Milliseconds 200
         }
-        if ($guest) {
+        if ($duo) {
             if ($guest.ExitCode -ne 0 -or !(Test-Path -LiteralPath (Join-Path $guestFolder 'done.txt'))) {throw "Guest failed. Inspect $guestFolder"}
             . (Join-Path $PSScriptRoot 'public-trace.ps1')
             $hostTrace=@(Get-Content -LiteralPath (Join-Path $folder 'public.trace'))
@@ -228,7 +237,7 @@ try {
 $done=Join-Path $folder 'done.txt'
 $bad=@()
 $logs=@($log)
-if ($duo) { $logs+=Join-Path $guestFolder "player.log" }
+if ($guestFolder) { $logs+=Join-Path $guestFolder "player.log" }
 $fatalPlayerMessage='Exception|Shader error|Ignoring invalid matrix|(^|\s)Error:|Assertion failed|Could not load|MissingMethod|Missing sound '
 if ((Test-Path -LiteralPath $log)){
     $bad=@(Select-String -LiteralPath $logs -Pattern ($fatalPlayerMessage+'|Audit .*hero|Meme Duel.*Rust|LAN PASS|LAN round') -Encoding UTF8)

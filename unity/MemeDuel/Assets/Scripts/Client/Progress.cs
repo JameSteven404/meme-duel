@@ -216,8 +216,17 @@ namespace MemeDuel
             profileDirty=false;
         }
 
+        // A second window on the same profile starts no match that would have to be saved.
+        bool ViewingOnly()
+        {
+            if(!Journal.ViewOnly)return false;
+            Tell(Journal.ViewOnlyText,6);
+            return true;
+        }
         bool SaveProfile(Deck wearing=null,MatchFile proof=null)
         {
+            // Choices still work here until this window closes, so nothing is left waiting to be saved.
+            if(ViewingOnly()){profileDirty=false;return false;}
             profileDirty=true;
             bool dressed=false;
             try{
@@ -426,6 +435,7 @@ namespace MemeDuel
         string QuitText()
         {
             if(RoomLocked)return RoomText("Thoát trò chơi sẽ đóng phòng LAN. Trận đấu này không được lưu.");
+            if(!Unsaved&&Journal.ViewOnly)return Journal.ViewOnlyText;
             if(!Unsaved)return "Tiến trình chơi được lưu trên máy này.";
             var pending=new System.Collections.Generic.List<string>();
             if(needsSave)pending.Add("ván đấu");

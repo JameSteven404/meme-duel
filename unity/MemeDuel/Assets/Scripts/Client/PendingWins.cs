@@ -61,7 +61,7 @@ namespace MemeDuel
 
         void RecoverPendingWins()
         {
-            if(!Directory.Exists(Journal.Root))return;
+            if(Journal.ViewOnly||!Directory.Exists(Journal.Root))return;
             foreach(string source in new[]{"table","chapter"}){
                 try{Journal.RecoverWaiting(source);}
                 catch(Exception e){Debug.LogWarning("Giữ lại bản thắng đang kiểm tra. "+e.Message);}

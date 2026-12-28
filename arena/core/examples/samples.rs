@@ -339,8 +339,8 @@ fn moments(s: &Scene) -> Vec<(&'static str, i64, String, i32)> {
             out.push((
                 "final",
                 -i64::from(s.blow),
-                // Khung tên lúc phát lại hẹp, nên bỏ phần tên phụ sau dấu gạch.
-                format!("{} chốt ván", title(id).split(" — ").next().unwrap()),
+                // Khung tên lúc phát lại hẹp, và tên lá đứng riêng thì game dịch được.
+                title(id).split(" — ").next().unwrap().into(),
                 id,
             ));
         }

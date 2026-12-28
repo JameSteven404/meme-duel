@@ -91,6 +91,7 @@ namespace MemeDuel
         // Consent from the setup page only covers the game we showed there.
         void OpenFreeToss(MatchFile approved=null)
         {
+            if(ViewingOnly())return;
             string expected=approved==null?null:JsonUtility.ToJson(approved);
             OpenToss(()=>{
                 var current=OngoingMatch("table");

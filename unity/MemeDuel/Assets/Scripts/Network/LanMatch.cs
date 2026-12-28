@@ -55,7 +55,7 @@ namespace MemeDuel
 
         void OpenRoom(bool host,string address,string invite,int port=0)
         {
-            if(RoomLocked)return;
+            if(RoomLocked||ViewingOnly())return;
             LaunchRoom(host,address,invite,port);
         }
         void LaunchRoom(bool host,string address,string invite,int port)

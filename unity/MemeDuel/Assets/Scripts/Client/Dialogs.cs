@@ -38,6 +38,7 @@ namespace MemeDuel
         {
             libraryRoom.CurrentReaderScale=profile.readerScale;
             libraryRoom.Draw(()=>Change(returnPlace),deck=>{
+                if(ViewingOnly())return;
                 int previous=profile.home;var custom=profile.custom;var parked=profile.parked;
                 int pos=db.PlayIndex(deck.id);
                 bool reviewed=db.IsCurated(pos),prefer=profile.preferVerified;

@@ -218,7 +218,7 @@ namespace MemeDuel
         {
             // Only create scratch files in a brand-new profile below an explicit test run.
             Verify(isAudit&&scenario=="recovery"&&Journal.Root==Path.Combine(audit,"profile")&&
-                !Directory.Exists(Journal.Root),"recovery sandbox");
+                Array.TrueForAll(Directory.GetFiles(Journal.Root),f=>Path.GetFileName(f)=="window.lock"),"recovery sandbox");
             profile.home=db.Preset("meo");profile.away=db.Preset("ai-hoi");
             opener=0;seedForTest=981;
             Verify(SaveProfile()&&ReadProfile().custom==null&&!Journal.NeedsRecovery("player"),"empty inline deck");

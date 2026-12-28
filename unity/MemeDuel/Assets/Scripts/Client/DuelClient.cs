@@ -108,6 +108,7 @@ namespace MemeDuel
                 // In QA this nests under the test directory instead of touching a real profile.
                 bool preview=Array.IndexOf(args,"-tablePreview")>=0;
                 if(preview)Journal.Root=Path.Combine(Journal.Root,"TablePreview");
+                Journal.Claim();
                 db=Engine.Load();
                 profile=ReadProfile();
                 committed=Copy(profile);
@@ -142,7 +143,8 @@ namespace MemeDuel
                 if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)
                     Debug.LogWarning("Không có GPU. Không thể ghi bản dựng 3D.");
                 Change(Place.Home);
-                if(preview)OpenTablePreview();
+                if(Journal.ViewOnly)Tell("Một cửa sổ Meme Duel khác đang dùng hồ sơ này. Cửa sổ này chỉ để xem.",9);
+                else if(preview)OpenTablePreview();
                 hasLoaded=true;
                 if(!isAudit)Application.wantsToQuit+=ReadyToQuit;
                 Debug.Log("Meme Duel • native Rust v"+db.version+" • "+db.cards.Length+" cards • "+db.decks.Length+
@@ -230,7 +232,7 @@ namespace MemeDuel
         }
         void Home()
         {
-            FinishMoveSave();StopRoom();SaveProfile();stage.CancelScene();
+            FinishMoveSave();StopRoom();if(!Journal.ViewOnly)SaveProfile();stage.CancelScene();
             episode=-1;match=null;isReview=false;Change(Place.Home);
             RecoverPendingWins();
         }

@@ -50,6 +50,7 @@ namespace MemeDuel
         }
         void StartGame(int chapter,bool replace=false,int answer=0,string accepted=null)
         {
+            if(ViewingOnly())return;
             queuedAnswer=answer;episode=chapter;
             string file=chapter>=0?"chapter":"table";
             if(!replace&&Journal.Has(file)){
