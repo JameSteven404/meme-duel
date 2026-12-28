@@ -216,9 +216,18 @@ namespace MemeDuel
         // The strip under a raised card still belongs to it. Without that, a mouse on the
         // bottom edge would raise and drop the card on every frame.
         static Rect ToEdge(Rect r)=>R(r.x,r.y,r.width,Mathf.Max(r.height,900-r.y));
+        // Where or how to play one card is asked with that card, so no other card of the hand answers the mouse.
+        bool PlacesCard=>Asks&&packet.view.ask.kind is "stance" or "slot";
+        int CardToPlace
+        {
+            get{
+                var ask=packet.view?.ask;
+                return ask!=null&&PlacesCard&&ask.side==0&&ask.Where==Zone.Hand&&(uint)ask.slot<(uint)Board.sides[0].hand.Length?ask.slot:-1;
+            }
+        }
         int HoverHand()
         {
-            if(Block||!Inside||TrayOverHand||Mouse.y<HandLayout.RaisedTop-6)return -1;
+            if(Block||!Inside||TrayOverHand||PlacesCard||Mouse.y<HandLayout.RaisedTop-6)return -1;
             int n=Board.sides[0].hand.Length;
             float best=float.PositiveInfinity;
             int pick=-1;
@@ -242,7 +251,10 @@ namespace MemeDuel
         }
         void Hands(int hover)
         {
-            MoveHands(hover);
+            int held=CardToPlace;
+            // A raised card would cover the row of support places that it may go to.
+            bool rises=held>=0&&(packet.view.ask.kind=="stance"||Engine.Kind(packet.view.ask.id)=="monster");
+            MoveHands(rises?held:hover);
             int n=Board.sides[1].hand.Length;
             float gap=HandLayout.Spacing(1,n);
             var saved=GUI.matrix;
@@ -269,9 +281,10 @@ namespace MemeDuel
             // A fading print is translucent, so its rim leaves first and returns last.
             float leave=Mathf.InverseLerp(.6f,1,HudAlpha);
             lit*=leave;
+            int front=held>=0?held:hover;
             for(int k=0;k<=n;k++){
-                int i=k==n?hover:k;
-                if(i<0||k<n&&i==hover||stage.HideDraw(0,i)||HiddenByDrag(i))continue;
+                int i=k==n?front:k;
+                if(i<0||k<n&&i==front||stage.HideDraw(0,i)||HiddenByDrag(i))continue;
                 bool selected=selectedZone==Zone.Hand&&selectedIndex==i;
                 bool cost=Took(Zone.Hand,0,i);
                 int aimed=AskAt(Zone.Hand,0,i);
@@ -279,7 +292,7 @@ namespace MemeDuel
                 bool legal=Usable(Zone.Hand,i);
                 bool raised=i==hover&&Lifts(i)||selected;
                 var r=HandLayout.Bounds(0,n,i,isReview,raised,profile.reduced);
-                bool strong=selected||aim;
+                bool strong=selected||aim||i==held;
                 if(painting){
                     // The print is on its way to r. Clicks already count at r.
                     var pose=handPoses[0][i];
@@ -290,7 +303,7 @@ namespace MemeDuel
                     // A usable card keeps its colour under the mouse. Only the ring gets wider.
                     Color trim=strong?FocusGold:key?PlayTone(Zone.Hand,i):Ivory;
                     float rim=focus?leave:lit;
-                    if((key&&rim>0||aim)&&!isReview)CardGlow(seen,Alpha(trim,(strong?.95f:RimPulse)*rim),strong?1.3f:1.5f);
+                    if((key&&rim>0||aim||i==held)&&!isReview)CardGlow(seen,Alpha(trim,(strong?.95f:RimPulse)*rim),strong?1.3f:1.5f);
                     else Box(R(seen.x-2,seen.y+1,seen.width+5,seen.height+4),C(0x03050a,.4f),8);
                     if(focus||key){
                         float ring=key||strong?focus?6:4:3;
