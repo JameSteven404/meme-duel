@@ -50,6 +50,7 @@ namespace MemeDuel
             if(!WithoutPanels)Overview(false);
             bool covered=stage.CoversPlayArea(Mouse)||InsideCommands||InsideDrawer||PhaseMenu||OnSeal&&SealReady||!WithoutPanels&&OverEffectReader||
                 isReview&&(ReplayBar.Contains(Mouse)||ReplayNote&&ReplaySide.Contains(Mouse));
+            // In the wide view a press on a card reaches Aim, which only brings the panels back.
             Block=was||covered;
             try{
                 // Keep the counters and clickable hand in front of a landing wave.

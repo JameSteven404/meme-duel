@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using JsonUtility=UnityEngine.JsonUtility;
 
 namespace MemeDuel
 {
@@ -27,7 +28,8 @@ namespace MemeDuel
     }
     [Serializable] internal sealed class AlbumLedger
     {
-        public int schema=1,revision,balance;
+        const int CurrentSchema=1;
+        public int schema=CurrentSchema,revision,balance;
         // A restored backup can reach the same revision by a different purchase.
         // Old saves have no stamp until the first committed change.
         public string stamp;
@@ -37,13 +39,40 @@ namespace MemeDuel
         public List<AlbumOpening> history=new List<AlbumOpening>();
         public List<string> promises=new List<string>(),rewards=new List<string>(),goods=new List<string>();
 
+        [Serializable] sealed class Header { public int schema=0; }
+        static readonly string[] RequiredArrays={nameof(ink),nameof(stock),nameof(history),nameof(promises),nameof(rewards),nameof(goods)};
+        static void CheckSchema(int value)
+        {
+            if(value>CurrentSchema)throw new NotSupportedException("Sổ này cần phiên bản trò chơi mới hơn.");
+        }
+        internal static AlbumLedger Decode(string data)
+        {
+            // Missing lists are not empty lists: losing the receipt list could
+            // pay an old win again. Only stamp is optional in the first format.
+            var book=new AlbumLedger{
+                schema=0,revision=-1,balance=-1,ink=null,stock=null,history=null,promises=null,rewards=null,goods=null
+            };
+            try{JsonUtility.FromJsonOverwrite(data,book);}
+            catch(ArgumentException){
+                // A future version may also have changed field types. Probe
+                // only the schema before declaring it safe to use the backup.
+                var header=new Header();
+                JsonUtility.FromJsonOverwrite(data,header);
+                CheckSchema(header.schema);
+                throw;
+            }
+            CheckSchema(book.schema);
+            if(!Journal.HasArrays(data,RequiredArrays))throw new InvalidDataException("Sổ sưu tầm thiếu danh sách bắt buộc.");
+            return book;
+        }
+
         // A changed catalogue must not erase or reinterpret a retired card, a
         // finish earned earlier or a historic price. Validate the save on its own.
         static bool Keys(List<string> keys)=>keys!=null&&keys.All(AlbumRules.Key)&&keys.Distinct().Count()==keys.Count;
         public bool Valid()
         {
             if(!string.IsNullOrEmpty(stamp)&&(stamp.Length!=32||!Guid.TryParseExact(stamp,"N",out _)))return false;
-            if(schema!=1||revision<0||balance<0||ink==null||ink.Length!=4||ink.Any(i=>i<0)||
+            if(schema!=CurrentSchema||revision<0||balance<0||ink==null||ink.Length!=4||ink.Any(i=>i<0)||
                history==null||stock==null||!Keys(promises)||!Keys(rewards)||!Keys(goods))return false;
             var seen=new HashSet<(string,string,int)>();
             foreach(var row in stock){
@@ -154,18 +183,25 @@ namespace MemeDuel
             Rules=rules??throw new ArgumentNullException(nameof(rules));
             random=source??throw new ArgumentNullException(nameof(source));
         }
-        static AlbumLedger Load()=>Journal.Read<AlbumLedger>(FileKey,book=>book.Valid(),refresh:true)??new AlbumLedger();
+        static AlbumLedger Load()=>Journal.ReadTransaction(FileKey,AlbumLedger.Decode,book=>book.Valid())??new AlbumLedger();
         public AlbumLedger Read()
         {
             using(Journal.Lock(FileKey))return Load();
         }
         public AlbumProgress Progress(AlbumLedger snapshot,IEnumerable<Entry> catalogue)=>
             new AlbumProgress(Rules,snapshot,catalogue);
+        // What to tell a player whose book did not open. Closing windows does not mend a damaged file.
+        internal static string Problem(Exception e)=>e is NotSupportedException?"book.version":
+            (e is InvalidDataException or ArgumentException)&&Journal.NeedsRecovery(FileKey)?"book.damaged":"book.unavailable";
 
         bool Change((int revision,string stamp)? expected,Func<AlbumLedger,bool> apply)
         {
             using(Journal.Lock(FileKey)){
                 var book=Load();
+                // The last good backup can be exactly the version of an old
+                // confirmation. Only a proven win may repair a damaged ledger.
+                if(expected.HasValue&&Journal.NeedsRecovery(FileKey))
+                    throw new InvalidOperationException("Đang dùng bản dự phòng. Chưa thể đổi vật phẩm.");
                 if(expected.HasValue&&expected.Value!=book.Version)
                     throw new InvalidOperationException("Sổ vừa đổi ở cửa sổ khác. Hãy xem lại số dư.");
                 if(!apply(book))return false;

@@ -86,6 +86,22 @@ namespace MemeDuel
             Pop(Overlay.Options);yield return Drawn;yield return Drawn;Snap("settings");ClosePopup();
             OpenLibrary(false);yield return Drawn;yield return Drawn;Snap("library");
             Home();yield return Drawn;
+            OpenBook();yield return Drawn;yield return Drawn;
+            Verify(page==Place.Book&&bookProblem==null&&!BookWritable,"the card book opens to look at "+bookProblem);
+            RequestPack();Verify(!PackOverlay&&!InPackReveal,"no pack is offered");
+            toastEnd=0;PackDeskKey(KeyCode.Return);
+            Verify(page==Place.Book&&!PackOverlay&&HasToast&&toast==Journal.ViewOnlyText,"Enter says why no pack opens");
+            Snap("book");
+            BookSelect(BookPage.Cards);yield return Drawn;yield return Drawn;
+            Verify(!OfferBookTrade(false)&&!OfferBookTrade(true)&&!BookCardsModal,"no card is made or taken apart");
+            Snap("book-cards");
+            Home();yield return Drawn;
+            OpenThemes();yield return Drawn;
+            foreach(Action wear in new Action[]{()=>PrepareOutfit(ThemeSets.All),()=>CompleteOutfit(QuoteOutfit(0,ThemeSets.All))}){
+                toastEnd=0;wear();
+                Verify(page==Place.Themes&&pendingOutfit==null&&HasToast&&toast==Journal.ViewOnlyText,"the outfits say why nothing changes "+toast);
+            }
+            Home();yield return Drawn;
             Verify(ReadyToQuit(),"it closes without asking");
         }
     }

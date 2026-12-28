@@ -18,6 +18,17 @@ namespace UnityEngine
     {
         static readonly JsonSerializerOptions Options=new JsonSerializerOptions{IncludeFields=true,IgnoreReadOnlyProperties=true};
         public static T FromJson<T>(string text)=>JsonSerializer.Deserialize<T>(text,Options);
+        // Like Unity's overwrite API, leave absent fields at the caller's
+        // initial value. The ordinary JSON constructor would fill them in.
+        public static void FromJsonOverwrite(string text,object target)
+        {
+            try{
+                using var doc=JsonDocument.Parse(text);
+                foreach(var field in target.GetType().GetFields())
+                    if(doc.RootElement.TryGetProperty(field.Name,out var value))
+                        field.SetValue(target,value.Deserialize(field.FieldType,Options));
+            }catch(JsonException e){throw new ArgumentException("Invalid JSON",e);}
+        }
         public static string ToJson(object obj)=>JsonSerializer.Serialize(obj,Options);
     }
 }
@@ -57,6 +68,10 @@ internal static class CollectionTest
     }
     static string SourcePath=>Journal.PathOf(AlbumBank.FileKey);
     static void Reset(string key)=>Journal.Root=Path.Combine(local,key);
+    static string Problem(AlbumBank bank)
+    {
+        try{bank.Read();return null;}catch(Exception e){return AlbumBank.Problem(e);}
+    }
     static void CheckSame(Action f,string name)
     {
         string a=File.ReadAllText(SourcePath);
@@ -306,6 +321,176 @@ internal static class CollectionTest
         Journal.Release();
         Check(!Journal.ViewOnly&&!Journal.Newer,"the next profile starts afresh");
     }
+    static void InterruptedOrders(AlbumRules rules)
+    {
+        Reset("interrupted-orders");
+        var a=new AlbumBank(rules,new First());
+        var b=new AlbumBank(rules,new Last());
+        var policy=rules.Policy;
+        var pack=policy.packs.First(p=>p.common==policy.size);
+        var card=rules.Draw(pack,0,false,false,new First());
+        var initial=new AlbumLedger{balance=3*policy.price};
+        initial.Credit(card,true);initial.Credit(card,false);
+        initial.ink[0]=policy.craft;
+        Journal.Store(AlbumBank.FileKey,initial);
+        a.Win("seed");
+        var offer=a.Read();
+        // B exited after committing but before showing its result. No UI state
+        // or animation is needed to recover the pull or reject a repeated click.
+        b.Open(pack.key,1,offer.Version);
+        var saved=a.Read();
+        Check(saved.history.Single().revision==saved.revision&&saved.balance==offer.balance-policy.price&&
+            saved.stock.Sum(s=>s.count)==2+policy.size,"opening is durable before presentation");
+        CheckSame(()=>Throws<InvalidOperationException>(()=>a.Open(pack.key,1,offer.Version),
+            "replay after lost acknowledgement"),"a lost acknowledgement does not debit twice");
+        var main=File.ReadAllBytes(SourcePath);
+        string backup=SourcePath+".bak";
+        var prior=File.ReadAllBytes(backup);
+        Check(offer.Version==JsonUtility.FromJson<AlbumLedger>(File.ReadAllText(backup)).Version,
+            "A's stale quote exactly matches B's backup");
+        File.WriteAllText(SourcePath,"{bad");
+        var prices=new Dictionary<string,int>{{"pet/2",1}};
+        CheckSame(()=>{
+            // No preliminary Read here. Recheck under the writer lock.
+            Throws<InvalidOperationException>(()=>a.Open(pack.key,1,offer.Version),"stale order on backup");
+            var peek=a.Read();
+            Check(peek.Version==offer.Version&&Journal.NeedsRecovery(AlbumBank.FileKey),"backup is visible, not current");
+            Throws<InvalidOperationException>(()=>a.Unlock(prices,peek.Version),"outfit on backup");
+            Throws<InvalidOperationException>(()=>a.Craft(card.id,peek.Version),"craft on backup");
+            Throws<InvalidOperationException>(()=>a.Salvage(card.id,card.power,card.coat,1,peek.Version),"salvage on backup");
+        },"no order overwrites the damaged primary");
+        Check(prior.SequenceEqual(File.ReadAllBytes(backup)),"orders keep the last readable copy intact");
+        File.Move(SourcePath,SourcePath+".aside");
+        Check(a.Read().Version==offer.Version&&Journal.NeedsRecovery(AlbumBank.FileKey),"lone backup available for inspection");
+        Throws<InvalidOperationException>(()=>b.Open(pack.key,1,offer.Version),"purchase with missing primary");
+        Check(!File.Exists(SourcePath)&&prior.SequenceEqual(File.ReadAllBytes(backup)),"a purchase cannot promote a backup");
+        File.WriteAllBytes(SourcePath,main);
+        Check(b.Read().Version==saved.Version&&!Journal.NeedsRecovery(AlbumBank.FileKey),"another writer repaired the primary");
+        a.Salvage(card.id,card.power,card.coat,1,saved.Version);
+        Check(a.Read().Stack(card.id,card.power,card.coat).bound==1,"repaired primary accepts a fresh order");
+    }
+    static void UnavailableLedger(AlbumRules rules)
+    {
+        Reset("unavailable");
+        var bank=new AlbumBank(rules,new First());
+        bank.Win("before");bank.Win("current");
+        var main=bank.Read();
+        var backup=File.ReadAllBytes(SourcePath+".bak");
+        CheckSame(()=>{
+            using(new FileStream(SourcePath,FileMode.Open,FileAccess.Read,FileShare.None)){
+                Throws<IOException>(()=>bank.Read(),"fallback on transient read failure");
+                Throws<IOException>(()=>bank.Win("queued"),"award while the primary is busy");
+                Check(Problem(bank)=="book.unavailable","a busy book asks to close the other window");
+            }
+        },"a busy file is not a damaged save");
+        Check(!Journal.NeedsRecovery(AlbumBank.FileKey)&&bank.Read().Version==main.Version,"busy read never rolls back");
+        main.schema++;
+        File.WriteAllText(SourcePath,JsonUtility.ToJson(main));
+        CheckSame(()=>{
+            Throws<NotSupportedException>(()=>bank.Read(),"downgrade to older ledger");
+            Throws<NotSupportedException>(()=>bank.Win("queued"),"overwrite of a newer schema from backup");
+            Check(Problem(bank)=="book.version","a newer book asks for a newer game");
+        },"future data is not replaced with a stale copy");
+        // Even if the reader cannot bind a field before seeing the schema.
+        File.WriteAllText(SourcePath,"{\"ink\":{\"N\":30},\"schema\":2}");
+        CheckSame(()=>Throws<NotSupportedException>(()=>bank.Win("queued"),"newer schema with different field types"),
+            "a type change cannot make a newer wallet look corrupt");
+        using(var oversized=new FileStream(SourcePath,FileMode.Open,FileAccess.Write))oversized.SetLength(4*1024*1024+1);
+        Throws<NotSupportedException>(()=>bank.Win("queued"),"rollback from an oversized ledger");
+        Check(new FileInfo(SourcePath).Length==4*1024*1024+1&&backup.SequenceEqual(File.ReadAllBytes(SourcePath+".bak")),
+            "neither copy replaced while the current one is unavailable");
+        main.schema--;
+        File.WriteAllText(SourcePath,JsonUtility.ToJson(main));
+        Check(bank.Win("queued")&&!bank.Win("queued")&&bank.Read().balance==3*rules.Policy.win,
+            "the queued win can be applied once with the compatible ledger");
+        // Two bad copies are not the same as one bad copy and one that is only busy or newer.
+        // The message for a damaged book asks to move both files away.
+        File.WriteAllText(SourcePath,"{bad}");
+        CheckSame(()=>{
+            using(new FileStream(SourcePath+".bak",FileMode.Open,FileAccess.Read,FileShare.None)){
+                Throws<IOException>(()=>bank.Win("busy-backup"),"award while the backup is busy");
+                Check(Problem(bank)=="book.unavailable","a busy backup may still be good");
+            }
+        },"a damaged book waits for its busy backup");
+        Check(bank.Read().Version==main.Version&&bank.Win("repair")&&!Journal.NeedsRecovery(AlbumBank.FileKey),
+            "the next win puts the backup back in use");
+        main.schema++;
+        File.WriteAllText(SourcePath,"{bad}");File.WriteAllText(SourcePath+".bak",JsonUtility.ToJson(main));
+        Check(Problem(bank)=="book.version","a backup of a newer game asks for that game");
+    }
+    static void ConcurrentOrders(AlbumRules rules)
+    {
+        Reset("concurrent-orders");
+        var a=new AlbumBank(rules,new First());
+        var b=new AlbumBank(rules,new First());
+        var policy=rules.Policy;
+        var pack=policy.packs.First(p=>p.common==policy.size);
+        var card=rules.Draw(pack,0,false,false,new First());
+        a.Win("chapter/0",new[]{card.id});
+        // Both windows could pay even in sequence; insufficient funds must
+        // not conceal a missing version check on the second confirmation.
+        for(int i=0;a.Read().balance<3*policy.price;i++)a.Win("duel/"+i);
+        a.Open(pack.key,1,a.Read().Version);
+        AlbumLedger Race(Action<AlbumBank,(int revision,string stamp)> commit,string name){
+            var first=a.Read();
+            var second=b.Read();
+            bool one=false,two=false;
+            bool Try(AlbumBank bank,AlbumLedger quote){
+                try{commit(bank,quote.Version);return true;}
+                catch(InvalidOperationException){return false;}
+            }
+            Parallel.Invoke(()=>one=Try(a,first),()=>two=Try(b,second));
+            var after=a.Read();
+            Check(one!=two&&after.revision==first.revision+1&&after.Version==b.Read().Version,name);
+            return after;
+        }
+        var balance=a.Read().balance;
+        var opened=Race((bank,v)=>bank.Open(pack.key,1,v),"parallel pack confirmation");
+        var pile=opened.Stack(card.id,card.power,card.coat);
+        Check(opened.balance==balance-policy.price&&opened.history.Count==2&&pile.bound==1&&pile.Free>=12,"only one order paid");
+        var salvaged=Race((bank,v)=>bank.Salvage(card.id,card.power,card.coat,6,v),"parallel salvage");
+        Check(salvaged.ink[0]==2*policy.craft&&salvaged.Owned(card.id)==pile.count-6,"only six free copies used");
+        var made=Race((bank,v)=>bank.Craft(card.id,v),"parallel craft");
+        Check(made.ink[0]==policy.craft&&made.Owned(card.id)==pile.count-5&&made.stock.Sum(s=>s.bound)==1,
+            "one new card and the protected gift");
+        var attributes=File.GetAttributes(SourcePath);
+        try{
+            File.SetAttributes(SourcePath,attributes|FileAttributes.ReadOnly);
+            CheckSame(()=>Throws<UnauthorizedAccessException>(()=>a.Open(pack.key,1,made.Version),
+                "read-only pack order"),"failed save keeps the previous order");
+        }finally{File.SetAttributes(SourcePath,attributes);}
+        Check(!Directory.EnumerateFiles(Journal.Root,"*.new").Any()&&b.Read().Version==made.Version,
+            "no staging file or version left by the failed order");
+    }
+    static void IncompleteLedger(AlbumRules rules)
+    {
+        Check(Journal.HasArrays(" { \"pins\" : [\"a\\\"b\", \"[}\"] ,\n \"slots\" : [ {\"pins\":false} ] }","pins","slots"),
+            "arrays tolerate whitespace and escaped quotes");
+        Check(!Journal.HasArrays("{\"text\":\"\\\"pins\\\":[]\", \"data\":{\"pins\":[]}, \"slots\":[]}","pins","slots"),
+            "nested names and strings are not top-level arrays");
+        Check(!Journal.HasArrays("{\"pins\":[],\"pins\":[]}","pins")&&
+            !Journal.HasArrays("{\"pins\":null}","pins")&&!Journal.HasArrays("{\"pins\":\"[]\"}","pins"),
+            "reject repeated arrays and wrong types");
+        Reset("incomplete");
+        var bank=new AlbumBank(rules,new First());
+        bank.Win("chapter/0");
+        using var json=JsonDocument.Parse(File.ReadAllText(SourcePath));
+        var fields=json.RootElement.EnumerateObject().ToArray();
+        foreach(string key in new[]{"rewards","stock","balance","history","promises","goods","ink","revision","schema"}){
+            var missing=fields.Where(p=>p.Name!=key).ToDictionary(p=>p.Name,p=>p.Value);
+            File.WriteAllText(SourcePath,JsonSerializer.Serialize(missing));
+            CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("chapter/0"),"ledger without "+key),
+                "no duplicate award or reset without "+key);
+            Check(Problem(bank)=="book.damaged","a book without "+key+" is damaged, not busy");
+        }
+        File.WriteAllText(SourcePath,"{bad}");
+        Check(Problem(bank)=="book.damaged","so is one that is not JSON");
+        // The last primary lacks schema, the backup lacks balance.
+        var older=fields.Where(p=>p.Name!="balance").ToDictionary(p=>p.Name,p=>p.Value);
+        File.WriteAllText(SourcePath+".bak",JsonSerializer.Serialize(older));
+        CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("other"),"complementary broken records"),
+            "a backup never inherits fields from an incomplete primary");
+    }
     static void Ledger(AlbumRules rules)
     {
         Reset("two-windows");
@@ -526,6 +711,10 @@ internal static class CollectionTest
         }
         Policy(rules,json,mapped);
         RecoveredOrders(rules);
+        InterruptedOrders(rules);
+        UnavailableLedger(rules);
+        ConcurrentOrders(rules);
+        IncompleteLedger(rules);
         Ledger(rules);
         BusyFile(rules);
         NewerFormat(rules);

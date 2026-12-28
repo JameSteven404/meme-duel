@@ -64,12 +64,49 @@ namespace MemeDuel
         static void RequireWriter(){if(ViewOnly)throw new InvalidOperationException(ViewOnlyText);}
         public static void DismissWarning()=>Warning=null;
 
-        // Do not surface storage keys such as "collection" or "pending-<id>".
+        // Unity can materialise an absent list as an empty one even with
+        // FromJsonOverwrite. Check the shape of required, top-level arrays
+        // in the game's own JSON after decoding. Never match text inside a
+        // receipt, a nested object, or an escaped string. No per-card copies.
+        internal static bool HasArrays(string json,params string[] names)
+        {
+            if(json==null||names.Length>31)return false;
+            int depth=0,seen=0;
+            for(int i=0;i<json.Length;i++){
+                char token=json[i];
+                if(token=='{'||token=='['){depth++;continue;}
+                if(token=='}'||token==']'){if(--depth<0)return false;continue;}
+                if(token!='"')continue;
+                int first=++i;
+                while(i<json.Length&&json[i]!='"'){
+                    if(json[i]=='\\')i++;
+                    i++;
+                }
+                if(i>=json.Length)return false;
+                if(depth!=1)continue;
+                int pos=i+1;
+                while(pos<json.Length&&char.IsWhiteSpace(json[pos]))pos++;
+                if(pos==json.Length||json[pos++]!=':')continue;
+                for(int k=0;k<names.Length;k++){
+                    string key=names[k];
+                    if(key.Length!=i-first||string.CompareOrdinal(json,first,key,0,key.Length)!=0)continue;
+                    while(pos<json.Length&&char.IsWhiteSpace(json[pos]))pos++;
+                    int bit=1<<k;
+                    if((seen&bit)!=0||pos==json.Length||json[pos]!='[')return false;
+                    seen|=bit;
+                    break;
+                }
+            }
+            return depth==0&&seen==(1<<names.Length)-1;
+        }
+
+        // Do not surface storage keys such as "ledger" or "pending-<id>".
         // Labels are translated with the rest of the sentence when displayed.
         static string SaveLabel(string file)
         {
             if(file=="player")return "hồ sơ";
-            if(file=="collection"||file=="ledger")return "“Bộ sưu tập”";
+            if(file=="collection")return "“Kho bài”";
+            if(file=="ledger")return "“Sổ sưu tầm”";
             if(file=="framing")return "“Căn ảnh”";
             if(file=="last"||file.StartsWith("replay-",StringComparison.Ordinal))return "“Ván đã chơi”";
             if(file.StartsWith("practice-",StringComparison.Ordinal))return "“Tập mở màn”";
@@ -103,39 +140,64 @@ namespace MemeDuel
                 catch(IOException e) when(Busy(e)&&tries<10){Thread.Sleep(20);}
             }
         }
-        static T Parse<T>(string path,Func<T,bool> accept) where T:class
+        // File.Exists conflates absence with access errors. A writer must not
+        // initialize an empty wallet when the old one simply cannot be read.
+        static bool ExistsForWrite(string path)
         {
-            if(new FileInfo(path).Length>Limit)throw new InvalidDataException("Bản lưu vượt 4 MB.");
+            try{
+                if((File.GetAttributes(path)&FileAttributes.Directory)!=0)
+                    throw new IOException("Đường dẫn bản lưu không phải tệp.");
+                return true;
+            }catch(FileNotFoundException){return false;}
+        }
+        static T Parse<T>(string path,Func<T,bool> accept,Func<string,T> decode) where T:class
+        {
+            if(new FileInfo(path).Length>Limit){
+                if(decode!=null)throw new NotSupportedException("Bản lưu vượt 4 MB.");
+                throw new InvalidDataException("Bản lưu vượt 4 MB.");
+            }
             string data=Text(path).Trim();
             if(data.Length<3||data[0]!='{'||data[data.Length-1]!='}')
                 throw new InvalidDataException("Bản lưu bị thiếu dữ liệu.");
-            var result=JsonUtility.FromJson<T>(data);
+            var result=decode==null?JsonUtility.FromJson<T>(data):decode(data);
             if(result==null||accept!=null&&!accept(result))
                 throw new InvalidDataException("Dữ liệu không khớp với bản lưu này.");
             return result;
         }
 
-        public static T Read<T>(string file,Func<T,bool> accept=null,bool refresh=false) where T:class
+        public static T Read<T>(string file,Func<T,bool> accept=null,bool refresh=false) where T:class=>
+            Read(file,accept,refresh,null);
+        internal static T ReadTransaction<T>(string file,Func<string,T> decode,Func<T,bool> accept) where T:class=>
+            Read(file,accept,true,decode??throw new ArgumentNullException(nameof(decode)));
+        static T Read<T>(string file,Func<T,bool> accept,bool refresh,Func<string,T> decode) where T:class
         {
             var path=PathOf(file);
-            if(!Has(file))return null;
+            if(decode!=null){
+                if(!ExistsForWrite(path)&&!ExistsForWrite(path+".bak"))return null;
+            }else if(!Has(file))return null;
             try{
-                var primary=Parse(path,accept);
+                var primary=Parse(path,accept,decode);
                 // Only a validated re-read under the writer lock may lift this
                 // flag. A read-only peek at a replay must not clear it.
                 if(refresh)fallback.Remove(path);
                 return primary;
             }
-            catch(Exception error){
+            // Only missing or malformed bytes justify rolling back a transaction.
+            // A sharing violation or a newer save format must leave both copies alone.
+            catch(Exception error) when(decode==null||error is FileNotFoundException||
+                error is InvalidDataException||error is ArgumentException){
                 // A writer waits for a file that is only busy. The copy before it would replace it.
                 if(refresh&&Busy(error))throw;
                 fallback.Add(path);
                 if(!File.Exists(path+".bak"))throw;
                 try{
-                    var backup=Parse(path+".bak",accept);
+                    var backup=Parse(path+".bak",accept,decode);
                     if(warned.Add(path))Warning="Đang dùng bản dự phòng của "+SaveLabel(file)+". Tệp cũ được giữ riêng khi lưu.";
                     return backup;
-                }catch(Exception){throw new InvalidDataException("Không đọc được bản lưu hoặc bản dự phòng.",error);}
+                // A transaction must know a backup that is only busy or newer from one that is damaged too.
+                }catch(Exception e) when(decode==null||!Busy(e)&&e is not NotSupportedException){
+                    throw new InvalidDataException("Không đọc được bản lưu hoặc bản dự phòng.",error);
+                }
             }
         }
 

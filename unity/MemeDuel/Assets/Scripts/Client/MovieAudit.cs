@@ -317,7 +317,7 @@ namespace MemeDuel
             string take=Option("-duelTake")??"demo";
             profile.shortEffects=profile.reduced=profile.muted=false;profile.coach=true;
             opener=0;profile.home=db.Preset("meo");profile.away=db.Preset("ai-hoi");
-            profile.difficulty=1;profile.familiar=0;profile.neon=take!="demo"&&take!="menus"&&take!="candidates"&&take!="themes"&&take!="controls";profile.skin=0;Apply();
+            profile.difficulty=1;profile.familiar=0;profile.neon=take!="demo"&&take!="menus"&&take!="candidates"&&take!="themes"&&take!="book"&&take!="controls";profile.skin=0;Apply();
             stage.PrintsOnly=true; // Never include private local files in a demo export.
             // These takes cut straight to a duel. Let both halves finish loading and
             // the cat's initial greeting settle before starting either recording clock.
@@ -336,6 +336,7 @@ namespace MemeDuel
             else if(take=="entry")yield return EntryMovie();
             else if(take=="feedback")yield return FeedbackTour();
             else if(take=="themes")yield return ThemeTour();
+            else if(take=="book")yield return BookTour();
             else if(take=="candidates")yield return CandidateTour();
             else if(take=="album")yield return AlbumMovie();
             else if(take=="academy")yield return AcademyMovie();

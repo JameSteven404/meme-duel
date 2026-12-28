@@ -38,7 +38,7 @@ namespace MemeDuel
         {
             if(!isAudit)return;
             Debug.Log("Audit • "+audit+" • "+scenario);
-            if(scenario=="candidates"||scenario=="companions"||scenario=="ornaments"||scenario=="movie"||scenario=="chain"||scenario=="impact"||scenario=="festival"||scenario=="feedback"||scenario=="sounds"||scenario=="clip")Time.captureFramerate=30;
+            if(scenario=="book"||scenario=="candidates"||scenario=="companions"||scenario=="ornaments"||scenario=="movie"||scenario=="chain"||scenario=="impact"||scenario=="festival"||scenario=="feedback"||scenario=="sounds"||scenario=="clip")Time.captureFramerate=30;
             else if(scenario=="click")Time.captureFramerate=24;
             else if(scenario=="motion"||scenario=="fight"||scenario=="burst"||scenario=="clan"||scenario=="popcat")Time.captureFramerate=60;
             StartCoroutine(AuditGuard());
@@ -106,6 +106,7 @@ namespace MemeDuel
             if(scenario=="click"){yield return ClickTest();yield break;}
             if(scenario=="album"){yield return AlbumTest();yield break;}
             if(scenario=="ledger"){yield return LedgerTest();yield break;}
+            if(scenario=="book"){yield return BookTour();yield break;}
             if(scenario=="names"){yield return SummonNamesTest();yield break;}
             if(scenario=="stone"){yield return StoneTest();yield break;}
             if(scenario=="popcat"){yield return PopCatTest();yield break;}

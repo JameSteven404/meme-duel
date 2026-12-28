@@ -94,22 +94,26 @@ namespace MemeDuel
                 if(!FreeTurn&&!DrawerOpen)return;
                 if(DrawerOpen&&DrawerFolded)Unfold();
                 Hint();
-            }else if(!FreeTurn)return;
-            else if(key==KeyCode.Return||key==KeyCode.KeypadEnter){
-                if((uint)picked>=Picks.Length)return;
+            }else if(key==KeyCode.Return||key==KeyCode.KeypadEnter){
+                if(!FreeTurn||(uint)picked>=Picks.Length)return;
                 if(methods.Count==0){if(!PhaseHint)return;}
                 else if((uint)moveGroup>=methods.Count||methods[moveGroup]!=picked)return;
                 G.Touch?.Invoke();
                 ChooseAction(moveGroup);
                 return;
             }else if(key==KeyCode.RightArrow||key==KeyCode.LeftArrow){
-                if(methods.Count<2)return;
+                if(!FreeTurn||methods.Count<2)return;
                 int step=key==KeyCode.RightArrow?1:methods.Count-1;
                 SetMethod((moveGroup+step)%methods.Count);
             }else{
                 int hand=(int)key-(int)KeyCode.Alpha1;
                 if((uint)hand>=9||hand>=Board.sides[0].hand.Length)return;
+                if(!FreeTurn&&Touch(Zone.Hand,0,hand))return;
                 Select(Zone.Hand,0,hand);
+            }
+            if(selectedId>=0){
+                pointerAtSelection=Mouse;
+                preview=(-2,-1,0);approachUntil=0;
             }
             if(picked>=0&&picked!=before)FeedbackFocus();
         }

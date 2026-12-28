@@ -14,6 +14,10 @@ namespace MemeDuel
             void Frame(float a,float b,float w,float h,float radius=3)=>Border(R(x+a,y+b,w,h),fill,ink,radius,3);
             void Dot(float a,float b,float size)=>Box(R(x+a-size/2,y+b-size/2,size,size),ink,size*.5f);
             switch(icon){
+                case 14: // foil pack, with a torn seam and a four-point mark
+                    Frame(-13,-17,26,34,2);
+                    Stroke(-12,-11,12,-11,2);Stroke(-12,11,12,11,2);
+                    Diamond(x,y,10,ink);Diamond(x+15,y-11,6,ink);break;
                 case 0: // album
                     Frame(-17,-14,34,28);Stroke(-8,-13,-8,13);Diamond(x+4,y,9,ink);
                     Stroke(-20,-6,-13,-6);Stroke(-20,6,-13,6);break;
