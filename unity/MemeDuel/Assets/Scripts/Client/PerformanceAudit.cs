@@ -313,6 +313,7 @@ namespace MemeDuel
             PlayClip(index);
             yield return Drawn;
             log.End("replay_open",clip:index);
+            Verify(prints.ReadAtOnce>1,"the faces of a replay are read together "+prints.ReadAtOnce);
             bool portrait=false,contact=false,strike=false;
             while(playingReplay||stage.Busy){
                 log.Begin();

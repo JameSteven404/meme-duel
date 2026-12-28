@@ -138,20 +138,56 @@ namespace MemeDuel
             bool wanted=duel?cache.Count<room:previewUse==PreviewUse.Gallery&&gallery;
             previewUse=PreviewUse.Gallery;
             if(!valid||!wanted||cache.ContainsKey(id)||Customized(id)||NeedsRepair(id))return;
+            if(!Upload(id,previewBytes))return;
+            if(duel){unusedFaces.Add(id);PreparedFaces++;}
+            uploadedAt=Time.frameCount;
+        }
+        bool Upload(int id,byte[] pixels)
+        {
             Texture2D tex=null;
             try{
                 // md_decode returns bottom-up sRGB bytes with opaque alpha.
                 // Match the full card's mip chain and filtering exactly.
                 tex=new Texture2D(FaceW,FaceH,TextureFormat.RGBA32,true,false);
                 SetupFace(tex,library.cards[id].original.code);
-                tex.SetPixelData(previewBytes,0);
+                tex.SetPixelData(pixels,0);
                 tex.Apply(true,true);
                 cache[id]=tex;
-                if(duel){unusedFaces.Add(id);PreparedFaces++;}
                 touched[id]=Time.frameCount-1; // prepared, never an actual draw pin
-                uploadedAt=Time.frameCount;
+                return true;
             }catch(Exception e)when(e is UnityException||e is ArgumentException){
                 if(tex!=null)UnityEngine.Object.Destroy(tex);
+                return false;
+            }
+        }
+
+        internal int ReadAtOnce{get;private set;}
+        // A replay opens on a table that already shows up to eleven faces. One after another
+        // they hold the picture for 10 ms each, so decode them side by side and wait once.
+        // A face that fails here takes the ordinary path when it is drawn.
+        internal void ReadTogether(IEnumerable<int> faces)
+        {
+            ReadAtOnce=0;
+            var ids=new List<int>();
+            foreach(int id in faces)
+                if(id>=0&&!ids.Contains(id)&&!cache.ContainsKey(id)&&!Customized(id)&&!NeedsRepair(id))ids.Add(id);
+            if(ids.Count<2)return;
+            string folder=Path.Combine(Application.streamingAssetsPath,"Print");
+            var files=ids.ConvertAll(id=>Path.Combine(folder,library.cards[id].original.code+".jpg"));
+            var decoded=new IntPtr[ids.Count];
+            Parallel.For(0,decoded.Length,i=>{
+                try{
+                    var data=ImageFile.Read(files[i]);
+                    if(md_decode(data,(UIntPtr)data.Length,out uint w,out uint h,out IntPtr pixels)!=0)return;
+                    if(w==FaceW&&h==FaceH)decoded[i]=pixels;else md_pixels_release(pixels,w,h);
+                }catch(Exception){}
+            });
+            var bytes=new byte[FaceW*FaceH*4];
+            for(int i=0;i<decoded.Length;i++){
+                if(decoded[i]==IntPtr.Zero)continue;
+                Marshal.Copy(decoded[i],bytes,0,bytes.Length);
+                md_pixels_release(decoded[i],FaceW,FaceH);
+                if(Upload(ids[i],bytes))ReadAtOnce++;
             }
         }
     }

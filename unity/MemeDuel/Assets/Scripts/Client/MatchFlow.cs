@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using static MemeDuel.DuelStage;
 
@@ -116,6 +117,7 @@ namespace MemeDuel
             packet=initial;raisedIndex=-1;stepLog=0;taken.Clear();replies=Replies.Auto;plan=null;WindClock();ForgetScenes();
             stage.CancelScene();
             Change(Place.Arena);
+            if(playback)prints.ReadTogether(ShownFaces(initial.state));
             Apply();
             if(!playback)LandPassage();else passage=null;
             stage.ResetCompanions();
@@ -124,6 +126,16 @@ namespace MemeDuel
             wait=initial.state.actor==1?.87f:.24f;
             BeginHistory(Board);
             if(episode==0 && profile.coach && !playback && Board.rev==0 && match.tape!=null)Hint();
+        }
+        static IEnumerable<int> ShownFaces(Board b)
+        {
+            foreach(int id in b.sides[0].hand)yield return id;
+            foreach(var side in b.sides){
+                foreach(var unit in side.units)if(!unit.hidden)yield return unit.id;
+                foreach(var card in side.supports)if(!card.hidden)yield return card.id;
+                if(!side.groundHidden)yield return side.ground;
+                if(side.grave.Length>0)yield return side.grave[side.grave.Length-1];
+            }
         }
         void LoadGame(string file)
         {
