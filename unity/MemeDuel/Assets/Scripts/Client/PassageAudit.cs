@@ -65,6 +65,14 @@ namespace MemeDuel
             var written=File.GetLastWriteTimeUtc(Journal.PathOf("player"));
             Home();
             Verify(File.GetLastWriteTimeUtc(Journal.PathOf("player"))==written,"nothing changed, nothing written");
+
+            // The faces of earlier matches make way for the decks of the next one.
+            for(int id=0;id<70;id++)prints.Get(id);
+            yield return Drawn;BeginLines(0,0);
+            for(int k=0;k<1200&&prints.ReadingFaces;k++)yield return Drawn;
+            Verify(SystemInfo.graphicsMemorySize<4096||Array.TrueForAll(db.PlayDeck(db.Preset("meo")).main,code=>prints.Loaded(db.Id(code))),
+                "the next deck is read ahead when the store is full");
+            Home();
         }
         // A player spends longer in the menus than a test does.
         IEnumerator MatchPrepared()
