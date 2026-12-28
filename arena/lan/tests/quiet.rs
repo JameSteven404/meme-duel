@@ -26,8 +26,14 @@ fn crowd(port: u16) -> Vec<TcpStream> {
         .map(|_| TcpStream::connect(("127.0.0.1", port)).unwrap())
         .collect();
     // Vài kết nối nói dở rồi thôi. Độ dài 48 là của lời bắt tay thật.
-    for s in &mut all[6..] {
+    for s in &mut all[6..9] {
         s.write_all(&[0, 48, 7]).unwrap();
+    }
+    // Số còn lại gửi đủ byte nhưng khai dài hơn.
+    let mut long = [7; 50];
+    long[..2].copy_from_slice(&[0, 128]);
+    for s in &mut all[9..] {
+        s.write_all(&long).unwrap();
     }
     all
 }

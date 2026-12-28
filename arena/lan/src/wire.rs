@@ -173,7 +173,8 @@ impl Wire {
             builder.build_responder()
         }
         .map_err(|_| Fault::Internal)?;
-        let mut buf = [0; 128];
+        // Both messages are this long. A caller that announces more must not be waited for.
+        let mut buf = [0; HELLO];
         for write in [initiator, !initiator] {
             if write {
                 let n = hs
