@@ -79,6 +79,13 @@ namespace MemeDuel
         {
             Mist();yield return null;
             Hole();yield return null;
+            // What the library needs when it first opens, one thing a frame.
+            examples??=new AlbumExamples(db);yield return null;
+            db.Evidence(0);yield return null;
+            GradeOf(0);yield return null;
+            var wall=Resources.LoadAsync<Texture2D>(StoneArt.WallKey);
+            while(!wall.isDone)yield return null;
+            StoneArt.Wall();yield return null;
             var watch=Stopwatch.StartNew();
             foreach(var type in new[]{typeof(DuelStage),typeof(DuelClient),typeof(DuelFamiliar)})
                 foreach(var method in type.GetMethods(BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly)){
@@ -89,6 +96,7 @@ namespace MemeDuel
                     yield return null;watch.Restart();
                 }
             if(!Stone)yield break;
+            yield return null;
             var off=C(0x6d7796);
             foreach(var (mine,hot,rim) in new[]{(true,false,Mint),(false,false,RoseText),(true,false,PhaseGold),
                 (true,true,PhaseGold),(true,true,Mint),(true,false,FocusGold),(true,true,FocusGold)}){SealFace(mine,hot,rim);yield return null;}

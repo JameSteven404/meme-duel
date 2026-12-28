@@ -99,9 +99,11 @@ namespace MemeDuel
             if(kept)return kept;
             const int n=256;
             var px=new Color32[n*n];
-            for(int y=0;y<n;y++)for(int x=0;x<n;x++){
+            // The four quarters are the same picture, mirrored.
+            for(int y=0;y<n/2;y++)for(int x=0;x<n/2;x++){
                 float d=new Vector2(x+.5f-n/2,y+.5f-n/2).magnitude/(n/2);
-                px[y*n+x]=new Color(1,1,1,alpha(d));
+                int right=n-1-x,top=(n-1-y)*n;
+                px[y*n+x]=px[y*n+right]=px[top+x]=px[top+right]=new Color(1,1,1,alpha(d));
             }
             kept=new Texture2D(n,n,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};
             kept.SetPixels32(px);kept.Apply(false,true);

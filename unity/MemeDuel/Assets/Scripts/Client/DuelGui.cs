@@ -40,7 +40,8 @@ namespace MemeDuel
         public static Rect Inset(Rect r,float delta)=>R(r.x+delta,r.y+delta,r.width-2*delta,r.height-2*delta);
         public static void Begin()
         {
-            if(fonts==null)fonts=new[]{Font("BeVietnamPro-Medium"),Font("BeVietnamPro-ExtraBold"),
+            bool first=fonts==null;
+            if(first)fonts=new[]{Font("BeVietnamPro-Medium"),Font("BeVietnamPro-ExtraBold"),
                 Font("BeVietnamPro-ExtraBold"),Font("BarlowCondensed-ExtraBold"),Font("BarlowCondensed-ExtraBold"),
                 Font("BeVietnamPro-BlackItalic")};
             save=GUI.matrix;
@@ -51,6 +52,8 @@ namespace MemeDuel
             Consumed=Block=false;HudAlpha=1;
             GUI.color=Color.white;
             GUI.contentColor=Color.white;
+            // A card name has an emoji, and the first one loads the font of Windows for it: 60 ms, better before the first picture.
+            if(first)Width("\U0001F976",14,Face.Bold,true);
         }
         public static void End()
         {

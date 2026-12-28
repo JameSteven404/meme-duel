@@ -18,7 +18,7 @@ namespace MemeDuel
             var clock=isAudit&&scenario=="performance"?System.Diagnostics.Stopwatch.StartNew():null;
             double examplesMs=0,indexMs=0;
             if(libraryRoom==null){
-                examples=new AlbumExamples(db);
+                examples??=new AlbumExamples(db);
                 if(clock!=null)examplesMs=clock.Elapsed.TotalMilliseconds;
                 libraryRoom=new CollectionRoom(db,prints,examples,ShowExample,OpenClipRoom,preparedTitles){RefreshOwn=RefreshOwnDeck,GradeOf=GradeOf};
                 preparedTitles=null;
