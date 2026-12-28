@@ -138,7 +138,7 @@ namespace MemeDuel
             int pages=(db.decks.Length+9)/10;
             deckPage=G.Page(R(Edge,Foot-48,224,48),deckPage,pages);
             deckPage=Scroll(R(Edge,200,640,572),deckPage,pages);
-            if(Button(R(288,Foot-48,400,48),"Chỉnh bộ trong kho bài",null,true,17,true))OpenLibrary(true);
+            if(!settingsAway&&Button(R(288,Foot-48,400,48),"Chỉnh bộ trong kho bài",null,true,17,true))OpenLibrary(true);
         }
         // The two decks are unchanged during a hover. Avoid looking up every
         // card in their lists each time the setup screen is repainted.

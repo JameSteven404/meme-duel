@@ -176,17 +176,26 @@ namespace MemeDuel
             yield return Press("Xem lại ván này");yield return Drawn;
             Verify(isReview&&Board.rev==0&&endStep==length,"the replay starts at the first hand");
             playingReplay=false;
-            var stops=new List<int>{0};int empty=0;
+            var stops=new List<int>{0};int empty=0,retold=0;
+            string Story()=>string.Join(" ",Array.ConvertAll(Board.resolution,l=>l.link.id+":"+l.outcome))+" | "+
+                string.Join(" ",Array.ConvertAll(Board.cues,c=>c.kind+":"+c.id+":"+c.n+":"+c.paid.Length));
             while(Board.rev<endStep){
                 waitingForSeal=false;stage.CancelScene();yield return Drawn;
                 Step(1);stops.Add(Board.rev);
+                // Going back and on again opens the table in the middle of a chain or a blow, and tells the same story.
+                if(Board.resolution.Length>1||Array.Exists(Board.cues,c=>c.kind=="attack")){
+                    int at=Board.rev;string story=Story();
+                    stage.CancelScene();Step(-1);stage.CancelScene();Step(1);
+                    Verify(Board.rev==at&&Story()==story,"the same scene after a step back at rev "+at+"\n"+story+"\n"+Story());
+                    retold++;
+                }
                 if(Board.cues.Length==0&&Board.resolution.Length==0)empty++;
                 if(stops.Count is 6 or 30){yield return Drawn;yield return Drawn;Snap("replay-"+stops.Count);}
             }
             stage.CancelScene();yield return Drawn;
             Verify(Board.Over&&Board.turn==turns&&JsonUtility.ToJson(Board.sides[0])==end,"the replay ends as the match did");
             Verify(stops.Count<length,"passing is not a step of its own");
-            Debug.Log("Audit • replay "+stops.Count+" stops of "+length+" answers, "+empty+" without a cue");
+            Debug.Log("Audit • replay "+stops.Count+" stops of "+length+" answers, "+empty+" without a cue, "+retold+" told twice");
             for(int k=stops.Count-2;k>=Math.Max(0,stops.Count-12);k--){
                 Step(-1);yield return Drawn;
                 Verify(Board.rev==stops[k],"back to the stop before");

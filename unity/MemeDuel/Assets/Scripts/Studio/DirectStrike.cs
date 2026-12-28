@@ -17,8 +17,8 @@ namespace MemeDuel
         public bool DirectContact=>Striking&&Direct&&collided;
         float StrikePoint=>strike.Full?strike.WindUp:touchAt*(Direct?ArrivalAt:FightAt);
         public float StrikeAge=>Elapsed-StrikePoint;
-        bool Connected=>Direct&&lifeTo[Shot.dest]<lifeFrom[Shot.dest];
-        float Severity=>Connected?Mathf.Clamp01((lifeFrom[Shot.dest]-lifeTo[Shot.dest])/3200f):0;
+        bool Connected=>Direct&&Shot.n>0;
+        float Severity=>Connected?Mathf.Clamp01(Shot.n/3200f):0;
         float Power=>Connected?(deadly?1.18f:.64f+.46f*Severity):.18f;
 
         void DirectMotion(float p)
@@ -112,7 +112,7 @@ namespace MemeDuel
             var matrix=GUI.matrix;
             G.Rotate(local?5:-5,point);
             int font=Mathf.RoundToInt((78+17*Severity)*scale);
-            var text="−"+(lifeFrom[Shot.dest]-lifeTo[Shot.dest]);
+            var text="−"+Shot.n;
             // Leave space for the outline and rotation, even for five digits.
             font=Mathf.Min(font,Mathf.FloorToInt(570f/text.Length));
             for(int j=0;j<8;j++){

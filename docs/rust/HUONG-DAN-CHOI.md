@@ -25,7 +25,7 @@ Trong một ván tự do, bạn có thể đổi cách ra bài ngay trong cùng 
 | Chọn lệnh trước và tự đặt | Bấm lá rồi kéo thẳng **nút lệnh** tới ô sáng. Vì bạn đã chọn cách ra bài, game giữ lệnh đó khi thả. |
 | Hủy | Khi đang kéo, thả ngoài vùng sáng. Khi đang chọn cách đặt, nhấn **Esc** hoặc bấm chuột phải. Trước khi xác nhận, bạn vẫn giữ lá, nguyên liệu và lượt gọi. |
 
-Các lệnh tùy thuộc vào lá và tình huống. Dùng phím mũi tên để xem từng lựa chọn, nhấn **Enter** để chọn. Meme tag vào có thể được đặt **ngửa ở thế lì**. Phép có thể kích hoạt ngay hoặc úp để dành. Khi nhường chỗ hay ghép meme, bấm từng lá muốn dùng. Kiểm tra số lượng và vị trí trước khi chốt. Bấm lại để bỏ chọn. [Ví dụ nhường chỗ](CHOI-NGAY.md#nhường-chỗ-một-meme).
+Các lệnh tùy thuộc vào lá và tình huống. Dùng phím mũi tên để xem từng lựa chọn, nhấn **Enter** để chọn. Meme tag vào có thể được đặt **ngửa ở thế lì**. Phép có thể kích hoạt ngay hoặc úp để dành. Khi nhường chỗ hay ghép meme, bấm từng lá muốn dùng. Kiểm tra số lượng và vị trí trước khi chốt. Ở lá cuối, bấm thêm lần nữa để chốt. Bấm lá khác nếu muốn đổi. [Ví dụ nhường chỗ](CHOI-NGAY.md#nhường-chỗ-một-meme).
 
 ## Đọc bàn và đi hết một lượt
 
@@ -50,7 +50,7 @@ Bấm một lá lúc đang lập hoặc giải luồng rep để tạm dừng v�
 Vào **Nhật ký → Đã giải luồng rep → Xem luồng rep**. Đọc cột **Kết quả** và bấm lá trong cột **Nguyên nhân** nếu có.
 
 - **Bị chặn** nghĩa là một lá khác đã vô hiệu rep này.
-- **Mất mục tiêu** xảy ra khi đích đã chọn không còn hợp lệ. Nếu lá cần hồi sinh đã rời mộ, game không chọn lá khác thay thế.
+- **Không xử lý được** xuất hiện khi hiệu ứng không làm được gì, thường vì đích đã chọn không còn hợp lệ. Nếu lá cần hồi sinh đã rời mộ, game không chọn lá khác thay thế.
 - Khi **ván đấu đã kết thúc**, các rep còn chờ sẽ không được xử lý.
 
 **Chuyển động → Giảm** tắt phim luồng rep nhưng vẫn giữ nhật ký.

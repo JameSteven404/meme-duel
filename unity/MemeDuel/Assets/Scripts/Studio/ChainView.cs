@@ -33,7 +33,7 @@ namespace MemeDuel
         {
             switch(status){
                 case "negated":return "Bị chặn";
-                case "lost":return "Mất mục tiêu";
+                case "lost":return "Không xử lý được";
                 case "applied":return "Đã áp dụng";
                 case "ended":return "Chưa xử lý";
                 default:return null;

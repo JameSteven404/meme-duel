@@ -163,9 +163,11 @@ namespace MemeDuel
 
         // -2 is empty space, -1 is a concealed card. A concealed card must
         // never inherit the face or live stats of the last visible card.
-        void PointAtCard(int id,int unit=-1,int side=0,Zone zone=Zone.None)
+        int pointedSlot=-1,previewSlot=-1;
+        // Two copies of a card differ by their place. Only a monster also has live numbers to read there.
+        void PointAtCard(int id,int unit=-1,int side=0,Zone zone=Zone.None,int slot=-1)
         {
-            pointedZone=zone;
+            pointedZone=zone;pointedSlot=slot<0?unit:slot;
             cardUnderPointer=id;
             pointedUnit=unit;
             pointedSide=side;
@@ -183,7 +185,7 @@ namespace MemeDuel
                                 _=>-1
             };
             if(id<0||id!=s.id||s.side!=0&&s.concealed)PointAtCard(-1);
-            else PointAtCard(id,s.zone==Zone.Unit?s.index:-1,s.side,s.zone);
+            else PointAtCard(id,s.zone==Zone.Unit?s.index:-1,s.side,s.zone,s.zone==Zone.Back?s.index:-1);
         }
         void ShowBoardRules()
         {
@@ -198,7 +200,7 @@ namespace MemeDuel
             bool reading=ReaderFrame.Contains(Mouse);
             if(!Block&&overlay==Overlay.None&&(selectedId<0||selectedZone!=Zone.None)){
                 bool selected=cardUnderPointer==selectedId&&selectedId>=0&&
-                    (selectedZone==Zone.Unit?selectedIndex==pointedUnit&&selectedSide==pointedSide:pointedUnit<0);
+                    (pointedSlot<0?selectedZone!=Zone.Unit:selectedZone==pointedZone&&selectedIndex==pointedSlot&&selectedSide==pointedSide);
                 // A path from the commands beside a card to the reader on the
                 // left often crosses several other cards. Keep the original page
                 // while moving left, then switch as soon as the pointer settles.
@@ -214,11 +216,11 @@ namespace MemeDuel
                 }else if(cardUnderPointer==-1||selected){
                     preview=(-2,-1,0);
                 }else if(cardUnderPointer>=0){
-                    preview=(cardUnderPointer,pointedUnit,pointedSide);previewZone=pointedZone;
+                    preview=(cardUnderPointer,pointedUnit,pointedSide);previewZone=pointedZone;previewSlot=pointedSlot;
                     previewUntil=uiTime+1f;
                 }else if(uiTime>=previewUntil||InsideCommands)preview=(-2,-1,0);
             }
-            if(preview.id>=0&&cardUnderPointer!=-1)ReadOnBoard(preview.id,false,preview.unit,preview.side,previewPages,previewZone);
+            if(preview.id>=0&&cardUnderPointer!=-1)ReadOnBoard(preview.id,false,preview.unit,preview.side,previewPages,previewZone,previewSlot);
             else if(selectedId>=0)ReadOnBoard(selectedId,true);
             // The tray tells the own card that would answer. What it answers to is worth more here.
             else if(DrawerOpen&&!DrawerFolded&&!(Board.chain.Length>0&&Board.chain[Board.chain.Length-1].side==1)&&reply<faces.Count&&Picks[faces[reply]].id>=0)ReadOnBoard(Picks[faces[reply]].id,false);
@@ -231,17 +233,17 @@ namespace MemeDuel
             c.kind=="monster"&&c.text=="Quái không có hiệu ứng."?"Quái không có hiệu ứng":"HIỆU ỨNG";
         readonly List<string> usable=new List<string>();
         // The effects of this card that are on the chain, or that the player can use at this moment. Two copies on the table differ by their place.
-        List<string> UsableEffects(int id,int side,int unit)
+        List<string> UsableEffects(int id,int side,int slot,Zone zone)
         {
             usable.Clear();
             foreach(var l in packet.view.chain)
-                if(l.id==id&&l.seat==side&&l.text.Length>0&&(unit<0||l.Where!=Zone.Unit||l.slot==unit))usable.Add(DuelLanguage.Sentence(l.text,l.words));
+                if(l.id==id&&l.seat==side&&l.text.Length>0&&(zone==Zone.None||l.Where==zone&&(slot<0||l.slot==slot)))usable.Add(DuelLanguage.Sentence(l.text,l.words));
             if(!human||side!=0)return usable;
             int asked=DrawerOpen&&Faced&&Picks[faces[reply]].id==id?faces[reply]:-1;
             for(int i=0;i<Picks.Length;i++){
                 var p=Picks[i];
                 if(p.act!="activate"||p.id!=id||p.side!=0||p.text.Length==0||asked>=0&&i!=asked||
-                   unit>=0&&(p.Where!=Zone.Unit||p.slot!=unit))continue;
+                   zone!=Zone.None&&(p.Where!=zone||slot>=0&&p.slot!=slot))continue;
                 string words=DuelLanguage.Sentence(p.text,p.words);
                 if(!usable.Contains(words))usable.Add(words);
             }
@@ -249,18 +251,18 @@ namespace MemeDuel
         }
         readonly List<string> spent=new List<string>();
         // The effects of this card with no uses left. A second copy may still have its own, so the place counts.
-        List<string> SpentEffects(int id,int side,int unit,Zone zone)
+        List<string> SpentEffects(int id,int side,int slot,Zone zone)
         {
             spent.Clear();
             foreach(var p in packet.view.sides[side].spent){
-                if(p.id!=id||zone!=Zone.None&&p.Where!=zone||unit>=0&&(p.Where!=Zone.Unit||p.slot!=unit))continue;
+                if(p.id!=id||zone!=Zone.None&&(p.Where!=zone||slot>=0&&p.slot!=slot))continue;
                 string words=DuelLanguage.Sentence(p.text,p.words);
                 if(!spent.Contains(words))spent.Add(words);
             }
             return spent;
         }
         // Laid out like the card: name on its colour, picture and numbers, kind, then the words.
-        void ReadOnBoard(int id,bool pinned,int unitIndex=-1,int owner=0,RulesPages pages=null,Zone zone=Zone.None)
+        void ReadOnBoard(int id,bool pinned,int unitIndex=-1,int owner=0,RulesPages pages=null,Zone zone=Zone.None,int slot=-1)
         {
             if(id<0)return;
             var c=db.cards[id];
@@ -268,7 +270,8 @@ namespace MemeDuel
             pages.Load(id,c,profile.readerScale);
             int index=pinned?(selectedZone==Zone.Unit?selectedIndex:-1):unitIndex;
             int side=pinned?selectedSide:owner;
-            pages.Seek(UsableEffects(id,side,index),SpentEffects(id,side,index,pinned?selectedZone:zone));
+            if(pinned){zone=selectedZone;slot=zone is Zone.Unit or Zone.Back or Zone.Hand?selectedIndex:-1;}
+            pages.Seek(UsableEffects(id,side,slot,zone),SpentEffects(id,side,slot,zone));
             bool many=pages.parts.Count>1,monster=c.kind=="monster";
             readerHeight=pages.PageHeight;
             var frame=ReaderFrame;

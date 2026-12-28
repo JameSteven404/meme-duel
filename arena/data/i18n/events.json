@@ -26,6 +26,12 @@
   "event.reply": [
    "raw"
   ],
+  "event.toHandFound": [
+   "raw"
+  ],
+  "event.cardShown": [
+   "raw"
+  ],
   "event.discardCost": [
    "raw"
   ],
@@ -486,18 +492,57 @@
    "Kampfphase vorzeitig beendet",
    "Fase di Battaglia terminata in anticipo"
   ],
+  "event.toHandFound": [
+   "Thêm lên tay • {0}",
+   "Added to hand • {0}",
+   "手札に加えた • {0}",
+   "패에 넣음 • {0}",
+   "加入手牌 • {0}",
+   "加入手牌 • {0}",
+   "A la mano • {0}",
+   "Para a mão • {0}",
+   "Ajoutée à la main • {0}",
+   "Auf die Hand • {0}",
+   "Aggiunta alla mano • {0}"
+  ],
+  "event.cardShown": [
+   "Cho xem • {0}",
+   "Revealed • {0}",
+   "公開 • {0}",
+   "공개 • {0}",
+   "展示 • {0}",
+   "展示 • {0}",
+   "Mostrada • {0}",
+   "Revelada • {0}",
+   "Révélée • {0}",
+   "Vorgezeigt • {0}",
+   "Mostrata • {0}"
+  ],
+  "event.rivalShows": [
+   "Đối thủ cho xem",
+   "Opponent reveals",
+   "相手が公開",
+   "상대가 공개",
+   "对手展示",
+   "對手展示",
+   "El rival muestra",
+   "O oponente revela",
+   "L’adversaire révèle",
+   "Gegner zeigt vor",
+   "L’avversario mostra"
+  ],
   "event.targetLost": [
-   "Mất mục tiêu • {0}",
-   "Target lost • {0}",
-   "対象が無効に • {0}",
-   "대상 상실 • {0}",
-   "目标失效 • {0}",
-   "目標失效 • {0}",
-   "Objetivo perdido • {0}",
-   "Alvo perdido • {0}",
-   "Cible perdue • {0}",
-   "Ziel verloren • {0}",
-   "Bersaglio perso • {0}"
+   "Không xử lý được • {0}",
+   "Had no effect • {0}",
+   "効果なし • {0}",
+   "효과 없음 • {0}",
+   "未能生效 • {0}",
+   "未能生效 • {0}",
+   "Sin efecto • {0}",
+   "Sem efeito • {0}",
+   "Sans effet • {0}",
+   "Ohne Wirkung • {0}",
+   "Nessun effetto • {0}"
   ],
   "event.spell": [
    "Phép • {0}",

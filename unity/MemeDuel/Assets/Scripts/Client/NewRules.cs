@@ -37,7 +37,19 @@ namespace MemeDuel
     {
         public string act,stage,text,words;
         public int effect,n;
-        public override void Cross(){base.Cross();if(act=="slot")n=Shared(n);}
+        // Where a drop of this command is allowed: the rival's monsters for an attack, with -1 for a direct one,
+        // or our own places for a card of the workshop.
+        public int[] places;
+        public override void Turn(int[] pool)
+        {
+            base.Turn(pool);
+            if(act=="attack"&&places!=null)for(int k=0;k<places.Length;k++)if((uint)places[k]<5)places[k]=4-places[k];
+        }
+        public override void Cross()
+        {
+            base.Cross();if(act=="slot")n=Shared(n);
+            if(places!=null)for(int k=0;k<places.Length;k++)places[k]=Shared(places[k]);
+        }
     }
     [Serializable] internal sealed class Asked:Spot { public string kind; public int effect,min,max,picked; public bool closing; }
     [Serializable] internal sealed class Link:Spot
@@ -49,7 +61,7 @@ namespace MemeDuel
         public override void Cross(){base.Cross();seat=Over(seat);foreach(var t in targets)t.Cross();}
     }
     [Serializable] internal sealed class Arrival:Spot { public string how; }
-    [Serializable] internal sealed class Blow { public Spot from,to; }
+    [Serializable] internal sealed class Blow { public Spot from,to; public bool direct; }
     [Serializable] internal sealed class Happening:Spot
     {
         public string kind,why,text,words;
@@ -155,7 +167,7 @@ namespace MemeDuel
             int[] Known(int[] ids)=>Array.ConvertAll(ids,id=>id<0?id:pool[id]);
             Mark[] Turned(Mark[] list)=>Array.ConvertAll(list,m=>new Mark{id=m.id<0?m.id:pool[m.id],text=m.text,words=m.words});
             var side=new Side{bans=Turned(p.bans),
-                lp=p.lp,deck=p.deck,normal=p.normal,ground=p.ground.id<0?p.ground.id:pool[p.ground.id],
+                lp=p.lp,deck=p.deck,normal=p.normal,ground=p.ground.id<0?p.ground.id:pool[p.ground.id],groundHidden=p.ground.hidden,
                 hand=Known(p.hand),extra=Known(p.extra),grave=Known(p.grave),@out=Known(p.@out),
                 units=Array.ConvertAll(p.units,u=>new Fighter{
                     id=u.id<0?u.id:pool[u.id],atk=u.atk,def=u.def,guard=u.guard,hidden=u.hidden,muted=u.negated,used=u.attacks>0,

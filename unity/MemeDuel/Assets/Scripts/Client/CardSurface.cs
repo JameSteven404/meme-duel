@@ -142,7 +142,8 @@ namespace MemeDuel
             return flip;
         }
         readonly Texture[] foilFaces=new Texture[4];
-        RenderTexture Surface(int grade,int id,bool large,Vector2 angle,bool raised=true,Texture moved=null)
+        readonly (Texture,int,int,bool)[] foilSource=new (Texture,int,int,bool)[4];
+        RenderTexture Surface(int grade,int id,bool large,Vector2 angle,bool raised=true,Texture moved=null,bool letters=true)
         {
             if(grade<=0)return null;
             int slot=large?3:grade-1;
@@ -162,15 +163,20 @@ namespace MemeDuel
                 if(!rt.Create())return null;
             }
             int step=moved==null?0:ClipStep(id);
-            Texture image=moved??Get(id);
-            if(!fresh&&foilFaces[slot]==image&&step==foilSteps[slot]&&(!large||grade==inspectionTier&&angle==inspectedView))return rt;
+            // The silver name follows the letters of the print it is made from. A thumbnail keeps the Vietnamese
+            // print, and its foil name goes where a translated name lies over it.
+            Texture image=moved??(large?PrintInLanguage(id):Get(id));
+            // A changed photo is redrawn into the same translated face, so the print itself is part of the key.
+            var source=((Texture)Get(id),id,DuelLanguage.Current,letters);
+            if(!fresh&&foilFaces[slot]==image&&foilSource[slot]==source&&step==foilSteps[slot]&&(!large||grade==inspectionTier&&angle==inspectedView))return rt;
             if(large){inspectionTier=grade;inspectedView=angle;}
-            foilFaces[slot]=image;
+            foilFaces[slot]=image;foilSource[slot]=source;
             foilSteps[slot]=step;
             var prev=RenderTexture.active;var srgb=GL.sRGBWrite;
             try{
                 Texture mask=grade>1&&moved==null?Subject(id):null;
                 coating.SetFloat("_Relief",raised?1:0);
+                coating.SetFloat("_Lettering",letters?1:0);
                 coating.SetTexture("_Subject",mask);
                 coating.SetFloat("_HasSubject",mask?1:0);
                 coating.SetVector(FoilProperty,new Vector4(grade,angle.x,angle.y,phase));
@@ -184,7 +190,8 @@ namespace MemeDuel
             if(id<0||rect.width<58||opacity<=.42f)return;
             int grade=Stock(id);
             if(grade<=0)return;
-            var texture=Surface(grade,id,rect.width>=205,angle,true,moved);
+            var texture=Surface(grade,id,rect.width>=205,angle,true,moved,
+                DuelLanguage.Native||moved!=null||rect.width<90||rect.width>=205);
             float amount=opacity*Mathf.Lerp(.55f,1,Mathf.InverseLerp(80,240,rect.width));
             Picture(rect,texture,Alpha(Color.white,amount));
         }

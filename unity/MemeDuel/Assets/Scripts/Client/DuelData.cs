@@ -155,6 +155,7 @@ namespace MemeDuel
     [Serializable] internal sealed class Side
     {
         public int lp,deck,normal,ground;
+        public bool groundHidden;
         public int[] hand,extra,grave,@out;
         public Mark[] bans;
         public Fighter[] units;

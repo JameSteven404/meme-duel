@@ -59,7 +59,7 @@
       "id": "verified-meo",
       "theme": "Thú cưng",
       "plan": "Gọi đặc biệt Mèo Thỉnh Kinh (PT4) khi có mèo cấp 4 ngửa, rồi Đồng bộ 3 + 4 thành Mèo To Đùng (MM-E4).",
-      "backup": "Hộp Các-tông (MM-15) che cho một quái khỏi bị phá lần đầu trong mỗi lượt."
+      "backup": "Hộp Các-tông (MM-15) che cho một quái ngửa khỏi bị phá đúng một lần."
     }
   },
   {
@@ -176,7 +176,7 @@
         "gau-truc-kim-quan-truong"
       ]
     },
-    "face": "kim-quan-truong-cuoi-ha-ha",
+    "face": "gau-truc-kim-quan-truong",
     "plan": {
       "id": "verified-dau-do",
       "theme": "Đối đáp",

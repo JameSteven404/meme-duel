@@ -40,7 +40,7 @@ namespace MemeDuel
         public bool CoversPlayArea(Vector2 point)
         {
             if(!Busy||reduced)return false;
-            if(FullOverlay||Spotlight||Striking||ClipOnScreen&&ClipRect.Contains(point))return true;
+            if(FullOverlay||Spotlight||Striking||ClipOnScreen&&(ClipRect.Contains(point)||Leaping&&FigureAt.Contains(point)))return true;
             if(PhaseStroke&&R(240,ToUI(Vector3.zero).y-97,1120,194).Contains(point))return true;
             return Shot.id>=0&&replyLength==0&&(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")&&
                 R(509,196,582,552).Contains(point);

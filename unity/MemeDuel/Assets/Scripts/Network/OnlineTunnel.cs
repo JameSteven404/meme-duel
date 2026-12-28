@@ -103,7 +103,8 @@ namespace MemeDuel
             Process child;
             lock(gate){if(stopping)return;stopping=true;child=process;}
             // Closing the pipe also interrupts a worker waiting for readiness.
-            if(child!=null)ThreadPool.QueueUserWorkItem(_=>Shutdown(child));
+            // shortcut: the room says goodbye on its own thread. Wait for that word instead of a fixed time if it still gets lost.
+            if(child!=null)ThreadPool.QueueUserWorkItem(_=>{Thread.Sleep(400);Shutdown(child);});
         }
     }
 }

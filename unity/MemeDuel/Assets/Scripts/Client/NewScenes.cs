@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
+using static MemeDuel.G;
+using static MemeDuel.Swatch;
 
 namespace MemeDuel
 {
@@ -13,8 +16,67 @@ namespace MemeDuel
         Cue? openBlow;
         void ForgetScenes()
         {
-            openChain.Clear();openCost.Clear();openBlow=null;
-            eventsSeen=packet.view?.events.Length??0;
+            openChain.Clear();openCost.Clear();openBlow=null;revealed.Clear();
+            var all=packet.view?.events??Array.Empty<Happening>();
+            eventsSeen=all.Length;
+            if(packet.view==null)return;
+            // The table can open in the middle of a chain or a payment. What is still open is read back from it.
+            for(int k=0;k<Board.chain.Length;k++)
+                openChain.Add(new ResolvedLink{link=Board.chain[k],outcome=packet.view.chain[k].state switch{"done"=>"applied","negated"=>"negated",_=>""}});
+            for(int i=Math.Max(0,Array.FindLastIndex(all,e=>e.kind=="activated"&&e.n==1));i<all.Length;i++)
+                if(all[i].kind=="resolved")Resolved(all[i]);
+            int payment=-1;
+            bool struck=false;
+            foreach(var e in all)
+                if(e.kind=="moved")Pay(e,ref payment);
+                else if(e.kind is "summoned" or "set")openCost.Clear();
+                else if(e.kind=="used")Spend(e);
+                else if(e.kind=="fight")openBlow=e.why=="calc"?Blown(e,e.to):null;
+                else if(e.kind=="lp"&&e.why=="by_battle"){openBlow=null;struck=true;}
+            // The list only goes back to this player's last answer. The blow may be older than that.
+            var fight=packet.view.fight;
+            if(openBlow==null&&!struck&&packet.view.stage=="dmg_calc"&&fight.from.Where==Zone.Unit)openBlow=Blown(fight.from,fight.to);
+        }
+        Cue Blown(Spot from,Spot to)=>new Cue{kind="attack",text=(from.id>=0?db.Name(from.id):"Lá úp")+" tấn công",entry="",
+            side=from.side,slot=from.slot,id=from.id,dest=1-from.side,target=to.Card?to.slot:-1,paid=Array.Empty<Offering>()};
+        bool Pay(Happening e,ref int payment)
+        {
+            if(e.why!="material"&&e.why!="tribute")return false;
+            // All of one payment leaves the table together. Anything older belongs to a summon that was stopped.
+            if(e.batch!=payment){openCost.Clear();payment=e.batch;}
+            openCost.Add(new Offering{id=e.id,slot=e.from.Where==Zone.Unit?e.from.slot:-1});
+            return true;
+        }
+        // The cards of a summon are gone from the list by now. What is left paid for an effect.
+        void Spend(Happening e)
+        {
+            int spare=openCost.FindLastIndex(o=>o.id==e.id);
+            if(spare>=0)openCost.RemoveAt(spare);
+        }
+        void Resolved(Happening e)
+        {
+            if(e.n<1||e.n>openChain.Count)return;
+            var link=openChain[e.n-1];
+            link.outcome=e.why=="muted"?"negated":e.why;
+            // An answer negates the link right under it.
+            link.cause=e.why=="negated"&&e.n<openChain.Count?e.n+1:0;
+            openChain[e.n-1]=link;
+        }
+        // Cards of the rival that both players may see for a moment: found in the deck or shown by an effect.
+        readonly List<int> revealed=new List<int>();
+        float revealUntil;
+        const float RevealSeconds=2.4f;
+        void RevealStrip()
+        {
+            if(revealed.Count==0)return;
+            if(uiTime>=revealUntil)revealed.Clear();
+            else if(Event.current.type==EventType.Repaint){
+                int n=Math.Min(revealed.Count,5);
+                float left=800-(n*122-10)*.5f;
+                Box(R(left-14,326,n*122+18,216),Alpha(Ink,.88f),12);
+                for(int k=0;k<n;k++)prints.DrawFace(R(left+k*122,336,112,164),revealed[k],5);
+                Text(R(left-10,502,n*122+10,34),"Đối thủ cho xem",16,RoseText,Face.Bold,TextAnchor.MiddleCenter,false,11);
+            }
         }
         void TellEvents()
         {
@@ -22,6 +84,7 @@ namespace MemeDuel
             var cues=new List<Cue>();
             // Links that the player has already watched being added.
             int known=openChain.Count,payment=-1;
+            bool shown=false;
             ResolvedLink[] film=null;
             void EndChain()
             {
@@ -49,11 +112,7 @@ namespace MemeDuel
                 void Add(string kind,string text,int side,int slot,int n=0)=>cues.Add(Made(kind,text,side,slot,n));
                 switch(e.kind){
                     case "moved":
-                        if(e.why=="material"||e.why=="tribute"){
-                            // All of one payment leaves the table together. Anything older belongs to a summon that was stopped.
-                            if(e.batch!=payment){openCost.Clear();payment=e.batch;}
-                            openCost.Add(new Offering{id=e.id,slot=e.from.Where==Zone.Unit?e.from.slot:-1});break;
-                        }
+                        if(Pay(e,ref payment))break;
                         if(e.from.Where==Zone.Deck&&e.Where==Zone.Hand)Add("draw","Rút 1 lá",e.side,-1);
                         else if(e.from.Where==Zone.Unit&&!e.OnTable){
                             string way=e.Where==Zone.Out?"exile":e.why=="by_battle"||e.why=="by_effect"?"break":"return";
@@ -74,14 +133,20 @@ namespace MemeDuel
                         }
                         openCost.Clear();
                         break;
-                    // The cards of a summon are gone from the list by now. What is left paid for an effect.
-                    case "used":
-                        int spare=openCost.FindLastIndex(o=>o.id==e.id);
-                        if(spare>=0)openCost.RemoveAt(spare);
+                    case "used":Spend(e);break;
+                    case "shown":
+                        // A search moves the card first and then shows it, unlike a draw.
+                        int found=cues.Count-1;
+                        if(e.Where==Zone.Hand&&found>=0&&cues[found].kind=="draw"&&cues[found].side==e.side){
+                            var search=cues[found];search.text="Thêm lên tay • "+name;search.id=e.id;cues[found]=search;
+                        }else Add("shown","Cho xem • "+name,e.side,-1);
+                        if(e.side==1&&e.id>=0){
+                            if(!shown)revealed.Clear();
+                            shown=true;revealed.Add(e.id);revealUntil=uiTime+RevealSeconds;}
                         break;
                     case "set":
                         if(e.Where==Zone.Unit)Add("setunit","Úp 1 quái",e.side,e.slot);
-                        else Add("set","Úp 1 lá hỗ trợ",e.side,e.slot);
+                        else Add("set","Úp 1 lá hỗ trợ",e.side,e.Where==Zone.Ground?-1:e.slot);
                         openCost.Clear();
                         break;
                     case "flipped":if(e.Where==Zone.Unit)Add("flip","Lật lên • "+name,e.side,e.slot);break;
@@ -89,15 +154,16 @@ namespace MemeDuel
                     case "fight":
                         // Both fighters are named, the attacker first. The blow lands with the damage, and
                         // the last blow of a match has nothing after its damage.
-                        if(e.why=="calc"&&openBlow==null){
-                            var blow=Made("attack",name+" tấn công",e.side,e.slot);
-                            blow.dest=1-e.side;blow.target=e.to.Card?e.to.slot:-1;
-                            openBlow=blow;
-                        }else if(e.why=="after")Strike();
+                        if(e.why=="calc"&&openBlow==null)openBlow=Blown(e,e.to);
+                        else if(e.why=="after")Strike();
                         else if(e.why=="start"||e.why=="end")openBlow=null;
                         break;
                     case "lp":
-                        if(e.why=="by_battle")Strike();
+                        if(e.why=="by_battle"){
+                            // A heal in the same packet must not hide the damage of the blow.
+                            if(e.n<0&&openBlow is Cue hit&&hit.dest==e.side){hit.n=-e.n;openBlow=hit;}
+                            Strike();
+                        }
                         int lost=Math.Abs(e.n);
                         var life=Made(e.n<0?"damage":"heal",(e.why=="cost"?"Trả ":e.n<0?"Mất ":"Hồi ")+lost+" LP",e.side,-1,lost);
                         life.id=-1;cues.Add(life);
@@ -115,12 +181,7 @@ namespace MemeDuel
                         Add(verb=="cast"?"spell":verb,"Kích hoạt • "+name,e.by,e.Where==Zone.Back?e.slot:-1);
                         break;
                     case "resolved":
-                        if(e.n<1||e.n>openChain.Count)break;
-                        var link=openChain[e.n-1];
-                        link.outcome=e.why=="muted"?"negated":e.why;
-                        // An answer negates the link right under it.
-                        link.cause=e.why=="negated"&&e.n<openChain.Count?e.n+1:0;
-                        openChain[e.n-1]=link;
+                        Resolved(e);
                         break;
                 }
             }

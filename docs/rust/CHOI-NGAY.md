@@ -28,7 +28,7 @@ Mở **Choi-ngay.html** để xem hướng dẫn có hình khi ngoại tuyến.
 
 Nếu trên sân có ba meme và bạn muốn đăng một meme độ hot 5, hãy bấm lá trên tay rồi chọn **Đăng meme** ngay trên lá. Bảng **Chọn meme nhường chỗ** mở ở **0 / 1**. Bấm meme bạn muốn dùng, kiểm tra tên và vị trí rồi chọn **Nhường chỗ và gọi**. Hai meme còn lại ở lại sân.
 
-- Bấm **Đọc** để xem lá. Bấm lại meme đã chọn để bỏ chọn. **Quay lại** hủy trước khi trả phí.
+- Bấm **Đọc** để xem lá. Ở meme cuối, bấm lần đầu để đánh dấu, bấm lần nữa để chốt, bấm meme khác để đổi. **Quay lại** hủy trước khi trả phí.
 - Nếu cần hai meme, bạn phải tự chọn cả hai. **1 / 2** nghĩa là vẫn thiếu một meme. Nếu đã kéo đến ô có meme, game chỉ cho chọn cách trả phí hợp lệ với ô đó.
 - Với một số kiểu triệu hồi, **Chọn ô trên sân** đưa bạn về bàn. Bấm một ô sáng để chốt nước.
 - Khi có nhiều bản phép Kịch bản hoặc Cắt ghép, hãy chọn đúng bản ở tay hay trên sân. Nếu thấy **Nguyên liệu 1 / 1 · Phép 0 / 1**, bạn đã đủ meme và còn thiếu một bản phép. Phép được dùng trước. Meme nguyên liệu chỉ rời chỗ khi phép giải thành công.

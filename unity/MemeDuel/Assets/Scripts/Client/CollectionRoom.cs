@@ -1026,9 +1026,10 @@ namespace MemeDuel
                 case KeyCode.PageDown: SetPage(page + 1); break;
                 case KeyCode.Return:
                 case KeyCode.KeypadEnter:
+                    ShowSource(false);
                     if (selected >= 0) modal = modal == Window.Inspect ? Window.None : Window.Inspect;
                     break;
-                case KeyCode.F: TogglePin(); break;
+                case KeyCode.F: if (!sourceVisible) TogglePin(); break;
                 case KeyCode.Z:
                     if (!e.control || !isEditor || modal != Window.None) return;
                     UndoEdit();

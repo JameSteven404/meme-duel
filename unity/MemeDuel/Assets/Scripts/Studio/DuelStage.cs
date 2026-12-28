@@ -341,7 +341,7 @@ namespace MemeDuel
                     layers=s.concealed?0:Math.Min(count,3);break;
                 case Zone.Back:
                     var t=p.supports[j];id=t.id;s.concealed=t.hidden;break;
-                case Zone.Ground:id=p.ground;break;
+                case Zone.Ground:id=p.ground;s.concealed=p.groundHidden;break;
                 case Zone.Deck:count=p.deck;id=count>0?-1:-2;break;
                 case Zone.Grave:count=p.grave.Length;id=count>0?p.grave[count-1]:-2;break;
                 case Zone.Extra:count=p.extra.Length;id=count==0?-2:-1;break;

@@ -55,7 +55,7 @@ for(const row of [...lib.plans,...lib.curated.map(c=>c.plan)])
 lib.aliases=['gif|Meme GIF|gif','still|Meme tĩnh|still meme'].concat(search,read('arena/data/search.txt').trim().split(/\r?\n/)).map(line=>line.split('|'));
 lib.pictures=pictures(catalog,assets);
 for(const code of lib.heldCodes)delete lib.pictures[code];
-lib.drills=Object.fromEntries(JSON.parse(read('arena/data/practice.json')).clips.map(({key,label,codes})=>[key,{label:renamed(label),tip:`Đưa ${renamed(label)} ra sân ngay lượt đầu.`,codes}]));
+lib.drills=Object.fromEntries(JSON.parse(read('arena/data/practice.json')).clips.map(({key,label,codes})=>[key,{label:renamed(label),tip:`Đưa ${renamed(label)} ra sân ở mặt ngửa ngay lượt đầu.`,codes}]));
 for(const c of lib.cards){
   const name=c.original.code+'.jpg';
   const from=join(assets,'Print',name);

@@ -153,7 +153,7 @@ namespace MemeDuel
             if(enter&&Channel<0&&db.cards[c.id].level>=7)Channel=6;
             dramatic=full && !reduced && enter && Channel>=0;
             bool unit=enter||c.kind=="flip"||c.kind=="turncard"||c.kind=="setunit";
-            if(unit||c.kind=="set")destination=Find(unit?Zone.Unit:Zone.Back,c.side,c.slot);
+            if(unit||c.kind=="set")destination=unit||c.slot>=0?Find(unit?Zone.Unit:Zone.Back,c.side,c.slot):Find(Zone.Ground,c.side);
             dst=destination==null?Vector3.zero:destination.at+Vector3.up*destination.lift;
             if(enter){
                 if(!delayActors)pets[c.side].React(c.kind);

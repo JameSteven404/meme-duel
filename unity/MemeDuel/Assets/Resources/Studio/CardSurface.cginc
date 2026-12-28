@@ -3,7 +3,7 @@
 #ifndef MEMEDUEL_SURFACE_CGINC
 #define MEMEDUEL_SURFACE_CGINC
 sampler2D _Subject;
-float _HasSubject,_Relief;
+float _HasSubject,_Relief,_Lettering;
 
 float3 MDFacet(float2 cell){
     float3 v=frac(cell.xyx*float3(.1031,.1030,.0973));
@@ -140,7 +140,7 @@ half4 MDSurface(float2 uv,float d,float4 optics,float detail,half3 source){
             tint=lerp(half3(1.,.64,.076),half3(1.,.978,.605),shine);
             tint=lerp(tint,half3(1.,1.,.91),saturate(twinkle*2.+smoothstep(.84,1.,shine)*.4));
         }
-        alpha=mask;
+        alpha=mask*_Lettering;
     }else if(grade>2.5&&st.y>.040&&st.y<.174&&st.x>.791&&st.x<.958){
         // Gold medallion and polished blue-black engraving. Preserve the
         // original icon, level, rank or Link value rather than drawing a star.

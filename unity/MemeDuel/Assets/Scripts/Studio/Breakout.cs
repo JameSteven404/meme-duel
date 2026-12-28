@@ -188,7 +188,7 @@ namespace MemeDuel
                 Text(R(words.x+7,words.y+8,words.width,words.height),name,132,Alpha(Night,open),Face.Smash,TextAnchor.MiddleCenter,true,56);
                 Text(words,name,132,Alpha(Color.white,open),Face.Smash,TextAnchor.MiddleCenter,true,56);
                 Box(Central(new Vector2(words.center.x,588),230,46),Alpha(Night,.72f*open),6);
-                Mid(R(words.x,566,words.width,44),"GẮT "+db.cards[Shot.id].atk,34,Alpha(Sun,open),Face.Number,20);
+                Mid(R(words.x,566,words.width,44),"GẮT "+LiveAttack,34,Alpha(Sun,open),Face.Number,20);
             }
             GUI.matrix=matrix;
         }

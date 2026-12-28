@@ -846,17 +846,17 @@
    "Modi di evocare"
   ],
   "practice.goal": [
-   "Đưa {0} ra sân ngay lượt đầu.",
-   "Bring out {0} on the very first turn.",
-   "最初のターンに{0}を場に出しましょう。",
-   "첫 턴에 {0} 카드를 필드에 내세요.",
-   "在第一回合让{0}登场。",
-   "在第一回合讓{0}登場。",
-   "Saca a {0} en el primer turno.",
-   "Coloque {0} em campo já no primeiro turno.",
-   "Faites entrer {0} dès le premier tour.",
-   "Bringe {0} gleich im ersten Zug aufs Feld.",
-   "Porta {0} sul Terreno già al primo turno."
+   "Đưa {0} ra sân ở mặt ngửa ngay lượt đầu.",
+   "Bring out {0} face-up on the very first turn.",
+   "最初のターンに{0}を表側で場に出しましょう。",
+   "첫 턴에 {0} 카드를 앞면으로 필드에 내세요.",
+   "在第一回合让{0}以表侧登场。",
+   "在第一回合讓{0}以表側登場。",
+   "Saca a {0} boca arriba en el primer turno.",
+   "Coloque {0} em campo com a face para cima já no primeiro turno.",
+   "Faites entrer {0} face recto dès le premier tour.",
+   "Bringe {0} gleich im ersten Zug offen aufs Feld.",
+   "Porta {0} scoperta sul Terreno già al primo turno."
   ],
   "practice.done": [
    "Đã tập xong bộ {0}. Bạn có thể đánh tiếp với máy.",

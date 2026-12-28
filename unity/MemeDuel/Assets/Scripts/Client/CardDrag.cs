@@ -139,12 +139,10 @@ namespace MemeDuel
             }
             switch(p.act){
                 case "attack":
-                    bool any=false;
-                    foreach(var s in stage.slots)if(s.zone==Zone.Unit&&s.side==1&&s.occupied){any=true;yield return new Goal(s);}
-                    if(!any)yield return new Goal(null,true);
+                    foreach(int k in p.places)yield return k<0?new Goal(null,true):new Goal(stage.Find(Zone.Unit,1,k));
                     yield break;
                 case "synchro":case "xyz":case "link":
-                    foreach(var g in Free(Zone.Unit,p.act=="link"?5:0,7))yield return g;
+                    foreach(var g in Free(Zone.Unit,0,7))if(Array.IndexOf(p.places,g.at.index)>=0)yield return g;
                     yield break;
                 case "summon":case "set":case "own_way":
                     if(kind=="monster"){foreach(var g in Free(Zone.Unit,0,from==Zone.Extra?7:5))yield return g;yield break;}

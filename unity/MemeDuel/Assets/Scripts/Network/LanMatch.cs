@@ -82,8 +82,9 @@ namespace MemeDuel
         }
         void StopRoom(bool keepInvite=false)
         {
-            StopTunnel();
+            // The goodbye of the room still travels through the tunnel.
             lan?.Dispose();lan=null;frames.Clear();catchUpFrames=0;
+            StopTunnel();
             ConcealRoomCodes();
             roomInvite=roomIP=roomCode=null;
             if(!keepInvite)inviteField="";
@@ -102,8 +103,9 @@ namespace MemeDuel
             }
             roomProblem=message;
             HoldRoomClock();
-            StopTunnel();
+            // The goodbye of the room still travels through the tunnel.
             lan?.Dispose();lan=null;
+            StopTunnel();
             recovering=false;ClearRoomOrder();
             // The result of a completed round remains visible after the other person leaves.
             // Any final state already in the queue must still reach the table.

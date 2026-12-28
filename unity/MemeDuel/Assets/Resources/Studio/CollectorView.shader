@@ -5,6 +5,7 @@ Shader "MemeDuel/CollectorView"
         _Subject("Subject coverage",2D)="black"{}
         _HasSubject("Use coverage",Float)=0
         _Relief("Raised varnish",Range(0,1))=1
+        _Lettering("Foil name",Range(0,1))=1
         _FoilView("Stock, light, clock",Vector)=(0,0,0,0)
     }
     SubShader

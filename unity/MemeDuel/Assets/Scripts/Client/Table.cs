@@ -33,6 +33,8 @@ namespace MemeDuel
             PrepareHud();
             if(flying){Opening();return;}
             FadingHud();
+            // A film covers the table, so the revealed cards wait for its end.
+            if(revealed.Count>0&&(stage.FullOverlay||stage.Spotlight))revealUntil=uiTime+RevealSeconds;
             if(stage.FullOverlay){stage.DrawPrints();CutsceneKeys(stage.Responding?Sky:Sun);return;}
             if(stage.Spotlight){stage.DrawPrints();SummonCaption();return;}
             if(showResult){ResultView();return;}
@@ -55,12 +57,14 @@ namespace MemeDuel
                 Zones();
                 if(Board!=snapshot)return;
                 if(!isReview)DrawThreat();
+                DrawTargets();
                 Block=was||covered;
                 Hands(raisedIndex);
                 if(Board!=snapshot)return;
             }finally{Block=was;}
             if(!stage.Impacting)stage.DrawPrints();
-            if(stage.ClipOnScreen&&Hit(stage.ClipRect,"Bỏ qua")){stage.CancelScene();replayFrozen=false;}
+            RevealStrip();
+            if(stage.ClipOnScreen&&(Hit(stage.ClipRect,"Bỏ qua")||stage.Leaping&&Hit(stage.FigureAt,"Bỏ qua"))){stage.CancelScene();replayFrozen=false;}
             if(!WithoutPanels)SharedMenu();
             if(page!=Place.Arena)return;
             Life(0);Life(1);
@@ -250,7 +254,7 @@ namespace MemeDuel
             if(TrayOverHand)return;
             var hand=Board.sides[0].hand;
             n=hand.Length;
-            if(hover>=0)PointAtCard(hand[hover],zone:Zone.Hand);
+            if(hover>=0)PointAtCard(hand[hover],zone:Zone.Hand,slot:hover);
             float keys=keyHover.Read(ShowKeys,uiTime,profile.reduced);
             // The dealt cards take over from the flying ones without a jump in their rims.
             // While a card is carried its targets lead, so the other playable cards dim, and come back after.

@@ -103,11 +103,13 @@ namespace MemeDuel
                 Pop(Overlay.ConfirmTraining);return;
             }
             if(Button(R(960,752,416,64),resumeTraining?"Tiếp tục ván tập":"Bắt đầu bài tập",Sun,true,21,true)){
-                if(resumeTraining){ClosePopup();LoadGame(PracticeFile(trainingPick));}
+                // The passage to the table waits while a panel is open.
+                ClosePopup();
+                if(resumeTraining)LoadGame(PracticeFile(trainingPick));
                 else StartPractice(trainingPick);
             }
         }
-        string GoalText(Moment line)=>"Đưa "+db.Name(db.Id(line.goal))+" ra sân ngay lượt đầu.";
+        string GoalText(Moment line)=>"Đưa "+db.Name(db.Id(line.goal))+" ra sân ở mặt ngửa ngay lượt đầu.";
 
         void StartPractice(int index)
         {

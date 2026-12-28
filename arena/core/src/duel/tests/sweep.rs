@@ -523,3 +523,87 @@ fn bot_dap_don_thang_du_phai_rut_la_cuoi() {
         }
     }
 }
+
+// ---- điều giao diện cần nghe từ lõi ----
+#[test]
+fn dat_phep_duy_tri_thi_mat_xich_da_ap_dung() {
+    let mut s = bench(all(), "PT1", 3, 0);
+    let c = s.hand(0, "CK-14");
+    let mut d = s.duel();
+    d.use_(c);
+    while !d.live.chain.is_empty() {
+        d.pass();
+    }
+    assert!(on_field(d.live.c(c).zone));
+    let ends: Vec<Fate> = d
+        .past
+        .iter()
+        .chain(&d.live.log)
+        .filter_map(|n| match n.fact {
+            Fact::Resolved { end, .. } => Some(end),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(ends, [Fate::Applied]);
+}
+#[test]
+fn lenh_danh_chi_gui_o_duoc_phep_danh() {
+    let mut s = bench(all(), "PT1", 3, 0).at(Stage::BattleStep);
+    let u = s.unit(0, "MM-07");
+    s.unit(1, "CKG10");
+    let lure = s.unit(1, "GI24");
+    let slot = s.c(lure).slot as i8;
+    let d = s.duel();
+    let v = d.view(0);
+    let hit: Vec<_> = v.actions.iter().filter(|a| a.act == "attack").collect();
+    assert_eq!(hit.len(), 1, "{u:?}");
+    assert_eq!(hit[0].places, [slot]);
+}
+#[test]
+fn lenh_link_gui_ca_o_chinh_duoc_mui_ten_tro() {
+    let mut s = bench(all(), "PT1", 3, 0);
+    let held = s.extra(0, "CW-E5");
+    s.mv(held, Zone::Monster, 5, Why::Rule);
+    for (code, slot) in [("AH-10", 3), ("AH-01", 4)] {
+        let u = s.unit(0, code);
+        s.m(u).slot = slot;
+    }
+    let boss = s.extra(0, "AH-E1");
+    let want = s.spots(0, boss, &[]);
+    assert!(want.iter().any(|k| *k < 5), "{want:?}");
+    let d = s.duel();
+    let v = d.view(0);
+    let link = v
+        .actions
+        .iter()
+        .find(|a| a.act == "link")
+        .expect("có lệnh Link");
+    for k in want {
+        assert!(
+            link.places.contains(&(k as i8)),
+            "{:?} thiếu {k}",
+            link.places
+        );
+    }
+}
+#[test]
+fn muc_tieu_roi_san_khong_bien_thanh_danh_thang() {
+    let mut s = bench(all(), "PT1", 3, 0).at(Stage::BattleStep);
+    let u = s.unit(0, "MM-07");
+    let foe = s.unit(1, "CKG10");
+    let (from, to) = (s.obj(u), Some(s.obj(foe)));
+    let mut d = s.duel();
+    d.live.fight = Some(Fight {
+        from,
+        to,
+        foes: vec![],
+        moved: false,
+        over: false,
+        calculated: false,
+    });
+    assert!(d.view(0).fight.to.id >= 0 && !d.view(0).fight.direct);
+    d.live.mv(foe, Zone::Grave, 0, Why::Rule);
+    assert!(!d.view(0).fight.direct);
+    d.live.fight.as_mut().unwrap().to = None;
+    assert!(d.view(0).fight.direct);
+}

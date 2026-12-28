@@ -1106,7 +1106,9 @@ impl State {
                     ran => _ = ran?,
                 }
             }
-            if !self.acted && !over && (self.log.len(), self.mods.len()) == old {
+            // Kích hoạt chỉ để đặt lá xuống sân thì không có việc gì để hỏng.
+            if !e.run.is_empty() && !self.acted && !over && (self.log.len(), self.mods.len()) == old
+            {
                 end = Fate::Lost;
             }
         }

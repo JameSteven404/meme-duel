@@ -131,6 +131,8 @@ namespace MemeDuel
             // A strike on the opposing companion enters here directly, without
             // Touch. The old question's second press must not land on this one.
             if(!PointerReady||!DrawerOpen||(uint)n>=Picks.Length)return;
+            // With the panels away an answer would go out unseen, so the first press only brings them back.
+            if(WithoutPanels){Overview(false);return;}
             if(Picks[n].act!="slot"&&!Aims(Picks[n]))return;
             var ask=packet.view.ask;
             if(picked==n||!Aims(Picks[n])||ask.picked+1<ask.max||Array.FindAll(Picks,Aims).Length<2){Answer(n);return;}
@@ -166,7 +168,7 @@ namespace MemeDuel
             if(NetworkMatch){PlayOnline(n);return;}
             FinishMoveSave();
             try{Answered(n,Engine.Play(Board.rev,n));}
-            catch(InvalidOperationException e){Tell(e.Message);GUIReset();studyHinted=null;}
+            catch(InvalidOperationException e){Tell(e.Message);GUIReset();studyHinted=null;plan=null;}
         }
         // The core took the answer: at once on this machine, with its echo in a room.
         void Answered(int n,Packet after,bool film=true)
@@ -281,6 +283,12 @@ namespace MemeDuel
             words=DuelLanguage.Display(words);
             if(ask.max>1)words+="  "+ask.picked+"/"+ask.max;
             source=name.Length>0?DuelLanguage.CardName(name):"";
+            // What a link was aimed at was chosen in the open, and it decides whether to answer.
+            if(ask.kind=="respond"&&packet.view.chain.Length>0){
+                var aims=Array.ConvertAll(Array.FindAll(packet.view.chain[^1].targets,t=>t.Card),
+                    t=>t.id>=0?DuelLanguage.CardName(db.Name(t.id)):DuelLanguage.Display("Lá úp"));
+                if(aims.Length>0)source+="  →  "+string.Join(", ",aims);
+            }
             return words;
         }
         // Cards in the hand rise to 660 and number plates end at 646, so a question about both stands above the middle row.

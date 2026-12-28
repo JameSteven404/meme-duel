@@ -27,17 +27,17 @@
    "Applicato"
   ],
   "chainUX.targetLost": [
-   "Mất mục tiêu",
-   "Target lost",
-   "対象が無効に",
-   "대상 상실",
-   "目标失效",
-   "目標失效",
-   "Objetivo perdido",
-   "Alvo perdido",
-   "Cible perdue",
-   "Ziel verloren",
-   "Bersaglio perso"
+   "Không xử lý được",
+   "Had no effect",
+   "効果なし",
+   "효과 없음",
+   "未能生效",
+   "未能生效",
+   "Sin efecto",
+   "Sem efeito",
+   "Sans effet",
+   "Ohne Wirkung",
+   "Nessun effetto"
   ],
   "chainUX.cause": [
    "Nguyên nhân",

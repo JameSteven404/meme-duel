@@ -161,7 +161,8 @@ namespace MemeDuel
                 if(CardEvent==CardPointer.Press)ConsumeCardEvent();
                 else {ConsumePointer();ProbeClick=false;}
                 if(insidePanel||ReaderFrame.Contains(Mouse))return;
-                if(candidate is Goal other){
+                // Only a place on the table can take over. The middle of the table is a way out, not a command.
+                if(candidate is Goal other&&(other.at!=null||other.Equals(d.goal))){
                     if(!other.Equals(d.goal))AskDrop(d.owner,other);
                 }else CancelChoice(true);
             }

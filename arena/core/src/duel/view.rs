@@ -67,6 +67,8 @@ pub struct ActView {
     pub card: CardView,
     pub effect: i8,
     pub n: u8,
+    /// Ô thả được khi kéo lá: quái đối thủ được phép đánh (-1 là đánh thẳng), hoặc ô mà quái Bộ phụ vào được.
+    pub places: Vec<i8>,
     pub text: String,
     /// `text` tách thành cụm từ, cho bản dịch.
     pub words: String,
@@ -91,11 +93,12 @@ pub struct SummonView {
     pub card: CardView,
     pub how: String,
 }
-/// Đòn đánh đang diễn ra. Đánh trực tiếp thì `to` để trống.
+/// Đòn đánh đang diễn ra. `to` để trống khi đánh trực tiếp, và cả khi mục tiêu đã rời sân: chỉ `direct` phân biệt được.
 #[derive(Clone, PartialEq, Debug, Default, Serialize)]
 pub struct FightView {
     pub from: CardView,
     pub to: CardView,
+    pub direct: bool,
 }
 #[derive(Clone, PartialEq, Debug, Serialize)]
 pub struct EventView {
@@ -343,6 +346,28 @@ impl Eye<'_> {
         }
         all
     }
+    fn places(&self, p: &Prompt, o: &Opt) -> Vec<i8> {
+        let Some(u) = o.card.filter(|_| p.ask == Ask::Act) else {
+            return vec![];
+        };
+        match o.act {
+            Act::Attack => {
+                let (aims, direct, _) = self.s.aims(u);
+                let units = aims.iter().map(|t| self.s.c(t.uid).slot as i8);
+                units.chain(direct.then_some(-1)).collect()
+            }
+            _ if self.s.c(u).zone == Zone::Extra => {
+                // Nguyên liệu chưa chọn: ô mở ra khi quái của mình rời sân cũng tính. Lõi vẫn hỏi lại nếu ô đó không được.
+                let own: Vec<Uid> = self.s.units(p.seat).collect();
+                let mut v = self.s.spots(p.seat, u, &[]);
+                v.extend(self.s.spots(p.seat, u, &own));
+                v.sort_unstable();
+                v.dedup();
+                v.into_iter().map(|k| k as i8).collect()
+            }
+            _ => vec![],
+        }
+    }
     fn act(&self, p: &Prompt, o: &Opt) -> ActView {
         let rows = &self.s.r.rows;
         // Đang giải mắt xích nào thì các nhánh là của hiệu ứng đó.
@@ -381,6 +406,7 @@ impl Eye<'_> {
                 -1
             },
             n: o.n,
+            places: self.places(p, o),
             text: text.text(),
             words: text.words(),
         }
@@ -563,6 +589,7 @@ impl Duel {
                 .map_or(FightView::default(), |f| FightView {
                     from: eye.obj(f.from),
                     to: f.to.map_or(CardView::default(), |t| eye.obj(t)),
+                    direct: f.to.is_none(),
                 }),
             events,
             sides: [eye.side(0), eye.side(1)],

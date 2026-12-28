@@ -13,12 +13,35 @@ namespace MemeDuel
         {
             var blow=packet.view.fight;
             bool direct=!blow.to.Card;
+            // The target may be gone. That does not make it a direct attack.
+            if(direct&&!blow.direct)return;
             // A fighter may have left the table by now.
             if(blow.from.Where!=Zone.Unit||!direct&&blow.to.Where!=Zone.Unit)return;
             var a=stage.Bounds(stage.Find(Zone.Unit,blow.from.side,blow.from.slot)).center;
             var b=direct?stage.DefendedUI(1-blow.from.side):stage.Bounds(stage.Find(Zone.Unit,blow.to.side,blow.to.slot)).center;
             var u=(b-a).normalized;
             Ribbon(a+u*58,b-u*(direct?80:58),Charge(blow.from.side));
+        }
+        // The cards on the table that the open chain points at, in the colour of the one who chose them.
+        void DrawTargets()
+        {
+            if(Board.Over||stage.Busy||Event.current.type!=EventType.Repaint)return;
+            for(int k=0;k<packet.view.chain.Length;k++){
+                var link=packet.view.chain[k];
+                if(link.state!="waiting")continue;
+                foreach(var t in link.targets){
+                    if(!t.OnTable||stage.Find(t.Where,t.side,Math.Max(0,t.slot)) is not Station s)continue;
+                    var r=Inset(stage.Bounds(s),-6);
+                    var tone=Charge(link.seat);
+                    foreach(var (ink,wide) in new[]{(Ink,9f),(tone,5f)})for(int j=0;j<4;j++){
+                        float x=j%2==0?r.x:r.xMax,y=j<2?r.y:r.yMax,dx=j%2==0?26:-26,dy=j<2?26:-26;
+                        Line(x,y,x+dx,y,ink,wide);Line(x,y,x,y+dy,ink,wide);
+                    }
+                    var tag=R(r.center.x-20,r.y-15,40,28);
+                    Border(tag,tone,Ink,7,2);
+                    Mid(tag,"#"+(k+1),17,Color.white,Face.Bold,12);
+                }
+            }
         }
         const int LinksPerPage=5;
         void ChainSheet()
