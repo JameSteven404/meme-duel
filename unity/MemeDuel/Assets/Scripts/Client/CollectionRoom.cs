@@ -81,6 +81,8 @@ namespace MemeDuel
         ArtFilter artFilter;
         int pendingCount, expandedCount, animatedCount, verifiedCount, countedRevision = -1;
         Deck draft, saved;
+        // The list in use, as far as this editor knows.
+        internal Deck Played { get; private set; }
         readonly GUIStyle[] inputStyles = new GUIStyle[6];
         public bool HasDraft => isEditor && dirty;
         int Columns => isEditor ? 4 : 6;
@@ -94,9 +96,7 @@ namespace MemeDuel
         readonly Action<int> showExample;
         readonly Action openSeal;
         // Offers a saved deck, and whether it is legal, to the profile. False when the deck in use keeps its older list.
-        // The first deck is the list in use as far as this editor knows.
-        internal Func<Deck, Deck, bool, bool> RefreshOwn;
-        Deck played;
+        internal Func<Deck, bool, bool> RefreshOwn;
 
         // These two keys depend only on the bundled catalogue. Never read
         // private artwork, deck slots, the translated rules or the save here.
@@ -713,7 +713,7 @@ namespace MemeDuel
             if (DuelLanguage.Native) next.name = DuelLanguage.DeckName(next.name);
             next.name = Clean(next.name ?? "", MaxName);
             isEditor = edit;
-            saved = played = next.Copy();
+            saved = Played = next.Copy();
             draft = next;
             dirty = false;
             onExtra = fromDeck = false;
@@ -879,12 +879,12 @@ namespace MemeDuel
             saved = next.Copy();
             dirty = false;
             undo.Clear();
-            if (RefreshOwn != null && !RefreshOwn(played, next, issue == null))
+            if (RefreshOwn != null && !RefreshOwn(next, issue == null))
             {
                 Note("Đã lưu vào tủ. Khi vào trận, bộ này vẫn là bản cũ.", true);
                 return;
             }
-            played = saved;
+            Played = saved;
             Note(issue == null ? "Đã lưu vào tủ bài" : "Đã lưu bản nháp. Hoàn thiện bộ để thi đấu.");
         }
 
