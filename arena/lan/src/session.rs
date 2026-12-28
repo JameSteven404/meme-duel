@@ -80,7 +80,7 @@ fn countdown(mut message: Value, deadline: Instant, now: Instant) -> CString {
 
 pub struct Session {
     shared: Arc<Shared>,
-    commands: SyncSender<(usize, Command)>,
+    commands: SyncSender<(usize, Instant, Command)>,
     events: Receiver<Event>,
     worker: thread::Thread,
     terminal: bool,
@@ -88,7 +88,7 @@ pub struct Session {
 
 pub(crate) struct Worker {
     shared: Arc<Shared>,
-    commands: Receiver<(usize, Command)>,
+    commands: Receiver<(usize, Instant, Command)>,
     events: SyncSender<Event>,
 }
 
@@ -146,7 +146,11 @@ impl Session {
         let Ok(cmd) = serde_json::from_str(input) else {
             return false;
         };
-        if self.commands.try_send((epoch, cmd)).is_err() {
+        if self
+            .commands
+            .try_send((epoch, Instant::now(), cmd))
+            .is_err()
+        {
             return false;
         }
         self.shared.stop.notify();
@@ -221,10 +225,11 @@ impl Worker {
     pub(crate) fn online(&self) {
         self.shared.epoch.fetch_or(1, Ordering::AcqRel);
     }
-    pub(crate) fn command(&self) -> Option<Command> {
-        while let Ok((epoch, cmd)) = self.commands.try_recv() {
+    /// The next command, and when the player gave it.
+    pub(crate) fn command(&self) -> Option<(Instant, Command)> {
+        while let Ok((epoch, at, cmd)) = self.commands.try_recv() {
             if self.shared.epoch.load(Ordering::Acquire) == epoch {
-                return Some(cmd);
+                return Some((at, cmd));
             }
         }
         None

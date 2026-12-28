@@ -8,7 +8,7 @@ use super::protocol::{
 use super::readiness::Listener;
 use super::session::Worker;
 use super::toss::{receive, Table, Toss};
-use super::wire::{self, Wire};
+use super::wire::{self, Caller, Wire};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::io;
@@ -19,6 +19,9 @@ use zeroize::Zeroizing;
 const REJOIN: u64 = 45;
 const LOBBY: Duration = Duration::from_secs(600);
 const DIAL: Duration = Duration::from_millis(400);
+const CALLERS: usize = 16;
+/// How often to look again at a caller whose first record came in pieces.
+const LOOK: Duration = Duration::from_millis(20);
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -118,12 +121,14 @@ fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style) -> Result<()>
     };
     let mut duel = None;
     let mut last_warning: Option<Instant> = None;
+    let mut callers: Vec<Caller> = Vec::new();
     while !ui.stopped() {
         if Instant::now() >= until {
             return Err(Fault::Timeout);
         }
+        let resuming = duel.is_some();
         let stream = match listener.accept() {
-            Ok((s, SocketAddr::V4(a))) if allowed(*a.ip()) => s,
+            Ok((s, SocketAddr::V4(a))) if allowed(*a.ip()) => Some(s),
             Ok(_) => continue,
             Err(e)
                 if matches!(
@@ -131,13 +136,30 @@ fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style) -> Result<()>
                     io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
                 ) =>
             {
-                listener.wait(false, until)?;
-                continue;
+                None
             }
             Err(_) => return Err(Fault::Bind),
         };
-        let resuming = duel.is_some();
-        let mut w = match Wire::accept(stream, ui.stop(), resuming, &key) {
+        let idle = stream.is_none();
+        if let Some(stream) = stream {
+            match Caller::greet(stream, ui.stop(), resuming) {
+                Ok(c) => callers.push(c),
+                Err(Fault::Internal) => return Err(Fault::Internal),
+                Err(_) => (),
+            }
+            if callers.len() > CALLERS {
+                callers.remove(0);
+            }
+        }
+        callers.retain(|c| !c.late());
+        let Some(k) = callers.iter().position(Caller::spoke) else {
+            if idle {
+                let look = (!callers.is_empty()).then(|| Instant::now() + LOOK);
+                listener.wait(false, look.map_or(until, |t| t.min(until)))?;
+            }
+            continue;
+        };
+        let mut w = match callers.remove(k).answer(&key) {
             Ok(w) => w,
             Err(Fault::Internal) => return Err(Fault::Internal),
             Err(_) => continue, // Unverified attempts cannot disturb the waiting host.
@@ -163,6 +185,7 @@ fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style) -> Result<()>
             duel = Some(Table::Toss(Toss::new(decks, [style, hello.style], 1)));
             key = ticket; // consume the invitation only after both version checks
         }
+        callers.clear(); // greeted for a seat that is now taken
         let table = duel.as_mut().ok_or(Fault::Internal)?;
         ui.online();
         if resuming {
@@ -241,7 +264,7 @@ fn guest(ui: &Worker, addr: SocketAddr, key: Key, deck: String, style: Style) ->
             if kind == wire::REJECT {
                 return Err(wire::decode(&body)?);
             }
-            let ack = receive(kind, &body).ok_or(Fault::Protocol)??;
+            let ack = receive(kind, &mut body).ok_or(Fault::Protocol)??;
             invite = None;
             deadline = None;
             ui.online();

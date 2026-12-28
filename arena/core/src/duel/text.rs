@@ -1,7 +1,10 @@
 //! Lời in sinh từ dữ liệu. Mọi `match` đều đủ nhánh: thêm từ mới mà quên lời thì không biên dịch,
 //! nên lời in và việc lá bài làm không lệch nhau được. Tên riêng của game (Fan, Gắt, Lì…) do giao diện đổi ở bước hiển thị.
 use super::data::*;
-use super::phrase::{chain, raw, say, Say, K};
+use super::phrase::{chain, raw, retell, say, Say, K};
+use super::pool::pool;
+use std::collections::HashSet;
+use std::sync::OnceLock;
 use Say::{Cap, Nil, Run};
 
 struct Vi<'a> {
@@ -11,6 +14,21 @@ struct Vi<'a> {
 
 pub fn card_text(r: &Row, rows: &[Row]) -> String {
     card_say(r, rows).text()
+}
+/// Chữ ứng với `words` do máy khác gửi, nếu lõi này cũng nói được câu đó. Mảnh in nguyên văn chỉ có thể là
+/// số hay tên có trong kho, nên người gửi không chèn được lời của mình.
+pub fn told(words: &str) -> Option<String> {
+    static NAMES: OnceLock<HashSet<String>> = OnceLock::new();
+    let names = NAMES.get_or_init(|| {
+        let rows = &pool().rules.rows;
+        let all = rows.iter().map(|r| card_say(r, rows).words());
+        let raw = |w: String| -> Vec<String> {
+            let v = w.lines().filter_map(|l| l.strip_prefix('='));
+            v.map(String::from).collect()
+        };
+        all.flat_map(raw).collect()
+    });
+    retell(words, |v| v.parse::<i32>().is_ok() || names.contains(v))
 }
 pub fn card_say(r: &Row, rows: &[Row]) -> Say {
     let vi = Vi { rows, this: r };

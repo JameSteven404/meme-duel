@@ -4,12 +4,19 @@ use super::clock::{Clock, BANK, FILM};
 use super::protocol::{preset, random, Command, Fault, Result, ResultAck, Style};
 use super::toss::Toss;
 use super::wire::STATE_LIMIT;
-use meme_duel_core::duel::{AskView, TAPE as RULES};
+use meme_duel_core::duel::{pool, told, AskView, TAPE as RULES};
 use meme_duel_room::Room;
 use serde::de::IgnoredAny;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, value::RawValue, Value};
+use serde_json::{
+    json,
+    value::{to_raw_value, RawValue},
+    Value,
+};
 use std::time::Instant;
+
+/// Trần cho một danh sách và cho lời của một lá trong gói của khách. Gói thật dài nhất 83 sự kiện, 564 byte lời.
+const LONGEST: usize = 4096;
 
 #[derive(Deserialize)]
 struct Snapshot {
@@ -78,8 +85,9 @@ struct State<'a> {
 }
 
 // The guest accepts exactly its own envelope, even before Unity verifies the board.
-pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
-    let event: State = serde_json::from_slice(bytes).map_err(|_| Fault::Protocol)?;
+// Unity then reads the packet as it was checked here, not the bytes that came in.
+pub(crate) fn verify_guest(body: &mut Vec<u8>) -> Result<Option<ResultAck>> {
+    let event: State = serde_json::from_slice(body).map_err(|_| Fault::Protocol)?;
     if event.kind != "state" || event.seat != 1 || event.round == 0 || event.first > 1 {
         return Err(Fault::Protocol);
     }
@@ -145,7 +153,11 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
         hidden: bool,
         negated: bool,
     }
-    let p: Packet = serde_json::from_str(event.packet.get()).map_err(|_| Fault::Protocol)?;
+    let mut whole: Value = serde_json::from_str(event.packet.get()).map_err(|_| Fault::Protocol)?;
+    let p = Packet::deserialize(&whole).map_err(|_| Fault::Protocol)?;
+    if !drawable("", &mut whole["state"]) {
+        return Err(Fault::Protocol);
+    }
     let (b, count) = (&p.state, p.state.actions.len());
     let over = b.winner != -2;
     let mine = b.actor == 1 && !over;
@@ -191,11 +203,60 @@ pub(crate) fn verify_guest(bytes: &[u8]) -> Result<Option<ResultAck>> {
             return Err(Fault::Protocol);
         }
     }
-    Ok(over.then_some(ResultAck {
+    let ack = over.then_some(ResultAck {
         round: event.round,
         rev: p.rev,
         winner: b.winner,
-    }))
+    });
+    let packet = &to_raw_value(&whole).map_err(|_| Fault::Internal)?;
+    let checked = State { packet, ..event };
+    *body = serde_json::to_vec(&checked).map_err(|_| Fault::Internal)?;
+    Ok(ack)
+}
+
+/// Màn hình của khách vẽ được bàn này: ghế, ô và mã lá có thật. Lời thì khách tự dựng lại từ `words`,
+/// nên chủ phòng không đặt được chữ của mình lên đó.
+fn drawable(key: &str, v: &mut Value) -> bool {
+    match v {
+        Value::Array(all) => all.len() <= LONGEST && all.iter_mut().all(|v| drawable(key, v)),
+        Value::Object(o) => {
+            let last = match o.get("zone").and_then(Value::as_str) {
+                Some("monster") => 6,
+                Some("support") => 4,
+                Some("ground") => 0,
+                _ => i64::from(i8::MAX),
+            };
+            if o.contains_key("text") || o.contains_key("words") {
+                let words = o.get("words").and_then(Value::as_str).unwrap_or("");
+                let text = told(words);
+                if text.is_none() {
+                    o.insert("words".into(), "".into());
+                }
+                o.insert("text".into(), text.unwrap_or_default().into());
+            }
+            o.get("slot")
+                .and_then(Value::as_i64)
+                .is_none_or(|n| n <= last)
+                && o.iter_mut().all(|(k, v)| drawable(k, v))
+        }
+        Value::String(s) => match key {
+            "text" | "words" => s.len() <= LONGEST,
+            "name" => told(&format!("={s}")).is_some(),
+            _ => s.len() <= 32,
+        },
+        Value::Number(n) => n.as_i64().is_some_and(|n| match key {
+            "active" | "seat" => (0..=1).contains(&n),
+            "side" | "by" | "host_side" => (-1..=1).contains(&n),
+            "slot" => n >= -1,
+            "host_slot" | "places" => (-1..=6).contains(&n),
+            "id" | "hand" | "extra" | "grave" | "out" | "overlay" => {
+                (-2..pool().rules.rows.len() as i64).contains(&n)
+            }
+            _ => i32::try_from(n).is_ok(),
+        }),
+        Value::Bool(_) => true,
+        Value::Null => false,
+    }
 }
 
 #[derive(Deserialize)]
@@ -241,10 +302,10 @@ fn confirmation_requires_the_current_final_result_once() {
         rev: 0,
         winner: 1,
     };
-    assert_eq!(verify_guest(&table.event(1, false).unwrap()), Ok(None));
+    assert_eq!(verify_guest(&mut table.event(1, false).unwrap()), Ok(None));
     assert_eq!(table.acknowledge(expected), Ok(None));
     table
-        .apply(0, Command::Surrender { round: 1, rev: 0 })
+        .apply(0, Command::Surrender { round: 1, rev: 0 }, Instant::now())
         .unwrap();
     for wrong in [
         ResultAck {
@@ -268,7 +329,7 @@ fn confirmation_requires_the_current_final_result_once() {
         assert_eq!(table.acknowledge(wrong), Ok(None));
     }
     for resumed in [false, true] {
-        let ack = verify_guest(&table.event(1, resumed).unwrap())
+        let ack = verify_guest(&mut table.event(1, resumed).unwrap())
             .unwrap()
             .unwrap();
         assert_eq!(ack, expected);
@@ -282,12 +343,13 @@ fn confirmation_requires_the_current_final_result_once() {
                     round: 1,
                     deck: "meo".into(),
                 },
+                Instant::now(),
             )
             .unwrap();
     }
     table = Duel::begin(["meo".into(), "meo".into()], 1, 2, [Style::default(); 2]).unwrap();
     table
-        .apply(0, Command::Surrender { round: 2, rev: 0 })
+        .apply(0, Command::Surrender { round: 2, rev: 0 }, Instant::now())
         .unwrap();
     assert_eq!(table.acknowledge(expected), Ok(None));
     let second = ResultAck {
@@ -350,7 +412,7 @@ impl Duel {
     pub(crate) fn acknowledge(&mut self, ack: ResultAck) -> Result<Option<ResultAck>> {
         if self.acknowledged
             || !self.current.over
-            || verify_guest(&self.event(1, false)?)? != Some(ack)
+            || verify_guest(&mut self.event(1, false)?)? != Some(ack)
         {
             return Ok(None);
         }
@@ -394,7 +456,8 @@ impl Duel {
         let now = Some((self.round, self.serials[seat], ready));
         std::mem::replace(&mut self.told[seat], now) != now
     }
-    fn show(&mut self, next: Snapshot) -> Result<()> {
+    /// `at`: lúc câu trả lời được đưa ra, có thể trước lúc nó được xử vì phải chờ gói của khách.
+    fn show(&mut self, next: Snapshot, at: Instant) -> Result<()> {
         for seat in 0..2 {
             if next.packets[seat].get() != self.current.packets[seat].get() {
                 self.serials[seat] += 1;
@@ -404,7 +467,7 @@ impl Duel {
         let heads = self.heads()?;
         self.revs = heads.each_ref().map(|h| h.rev);
         let now = Instant::now();
-        self.clock.stop(now);
+        self.clock.stop(at);
         // Ghế đang bị hỏi thấy bàn mới nhất, ghế kia có thể còn ở lượt trước.
         let [a, b] = heads.map(|h| h.state);
         let last = if a.turn > b.turn { &a } else { &b };
@@ -443,7 +506,7 @@ impl Duel {
     /// Ghế đang phải trả lời đã hết giờ.
     pub(crate) fn expire(&mut self) -> Result<()> {
         let (seat, _) = self.clock.due().ok_or(Fault::Over)?;
-        self.finish(1 - seat, "time")
+        self.finish(1 - seat, "time", Instant::now())
     }
     fn check(&self, seat: usize, round: u32, rev: u32) -> Result<()> {
         if round != self.round {
@@ -458,7 +521,7 @@ impl Duel {
         Ok(())
     }
     /// Xin thua hay hết giờ không phải một câu trả lời, nên không vào băng. Sự kiện giữ nguyên để phim không chiếu lại.
-    fn finish(&mut self, winner: usize, reason: &str) -> Result<()> {
+    fn finish(&mut self, winner: usize, reason: &str, at: Instant) -> Result<()> {
         let packets = self.current.packets.each_ref().map(|packet| {
             let mut value: Value = serde_json::from_str(packet.get()).ok()?;
             let state = &mut value["state"];
@@ -469,18 +532,19 @@ impl Duel {
             state["actions"] = json!([]);
             state["chain"] = json!([]);
             value["hint"] = json!(-1);
-            serde_json::value::to_raw_value(&value).ok()
+            to_raw_value(&value).ok()
         });
         let [Some(home), Some(away)] = packets else {
             return Err(Fault::Internal);
         };
-        self.show(Snapshot {
+        let next = Snapshot {
             tape: self.current.tape.clone(),
             packets: [home, away],
             over: true,
-        })
+        };
+        self.show(next, at)
     }
-    pub(crate) fn apply(&mut self, seat: usize, command: Command) -> Result<()> {
+    pub(crate) fn apply(&mut self, seat: usize, command: Command, at: Instant) -> Result<()> {
         match command {
             Command::Play { round, rev, index } => {
                 self.check(seat, round, rev)?;
@@ -490,11 +554,11 @@ impl Duel {
                         "op":"play","tape":self.current.tape,"seat":seat,"rev":rev,"index":index
                     }),
                 )?;
-                self.show(next)?;
+                self.show(next, at)?;
             }
             Command::Surrender { round, rev } => {
                 self.check(seat, round, rev)?;
-                self.finish(1 - seat, "surrender")?;
+                self.finish(1 - seat, "surrender", at)?;
             }
             Command::Rematch { round, deck } => {
                 if round != self.round {
@@ -512,7 +576,7 @@ impl Duel {
             // Báo muộn cho gói cũ thì bỏ qua, không phải lỗi của người chơi.
             Command::Seen { round, serial } => {
                 if (round, serial) == (self.round, self.serials[seat]) {
-                    self.clock.seen(seat, Instant::now());
+                    self.clock.seen(seat, at);
                 }
             }
             Command::Sync {} => (),

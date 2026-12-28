@@ -24,6 +24,9 @@ pub enum Say {
 }
 use Say::*;
 
+/// Trần cho lời của máy khác. Lời trong kho lồng nhau sâu nhất 15 tầng.
+const DEEPEST: usize = 24;
+
 impl From<K> for Say {
     fn from(k: K) -> Self {
         say(k, [])
@@ -72,16 +75,7 @@ impl Say {
             Raw(v) => v.clone(),
             Run(v) => v.iter().map(Self::text).collect(),
             Cap(s) => capital(&s.text()),
-            Of(k, v) => {
-                let (mut out, mut rest) = (String::new(), PHRASES[*k as usize].1);
-                while let Some((plain, more)) = rest.split_once('{') {
-                    let (i, more) = more.split_once('}').expect("mẫu câu");
-                    out += plain;
-                    out += &v[i.parse::<usize>().expect("mẫu câu")].text();
-                    rest = more;
-                }
-                out + rest
-            }
+            Of(k, v) => fill(PHRASES[*k as usize].1, |i| v[i].text()),
         }
     }
     /// Mỗi dòng một mảnh, cha trước con: `khoá n`, `=giá trị`, dòng rỗng, `+ n`, `^ 1`.
@@ -101,6 +95,47 @@ impl Say {
         };
         out.push(head);
         kids.iter().for_each(|s| s.lines(out));
+    }
+}
+/// Mẫu câu với từng mảnh con đặt vào chỗ của nó.
+fn fill(mut form: &str, kid: impl Fn(usize) -> String) -> String {
+    let mut out = String::new();
+    while let Some((plain, more)) = form.split_once('{') {
+        let (i, more) = more.split_once('}').expect("mẫu câu");
+        out += plain;
+        out += &kid(i.parse().expect("mẫu câu"));
+        form = more;
+    }
+    out + form
+}
+/// Chữ mà `words` của máy khác nói ra, ngược với [`Say::words`]. Mảnh lạ, sai số chỗ, thừa dòng hay lồng
+/// quá sâu thì không nhận. `known` xét mảnh in nguyên văn.
+pub(super) fn retell(words: &str, known: impl Fn(&str) -> bool) -> Option<String> {
+    let mut lines = words.split('\n');
+    let text = piece(&mut lines, &known, DEEPEST)?;
+    lines.next().is_none().then_some(text)
+}
+fn piece<'a>(
+    lines: &mut impl Iterator<Item = &'a str>,
+    known: &impl Fn(&str) -> bool,
+    deep: usize,
+) -> Option<String> {
+    let line = lines.next()?;
+    if let Some(v) = line.strip_prefix('=') {
+        return known(v).then(|| v.into());
+    }
+    let (key, n) = line.split_once(' ').unwrap_or((line, "0"));
+    let (n, deep) = (n.parse::<usize>().ok()?, deep.checked_sub(1)?);
+    let kids = (0..n).map(|_| piece(lines, known, deep));
+    let kids: Vec<String> = kids.collect::<Option<_>>()?;
+    match key {
+        "" if n == 0 => Some(String::new()),
+        "+" => Some(kids.concat()),
+        "^" if n == 1 => Some(capital(&kids[0])),
+        _ => {
+            let form = PHRASES.iter().find(|p| p.0 == key)?.1;
+            (slots(form) == n).then(|| fill(form, |i| kids[i].clone()))
+        }
     }
 }
 /// Viết hoa chữ đầu câu, bỏ qua dấu ngoặc mở đầu.
