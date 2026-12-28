@@ -299,6 +299,7 @@ namespace MemeDuel
                     page==Place.Arena&&isReview?rate:1,stage.OutroTime);
                 if(page==Place.Arena)FollowMusic();
                 stage.MixClip(page==Place.Arena&&!(isReview&&replayFrozen)?LocalClipVolume:0);
+                PrepareMatch();
                 if(isAudit)AuditUpdate(dt);
             }catch(Exception e){Fatal(e);}
         }
