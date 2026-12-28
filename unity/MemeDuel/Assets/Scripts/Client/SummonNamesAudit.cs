@@ -11,7 +11,7 @@ namespace MemeDuel
         static readonly Regex borrowedNames=new Regex(
             @"[Dd]ung [Hh]ợp|DUNG HỢP|Đồng bộ|ĐỒNG BỘ|Xyz|XYZ|[Nn]ghi lễ|NGHI LỄ|[Cc]on lắc|CON LẮC|Pendulum|Tuner|TUNER|\b[Tt]hang\b|\bTHANG\b|\bLink\b|\bLINK\b|"+
             @"\bLP\b|\bATK\b|\bDEF\b|điểm gốc|(?<!Kì |Kỳ |Yêu )\b[Qq]uái\b|\bQUÁI\b|[Hh]iến tế|HIẾN TẾ|[Gg]ọi thường|[Tt]riệu hồi thường|TRIỆU HỒI THƯỜNG|"+
-            @"[Gg]ọi đặc biệt|[Tt]riệu hồi đặc biệt|TRIỆU HỒI ĐẶC BIỆT|[Tt]riệu hồi lật|[Bb]ộ phụ|BỘ PHỤ|[Gg]iao tranh|GIAO TRANH|\b[Cc]hính [12]\b|\bCHÍNH [12]\b|[Pp]ha [Cc]hính|"+
+            @"[Gg]ọi đặc biệt|[Tt]riệu hồi đặc biệt|TRIỆU HỒI ĐẶC BIỆT|[Tt]riệu hồi lật|[Gg]ọi lật|[Pp]ha Chờ|[Bb]ộ phụ|BỘ PHỤ|[Gg]iao tranh|GIAO TRANH|\b[Cc]hính [12]\b|\bCHÍNH [12]\b|[Pp]ha [Cc]hính|"+
             @"[Mm]ắt xích|MẮT XÍCH|[Pp]hong [Ấấ]n|PHONG ẤN|[Xx]uyên thủ|\b[Tt]hế (?:công|thủ)\b|\d (?:công|thủ)\b(?! công)|\b(?:Công|Thủ) \d|(?<!Cao |Max )\b[Cc]ấp \d|\bCẤP +\d|"+
             @"(?<!phân )\b[Hh]ạng \d|\bHẠNG +\d|Tốc độ \d|TỐC ĐỘ \d|[Bb]ẫy phản công|[Pp]hép nhanh|[Pp]hép [Ss]ân|PHÉP SÂN|(?:[Pp]hép|[Bb]ẫy) liên tục|[Pp]hép trang bị|"+
             @"[Nn]guyên liệu Xyz|[Tt]háo (?:1 |một )?nguyên liệu|(?:Tay|Chân) (?:Phải|Trái) của Vũ Công");
@@ -34,12 +34,15 @@ namespace MemeDuel
                 ("TRIỆU HỒI ĐỒNG BỘ","TRIỆU HỒI REMIX"),("LINK   2","GROUP   x2"),("TUNER  •  CẤP 4","DJ  •  ĐỘ HOT 4"),("THANG   8","BIÊN   8"),
                 ("Đồng bộ • Công","Remix • Gắt"),("Link 2     Công 1800","Group x2     Gắt 1800"),
                 ("LP","Fan"),("ATK 1800   DEF 1200","GẮT 1800   LÌ 1200"),("Trả 600 LP","Trả 600 Fan"),("CẤP 4","ĐỘ HOT 4"),("HẠNG 4","ĐỈNH 4"),
-                ("Triệu hồi thường","Đăng meme"),("Gọi đặc biệt","Tag vào"),("Triệu hồi lật","Hiện hình"),("Hiến tế","Nhường chỗ"),
+                ("Triệu hồi thường","Đăng meme"),("Gọi đặc biệt","Tag vào"),("Triệu hồi lật","Hiện hình"),("Thế công","Thế gắt"),("Hiến tế","Nhường chỗ"),
                 ("Úp quái ở thế thủ","Đăng úp ở thế lì"),("Chuyển sang công","Chuyển sang thế gắt"),("Tháo 1 nguyên liệu","Gỡ 1 lớp"),
                 ("Bẫy phản công","Bẫy chốt hạ"),("Phép nhanh","Phép rep ngay"),("Phép sân","Phép phông nền"),("Phép liên tục","Phép 24/7"),
                 ("Phép trang bị","Phép đạo cụ"),("Bộ phụ","Xưởng chế"),("Chờ","Đầu lượt"),("Chính 1","Khởi động"),("Giao tranh","Khẩu chiến"),
                 ("Chính 2","Hậu chiến"),("CHỜ","ĐẦU LƯỢT"),("Mắt xích 2","Rep 2"),("Đủ 6 mảnh Phong Ấn","Đủ 6 phần Phá Đảo"),("Ô quái 3","Ô meme 3"),
                 ("Bạn đánh trực tiếp từ ô quái 2 với 2200 công.","Bạn đánh trực tiếp từ ô meme 2 với 2200 Gắt."),
+                ("Nếu lá này được gọi thường hoặc gọi lật: rút 1 lá.","Nếu lá này được đăng hoặc hiện hình: rút 1 lá."),
+                ("Trong pha Chờ của bạn: gọi đặc biệt mục tiêu đó ở thế thủ.","Trong pha Đầu lượt của bạn: tag mục tiêu đó vào sân ở thế lì."),
+                ("Khi đối thủ sắp gọi đặc biệt quái: hiến tế quái trên tay.","Khi đối thủ sắp tag meme vào sân: nhường chỗ bằng meme trên tay."),
                 // The same words in their ordinary meaning.
                 ("VSync đồng bộ khung hình với màn hình.","VSync đồng bộ khung hình với màn hình."),
                 ("Tranh in trên ảnh Joker ở cầu thang.","Tranh in trên ảnh Joker ở cầu thang."),
