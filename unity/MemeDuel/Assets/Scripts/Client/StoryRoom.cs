@@ -105,6 +105,9 @@ namespace MemeDuel
             }
             lineNumber=0;deciding=false;
             Change(Place.Lines);stage.spin=0;
+            // Both decks are known by now, so the hand is ready before it is dealt.
+            var mine=episode==0?db.PlayDeck(db.Preset("meo")):profile.custom??db.PlayDeck(profile.home);
+            if(part==0)prints.PrepareFaces(mine,db.PlayDeck(db.Preset(season.episodes[episode].away)));
             Speak(dialogue[0]);
         }
         void Speak(string sentence)

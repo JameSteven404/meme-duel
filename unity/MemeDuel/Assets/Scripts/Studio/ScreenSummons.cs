@@ -44,17 +44,28 @@ namespace MemeDuel
         static Vector2 Rot2(float angle)=>new Vector2(Cos(angle),Sin(angle));
         static void Stroke(Vector2 a,Vector2 b,Color color,float w)=>Line(a.x,a.y,b.x,b.y,color,w);
         static Rect Central(Vector2 center,float width,float height)=>R(center.x-width*.5f,center.y-height*.5f,width,height);
+        bool SignalReady()
+        {
+            if(printSignal)return true;
+            var shader=Resources.Load<Shader>("Studio/Signal");
+            if(!shader||!shader.isSupported)return false;
+            printSignal=new Material(shader);
+            return true;
+        }
+        // The first use of a shader stops the picture. Each sequence is drawn once behind the cover of a match, one a frame.
+        int warmed;
+        internal bool WarmScenes()
+        {
+            if(warmed>8||reduced)return true;
+            int step=warmed++;
+            if(step==8){if(HitReady())Stamp(hitInk);}
+            else if(SignalReady()){printSignal.SetFloat("_Mode",step);printSignal.SetFloat("_Clock",.6f);Stamp(printSignal);}
+            return false;
+        }
         void Signal(float t,Vector2 center,float amount)
         {
             if(amount<=0)return;
-            if(!printSignal){
-                var shader=Resources.Load<Shader>("Studio/Signal");
-                if(!shader||!shader.isSupported){
-                    Box(R(0,0,1600,900),Alpha(Ink,amount));
-                    return;
-                }
-                printSignal=new Material(shader);
-            }
+            if(!SignalReady()){Box(R(0,0,1600,900),Alpha(Ink,amount));return;}
             int route=Mathf.Clamp(Channel,0,6);
             printSignal.SetFloat("_Clock",t);
             printSignal.SetFloat("_Mode",route==6&&Shot.way=="special"?7:route);
@@ -64,6 +75,11 @@ namespace MemeDuel
             Composite(printSignal,amount);
         }
         void Composite(Material material,float amount)
+        {
+            Stamp(material);
+            Picture(R(0,0,1600,900),paper,Alpha(Color.white,amount));
+        }
+        void Stamp(Material material)
         {
             if(!paper){
                 int h=SystemInfo.graphicsMemorySize>0&&SystemInfo.graphicsMemorySize<1536?540:900;
@@ -76,7 +92,6 @@ namespace MemeDuel
                 GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
                 Graphics.Blit(Texture2D.whiteTexture,paper,material);
             }finally{RenderTexture.active=target;GL.sRGBWrite=srgb;}
-            Picture(R(0,0,1600,900),paper,Alpha(Color.white,amount));
         }
 
         // All card faces come from the persistent library and keep the same printed aspect.
@@ -499,7 +514,7 @@ namespace MemeDuel
         void DrawFlights()
         {
             ClearFlightState();
-            if(FullOverlay){DrawBeat();return;}
+            if(Responding||Finale){DrawBeat();return;}
             if(!reduced&&!dramatic){DrawBeat();DrawSpent();Fragments();DrawLifeFeedback();}
             if(contact){
                 if(destination==null)return;

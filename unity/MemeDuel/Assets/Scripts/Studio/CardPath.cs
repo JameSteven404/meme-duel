@@ -29,7 +29,9 @@ namespace MemeDuel
         Pose? activeFrom,activeTo;
         readonly List<Pose?> linkFrom=new List<Pose?>(6);
         // Replies that left a slot for the graveyard. They travel once the chain has closed.
-        readonly List<(int id,int side,int slot,Pose from,Pose to)> spent=new List<(int,int,int,Pose,Pose)>(6);
+        readonly List<(int id,int side,int slot,Pose from,Pose to,bool late)> spent=new List<(int,int,int,Pose,Pose,bool)>(6);
+        // The share of a summon that its price takes before the new card leaves.
+        float payLead;
         // The player dropped a card here. It only has to settle.
         internal void LetGo(Station s)=>letGo=s;
 
@@ -90,7 +92,7 @@ namespace MemeDuel
         {
             starts.Clear();left.Clear();linkFrom.Clear();spent.Clear();
             if(activated!=null)activated.face.enabled=activated.shadow.enabled=activated.occupied;
-            activated=null;activeFrom=activeTo=null;settling=false;
+            activated=null;activeFrom=activeTo=null;settling=false;payLead=0;
         }
         void PlanPaths()
         {
@@ -102,6 +104,7 @@ namespace MemeDuel
                 foreach(var beat in chainBeats)fresh|=beat.phase==LinkPhase.Attach&&beat.index==i;
                 linkFrom.Add(fresh?Origin(replies[i].side,replies[i].id,800,replies[i].from):null);
             }
+            if(!dramatic&&replies.Count==0||wasReply&&!dramatic)PlanPrices();
             if(wasReply&&!dramatic)foreach(var link in replies)Spend(link.side,link.id,link.from);
             if(simpleFly){
                 settling=dropped==destination&&Shot.side==0;
@@ -109,7 +112,7 @@ namespace MemeDuel
                 foreach(var s in secondary)starts.Add(Origin(s.side,s.id,Bounds(s).center.x));
                 return;
             }
-            if(replyLength>0||Shot.id<0||Shot.kind!="spell"&&Shot.kind!="trap"&&Shot.kind!="cancel")return;
+            if(replies.Count>0||Shot.id<0||Shot.kind!="spell"&&Shot.kind!="trap"&&Shot.kind!="cancel")return;
             int seat=Shot.side;
             activeFrom=Shot.kind=="trap"&&Shot.slot>=0?OnTable(Find(Zone.Back,seat,Shot.slot),false,
                 previousView.sides[seat].supports[Shot.slot].hidden):Origin(seat,Shot.id,800);
@@ -137,8 +140,30 @@ namespace MemeDuel
                 if((uint)n>=(uint)old.supports.Length)continue;
                 var s=old.supports[n];
                 if(s.id==-2||now.supports[n].id!=-2||s.id!=id&&!(s.hidden&&s.id<0)||spent.Exists(c=>c.side==side&&c.slot==n))continue;
-                spent.Add((id,side,n,OnTable(Find(Zone.Back,side,n),false,s.hidden),OnTable(Find(Zone.Grave,side),false,false)));
+                spent.Add((id,side,n,OnTable(Find(Zone.Back,side,n),false,s.hidden),OnTable(Find(Zone.Grave,side),false,false),false));
                 return;
+            }
+        }
+        // Tributes and cards sent straight from a hand or a deck are seen on their way to the graveyard.
+        void PlanPrices()
+        {
+            void Send(int id,int side,int slot,Pose from,bool late)
+            {
+                if(spent.Count>=6||!Fewer(goalView.sides[side].grave,previousView.sides[side].grave,id))return;
+                spent.Add((id,side,slot,from,OnTable(Find(Zone.Grave,side),false,false),late));
+                if((heldPiles&(1<<side))!=0)return;
+                heldPiles|=1<<side;
+                ShowZone(Find(Zone.Grave,side),previousView.sides[side]);
+            }
+            if(simpleFly&&Shot.paid!=null)foreach(var cost in Shot.paid){
+                if(cost.id<0||(uint)cost.slot>=7)continue;
+                var old=previousView.sides[Shot.side].units[cost.slot];
+                if(old.id!=-2)Send(cost.id,Shot.side,-1-cost.slot,OnTable(Find(Zone.Unit,Shot.side,cost.slot),old.guard,old.hidden),false);
+            }
+            if(spent.Count>0&&!playsClip)payLead=.3f/touchAt;
+            foreach(var e in goalView.cues)if(e.kind=="sent"){
+                var from=e.zone==Zone.Deck?OnTable(Find(Zone.Deck,e.side),false,true):Origin(e.side,e.id,800);
+                if(from.HasValue)Send(e.id,e.side,-20,from.Value,e.n==1);
             }
         }
         // The pile opens at .89 of the scene. The print fades over it.
@@ -148,7 +173,9 @@ namespace MemeDuel
             foreach(var c in spent){
                 // The cat takes the card over in the very frame its pile opens, so it arrives just before that.
                 bool cat=Swallows(c.side);
-                float f=Travel(ActionTime/(cat?.85f:.6f));
+                // What the effect itself sends away waits for the effect.
+                float start=c.late&&causes?ResultPart:0;
+                float f=Travel((ActionTime-start)/(payLead>0?payLead*1.25f:(cat?.85f:.6f+.25f*start)-start));
                 DrawPose(c.id,c.from,c.to,f,1,!cat?alpha:(heldPiles&(1<<c.side))!=0?1:0,Team(c.side),.5f*(1-f),-1);
             }
         }
@@ -166,6 +193,7 @@ namespace MemeDuel
             var goal=OnTable(zone,zone.guard,zone.concealed);
             // Partners follow one after another, so two cards never cross on their way.
             if(order>0)p=Mathf.InverseLerp(Mathf.Min(.4f,.2f*order),1,p);
+            if(payLead>0)p=Mathf.InverseLerp(payLead,1,p);
             // Light cards are down a little before the end, and the real card fades in under the print.
             float landed=force>0?1:.963f;
             float f=Travel(p/landed);
@@ -185,11 +213,13 @@ namespace MemeDuel
             if(!zone.concealed&&Shot.kind is "summon" or "extra"){
                 var look=new Style(db.cards[zone.id]);
                 bool called=Shot.kind=="extra"||Shot.way=="special";
-                if(called)Door(look,goal.at,goal.size.x,p);
+                // The light opens where the card comes from. Out of a hand it needs none.
+                var home=start.Value.at;
+                if(called&&order<starts.Count&&starts[order].HasValue&&home.y>150&&home.y<750)Door(look,home,start.Value.size.x,p);
                 if(!start.Value.back)Trail(look,start.Value,goal,f,p);
                 float land=Mathf.InverseLerp(called?.62f:.74f,1,p);
                 if(called&&land>0)Ring(goal.at,goal.size.y*(1+2.1f*EaseOut(land)),26*(1-land)+1,Alpha(look.glow,1-land*land));
-                Throw(look,goal.at,goal.size.x*.5f,called?170:74,land,called?14:10,called?44:30);
+                if(called)Throw(look,goal.at,goal.size.x*.5f,170,land,14,44);
             }
             if(order==0)ShownId=goal.back||Pose.Mix(start.Value,goal,f).back?-1:zone.id;
             DrawPose(zone.id,start.Value,goal,f,1+lift*up,alpha,hue,.51f*(1-f)*Ease(0,.15f,p),p,57*force*up);

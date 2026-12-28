@@ -222,6 +222,7 @@ namespace MemeDuel
             var names=new List<string>();
             if(links.Length>1)names.Add("chain-"+links.Length);
             if(Array.Exists(links,l=>l.outcome=="negated"))names.Add("negated");
+            if(Array.Exists(Board.cues,c=>c.way=="alone"))names.Add("alone");
             foreach(var c in Board.cues){
                 if(c.kind=="attack")names.Add(c.target<0?"direct":"attack");
                 if(c.kind=="summon"||c.kind=="extra")names.Add(c.entry=="merge"?"fusion":c.entry=="ritual"?"ritual":c.entry=="fuse"?db.cards[c.id].style:c.paid.Length>0?"tribute":"summon");
@@ -242,6 +243,12 @@ namespace MemeDuel
             };
             for(int n=0,frame=0;stage.Busy&&frame<3000;frame++){
                 Verify(!stage.EarlyStack,"no materials under a card that has not arrived");
+                // Nothing an effect changes may change before the effect gets there.
+                if(stage.BeforeResult)for(int side=0;side<2;side++)for(int k=0;k<Board.sides[side].units.Length;k++){
+                    var now=Board.sides[side].units[k];
+                    var seen=stage.Stats(stage.Find(Zone.Unit,side,k),now,out var before,out float age);
+                    Verify(age<0&&(seen.id!=before.id||seen.atk==before.atk&&seen.def==before.def),"no number moves before the effect of "+key);
+                }
                 if(!paused&&stage.Resolving){
                     // The menu stops a chain halfway, and it goes on from the same link.
                     int at=stage.LinkNow;float beat=stage.BeatProgress;paused=true;

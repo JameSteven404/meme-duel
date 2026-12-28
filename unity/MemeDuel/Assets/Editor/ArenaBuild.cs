@@ -24,6 +24,9 @@ namespace MemeDuel
             var icon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/GameArt/app-icon.png");
             if(icon!=null) PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] {icon},IconKind.Any);
             PlayerSettings.colorSpace = ColorSpace.Linear;
+            // Players run what the tests run. Direct3D 12 stays as the fallback.
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64,false);
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64,new[]{UnityEngine.Rendering.GraphicsDeviceType.Direct3D11,UnityEngine.Rendering.GraphicsDeviceType.Direct3D12});
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
             if (!File.Exists(Startup))
             {

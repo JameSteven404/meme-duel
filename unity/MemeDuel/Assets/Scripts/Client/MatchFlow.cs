@@ -80,15 +80,26 @@ namespace MemeDuel
             if(!NetworkMatch)prints.PrepareFaces(built??db.PlayDeck(home),db.PlayDeck(away));
             if(Enter(()=>StartGame(chapter,true,answer,accepted)))return;
             try{
-                var started=Engine.Start(db,home,away,seed,first,built);
+                // Behind the cover the core deals in one frame and the table is laid in the next.
+                var started=passage?.dealt;
+                if(started==null){
+                    var watch=System.Diagnostics.Stopwatch.StartNew();
+                    started=Engine.Start(db,home,away,seed,first,built);
+                    Debug.Log("Opening • core "+watch.ElapsedMilliseconds+" ms");
+                    if(passage!=null){passage.dealt=started;passage.enter=()=>StartGame(chapter,true,answer,accepted);return;}
+                }
+                var laid=System.Diagnostics.Stopwatch.StartNew();
                 match=new MatchFile {
                     episode=episode,answer=chapter<0?0:answer,first=first,mine=profile.familiar,rival=RivalPet(profile.familiar,chapter<0?away:chapter),
                     level=ep!=null&&chapter<2?0:profile.difficulty,
                     home=built?.name??db.PlayDeck(home).name,away=db.PlayDeck(away).name
                 };
                 OpenMatch(started,false);
-                SaveGame();
+                long table=laid.ElapsedMilliseconds;
+                SaveMove();
+                long kept=laid.ElapsedMilliseconds;
                 if(chapter==0&&profile.coach)Hint();
+                Debug.Log("Opening • table "+table+" ms, save "+(kept-table)+" ms, hint "+(laid.ElapsedMilliseconds-kept)+" ms");
                 if(!NetworkMatch)prints.PrepareFaces(built??db.PlayDeck(home),db.PlayDeck(away));
                 BeginDeal();
             }catch(Exception e){Tell(e.Message);}
@@ -117,6 +128,7 @@ namespace MemeDuel
                 if(saved==null||saved.tape==null)throw new InvalidOperationException("Chưa có ván để tiếp tục.");
                 var next=Engine.Resume(saved.tape);
                 if(next.state.Over){LoadReplay(saved);return;}
+                if(!NetworkMatch)prints.PrepareFaces(saved.tape.decks[0],saved.tape.decks[1]);
                 if(Enter(()=>LoadGame(file)))return;
                 match=saved;episode=match.episode;queuedAnswer=match.answer;
                 OpenMatch(next,false);
@@ -218,6 +230,7 @@ namespace MemeDuel
             int boundary=Array.FindIndex(state.cues,c=>c.kind=="turn");
             for(int n=0;n<state.cues.Length;n++){
                 var evt=state.cues[n];
+                if(evt.kind=="sent")continue;
                 string label=evt.text;
                 if(string.IsNullOrWhiteSpace(label))
                     label=evt.kind=="attack"?db.Name(evt.id)+" tấn công":evt.id>=0?db.Name(evt.id):null;

@@ -14,15 +14,19 @@ namespace MemeDuel
         readonly List<ResolvedLink> openChain=new List<ResolvedLink>();
         readonly List<Offering> openCost=new List<Offering>();
         Cue? openBlow;
+        // Chosen before the link itself is told.
+        readonly List<Spot> aimed=new List<Spot>();
         void ForgetScenes()
         {
-            openChain.Clear();openCost.Clear();openBlow=null;revealed.Clear();
+            openChain.Clear();openCost.Clear();openBlow=null;revealed.Clear();aimed.Clear();
             var all=packet.view?.events??Array.Empty<Happening>();
             eventsSeen=all.Length;
             if(packet.view==null)return;
             // The table can open in the middle of a chain or a payment. What is still open is read back from it.
-            for(int k=0;k<Board.chain.Length;k++)
+            for(int k=0;k<Board.chain.Length;k++){
+                Board.chain[k].aims=packet.view.chain[k].targets;
                 openChain.Add(new ResolvedLink{link=Board.chain[k],outcome=packet.view.chain[k].state switch{"done"=>"applied","negated"=>"negated",_=>""}});
+            }
             for(int i=Math.Max(0,Array.FindLastIndex(all,e=>e.kind=="activated"&&e.n==1));i<all.Length;i++)
                 if(all[i].kind=="resolved")Resolved(all[i]);
             int payment=-1;
@@ -69,6 +73,8 @@ namespace MemeDuel
         void RevealStrip()
         {
             if(revealed.Count==0)return;
+            // Not before the effect that finds or shows them has been told.
+            if(stage.BeforeResult){revealUntil=uiTime+RevealSeconds;return;}
             if(uiTime>=revealUntil)revealed.Clear();
             else if(Event.current.type==EventType.Repaint){
                 int n=Math.Min(revealed.Count,5);
@@ -93,11 +99,19 @@ namespace MemeDuel
                     var rest=openChain[k];rest.outcome="ended";openChain[k]=rest;
                 }
                 if(openChain.Count>0&&openChain.TrueForAll(l=>l.outcome.Length>0)){
-                    // A lone spell that nobody answered flies across the table by itself. It only needs the
+                    // A lone effect that nobody answered is told on the table by the card itself. It only needs the
                     // chain when a monster arrives or a blow lands in the same breath and would hide it.
                     var first=openChain[0];
-                    bool alone=openChain.Count==1&&first.outcome=="applied"&&first.link.id>=0&&Engine.Kind(first.link.id)!="monster"&&
+                    bool alone=openChain.Count==1&&first.outcome=="applied"&&first.link.id>=0&&
                         (known==1||!cues.Exists(c=>c.kind is "summon" or "extra" or "attack"));
+                    if(alone){
+                        int told=known==1?-1:cues.FindLastIndex(c=>c.id==first.link.id&&c.kind is "spell" or "trap" or "effect");
+                        // Its link was shown before the question. The result still comes from this card.
+                        var cause=told>=0?cues[told]:new Cue{kind="effect",text="",entry="",side=first.link.side,dest=first.link.side,
+                            slot=first.link.from,id=first.link.id,target=-1,paid=Array.Empty<Offering>(),aims=first.link.aims};
+                        cause.way="alone";
+                        if(told>=0)cues[told]=cause;else cues.Insert(0,cause);
+                    }
                     // shortcut: one packet shows its longest chain. A second one in the same answer only keeps its cues.
                     if(!alone&&(film==null||openChain.Count>=film.Length))film=openChain.ToArray();
                 }
@@ -116,9 +130,19 @@ namespace MemeDuel
                         if(e.from.Where==Zone.Deck&&e.Where==Zone.Hand)Add("draw","Rút 1 lá",e.side,-1);
                         else if(e.from.Where==Zone.Unit&&!e.OnTable){
                             string way=e.Where==Zone.Out?"exile":e.why=="by_battle"||e.why=="by_effect"?"break":"return";
-                            Add(way,(way=="exile"?"Loại khỏi ván • ":way=="break"?"Bị phá • ":"Rời sân • ")+name,e.from.side,e.from.slot,
+                            var gone=Made(way,(way=="exile"?"Loại khỏi ván • ":way=="break"?"Bị phá • ":"Rời sân • ")+name,e.from.side,e.from.slot,
                                 // 1: it goes to the hand on its own side, where the scene lets it land.
                                 e.Where==Zone.Hand&&e.side==e.from.side?1:0);
+                            gone.to=e.Where;gone.dest=e.side;cues.Add(gone);
+                        }else if((e.from.Where==Zone.Back||e.from.Where==Zone.Ground)&&!e.OnTable&&
+                            (e.why=="by_effect"||e.Where!=Zone.Grave)){
+                            string way=e.Where==Zone.Out?"exile":e.Where==Zone.Grave?"break":"return";
+                            var gone=Made(way,(way=="exile"?"Loại khỏi ván • ":way=="break"?"Bị phá • ":"Rời sân • ")+name,e.from.side,Math.Max(0,e.from.slot));
+                            gone.zone=e.from.Where;gone.to=e.Where;gone.dest=e.side;cues.Add(gone);
+                        }else if((e.from.Where==Zone.Hand||e.from.Where==Zone.Deck)&&e.Where==Zone.Grave&&e.id>=0){
+                            // 1: the effect does it. Otherwise it is the price, and it goes first.
+                            var sent=Made("sent","",e.side,-1,openChain.Count>0?1:0);
+                            sent.zone=e.from.Where;cues.Add(sent);
                         }
                         break;
                     case "summoned":
@@ -168,7 +192,7 @@ namespace MemeDuel
                         }
                         int lost=Math.Abs(e.n);
                         var life=Made(e.n<0?"damage":"heal",(e.why=="cost"?"Trả ":e.n<0?"Mất ":"Hồi ")+lost+" LP",e.side,-1,lost);
-                        life.id=-1;cues.Add(life);
+                        life.id=-1;life.way=e.why;cues.Add(life);
                         break;
                     case "enter":
                         if(e.why!="draw")break;
@@ -176,11 +200,13 @@ namespace MemeDuel
                         turn.id=-1;cues.Add(turn);
                         break;
                     case "tossed":Add("roll",e.n>0?"Mặt ngửa":"Mặt sấp",Math.Max(0,e.by),-1);break;
+                    case "targeted":aimed.Add(e);break;
                     case "activated":
                         if(e.n==1)EndChain();
                         string verb=NewPacket.Way(e.id);
-                        openChain.Add(new ResolvedLink{outcome="",link=new ChainLink{side=e.by,id=e.id,from=e.slot,verb=verb,text=e.text,words=e.words}});
-                        Add(verb=="cast"?"spell":verb,"Kích hoạt • "+name,e.by,e.Where==Zone.Back?e.slot:-1);
+                        openChain.Add(new ResolvedLink{outcome="",link=new ChainLink{side=e.by,id=e.id,from=e.slot,verb=verb,text=e.text,words=e.words,aims=aimed.ToArray()}});
+                        var used=Made(verb=="cast"?"spell":verb,"Kích hoạt • "+name,e.by,e.Where==Zone.Back||verb=="effect"&&e.Where==Zone.Unit?e.slot:-1);
+                        used.aims=aimed.ToArray();cues.Add(used);aimed.Clear();
                         break;
                     case "resolved":
                         Resolved(e);

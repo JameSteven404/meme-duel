@@ -88,6 +88,7 @@ namespace MemeDuel
             ResetObjects();
             LookBase();
             contact=true;
+            if(heldPiles!=0&&!dramatic)UpdateGraves();
             Reveal(destination,true);
             foreach(var slot in secondary)Reveal(slot,slot.occupied);
             if(dramatic)sound?.Cue("slam",staging.Voice); // The sound of an ordinary summon already holds its landing.

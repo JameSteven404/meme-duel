@@ -141,6 +141,10 @@ namespace MemeDuel
         public string kind,text,entry,way;
         public Offering[] paid;
         public int side,slot,id,n,dest,target;
+        // Where it lay and where it goes, when that is not a monster slot and a hand.
+        public Zone zone,to;
+        // What the effect points at.
+        public Spot[] aims;
     }
     // What acts on a monster or a player, in words. A negative id: an effect that has already resolved.
     [Serializable] internal struct Mark { public int id; public string text,words; public string Told=>DuelLanguage.Sentence(text,words); }
@@ -166,6 +170,7 @@ namespace MemeDuel
         public int side,id,from;
         // The effect being used, in the words of its card.
         public string verb,text,words;
+        public Spot[] aims;
         public string Said=>string.IsNullOrEmpty(text)?"":DuelLanguage.Sentence(text,words);
     }
     [Serializable] internal struct ResolvedLink { public ChainLink link; public string outcome; public int cause; }

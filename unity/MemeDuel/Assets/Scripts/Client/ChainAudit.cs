@@ -31,7 +31,7 @@ namespace MemeDuel
             bool sealing=false,paused=false;int longest=0;
             for(int k=0;k<9000&&(playingReplay||stage.Busy);k++){
                 yield return Drawn;
-                if(!stage.Responding)continue;
+                if(!stage.Responding||stage.ShowingTurn)continue;
                 int link=stage.LinkNow;
                 Verify(link>=1&&link<=stage.VisibleLinks,"visible link "+link);
                 if(stage.Attaching||stage.Sealing){

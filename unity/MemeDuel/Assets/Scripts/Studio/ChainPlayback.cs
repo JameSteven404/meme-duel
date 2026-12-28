@@ -8,7 +8,7 @@ namespace MemeDuel
     {
         // Rust can append the last response and resolve the whole chain in one
         // revision. The player still sees that response settle before reversal.
-        enum LinkPhase { Attach, Seal, Resolve }
+        enum LinkPhase { Turn, Attach, Seal, Resolve }
         readonly struct ChainBeat
         {
             internal readonly LinkPhase phase;
@@ -21,7 +21,8 @@ namespace MemeDuel
         }
         readonly List<ChainBeat> chainBeats=new List<ChainBeat>(12);
         int chainCursor;
-        bool resultSound,chainTableHeld;
+        bool resultSound,chainTableHeld,turnFirst;
+        internal bool ShowingTurn=>Responding&&linkPhase==LinkPhase.Turn;
         LinkPhase linkPhase;
         internal bool Attaching=>Responding&&linkPhase==LinkPhase.Attach;
         internal bool Sealing=>Responding&&linkPhase==LinkPhase.Seal;
@@ -34,7 +35,7 @@ namespace MemeDuel
             }
         }
         internal bool ShowsOutcome=>Resolving&&LinkProgress>=.19f;
-        internal int VisibleLinks=>Attaching?currentLink+1:replies.Count;
+        internal int VisibleLinks=>ShowingTurn?0:Attaching?currentLink+1:replies.Count;
         internal string OutcomeAt(int index)
         {
             if(!Resolving||index<currentLink||index>=replies.Count||
@@ -56,7 +57,7 @@ namespace MemeDuel
             chainBeats.Clear();
             chainMid=float.NaN;chainRects.Clear();
             chainCursor=currentLink=0;
-            resultSound=wasReply=chainTableHeld=false;
+            resultSound=wasReply=chainTableHeld=turnFirst=false;
         }
         void QueueLink(LinkPhase phase,int index,float length)
         {
@@ -67,11 +68,15 @@ namespace MemeDuel
         void BeginChainPresentation(Board before,Board next,bool full)
         {
             wasReply=next.resolution?.Length>0;
+            // The turn that sets an effect off is announced before the effect.
+            int began=Array.FindIndex(next.cues,c=>c.kind=="turn"),acts=Array.FindIndex(next.cues,c=>c.kind is "spell" or "trap" or "effect");
+            turnFirst=turnBanner&&began>=0&&acts>began&&(wasReply||next.chain.Length>0||Lone);
+            if(turnFirst){QueueLink(LinkPhase.Turn,0,BannerSeconds(full));turnBanner=false;}
             if(wasReply){
                 foreach(var result in next.resolution)replies.Add(result.link);
             }else if(next.chain.Length>0){
                 replies.AddRange(next.chain);
-            }else return;
+            }else if(!turnFirst)return;
 
             // A normal pass adds no card. A reconnect may miss a whole revision.
             // Only display public links actually present in this snapshot.
@@ -106,6 +111,7 @@ namespace MemeDuel
             currentLink=beat.index;
             linkPhase=beat.phase;
             resultSound=false;
+            if(beat.phase==LinkPhase.Turn)sound?.Cue("turn");
             if(beat.phase==LinkPhase.Attach)sound?.Cue("linkup",currentLink);
         }
         void RevealChainTable()

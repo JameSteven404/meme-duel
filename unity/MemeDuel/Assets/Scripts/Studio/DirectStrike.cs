@@ -111,7 +111,9 @@ namespace MemeDuel
             point.x+=Mathf.Exp(-time*17)*(local?-34:24);
             var matrix=GUI.matrix;
             G.Rotate(local?5:-5,point);
-            int font=Mathf.RoundToInt((78+17*Severity)*scale);
+            // One size of letters for the whole hit. A new size every frame would stop the picture just when it lands.
+            GUI.matrix*=Matrix4x4.Translate(point)*Matrix4x4.Scale(new Vector3(scale,scale,1))*Matrix4x4.Translate(-point);
+            int font=78+8*Mathf.RoundToInt(17*Severity/8);
             var text="−"+Shot.n;
             // Leave space for the outline and rotation, even for five digits.
             font=Mathf.Min(font,Mathf.FloorToInt(570f/text.Length));

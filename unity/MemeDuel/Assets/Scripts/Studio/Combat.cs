@@ -15,8 +15,10 @@ namespace MemeDuel
             public readonly int id,side;
             public readonly string kind;
             public readonly bool wasHidden,guard;
+            public readonly Zone to;
+            public readonly int owner;
             public Removal(Station s,Cue cue,Fighter before)
-            {zone=s;id=cue.id;side=cue.side;kind=cue.kind;wasHidden=before.hidden;guard=before.guard;}
+            {zone=s;id=cue.id;side=cue.side;kind=cue.kind;wasHidden=before.hidden;guard=before.guard;to=cue.to;owner=cue.dest;}
         }
         // A shared zone may have changed ownership in the new snapshot.
         // Show the grave's new top card when the old face has finished breaking up.
@@ -61,9 +63,14 @@ namespace MemeDuel
         void QueueRemoval(Cue cue)
         {
             if(cue.slot<0||cue.slot>=7||cue.id<0)return;
-            var before=previousView.sides[cue.side].units[cue.slot];
+            var old=previousView.sides[cue.side];
+            // An answer of the chain leaves with the chain, not on its own.
+            if(cue.zone==Zone.Back&&goalView.resolution!=null&&System.Array.Exists(goalView.resolution,l=>l.link.side==cue.side&&l.link.id==cue.id&&l.link.from==cue.slot))return;
+            if(cue.zone==Zone.Back&&cue.slot>=old.supports.Length)return;
+            var before=cue.zone==Zone.Back?new Fighter{id=old.supports[cue.slot].id,hidden=old.supports[cue.slot].hidden}:
+                cue.zone==Zone.Ground?new Fighter{id=old.ground,hidden=old.groundHidden}:old.units[cue.slot];
             if(before.id==-2||!before.hidden&&before.id!=cue.id)return;
-            var slot=Find(Zone.Unit,cue.side,cue.slot);
+            var slot=Find(cue.zone==Zone.None?Zone.Unit:cue.zone,cue.side,cue.slot);
             if(slot==null)return;
             foreach(var exit in exits)if(exit.zone==slot)return;
             exits.Add(new Removal(slot,cue,before));
@@ -114,7 +121,7 @@ namespace MemeDuel
         float FightPace=>Mathf.Max(1,.90f/AfterHit);
         float Freeze=>.055f+.05f*blow;
         // Cards leave the table from here, as a part of the scene.
-        float ExitAt=>!Fighting?.515f:strike.SplitCard?(StrikePoint+StrikeTiming.Split)/touchAt:FightAt+Freeze/FightPace/touchAt;
+        float ExitAt=>!Fighting?causes?ResultPart:.515f:strike.SplitCard?(StrikePoint+StrikeTiming.Split)/touchAt:FightAt+Freeze/FightPace/touchAt;
         float BreakAge(float after)=>strike.Full?StrikeAge-StrikeTiming.Split:after;
         float Recovery=>strike.Last?.72f:1;
         bool Falls(Station s)=>exits.Exists(e=>e.zone==s&&e.kind=="break");
@@ -258,7 +265,8 @@ namespace MemeDuel
                     continue;
                 }
                 if(e.kind=="return"){
-                    pos=Vector3.Lerp(pos,new Vector3(0,.64f,e.side==0?-5.35f:4.4f),collapse);
+                    var home=e.to is Zone.Deck or Zone.Grave or Zone.Extra?Find(e.to,e.owner):null;
+                    pos=Vector3.Lerp(pos,home!=null?Over(home):new Vector3(0,.64f,e.side==0?-5.35f:4.4f),collapse);
                     height=0;
                 }else if(e.kind=="exile"){
                     height=2.45f*t;
@@ -279,11 +287,11 @@ namespace MemeDuel
         void Fragments()
         {
             if(exits.Count==0||ActionTime<ExitAt)return;
+            DrawRemains();
             float p=Mathf.InverseLerp(ExitAt,1f,ActionTime);
             foreach(var e in exits){
-                // A card that breaks on its own blow goes to pieces over there, not at home.
-                if(e.kind=="return"||Fighting&&e.kind=="break"&&e.zone==attacker)continue;
-                Shards(ToUI(arena.TransformPoint(Over(e.zone))),p,e.kind=="exile"?C(0xd494ff):Sun);
+                // A broken card already goes to pieces by itself.
+                if(e.kind=="exile")Shards(ToUI(arena.TransformPoint(Over(e.zone))),p,C(0xd494ff));
             }
         }
         void Shards(Vector2 center,float p,Color col)

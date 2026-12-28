@@ -8,7 +8,7 @@ namespace MemeDuel
     {
         Material hitInk;
         bool lifeHit,countHeard,quipChecked;
-        float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:touchAt*.5f;
+        float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:touchAt*(causes?ResultPart:.5f);
         float Remaining=>Mathf.Max(.04f,bodyLength-ImpactTime);
         public float PointFeedback=>!Busy||Responding||Finale?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
         public float CounterTime=>strike.Full?Mathf.InverseLerp(strike.CountAt,strike.CountEnd,StrikeAge):
@@ -66,20 +66,22 @@ namespace MemeDuel
             if(lost&&strike.Last&&StrikeAge<StrikeTiming.HornAt)return;
             quipChecked=true;
             if(lost)sound?.Cue("horn",strike.Last?StrikeSound.Final:0);
-            else if(Overtakes(0)||Overtakes(1))sound?.Cue("boom");
             else if(Shot.kind=="attack"&&lifeTo[Shot.side]<lifeFrom[Shot.side])sound?.Cue("trombone");
         }
-        bool Overtakes(int side)=>lifeFrom[1-side]-lifeFrom[side]>=2000&&lifeTo[side]>lifeTo[1-side];
+        bool HitReady()
+        {
+            if(hitInk)return true;
+            var effect=Resources.Load<Shader>("Studio/HitInk");
+            if(!effect||!effect.isSupported)return false;
+            hitInk=new Material(effect);
+            return true;
+        }
         void DrawLifeFeedback()
         {
             float near=EdgeIntensity(0),far=EdgeIntensity(1);
             bool striking=Striking&&Direct&&Connected;
             if(near+far<.002f&&!striking)return;
-            if(!hitInk){
-                var effect=Resources.Load<Shader>("Studio/HitInk");
-                if(!effect||!effect.isSupported)return;
-                hitInk=new Material(effect);
-            }
+            if(!HitReady())return;
             var a=striking?ToUI(arena.TransformPoint(src)):default;
             var b=striking?ToUI(arena.TransformPoint(dst)):default;
             float p=ActionTime;

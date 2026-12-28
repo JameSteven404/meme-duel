@@ -42,12 +42,12 @@ namespace MemeDuel
         public bool CoversPlayArea(Vector2 point)
         {
             if(!Busy||reduced)return false;
-            if(FullOverlay||Spotlight||Striking||ClipOnScreen&&(ClipRect.Contains(point)||Leaping&&(FigureAt.Contains(point)||OnLeapBand(point))))return true;
+            if(Responding||FullOverlay||Spotlight||Striking||ClipOnScreen&&(ClipRect.Contains(point)||Leaping&&(FigureAt.Contains(point)||OnLeapBand(point))))return true;
             if(PhaseStroke&&R(240,ToUI(Vector3.zero).y-97,1120,194).Contains(point))return true;
-            return Shot.id>=0&&replyLength==0&&(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")&&
+            return Shot.id>=0&&replies.Count==0&&(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")&&
                 R(509,196,582,552).Contains(point);
         }
-        public bool FullOverlay=>Responding||Finale;
+        public bool FullOverlay=>Responding&&!ShowingTurn||Finale;
         public int LifeChange(int side)=>!Busy||Responding?0:lifeTo[side]-lifeFrom[side];
         public bool HideDraw(int side,int index)
         {
@@ -66,7 +66,7 @@ namespace MemeDuel
             EndContact();
             CloseSeal();
             ShowWear(goalView);
-            ClearPaths();
+            ClearPaths();ClearCause();
             // The last table of a replay stays open to look at.
             if(reviewHand)ended=null;
             if(goalView!=null&&(closing&&beganOutro||chainTableHeld||attacker!=null||exits.Count!=0||heldPiles!=0))State(goalView);
@@ -136,6 +136,7 @@ namespace MemeDuel
         }
         void ScheduleSound(string kind)
         {
+            if(turnFirst&&kind=="turn")return;
             if(replyLength>0)deferredSound=kind;
             else sound?.Cue(kind);
         }
@@ -143,6 +144,7 @@ namespace MemeDuel
         void TimeBeats(bool full)
         {
             if(!reduced){
+                PlanCause();
                 if(Shot.kind=="attack"){
                     if(full){
                         bool points=lifeFrom[0]!=lifeTo[0]||lifeFrom[1]!=lifeTo[1];
@@ -152,12 +154,15 @@ namespace MemeDuel
                         if(last)endingLength=StrikeTiming.VerdictAt+WordLength;
                     }else Duration=Direct?.79f:.66f;
                 }else if((turnBanner||phaseBanner)&&!dramatic)Duration=Mathf.Max(Duration,BannerSeconds(full));
-                else if(replyLength>0&&!wasReply)Duration=.10f;
+                else if(replies.Count>0&&!wasReply)Duration=.10f;
+                else if(Telling)Duration=causes?(full?1.6f:.62f):full?.95f:.4f;
+                else if(causes)Duration=full?1.75f:.7f;
                 else if(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")Duration=full?.92f:.43f;
                 else if(exits.Count>0)Duration=Mathf.Max(Duration,full?.78f:.4f);
                 else if(drawPhase&&!dramatic)Duration=Mathf.Max(Duration,full?.71f:.34f);
                 if((lifeFrom[0]!=lifeTo[0]||lifeFrom[1]!=lifeTo[1])&&full)
                     Duration=Mathf.Max(Duration,.86f);
+                if(full&&!dramatic&&previousView!=null&&(Array.Exists(goalView.cues,e=>e.kind=="sent")||AnyChanged()))Duration=Mathf.Max(Duration,.8f);
                 if(Shot.kind=="attack")StartStrike();
                 if(exits.Count>0||dramatic)HoldGraves();
                 // The same public update may take a card by battle, advance
@@ -177,7 +182,7 @@ namespace MemeDuel
         void FinishTiming()
         {
             bodyLength=Duration;Duration+=endingLength;
-            if(wasReply&&replyLength>0){
+            if((wasReply||turnFirst)&&replyLength>0){
                 // Play() has planned landing positions from the final snapshot.
                 // Hold the public board at the decision until the last verdict.
                 chainTableHeld=true;
@@ -186,7 +191,7 @@ namespace MemeDuel
         }
         void ScheduleAfterReply()
         {
-            if(deferredSound!="trap" && deferredSound!="chain")
+            if(replies.Count==0||deferredSound!="trap" && deferredSound!="chain")
                 sound?.Cue(deferredSound);
             deferredSound=null;
         }
@@ -223,7 +228,7 @@ namespace MemeDuel
             if(sealVictory)OpenSeal();else BreakHalf(struck);
         }
 
-        float DrawProgress(int i)=>Ease(turnBanner?.25f+.046f*i:.14f+.063f*i,.73f+.056f*i,ActionTime);
+        float DrawProgress(int i)=>causes?Ease(ResultPart+.02f+.03f*i,ResultPart+.30f+.03f*i,ActionTime):Ease(turnBanner?.25f+.046f*i:.14f+.063f*i,.73f+.056f*i,ActionTime);
         void DrawNewCards()
         {
             for(int seat=0;seat<2;seat++){
@@ -250,24 +255,27 @@ namespace MemeDuel
         void DrawBeat()
         {
             if(!Busy||Event.current.type!=EventType.Repaint||reduced)return;
+            if(ShowingTurn){AnnouncePhase(LinkProgress);return;}
             if(Responding){DrawResponse();return;}
             if(Finale){DrawEnding();return;}
             if(Spotlight)return;
             if(Striking){if(Direct)DirectGuide();else DrawStrike();WarnOfFinish();}
             if(drawPhase&&!dramatic)DrawNewCards();
             if(!dramatic && !Striking){
-                if(Announcing)AnnouncePhase();
+                if(Announcing)AnnouncePhase(ActionTime);
                 if(Shot.kind=="spell"||Shot.kind=="trap"||Shot.kind=="cancel")ShowActivation();
+                DrawCause();
             }
         }
         // The band crosses the whole centreline. The seal makes way for it.
         public bool Announcing=>Busy&&!reduced&&!Responding&&!Finale&&!Spotlight&&!Striking&&!dramatic&&(turnBanner||phaseBanner);
-        float Banner=>Announcing?Ease(0,.17f,ActionTime)*(1-Ease(.72f,1,ActionTime)):0;
+        static float BannerAt(float p)=>Ease(0,.17f,p)*(1-Ease(.72f,1,p));
+        float Banner=>ShowingTurn?BannerAt(LinkProgress):Announcing?BannerAt(ActionTime):0;
         public float BandOpacity=>Mathf.Max(Banner,nameBand);
-        void AnnouncePhase()
+        void AnnouncePhase(float p)
         {
             var c=Team(goalView.active);
-            var title=turnBanner?(goalView.active==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ"):
+            var title=turnBanner||turnFirst?(goalView.active==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ"):
                 goalView.phase=="encore"?"CHÍNH 2":goalView.phase=="battle"?"GIAO TRANH":
                 goalView.phase=="discard"?"DỌN TAY":goalView.phase=="draw"?"RÚT BÀI":
                 goalView.phase=="standby"?"CHỜ":goalView.phase=="end"?"KẾT THÚC":"CHÍNH 1";
@@ -275,17 +283,19 @@ namespace MemeDuel
             // A level band across the middle, with one line to read.
             Box(R(0,340,1600,104),C(0x101629,.95f*a));
             Box(R(0,340,1600,5),Alpha(c,a));Box(R(0,439,1600,5),Alpha(c,a));
-            float x=800-(1-a)*60*(ActionTime<.4f?1:-1);
+            float x=800-(1-a)*60*(p<.4f?1:-1);
             Mid(R(x-400,350,800,28),"LƯỢT "+goalView.turn,19,Alpha(c,a),Face.Bold);
             Mid(R(x-560,378,1120,62),title,46,Alpha(Color.white,a),Face.Bold,26);
         }
         void ShowActivation()
         {
-            if(Shot.id<0||replyLength>0)return;
+            if(Shot.id<0||replies.Count>0)return;
             float p=ActionTime;
             bool cat=activated==null&&activeTo.HasValue&&Swallows(Shot.side);
-            float rise=Travel(p/.27f),leave=Travel(Mathf.InverseLerp(.62f,cat?.87f:.94f,p));
-            float a=Ease(0,.16f,p)*(1-Ease(.72f,.94f,p));
+            // With something to show for it, the card lies down in its slot first and only leaves after its work.
+            float rise=Travel(p/(causes?.17f:.27f)),lie=causes&&causeAt!=null?Travel(Mathf.InverseLerp(.25f,.41f,p)):0,
+                leave=Travel(Mathf.InverseLerp(causes?.68f:.62f,cat?.87f:.94f,p));
+            float a=Ease(0,causes?.10f:.16f,p)*(1-(causes?Ease(.27f,.41f,p):Ease(.72f,.94f,p)));
             if(p>=.93f&&activated!=null)activated.face.enabled=activated.shadow.enabled=true;
             string kind=Shot.kind=="trap"?"BẬT BẪY":Shot.kind=="cancel"?"BỊ CHẶN":"KÍCH HOẠT PHÉP";
             var c=Shot.kind=="spell"?Mint:Rose;
@@ -298,7 +308,12 @@ namespace MemeDuel
             Box(R(528,616,544,56),C(0x101629,.97f*a),4);
             Mid(R(544,616,512,56),kind+"    /    "+db.Name(Shot.id),20,Alpha(c,a),Face.Bold,13);
             float alpha=(activeFrom.HasValue?1:rise)*(cat?p<.5f||(heldPiles&(1<<Shot.side))!=0?1:0:activeTo.HasValue?1-Mathf.InverseLerp(.94f,1,p):1-leave);
-            if(leave<=0)DrawPose(Shot.id,from,shown,rise,1,alpha,c,.9f*a,p);
+            if(lie>0){
+                var slot=OnTable(causeAt,false,false);
+                if(leave<=0)DrawPose(Shot.id,shown,slot,lie,1,1,c,.9f,p);
+                else DrawPose(Shot.id,slot,to,leave,1,alpha,c,.9f*(1-leave),p,0);
+            }
+            else if(leave<=0)DrawPose(Shot.id,from,shown,rise,1,alpha,c,.9f*a,p);
             // The way to the graveyard bends under the phase disc.
             else DrawPose(Shot.id,shown,to,leave,1,alpha,c,.9f*a,p,to.at.x>1100&&to.at.y>401?-150*Mathf.Sin(leave*Mathf.PI):0);
         }

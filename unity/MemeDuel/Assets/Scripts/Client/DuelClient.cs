@@ -209,7 +209,7 @@ namespace MemeDuel
         }
         void Change(Place next)
         {
-            if(next!=Place.Toss&&!(next==Place.Arena&&passage!=null))prints?.StopReadingFaces();
+            if(next!=Place.Toss&&next!=Place.Lines&&!(next==Place.Arena&&passage!=null))prints?.StopReadingFaces();
             CancelCarry();StopFieldDrag();clearView=null;phaseMenu=null;
             EndDeal();
             if((page==Place.Arena&&next!=Place.Arena&&arenaNotice)||(localNotice&&next!=page))toastEnd=0;
@@ -313,7 +313,7 @@ namespace MemeDuel
         void LateUpdate()
         {
             if(prints!=null&&prints.ReadingFaces){
-                if(page==Place.Toss||passage?.Landed==false||page==Place.Arena&&!isReview&&!NetworkMatch&&!Board.Over)prints.ReadNextFace();
+                if(page==Place.Toss||page==Place.Lines||passage?.Landed==false||page==Place.Arena&&!isReview&&!NetworkMatch&&!Board.Over)prints.ReadNextFace();
                 else prints.StopReadingFaces();
             }
             prints?.Trim();

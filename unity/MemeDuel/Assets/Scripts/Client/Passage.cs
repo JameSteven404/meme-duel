@@ -20,6 +20,8 @@ namespace MemeDuel
             public bool Flies;
             // The print each flying card shows, fixed when it sets off.
             public int[] faces;
+            // The match that is ready but not on the table yet.
+            public Packet dealt;
             public readonly Dictionary<int,int> shown=new Dictionary<int,int>();
             float Rush=>Flies?1:.5f;
             public float CoverTime=>PassageCover*Rush;
@@ -74,12 +76,13 @@ namespace MemeDuel
                 return;
             }
             p.sinceLanded+=dt;
+            bool warm=p.Opening||stage.WarmScenes();
             // Only the player's own list may fly past, without the hand that is about to be dealt.
             if(p.faces==null&&match.tape?.decks?[0]?.main is string[] mine)
                 p.faces=Array.FindAll(Array.ConvertAll(mine,code=>db.Id(code)),id=>Array.IndexOf(Board.sides[0].hand,id)<0);
             if(!p.Opening){
                 float least=!p.Flies?0:profile.shortEffects?.25f:PassageLeast;
-                if(p.sinceLanded>=least&&(HandReady()||!prints.ReadingFaces||p.sinceLanded>=PassageMost))OpenPassage();
+                if(p.sinceLanded>=least&&warm&&(HandReady()||!prints.ReadingFaces||p.sinceLanded>=PassageMost))OpenPassage();
                 return;
             }
             p.sinceOpen+=dt;

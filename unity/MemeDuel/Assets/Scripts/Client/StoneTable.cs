@@ -93,9 +93,11 @@ namespace MemeDuel
         const float StatHalf=11.4f;
         static float StatScale(float slotWidth)=>Mathf.Clamp(slotWidth/157,.8f,1);
         static float StatLine(Rect card,bool above,bool guard)=>above?card.y-(guard?11:3.8f):card.yMax+(guard?11:3.8f);
-        void StoneStats(Fighter u,Rect r,bool above,float slotWidth)
+        void StoneStats(Station s,Fighter u,Rect r,bool above,float slotWidth)
         {
             if(Event.current.type!=EventType.Repaint)return;
+            var final=u;
+            u=stage.Stats(s,u,out var before,out float changing);
             // No ground: the outline alone carries the numbers over stone, print and dark skins.
             // Attack always precedes defence. The one that counts in this stance is large and white.
             float x=r.center.x,y=StatLine(r,above,u.guard),k=StatScale(slotWidth),line=3*k;
@@ -126,6 +128,11 @@ namespace MemeDuel
             }
             Value(false,u.atk,entry.atk,a);
             if(!link)Value(true,u.def,entry.def,d);
+            if(changing<0)return;
+            // What the effect did, in plain numbers, above the card it did it to.
+            int gain=final.atk!=before.atk?final.atk-before.atk:final.def-before.def;
+            float show=Mathf.Clamp01(changing/.08f);
+            Outlined(R(x-80,r.center.y-24-26*Mathf.SmoothStep(0,1,changing/.3f),160,48),(gain>0?"+":"")+gain,34,Alpha(gain>0?C(0x5fe3ff):C(0xff6b74),show),Face.Count,TextAnchor.MiddleCenter,0,4,true);
         }
 
         void StoneMarks(Station s,Rect r,bool can,bool over)
@@ -145,7 +152,7 @@ namespace MemeDuel
                 // The rival's numbers stand above the card, towards their seat.
                 bool above=s.side==1;
                 var card=stage.PrintBounds(s,u.guard);
-                StoneStats(u,card,above,r.width);
+                StoneStats(s,u,card,above,r.width);
                 var tag=u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
                 if(tag!="")Outlined(R(card.center.x-60,card.center.y-13,120,26),tag,16,u.muted?RoseText:Ivory,Face.Bold);
             }else if(s.zone==Zone.Deck||s.zone==Zone.Extra){

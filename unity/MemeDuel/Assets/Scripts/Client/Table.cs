@@ -366,7 +366,7 @@ namespace MemeDuel
                 }
                 else if(s.zone==Zone.Unit && s.occupied){
                     var u=p.units[s.index];
-                    StoneStats(u,stage.PrintBounds(s,u.guard),s.side==1,r.width);
+                    StoneStats(s,u,stage.PrintBounds(s,u.guard),s.side==1,r.width);
                     var tag=u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
                     if(tag!=""){
                         // The rival's numbers take the upper edge.

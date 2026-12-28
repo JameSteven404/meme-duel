@@ -44,6 +44,8 @@ namespace MemeDuel
         bool dramatic,hit,shown,simpleFly,reviewHand;
         // The cards that open with a boom, once each in a match.
         readonly System.Collections.Generic.HashSet<int> metBosses=new System.Collections.Generic.HashSet<int>();
+        // A moving card shows itself on the whole screen once in a match. After that it only moves on its card.
+        readonly System.Collections.Generic.HashSet<int> metClips=new System.Collections.Generic.HashSet<int>();
         bool Boss(int id)=>id>=0&&(db.cards[id].atk>=3000||db.cards[id].level>=8);
         Station destination;
         Vector3 src,dst;
@@ -142,14 +144,14 @@ namespace MemeDuel
                 }
                 if(!delayActors&&(e.kind=="trap"||e.kind=="cancel"))pets[e.side].React("trap");
                 int rank=e.kind=="extra"?19:e.kind=="summon"?16:e.kind=="attack"?13:e.kind=="trap"?11:
-                    e.kind=="cancel"?10:e.kind=="spell"?9:e.kind=="setunit"||e.kind=="set"?8:
+                    e.kind=="cancel"?10:e.kind=="spell"||e.kind=="effect"&&e.way=="alone"?9:e.kind=="setunit"||e.kind=="set"?8:
                     e.kind=="flip"||e.kind=="turncard"?7:e.kind=="turn"?5:e.kind=="draw"?3:1;
                 if(rank>priority){Shot=e;priority=rank;}
             }
             PrepareBeats(previous,goal,full);
             if(priority==0){
                 // A phase change can be the entire public change, with no card cue.
-                Duration=touchAt=!reduced&&(phaseBanner||turnBanner)?BannerSeconds(full):.12f;
+                Duration=touchAt=!reduced&&(phaseBanner||turnBanner)?BannerSeconds(full):full&&!reduced&&previous!=null&&AnyChanged()?.7f:.12f;
                 FinishTiming();Swallow(0);return;
             }
             var c=Shot;
@@ -190,9 +192,10 @@ namespace MemeDuel
                 if(full) Duration=(letGo!=null&&letGo==destination&&secondary.Count==0?.36f:.56f)+.07f*secondary.Count;
                 // Ordinary summons keep the table in view. Only the first public arrival
                 // plays its clip as a scene, never an incidental partner.
-                playsClip=full&&prints.Plays(c.id);
+                playsClip=full&&prints.Plays(c.id)&&(metClips.Add(c.id)||dramatic);
                 leaps=playsClip&&prints.Leaps(c.id);
                 if(playsClip&&!dramatic)Duration=(leaps?Leap:CutIn)+.07f*secondary.Count;
+                else if(full&&c.paid!=null&&Array.Exists(c.paid,o=>o.id>=0&&o.slot>=0))Duration+=.3f;
             }
             if(dramatic){
                 MaterialVersion++;
@@ -222,6 +225,7 @@ namespace MemeDuel
                     case "draw":ScheduleSound("draw");break;
                     case "roll":ScheduleSound("coinland");break;
                     // The chain, the counter and the breaking card sound by themselves.
+                    case "effect" when c.way=="alone":ScheduleSound("chain");break;
                     case "effect":case "damage":case "heal":case "break":break;
                     default:ScheduleSound("move");break;
                 }
