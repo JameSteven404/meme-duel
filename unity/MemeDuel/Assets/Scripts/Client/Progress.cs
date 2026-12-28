@@ -9,6 +9,8 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
+        // Decks this version no longer accepts, until they are on the shelf.
+        readonly List<Deck> outdated=new List<Deck>();
         Profile ReadProfile()
         {
             Profile player;
@@ -33,11 +35,22 @@ namespace MemeDuel
                         throw new InvalidDataException("Không đọc được tùy chọn cũ. Đang dùng mặc định.");
                     return deck;
                 }
-                catch(Exception e){Journal.Protect("player");Tell(e.Message);return null;}
+                catch(Exception e){Journal.Protect("player");Tell(e.Message);outdated.Add(deck);return null;}
             }
             player.custom=Validated(player.custom);
             player.parked=Validated(player.parked);
             return player;
+        }
+        // The next save drops such a deck from the profile. On the shelf the player can change the card.
+        void ShelveOutdated()
+        {
+            if(outdated.Count==0||Journal.ViewOnly)return;
+            var shelf=new CollectionRoom(db,prints);
+            var none=new Deck{main=Array.Empty<string>(),extra=Array.Empty<string>()};
+            bool kept=true;
+            foreach(var deck in outdated)kept&=shelf.KeepPrevious(deck,none,out _);
+            outdated.Clear();
+            if(kept)Tell("Bộ cũ chứa lá không hợp lệ. Dữ liệu trong tủ vẫn được giữ.",9);
         }
         // A damaged map of outfits must not shut the dressing room. The old file is kept.
         void CheckLooks()

@@ -258,6 +258,15 @@ namespace MemeDuel
                 "an unknown pin leaves the shelf open");
             Verify(Array.IndexOf(Journal.Read<Shelf>("collection").pins,"no-such-card")>=0,"and stays in the file");
 
+            var built=db.decks[3].Copy();built.main[0]=Array.Find(db.cards,c=>c.original.held).original.id;
+            var older=ReadProfile();older.custom=built;
+            Journal.Store("player",older);
+            outdated.Clear();
+            Verify(ReadProfile().custom==null&&outdated.Count==1,"a deck with a withdrawn card leaves the lobby");
+            ShelveOutdated();
+            Verify(shelf.ReadAgain()==4&&shelf.ArchivedCopies(built)==1,"and waits on the shelf");
+            Verify(SaveProfile()&&ReadProfile().custom==null&&outdated.Count==0,"the profile saves without it");
+
             profile.deckLooks="{\"records\":[{\"deck\":\"\",\"parts\":[]}]}";CheckLooks();
             Verify(string.IsNullOrEmpty(profile.deckLooks)&&Journal.NeedsRecovery("player"),"a damaged map of outfits is set aside");
             Verify(SaveProfile()&&!Journal.NeedsRecovery("player"),"and the profile saves again");
