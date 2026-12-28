@@ -24,7 +24,7 @@ FLOAT	Nếu lá này bị phá trong giao tranh: bạn có thể gọi đặc bi
 HANDSS	Nếu bạn không có quái trên sân và đối thủ có quái trên sân, bạn có thể gọi đặc biệt lá này từ tay.
 BOSS	Không gọi thường hay úp được. Lần đầu phải gọi đặc biệt từ tay bằng cách loại bỏ 1 quái trong mộ của bạn.
 FUS6	1 "V3" + 1 "V4"
-RIT6	
+RIT6	Không gọi thường hay úp được. Lần đầu phải gọi Nghi lễ bằng "RITE".
 SYN6	1 quái Tuner + 1 quái không phải Tuner trở lên
 XYZ4	2 quái cấp 4 / Mỗi lượt 1 lần: bạn có thể tháo 1 nguyên liệu của lá này; rút 1 lá.
 LINK1	1 quái
@@ -66,7 +66,7 @@ NOPE	Khi một người chơi kích hoạt lá hoặc hiệu ứng: vô hiệu k
 SOLEMN	Khi một người chơi sắp gọi quái: trả nửa LP; vô hiệu lượt gọi đó, nếu làm được thì phá quái đó.
 XCOUNT	Nếu một quái bị phá từ sân: đặt 1 dấu Dấu lên lá này.
 XBATH	Loại bỏ mọi lá trong mộ của cả hai.
-XMUTE	Khi một người chơi kích hoạt bẫy: vô hiệu hiệu ứng đó.
+XMUTE	Khi một người chơi kích hoạt lá bẫy: vô hiệu hiệu ứng đó.
 XBOUNCE	Chọn 1 quái của bạn; trả mục tiêu đó lên tay.
 XAFTER	Nếu lá này giao tranh, sau khi tính sát thương: rút 1 lá.
 XSTART	Nếu lá này giao tranh, lúc đòn đánh bắt đầu: bạn có thể chọn 1 quái của đối thủ; phá mục tiêu đó.
@@ -103,7 +103,7 @@ Signal	Nếu lá này được gọi: bạn có thể gọi thường thêm 1 l�
 Rally	Mọi quái ngửa khác của bạn được +300 công.
 Squad	Được +300 công với mỗi quái ngửa khác của bạn.
 Viral	Nếu lá này phá một quái trong giao tranh: bạn có thể khiến lá này được +500 công.
-Guard	Buộc đối thủ phải đánh nó trước.
+Guard	Quái của đối thủ nếu tấn công thì phải tấn công lá này.
 Ward	Nếu lá này được gọi: bạn có thể khiến lá này thoát lần bị phá kế tiếp.
 Ghost	Không bị hiệu ứng của đối thủ chọn làm mục tiêu.
 Leech	Nếu đối thủ chịu sát thương trong giao tranh do lá này: bạn có thể hồi 600 LP.
@@ -170,7 +170,7 @@ Wind	Chọn 1 quái ngửa của bạn; trả mục tiêu đó lên tay, nếu l
 Fresh	Xáo mọi lá trên tay vào bộ bài, rồi rút 1 lá với mỗi lá đó, đồng thời rút 1 lá.
 Hype	Rút 1 lá, đồng thời mọi quái T ngửa của bạn được +350 công tới cuối lượt này.
 Intercept	Khi đối thủ sắp gọi đặc biệt quái: vô hiệu lượt gọi đó.
-Nope	Khi đối thủ kích hoạt phép: vô hiệu kích hoạt đó, nếu làm được thì rút 1 lá.
+Nope	Khi đối thủ kích hoạt lá phép: vô hiệu kích hoạt đó, nếu làm được thì rút 1 lá.
 Deny	Khi đối thủ sắp gọi quái: trả 600 LP; vô hiệu lượt gọi đó.
 Parry	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì rút 1 lá.
 Reflect	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì gây sát thương bằng nửa công của quái đó.
@@ -178,9 +178,9 @@ Snare	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn �
 Kick	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì trả quái đó lên tay.
 Ambush	Khi một quái có công 2100 trở xuống của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì phá quái đó.
 Rescue	Khi một quái của đối thủ tuyên bố tấn công: chọn 1 quái có công 1700 trở xuống trong mộ của bạn; chặn đòn đánh đó, nếu làm được thì gọi đặc biệt mục tiêu đó ở thế thủ.
-Counter	Khi đối thủ kích hoạt phép hoặc bẫy: vô hiệu kích hoạt đó.
-Surprise	Khi một quái của đối thủ được gọi thường hoặc gọi đặc biệt: gây 600 sát thương, đồng thời rút 1 lá. Hoặc khi đối thủ kích hoạt phép: gây 600 sát thương, đồng thời rút 1 lá.
-Clap	Khi một quái của đối thủ được gọi thường hoặc gọi đặc biệt: hồi 700 LP, đồng thời rút 1 lá. Hoặc khi đối thủ kích hoạt phép: hồi 700 LP, đồng thời rút 1 lá. Hoặc khi một quái của đối thủ tuyên bố tấn công: hồi 700 LP, đồng thời rút 1 lá.
+Counter	Khi đối thủ kích hoạt lá phép hoặc lá bẫy: vô hiệu kích hoạt đó.
+Surprise	Khi một quái của đối thủ được gọi thường hoặc gọi đặc biệt: gây 600 sát thương, đồng thời rút 1 lá. Hoặc khi đối thủ kích hoạt lá phép: gây 600 sát thương, đồng thời rút 1 lá.
+Clap	Khi một quái của đối thủ được gọi thường hoặc gọi đặc biệt: hồi 700 LP, đồng thời rút 1 lá. Hoặc khi đối thủ kích hoạt lá phép: hồi 700 LP, đồng thời rút 1 lá. Hoặc khi một quái của đối thủ tuyên bố tấn công: hồi 700 LP, đồng thời rút 1 lá.
 Silence	Khi đối thủ sắp gọi quái: trả 800 LP; vô hiệu lượt gọi đó. Hoặc khi đối thủ kích hoạt lá hoặc hiệu ứng: trả 800 LP; vô hiệu kích hoạt đó. Hoặc khi một quái của đối thủ tuyên bố tấn công: trả 800 LP; chặn đòn đánh đó.
 Shrink	Khi một quái của đối thủ được gọi thường hoặc gọi đặc biệt: chuyển quái đó sang thế thủ ngửa, đồng thời quái đó mất 500 công và bị vô hiệu hiệu ứng tới cuối lượt này.
 Troll	Khi một quái của đối thủ tuyên bố tấn công: chặn đòn đánh đó, nếu làm được thì kết thúc pha giao tranh.

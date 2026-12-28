@@ -354,6 +354,63 @@ fn a_new_original_atk_wipes_the_old_becomes() {
     d.turn();
     assert_eq!((x, y, d.atk(v)), (1200, 1000, 1500));
 }
+/// ATK-4: "trở thành" đã chứa sẵn phần cộng có trước, nên bảng trạng thái không kể lại. Phần cộng vào sau vẫn kể.
+#[test]
+fn the_field_skips_gains_that_a_later_becomes_holds() {
+    let r = mix(&[card("AFLAG", "effect", r#""fx":[{"kind":"static","do":[{"give":{"to":{"all":{"side":"mine","other":true}},"give":[{"atk":300},{"def":200}]}}]}]"#),
+        card("AIS", "quick", r#""fx":[{"kind":"activate","target":[{"of":{"face":"up"}}],"do":[{"give":{"to":"target","give":[{"atk_is":1000}],"until":"turn_end"}}]}]"#),
+        card("DIS", "quick", r#""fx":[{"kind":"activate","target":[{"of":{"face":"up"}}],"do":[{"give":{"to":"target","give":[{"def_is":700}],"until":"turn_end"}}]}]"#)].join("\n"));
+    let mut s = bench(r, "V6", 3, 0);
+    let v = s.unit(0, "V4");
+    s.unit(0, "AFLAG");
+    s.settle();
+    let (is, late) = (s.hand(0, "AIS"), s.hand(0, "AFLAG"));
+    let def_is = s.hand(0, "DIS");
+    let mut d = s.duel();
+    let told = |d: &Duel| -> Vec<String> {
+        let all = d.live.marks(v);
+        all.into_iter().map(|m| m.text).collect()
+    };
+    let (atk, def) = ("Được +300 công", "Được +200 thủ");
+    assert_eq!((d.atk(v), told(&d)), (1800, vec![atk.into(), def.into()]));
+    flow(&mut d, &[(is, 0)], &[v]);
+    let fixed = "Có công thành 1000";
+    assert_eq!((d.atk(v), told(&d)), (1000, vec![fixed.into(), def.into()]));
+    flow(&mut d, &[(def_is, 0)], &[v]);
+    let wall = "Có thủ thành 700";
+    assert_eq!(told(&d), [fixed, wall]);
+    d.go(Act::Summon, late).play(0).unwrap();
+    d.calm();
+    let want = [fixed, wall, atk, def].map(String::from);
+    assert_eq!((d.atk(v), told(&d)), (1300, want.to_vec()));
+}
+/// ATK-7: "trở thành" của hiệu ứng duy trì không nuốt phần cộng có trước, nên bảng trạng thái vẫn kể.
+#[test]
+fn a_lasting_becomes_keeps_the_gains_before_it() {
+    let still = |code, give| {
+        card(
+            code,
+            "effect",
+            &format!(
+                r#""fx":[{{"kind":"static","do":[{{"give":{{"to":{{"all":{{"side":"mine","other":true}}}},"give":[{give}]}}}}]}}]"#
+            ),
+        )
+    };
+    let r = mix(&[
+        still("AFLAG", r#"{"atk":300}"#),
+        still("AIS", r#"{"atk_is":2000}"#),
+    ]
+    .join("\n"));
+    let mut s = bench(r, "V6", 3, 0);
+    let v = s.unit(0, "V4");
+    for code in ["AFLAG", "AIS"] {
+        s.unit(0, code);
+        s.settle();
+    }
+    let told: Vec<String> = s.marks(v).into_iter().map(|m| m.text).collect();
+    assert_eq!(s.stats(v).atk, 2300);
+    assert_eq!(told, ["Được +300 công", "Có công thành 2000"]);
+}
 /// ZONE-6.
 #[test]
 fn a_waiting_summon_already_holds_its_extra_zone() {

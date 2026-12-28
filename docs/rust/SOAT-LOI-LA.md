@@ -63,7 +63,6 @@ Ba cụm, chín dòng. Sửa một cụm là sửa mọi lá dùng cụm đó, n
 | D12 | zh-Hans, zh-Hant | CE1-MM1, LL15 và các lá nhắc gọi thường | 被发出, 被PO出 | Bài hướng dẫn gọi việc này là 发图, PO圖. Nên dùng một từ |
 | D13 | zh-Hant | Lá có rút bài và nhắc "lá khác" | 抽1張牌, cạnh 其他卡 | Chọn một chữ, 牌 hoặc 卡 |
 | D15 | es-419, it | US10, TB20, NR22, CE1-F1-2, VC26 | ese objetivo … y cambia el modo de ese objetivo | y cambia de modo. Câu cũ không sai, chỉ lặp và nặng |
-| D18 | de | MX14, VC22, VT22, JJ30, VC28, TB3 | eine Zauberkarte oder eine Falle | eine Zauber- oder Fallenkarte, như các lá khác |
 
 ## Đợt soát cả 885 lá theo khuôn chữ Master Duel
 
@@ -79,9 +78,19 @@ Chữ sinh ở `text.rs`, `phrase.rs` và `card-words.json`, nên mỗi lỗi s�
 
 `words_agree_with_the_fields` trong `tests/text.rs` so trường của từng lá với cụm được in, nên lá mới viết sai khuôn là đỏ.
 
+## Đợt 29/12: các câu dễ hiểu sai
+
+Sửa ở `text.rs`, `phrase.rs`, `card-words.json`, `CardWords.cs` và một dòng trong `SummonNames.cs`, không đổi `effects.jsonl` nên băng cũ vẫn dùng được.
+
+- **`lure`, 16 lá.** Câu cũ "buộc đối thủ phải đánh nó trước" sai hai chỗ: đối thủ được quyền không đánh, và khi lá còn ngửa thì đòn nào cũng phải nhắm vào nó, không riêng đòn đầu. Nay là "quái của đối thủ nếu tấn công thì phải tấn công lá này". Hai lá như vậy cùng ở trên sân thì bên thủ chọn lá chịu đòn (BAT-15); câu trên lá chưa nói điều này.
+- **`act_spell`, `act_trap`, 47 lá.** "Khi đối thủ kích hoạt phép" nay là "kích hoạt lá phép", bẫy cũng vậy. `chain.rs` chỉ nhận lúc bật cả lá, không tính hiệu ứng của phép đã ngửa sẵn. Đợt trước xếp điểm này vào nghi vấn đã loại vì lời không trái lõi, nhưng thiếu chữ "lá" thì người chơi không biết. Tiếng Đức nay ghi "eine Zauberkarte oder eine Fallenkarte", nên mục D18 cũng xong.
+- **Tên lá có sẵn nháy kép.** Trước đây in thành `""Doraemon Ơi!""`. Nay cặp nháy bọc cả tên thì bỏ, nháy nằm trong tên thì hạ xuống nháy trong của tiếng đó: `"Kurimanju 'Puhaa!'"`, 「栗まんじゅう『ハァーッ』」, „Die ‚Huh?‘-Katze“. Luật nằm ở `phrase::bare` và `CardWords.Bare`. Lõi vẫn gửi tên thô để giao diện tra bản dịch.
+- **Quái Nghi lễ, 4 lá: PK5, PK16, TG-11, TG-12.** Lời cũ không nói vì sao không có nút gọi. Nay mở đầu bằng "Không gọi thường hay úp được. Lần đầu phải gọi Nghi lễ bằng "Tiến Hoá"." Tên phép do `rite_way` tìm trong kho theo hệ và tên lá. Viết "lần đầu" vì đã ra sân đúng cách thì hồi sinh được (REV-1).
+- **Hai dòng duy trì tăng cùng một mức, 12 lá:** LC2, BR-24, CKG-E2, AE-E2, LC5, JJ29, TN1, MM-13, OP26, PK16, CE1-SV-E1, Q20. Hai dòng cộng dồn, nhưng đọc như in trùng. Nay dòng sau nói "được thêm +500 công" (`gain_more`). TL-E3 vẫn gộp thành một câu "+600".
+- **Mặt lá in sẵn.** 83 lá đổi lời tiếng Việt nên phải chạy lại `print.mjs` và `album.mjs` trước khi dựng bản. Thử trên `arena/print/card.js`: không lá nào tràn khung, chỉ PK5 (14,5 xuống 13,75) và TG-12 (16,5 xuống 16,25) phải thu nhỏ chữ.
+
 ## Nghi vấn đã loại
 
-- "Khi đối thủ kích hoạt phép" đúng với lõi: `chain.rs` chỉ nhận lúc bật cả lá, không tính hiệu ứng của phép đã ngửa sẵn.
 - X1 hiện bốn tên bộ phận bằng tiếng Việt chỉ trong công cụ soát. Unity đổi tên cũ sang tên mới trước khi dịch.
 
 ## Chưa làm

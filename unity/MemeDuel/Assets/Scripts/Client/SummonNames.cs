@@ -76,6 +76,7 @@ gọi lật|hiện hình
 Gọi thường (?=(?!Usagi –)[\p{Lu}“])|Đăng␠
 gọi thường (?=[\p{Lu}“])|đăng␠
 gọi thường(?= ở giữa)|đăng
+gọi thường(?= hay úp được)|đăng ngửa
 Gọi thường|Đăng meme
 gọi thường|đăng meme
 Triệu hồi thường|Đăng meme

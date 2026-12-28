@@ -90,6 +90,58 @@ fn words_from_another_machine_say_only_what_this_core_says() {
         assert_eq!(told(bad), None);
     }
 }
+/// Tên lá có sẵn nháy kép thì không bọc thêm lớp nữa. Mảnh gửi đi vẫn là tên thô, vì giao diện tra bản dịch theo tên.
+#[test]
+fn a_name_with_quotes_is_not_quoted_twice() {
+    let rows = &pool().rules.rows;
+    let say = |code: &str| words::card_say(rows.iter().find(|r| r.code == code).unwrap(), rows);
+    for (code, raw, shown) in [
+        ("DO1", r#"="Doraemon Ơi!""#, r#"trừ "Doraemon Ơi!"."#),
+        ("CW8", r#"=Kurimanju "Puhaa!""#, r#""Kurimanju 'Puhaa!'""#),
+    ] {
+        let say = say(code);
+        assert!(say.text().contains(shown), "{}", say.text());
+        assert!(say.words().lines().any(|l| l == raw), "{}", say.words());
+    }
+    for r in rows {
+        let text = card_text(r, rows);
+        assert!(!text.contains("\"\""), "{}: {text}", r.code);
+    }
+    // Chỉ xét nháy của chính mẫu câu: mảnh đứng sát một tên lá giữ nguyên nháy của nó.
+    let name = |n: &str| phrase::say(phrase::K::name, [phrase::raw(n)]);
+    let two = phrase::say(phrase::K::on_field, [name("A"), name("B")]);
+    assert_eq!(two.text(), r#""A""B""#);
+}
+/// Quái Nghi lễ không có nút gọi thường, nên lời phải nói vậy và nói phép nào đưa nó ra sân.
+#[test]
+fn a_ritual_monster_names_its_spell() {
+    let rows = &pool().rules.rows;
+    for r in rows.iter().filter(|r| r.ty == Type::Ritual) {
+        let spell = match r.theme.as_str() {
+            "Pokémon" => "Tiến Hoá",
+            "Toang" => "Lễ cúng deadline",
+            theme => panic!("{}: hệ {theme} chưa có phép Nghi lễ", r.code),
+        };
+        let way =
+            format!("Không gọi thường hay úp được. Lần đầu phải gọi Nghi lễ bằng \"{spell}\".");
+        let text = card_text(r, rows);
+        assert!(text.starts_with(&way), "{}: {text}", r.code);
+    }
+}
+/// Hai dòng duy trì tăng cùng một mức cho cùng một nhóm thì cộng dồn, nên dòng sau nói "được thêm".
+#[test]
+fn a_repeated_gain_reads_as_more() {
+    let rows = &pool().rules.rows;
+    let text = |code: &str| card_text(rows.iter().find(|r| r.code == code).unwrap(), rows);
+    assert_eq!(
+        text("BR-24"),
+        "Nếu bạn có quái Brainrot ngửa khác, lá này được +500 công và được +500 thủ. \
+         Nếu bạn có quái Brainrot ngửa khác, trừ \"Glorbo Fruttodrillo\", \
+         lá này được thêm +500 công và được thêm +500 thủ."
+    );
+    // Hai dòng cho hai nhóm khác nhau thì giữ nguyên.
+    assert!(!text("MM-E1").contains("được thêm"), "{}", text("MM-E1"));
+}
 /// Bẫy và phép nhanh dùng được từ tay: một câu cho cả lá, không chép lại hiệu ứng.
 #[test]
 fn a_hand_trap_says_so_once() {
@@ -317,6 +369,9 @@ fn rebuild<'a>(lines: &mut impl Iterator<Item = &'a str>) -> String {
         k => {
             let (_, vi) = PHRASES.iter().find(|p| p.0 == k).expect(k);
             assert_eq!(slots(vi), kids.len(), "{k}");
+            if k == "name" {
+                return format!("\"{}\"", phrase::bare(&kids[0]));
+            }
             // Thay từng chỗ từ trái sang, để tên lá có dấu ngoặc nhọn không bị thay lần nữa.
             let mut out = String::new();
             for (i, part) in vi.split('{').enumerate() {

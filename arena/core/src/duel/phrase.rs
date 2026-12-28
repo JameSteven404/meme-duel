@@ -69,6 +69,20 @@ impl Say {
             Nil | Raw(_) => {}
         }
     }
+    /// Đổi mẫu câu của mọi mảnh `old`, giữ nguyên mảnh con.
+    pub fn rekey(&mut self, old: K, new: K) {
+        match self {
+            Of(k, v) => {
+                if *k == old {
+                    *k = new
+                }
+                v.iter_mut().for_each(|s| s.rekey(old, new))
+            }
+            Run(v) => v.iter_mut().for_each(|s| s.rekey(old, new)),
+            Cap(s) => s.rekey(old, new),
+            Nil | Raw(_) => {}
+        }
+    }
     pub fn text(&self) -> String {
         match self {
             Nil => String::new(),
@@ -103,10 +117,24 @@ fn fill(mut form: &str, kid: impl Fn(usize) -> String) -> String {
     while let Some((plain, more)) = form.split_once('{') {
         let (i, more) = more.split_once('}').expect("mẫu câu");
         out += plain;
-        out += &kid(i.parse().expect("mẫu câu"));
+        let kid = kid(i.parse().expect("mẫu câu"));
+        // Chỉ mẫu `name` có nháy đứng ngay trước chỗ trống.
+        out += &if plain.ends_with('"') {
+            bare(&kid)
+        } else {
+            kid
+        };
         form = more;
     }
     out + form
+}
+/// Tên lá để đặt giữa nháy kép: cặp nháy bọc cả tên thì bỏ, nháy kép bên trong thành nháy đơn.
+pub(super) fn bare(name: &str) -> String {
+    name.strip_prefix('"')
+        .and_then(|s| s.strip_suffix('"'))
+        .filter(|s| !s.contains('"'))
+        .unwrap_or(name)
+        .replace('"', "'")
 }
 /// Chữ mà `words` của máy khác nói ra, ngược với [`Say::words`]. Mảnh lạ, sai số chỗ, thừa dòng hay lồng
 /// quá sâu thì không nhận. `known` xét mảnh in nguyên văn.
@@ -192,6 +220,7 @@ phrases! {
     own_only "{0}lần đầu phải gọi đặc biệt từ tay{1}"
     own_may "{0}bạn có thể gọi đặc biệt lá này từ tay{1}"
     own_by " bằng cách {0}"
+    own_rite "lần đầu phải gọi Nghi lễ bằng {0}"
 
     // Khung của một hiệu ứng.
     equip_only "chỉ trang bị cho {0}"
@@ -299,6 +328,7 @@ phrases! {
     // Điều một lá đang chịu.
     lose "mất {0}"
     gain_stat "được +{0}"
+    gain_more "được thêm +{0}"
     stat_is "có {0} thành {1}"
     stat_as "có {0}"
     base_atk "có công gốc thành {0}"
@@ -322,7 +352,7 @@ phrases! {
     no_attack "không tấn công được"
     direct "đánh trực tiếp được"
     attacks "đánh được {0} lần mỗi lượt"
-    lure "buộc đối thủ phải đánh nó trước"
+    lure "quái của đối thủ nếu tấn công thì phải tấn công lá này"
     hidden "không bị chọn để đánh"
 
     // Điều bị cấm.
@@ -497,8 +527,8 @@ phrases! {
     act_with "hiệu ứng có {0}"
     act_class_with "{0} có {1}"
     act_monster "hiệu ứng quái"
-    act_spell "phép"
-    act_trap "bẫy"
+    act_spell "lá phép"
+    act_trap "lá bẫy"
     does_draw "rút bài"
     does_search "thêm lá từ bộ bài lên tay"
     does_summon "gọi đặc biệt"

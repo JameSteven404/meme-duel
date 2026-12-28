@@ -313,6 +313,19 @@
    "{0} bis {1} {2p}",
    "{0}–{1} {2p}"
   ],
+  "no_normal": [
+   "không gọi thường hay úp được",
+   "can’t be Posted face-up or face-down",
+   "ポストも裏ポストもできない",
+   "앞면으로도 뒷면으로도 업로드할 수 없다",
+   "不能表侧发图，也不能盖着发",
+   "不能表側PO圖，也不能蓋著發",
+   "no se puede Postear, ni boca arriba ni boca abajo",
+   "não pode ser Postada, nem virada para cima nem para baixo",
+   "ne peut être Postée ni face recto ni face verso",
+   "kann weder offen noch verdeckt gepostet werden",
+   "non può essere Postata, né scoperta né coperta"
+  ],
   "own_may": [
    "{0}bạn có thể gọi đặc biệt lá này từ tay{1}",
    "{0}you can Tag In this card from your hand{1}",
@@ -338,6 +351,19 @@
    " à condition de {0m1}",
    " {0m1} und dafür",
    " a patto di {0m1}"
+  ],
+  "own_rite": [
+   "lần đầu phải gọi Nghi lễ bằng {0}",
+   "must first be Script Summoned with {0}",
+   "最初は{0}で台本召喚しなければならない",
+   "처음에는 {0}(으)로 대본 소환해야 한다",
+   "首次必须用{0}进行剧本召唤",
+   "首次必須用{0}進行劇本召喚",
+   "primero hay que invocarla por Guion con {0}",
+   "primeiro deve ser invocada por Roteiro com {0}",
+   "doit d’abord être invoquée par Script avec {0}",
+   "muss zuerst mit {0} per Skript beschworen werden",
+   "deve prima essere evocata con un Copione usando {0}"
   ],
   "equip_only": [
    "chỉ trang bị cho {0}",
@@ -1106,6 +1132,19 @@
    "[m:[n:erhält|erhalten] {0s}|[n:erhält|erhalten] {0s}|{0s} erhalten]",
    "[m:[n:ottiene|ottengono]|[n:ottiene|ottengono]|[n:ottenga|ottengano]] {0s}"
   ],
+  "gain_more": [
+   "được thêm +{0}",
+   "[m:[n:gains|gain]|[n:gains|gain]|gain] another {0s}",
+   "さらに{0}アップ[m:する|し|させる]",
+   "추가로 {0} 상승[m:한다|하고|시킬 수 있다]",
+   "再增加{0}",
+   "再增加{0}",
+   "[m:[n:gana|ganan]|[n:gana|ganan]|[n:gane|ganen]] otros {0s}",
+   "[m:[n:ganha|ganham]|[n:ganha|ganham]|[n:ganhe|ganhem]] mais {0s}",
+   "[n:gagne|gagnent] {0s} de plus",
+   "[m:[n:erhält|erhalten] weitere {0s}|[n:erhält|erhalten] weitere {0s}|weitere {0s} erhalten]",
+   "[m:[n:ottiene|ottengono]|[n:ottiene|ottengono]|[n:ottenga|ottengano]] altri {0s}"
+  ],
   "stat_as": [
    "có {0}",
    "[m:[n:has|have]|[n:has|have]|have] {0}",
@@ -1250,17 +1289,17 @@
    "può attaccare [n0:una volta|{0} volte] per turno"
   ],
   "lure": [
-   "buộc đối thủ phải đánh nó trước",
-   "your opponent must attack it first",
-   "相手はこのミームから先に攻撃しなければ[m:ならない|ならず]",
-   "상대는 이 밈부터 공격해야 [m:한다|하고]",
-   "对手必须先攻击此梗图",
-   "對手必須先攻擊此梗圖",
-   "tu rival debe atacar primero a este meme",
-   "o oponente deve atacar este meme primeiro",
-   "votre adversaire doit attaquer ce mème en premier",
-   "der Gegner muss dieses Meme zuerst angreifen",
-   "l’avversario deve attaccare prima questo meme"
+   "quái của đối thủ nếu tấn công thì phải tấn công lá này",
+   "if your opponent’s memes attack, they must attack this card",
+   "相手のミームが攻撃する場合、このカードを攻撃しなければ[m:ならない|ならず]",
+   "상대 밈이 공격할 경우, 이 카드를 공격해야 [m:한다|하고]",
+   "对手的梗图若要攻击，必须攻击此卡",
+   "對手的梗圖若要攻擊，必須攻擊此卡",
+   "si los memes de tu rival atacan, deben atacar a esta carta",
+   "se os memes do oponente atacarem, devem atacar esta carta",
+   "si les mèmes de votre adversaire attaquent, ils doivent attaquer cette carte",
+   "falls Memes des Gegners angreifen, müssen sie diese Karte angreifen",
+   "se i meme dell’avversario attaccano, devono attaccare questa carta"
   ],
   "do_activate": [
    "kích hoạt {0}",
@@ -2186,30 +2225,30 @@
    "una carta o un effetto"
   ],
   "act_spell": [
-   "phép",
-   "a Spell",
-   "魔法",
-   "마법",
-   "魔法",
-   "魔法",
-   "una Mágica",
-   "uma Magia",
-   "une Magie",
+   "lá phép",
+   "a Spell Card",
+   "魔法カード",
+   "마법 카드",
+   "魔法卡",
+   "魔法卡",
+   "una carta Mágica",
+   "uma carta de Magia",
+   "une carte Magie",
    "eine Zauberkarte",
-   "una Magia"
+   "una carta Magia"
   ],
   "act_trap": [
-   "bẫy",
-   "a Trap",
-   "罠",
-   "함정",
-   "陷阱",
-   "陷阱",
-   "una Trampa",
-   "uma Armadilha",
-   "un Piège",
-   "eine Falle",
-   "una Trappola"
+   "lá bẫy",
+   "a Trap Card",
+   "罠カード",
+   "함정 카드",
+   "陷阱卡",
+   "陷阱卡",
+   "una carta de Trampa",
+   "uma carta de Armadilha",
+   "une carte Piège",
+   "eine Fallenkarte",
+   "una carta Trappola"
   ],
   "on_summoning": [
    "khi {0} sắp {1} {2}",

@@ -39,11 +39,14 @@ pub fn card_say(r: &Row, rows: &[Row]) -> Say {
     if let Some(w) = &r.own_way {
         out.extend(vi.own_way(w))
     }
+    if r.ty == Type::Ritual {
+        out.extend(vi.rite_way())
+    }
     // Chỉ gộp trên mặt in. Lõi vẫn giữ từng nguồn và từng dòng trong bảng trạng thái.
     let total = same_bonus(&r.fx);
     let effects = total.as_ref().map_or(r.fx.as_slice(), std::slice::from_ref);
     let mut first = true;
-    for e in effects {
+    for (i, e) in effects.iter().enumerate() {
         if let Some(line) = vi.hand_copy(e) {
             if !out.contains(&line) {
                 out.push(line)
@@ -55,6 +58,12 @@ pub fn card_say(r: &Row, rows: &[Row]) -> Say {
         } else {
             vi.effect(e)
         };
+        // Hai dòng duy trì làm cùng một việc thì cộng dồn. Nói "được thêm" để không tưởng là in trùng.
+        let same = |f: &Effect| f.kind == Kind::Static && f.run == e.run;
+        if e.kind == Kind::Static && effects[..i].iter().any(same) {
+            let more = |s: &mut Say| s.rekey(K::gain_stat, K::gain_more);
+            lines.iter_mut().for_each(more)
+        }
         // Khối kích hoạt thứ hai của cùng một lá là một cách dùng khác.
         if e.kind == Kind::Activate && !lines.is_empty() {
             if !first {
@@ -190,6 +199,31 @@ impl Vi<'_> {
         let when = wrap(K::while_so, self.conds(&w.cond, false));
         let k = if w.only { K::own_only } else { K::own_may };
         out.push(say(k, [when, cost]));
+        out
+    }
+
+    /// Quái Nghi lễ không gọi thường được. Phép gọi được nó là phép có hiệu ứng nhận hệ hoặc tên của nó.
+    // shortcut: chỉ so hệ và tên lá, thêm điều kiện khác khi có phép Nghi lễ lọc theo cấp hay công.
+    fn rite_way(&self) -> Vec<Say> {
+        let calls = |o: &Op| match o {
+            Op::RiteSummon { of, .. } => {
+                of.theme.as_ref().is_none_or(|t| *t == self.this.theme)
+                    && of.card.as_ref().is_none_or(|c| *c == self.this.code)
+            }
+            _ => false,
+        };
+        let deep = |r: &Row| {
+            r.fx.iter()
+                .flat_map(|e| ops(&e.run))
+                .any(|o| o.deep().into_iter().any(calls))
+        };
+        let spells = or(self
+            .rows
+            .iter()
+            .filter(|r| deep(r))
+            .map(|r| self.name(&r.code)));
+        let mut out = vec![K::no_normal.into(), wrap(K::own_rite, spells)];
+        out.retain(|s| !s.is_nil());
         out
     }
 
