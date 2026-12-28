@@ -80,9 +80,9 @@ Chữ sinh ở `text.rs`, `phrase.rs` và `card-words.json`, nên mỗi lỗi s�
 
 ## Đợt 29/12: các câu dễ hiểu sai
 
-Sửa ở `text.rs`, `phrase.rs`, `card-words.json` và `CardWords.cs`, không đổi `effects.jsonl` nên băng cũ vẫn dùng được.
+Sửa ở `text.rs`, `phrase.rs`, `card-words.json`, `CardWords.cs` và một dòng trong `SummonNames.cs`, không đổi `effects.jsonl` nên băng cũ vẫn dùng được.
 
-- **`lure`, 16 lá.** Câu cũ "buộc đối thủ phải đánh nó trước" sai hai chỗ: đối thủ được quyền không đánh, và khi lá còn ngửa thì đòn nào cũng phải nhắm vào nó, không riêng đòn đầu. Nay là "quái của đối thủ nếu tấn công thì phải tấn công lá này". Hai lá như vậy cùng ở trên sân thì câu vẫn đúng: bên thủ chọn lá chịu đòn (BAT-15).
+- **`lure`, 16 lá.** Câu cũ "buộc đối thủ phải đánh nó trước" sai hai chỗ: đối thủ được quyền không đánh, và khi lá còn ngửa thì đòn nào cũng phải nhắm vào nó, không riêng đòn đầu. Nay là "quái của đối thủ nếu tấn công thì phải tấn công lá này". Hai lá như vậy cùng ở trên sân thì bên thủ chọn lá chịu đòn (BAT-15); câu trên lá chưa nói điều này.
 - **`act_spell`, `act_trap`, 47 lá.** "Khi đối thủ kích hoạt phép" nay là "kích hoạt lá phép", bẫy cũng vậy. `chain.rs` chỉ nhận lúc bật cả lá, không tính hiệu ứng của phép đã ngửa sẵn. Đợt trước xếp điểm này vào nghi vấn đã loại vì lời không trái lõi, nhưng thiếu chữ "lá" thì người chơi không biết. Tiếng Đức nay ghi "eine Zauberkarte oder eine Fallenkarte", nên mục D18 cũng xong.
 - **Tên lá có sẵn nháy kép.** Trước đây in thành `""Doraemon Ơi!""`. Nay cặp nháy bọc cả tên thì bỏ, nháy nằm trong tên thì hạ xuống nháy trong của tiếng đó: `"Kurimanju 'Puhaa!'"`, 「栗まんじゅう『ハァーッ』」, „Die ‚Huh?‘-Katze“. Luật nằm ở `phrase::bare` và `CardWords.Bare`. Lõi vẫn gửi tên thô để giao diện tra bản dịch.
 - **Quái Nghi lễ, 4 lá: PK5, PK16, TG-11, TG-12.** Lời cũ không nói vì sao không có nút gọi. Nay mở đầu bằng "Không gọi thường hay úp được. Lần đầu phải gọi Nghi lễ bằng "Tiến Hoá"." Tên phép do `rite_way` tìm trong kho theo hệ và tên lá. Viết "lần đầu" vì đã ra sân đúng cách thì hồi sinh được (REV-1).
