@@ -77,8 +77,9 @@ namespace MemeDuel
             if(e.n<1||e.n>openChain.Count)return;
             var link=openChain[e.n-1];
             link.outcome=e.why=="muted"?"negated":e.why;
-            // An answer negates the link right under it.
-            link.cause=e.why=="negated"&&e.n<openChain.Count?e.n+1:0;
+            // An answer negates the link right under it. A silenced card names the answer that was aimed at it.
+            link.cause=e.why=="negated"&&e.n<openChain.Count?e.n+1:e.why!="muted"?0:1+openChain.FindIndex(e.n,l=>l.outcome=="applied"&&
+                Array.Exists(l.link.aims??Array.Empty<Spot>(),a=>a.Where==link.link.zone&&a.side==link.link.side&&a.slot==link.link.from));
             openChain[e.n-1]=link;
         }
         // Cards of the rival that both players may see for a moment: found in the deck or shown by an effect.
