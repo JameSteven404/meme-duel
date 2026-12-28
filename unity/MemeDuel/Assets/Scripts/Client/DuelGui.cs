@@ -277,10 +277,16 @@ namespace MemeDuel
             float pad=r.width>72?12:4;
             var inner=R(r.x+pad,r.y+3,r.width-2*pad,r.height-6);
             bool two=Width(label,13,Face.Bold)>inner.width-2;
-            string shown=DuelLanguage.Display(label);
-            if(two&&DuelLanguage.Script(shown)==0)foreach(string word in shown.Split(' '))
-                while(size>11&&Width(word,size,Face.Bold,true)>inner.width-2)size--;
+            if(two)size=Unbroken(label,size,inner.width-2);
             Text(inner,label,size,c,Face.Bold,TextAnchor.MiddleCenter,two,11);
+        }
+        // The type size at which the longest word of a label still fits on one line.
+        public static int Unbroken(string label,int size,float width)
+        {
+            string shown=DuelLanguage.Display(label);
+            if(DuelLanguage.Script(shown)==0)foreach(string word in shown.Split(' '))
+                while(size>11&&Width(word,size,Face.Bold,true)>width)size--;
+            return size;
         }
         // A row of controls with words of different length: one type size and the same air beside every word.
         // Where a language needs more than the row has, its longest labels take two lines.

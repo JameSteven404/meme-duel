@@ -132,6 +132,7 @@ namespace MemeDuel
             var ink=main?Ink:Ivory;
             float width=r.width-(focused?38:16);
             bool wrap=!priced&&Wraps(label,Math.Min(15,size-3),Face.Bold,R(0,0,width,0));
+            if(wrap)size=Unbroken(label,size,width-2);
             Text(R(r.x+8,r.y+(priced?4:0),width,priced?r.height*.54f:r.height),label,size,ink,Face.Bold,TextAnchor.MiddleCenter,wrap,13);
             if(priced)SummaryText(R(r.x+8,r.y+r.height*.54f,width,r.height*.42f),price,18,main?Ink:Sun,Face.Bold,12,TextAnchor.MiddleCenter);
             if(focused)ReturnMark(r,ink);
