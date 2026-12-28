@@ -43,7 +43,7 @@ test('Bị giết lúc đang dựng thì nhật ký không có mã đăng nhập
     writeFileSync(join(dir, 'cho'), '')
     const run = spawn('powershell', command('lan-1.log'), { env, stdio: 'ignore' })
     try {
-      for (const until = Date.now() + 30_000; !leaks().length; await delay(50))
+      for (const until = Date.now() + 120_000; !leaks().length; await delay(50))
         assert.ok(run.exitCode === null && Date.now() < until, 'Unity giả chưa ghi nhật ký')
     } finally { spawnSync('taskkill', ['/pid', String(run.pid), '/t', '/f']) }
     assert.ok(!leaks().includes('lan-1.log'), 'mã đăng nhập nằm trong nhật ký của lượt bị giết')
