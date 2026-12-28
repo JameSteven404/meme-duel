@@ -1,15 +1,10 @@
-#Requires -Version 7.2
+#Requires -Version 5.1
 [CmdletBinding()]
-param([string] $AudioRoot)
+param([string] $AudioRoot, [string] $Editor=$env:UNITY_EDITOR)
 $ErrorActionPreference='Stop'
-$src=Join-Path $PSScriptRoot '../../unity/MemeDuel/Assets/Scripts'
-# A loaded test assembly cannot be unloaded. Recheck in a clean child on
-# repeat invocations from a single interactive shell.
-if('ArrivalTest' -as [type]){
-    & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -NonInteractive -File $PSCommandPath -AudioRoot "$AudioRoot"
-    if($LASTEXITCODE){throw 'Arrival test failed'}
-    return
-}
+. (Join-Path $PSScriptRoot '..\tools\unity.ps1')
+$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+$src=Join-Path $root 'unity/MemeDuel/Assets/Scripts'
 $files=@(
     (Join-Path $src 'Studio/SummonTiming.cs')
     (Join-Path $src 'Studio/StrikeTiming.cs')
@@ -17,9 +12,5 @@ $files=@(
     (Join-Path $src 'Sound/StrikeSound.cs')
     (Join-Path $PSScriptRoot 'ArrivalTest.cs')
 )
-Add-Type -Path $files
-$count=[ArrivalTest]::Check('')
-if($AudioRoot){
-    if([ArrivalTest]::Check($AudioRoot) -ne $count){throw 'Wrong voice count'}
-}
-"PASS arrivals · $count gestures · phase, strikes and quiet verdict · 6 frame rates · 4 playback speeds · 9 battle voices · audio onsets and peaks"
+$sounds=@(if($AudioRoot){(Resolve-Path -LiteralPath $AudioRoot).ProviderPath})
+Invoke-DuelTest $Editor (Join-Path $root 'arena/out/arrivals') $files $sounds

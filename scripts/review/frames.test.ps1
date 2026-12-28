@@ -1,6 +1,8 @@
-#requires -Version 7.2
+﻿#requires -Version 5.1
 $ErrorActionPreference = 'Stop'
-$temp = [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath([IO.Path]::GetTempPath()))
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$temp = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\', '/')
 $key = 'duel-frames-' + [Guid]::NewGuid().ToString('N')
 $root = Join-Path $temp $key
 if (Test-Path -LiteralPath $root) { throw 'Thư mục thử đã tồn tại' }

@@ -13,6 +13,7 @@ using UnityEngine;
 namespace UnityEngine
 {
     internal static class Application { internal static string root; public static string persistentDataPath=>root??throw new InvalidOperationException("Private path only"); }
+    internal static class Debug { public static void LogWarning(object text)=>Console.Error.WriteLine(text); }
     internal static class JsonUtility
     {
         static readonly JsonSerializerOptions Options=new JsonSerializerOptions{IncludeFields=true,IgnoreReadOnlyProperties=true};

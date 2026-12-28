@@ -34,7 +34,7 @@ Các khoảng trên đo với mẫu gốc riêng từng hiệu ứng đã xử l
 
 ## Kiểm lại
 
-1. Chạy `./scripts/arena/check-arrivals.ps1` bằng PowerShell 7. Thêm `-AudioRoot <thư mục WAV>` để đo thẳng trên năm mẫu nguồn. Kiểm hai kênh, mức đỉnh, vị trí va, đuôi âm, lặp lại cùng kết quả và sáu tốc độ khung ở bốn mức phát.
+1. Chạy `./scripts/arena/check-arrivals.ps1`. Thêm `-AudioRoot <thư mục WAV>` để đo thẳng trên năm mẫu nguồn. Kiểm hai kênh, mức đỉnh, vị trí va, đuôi âm, lặp lại cùng kết quả và sáu tốc độ khung ở bốn mức phát.
 2. Chạy Player với `-Scenario impact`, `sounds`, `feedback`, `names`, `performance` và mỗi lần một nhãn QA mới. Kiểm đòn trúng hai bên, ba mức rung, giảm chuyển động, độ rõ tên chữ dài và thời điểm phát âm.
 3. Quay `-Scenario movie -Take impact` hai lần trên hai bản dùng chung bộ dữ liệu và cấu hình. Dùng mốc cảnh và khung tiếp đất riêng của từng bên. So sánh nguyên tốc độ, cho người xem chọn nghe một bên tại một thời điểm. Xem thêm cảnh có tạm dừng và tua riêng để kiểm âm đi theo hình.
 
