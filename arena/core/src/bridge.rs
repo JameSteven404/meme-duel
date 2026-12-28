@@ -10,6 +10,8 @@ use std::ffi::{c_char, CStr, CString};
 use std::sync::Mutex;
 
 static MATCH: Mutex<Option<Table>> = Mutex::new(None);
+/// Ván xem lại ở nước vừa đưa ra. Đi tới thì chơi tiếp từ đây, dựng lại cả ván ở mỗi bước làm hình khựng.
+static REEL: Mutex<Option<Match>> = Mutex::new(None);
 const BROKEN: &str = "Lỗi lõi trận đấu. Có thể tải lại bản lưu.";
 
 /// Chỉ giữ một đáp án của máy trong đúng phiên, đúng lượt, đúng độ khó.
@@ -39,20 +41,35 @@ impl Match {
         }
         Ok(())
     }
+    /// Ván của băng ở nước `step`: lấy ván vừa đưa ra nếu còn đúng băng đúng nước, không thì dựng từ đầu.
+    fn at(tape: &Tape, step: usize) -> Result<Self, String> {
+        let moves = tape.moves.get(..step);
+        let part = Tape {
+            moves: moves.ok_or("Bản ghi không có nước đó.")?.to_vec(),
+            late: tape.late && step == tape.moves.len(),
+            ..tape.clone()
+        };
+        let kept = REEL.lock().unwrap_or_else(|e| e.into_inner()).take();
+        match kept.filter(|f| f.tape() == part) {
+            Some(f) => Ok(f),
+            None => Self::open(part),
+        }
+    }
+    fn packet(&self) -> Value {
+        // `rev` tăng theo mọi câu trả lời, nên một lệnh gửi lặp không chạy hai lần.
+        json!({"rules": TAPE, "rev": self.duel.moves.len(), "state": self.duel.view(0)})
+    }
     /// Từ nước `step`, chỗ kế tiếp (hoặc trước đó, khi `by` âm) mà trên bàn có chuyện mới, và số sự kiện
     /// đã kể trước đó. Phần lớn câu trả lời chỉ là bỏ qua hay chọn ô, dừng ở từng câu thì không thấy gì.
     /// Hai dấu cuối giữ nhật ký như lúc chơi: ghế 0 đã Chọn lại bước đang dở lúc xuất phát,
     /// và ghế 0 đã trả lời một câu mở bước mới.
-    fn walk(tape: &Tape, step: usize, by: i8) -> Result<(usize, usize, bool, bool), String> {
+    fn walk(tape: &Tape, step: usize, by: i8) -> Result<(Self, usize, bool, bool), String> {
         let seen = |f: &Self| f.duel.view(0).events.len();
-        let mut f = Self::open(Tape {
-            moves: vec![],
-            late: false,
-            ..tape.clone()
-        })?;
+        let start = if by > 0 { step } else { 0 };
+        let mut f = Self::at(tape, start)?;
         let (mut told, mut last) = (seen(&f), (0, 0));
         let (mut undone, mut fresh) = (false, false);
-        for (i, &m) in tape.moves.iter().enumerate() {
+        for (i, &m) in tape.moves.iter().enumerate().skip(start) {
             if by < 0 && i + 1 >= step {
                 break;
             }
@@ -70,13 +87,19 @@ impl Match {
             if now > told {
                 last = (i + 1, told);
             }
-            if by > 0 && i + 1 > step && (now > told || i + 1 == tape.moves.len()) {
-                return Ok((i + 1, told, undone, fresh));
+            let end = i + 1 == tape.moves.len();
+            if by > 0 && (now > told || end) {
+                if end && tape.late {
+                    f = Self::open(tape.clone())?;
+                }
+                return Ok((f, told, undone, fresh));
             }
             told = now;
         }
-        let (at, told) = if by > 0 { (step, told) } else { last };
-        Ok((at, told, undone, fresh))
+        if by < 0 {
+            (f, told) = (Self::at(tape, last.0)?, last.1);
+        }
+        Ok((f, told, undone, fresh))
     }
     fn answer(&mut self, index: usize) -> Result<(), String> {
         let before = self.duel.moves.len();
@@ -98,7 +121,11 @@ fn choice(duel: &super::duel::Duel, level: u8) -> Option<usize> {
 }
 /// Đọc băng của lõi mới. Băng nằm trên máy người chơi, sửa được, nên bộ bài phải đúng luật.
 /// Album bên Unity ghi bộ bài bằng mã bền của thư viện, ở đây đổi sang mã lá.
+/// Băng của luật cũ bị từ chối, tệp của người chơi còn nguyên.
 fn film(tape: Value) -> Result<Tape, String> {
+    if tape["version"].is_u64() && tape["version"] != TAPE {
+        return Err("Bản ghi thuộc phiên bản khác.".into());
+    }
     let mut tape: Tape =
         serde_json::from_value(tape).map_err(|_| "Bản ghi bị hỏng.".to_string())?;
     for d in &mut tape.decks {
@@ -107,27 +134,9 @@ fn film(tape: Value) -> Result<Tape, String> {
     Ok(tape)
 }
 impl Table {
-    /// Mở băng, chỉ chơi `step` nước đầu nếu có. Băng của luật cũ bị từ chối, tệp của người chơi còn nguyên.
-    fn open(tape: Value, step: Option<usize>) -> Result<Self, String> {
-        if tape["version"].is_u64() && tape["version"] != TAPE {
-            return Err("Bản ghi thuộc phiên bản khác.".into());
-        }
-        let mut tape = film(tape)?;
-        if step.is_some_and(|n| n > tape.moves.len()) {
-            return Err("Bản ghi không có nước đó.".into());
-        }
-        tape.late &= step.is_none_or(|n| n == tape.moves.len());
-        tape.moves.truncate(step.unwrap_or(usize::MAX));
-        Match::open(tape).map(|game| Self::New(game, None))
-    }
     fn packet(&self) -> Result<String, String> {
         match self {
-            Self::New(f, _) => Ok({
-                // `rev` tăng theo mọi câu trả lời, nên một lệnh gửi lặp không chạy hai lần.
-                let rev = f.duel.moves.len();
-                json!({"rules": TAPE, "rev": rev, "state": f.duel.view(0)})
-            }
-            .to_string()),
+            Self::New(f, _) => Ok(f.packet().to_string()),
             Self::Study(l) => Ok({
                 let (hint, auto) = l.next().map_or((-1, false), |(n, auto)| (n as i32, auto));
                 let rev = l.game.duel.moves.len();
@@ -315,17 +324,24 @@ fn run(input: &str) -> Result<String, String> {
             return Ok(json!({"hint": hint.map_or(-1, |i| i as i32)}).to_string());
         }
         Request::Lesson { index, step } => *lock = Some(Table::Study(Lesson::open(index, step)?)),
-        Request::Resume { tape } => *lock = Some(Table::open(tape, None)?),
-        Request::Review { tape, step, by } if by != 0 => {
-            let (step, told, undone, fresh) = Match::walk(&film(tape.clone())?, step, by)?;
-            let mut packet: Value =
-                serde_json::from_str(&Table::open(tape, Some(step))?.packet()?).expect("gói");
-            packet["told"] = told.into();
-            packet["undone"] = undone.into();
-            packet["fresh"] = fresh.into();
+        Request::Resume { tape } => *lock = Some(Table::New(Match::open(film(tape)?)?, None)),
+        Request::Review { tape, step, by } => {
+            let tape = film(tape)?;
+            let (f, packet) = if by == 0 {
+                let f = Match::at(&tape, step)?;
+                let packet = f.packet();
+                (f, packet)
+            } else {
+                let (f, told, undone, fresh) = Match::walk(&tape, step, by)?;
+                let mut packet = f.packet();
+                packet["told"] = told.into();
+                packet["undone"] = undone.into();
+                packet["fresh"] = fresh.into();
+                (f, packet)
+            };
+            *REEL.lock().unwrap_or_else(|e| e.into_inner()) = Some(f);
             return Ok(packet.to_string());
         }
-        Request::Review { tape, step, .. } => return Table::open(tape, Some(step))?.packet(),
         _ => unreachable!(),
     }
     lock.as_ref().ok_or(empty)?.packet()
@@ -608,6 +624,7 @@ mod tests {
     /// Xem lại một ván có Chọn lại thì nhật ký phải giống hệt ván không có nước nào bị rút lại.
     #[test]
     fn a_replay_forgets_the_step_that_was_taken_back() {
+        let _session = SESSION.lock().unwrap();
         let is_back = |o: &Opt| o.act == Act::Back;
         let mut undone = 0;
         for seed in 0..5 {
@@ -647,7 +664,8 @@ mod tests {
                 let mut log: Vec<String> = vec![];
                 let mut cuts = 0;
                 while at < tape.moves.len() {
-                    let (to, told, undone, fresh) = Match::walk(tape, at, 1).unwrap();
+                    let (stop, told, undone, fresh) = Match::walk(tape, at, 1).unwrap();
+                    let to = stop.duel.moves.len();
                     if undone {
                         cuts += usize::from(kept < log.len());
                         log.truncate(kept);
@@ -727,6 +745,10 @@ mod tests {
         while at["rev"] != p["rev"] {
             let next = walk(&at["rev"], 1);
             assert!(next["rev"].as_u64() > at["rev"].as_u64());
+            // Bước sau đi tiếp từ ván đang giữ, và phải giống hệt khi dựng lại từ đầu.
+            let kept = REEL.lock().unwrap().take().unwrap();
+            assert_eq!(next["rev"], kept.duel.moves.len());
+            assert_eq!(walk(&at["rev"], 1), next);
             assert!(
                 count(&next) as u64 > next["told"].as_u64().unwrap() || next["rev"] == p["rev"]
             );
