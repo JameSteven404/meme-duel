@@ -83,6 +83,7 @@ namespace MemeDuel
                 try{
                     texture.ReadPixels(new Rect((Screen.width-b.width)*.5f,(Screen.height-b.height)*.5f,b.width,b.height),0,0,false);
                     File.WriteAllBytes(Path.Combine(audit,printGrades[i]+".png"),texture.EncodeToPNG());
+                    Verify(Spread(texture.GetPixels32())>FlatPatch,"a picture and no flat patch "+printGrades[i]);
                 }finally{Destroy(texture);}
             }
         }

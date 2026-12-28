@@ -10,10 +10,8 @@ namespace MemeDuel
         {
             const string code="AE-04";
             int id=db.Id(code);
-            if(!prints.Plays(id)){
-                Debug.LogWarning("AV • no approved local "+code+" motion for this test");
-                yield break;
-            }
+            // check-release.mjs refuses a package without this clip.
+            Verify(prints.Plays(id),"this build has the clip "+code+" that ships with the game");
             Mark("Triệu hồi · Dừng và phát tiếp cùng khung");
             // Locate a public arrival from a normal match. The release
             // player must not depend on the developer's private GIF roster.

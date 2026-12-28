@@ -402,6 +402,18 @@ namespace MemeDuel
             Verify(reduced||big&&small,"the still card takes both entrances");
             profile.reduced=profile.stillCards=false;Apply();
         }
+        // The game ships one clip. The other cards of these scenes borrow it, so the test runs on the player everyone gets.
+        void LendClips()
+        {
+            string from=Prints.MotionFolder,to=Path.Combine(audit,"lent");
+            Directory.CreateDirectory(to);
+            foreach(string file in Directory.GetFiles(from,"*.mjpg"))File.Copy(file,Path.Combine(to,Path.GetFileName(file)));
+            foreach(var (code,_) in movers){
+                string file=Path.Combine(to,code+".mjpg");
+                if(!File.Exists(file))File.Copy(Path.Combine(from,"AE-04.mjpg"),file);
+            }
+            Prints.MotionFolder=to;prints.FindClips();
+        }
         IEnumerator ClanTest()
         {
             profile.reduced=false;profile.shortEffects=false;Shader.WarmupAllShaders();
@@ -420,6 +432,7 @@ namespace MemeDuel
             }
 
             yield return ClipPlayer(moving,other,quiet);
+            LendClips();
             yield return StillAndMoving();
 
             Home();OpenLibrary(false);yield return Drawn;

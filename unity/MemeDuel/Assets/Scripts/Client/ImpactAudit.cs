@@ -355,9 +355,10 @@ namespace MemeDuel
                 Debug.Log("Audit • still "+clip.label+" looks "+looks+" change "+worst);
                 Verify(looks>=15&&worst<.05f,"a still picture stands still "+clip.label+" "+worst);
             }
-            int leapt=0;
+            int leapt=0,installed=0;
             foreach(var (code,home) in movers){
                 int id=db.Id(code);
+                if(prints.ClipInstalled(id))installed++;
                 if(!prints.Leaps(id)){Debug.Log("Audit • no figure for "+code);continue;}
                 Moment clip;
                 try{clip=Mover(code,home);}catch(Exception e) when(e.Message.StartsWith("No match")){Debug.Log("Audit • "+e.Message);continue;}
@@ -383,7 +384,8 @@ namespace MemeDuel
                 Verify(stage.AtRest&&Board.rev==endStep,"played "+code);
                 leapt++;
             }
-            Verify(leapt>=5,"GIF cards seen "+leapt);
+            // The game ships one of these clips. A local copy may hold more.
+            Verify(leapt>0&&leapt>=Mathf.Min(5,installed),"GIF cards seen "+leapt+" of "+installed+" in this build");
             // With still cards or less motion even a GIF stays in its card.
             foreach(bool less in new[]{false,true}){
                 profile.reduced=less;profile.stillCards=!less;Apply();yield return Drawn;yield return Drawn;

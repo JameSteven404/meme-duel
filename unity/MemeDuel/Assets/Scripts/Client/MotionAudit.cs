@@ -134,20 +134,20 @@ namespace MemeDuel
                     yield return RollTake(game+"-"+rev+"-"+key);
                 }
             }
+            Verify(seen.Count>0,"some move of the four matches was filmed");
             // The same card dropped by hand lands where it was let go.
             yield return OpeningHand();
             yield return DragEvent(CardPointer.Press,CardPoint(0));
             var goal=stage.Bounds(stage.Find(Zone.Unit,0,3)).center;
             yield return DragEvent(CardPointer.Move,goal);
             yield return DragEvent(CardPointer.Release,goal);
-            if(pendingDrop!=null){
-                BeginTake("drop");
-                for(int k=0;k<4;k++)yield return MotionFrame(k==0);
-                CommitChoice(pendingDrop.options.IndexOf(pendingDrop.action));
-                // The place is answered a moment after the card itself.
-                for(int k=0;k<60&&!stage.Busy;k++)yield return MotionFrame(false);
-                yield return RollTake("drop");
-            }
+            Verify(pendingDrop!=null,"a dropped card asks how it is played");
+            BeginTake("drop");
+            for(int k=0;k<4;k++)yield return MotionFrame(k==0);
+            CommitChoice(pendingDrop.options.IndexOf(pendingDrop.action));
+            // The place is answered a moment after the card itself.
+            for(int k=0;k<60&&!stage.Busy;k++)yield return MotionFrame(false);
+            yield return RollTake("drop");
             yield return PartnerTake(0);
             yield return PartnerTake(1);
             Prints.Watch=null;
