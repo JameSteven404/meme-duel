@@ -1015,17 +1015,17 @@
    "La Fusione può usare mostri ancora in mano, quindi non serve evocarli prima."
   ],
   "lesson.fusion.1.goal": [
-   "Dùng Điệu Nhảy Hợp Thể để gọi mèo Grumpy.",
-   "Use Điệu Nhảy Hợp Thể to summon the Grumpy cat.",
-   "Điệu Nhảy Hợp Thểで不機嫌な猫のカードを召喚する。",
-   "Điệu Nhảy Hợp Thể로 심술쟁이 고양이 카드를 소환하세요.",
-   "用Điệu Nhảy Hợp Thể召唤那只臭脸猫。",
-   "用Điệu Nhảy Hợp Thể召喚那隻臭臉貓。",
-   "Usa Điệu Nhảy Hợp Thể para invocar al gato Grumpy.",
-   "Use Điệu Nhảy Hợp Thể para invocar o gato Grumpy.",
-   "Utilisez Điệu Nhảy Hợp Thể pour invoquer le chat Grumpy.",
-   "Beschwöre mit Điệu Nhảy Hợp Thể die Katze Grumpy.",
-   "Usa Điệu Nhảy Hợp Thể per evocare il gatto Grumpy."
+   "Dùng Điệu Nhảy Hợp Thể để gọi lá trong bộ phụ.",
+   "Use Điệu Nhảy Hợp Thể to summon the card in your Extra Deck.",
+   "Điệu Nhảy Hợp ThểでEXデッキのカードを召喚する。",
+   "Điệu Nhảy Hợp Thể로 엑스트라 덱의 카드를 소환하세요.",
+   "用Điệu Nhảy Hợp Thể召唤额外卡组里的卡。",
+   "用Điệu Nhảy Hợp Thể召喚額外牌組裡的卡。",
+   "Usa Điệu Nhảy Hợp Thể para invocar la carta de tu Deck Extra.",
+   "Use Điệu Nhảy Hợp Thể para invocar a carta do seu Deck Adicional.",
+   "Utilisez Điệu Nhảy Hợp Thể pour invoquer la carte de votre Extra Deck.",
+   "Beschwöre mit Điệu Nhảy Hợp Thể die Karte aus deinem Extra Deck.",
+   "Usa Điệu Nhảy Hợp Thể per evocare la carta del tuo Extra Deck."
   ],
   "lesson.fusion.1.why": [
    "I Had Fun Once. It Was Awful. cần một quái Mèo Meme và một quái bất kỳ. Cả hai đang ở trên tay. Phép này còn gây 300 sát thương.",
@@ -1665,17 +1665,17 @@
    "Sconfiggi Mèo Xoay Ú Ì Á con Where Banana."
   ],
   "lesson.lethal.2.why": [
-   "Dùng quái mạnh để dọn đường. Đối thủ còn 1.700 LP.",
-   "Use your strong monster to clear the way. Your opponent is left with 1700 LP.",
-   "強いモンスターで道を開けます。相手の残りは1700 LPです。",
-   "강한 몬스터로 길을 여세요. 상대에게는 1700 LP가 남습니다.",
-   "用强力的怪兽开路。对手还剩1700点LP。",
-   "用強力的怪獸開路。對手還剩1700點LP。",
-   "Usa a tu monstruo fuerte para abrir el camino. A tu rival le quedan 1700 LP.",
-   "Use o monstro forte para abrir caminho. O oponente fica com 1700 LP.",
-   "Votre monstre fort ouvre la voie. Il reste 1700 LP à l’adversaire.",
-   "Räum mit dem starken Monster den Weg frei. Dem Gegner bleiben 1700 LP.",
-   "Usa il mostro forte per aprire la strada. All’avversario restano 1700 LP."
+   "Hết quái chắn đường thì mới đánh trực tiếp được. Đối thủ còn 1.700 LP.",
+   "You can attack directly only when no monster is in the way. Your opponent is left with 1700 LP.",
+   "相手のモンスターがいなくなれば直接攻撃できます。相手の残りは1700 LPです。",
+   "상대 몬스터가 없어야 직접 공격할 수 있어요. 상대에게는 1700 LP가 남습니다.",
+   "对手场上没有怪兽，才能直接攻击。对手还剩1700点LP。",
+   "對手場上沒有怪獸，才能直接攻擊。對手還剩1700點LP。",
+   "Solo puedes atacar directamente si tu rival no tiene monstruos. Le quedan 1700 LP.",
+   "Você só pode atacar diretamente se o oponente não tiver monstros. Ele fica com 1700 LP.",
+   "Vous ne pouvez attaquer directement que si l’adversaire n’a plus de monstre. Il lui reste 1700 LP.",
+   "Direkt angreifen kannst du erst, wenn der Gegner keine Monster mehr hat. Ihm bleiben 1700 LP.",
+   "Puoi attaccare direttamente solo se l’avversario non ha mostri. Gli restano 1700 LP."
   ],
   "lesson.lethal.3.goal": [
    "Cho Mèo Cầu Vồng Bánh Quy đánh trực tiếp.",
