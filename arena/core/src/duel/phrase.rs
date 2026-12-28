@@ -69,6 +69,20 @@ impl Say {
             Nil | Raw(_) => {}
         }
     }
+    /// Đổi mẫu câu của mọi mảnh `old`, giữ nguyên mảnh con.
+    pub fn rekey(&mut self, old: K, new: K) {
+        match self {
+            Of(k, v) => {
+                if *k == old {
+                    *k = new
+                }
+                v.iter_mut().for_each(|s| s.rekey(old, new))
+            }
+            Run(v) => v.iter_mut().for_each(|s| s.rekey(old, new)),
+            Cap(s) => s.rekey(old, new),
+            Nil | Raw(_) => {}
+        }
+    }
     pub fn text(&self) -> String {
         match self {
             Nil => String::new(),
@@ -310,6 +324,7 @@ phrases! {
     // Điều một lá đang chịu.
     lose "mất {0}"
     gain_stat "được +{0}"
+    gain_more "được thêm +{0}"
     stat_is "có {0} thành {1}"
     stat_as "có {0}"
     base_atk "có công gốc thành {0}"

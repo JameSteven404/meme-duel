@@ -46,7 +46,7 @@ pub fn card_say(r: &Row, rows: &[Row]) -> Say {
     let total = same_bonus(&r.fx);
     let effects = total.as_ref().map_or(r.fx.as_slice(), std::slice::from_ref);
     let mut first = true;
-    for e in effects {
+    for (i, e) in effects.iter().enumerate() {
         if let Some(line) = vi.hand_copy(e) {
             if !out.contains(&line) {
                 out.push(line)
@@ -58,6 +58,12 @@ pub fn card_say(r: &Row, rows: &[Row]) -> Say {
         } else {
             vi.effect(e)
         };
+        // Hai dòng duy trì làm cùng một việc thì cộng dồn. Nói "được thêm" để không tưởng là in trùng.
+        let same = |f: &Effect| f.kind == Kind::Static && f.run == e.run;
+        if e.kind == Kind::Static && effects[..i].iter().any(same) {
+            let more = |s: &mut Say| s.rekey(K::gain_stat, K::gain_more);
+            lines.iter_mut().for_each(more)
+        }
         // Khối kích hoạt thứ hai của cùng một lá là một cách dùng khác.
         if e.kind == Kind::Activate && !lines.is_empty() {
             if !first {

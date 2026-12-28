@@ -124,6 +124,20 @@ fn a_ritual_monster_names_its_spell() {
         assert!(text.starts_with(&way), "{}: {text}", r.code);
     }
 }
+/// Hai dòng duy trì tăng cùng một mức cho cùng một nhóm thì cộng dồn, nên dòng sau nói "được thêm".
+#[test]
+fn a_repeated_gain_reads_as_more() {
+    let rows = &pool().rules.rows;
+    let text = |code: &str| card_text(rows.iter().find(|r| r.code == code).unwrap(), rows);
+    assert_eq!(
+        text("BR-24"),
+        "Nếu bạn có quái Brainrot ngửa khác, lá này được +500 công và được +500 thủ. \
+         Nếu bạn có quái Brainrot ngửa khác, trừ \"Glorbo Fruttodrillo\", \
+         lá này được thêm +500 công và được thêm +500 thủ."
+    );
+    // Hai dòng cho hai nhóm khác nhau thì giữ nguyên.
+    assert!(!text("MM-E1").contains("được thêm"), "{}", text("MM-E1"));
+}
 /// Bẫy và phép nhanh dùng được từ tay: một câu cho cả lá, không chép lại hiệu ứng.
 #[test]
 fn a_hand_trap_says_so_once() {

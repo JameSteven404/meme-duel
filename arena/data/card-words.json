@@ -1132,6 +1132,19 @@
    "[m:[n:erhält|erhalten] {0s}|[n:erhält|erhalten] {0s}|{0s} erhalten]",
    "[m:[n:ottiene|ottengono]|[n:ottiene|ottengono]|[n:ottenga|ottengano]] {0s}"
   ],
+  "gain_more": [
+   "được thêm +{0}",
+   "[m:[n:gains|gain]|[n:gains|gain]|gain] another {0s}",
+   "さらに{0}アップ[m:する|し|させる]",
+   "추가로 {0} 상승[m:한다|하고|시킬 수 있다]",
+   "再增加{0}",
+   "再增加{0}",
+   "[m:[n:gana|ganan]|[n:gana|ganan]|[n:gane|ganen]] otros {0s}",
+   "[m:[n:ganha|ganham]|[n:ganha|ganham]|[n:ganhe|ganhem]] mais {0s}",
+   "[n:gagne|gagnent] {0s} de plus",
+   "[m:[n:erhält|erhalten] weitere {0s}|[n:erhält|erhalten] weitere {0s}|weitere {0s} erhalten]",
+   "[m:[n:ottiene|ottengono]|[n:ottiene|ottengono]|[n:ottenga|ottengano]] altri {0s}"
+  ],
   "stat_as": [
    "có {0}",
    "[m:[n:has|have]|[n:has|have]|have] {0}",
