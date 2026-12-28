@@ -226,6 +226,8 @@ namespace MemeDuel
             foreach(var c in Board.cues){
                 // A card that tells its own effect looks different for a monster, a spell and a trap, and for each seat.
                 if(c.way=="alone")names.Add("alone-"+c.kind+"-"+c.side+(turns?"-turn":""));
+                // And each kind of thing that an effect does is told in its own way.
+                if(c.by>0)names.Add("by-"+c.kind);
                 if(c.kind=="attack")names.Add(c.target<0?"direct":"attack");
                 if(c.kind=="summon"||c.kind=="extra")names.Add(c.entry=="merge"?"fusion":c.entry=="ritual"?"ritual":c.entry=="fuse"?db.cards[c.id].style:c.paid.Length>0?"tribute":"summon");
                 if(c.kind is "break" or "exile" or "return" or "spell" or "trap" or "effect" or "turn")names.Add(c.kind);
