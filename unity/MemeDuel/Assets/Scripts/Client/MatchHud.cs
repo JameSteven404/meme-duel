@@ -84,10 +84,11 @@ namespace MemeDuel
             float start,from,value;
             bool active;
             int lastFrame;
-            public float Read(bool hot,float now,bool reduced)
+            // Settled: what was not drawn for a while comes back as it is, without its fade.
+            public float Read(bool hot,float now,bool reduced,bool settled=false)
             {
                 int frame=Time.frameCount;
-                if(frame-lastFrame>1){value=0;active=false;start=now;from=0;}
+                if(frame-lastFrame>1){active=settled&&hot;from=value=active?1:0;start=now;}
                 lastFrame=frame;
                 if(hot!=active){active=hot;from=value;start=now;}
                 float t=reduced?1:Mathf.Clamp01((now-start)/FocusSeconds);
@@ -95,7 +96,7 @@ namespace MemeDuel
             }
         }
         Reveal turnReveal,phaseReveal,commandReveal,dropReveal,replyReveal,readReveal,aimReveal,pickReveal;
-        Hover sealHover,pauseHover,tabHover,keyHover,handHover;
+        Hover sealHover,pauseHover,tabHover,keyHover,handHover,handSeen;
         Color sealRim;
         readonly Hover[] toolHover=new Hover[3],wayHover=new Hover[2],
             actionHover=new Hover[4],dropHover=new Hover[DropPageSize];

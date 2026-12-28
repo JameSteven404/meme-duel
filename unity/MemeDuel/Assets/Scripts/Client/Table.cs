@@ -32,7 +32,7 @@ namespace MemeDuel
         {
             PrepareHud();
             // Only Zones() lights the places, and nothing here draws them.
-            if(flying||stage.FullOverlay||stage.Spotlight||showResult)foreach(var s in stage.slots)stage.Light(s,false,false);
+            if(flying&&dealClock<1||stage.FullOverlay||stage.Spotlight||showResult)foreach(var s in stage.slots)stage.Light(s,false,false);
             if(flying){Opening();return;}
             FadingHud();
             // A film covers the table, so the revealed cards wait for its end.
@@ -268,9 +268,19 @@ namespace MemeDuel
             }
             // Up to six backs are counted at a glance.
             if(n>6)Outlined(R(812+gap*.5f*n,14,56,40),n.ToString(),26,Color.white,Face.Count);
-            if(TrayOverHand)return;
+            // The hand gives way to the tray that opens in its place, and comes back after it.
+            float seen=handSeen.Read(!TrayOverHand,uiTime,profile.reduced,true);
+            if(seen<=0)return;
+            float shown=HudAlpha;
+            HudAlpha=shown*seen;
+            try{OwnHand(hover,held);}finally{HudAlpha=shown;}
+        }
+        void OwnHand(int hover,int held)
+        {
+            var saved=GUI.matrix;
+            bool painting=Event.current.type==EventType.Repaint;
             var hand=Board.sides[0].hand;
-            n=hand.Length;
+            int n=hand.Length;
             if(hover>=0)PointAtCard(hand[hover],zone:Zone.Hand,slot:hover);
             float keys=keyHover.Read(ShowKeys,uiTime,profile.reduced);
             // The dealt cards take over from the flying ones without a jump in their rims.

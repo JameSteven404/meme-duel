@@ -111,7 +111,7 @@ namespace MemeDuel
         Rect Drawer=>DrawerFolded?R(1208,812,160,48):AskArea;
         Rect FoldTab=>ReplyHeading?R(1100,656,44,36):R(1108,638,52,32);
         // The scene that ends in a question leaves the hand's place free for it.
-        bool TrayNext=>stage.Busy&&human&&ChainOpen&&!(stage.Responding&&stage.BeatProgress<.5f);
+        bool TrayNext=>stage.Busy&&ChainOpen&&Asks&&WideAsk&&!(stage.Responding&&stage.BeatProgress<.5f);
         // The answered tray goes under the dark layer without the hand flashing up in its place.
         bool trayShown,trayFades;
         bool TrayOverHand=>trayFades||TrayNext||DrawerOpen&&WideAsk&&!DrawerFolded;
