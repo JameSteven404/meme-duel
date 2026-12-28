@@ -38,7 +38,7 @@ namespace MemeDuel
         // The two sides of the coin that an effect tosses. Whoever tells of a toss sets them.
         internal Texture2D[] coin;
         // The share of the scene in which the last coin landed.
-        float rang=-1;
+        float rang=-1,struck=-1;
         // The cue of a card that is its own price, and the place in the hand that a telling card goes back to.
         int ownPrice=-1;
         (int seat,int index)? carried;
@@ -61,7 +61,7 @@ namespace MemeDuel
         void ClearCause()
         {
             tales.Clear();held.Clear();changes.Clear();lifeSteps.Clear();pointer=null;carried=null;ownPrice=-1;
-            resultAt=lifeAt=taleLength=0;causes=false;rang=-1;
+            resultAt=lifeAt=taleLength=0;causes=false;rang=struck=-1;
         }
         static int Lies(Side p,Station s)=>s.zone==Zone.Unit?p.units[s.index].id:s.zone==Zone.Back?p.supports[s.index].id:p.ground;
         // Where a card in this place is drawn, for a card that comes from there or goes there.
@@ -302,12 +302,17 @@ namespace MemeDuel
         // A coin has fallen before anything that depends on it happens, and the line only leaves then.
         const float CoinDown=.84f;
         float Arrives(Tale t)=>Tosses(t).Length>0?.5f:.36f;
-        void RingCoins(float p)
+        void SoundTales(float p)
         {
             foreach(var t in tales){
                 float at=Mathf.Lerp(t.start,t.hit,CoinDown);
                 if(p<at||at<=rang||Tosses(t).Length==0)continue;
                 rang=at;sound?.Cue("coinland");
+            }
+            // The table tells what a link did, so the table sounds it, once for each line that lands.
+            foreach(var t in tales){
+                if(p<t.hit||t.hit<=struck||t.reached.Count==0)continue;
+                struck=t.hit;sound?.Cue("succeed");
             }
         }
         void DrawCoins(Tale t,Vector2 at,float p,float r)

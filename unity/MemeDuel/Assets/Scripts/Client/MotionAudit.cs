@@ -127,7 +127,7 @@ namespace MemeDuel
                     int rev=Board.rev;
                     if(canPlay){Hint();yield return Drawn;Answer(picked);}else Advance(1);
                     for(int k=0;k<30&&Board.rev==rev;k++)yield return Drawn;
-                    if(Board.rev==rev)break;
+                    if(Board.rev==rev){Debug.Log("Motion • game "+game+" stops at "+rev+" • actor "+Board.actor+" canPlay "+canPlay+" busy "+stage.Busy+" wait "+wait+" saving "+(moveSave!=null)+" overlay "+overlay+" awaits "+stage.AwaitsAnswer);break;}
                     var c=stage.Shot;
                     string key=string.Join("-",c.kind,c.entry??"",stage.PlannedSpotlight?"big":"small",c.side).Replace("--","-");
                     if(!stage.Busy||!seen.Add(key))continue;

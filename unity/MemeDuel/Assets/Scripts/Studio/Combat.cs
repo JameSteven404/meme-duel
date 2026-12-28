@@ -321,7 +321,7 @@ namespace MemeDuel
             else Rebound(p);
             if(exits.Count>0)RemoveMotion(p);
             if(held.Count>0)TurnHeld(p);
-            RingCoins(p);
+            SoundTales(p);
             ThinPiles(p);
             SweepShards();
             if(heldPiles!=0&&(strike.SplitCard&&Fighting?StrikeAge>=StrikeTiming.Split+ShardLife:p>=(leaps&&exits.Count==0?.29f:.89f)))UpdateGraves();

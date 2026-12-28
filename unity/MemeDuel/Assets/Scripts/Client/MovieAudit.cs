@@ -124,7 +124,8 @@ namespace MemeDuel
             // Use the normal lobby and the same legal input path as the player audit.
             // Only the seed and which legal action to click come from the test.
             filmingMatch=true;
-            seedForTest=9328;
+            // Five turns with a win, a Remix, a Link and a chain of three.
+            seedForTest=994;
             Mark("Sảnh chính");
             yield return Frames(42);
             yield return Press("ĐẤU TỰ DO");

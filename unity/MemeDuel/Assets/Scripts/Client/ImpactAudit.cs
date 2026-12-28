@@ -225,7 +225,7 @@ namespace MemeDuel
                     impact=true;
                     peak=Mathf.Max(stage.PeakBoard,peak);
                 }
-                Verify(counted&&quiet==last&&!stage.Busy&&audioBus.ResultBreath==0,"complete result and release music "+dt);
+                Verify(counted&&quiet==last&&!stage.Busy&&audioBus.ResultBreath==0,"complete result and release music "+dt+" counted "+counted+" quiet "+quiet+" last "+last+" busy "+stage.Busy+" breath "+audioBus.ResultBreath+" seat "+seat);
                 Verify(crosses==1&&peak>.31f&&stage.AtRest&&stage.DefendingSeat<0,"coarse step "+dt);
                 Verify(warnings==(last?1:0)&&stage.FinishWarning==0,"finish only once "+dt);
             }
