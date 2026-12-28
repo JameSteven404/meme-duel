@@ -322,7 +322,7 @@ phrases! {
     no_attack "không tấn công được"
     direct "đánh trực tiếp được"
     attacks "đánh được {0} lần mỗi lượt"
-    lure "buộc đối thủ phải đánh nó trước"
+    lure "quái của đối thủ nếu tấn công thì phải tấn công lá này"
     hidden "không bị chọn để đánh"
 
     // Điều bị cấm.

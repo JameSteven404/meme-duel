@@ -103,7 +103,7 @@ Signal	Nếu lá này được gọi: bạn có thể gọi thường thêm 1 l�
 Rally	Mọi quái ngửa khác của bạn được +300 công.
 Squad	Được +300 công với mỗi quái ngửa khác của bạn.
 Viral	Nếu lá này phá một quái trong giao tranh: bạn có thể khiến lá này được +500 công.
-Guard	Buộc đối thủ phải đánh nó trước.
+Guard	Quái của đối thủ nếu tấn công thì phải tấn công lá này.
 Ward	Nếu lá này được gọi: bạn có thể khiến lá này thoát lần bị phá kế tiếp.
 Ghost	Không bị hiệu ứng của đối thủ chọn làm mục tiêu.
 Leech	Nếu đối thủ chịu sát thương trong giao tranh do lá này: bạn có thể hồi 600 LP.

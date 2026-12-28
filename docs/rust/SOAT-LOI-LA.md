@@ -79,6 +79,12 @@ Chữ sinh ở `text.rs`, `phrase.rs` và `card-words.json`, nên mỗi lỗi s�
 
 `words_agree_with_the_fields` trong `tests/text.rs` so trường của từng lá với cụm được in, nên lá mới viết sai khuôn là đỏ.
 
+## Đợt 29/12: các câu dễ hiểu sai
+
+Sửa ở `text.rs`, `phrase.rs`, `card-words.json` và `CardWords.cs`, không đổi `effects.jsonl` nên băng cũ vẫn dùng được.
+
+- **`lure`, 16 lá.** Câu cũ "buộc đối thủ phải đánh nó trước" sai hai chỗ: đối thủ được quyền không đánh, và khi lá còn ngửa thì đòn nào cũng phải nhắm vào nó, không riêng đòn đầu. Nay là "quái của đối thủ nếu tấn công thì phải tấn công lá này". Hai lá như vậy cùng ở trên sân thì câu vẫn đúng: bên thủ chọn lá chịu đòn (BAT-15).
+
 ## Nghi vấn đã loại
 
 - "Khi đối thủ kích hoạt phép" đúng với lõi: `chain.rs` chỉ nhận lúc bật cả lá, không tính hiệu ứng của phép đã ngửa sẵn.
