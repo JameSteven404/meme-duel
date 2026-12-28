@@ -21,7 +21,7 @@ Trong một ván tự do, bạn có thể đổi cách ra bài ngay trong cùng 
 | Bạn muốn làm gì? | Cách thực hiện |
 |---|---|
 | Tự chọn ô | Giữ chuột trái trên lá, kéo vào ô sáng rồi **thả trước, chọn lệnh sau**. Trong các lệnh vừa hiện ra, bấm **Đăng meme** để đăng ngửa ở thế gắt hoặc **Đăng úp ở thế lì** để úp ngang nếu lá cho phép. |
-| Để game xếp ô | Bấm lá rồi chọn lệnh hiện cạnh lá. Game tự chọn ô thông thường. Bạn vẫn có thể cần chọn vị trí cho Group hoặc một ô chung. |
+| Bấm thay vì kéo | Bấm lá, chọn lệnh hiện cạnh lá rồi bấm một ô sáng. Khi chỉ còn một ô dùng được, game đặt luôn vào đó. |
 | Chọn lệnh trước và tự đặt | Bấm lá rồi kéo thẳng **nút lệnh** tới ô sáng. Vì bạn đã chọn cách ra bài, game giữ lệnh đó khi thả. |
 | Hủy | Khi đang kéo, thả ngoài vùng sáng. Khi đang chọn cách đặt, nhấn **Esc** hoặc bấm chuột phải. Trước khi xác nhận, bạn vẫn giữ lá, nguyên liệu và lượt gọi. |
 
@@ -61,7 +61,7 @@ Từ sảnh, vào **Xem triệu hồi → Khẩu chiến và đáp trả → T�
 
 | Thao tác | Tác dụng |
 |---|---|
-| **Trạng thái sân → Bạn** hoặc **Đối thủ** | Chọn meme ngửa để so chỉ số **Gốc** và **Hiện tại**. Mục **Giới hạn và hiệu ứng** cho biết meme có khiên, bị khóa hay đã hết lần tấn công. Bấm tên lá làm thay đổi chỉ số để đọc hiệu ứng của lá đó. |
+| **Trạng thái sân → Bạn** hoặc **Đối thủ** | Chọn meme ngửa để so chỉ số **Gốc** và **Hiện tại**. Mục **Giới hạn và hiệu ứng** cho biết meme thoát được lần bị phá kế tiếp, bị khóa hay đã hết lần tấn công. Bấm tên lá làm thay đổi chỉ số để đọc hiệu ứng của lá đó. |
 | **Nhật ký** → mũi tên ở cuối dòng | Mở **Nguyên liệu đã dùng**, xem từng lá đến từ tay hay từ ô nào trên sân. Bấm vào lá để đọc chi tiết. |
 | **Tạm dừng → Xem bộ của bạn** khi đấu với máy | Xem **Bộ chính** và **Xưởng chế** lúc vào trận. Danh sách này không cho biết thứ tự rút. |
 | **F1** trong trận | Xem luật và cách chơi. |

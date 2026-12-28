@@ -17,12 +17,13 @@ Bộ chính **40–60 lá**, xưởng chế **0–15 lá**. Mỗi lá tối đa 
 ## Một lượt chơi
 
 1. **Rút** 1 lá. Riêng người đi trước không rút ở lượt đầu.
-2. **Khởi động** · gọi meme, dùng phép, úp bài.
-3. **Khẩu chiến** · tấn công. Lượt đầu tiên của ván không có pha này.
-4. **Hậu chiến** · như Khởi động.
-5. **Hết lượt** · tay quá 6 lá thì bỏ bớt cho còn 6.
+2. **Đầu lượt** · xử lý các hiệu ứng ghi “trong pha Đầu lượt”.
+3. **Khởi động** · gọi meme, dùng phép, úp bài.
+4. **Khẩu chiến** · tấn công. Lượt đầu tiên của ván không có pha này.
+5. **Hậu chiến** · như Khởi động.
+6. **Hết lượt** · tay quá 6 lá thì bỏ bớt cho còn 6.
 
-Mỗi lượt được đăng ngửa hoặc úp **1 meme**. Độ hot 1–4 không cần nhường chỗ, độ hot 5–6 cần 1 meme, từ độ hot 7 cần 2. Gọi đặc biệt thì không giới hạn số lần.
+Mỗi lượt được đăng ngửa hoặc úp **1 meme**. Hiệu ứng của lá có thể cho đăng thêm, nhưng mỗi lượt chỉ được thêm 1 lần. Độ hot 1–4 không cần nhường chỗ, độ hot 5–6 cần 1 meme, từ độ hot 7 cần 2. Gọi đặc biệt thì không giới hạn số lần.
 
 Mỗi meme được đổi thế một lần mỗi lượt, trừ lượt vừa ra sân và lượt đã tấn công.
 
@@ -54,7 +55,7 @@ Mỗi lá kích hoạt là một mắt trong luồng. Hai bên lần lượt đ�
 | 4G | Phép rep ngay, bẫy, hiệu ứng nhanh của meme | 3G và 4G |
 | 5G | Bẫy chốt hạ | Tất cả |
 
-Bẫy phải úp và chờ qua lượt. Phép rep ngay dùng được từ tay trong lượt của mình; nếu úp thì cũng phải chờ qua lượt. Một số meme đáp trả được từ tay ngay trong lượt đối thủ.
+Bẫy phải úp và chờ qua lượt. Phép rep ngay dùng được từ tay trong lượt của mình; nếu úp thì cũng phải chờ qua lượt. Lá ghi “(Nhanh, từ tay)” hoặc “kích hoạt lá này từ tay” thì đáp trả được từ tay ngay trong lượt đối thủ.
 
 Chi phí trả lúc kích hoạt và **không hoàn lại** khi bị chặn.
 
