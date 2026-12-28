@@ -62,7 +62,9 @@ public static class ArrivalTest
         var tailEnergy=new double[2];
         for(int v=StrikeSound.Card;v<=StrikeSound.Final;v++){
             var shape=StrikeSound.Get(v);
-            Need(shape.Duck>lastDuck&&shape.Duck<1,"independent music recovery");
+            // The last blow starts .19 s early and holds the music until the collapse is heard, .60 s before its big fall.
+            float collapse=.19f+new StrikeTiming(true,true,true,true).Tail+StrikeTiming.CollapseAt-.60f;
+            Need(shape.Duck>lastDuck&&(v==StrikeSound.Final?shape.Duck>collapse&&shape.Duck<collapse+.2f:shape.Duck<1),"independent music recovery");
             lastDuck=shape.Duck;
             foreach(string key in new[]{"slam","directHit","finishHit","quake","attack"}){
                 string expected=v==StrikeSound.Card?"slam":v==StrikeSound.Final?"finishHit":"directHit";
