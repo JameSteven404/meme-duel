@@ -320,7 +320,7 @@ namespace MemeDuel
                     audioBus.Cue(DuelAudio.ResultCue(Board.winner));
                 }
             }else if(SkippedReply>=0){wait=.15f;Answer(SkippedReply);}
-            else if(Planned>=0){int n=Planned;plan=null;Answer(n);}
+            else if(Planned>=0){int n=Planned;plan.sent=true;Answer(n);}
             else if(!NetworkMatch&&Board.actor==1){
                 botFrames?.BeginBatch();
                 var next=BotMove();

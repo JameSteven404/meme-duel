@@ -116,6 +116,11 @@ namespace MemeDuel
             yield return DragEvent(CardPointer.Press,pos);
             yield return DragEvent(CardPointer.Release,dst);
             yield return ConfirmDrop("summon");
+            yield return Drawn;
+            for(int k=0;k<600&&Board.sides[0].units[1].id!=mine;k++){
+                Verify(stage.HasPreview(stage.Find(Zone.Unit,0,1))&&HiddenByDrag(0),"the card waits where it was let go");
+                yield return Drawn;
+            }
             yield return Decided();
             Verify(Board.sides[0].units[1].id==mine&&!Board.sides[0].units[1].hidden,"summoned where it was let go");Snap("placed");
             yield return OpeningHand();

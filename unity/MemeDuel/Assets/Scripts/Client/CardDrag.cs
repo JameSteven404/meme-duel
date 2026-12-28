@@ -221,12 +221,15 @@ namespace MemeDuel
             AskDrop(c,goal);
         }
         // The rest of a drop: which place answers the core once it asks.
-        sealed class DropPlan { public int id; public Goal goal; }
+        // Hand: how many cards were held then, or -1 for a card from elsewhere. Sent: the place has been answered.
+        sealed class DropPlan { public int id,index,hand=-1; public Goal goal; public bool down,guard,sent; }
         DropPlan plan;
+        // The card stays where it was let go until its own scene takes it from there.
+        bool Placing=>plan!=null&&plan.hand==Board.sides[0].hand.Length&&!plan.goal.at.occupied;
         int Planned
         {
             get{
-                if(plan==null||!human)return -1;
+                if(plan==null||plan.sent||!human)return -1;
                 var ask=packet.view.ask;
                 if(ask.id!=plan.id)return -1;
                 var to=plan.goal.at;
@@ -246,6 +249,10 @@ namespace MemeDuel
             if(c.board!=Board||c.page!=page||RoomInterrupted||!canPlay)return;
             if(goal.at!=null)stage.LetGo(goal.at);
             plan=new DropPlan{id=c.id,goal=goal};
+            if(goal.Own&&c.zone==Zone.Hand){
+                plan.hand=Board.sides[0].hand.Length;plan.index=c.index;
+                plan.down=Picks[way].act=="set";plan.guard=Board.actions[way].guard;
+            }
             Answer(way);
         }
         Rect DropBounds(Goal goal)

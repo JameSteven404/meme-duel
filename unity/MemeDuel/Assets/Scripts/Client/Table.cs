@@ -54,6 +54,7 @@ namespace MemeDuel
                 if(stage.Impacting)stage.DrawPrints();
                 raisedIndex=HoverHand();
                 if(raisedIndex>=0)Block=true;
+                if(Placing)stage.PreviewAt(plan.goal.at,plan.down?-1:plan.id,plan.guard);
                 Zones();
                 if(Board!=snapshot)return;
                 if(!isReview)DrawThreat();
