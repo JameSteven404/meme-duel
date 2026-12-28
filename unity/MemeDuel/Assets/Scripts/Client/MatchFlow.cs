@@ -251,6 +251,8 @@ namespace MemeDuel
             packet=next;raisedIndex=-1;
             int told=eventsSeen;
             TellEvents();
+            // The rival's packets end a plan, too.
+            KeepPlan();
             if(!film){
                 // Giving up or running out of time adds no event. Whatever is told now got lost with the connection, and still belongs in the log.
                 if(NetworkMatch&&RoomStopped(Board)&&told>=eventsSeen){Board.resolution=Array.Empty<ResolvedLink>();Board.cues=Array.Empty<Cue>();}

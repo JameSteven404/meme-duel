@@ -242,7 +242,14 @@ namespace MemeDuel
             }
         }
         // A new command or a reply window ends the plan. Tributes, costs and targets may come before the place.
-        void KeepPlan(){if(packet.view==null||packet.view.ask.kind is "act" or "respond" or "trigger" or "order")plan=null;}
+        // After the place, only the stance of the card itself still keeps it in the hand.
+        void KeepPlan()
+        {
+            var ask=packet.view?.ask;
+            if(plan==null||ask!=null&&ask.kind is not ("act" or "respond" or "trigger" or "order")&&
+                (!plan.sent||ask.kind=="stance"&&ask.id==plan.id))return;
+            plan=null;stage.ClearPreview();
+        }
         void ResolveDrop(Carry c,int way,Goal goal)
         {
             stage.ClearPreview();
