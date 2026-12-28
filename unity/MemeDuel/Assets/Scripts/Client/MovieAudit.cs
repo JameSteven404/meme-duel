@@ -107,7 +107,7 @@ namespace MemeDuel
             // Use the normal lobby and the same legal input path as the player audit.
             // Only the seed and which legal action to click come from the test.
             filmingMatch=true;
-            seedForTest=8100;
+            seedForTest=9328;
             Mark("Sảnh chính");
             yield return Frames(42);
             yield return Press("ĐẤU TỰ DO");
