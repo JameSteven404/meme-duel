@@ -19,8 +19,6 @@ namespace MemeDuel
                     LoadAlbum();
                     if(readOnly)return false;
                     if(slots.Exists(d=>Same(previous.main,d.main)&&Same(previous.extra,d.extra)))return true;
-                    // An older list of the very deck the player has saved over.
-                    if(previous.id==next.id&&Shelved(next))return true;
                     var backup=previous.Copy();
                     backup.id=NewId();
                     backup.name=FreshName(backup.name);

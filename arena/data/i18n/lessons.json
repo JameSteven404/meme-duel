@@ -276,14 +276,14 @@
   "lesson.guard.1.why": [
    "Metapod có 600 công nhưng tới 2.000 thủ. Úp xuống thì đối thủ không biết đó là lá gì.",
    "Metapod has only 600 ATK but 2000 DEF. While it is face-down, your opponent cannot tell what it is.",
-   "Metapodの攻撃力は600ですが、守備力は2000。裏側なら、相手には何のカードかわかりません。",
-   "Metapod는 공격력이 600뿐이지만 수비력은 2000입니다. 뒷면이면 상대는 무슨 카드인지 알 수 없어요.",
+   "トランセルの攻撃力は600ですが、守備力は2000。裏側なら、相手には何のカードかわかりません。",
+   "단데기는 공격력이 600뿐이지만 수비력은 2000입니다. 뒷면이면 상대는 무슨 카드인지 알 수 없어요.",
    "铁甲蛹攻击力只有600，守备力却有2000。盖放之后，对手不知道它是什么卡。",
    "鐵甲蛹攻擊力只有600，守備力卻有2000。覆蓋之後，對手不知道它是什麼卡。",
    "Metapod solo tiene 600 ATK, pero 2000 DEF. Boca abajo, tu rival no sabe qué carta es.",
    "Metapod tem só 600 ATK, mas 2000 DEF. Virado para baixo, o oponente não sabe que carta é.",
-   "Metapod n’a que 600 ATK, mais 2000 DEF. Face verso, la carte reste un mystère pour l’adversaire.",
-   "Metapod hat nur 600 ATK, aber 2000 DEF. Liegt es verdeckt, weiß der Gegner nicht, welche Karte es ist.",
+   "Chrysacier n’a que 600 ATK, mais 2000 DEF. Face verso, la carte reste un mystère pour l’adversaire.",
+   "Safcon hat nur 600 ATK, aber 2000 DEF. Liegt es verdeckt, weiß der Gegner nicht, welche Karte es ist.",
    "Metapod ha solo 600 ATK, ma 2000 DEF. Finché è coperto, l’avversario non sa che carta sia."
   ],
   "lesson.guard.2.why": [
@@ -808,16 +808,16 @@
   ],
   "lesson.xyz.2.goal": [
    "Xếp chồng hai quái để gọi Nhìn Gì? Nhìn Mày Thì Sao?",
-   "Stack the two monsters to summon Nhìn Gì? Nhìn Mày Thì Sao?",
-   "2体を重ねてNhìn Gì? Nhìn Mày Thì Sao?を召喚する。",
-   "두 몬스터를 겹쳐 Nhìn Gì? Nhìn Mày Thì Sao?를 소환하세요.",
-   "将两只怪兽叠放，召唤Nhìn Gì? Nhìn Mày Thì Sao?",
-   "將兩隻怪獸疊放，召喚Nhìn Gì? Nhìn Mày Thì Sao?",
-   "Apila los dos monstruos para invocar a Nhìn Gì? Nhìn Mày Thì Sao?",
-   "Empilhe os dois monstros para invocar Nhìn Gì? Nhìn Mày Thì Sao?",
-   "Superposez les deux monstres pour invoquer Nhìn Gì? Nhìn Mày Thì Sao?",
-   "Lege beide Monster übereinander und beschwöre Nhìn Gì? Nhìn Mày Thì Sao?",
-   "Sovrapponi i due mostri per evocare Nhìn Gì? Nhìn Mày Thì Sao?"
+   "Stack the two monsters to summon “What You Looking At? At You, So What?”",
+   "2体を重ねて「何見てんだ？」「見て悪いか？」を召喚する。",
+   "두 몬스터를 겹쳐 \"뭘 봐?\" \"본다, 어쩔래?\"를 소환하세요.",
+   "将两只怪兽叠放，召唤“你瞅啥？瞅你咋地！”",
+   "將兩隻怪獸疊放，召喚「你瞅啥？瞅你咋地！」",
+   "Apila los dos monstruos para invocar a «¿Qué miras? A ti, ¿y qué?».",
+   "Empilhe os dois monstros para invocar “Tá Olhando o Quê? Você, Algum Problema?”.",
+   "Superposez les deux monstres pour invoquer « Tu regardes quoi ? Toi, et alors ? ».",
+   "Lege beide Monster übereinander und beschwöre „Was guckst du? Dich, na und?“.",
+   "Sovrapponi i due mostri per evocare “Che guardi? Te, e allora?”."
   ],
   "lesson.xyz.2.why": [
    "Chọn cả hai quái cấp 4 làm nguyên liệu.",
@@ -1015,17 +1015,17 @@
    "La Fusione può usare mostri ancora in mano, quindi non serve evocarli prima."
   ],
   "lesson.fusion.1.goal": [
-   "Dùng Điệu Nhảy Hợp Thể để gọi mèo Grumpy.",
-   "Use Điệu Nhảy Hợp Thể to summon the Grumpy cat.",
-   "Điệu Nhảy Hợp Thểで不機嫌な猫のカードを召喚する。",
-   "Điệu Nhảy Hợp Thể로 심술쟁이 고양이 카드를 소환하세요.",
-   "用Điệu Nhảy Hợp Thể召唤那只臭脸猫。",
-   "用Điệu Nhảy Hợp Thể召喚那隻臭臉貓。",
-   "Usa Điệu Nhảy Hợp Thể para invocar al gato Grumpy.",
-   "Use Điệu Nhảy Hợp Thể para invocar o gato Grumpy.",
-   "Utilisez Điệu Nhảy Hợp Thể pour invoquer le chat Grumpy.",
-   "Beschwöre mit Điệu Nhảy Hợp Thể die Katze Grumpy.",
-   "Usa Điệu Nhảy Hợp Thể per evocare il gatto Grumpy."
+   "Dùng Điệu Nhảy Hợp Thể để gọi lá trong bộ phụ.",
+   "Use Điệu Nhảy Hợp Thể to summon the card in your Extra Deck.",
+   "Điệu Nhảy Hợp ThểでEXデッキのカードを召喚する。",
+   "Điệu Nhảy Hợp Thể로 엑스트라 덱의 카드를 소환하세요.",
+   "用Điệu Nhảy Hợp Thể召唤额外卡组里的卡。",
+   "用Điệu Nhảy Hợp Thể召喚額外牌組裡的卡。",
+   "Usa Điệu Nhảy Hợp Thể para invocar la carta de tu Deck Extra.",
+   "Use Điệu Nhảy Hợp Thể para invocar a carta do seu Deck Adicional.",
+   "Utilisez Điệu Nhảy Hợp Thể pour invoquer la carte de votre Extra Deck.",
+   "Beschwöre mit Điệu Nhảy Hợp Thể die Karte aus deinem Extra Deck.",
+   "Usa Điệu Nhảy Hợp Thể per evocare la carta del tuo Extra Deck."
   ],
   "lesson.fusion.1.why": [
    "I Had Fun Once. It Was Awful. cần một quái Mèo Meme và một quái bất kỳ. Cả hai đang ở trên tay. Phép này còn gây 300 sát thương.",
@@ -1173,14 +1173,14 @@
   "lesson.ritual.1.why": [
    "Gyarados cấp 7. Snorlax cấp 6 trên sân cộng Magikarp cấp 1 trên tay là vừa đủ.",
    "Gyarados is Level 7. Level 6 Snorlax on the field plus Level 1 Magikarp in your hand is exactly enough.",
-   "Gyaradosはレベル7。フィールドのSnorlax（レベル6）と手札のMagikarp（レベル1）でちょうど足ります。",
-   "Gyarados는 레벨 7입니다. 필드의 레벨 6 Snorlax와 패의 레벨 1 Magikarp를 더하면 딱 맞아요.",
+   "ギャラドスはレベル7。フィールドのカビゴン（レベル6）と手札のコイキング（レベル1）でちょうど足ります。",
+   "갸라도스는 레벨 7입니다. 필드의 레벨 6 잠만보와 패의 레벨 1 잉어킹을 더하면 딱 맞아요.",
    "暴鲤龙的人气是7。场上人气6的卡比兽加上手牌中人气1的鲤鱼王正好足够。",
    "暴鯉龍的人氣是7。場上人氣6的卡比獸加上手牌中人氣1的鯉魚王正好足夠。",
    "Gyarados es de Nivel 7. Snorlax, de Nivel 6 en el campo, más Magikarp, de Nivel 1 en la mano, suman justo lo necesario.",
    "Gyarados é de Nível 7. Snorlax, de Nível 6 no campo, mais Magikarp, de Nível 1 na mão, somam exatamente o necessário.",
-   "Gyarados est de Niveau 7. Snorlax, Niveau 6 sur le terrain, et Magikarp, Niveau 1 en main, font juste le compte.",
-   "Gyarados hat Stufe 7. Snorlax mit Stufe 6 auf dem Feld und Magikarp mit Stufe 1 auf der Hand reichen genau.",
+   "Léviator est de Niveau 7. Ronflex, Niveau 6 sur le terrain, et Magicarpe, Niveau 1 en main, font juste le compte.",
+   "Garados hat Stufe 7. Relaxo mit Stufe 6 auf dem Feld und Karpador mit Stufe 1 auf der Hand reichen genau.",
    "Gyarados è di Livello 7. Snorlax, Livello 6 sul terreno, più Magikarp, Livello 1 in mano, bastano esattamente."
   ],
   "lesson.ritual.2.goal": [
@@ -1665,17 +1665,17 @@
    "Sconfiggi Mèo Xoay Ú Ì Á con Where Banana."
   ],
   "lesson.lethal.2.why": [
-   "Dùng quái mạnh để dọn đường. Đối thủ còn 1.700 LP.",
-   "Use your strong monster to clear the way. Your opponent is left with 1700 LP.",
-   "強いモンスターで道を開けます。相手の残りは1700 LPです。",
-   "강한 몬스터로 길을 여세요. 상대에게는 1700 LP가 남습니다.",
-   "用强力的怪兽开路。对手还剩1700点LP。",
-   "用強力的怪獸開路。對手還剩1700點LP。",
-   "Usa a tu monstruo fuerte para abrir el camino. A tu rival le quedan 1700 LP.",
-   "Use o monstro forte para abrir caminho. O oponente fica com 1700 LP.",
-   "Votre monstre fort ouvre la voie. Il reste 1700 LP à l’adversaire.",
-   "Räum mit dem starken Monster den Weg frei. Dem Gegner bleiben 1700 LP.",
-   "Usa il mostro forte per aprire la strada. All’avversario restano 1700 LP."
+   "Hết quái chắn đường thì mới đánh trực tiếp được. Đối thủ còn 1.700 LP.",
+   "You can attack directly only when no monster is in the way. Your opponent is left with 1700 LP.",
+   "相手のモンスターがいなくなれば直接攻撃できます。相手の残りは1700 LPです。",
+   "상대 몬스터가 없어야 직접 공격할 수 있어요. 상대에게는 1700 LP가 남습니다.",
+   "对手场上没有怪兽，才能直接攻击。对手还剩1700点LP。",
+   "對手場上沒有怪獸，才能直接攻擊。對手還剩1700點LP。",
+   "Solo puedes atacar directamente si tu rival no tiene monstruos. Le quedan 1700 LP.",
+   "Você só pode atacar diretamente se o oponente não tiver monstros. Ele fica com 1700 LP.",
+   "Vous ne pouvez attaquer directement que si l’adversaire n’a plus de monstre. Il lui reste 1700 LP.",
+   "Direkt angreifen kannst du erst, wenn der Gegner keine Monster mehr hat. Ihm bleiben 1700 LP.",
+   "Puoi attaccare direttamente solo se l’avversario non ha mostri. Gli restano 1700 LP."
   ],
   "lesson.lethal.3.goal": [
    "Cho Mèo Cầu Vồng Bánh Quy đánh trực tiếp.",
@@ -1809,16 +1809,16 @@
   ],
   "lesson.five.2.why": [
    "Mảnh còn thiếu là Chân Trái. Nó đang nằm trên cùng bộ bài.",
-   "The missing piece is Chân Trái. It is on top of your Deck.",
-   "足りないピースはChân Trái。デッキのいちばん上にあります。",
-   "빠진 조각은 Chân Trái입니다. 덱 맨 위에 있어요.",
-   "还缺的碎片是Chân Trái。它就在卡组最上面。",
-   "還缺的碎片是Chân Trái。它就在牌組最上面。",
-   "La pieza que falta es Chân Trái. Está encima de tu Deck.",
-   "A peça que falta é Chân Trái. Ela está no topo do seu Deck.",
-   "Le fragment manquant est Chân Trái. Il est au sommet de votre Deck.",
-   "Das fehlende Teil ist Chân Trái. Es liegt oben auf deinem Deck.",
-   "La parte mancante è Chân Trái. È in cima al tuo Deck."
+   "The missing piece is Left Leg Kick. It is on top of your Deck.",
+   "足りないピースは「左足キック」。デッキのいちばん上にあります。",
+   "빠진 조각은 왼발 차기입니다. 덱 맨 위에 있어요.",
+   "还缺的碎片是“踢左腿”。它就在卡组最上面。",
+   "還缺的碎片是「踢左腿」。它就在牌組最上面。",
+   "La pieza que falta es Patada izquierda. Está encima de tu Deck.",
+   "A peça que falta é Chute de Esquerda. Ela está no topo do seu Deck.",
+   "Le fragment manquant est Coup de pied gauche. Il est au sommet de votre Deck.",
+   "Das fehlende Teil ist „Kick mit links“. Es liegt oben auf deinem Deck.",
+   "La parte mancante è Calcio di sinistro. È in cima al tuo Deck."
   ]
  }
 }

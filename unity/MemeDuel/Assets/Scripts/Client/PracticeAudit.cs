@@ -93,12 +93,12 @@ namespace MemeDuel
             Verify(profile.learned.Length==db.decks.Length&&Journal.Read<Profile>("player").learned.Length==db.decks.Length,"completed every lesson");
             // Ending the first turn without the goal is said once, and the match goes on.
             profile.home=6;StartPractice(6);
-            for(int k=0;k<6000&&toast!="Qua lượt mở màn mà lá chính chưa ra sân. Mở Tạm dừng để đấu lại từ đầu."&&!Board.Over;k++){
+            for(int k=0;k<6000&&toast!="Qua lượt mở màn mà lá chủ lực chưa ra sân. Mở Tạm dừng để đấu lại từ đầu."&&!Board.Over;k++){
                 stage.CancelScene();
                 if(human&&SkippedReply<0&&canPlay&&(Board.turn<2?coached!=null:Board.turn%2==0)){int end=Verb("end");Answer(end>=0?end:Engine.Hint());}
                 yield return Drawn;
             }
-            Verify(toast=="Qua lượt mở màn mà lá chính chưa ra sân. Mở Tạm dừng để đấu lại từ đầu."&&coached==null&&!Journal.Read<MatchFile>(PracticeFile(6)).openingCompleted,"a missed opening is said • turn "+Board.turn+" rev "+Board.rev+" • "+toast+" • "+(coached==null));
+            Verify(toast=="Qua lượt mở màn mà lá chủ lực chưa ra sân. Mở Tạm dừng để đấu lại từ đầu."&&coached==null&&!Journal.Read<MatchFile>(PracticeFile(6)).openingCompleted,"a missed opening is said • turn "+Board.turn+" rev "+Board.rev+" • "+toast+" • "+(coached==null));
             yield return Drawn;Snap("missed");Home();
             // A practice match left behind by the rules before these is not opened, and its file is kept.
             {

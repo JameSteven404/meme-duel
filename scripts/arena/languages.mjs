@@ -131,6 +131,9 @@ for(const [source,row] of entries){
   if(here.size)entries.set(source,row.map((text,i)=>i?text.replace(quoted,m=>here.has(m)&&++swapped?called.get(m)[i]+mark:m).split(mark)
     .reduce((out,part)=>out+(locales[i]==='ko'?ending(out,part):part)):text));
 }
+// The pets and Ngọt keep their Vietnamese names. Any other Vietnamese word left is mostly a card called by a part of its name.
+for(const [source,row] of entries)for(const [i,text] of row.entries())
+  assert(!i||!/[ăđơư\u1ea0-\u1ef9]/i.test(text.replace(/Mướp|Quạc|Mực|Cổng|Ngọt/gi,'')),locales[i]+' still has Vietnamese: '+text);
 if(args.includes('--quoted'))for(const [source,row] of entries)for(const name of new Set(source.match(quoted)??[]))
   for(const [i,text] of row.entries())if(!text.includes(called.get(name)[i]))console.log(locales[i]+'\t'+name+' = '+called.get(name)[i]+'\t'+text.slice(0,150));
 const lessons=read(join(data,'academy.json')).lessons;

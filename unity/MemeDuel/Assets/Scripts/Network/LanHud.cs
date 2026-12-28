@@ -9,7 +9,7 @@ namespace MemeDuel
         bool RoomInterrupted=>frames.Count==0&&(page==Place.Toss?toss?.Online==true&&(lan==null||recovering):NetworkMatch&&LinkDown&&!Board.Over);
         int RejoinSeconds=>Mathf.Max(0,Mathf.CeilToInt(rejoinUntil-Time.realtimeSinceStartup));
         string RejoinLabel=>"ĐANG NỐI LẠI   ·   "+RejoinSeconds+" s";
-        const string PendingResultWarning="Chưa có xác nhận từ máy đối thủ. Nếu bạn rời ngay, người kia có thể bỏ lỡ kết quả cuối ván.";
+        const string PendingResultWarning="Chưa có xác nhận từ máy đối thủ. Nếu bạn rời ngay, đối thủ có thể bỏ lỡ kết quả cuối ván.";
         // Round one has no board yet. A confirmation covers the toss and
         // hides BrokenLink, so the status strip must carry its countdown.
         bool RoomStarting=>page==Place.Rooms&&(recovering||frames.Count>0)||

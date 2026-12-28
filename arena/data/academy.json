@@ -528,7 +528,7 @@
    },
    "turns": [
     {
-     "goal": "Dùng Điệu Nhảy Hợp Thể để gọi mèo Grumpy.",
+     "goal": "Dùng Điệu Nhảy Hợp Thể để gọi lá trong bộ phụ.",
      "why": "I Had Fun Once. It Was Awful. cần một quái Mèo Meme và một quái bất kỳ. Cả hai đang ở trên tay. Phép này còn gây 300 sát thương.",
      "picks": [
       "activate CP27",
@@ -842,7 +842,7 @@
     },
     {
      "goal": "Cho Where Banana hạ Mèo Xoay Ú Ì Á.",
-     "why": "Dùng quái mạnh để dọn đường. Đối thủ còn 1.700 LP.",
+     "why": "Hết quái chắn đường thì mới đánh trực tiếp được. Đối thủ còn 1.700 LP.",
      "picks": [
       "attack TG-09"
      ]

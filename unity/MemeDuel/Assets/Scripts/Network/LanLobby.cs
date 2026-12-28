@@ -148,7 +148,7 @@ namespace MemeDuel
             }else{
                 Text(R(784,696,736,88),onlineRoom?InternetCopy.Warning:roomHost
                     ?"Cả hai dùng cùng bản game và cùng mạng riêng. Ván đấu bắt đầu khi người kia vào phòng."
-                    :"Máy chủ giữ ván đấu đến khi rời phòng. Bản lưu đấu máy và cốt truyện của bạn vẫn được giữ.",
+                    :"Máy của chủ phòng giữ ván đấu đến khi rời phòng. Bản lưu đấu máy và cốt truyện của bạn vẫn được giữ.",
                     17,Pale,Face.Plain,TextAnchor.MiddleCenter,true,15);
             }
             if(!HasToast){
@@ -300,7 +300,7 @@ namespace MemeDuel
             // A failed replacement must never leave a previous, still usable room selected.
             GUI.FocusControl(null);HideInvite();
             inviteField="";
-            roomProblem="Bộ nhớ tạm chưa có lời mời đầy đủ. Hãy sao chép lại từ máy chủ.";
+            roomProblem="Bộ nhớ tạm chưa có lời mời đầy đủ. Hãy chép lại từ máy của chủ phòng.";
             string value;
             try { value=(isAudit?auditRoomClipboard:GUIUtility.systemCopyBuffer)?.Trim()??""; }
             catch(Exception){roomProblem="Không đọc được bộ nhớ tạm. Hãy thử lại hoặc bấm Nhập tay.";return;}

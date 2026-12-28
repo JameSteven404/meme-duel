@@ -25,15 +25,15 @@ namespace MemeDuel
         }
         void NetworkTabs(string version)
         {
+            // The messages about two different versions tell both players to look for this word.
+            string tag=version==null?"":DuelLanguage.Exact("BẢN")+" "+version;
             if(onlineAvailable&&!RoomLocked&&roomInstallError==null){
                 if(Tab(R(736,32,72,48),"LAN",!onlineRoom))ChooseRoomNetwork(false);
                 if(Tab(R(816,32,168,48),InternetTab,onlineRoom))ChooseRoomNetwork(true);
-                Right(R(992,32,240,48),version??"",16,Mint);
-            }else{
-                Right(R(888,32,344,48),onlineRoom?"Internet  •  "+version:
-                    version==null?"WI-FI  •  LAN":"WI-FI  •  LAN    /    BẢN "+version,16,Mint);
-            }
+                Tag(R(992,32,240,48),tag);
+            }else Tag(R(888,32,344,48),(onlineRoom?"Internet":"WI-FI  •  LAN")+(version==null?"":"    /    "+tag));
         }
+        static void Tag(Rect r,string text)=>Text(r,text,16,Mint,Face.Bold,TextAnchor.MiddleRight,false,11,true);
         void StartTunnel(bool host,string destination)
         {
             roomProblem=null;

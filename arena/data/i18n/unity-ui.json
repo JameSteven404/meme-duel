@@ -1941,7 +1941,7 @@
    "Giảm chuyển động sẽ tắt ánh sáng chớp, tắt rung bàn và rút gọn hiệu ứng. Tắt rung riêng vẫn giữ phần trình diễn 2D.",
    "Reduced motion turns off flashing lights and shake, and shortens effects. To keep full 2D scenes, turn off shake alone.",
    "動きを控えめにすると光の点滅と揺れが止まり、演出が短くなります。2D演出を最後まで見るには揺れだけをオフにします。",
-   "모션을 줄이면 강한 빛 효과와 화면 흔들림이 꺼지고 연출이 짧아집니다. 2D 연출을 끝까지 보려면 흔들림만 끄세요.",
+   "모션을 줄이면 깜빡이는 빛 효과와 화면 흔들림이 꺼지고 연출이 짧아집니다. 2D 연출을 끝까지 보려면 흔들림만 끄세요.",
    "减少动态效果会关闭闪光和震动，并缩短演出。只关闭震动可保留完整的2D演出。",
    "減少動態效果會關閉閃光和震動，並縮短演出。只關閉震動可保留完整的2D演出。",
    "Reducir el movimiento quita los destellos y la vibración, y acorta los efectos. Desactiva solo la vibración para ver las escenas 2D completas.",
@@ -1954,7 +1954,7 @@
    "Game có cảnh ánh sáng chớp. Nếu bạn nhạy cảm với ánh sáng, hãy vào Cài đặt, mục Trận đấu, đặt Chuyển động là Giảm.",
    "This game has scenes with flashing lights. If you are sensitive to light, open Settings, then Duel, and set Motion to Reduced.",
    "このゲームには光が点滅する場面があります。光に敏感な方は、設定の「デュエル」で「動き」を「控えめ」にしてください。",
-   "이 게임에는 강한 빛이 나오는 장면이 있어요. 빛에 약하다면 설정의 듀얼 탭에서 모션을 줄이기로 바꿔 주세요.",
+   "이 게임에는 빛이 깜빡이는 장면이 있어요. 빛에 민감하다면 설정의 듀얼 탭에서 모션을 줄이기로 바꿔 주세요.",
    "本游戏含有闪光画面。如果你对光线敏感，请在“设置”的“对战”中将“动态效果”设为“减少”。",
    "本遊戲含有閃光畫面。如果你對光線敏感，請在「設定」的「對戰」中將「動態效果」設為「減少」。",
    "Este juego tiene escenas con destellos. Si eres sensible a la luz, abre Configuración, luego Duelo, y pon Movimiento en Reducido.",
@@ -2354,7 +2354,7 @@
    "carte senza immagine o fonte. Scegli «Tutte le carte» per vedere l’elenco completo."
   ],
   "player.183": [
-   "Chuột phải để đọc chi tiết. Viền bạc hà là lựa chọn hợp lệ.",
+   "Chuột phải để đọc chi tiết. Lá viền xanh là lá chọn được.",
    "Right-click for details. A mint border marks a valid choice.",
    "右クリックで詳細を表示。ミント色の枠は選択できるカードです。",
    "우클릭으로 자세히 보세요. 민트색 테두리가 있는 카드를 선택할 수 있어요.",
@@ -3387,24 +3387,24 @@
    "빛나는 칸에 \"엥?\" 고양이를 소환해 패에서 동료를 불러내고 함께 싱크로 소환하세요.",
    "在高亮区域召唤“哈？”猫，从手牌带出同伴后进行同调召唤。",
    "在亮起的區域召喚「蛤？」貓，從手牌帶出同伴後進行同步召喚。",
-   "Invoca a Mèo “Hả?” en la zona iluminada. Traerá a un aliado de tu mano. Usa a ambos para una Invocación por Sincronía.",
-   "Invoque Mèo “Hả?” na zona iluminada. Ele traz um aliado da mão. Use os dois para uma Invocação-Sincro.",
+   "Invoca a Gato \"¿Eh?\" en la zona iluminada. Traerá a un aliado de tu mano. Usa a ambos para una Invocación por Sincronía.",
+   "Invoque Gato \"Hã?\" na zona iluminada. Ele traz um aliado da mão. Use os dois para uma Invocação-Sincro.",
    "Invoquez Le chat « Huh ? » dans la zone éclairée pour faire venir un allié de votre main. Utilisez les deux pour une Invocation Synchro.",
    "Beschwöre Die „Huh?“-Katze auf dem leuchtenden Feld. Hole einen Verbündeten von der Hand und nutze beide für eine Synchrobeschwörung.",
-   "Evoca Mèo “Hả?” nella zona illuminata, chiama un alleato dalla mano e usa entrambi per un’Evocazione Synchro."
+   "Evoca Il gatto \"Huh?\" nella zona illuminata, chiama un alleato dalla mano e usa entrambi per un’Evocazione Synchro."
   ],
   "player.263": [
-   "Ô hỗ trợ",
-   "Support Zone",
+   "Ô phép, bẫy",
+   "Spell/Trap Zone",
    "魔法＆罠ゾーン",
    "마법 & 함정 존",
-   "辅助区",
-   "輔助區",
-   "Zona de apoyo",
-   "Zona de suporte",
-   "Zone de soutien",
-   "Unterstützungszone",
-   "Zona di supporto"
+   "魔法陷阱区",
+   "魔法陷阱區",
+   "Mágicas y Trampas",
+   "Magias e Armadilhas",
+   "Magies et Pièges",
+   "Zauber und Fallen",
+   "Magie e Trappole"
   ],
   "player.264": [
    "Phép sân của địch",
@@ -4421,7 +4421,7 @@
    "Equipaggia per i duelli"
   ],
   "player.342": [
-   "Không đọc được tùy chọn cũ. Đang dùng mặc định.",
+   "Không đọc được cài đặt cũ. Đang dùng mặc định.",
    "Could not read previous settings. Using defaults.",
    "以前の設定を読み込めませんでした。デフォルトを使用します。",
    "이전 설정을 읽을 수 없습니다. 기본값을 사용합니다.",
@@ -4837,17 +4837,17 @@
    "Fronte carta mancante"
   ],
   "player.374": [
-   ". Hãy chạy scripts/arena/build.ps1.",
-   ". Run scripts/arena/build.ps1.",
-   "。scripts/arena/build.ps1 を実行してください。",
-   ". scripts/arena/build.ps1을 실행하세요.",
-   "。请运行 scripts/arena/build.ps1。",
-   "。請執行 scripts/arena/build.ps1。",
-   ". Ejecuta scripts/arena/build.ps1.",
-   ". Execute scripts/arena/build.ps1.",
-   ". Exécutez scripts/arena/build.ps1.",
-   ". Führe scripts/arena/build.ps1 aus.",
-   ". Esegui scripts/arena/build.ps1."
+   ". Hãy tải lại bản game đầy đủ.",
+   ". Download the full game again.",
+   "。ゲーム一式をもう一度ダウンロードしてください。",
+   ". 게임 전체를 다시 받아 주세요.",
+   "。请重新下载完整游戏。",
+   "。請重新下載完整遊戲。",
+   ". Vuelve a descargar el juego completo.",
+   ". Baixe o jogo completo de novo.",
+   ". Téléchargez à nouveau le jeu complet.",
+   ". Lade das vollständige Spiel erneut herunter.",
+   ". Scarica di nuovo il gioco completo."
   ],
   "player.375": [
    "Ưu tiên bộ",
@@ -5606,8 +5606,8 @@
   "player.433": [
    "·   Đã có",
    "·   In deck",
-   "· 所持",
-   "· 보유",
+   "· デッキ内",
+   "· 덱에",
    "· 已有",
    "· 已有",
    "·   En el deck",
@@ -6696,7 +6696,7 @@
    "Usate la stessa versione del gioco e la stessa rete privata. Il duello inizia quando entra l’altro giocatore."
   ],
   "player.517": [
-   "Máy chủ giữ ván đấu đến khi rời phòng. Bản lưu đấu máy và cốt truyện của bạn vẫn được giữ.",
+   "Máy của chủ phòng giữ ván đấu đến khi rời phòng. Bản lưu đấu máy và cốt truyện của bạn vẫn được giữ.",
    "The host keeps the duel until they leave the room. Your bot and story saves are preserved.",
    "対戦はホストが退室するまで保持されます。CPU対戦とストーリーの保存データは残ります。",
    "방장이 나갈 때까지 호스트 PC가 대전을 유지해요. 봇 대전과 스토리 저장 기록은 그대로 남아요.",
@@ -6930,7 +6930,7 @@
    "Copia non riuscita. Riprova o premi «Mostra codice» per leggerlo all’avversario."
   ],
   "player.537": [
-   "Bộ nhớ tạm chưa có lời mời đầy đủ. Hãy sao chép lại từ máy chủ.",
+   "Bộ nhớ tạm chưa có lời mời đầy đủ. Hãy chép lại từ máy của chủ phòng.",
    "The clipboard doesn’t contain a full invite. Copy it again on the host PC.",
    "クリップボードの招待情報が不完全です。ホスト側でもう一度コピーしてください。",
    "클립보드에 초대장이 일부만 있어요. 방장 PC에서 다시 복사하세요.",
@@ -7333,7 +7333,7 @@
    "RICONNESSIONE   ·"
   ],
   "player.568": [
-   "Chưa có xác nhận từ máy đối thủ. Nếu bạn rời ngay, người kia có thể bỏ lỡ kết quả cuối ván.",
+   "Chưa có xác nhận từ máy đối thủ. Nếu bạn rời ngay, đối thủ có thể bỏ lỡ kết quả cuối ván.",
    "No confirmation from your opponent’s PC yet. If you leave now, they may miss the final result.",
    "相手の端末から受信の確認が届いていません。今退室すると、相手に最終結果が届かない場合があります。",
    "상대 PC의 수신 확인이 아직 없어요. 지금 나가면 상대가 최종 결과를 받지 못할 수 있어요.",
@@ -8139,17 +8139,17 @@
    "Copia il percorso di un file MP4."
   ],
   "player.630": [
-   "Đã áp dụng. Tắt Giảm chuyển động trong Tùy chọn khi muốn xem cả cảnh.",
-   "Applied. For the full scene, turn off reduced motion in Options.",
-   "適用しました。全編を見るには、オプションで動きを「控えめ」から戻してください。",
-   "적용했어요. 장면 전체를 보려면 옵션에서 모션 줄이기를 끄세요.",
-   "已应用。想看完整演出，请到“选项”关闭“减少动态效果”。",
-   "已套用。想看完整演出，請到「選項」關閉「減少動態效果」。",
-   "Cambios aplicados. Desactiva el movimiento reducido en Opciones para ver la escena completa.",
-   "Alterações aplicadas. Desative o movimento reduzido em Opções para ver a cena completa.",
-   "Réglage appliqué. Désactivez la réduction des animations dans Options pour voir toute la scène.",
-   "Übernommen. Deaktiviere „Bewegung reduzieren“ in den Optionen, um die ganze Szene zu sehen.",
-   "Modifica applicata. Disattiva «Riduci movimento» nelle opzioni per vedere l’intera scena."
+   "Đã áp dụng. Tắt Giảm chuyển động trong Cài đặt khi muốn xem cả cảnh.",
+   "Applied. For the full scene, turn off reduced motion in Settings.",
+   "適用しました。全編を見るには、設定で動きを「控えめ」から戻してください。",
+   "적용했어요. 장면 전체를 보려면 설정에서 모션 줄이기를 끄세요.",
+   "已应用。想看完整演出，请到“设置”关闭“减少动态效果”。",
+   "已套用。想看完整演出，請到「設定」關閉「減少動態效果」。",
+   "Cambios aplicados. Desactiva el movimiento reducido en Configuración para ver la escena completa.",
+   "Alterações aplicadas. Desative o movimento reduzido em Configurações para ver a cena completa.",
+   "Réglage appliqué. Désactivez la réduction des animations dans Paramètres pour voir toute la scène.",
+   "Übernommen. Deaktiviere „Bewegung reduzieren“ in den Einstellungen, um die ganze Szene zu sehen.",
+   "Modifica applicata. Disattiva «Riduci movimento» in Impostazioni per vedere l’intera scena."
   ],
   "player.631": [
    "Đã áp dụng clip X1 cho lần mở game này.",
@@ -8282,17 +8282,17 @@
    "Apertura della clip…"
   ],
   "player.641": [
-   "Năm mảnh của Kẻ Nhảy Múa",
+   "Năm mảnh của Vũ Công Người Brazil",
    "The five pieces of the Dancer",
    "ブラジル人ダンサーの5つのかけら",
    "브라질 댄서의 다섯 조각",
    "巴西妖王的五块碎片",
    "巴西猛男的五塊碎片",
-   "Las cinco piezas de Kẻ Nhảy Múa",
-   "As cinco partes de Kẻ Nhảy Múa",
+   "Las cinco piezas del bailarín",
+   "As cinco partes do dançarino",
    "Les cinq fragments du danseur",
    "Die fünf Teile des Tänzers",
-   "Le cinque parti di Kẻ Nhảy Múa"
+   "Le cinque parti del ballerino"
   ],
   "player.642": [
    "Có ảnh riêng. Vào Gốc meme để xem bản đi kèm.",
@@ -8594,17 +8594,17 @@
    "Applica e guarda"
   ],
   "player.665": [
-   "Tùy chọn chuyển động",
-   "Motion options",
-   "動きの設定",
-   "모션 옵션",
-   "动态效果选项",
-   "動態效果選項",
-   "Opciones de movimiento",
-   "Opções de movimento",
-   "Options d’animation",
-   "Bewegungseinstellungen",
-   "Opzioni movimento"
+   "Mở Cài đặt",
+   "Open Settings",
+   "設定を開く",
+   "설정 열기",
+   "打开设置",
+   "開啟設定",
+   "Abrir Configuración",
+   "Abrir Configurações",
+   "Ouvrir Paramètres",
+   "Einstellungen öffnen",
+   "Apri Impostazioni"
   ],
   "player.666": [
    "Chỉ dùng năm lá",
@@ -8737,17 +8737,17 @@
    "Solo su questo dispositivo fino all’uscita dal gioco."
   ],
   "player.676": [
-   "Giảm chuyển động đang bật. Hãy tắt trong Tùy chọn nếu bạn muốn xem cảnh thắng.",
-   "Reduced motion is on. Turn it off in Options to see the victory scene.",
-   "動きが「控えめ」になっています。勝利演出を見るにはオプションで設定を戻してください。",
-   "모션 줄이기가 켜져 있어요. 승리 장면을 보려면 옵션에서 꺼 주세요.",
-   "已开启减少动态效果。想看获胜演出，请在“选项”中关闭此设置。",
-   "已開啟減少動態效果。想看獲勝演出，請在「選項」中關閉此設定。",
-   "Está activa la opción «Reducir movimiento». Desactívala en Opciones para ver la escena de victoria.",
-   "A opção “Reduzir movimento” está ativa. Desative-a em Opções para ver a cena da vitória.",
-   "L’option « Réduire les animations » est active. Désactivez-la dans Options pour voir la scène de victoire.",
-   "„Bewegung reduzieren“ ist aktiv. Deaktiviere die Option, um die Siegesszene zu sehen.",
-   "«Riduci movimento» è attivo. Disattivalo nelle opzioni per vedere la scena della vittoria."
+   "Giảm chuyển động đang bật. Hãy tắt trong Cài đặt nếu bạn muốn xem cảnh thắng.",
+   "Reduced motion is on. Turn it off in Settings to see the victory scene.",
+   "動きが「控えめ」になっています。勝利演出を見るには設定で元に戻してください。",
+   "모션 줄이기가 켜져 있어요. 승리 장면을 보려면 설정에서 꺼 주세요.",
+   "已开启减少动态效果。想看获胜演出，请在“设置”中关闭此选项。",
+   "已開啟減少動態效果。想看獲勝演出，請在「設定」中關閉此選項。",
+   "Está activa la opción «Reducir movimiento». Desactívala en Configuración para ver la escena de victoria.",
+   "A opção “Reduzir movimento” está ativa. Desative-a em Configurações para ver a cena da vitória.",
+   "L’option « Réduire les animations » est active. Désactivez-la dans Paramètres pour voir la scène de victoire.",
+   "„Bewegung reduzieren“ ist aktiv. Schalte es in den Einstellungen aus, um die Siegesszene zu sehen.",
+   "«Riduci movimento» è attivo. Disattivalo in Impostazioni per vedere la scena della vittoria."
   ],
   "player.677": [
    "Không có tiếng clip khả dụng. Game vẫn phát nhạc và hiệu ứng.",
@@ -13911,7 +13911,7 @@
    "Inserisci indirizzo, porta e codice nel formato IPv4:porta/codice."
   ],
   "player.1074": [
-   "Kiểm tra địa chỉ IPv4 của máy chủ ở đầu lời mời.",
+   "Kiểm tra địa chỉ IPv4 của chủ phòng ở đầu lời mời.",
    "Check the host IPv4 address at the start of the invitation.",
    "招待文の先頭にあるホストのIPv4アドレスを確認してください。",
    "초대장 맨 앞에 있는 방장의 IPv4 주소를 확인하세요.",
@@ -14080,7 +14080,7 @@
    "Indirizzo non disponibile. Aggiorna l’elenco o scegli un’altra rete."
   ],
   "player.1087": [
-   "Không tới được máy chủ. Kiểm tra cùng mạng, quyền kết nối riêng và thử đổi chủ phòng.",
+   "Không tới được máy của chủ phòng. Kiểm tra hai máy cùng mạng, quyền kết nối mạng riêng, rồi thử đổi người mở phòng.",
    "Can’t reach the host. Check that both PCs are on the same network and allow private connections. Try switching hosts.",
    "ホストに接続できません。同じネットワークか、プライベート接続が許可されているかを確認し、ホストの交代もお試しください。",
    "방장에게 연결할 수 없어요. 같은 네트워크인지, 개인 네트워크 연결이 허용됐는지 확인한 뒤 방장을 바꿔 보세요.",
@@ -15055,7 +15055,7 @@
    "Base del compagno"
   ],
   "player.1164": [
-   "Mộ và vùng loại",
+   "Mộ và khu loại",
    "Graveyard and banished",
    "墓地と除外",
    "묘지와 제외",

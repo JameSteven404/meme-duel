@@ -81,6 +81,8 @@ namespace MemeDuel
         ArtFilter artFilter;
         int pendingCount, expandedCount, animatedCount, verifiedCount, countedRevision = -1;
         Deck draft, saved;
+        // The list in use, as far as this editor knows.
+        internal Deck Played { get; private set; }
         readonly GUIStyle[] inputStyles = new GUIStyle[6];
         public bool HasDraft => isEditor && dirty;
         int Columns => isEditor ? 4 : 6;
@@ -606,12 +608,11 @@ namespace MemeDuel
             string code = phrase.Replace(" ", "");
             var tokens = Keywords(phrase);
             SelectSearchLocale();
-            string literal = tokens.Length > 1 &&
-                Array.Exists(tokens, token => token.StartsWith("@", StringComparison.Ordinal)) &&
-                Array.Exists(tokens, token => token.Length > 0 && char.IsLetter(token[0])) ? phrase : null;
             // Typed words outside every filter. A filter and its number read no rule text.
+            // A leading number is a word: "2 quái cấp 4" is how a card prints its recipe.
             bool words = tokens.Length > 0 && tokens[0][0] != '@' ||
                 Array.Exists(tokens, token => char.IsLetter(token[0]));
+            string literal = words && Array.Exists(tokens, token => token[0] == '@') ? phrase : null;
             results.Clear();
             int Rank(int id)
             {
@@ -713,7 +714,7 @@ namespace MemeDuel
             if (DuelLanguage.Native) next.name = DuelLanguage.DeckName(next.name);
             next.name = Clean(next.name ?? "", MaxName);
             isEditor = edit;
-            saved = next.Copy();
+            saved = Played = next.Copy();
             draft = next;
             dirty = false;
             onExtra = fromDeck = false;
@@ -879,8 +880,13 @@ namespace MemeDuel
             saved = next.Copy();
             dirty = false;
             undo.Clear();
-            if (RefreshOwn != null && !RefreshOwn(next, issue == null)) Note("Đã lưu vào tủ. Khi vào trận, bộ này vẫn là bản cũ.", true);
-            else Note(issue == null ? "Đã lưu vào tủ bài" : "Đã lưu bản nháp. Hoàn thiện bộ để thi đấu.");
+            if (RefreshOwn != null && !RefreshOwn(next, issue == null))
+            {
+                Note("Đã lưu vào tủ. Khi vào trận, bộ này vẫn là bản cũ.", true);
+                return;
+            }
+            Played = saved;
+            Note(issue == null ? "Đã lưu vào tủ bài" : "Đã lưu bản nháp. Hoàn thiện bộ để thi đấu.");
         }
 
         void Choose(Action<Deck> choose)

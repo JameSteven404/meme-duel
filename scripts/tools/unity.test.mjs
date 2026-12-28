@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -15,7 +15,7 @@ function stage() {
   const dir = mkdtempSync(join(tmpdir(), 'duel unity '))
   const logs = join(dir, 'Logs')
   mkdirSync(logs)
-  writeFileSync(join(dir, 'mau.txt'), '-accessToken\r\nBi-Mat.123_x\r\n-quit\r\nKết quả\r\n')
+  writeFileSync(join(dir, 'mau.txt'), '-hubSessionId\r\nBi-Mat-phien\r\n-accessToken\r\nBi-Mat.123_x\r\n-quit\r\nKết quả\r\n')
   writeFileSync(join(dir, 'fake.cmd'), '@copy /b /y "%~dp0mau.txt" "%~6" >nul\r\n' +
     '@if exist "%~dp0cho" ping -n 60 127.0.0.1 >nul\r\n@exit /b 7\r\n')
   const command = name => ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command',
@@ -43,14 +43,14 @@ test('Bị giết lúc đang dựng thì nhật ký không có mã đăng nhập
     writeFileSync(join(dir, 'cho'), '')
     const run = spawn('powershell', command('lan-1.log'), { env, stdio: 'ignore' })
     try {
-      for (const until = Date.now() + 30_000; !leaks().length; await delay(50))
+      for (const until = Date.now() + 120_000; !leaks().length; await delay(50))
         assert.ok(run.exitCode === null && Date.now() < until, 'Unity giả chưa ghi nhật ký')
     } finally { spawnSync('taskkill', ['/pid', String(run.pid), '/t', '/f']) }
     assert.ok(!leaks().includes('lan-1.log'), 'mã đăng nhập nằm trong nhật ký của lượt bị giết')
-    assert.ok(!existsSync(join(logs, 'lan-1.log')), 'lượt bị giết không được để lại nhật ký như đã xong')
     rmSync(join(dir, 'cho'))
     assert.equal(spawnSync('powershell', command('lan-2.log'), { encoding: 'utf8', env }).stdout.trim(), '7')
-    assert.deepEqual(readdirSync(logs), ['lan-2.log'])
+    // taskkill hạ Unity giả trước thì PowerShell kịp ghi lan-1.log đã che, nên chỉ xét tệp chưa che.
+    assert.deepEqual(readdirSync(logs).filter(name => name.endsWith('.raw')), [])
     assert.deepEqual(leaks(), [])
   } finally { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }) }
 })

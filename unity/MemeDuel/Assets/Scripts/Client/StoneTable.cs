@@ -176,7 +176,7 @@ namespace MemeDuel
             var p=Board.sides[s.side];
             if(!s.occupied&&(s.zone==Zone.Unit||s.zone==Zone.Back)){
                 if(over&&profile.coach&&!can&&!hasChoice){
-                    var place=s.zone==Zone.Unit?UnitLabel(s.index):"Ô hỗ trợ "+(s.index+1);
+                    var place=s.zone==Zone.Unit?UnitLabel(s.index):"Ô phép, bẫy "+(s.index+1);
                     var hint=R(r.center.x-66,r.center.y-16,132,32);
                     Box(hint,Alpha(Night,.9f),6);
                     Mid(hint,place,16,Ivory,Face.Bold,10);

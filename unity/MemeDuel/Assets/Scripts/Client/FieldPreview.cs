@@ -22,7 +22,7 @@ namespace MemeDuel
 
         // The decoration room: one live table, four categories. A choice
         // counts at once. The rival's half on show is only for comparison.
-        static readonly string[] decorNames={"Sân","Bệ linh thú","Mộ và vùng loại","Sân in"};
+        static readonly string[] decorNames={"Sân","Bệ linh thú","Mộ và khu loại","Sân in"};
         static readonly Vector2[] decorAims={new Vector2(0,67),new Vector2(0,67),new Vector2(0,67),new Vector2(0,60)};
         int decor;
         Place decorFrom;

@@ -17,7 +17,7 @@ namespace MemeDuel
             try{player=Journal.Read<Profile>("player")??new Profile{preferVerified=true};}
             catch(Exception e){
                 Debug.LogWarning(e.Message);
-                Tell("Không đọc được tùy chọn cũ. Đang dùng mặc định.");
+                Tell("Không đọc được cài đặt cũ. Đang dùng mặc định.");
                 return new Profile{preferVerified=true};
             }
             player.music=float.IsFinite(player.music)?Mathf.Clamp01(player.music):.38f;
@@ -32,7 +32,7 @@ namespace MemeDuel
                     Engine.Validate(deck);
                     // The core still knows cards by names this library has dropped.
                     if(deck.main.Concat(deck.extra).Any(key=>db.Id(key)<0))
-                        throw new InvalidDataException("Không đọc được tùy chọn cũ. Đang dùng mặc định.");
+                        throw new InvalidDataException("Không đọc được cài đặt cũ. Đang dùng mặc định.");
                     return deck;
                 }
                 catch(Exception e){Journal.Protect("player");Tell(e.Message);outdated.Add(deck);return null;}
