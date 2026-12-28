@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static MemeDuel.G;
@@ -56,7 +57,9 @@ namespace MemeDuel
         void DrawResponse()
         {
             if(Event.current.type!=EventType.Repaint||VisibleLinks==0)return;
-            float t=LinkProgress,opacity=ResponseOpacity;
+            var beat=chainBeats[chainCursor];
+            // More time to read does not make the card arrive any slower.
+            float t=Attaching?Mathf.Clamp01((replyTime-beat.start)/Mathf.Min(.95f,beat.end-beat.start)):LinkProgress,opacity=ResponseOpacity;
             Color accent=Attaching?Sky:Sealing?Violet:Sun;
             // The live board beneath this layer still shows the public decision.
             Box(R(0,0,1600,900),C(0x04091b,(wasReply?.79f:.76f)*opacity));
@@ -120,8 +123,14 @@ namespace MemeDuel
             Text(R(x,y-44,width,46),db.Shown(link.id),24,Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,false,15,true);
             Text(R(x,y+6,130,32),link.side==0?"Bạn":"Đối thủ",18,Alpha(owner,alpha),Face.Bold,TextAnchor.MiddleLeft,false,13);
             string result=LinkResult(status);
-            if(result==null)return;
             var plate=R(x+136,y+4,width-136,36);
+            if(result==null){
+                // What it is aimed at decides whether to answer it.
+                var aimed=Array.FindAll(link.aims??Array.Empty<Spot>(),a=>a.Card);
+                if(aimed.Length>0)Text(plate,"→  "+string.Join(", ",Array.ConvertAll(aimed,a=>a.id>=0?db.Shown(a.id):DuelLanguage.Display("Lá úp"))),18,
+                    Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,false,12,true);
+                return;
+            }
             Box(plate,Alpha(tone,.16f*alpha),8);
             Mid(plate,result,19,Alpha(tone,alpha),Face.Bold,13);
         }

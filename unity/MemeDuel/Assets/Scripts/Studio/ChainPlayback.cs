@@ -92,7 +92,7 @@ namespace MemeDuel
                 }
             }
             for(int i=known;i<replies.Count;i++)
-                QueueLink(LinkPhase.Attach,i,full&&!(told&&i==0)?(i<5?.95f:.71f):.46f);
+                QueueLink(LinkPhase.Attach,i,full&&!(told&&i==0)?ReadTime(i):.46f);
             if(wasReply){
                 bool single=replies.Count==1;
                 // A panel that only says that the chain is closed must still be seen.
@@ -110,6 +110,13 @@ namespace MemeDuel
             }
             if(chainBeats.Count>0)StartChainBeat(0);
             else replies.Clear();
+        }
+        // Long words stay longer. Those that a link above has just said need no second reading.
+        float ReadTime(int index)
+        {
+            var link=replies[index];
+            if(replies.FindIndex(r=>r.id==link.id&&r.text==link.text&&r.words==link.words)<index)return index<5?.95f:.71f;
+            return Mathf.Clamp(.75f+.0075f*link.Said.Length,.95f,1.7f)*(index<5?1:.75f);
         }
         // An earlier step has told this link, or the scene after the panel will. See PlanCause.
         bool OnTheTable(ResolvedLink r)
