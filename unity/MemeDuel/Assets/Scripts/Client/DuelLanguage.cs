@@ -106,6 +106,7 @@ namespace MemeDuel
         static readonly Dictionary<string,string> phrasebook=new Dictionary<string,string>(StringComparer.Ordinal);
         static Entry[] printed=Array.Empty<Entry>();
         public static int LabelCount=>labels.Count;
+        internal static int ComposedCount=>composed.Count;
 
         public static void Register(Library library)
         {
@@ -233,6 +234,7 @@ namespace MemeDuel
         {
             if(string.IsNullOrEmpty(source))return source;
             if(fixedNames.Contains(source))return CardName(source);
+            if(Wordless(source))return source;
             if(Native)return Rename(source);
             if(labels.TryGetValue(source,out string label))return label;
             if(translations.Contains(source))return source;
@@ -244,6 +246,13 @@ namespace MemeDuel
             string result=Compose(source,depth);
             if(depth==0)composed[source]=result;
             return result;
+        }
+        // Numbers and signs read the same in every language. Life points that count down would fill the bounded cache,
+        // and every label on the screen is made again in the frame that empties it.
+        static bool Wordless(string text)
+        {
+            foreach(char c in text)if(char.IsLetter(c))return false;
+            return true;
         }
         static string FormatLine(string text,int depth)
         {

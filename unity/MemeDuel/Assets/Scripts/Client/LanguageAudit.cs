@@ -26,6 +26,9 @@ namespace MemeDuel
                     Verify(DuelLanguage.Exact(pick)!=pick&&DuelLanguage.Exact(saved)!=saved,code+" • mate "+name);
                 }
             }
+            int stored=DuelLanguage.ComposedCount;
+            foreach(string number in new[]{"7350","+1200","−800","3 / 8","1:05"})Verify(DuelLanguage.Display(number)==number,code+" • number "+number);
+            Verify(DuelLanguage.ComposedCount==stored,code+" • numbers are not kept");
             var named=new HashSet<string>(StringComparer.Ordinal);
             foreach(var item in db.cards){
                 string name=item.Name,shown=DuelLanguage.CardName(name);

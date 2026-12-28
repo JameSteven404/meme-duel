@@ -238,7 +238,7 @@ namespace MemeDuel
         }
         void Home()
         {
-            FinishMoveSave();StopRoom();if(!Journal.ViewOnly)SaveProfile();stage.CancelScene();
+            FinishMoveSave();StopRoom();if(!Journal.ViewOnly&&ProfileChanged)SaveProfile();stage.CancelScene();
             episode=-1;match=null;isReview=false;Change(Place.Home);
             RecoverPendingWins();
         }
@@ -259,6 +259,7 @@ namespace MemeDuel
         void Update()
         {
             if(fatal!=null||!hasLoaded)return;
+            if(isAudit)frameWork.Restart();
             try{
                 if(moveSave!=null&&moveSave.IsCompleted)FinishMoveSave(drain:false);
                 if(w!=Screen.width||h!=Screen.height){FinishDrag();w=Screen.width;h=Screen.height;stage.Resize(w/(float)Math.Max(1,h));}
@@ -303,6 +304,7 @@ namespace MemeDuel
                     page==Place.Arena&&isReview?rate:1,stage.OutroTime);
                 if(page==Place.Arena)FollowMusic();
                 stage.MixClip(page==Place.Arena&&!(isReview&&replayFrozen)?LocalClipVolume:0);
+                PrepareMatch();
                 if(isAudit)AuditUpdate(dt);
             }catch(Exception e){Fatal(e);}
         }

@@ -100,7 +100,13 @@ namespace MemeDuel
         }
         void DirectNumber()
         {
-            if(!DirectContact||!Connected)return;
+            if(!Striking||!Connected)return;
+            int font=78+8*Mathf.RoundToInt(17*Severity/8);
+            var text="−"+Shot.n;
+            // Leave space for the outline and rotation, even for five digits.
+            font=Mathf.Min(font,Mathf.FloorToInt(570f/text.Length));
+            // Cut the digits while the card is still on its way, not in the frame of the hit.
+            if(!collided){if(launched)Width(text,font,Face.Number);return;}
             float time=StrikeAge;
             float visible=Ease(.016f,.074f,time)*(1-(strike.Full?Ease(.72f,1.06f,time):Ease(.82f,.98f,ActionTime)));
             if(visible<=0)return;
@@ -113,10 +119,6 @@ namespace MemeDuel
             G.Rotate(local?5:-5,point);
             // One size of letters for the whole hit. A new size every frame would stop the picture just when it lands.
             GUI.matrix*=Matrix4x4.Translate(point)*Matrix4x4.Scale(new Vector3(scale,scale,1))*Matrix4x4.Translate(-point);
-            int font=78+8*Mathf.RoundToInt(17*Severity/8);
-            var text="−"+Shot.n;
-            // Leave space for the outline and rotation, even for five digits.
-            font=Mathf.Min(font,Mathf.FloorToInt(570f/text.Length));
             for(int j=0;j<8;j++){
                 var pos=point+Rot2(j*Tau/8)*6;
                 Mid(Central(pos,590,187),text,font,C(0x260614,.93f*visible),Face.Number,52);

@@ -261,6 +261,10 @@ namespace MemeDuel
             profileDirty=false;
         }
 
+        // A save waits for the disk, often longer than three frames. Going home needs none when nothing here has changed.
+        bool ProfileChanged=>profileDirty||committed==null||!Journal.Has("player")||Journal.NeedsRecovery("player")||
+            JsonUtility.ToJson(profile)!=JsonUtility.ToJson(committed);
+
         // A second window on the same profile starts no match that would have to be saved.
         bool ViewingOnly()
         {

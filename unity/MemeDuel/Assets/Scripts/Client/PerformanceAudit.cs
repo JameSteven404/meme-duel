@@ -248,6 +248,7 @@ namespace MemeDuel
         {
             G.Inspected=null;
             G.Drawn=null;
+            yield return MatchPrepared();
             yield return Drawn;
             Verify(Time.captureFramerate==0&&Stone,"real-time on the stone");
             var log=new PerformanceRecorder(prints,Time.realtimeSinceStartupAsDouble*1000,DateTime.UtcNow.ToFileTimeUtc());

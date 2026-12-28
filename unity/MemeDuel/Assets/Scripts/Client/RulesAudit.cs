@@ -273,6 +273,9 @@ namespace MemeDuel
                 G.Drawn=null;
                 var book=new RulesPages();
                 book.Load(longest,db.cards[longest],2);
+                var again=new RulesPages();
+                again.Load(longest,db.cards[longest],2);
+                Verify(ReferenceEquals(again.parts[0],book.parts[0])&&again.PageHeight==book.PageHeight,"the pages of a card are found once");
                 string all=string.Concat(book.parts),last=all.Substring(all.Length-30);
                 var none=new List<string>();
                 book.Seek(new List<string>{last},none);

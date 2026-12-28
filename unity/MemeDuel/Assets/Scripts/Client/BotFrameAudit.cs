@@ -22,6 +22,7 @@ namespace MemeDuel
             G.Inspected=null;
             G.Drawn=null;
             G.Probe=noPointer;
+            yield return MatchPrepared();
             const int level=2;
             const uint seed=161017;
             int rounds=int.TryParse(Option("-rounds"),out int count)?Mathf.Clamp(count,1,6):1;

@@ -67,6 +67,10 @@ namespace MemeDuel
                 at=0;
                 for(int end=parts[0].Length;end<=first;end+=parts[at].Length)at++;
             }
+            // Finding where the pages of a card end measures its text about twelve times. Once is enough for each card
+            // and size of the window: another scale can move the last word to a new line.
+            static readonly Dictionary<(string text,int language,int size,float width,float height,float zoom),(string[] parts,float high)> read=
+                new Dictionary<(string,int,int,float,float,float),(string[],float)>();
             string source;
             public int Start{get{int n=0;for(int i=0;i<at;i++)n+=parts[i].Length;return n;}}
             public int size {get;private set;}
@@ -82,9 +86,15 @@ namespace MemeDuel
                 if(!same)sought.Clear();
                 cut=true;
                 language=DuelLanguage.Current;id=cardId;source=card.text;size=nextSize;parts.Clear();at=0;
-                PageHeight=height;
-                Append(DuelLanguage.Exact(card.text));
-                if(parts.Count==0)parts.Add("");
+                var key=(card.text,language,size,width,height,Scale);
+                if(read.TryGetValue(key,out var known)){parts.AddRange(known.parts);PageHeight=known.high;}
+                else{
+                    PageHeight=height;
+                    Append(DuelLanguage.Exact(card.text));
+                    if(parts.Count==0)parts.Add("");
+                    if(read.Count>=1024)read.Clear();
+                    read[key]=(parts.ToArray(),PageHeight);
+                }
                 while(at+1<parts.Count&&offset>=parts[at].Length){
                     offset-=parts[at].Length;
                     at++;

@@ -1,4 +1,7 @@
 using System;
+using System.Collections;
+using System.Diagnostics;
+using System.Reflection;
 using UnityEngine;
 using static MemeDuel.G;
 using static MemeDuel.Swatch;
@@ -59,6 +62,38 @@ namespace MemeDuel
             Width(label.glyphs.Substring(labelOffset, count), label.px, label.face);
             labelOffset += count;
             if (labelOffset == label.glyphs.Length) { labelBatch++; labelOffset = 0; }
+        }
+
+        // The first use of a thing stops the picture. Mono compiles a method when it is first called, 5 to 10 ms for
+        // the big ones of a match, and the tunnel and the round buttons are painted when they are first drawn.
+        // Do that a few ms a frame while the player is in the menus. A match that starts sooner makes what it needs.
+        // Not on another thread: compiling a method can also set up the static fields of a class.
+        IEnumerator matchParts;
+        bool matchReady;
+        void PrepareMatch()
+        {
+            if(matchReady||page==Place.Arena||page==Place.Toss||passage!=null||Time.frameCount<6)return;
+            matchReady=!(matchParts??=MatchParts()).MoveNext();
+        }
+        IEnumerator MatchParts()
+        {
+            Mist();yield return null;
+            Hole();yield return null;
+            var watch=Stopwatch.StartNew();
+            foreach(var type in new[]{typeof(DuelStage),typeof(DuelClient),typeof(DuelFamiliar)})
+                foreach(var method in type.GetMethods(BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly)){
+                    if(method.IsAbstract||method.ContainsGenericParameters)continue;
+                    // One that cannot be compiled reports it where it is called.
+                    try{method.MethodHandle.GetFunctionPointer();}catch(Exception){}
+                    if(watch.ElapsedMilliseconds<3)continue;
+                    yield return null;watch.Restart();
+                }
+            if(!Stone)yield break;
+            var off=C(0x6d7796);
+            foreach(var (mine,hot,rim) in new[]{(true,false,Mint),(false,false,RoseText),(true,false,PhaseGold),
+                (true,true,PhaseGold),(true,true,Mint),(true,false,FocusGold),(true,true,FocusGold)}){SealFace(mine,hot,rim);yield return null;}
+            foreach(var (size,hot,rim) in new[]{(224,false,Mint),(224,false,CoolLine),(224,false,Sun),(224,false,RoseText),(224,true,Color.white),
+                (160,false,CoolLine),(160,false,BrassLight),(160,false,Mint),(160,false,off),(160,true,Color.white)}){DialFace(size,hot,rim);yield return null;}
         }
 
         // Lobby routes live with the keyboard and dock controls in MenuNavigation.

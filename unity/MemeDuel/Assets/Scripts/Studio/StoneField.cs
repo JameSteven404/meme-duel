@@ -194,6 +194,8 @@ namespace MemeDuel
             Color team=Team(seat);
             for(int j=0;j<h;j++)for(int i=0;i<w;i++){
                 float d=StoneArt.Hexagon((i+.5f)/w*2-1,(j+.5f)/h*2-1,.97f);
+                // Inside the rim the picture stays as it was taken.
+                if(d<=-.115f){px[j*w+i].a=255;continue;}
                 Color c=px[j*w+i];
                 c=Color.Lerp(c,C(0x0c1024),Mathf.Clamp01((d+.115f)*60));
                 c=Color.Lerp(c,team,Mathf.Clamp01((d+.08f)*60));

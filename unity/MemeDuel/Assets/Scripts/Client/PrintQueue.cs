@@ -11,7 +11,7 @@ namespace MemeDuel
         enum PreviewUse { Gallery, Match, Discard }
         PreviewUse previewUse;
         readonly Queue<int> later=new Queue<int>();
-        readonly HashSet<int> unusedFaces=new HashSet<int>();
+        readonly HashSet<int> unusedFaces=new HashSet<int>(),chosen=new HashSet<int>();
         int room;
         string listed;
         internal int PreparedFaces{get;private set;}
@@ -30,8 +30,7 @@ namespace MemeDuel
             int memory=SystemInfo.graphicsMemorySize;
             if(memory<2048)return;
             room=memory>=4096?76:36;
-            if(cache.Count>=room)return;
-            var chosen=new HashSet<int>();
+            chosen.Clear();
             void Add(string[] cards,int i)
             {
                 if(cards==null||i>=cards.Length)return;
@@ -53,8 +52,18 @@ namespace MemeDuel
         internal void ReadNextFace()
         {
             if(Preparing)return;
-            if(cache.Count>=room){later.Clear();return;}
+            // The faces of earlier matches make way. Left in place they kept the next decks from being read at all.
+            while(later.Count>0&&cache.Count>=room)if(!DropOldFace())later.Clear();
             while(later.Count>0)if(PrepareFace(later.Dequeue(),true))break;
+        }
+        bool DropOldFace()
+        {
+            int old=-1,seen=Time.frameCount-2;
+            foreach(var entry in touched)
+                if(entry.Key>=0&&entry.Value<seen&&!chosen.Contains(entry.Key)&&cache.ContainsKey(entry.Key)){old=entry.Key;seen=entry.Value;}
+            if(old<0)return false;
+            Evict(old);
+            return true;
         }
         internal void StopReadingFaces()
         {
