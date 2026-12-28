@@ -132,6 +132,19 @@ namespace MemeDuel
             yield return Press("reveal/fast");yield return BookSettle();
             Verify(PackRevealShown==policy.size&&bank.Read().Version==saved,"whole pack");
             yield return Observe("first-pack",50);
+            if(!recording){
+                // Back, the summary and Done share one corner. The settings of the book lie under it.
+                yield return Press("reveal/focus");
+                Verify(PackRevealDetail>=0,"read a turned card");
+                yield return HitTwice(Control("reveal/back"),"close the card");
+                Verify(PackRevealIndex==0&&PackRevealDetail<0&&!PackRevealSummary,"a double click on Back keeps the other packs sealed");
+                yield return HitTwice(Control("reveal/summary"),"summary");
+                Verify(PackRevealSummary,"a double click opens the summary and leaves it open");
+                yield return HitTwice(Control("reveal/done"),"done");
+                Verify(!InPackReveal&&overlay==Overlay.None,"a double click on Done opens no settings");
+                BeginPackReveal(receipt,false);yield return Drawn;
+                yield return Press("reveal/fast");yield return BookSettle();
+            }
             Mark("Bỏ qua tới gói có SR hoặc UR");
             int next=reveal.NextRare;
             Verify(next>0,"box still has a rare pack");
