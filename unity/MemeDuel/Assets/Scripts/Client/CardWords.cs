@@ -147,13 +147,13 @@ namespace MemeDuel
         // Words that merge with, or change before, the word after them.
         static readonly Dictionary<int,(string from,string to)[]> joins=new Dictionary<int,(string,string)[]>{
             {1,new[]{(@"\b([Aa]) other\b","$1nother"),(@"\b([Aa]) (?="")",""),(@"\b([Aa]) (?=[aeiouAEIOU])","$1n ")}},
-            {2,new[]{("(自分の|相手の)\\1","$1")}},
-            {3,new[]{("(내 |상대 )\\1","$1")}},
-            {4,new[]{("自己有(?:自己)?(场上|手牌中|墓地中)的","自己$1有"),("并且有自己手牌中的","并且有")}},
-            {5,new[]{("自己有(?:自己)?(場上|手牌中|墓地中)的","自己$1有"),("並且有自己手牌中的","並且有")}},
-            {6,new[]{(@"\bde el\b","del"),(@"\ba el\b","al"),(@"\buna? (?=otr[oa]\b)","")}},
+            {2,new[]{("(自分の|相手の)\\1","$1"),("(自分|相手)の場の([^、。：]+?が(?:いな|おら|い[るて]|あ[るり]))","$1の場に$2")}},
+            {3,new[]{("(내 |상대 )\\1","$1"),(@"(내|상대) 필드의 ([^,.:]+?이\(가\) [없있])","$1 필드에 $2")}},
+            {4,new[]{("(自己|对手)(没有|有)(?:自己)?(场上|手牌中|墓地中)的","$1$3$2"),("并且有自己手牌中的","并且有")}},
+            {5,new[]{("(自己|對手)(沒有|有)(?:自己)?(場上|手牌中|墓地中)的","$1$3$2"),("並且有自己手牌中的","並且有")}},
+            {6,new[]{(@"\bde el\b","del"),(@"\ba el\b","al"),(@"\b(?:una?|1) (?=otr[oa]\b)","")}},
             {7,new[]{(@"\bde (?=[oa]s? |es[st][ea])","d"),(@"\bem (?=[oa]s? |es[st][ea])","n"),(@"\ba o\b","ao"),(@"\bpor o\b","pelo")}},
-            {8,new[]{(@"\bde le\b","du"),(@"\bde les\b","des"),(@"\bà le\b","au"),(@"\b([Ss])i il","$1’il"),
+            {8,new[]{(@"\bde le\b","du"),(@"\bde les\b","des"),(@"\bà le\b","au"),(@"\bque (?=1\b)","qu’"),(@"\b([Ss])i il","$1’il"),
                 (@"\b([Dd]|[Qq]u|[Ll]|[Nn])[ea] (?=[aeiouéèêâîAEIOUÉÈÊ])","$1’")}},
             {9,new[]{(@"\bvon dem\b","vom"),(@"\bbei dem\b","beim"),(@"\bin dem\b","im"),("DJ- ","DJ-"),(",(?=[,.;:)])","")}},
             {10,new[]{(@"\bdi il\b","del"),(@"\ba il\b","al"),(@"\bda il\b","dal"),(@"\bi altri\b","gli altri"),(@"\buna altra\b","un’altra")}}};

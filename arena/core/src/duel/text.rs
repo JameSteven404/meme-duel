@@ -44,6 +44,12 @@ pub fn card_say(r: &Row, rows: &[Row]) -> Say {
     let effects = total.as_ref().map_or(r.fx.as_slice(), std::slice::from_ref);
     let mut first = true;
     for e in effects {
+        if let Some(line) = vi.from_hand(e) {
+            if !out.contains(&line) {
+                out.push(line)
+            }
+            continue;
+        }
         let mut lines = if e.kind == Kind::Static {
             vi.lasting(e)
         } else {
@@ -180,14 +186,35 @@ impl Vi<'_> {
             out.push(K::no_normal.into())
         }
         let cost = wrap(K::own_by, self.list(&w.cost));
-        let when = wrap(K::colon, self.conds(&w.cond, false));
+        // Dấu hai chấm chỉ dành cho hiệu ứng phải kích hoạt, như chữ của Master Duel.
+        let when = wrap(K::while_so, self.conds(&w.cond, false));
         let k = if w.only { K::own_only } else { K::own_may };
         out.push(say(k, [when, cost]));
         out
     }
 
+    /// Dòng "được kích hoạt từ tay" chép lại một dòng thường: nói một câu như Master Duel, không in lại cả khối.
+    fn from_hand(&self, e: &Effect) -> Option<Say> {
+        let twin = |f: &Effect| {
+            let (from, cond) = (e.from.clone(), e.cond.clone());
+            let same = f.from.is_empty() && f.cond.is_empty();
+            same && Effect {
+                from,
+                cond,
+                ..f.clone()
+            } == *e
+        };
+        let extra = e.kind == Kind::Activate && e.from == [Zone::Hand];
+        (extra && self.this.fx.iter().any(twin)).then(|| {
+            // Phép nhanh vốn đã dùng được từ tay trong lượt mình, dòng này chỉ mở thêm lượt đối thủ.
+            let spell = self.this.ty.class() == Class::Spell;
+            let turn = spell.then_some(Cond::Turn(Side::Theirs));
+            let cond: Vec<_> = turn.into_iter().chain(e.cond.iter().cloned()).collect();
+            say(K::act_hand, [wrap(K::while_so, self.conds(&cond, false))])
+        })
+    }
     fn lasting(&self, e: &Effect) -> Vec<Say> {
-        let when = wrap(K::colon, self.conds(&e.cond, false));
+        let when = wrap(K::while_so, self.conds(&e.cond, false));
         let place = if e.from.contains(&Zone::Hand) {
             say(K::mark, [K::from_hand.into()])
         } else {
@@ -225,6 +252,8 @@ impl Vi<'_> {
         let limit = match e.limit {
             Some(Limit::Copy(n)) => Some(say(K::per_turn, [raw(n)])),
             Some(Limit::FaceUp(n)) => Some(say(K::per_face, [raw(n)])),
+            // Hiệu ứng của pha chỉ phát một lần mỗi pha: nói ra, không thì đọc như lặp được.
+            None if matches!(e.on, Some(On::Phase(..))) => Some(say(K::per_turn, [raw(1)])),
             Some(Limit::Use(_) | Limit::Activate(_) | Limit::Duel(_)) | None => None,
         };
         let on = e.on.as_ref().map(|on| self.on(on, e.when));
@@ -247,22 +276,23 @@ impl Vi<'_> {
         let lead = wrap(K::colon, lead);
 
         let mut run = self.run(&e.run, e);
-        let optional = matches!(e.kind, Kind::Trigger | Kind::Flip) && !e.must;
+        // Lõi luôn cho bỏ qua, trừ hiệu ứng `must`. Phép, bẫy tự kích hoạt thì khỏi nói.
+        let optional = e.kind != Kind::Activate && !e.must;
         if optional && e.cost.is_empty() && e.target.is_empty() {
             match e.run.first() {
-                Some(Item::Op(
-                    Op::Give { .. }
-                    | Op::Lock {
-                        who: Side::Theirs | Side::Both,
-                        ..
-                    },
-                )) => run = say(K::cause_to, [run]),
+                Some(Item::Op(Op::Give { .. })) => run = say(K::cause_to, [run]),
+                Some(Item::Op(Op::Lock {
+                    who: Side::Theirs | Side::Both,
+                    ..
+                })) => run = say(K::cause_ban, [run]),
                 _ => bare(&mut run),
             }
         }
         let aim = chain(K::and, e.target.iter().map(|t| self.pick(t, false)));
-        let steps = [self.list(&e.cost), wrap(K::choose, aim), run];
-        let steps = chain(K::step, steps.into_iter().filter(|s| !s.is_nil()));
+        // Một dấu chấm phẩy: trước nó là giá và mục tiêu lúc kích hoạt, sau nó là việc lúc giải.
+        let some = |all: [Say; 2]| all.into_iter().filter(|s| !s.is_nil());
+        let paid = chain(K::then, some([self.list(&e.cost), wrap(K::choose, aim)]));
+        let steps = chain(K::step, some([paid, run]));
         let steps = if optional {
             say(K::may, [steps])
         } else {
@@ -543,6 +573,10 @@ impl Vi<'_> {
         }
     }
     fn to_hand(&self, x: &Sel, e: &Effect) -> Say {
+        // Lá của bộ phụ không lên tay được, lõi trả nó về bộ phụ.
+        if *x == Sel::This && self.this.ty.extra() {
+            return say(K::to_extra, [K::this_card.into()]);
+        }
         let home = |f: &Filter| f.at.is_empty() || f.at.iter().any(|z| field(*z));
         // "Trừ lá…" đứng sau "lên tay", không đứng ngay sau danh từ.
         let place = |f: &Filter| say(K::thing, [self.noun(f), whereabouts(f, true), Nil]);
@@ -573,6 +607,7 @@ impl Vi<'_> {
         let many = |i: usize| e.target.get(i).is_some_and(|t| t.n > 1);
         match s {
             Sel::Target if many(0) => K::targets_it,
+            Sel::Target if e.target.len() > 1 => K::target_first,
             Sel::Target => K::target_it,
             Sel::Second if many(1) => K::targets_second,
             Sel::Second => K::target_second,
@@ -830,10 +865,12 @@ impl Vi<'_> {
     }
     /// Lượt và pha đọc thẳng là "trong…", điều kiện khác cần "nếu", hoặc "và" khi đứng sau một sự kiện.
     fn conds(&self, c: &[Cond], joined: bool) -> Say {
-        // "Bạn có" đã nói của ai rồi, nên bỏ "của bạn" ở phần nơi chốn.
+        // "Bạn có" đã nói của ai rồi, nên bỏ "của bạn" ở phần nơi chốn. Vẫn nói "trên sân",
+        // không thì "bạn không có quái" đọc thành cả trên tay. Ngửa, úp hay thế thì đã là trên sân.
         let thing = |f: &Filter| {
+            let vague = f.at.iter().all(|z| field(*z)) && f.face.is_none() && f.pose.is_none();
             let bare = Filter {
-                side: if f.side == Side::Both {
+                side: if vague || f.side == Side::Both {
                     Side::Both
                 } else {
                     Side::Mine
@@ -967,11 +1004,15 @@ fn zones(all: &[Zone], say: fn(Zone) -> Say) -> Say {
     or(all)
 }
 fn places(f: &Filter) -> Say {
-    if f.at.is_empty() {
+    let mut at = if f.at.is_empty() {
         K::at_field.into()
     } else {
         zones(&f.at, at)
+    };
+    if f.side == Side::Mine {
+        at.swap(K::at_field, &K::at_field_you.into())
     }
+    at
 }
 fn owner(s: Side) -> Say {
     match s {

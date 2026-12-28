@@ -90,6 +90,31 @@ fn words_from_another_machine_say_only_what_this_core_says() {
         assert_eq!(told(bad), None);
     }
 }
+/// Bẫy và phép nhanh dùng được từ tay: một câu cho cả lá, không chép lại hiệu ứng.
+#[test]
+fn a_hand_trap_says_so_once() {
+    let rows = &pool().rules.rows;
+    let text = |code: &str| card_text(rows.iter().find(|r| r.code == code).unwrap(), rows);
+    let hand = "ếu bạn không có quái trên sân, bạn có thể kích hoạt lá này từ tay.";
+    for (code, deed, times) in [
+        ("N14", "Gây 600 sát thương", 2),
+        ("Q6", "chặn đòn đánh đó", 1),
+    ] {
+        let text = text(code);
+        assert_eq!(
+            text.to_lowercase().matches(&deed.to_lowercase()).count(),
+            times,
+            "{text}"
+        );
+        assert!(text.contains(&format!("N{hand}")), "{text}");
+    }
+    // Phép nhanh vốn đã dùng được từ tay trong lượt của mình.
+    let quick = text("PT19");
+    assert!(
+        quick.contains(&format!("Trong lượt của đối thủ, n{hand}")),
+        "{quick}"
+    );
+}
 /// Lời in nói đúng việc lõi làm: lá chắn dùng một lần, và phí của trang bị.
 #[test]
 fn a_one_use_shield_and_an_equip_price_are_told() {
@@ -132,6 +157,95 @@ fn print_the_sum_only_for_identical_unconditional_attack_bonuses() {
     assert_eq!(text.matches("300").count(), 2, "{text}");
 }
 
+/// Từ nối trong một dãy việc, kể cả các dãy nằm bên trong.
+fn joins(run: &[Item], want: Join) -> usize {
+    let here = run.iter().filter(|i| **i == Item::Join(want)).count();
+    let deep = ops(run).flat_map(Op::inner).map(|r| joins(r, want));
+    here + deep.sum::<usize>()
+}
+/// Câu chữ phải nói đúng điều trường dữ liệu bắt lõi làm. Soát theo khoá mẫu câu nên đúng cho cả 11 ngôn ngữ.
+#[test]
+fn words_agree_with_the_fields() {
+    let rows = &pool().rules.rows;
+    let mut wrong = vec![];
+    let colons = |s: &str| s.lines().filter(|l| *l == "colon 1").count();
+    for (at, r) in rows.iter().enumerate() {
+        let card = words::card_say(r, rows).words();
+        let mut leads = 0;
+        for (k, e) in r.fx.iter().enumerate() {
+            if e.kind == Kind::Static || e.run.is_empty() {
+                continue;
+            }
+            let said = words::effect_text(rows, at as Print, k).words();
+            let n = |key: &str| {
+                said.lines()
+                    .filter(|l| l.split(' ').next() == Some(key))
+                    .count()
+            };
+            let mut check = |ok: bool, why: &str| {
+                if !ok {
+                    wrong.push(format!("{why}: {} #{k}", r.code))
+                }
+            };
+            // Dòng "được kích hoạt từ tay" in thành một câu riêng, không chép lại khối.
+            let hand = e.kind == Kind::Activate && e.from == [Zone::Hand];
+            if !(hand && card.contains("act_hand 1")) {
+                leads += colons(&said)
+            }
+            if r.ty == Type::Equip && e.kind == Kind::Activate {
+                continue;
+            }
+            // Lõi luôn cho bỏ qua, trừ hiệu ứng `must`. Lá phép, bẫy tự kích hoạt thì không cần nói.
+            let may = usize::from(e.kind != Kind::Activate && !e.must);
+            check(n("may") == may, "có thể hay bắt buộc");
+            let every_phase = matches!(e.on, Some(On::Phase(..)));
+            for (key, on) in [
+                (
+                    "per_turn",
+                    matches!(e.limit, Some(Limit::Copy(_))) || e.limit.is_none() && every_phase,
+                ),
+                ("per_face", matches!(e.limit, Some(Limit::FaceUp(_)))),
+                ("use_turn", matches!(e.limit, Some(Limit::Use(_)))),
+                ("activate_turn", matches!(e.limit, Some(Limit::Activate(_)))),
+                ("use_duel", matches!(e.limit, Some(Limit::Duel(_)))),
+                ("no_reply", e.no_reply),
+                ("in_damage", e.damage_step == Some(true)),
+                ("not_in_damage", e.damage_step == Some(false)),
+                ("choose", !e.target.is_empty()),
+                // Giá và mục tiêu đứng trước dấu chấm phẩy duy nhất, việc làm đứng sau.
+                ("step", !e.cost.is_empty() || !e.target.is_empty()),
+            ] {
+                check(n(key) == usize::from(on), key);
+            }
+            let aimed = usize::from(!e.cost.is_empty() && !e.target.is_empty());
+            for (key, count) in [
+                ("then", joins(&e.run, Join::Then) + aimed),
+                ("if_so", joins(&e.run, Join::IfSo)),
+                ("also", joins(&e.run, Join::Also)),
+            ] {
+                check(n(key) == count, key);
+            }
+            // Hai nhóm mục tiêu thì "mục tiêu đó" không biết là nhóm nào.
+            check(e.target.len() < 2 || n("target_it") == 0, "hai mục tiêu");
+            // Lá của bộ phụ không lên tay được, nó về bộ phụ.
+            let home = ops(&e.run).any(|o| *o == Op::ToHand(Sel::This)) && r.ty.extra();
+            check(n("to_extra") == usize::from(home), "về bộ phụ");
+        }
+        // Dấu hai chấm chỉ dành cho hiệu ứng phải kích hoạt, không cho hiệu ứng ban sẵn hay cách tự gọi mình.
+        if colons(&card) != leads {
+            wrong.push(format!("không kích hoạt mà có dấu hai chấm: {}", r.code))
+        }
+    }
+    assert!(
+        wrong.is_empty(),
+        "{} chỗ\n{}",
+        wrong.len(),
+        wrong.join("\n")
+    );
+    // Nguyên liệu đã xếp dưới quái Xyz thì không phát hiệu ứng (SUM-52).
+    let material = PHRASES.iter().find(|p| p.0 == "as_material").unwrap().1;
+    assert!(material.contains("trừ gọi Xyz"), "{material}");
+}
 /// Nguyên liệu đứng riêng một dòng, như trên lá thật.
 #[test]
 fn materials_take_their_own_line() {

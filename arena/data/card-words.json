@@ -235,6 +235,19 @@
    "{0}: ",
    "{0}: "
   ],
+  "while_so": [
+   "{0}, ",
+   "{0}, ",
+   "{0}、",
+   "{0}, ",
+   "{0}，",
+   "{0}，",
+   "{0}, ",
+   "{0}, ",
+   "{0}, ",
+   "{0}: ",
+   "{0}, "
+  ],
   "mark": [
    "({0}) ",
    "({0}) ",
@@ -352,6 +365,19 @@
    "{0}, um diese Karte zu aktivieren",
    "{0} per attivare questa carta"
   ],
+  "act_hand": [
+   "{0}bạn có thể kích hoạt lá này từ tay",
+   "{0}you can activate this card from your hand",
+   "{0}このカードの発動は手札からもできる",
+   "{0}이 카드는 패에서도 발동할 수 있다",
+   "{0}你可以从手牌发动此卡",
+   "{0}你可以從手牌發動此卡",
+   "{0}puedes activar esta carta desde tu mano",
+   "{0}você pode ativar esta carta da sua mão",
+   "{0}vous pouvez activer cette carte depuis votre main",
+   "{0}du kannst diese Karte von deiner Hand aktivieren",
+   "{0}puoi attivare questa carta dalla tua mano"
+  ],
   "per_turn": [
    "mỗi lượt {0} lần",
    "[n0:once|{0} times] per turn",
@@ -381,6 +407,19 @@
   "cause_to": [
    "khiến {0}",
    "have {0m2}",
+   "{0m2}",
+   "{0}",
+   "让{0m2}",
+   "讓{0m2}",
+   "hacer que {0m2}",
+   "fazer com que {0m2}",
+   "faire en sorte que {0m2}",
+   "{0m2}",
+   "fare in modo che {0m2}"
+  ],
+  "cause_ban": [
+   "{0}",
+   "make it so {0}",
    "{0m2}",
    "{0}",
    "让{0m2}",
@@ -625,6 +664,19 @@
    "[m:gib {0} auf die Hand zurück{1}|{0} auf die Hand zurückgeben{1}]",
    "[m:rimanda|rimandare] {0} in mano{1}"
   ],
+  "to_extra": [
+   "trả {0} về bộ phụ",
+   "return {0} to the Workshop",
+   "{0}をラボに[m:戻す|戻し|戻す]",
+   "{0}을(를) 짤공장으로 [m:되돌린다|되돌리고|되돌릴 수 있다]",
+   "将{0}送回工作室",
+   "將{0}送回工作室",
+   "[m:devuelve|devolver] {0} al Taller",
+   "[m:devolva|devolver] {0} ao Estúdio",
+   "[m:renvoyez|renvoyer] {0} dans l’Atelier",
+   "[m:gib {0} ins Studio zurück|{0} ins Studio zurückgeben]",
+   "[m:rimanda|rimandare] {0} nell’Officina"
+  ],
   "to_deck": [
    "xáo {0} vào bộ bài",
    "shuffle {0} into the Deck",
@@ -639,7 +691,7 @@
    "[m:mescola|mescolare] {0m3} nel Deck"
   ],
   "reveal": [
-   "lật cho cả hai xem {0}",
+   "cho cả hai xem {0}",
    "reveal to both players {0}",
    "{0}をお互いに[m:見せる|見せ|見せる]",
    "{0}을(를) 서로에게 공개[m:한다|하고|할 수 있다]",
@@ -756,7 +808,7 @@
    "{0} {1<0}{2}"
   ],
   "ban_they": [
-   "đối thủ không được {0}{1}",
+   "cấm đối thủ {0}{1}",
    "your opponent [m:can’t|can’t|be unable to] {0}{1}",
    "相手[m:は|が|が]{1}{0}[m:できない|できないようにし|できないようにする]",
    "상대[m:는|가|가] {1}{0}할 수 [m:없다|없게 하고|없게 할 수 있다]",
@@ -821,33 +873,33 @@
    "[m:equipaggia|equipaggiare] questa carta a {0}"
   ],
   "more_summon": [
-   "được gọi thường thêm {0} lần trong lượt này",
-   "you get {0} extra [n0:Post|Posts] this turn",
-   "このターン、ポストをさらに{0}回[m:行える|行え]",
-   "이번 턴에 업로드를 {0}번 더 할 수 [m:있다|있고]",
-   "本回合可额外发图{0}次",
-   "本回合可額外PO圖{0}次",
-   "puedes hacer {0} [n0:Post adicional|Posts adicionales] este turno",
-   "você pode fazer mais {0} [n0:Post|Posts] neste turno",
-   "vous pouvez Poster {0} fois de plus ce tour-ci",
-   "du kannst in diesem Zug {0}-mal mehr posten",
-   "puoi Postare [n0:un’altra volta|altre {0} volte] in questo turno"
+   "được gọi thường thêm {0} lần trong lượt này (mỗi lượt chỉ được thêm 1 lần)",
+   "you get {0} extra [n0:Post|Posts] this turn (only 1 extra per turn)",
+   "このターン、ポストをさらに{0}回（追加は1ターンに1回まで）[m:行える|行え]",
+   "이번 턴에 업로드를 {0}번 더 할 수 [m:있다|있고](추가는 1턴에 1번까지)",
+   "本回合可额外发图{0}次（每回合最多额外1次）",
+   "本回合可額外PO圖{0}次（每回合最多額外1次）",
+   "puedes hacer {0} [n0:Post adicional|Posts adicionales] este turno (máximo 1 adicional por turno)",
+   "você pode fazer mais {0} [n0:Post|Posts] neste turno (no máximo 1 a mais por turno)",
+   "vous pouvez Poster {0} fois de plus ce tour-ci (1 de plus au maximum par tour)",
+   "du kannst in diesem Zug {0}-mal mehr posten (höchstens 1-mal mehr pro Zug)",
+   "puoi Postare [n0:un’altra volta|altre {0} volte] in questo turno (al massimo 1 in più per turno)"
   ],
   "more_summon_may": [
-   "gọi thường thêm {0} lần trong lượt này",
-   "get {0} extra [n0:Post|Posts] this turn",
-   "このターン、ポストをさらに{0}回行う",
-   "이번 턴에 업로드를 {0}번 더 [m:한다|하고|할 수 있다]",
-   "本回合额外发图{0}次",
-   "本回合額外PO圖{0}次",
-   "hacer {0} [n0:Post adicional|Posts adicionales] este turno",
-   "fazer mais {0} [n0:Post|Posts] neste turno",
-   "Poster {0} fois de plus ce tour-ci",
-   "in diesem Zug {0}-mal mehr posten",
-   "Postare [n0:un’altra volta|altre {0} volte] in questo turno"
+   "gọi thường thêm {0} lần trong lượt này (mỗi lượt chỉ được thêm 1 lần)",
+   "get {0} extra [n0:Post|Posts] this turn (only 1 extra per turn)",
+   "このターン、ポストをさらに{0}回（追加は1ターンに1回まで）行う",
+   "이번 턴에 업로드를 {0}번 더 [m:한다|하고|할 수 있다](추가는 1턴에 1번까지)",
+   "本回合额外发图{0}次（每回合最多额外1次）",
+   "本回合額外PO圖{0}次（每回合最多額外1次）",
+   "hacer {0} [n0:Post adicional|Posts adicionales] este turno (máximo 1 adicional por turno)",
+   "fazer mais {0} [n0:Post|Posts] neste turno (no máximo 1 a mais por turno)",
+   "Poster {0} fois de plus ce tour-ci (1 de plus au maximum par tour)",
+   "in diesem Zug {0}-mal mehr posten (höchstens 1-mal mehr pro Zug)",
+   "Postare [n0:un’altra volta|altre {0} volte] in questo turno (al massimo 1 in più per turno)"
   ],
   "end_battle": [
-   "kết thúc giao tranh",
+   "kết thúc pha giao tranh",
    "end the Comment War",
    "レスバを終了[m:する|し|する]",
    "키배를 끝[m:낸다|내고|낼 수 있다]",
@@ -873,7 +925,7 @@
    "{0}, {1m0}"
   ],
   "coin": [
-   "tung đồng xu, ngửa thì {0}, sấp thì {1}",
+   "tung đồng xu (ngửa: {0}; sấp: {1})",
    "flip a coin (heads: {0}; tails: {1})",
    "コインを投げ、表なら『{0m0}』、裏なら『{1m0}』を適用[m:する|し|する]",
    "동전을 던져 앞면이면 ‘{0m0}’, 뒷면이면 ‘{1m0}’ 효과를 적용[m:한다|하고|할 수 있다]",
@@ -1133,7 +1185,7 @@
    "la prossima volta"
   ],
   "untargetable": [
-   "không bị đối thủ chọn làm mục tiêu",
+   "không bị hiệu ứng của đối thủ chọn làm mục tiêu",
    "can’t be targeted by your opponent’s effects",
    "相手の効果の対象に[m:ならない|ならず]",
    "상대 효과의 대상이 되지 [m:않는다|않고]",
@@ -1235,6 +1287,19 @@
    "@1cette cible",
    "[c:dieses|diesem] Ziel",
    "quel bersaglio"
+  ],
+  "target_first": [
+   "mục tiêu thứ nhất",
+   "the first target",
+   "1つ目の対象",
+   "첫 번째 대상",
+   "第一个目标",
+   "第一個目標",
+   "el primer objetivo",
+   "o primeiro alvo",
+   "@1la première cible",
+   "[c:das erste|dem ersten] Ziel",
+   "il primo bersaglio"
   ],
   "target_second": [
    "mục tiêu thứ hai",
@@ -1639,6 +1704,19 @@
    "auf dem Feld",
    "sul Terreno"
   ],
+  "at_field_you": [
+   "trên sân của bạn",
+   "on your field",
+   "自分の場",
+   "내 필드",
+   "自己场上",
+   "自己場上",
+   "en tu Campo",
+   "no seu campo",
+   "sur votre Terrain",
+   "auf deinem Feld",
+   "sul tuo Terreno"
+  ],
   "at_grave": [
    "trong mộ",
    "[c:in|from] [g:your|your opponent’s|either player’s] Graveyard",
@@ -1742,6 +1820,32 @@
    "pendant [g1:votre {0}|le {0} de votre adversaire]",
    "bei [g1:deinem {0}|dem {0} des Gegners]",
    "durante [g1:il tuo {0}|l’{0} dell’avversario]"
+  ],
+  "times_if": [
+   "{0}, nếu {1}",
+   "{0}, if {1}",
+   "{0}、{1}場合",
+   "{0}, {1} 경우",
+   "{0}，若{1}",
+   "{0}，若{1}",
+   "{0}, si {1}",
+   "{0}, se {1}",
+   "{0}, si {1}",
+   "{0}, falls {1}",
+   "{0}, se {1}"
+  ],
+  "turn_they": [
+   "trong lượt của đối thủ",
+   "during your opponent’s turn",
+   "相手ターン中",
+   "상대 턴 동안",
+   "对手回合中",
+   "對手回合中",
+   "durante el turno de tu rival",
+   "durante o turno do oponente",
+   "pendant le tour de votre adversaire",
+   "während des gegnerischen Zuges",
+   "durante il turno dell’avversario"
   ],
   "phase_standby": [
    "pha Chờ",
@@ -1965,17 +2069,17 @@
    "{0} {1} viene usat[g0:o|a] {3} {4} {2}"
   ],
   "as_material": [
-   "nguyên liệu",
-   "as material",
-   "素材",
-   "소재",
-   "被用作素材",
-   "被用作素材",
-   "como material",
-   "como matéria",
-   "comme Matériel",
-   "als Material verwendet wird",
-   "come materiale"
+   "nguyên liệu (trừ gọi Xyz)",
+   "as material (except for a Pile-Up Summon)",
+   "素材（スタック召喚を除く）",
+   "소재(스택 소환 이외)",
+   "被用作素材（叠楼召唤以外）",
+   "被用作素材（疊樓召喚以外）",
+   "como material (excepto para una Invocación por Apilado)",
+   "como matéria (exceto para uma Invocação por Pilha)",
+   "comme Matériel (sauf pour une Invocation Pile)",
+   "als Material (außer für eine Stapelbeschwörung) verwendet wird",
+   "come materiale (tranne che per un’Evocazione Pila)"
   ],
   "as_tribute": [
    "vật hiến tế",
