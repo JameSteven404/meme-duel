@@ -28,8 +28,9 @@ namespace MemeDuel
         bool settling;
         Pose? activeFrom,activeTo;
         readonly List<Pose?> linkFrom=new List<Pose?>(6);
-        // Replies that left a slot for the graveyard. They travel once the chain has closed.
-        readonly List<(int id,int side,int slot,Pose from,Pose to,bool late)> spent=new List<(int,int,int,Pose,Pose,bool)>(6);
+        // Cards that go from place to place: replies that leave a slot once the chain has closed, prices and what an
+        // effect sends away. At: the share in which they leave. Pile: they go to the graveyard.
+        readonly List<(int id,int side,int slot,Pose from,Pose to,float at,bool pile)> spent=new List<(int,int,int,Pose,Pose,float,bool)>(8);
         // The share of a summon that its price takes before the new card leaves.
         float payLead;
         // The player dropped a card here. It only has to settle.
@@ -102,19 +103,23 @@ namespace MemeDuel
                 // Links already shown by an earlier revision stay where they are.
                 bool fresh=false;
                 foreach(var beat in chainBeats)fresh|=beat.phase==LinkPhase.Attach&&beat.index==i;
-                linkFrom.Add(fresh?Origin(replies[i].side,replies[i].id,800,replies[i].from):null);
+                bool put=dropped!=null&&replies[i].side==0&&replies[i].zone==dropped.zone&&replies[i].from==dropped.index;
+                linkFrom.Add(!fresh?null:put?OnTable(dropped,false,false):Origin(replies[i].side,replies[i].id,800,replies[i].from));
             }
-            if(!dramatic&&replies.Count==0||wasReply&&!dramatic)PlanPrices();
-            if(wasReply&&!dramatic)foreach(var link in replies)Spend(link.side,link.id,link.from);
+            if(!dramatic)PlanPrices();
+            // A link with something to tell takes its card along itself.
+            if(wasReply&&!dramatic)foreach(var link in replies)if(!tales.Exists(t=>t.cue.by==link.n))Spend(link.side,link.id,link.from);
             if(simpleFly){
                 settling=dropped==destination&&Shot.side==0;
                 starts.Add(settling?(Pose?)null:Origin(Shot.side,destination.id,Bounds(destination).center.x));
                 foreach(var s in secondary)starts.Add(Origin(s.side,s.id,Bounds(s).center.x));
                 return;
             }
-            if(replies.Count>0||Shot.id<0||Shot.kind!="spell"&&Shot.kind!="trap"&&Shot.kind!="cancel")return;
+            if(replies.Count>0&&!Lone||Shot.id<0||Shot.kind!="spell"&&Shot.kind!="trap"&&Shot.kind!="cancel")return;
             int seat=Shot.side;
-            activeFrom=Shot.kind=="trap"&&Shot.slot>=0?OnTable(Find(Zone.Back,seat,Shot.slot),false,
+            // A trap that an effect allows from the hand never lay in that slot.
+            activeFrom=dropped!=null&&dropped.zone!=Zone.Unit&&seat==0?OnTable(dropped,false,false):
+                Shot.kind=="trap"&&Shot.slot>=0&&previousView.sides[seat].supports[Shot.slot].id!=-2?OnTable(Find(Zone.Back,seat,Shot.slot),false,
                 previousView.sides[seat].supports[Shot.slot].hidden):Origin(seat,Shot.id,800);
             var now=goalView.sides[seat];
             for(int n=0;n<now.supports.Length&&activated==null;n++)
@@ -125,10 +130,7 @@ namespace MemeDuel
                 activated.face.enabled=activated.shadow.enabled=false;
             }else if(Fewer(now.grave,previousView.sides[seat].grave,Shot.id)){
                 activeTo=OnTable(Find(Zone.Grave,seat),false,false);
-                if((heldPiles&(1<<seat))==0){
-                    heldPiles|=1<<seat;
-                    ShowZone(Find(Zone.Grave,seat),previousView.sides[seat]);
-                }
+                HoldPile(seat);
             }
         }
         void Spend(int side,int id,int slot)
@@ -140,43 +142,51 @@ namespace MemeDuel
                 if((uint)n>=(uint)old.supports.Length)continue;
                 var s=old.supports[n];
                 if(s.id==-2||now.supports[n].id!=-2||s.id!=id&&!(s.hidden&&s.id<0)||spent.Exists(c=>c.side==side&&c.slot==n))continue;
-                spent.Add((id,side,n,OnTable(Find(Zone.Back,side,n),false,s.hidden),OnTable(Find(Zone.Grave,side),false,false),false));
+                spent.Add((id,side,n,OnTable(Find(Zone.Back,side,n),false,s.hidden),OnTable(Find(Zone.Grave,side),false,false),0,true));
                 return;
             }
         }
-        // Tributes and cards sent straight from a hand or a deck are seen on their way to the graveyard.
+        // Tributes and cards that go straight from one pile to another are seen on their way.
         void PlanPrices()
         {
-            void Send(int id,int side,int slot,Pose from,bool late)
+            void Send(int id,int side,int slot,Pose from,Zone to,float at)
             {
-                if(spent.Count>=6||!Fewer(goalView.sides[side].grave,previousView.sides[side].grave,id))return;
-                spent.Add((id,side,slot,from,OnTable(Find(Zone.Grave,side),false,false),late));
-                if((heldPiles&(1<<side))!=0)return;
-                heldPiles|=1<<side;
-                ShowZone(Find(Zone.Grave,side),previousView.sides[side]);
+                bool pile=to==Zone.Grave;
+                if(spent.Count>=8||pile&&!Fewer(goalView.sides[side].grave,previousView.sides[side].grave,id))return;
+                spent.Add((id,side,slot,from,PilePose(to,side),at,pile));
+                if(pile)HoldPile(side);
             }
+            foreach(var e in goalView.cues)if(e.zone==Zone.Grave&&e.kind is "sent" or "draw")
+                ThinPile(e.side,e.by==0||!causes?0:HitAt(e.by));
             if(simpleFly&&Shot.paid!=null)foreach(var cost in Shot.paid){
                 if(cost.id<0||(uint)cost.slot>=7)continue;
                 var old=previousView.sides[Shot.side].units[cost.slot];
-                if(old.id!=-2)Send(cost.id,Shot.side,-1-cost.slot,OnTable(Find(Zone.Unit,Shot.side,cost.slot),old.guard,old.hidden),false);
+                if(old.id!=-2)Send(cost.id,Shot.side,-1-cost.slot,OnTable(Find(Zone.Unit,Shot.side,cost.slot),old.guard,old.hidden),Zone.Grave,0);
             }
-            if(spent.Count>0&&!playsClip)payLead=.3f/touchAt;
-            foreach(var e in goalView.cues)if(e.kind=="sent"){
-                var from=e.zone==Zone.Deck?OnTable(Find(Zone.Deck,e.side),false,true):Origin(e.side,e.id,800);
-                if(from.HasValue)Send(e.id,e.side,-20,from.Value,e.n==1);
+            for(int k=0;k<goalView.cues.Length;k++){
+                var e=goalView.cues[k];
+                if(e.kind!="sent"||k==ownPrice)continue;
+                var from=e.zone==Zone.Hand?Origin(e.side,e.id,800):PilePose(e.zone,e.side);
+                // What the effect itself sends away waits for the effect. A price does not.
+                if(from.HasValue)Send(e.id,e.side,-20,from.Value,e.to,e.by==0||!causes?0:HitAt(e.by));
             }
+            // A short summon still keeps the larger part of its time for the monster.
+            if(simpleFly&&!playsClip&&spent.Exists(c=>c.at<=0))payLead=Mathf.Min(.3f/touchAt,.4f);
+            // What an effect puts down comes when its line arrives.
+            if(simpleFly&&causes)payLead=HitAt(Shot.by);
         }
         // The pile opens at .89 of the scene. The print fades over it.
         void DrawSpent()
         {
-            float alpha=1-Mathf.InverseLerp(.89f,1,ActionTime);
             foreach(var c in spent){
+                if(ActionTime<c.at)continue;
                 // The cat takes the card over in the very frame its pile opens, so it arrives just before that.
-                bool cat=Swallows(c.side);
-                // What the effect itself sends away waits for the effect.
-                float start=c.late&&causes?ResultPart:0;
-                float f=Travel((ActionTime-start)/(payLead>0?payLead*1.25f:(cat?.85f:.6f+.25f*start)-start));
-                DrawPose(c.id,c.from,c.to,f,1,!cat?alpha:(heldPiles&(1<<c.side))!=0?1:0,Team(c.side),.5f*(1-f),-1);
+                bool cat=c.pile&&Swallows(c.side);
+                // A price has arrived before the effect it paid for reaches anything.
+                float until=payLead>0&&c.at<=0?payLead*1.25f:causes&&c.at<=0?resultAt*.9f:cat?.85f:Mathf.Min(.87f,.6f+.25f*c.at);
+                float f=Travel(Mathf.InverseLerp(c.at,until,ActionTime));
+                float alpha=cat?(heldPiles&(1<<c.side))!=0?1:0:c.pile?1-Mathf.InverseLerp(.89f,1,ActionTime):1-Mathf.InverseLerp(until-.04f,until+.06f,ActionTime);
+                DrawPose(c.id,c.from,c.to,f,1,alpha,Team(c.side),.5f*(1-f),-1);
             }
         }
         // The card turns over on its way when the two ends show different sides of it.

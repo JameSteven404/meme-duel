@@ -8,7 +8,9 @@ namespace MemeDuel
     {
         Material hitInk;
         bool lifeHit,countHeard,quipChecked;
-        float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:touchAt*(causes?ResultPart:.5f);
+        // A monster changes the others when it lands, not while it is still in the air.
+        float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:
+            !reduced&&simpleFly&&Shot.kind is "summon" or "extra"?force>0?touchAt:touchAt*.963f:touchAt*(causes?lifeAt:.5f);
         float Remaining=>Mathf.Max(.04f,bodyLength-ImpactTime);
         public float PointFeedback=>!Busy||Responding||Finale?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
         public float CounterTime=>strike.Full?Mathf.InverseLerp(strike.CountAt,strike.CountEnd,StrikeAge):
@@ -30,8 +32,10 @@ namespace MemeDuel
         public int Points(int side,int final)
         {
             if(!Busy||reduced||Finale)return final;
-            if(Responding)return lifeFrom[side];
+            if(Responding)return lifeOld[side];
             float t=CounterTime;
+            if(t<=0&&lifeOld[side]!=lifeFrom[side])
+                return Mathf.RoundToInt(Mathf.Lerp(lifeOld[side],lifeFrom[side],Mathf.InverseLerp(.04f,resultAt*.8f,ActionTime)));
             // Let the last few points accelerate into the fall.
             float ease=strike.Last?t*t*(1.22f-.22f*t):t*(1.76f-.76f*t);
             return Mathf.RoundToInt(Mathf.Lerp(lifeFrom[side],lifeTo[side],ease));

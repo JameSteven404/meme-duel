@@ -40,12 +40,17 @@ namespace MemeDuel
             // A full match recording includes the toss. Other scenarios request a fixed first turn.
             if(!Passes&&round==0){start();return;}
             stage.CancelScene();
+            LoadCoin();
+            Change(Place.Toss);
+            toss=new Toss{start=start,round=round};
+        }
+        void LoadCoin()
+        {
             for(int i=0;i<3;i++)if(coin[i]==null){
                 var t=coin[i]=new Texture2D(2,2,TextureFormat.RGBA32,i<2){wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};
                 t.LoadImage(File.ReadAllBytes(Path.Combine(Application.streamingAssetsPath,"Toss",i<2?"face"+i+".png":"spin.png")),true);
             }
-            Change(Place.Toss);
-            toss=new Toss{start=start,round=round};
+            stage.coin=coin;
         }
         void TakeSide(int side)
         {

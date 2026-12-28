@@ -12,18 +12,45 @@ namespace MemeDuel
         readonly struct Removal
         {
             public readonly Station zone;
-            public readonly int id,side;
+            public readonly int id,side,by;
             public readonly string kind;
             public readonly bool wasHidden,guard;
             public readonly Zone to;
             public readonly int owner;
             public Removal(Station s,Cue cue,Fighter before)
-            {zone=s;id=cue.id;side=cue.side;kind=cue.kind;wasHidden=before.hidden;guard=before.guard;to=cue.to;owner=cue.dest;}
+            {zone=s;id=cue.id;side=cue.side;by=cue.by;kind=cue.kind;wasHidden=before.hidden;guard=before.guard;to=cue.to;owner=cue.dest;}
         }
         // A shared zone may have changed ownership in the new snapshot.
         // Show the grave's new top card when the old face has finished breaking up.
         int heldPiles;
+        // The share in which cards leave a pile while others are still on their way to it.
+        readonly float[] thinAt={-1,-1};
         public bool PileMoving(Station z)=>z.zone==Zone.Grave&&(heldPiles&(1<<z.side))!=0;
+        void HoldPile(int side)
+        {
+            if((heldPiles&(1<<side))!=0)return;
+            heldPiles|=1<<side;
+            ShowZone(Find(Zone.Grave,side),previousView.sides[side]);
+        }
+        void ThinPile(int side,float at)
+        {
+            HoldPile(side);
+            thinAt[side]=thinAt[side]<0?at:Mathf.Min(thinAt[side],at);
+        }
+        void ThinPiles(float p)
+        {
+            for(int side=0;side<2;side++){
+                if(thinAt[side]<0||p<thinAt[side])continue;
+                thinAt[side]=-1;
+                if((heldPiles&(1<<side))==0)continue;
+                var now=goalView.sides[side].grave;
+                int kept=Kept(previousView.sides[side].grave,now);
+                if(kept==now.Length)heldPiles&=~(1<<side);
+                var left=now;
+                if(kept<now.Length)System.Array.Copy(now,left=new int[kept],kept);
+                ShowZone(Find(Zone.Grave,side),new Side{grave=left});
+            }
+        }
         void HoldGraves()
         {
             if(dramatic){
@@ -31,17 +58,16 @@ namespace MemeDuel
                 int seat=Shot.side;
                 var before=previousView.sides[seat].grave;
                 if(Shot.paid==null||!System.Array.Exists(Shot.paid,c=>c.id>=0&&Fewer(goalView.sides[seat].grave,before,c.id)))return;
-                heldPiles|=1<<seat;
-                ShowZone(Find(Zone.Grave,seat),previousView.sides[seat]);
+                HoldPile(seat);
                 return;
             }
             foreach(var e in exits){
-                if(e.kind!="break"||(heldPiles&(1<<e.side))!=0)continue;
-                var old=previousView.sides[e.side];
-                var pile=goalView.sides[e.side].grave;
+                // A card goes to the graveyard of its owner, whoever controlled it.
+                if(e.kind!="break"&&e.to!=Zone.Grave)continue;
+                var old=previousView.sides[e.owner];
+                var pile=goalView.sides[e.owner].grave;
                 if(pile.Length==0||pile.Length==old.grave.Length&&old.grave[pile.Length-1]==pile[pile.Length-1])continue;
-                heldPiles|=1<<e.side;
-                ShowZone(Find(Zone.Grave,e.side),old);
+                HoldPile(e.owner);
             }
         }
         void UpdateGraves()
@@ -57,8 +83,8 @@ namespace MemeDuel
         {
             if(!Busy||Finale||reduced)return false;
             if(attacker==z||defender==z)return true;
-            foreach(var e in exits)if(e.zone==z)return true;
-            return false;
+            foreach(var e in exits)if(e.zone==z&&(dramatic||z==destination||secondary.Contains(z)||!Responding&&ActionTime>=LeaveAt(e)))return true;
+            return !Responding&&held.Exists(h=>h.zone==z&&ActionTime>=HitAt(h.by));
         }
         void QueueRemoval(Cue cue)
         {
@@ -121,7 +147,11 @@ namespace MemeDuel
         float FightPace=>Mathf.Max(1,.90f/AfterHit);
         float Freeze=>.055f+.05f*blow;
         // Cards leave the table from here, as a part of the scene.
-        float ExitAt=>!Fighting?causes?ResultPart:.515f:strike.SplitCard?(StrikePoint+StrikeTiming.Split)/touchAt:FightAt+Freeze/FightPace/touchAt;
+        float ExitAt=>!Fighting?causes?resultAt:.515f:strike.SplitCard?(StrikePoint+StrikeTiming.Split)/touchAt:FightAt+Freeze/FightPace/touchAt;
+        // Each link takes its own cards away. What was the price goes before the first line leaves.
+        float LeaveAt(in Removal e)=>Fighting||!causes?ExitAt:e.by==0?.02f:HitAt(e.by);
+        float GoneAt(float from)=>causes&&tales.Count>1?Mathf.Min(.951f,from+.85f/touchAt):causes&&from<resultAt?resultAt:.951f;
+        float shattered=-1;
         float BreakAge(float after)=>strike.Full?StrikeAge-StrikeTiming.Split:after;
         float Recovery=>strike.Last?.72f:1;
         bool Falls(Station s)=>exits.Exists(e=>e.zone==s&&e.kind=="break");
@@ -240,14 +270,15 @@ namespace MemeDuel
         }
         void RemoveMotion(float p)
         {
-            if(p<ExitAt&&Fighting)return;
-            if(!broke&&p>=ExitAt&&exits.Exists(e=>e.kind=="break")){broke=true;sound?.Cue("shatter");}
             foreach(var e in exits){
+                float from=LeaveAt(e);
+                if(e.kind=="break"&&p>=from&&from>shattered){shattered=from;broke=true;sound?.Cue("shatter");}
                 if(e.zone==destination||secondary.Contains(e.zone))continue;
                 bool fighter=Fighting&&(e.zone==attacker||e.zone==defender);
                 if(fighter&&e.kind=="break")continue;
-                float t=Mathf.InverseLerp(ExitAt,.951f,p);
-                if(t<=0&&(e.zone==attacker||e.zone==defender))continue;
+                float t=Mathf.InverseLerp(from,GoneAt(from),p);
+                // Until then the place still shows it as it lay.
+                if(t<=0)continue;
                 float collapse=Ease(.03f,.94f,t);
                 bool faceDown=e.wasHidden&&e.zone!=defender;
                 int id=faceDown?-1:e.id;
@@ -258,7 +289,6 @@ namespace MemeDuel
                 if(e.kind=="break"){
                     var flat=Quaternion.Euler(0,yaw,0);
                     PlaceActing(e.zone,id,pos,flat);
-                    if(t<=0)continue;
                     e.zone.face.enabled=e.zone.shadow.enabled=false;
                     // The cracks show for a moment before the card goes.
                     BreakCard(id,pos,flat,CardSize(e.zone),(t-.16f)*ShardLife/.84f,Vector3.up*2.2f,2.4f,Sun);
@@ -281,17 +311,21 @@ namespace MemeDuel
             if(reduced||dramatic)return;
             if(Shot.kind=="attack")StrikeMotion(p);
             if(exits.Count>0)RemoveMotion(p);
+            if(held.Count>0)TurnHeld(p);
+            if(causes)Rebound(p);
+            RingCoins(p);
+            ThinPiles(p);
             SweepShards();
             if(heldPiles!=0&&(strike.SplitCard&&Fighting?StrikeAge>=StrikeTiming.Split+ShardLife:p>=.89f))UpdateGraves();
         }
         void Fragments()
         {
-            if(exits.Count==0||ActionTime<ExitAt)return;
+            if(exits.Count==0)return;
             DrawRemains();
-            float p=Mathf.InverseLerp(ExitAt,1f,ActionTime);
             foreach(var e in exits){
+                float from=LeaveAt(e),p=Mathf.InverseLerp(from,Mathf.Min(1,GoneAt(from)+.049f),ActionTime);
                 // A broken card already goes to pieces by itself.
-                if(e.kind=="exile")Shards(ToUI(arena.TransformPoint(Over(e.zone))),p,C(0xd494ff));
+                if(e.kind=="exile"&&p>0)Shards(ToUI(arena.TransformPoint(Over(e.zone))),p,C(0xd494ff));
             }
         }
         void Shards(Vector2 center,float p,Color col)

@@ -52,7 +52,7 @@ namespace MemeDuel
 
         float ResponseOpacity=>Ease(0,.18f,replyTime)*(1-Ease(replyLength-.18f,replyLength,replyTime));
         // How far the dark layer of a chain, a big summon or an ending covers the table.
-        public float CoverOpacity=>Responding?ResponseOpacity:Finale?closing?Ease(.95f,1.25f,OutroTime):Ease(0,.21f,OutroTime):Spotlight?SummonOpacity:0;
+        public float CoverOpacity=>Pointing?0:Responding?ResponseOpacity:Finale?closing?Ease(.95f,1.25f,OutroTime):Ease(0,.21f,OutroTime):Spotlight?SummonOpacity:0;
         void DrawResponse()
         {
             if(Event.current.type!=EventType.Repaint||VisibleLinks==0)return;
@@ -87,9 +87,12 @@ namespace MemeDuel
             // The very words being used, under the card and left of the skip key.
             string said=replies[currentLink].Said;
             if(said.Length==0)return;
-            float shown=opacity*(Attaching?Ease(.15f,.4f,t):1);
+            DrawWords(said,replies[currentLink].side,opacity*(Attaching?Ease(.15f,.4f,t):1));
+        }
+        static void DrawWords(string said,int side,float shown)
+        {
             var words=R(264,804,1096,84);
-            Border(words,Alpha(C(0x0c1330),shown),Alpha(Team(replies[currentLink].side),shown),10,2);
+            Border(words,Alpha(C(0x0c1330),shown),Alpha(Team(side),shown),10,2);
             Text(R(words.x+20,words.y+6,words.width-40,words.height-12),said,23,Alpha(Ivory,shown),Face.Plain,TextAnchor.MiddleCenter,true,15,true);
         }
         float RowY(int index)=>ChainMiddle+(index-chainMid)*RowPitch;

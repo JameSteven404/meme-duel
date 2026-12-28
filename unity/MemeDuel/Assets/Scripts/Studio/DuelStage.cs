@@ -340,12 +340,13 @@ namespace MemeDuel
             if(prompt!=ended)ended=null;
             if(ended==null)Rebuild();
             ShowWear(prompt);
-            foreach(var s in slots){
-                if(s.zone==Zone.Unit&&s.index>=5)
-                    s.side=prompt.sides[1].units[s.index].id!=-2?1:0;
-                ShowZone(s,prompt.sides[s.side]);
-            }
+            foreach(var s in slots)ShowSlot(s,prompt);
             if(ended!=null){ClearLoser();if(!Finale)Collapse(EndLength);}
+        }
+        void ShowSlot(Station s,Board b)
+        {
+            if(s.zone==Zone.Unit&&s.index>=5)s.side=b.sides[1].units[s.index].id!=-2?1:0;
+            ShowZone(s,b.sides[s.side]);
         }
         void ShowZone(Station s,Side p)
         {

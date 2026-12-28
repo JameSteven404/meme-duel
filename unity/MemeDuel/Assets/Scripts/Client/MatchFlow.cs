@@ -230,7 +230,8 @@ namespace MemeDuel
             int boundary=Array.FindIndex(state.cues,c=>c.kind=="turn");
             for(int n=0;n<state.cues.Length;n++){
                 var evt=state.cues[n];
-                if(evt.kind=="sent")continue;
+                // Without words of its own a cue only serves the scene.
+                if(evt.kind is "sent" or "stopped"||evt.way=="alone"&&evt.text=="")continue;
                 string label=evt.text;
                 if(string.IsNullOrWhiteSpace(label))
                     label=evt.kind=="attack"?db.Name(evt.id)+" tấn công":evt.id>=0?db.Name(evt.id):null;

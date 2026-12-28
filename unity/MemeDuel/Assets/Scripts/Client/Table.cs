@@ -34,7 +34,7 @@ namespace MemeDuel
             if(flying){Opening();return;}
             FadingHud();
             // A film covers the table, so the revealed cards wait for its end.
-            if(revealed.Count>0&&(stage.FullOverlay||stage.Spotlight))revealUntil=uiTime+RevealSeconds;
+            if(revealed.Count>0&&revealedOn==Board&&(stage.FullOverlay||stage.Spotlight))revealUntil=uiTime+RevealSeconds;
             if(stage.FullOverlay){stage.DrawPrints();CutsceneKeys(stage.Responding?Sky:Sun);return;}
             if(stage.Spotlight){stage.DrawPrints();SummonCaption();return;}
             if(showResult){ResultView();return;}
@@ -367,8 +367,8 @@ namespace MemeDuel
                 }
                 else if(s.zone==Zone.Unit && s.occupied){
                     var u=p.units[s.index];
-                    StoneStats(s,u,stage.PrintBounds(s,u.guard),s.side==1,r.width);
-                    var tag=u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
+                    bool counts=StoneStats(s,ref u,stage.PrintBounds(s,s.guard),s.side==1,r.width);
+                    var tag=counts?"":u.muted?"KHÓA":s.count>0?"X "+s.count:u.used?"ĐÃ ĐÁNH":"";
                     if(tag!=""){
                         // The rival's numbers take the upper edge.
                         var word=R(r.center.x-36,s.side==1?r.yMax-24:r.y-1,72,22);
@@ -403,7 +403,7 @@ namespace MemeDuel
                     // The tray for replies starts at 774. The count stays readable above it.
                     var plate=R(r.center.x-w*.5f,s.occupied?Mathf.Min(r.yMax-15,748):r.center.y-13,w,25);
                     Box(plate,Ink,5);
-                    Mid(plate,name+(s.zone==Zone.Ground?"":"  "+s.count),12,can?Mint:Pale);
+                    Mid(plate,name+(s.zone==Zone.Ground?"":"  "+InPile(s)),12,can?Mint:Pale);
                 }
                 // The own extra deck has no button, so its pile answers to the name.
                 bool reserve=home&&s.zone==Zone.Extra;
