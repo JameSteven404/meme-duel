@@ -1,4 +1,4 @@
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {constants, copyFileSync, existsSync, linkSync, readFileSync, readdirSync, writeFileSync, mkdtempSync, rmSync, rmdirSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -42,6 +42,30 @@ function movieInputs(source,temp) {
     run:args=>execFileSync('ffmpeg',args,{stdio:'inherit'})};
 }
 
+// Game sound is quiet with short hits far above it. With no room for those hits loudnorm rides the volume
+// up and down, in two passes too. So they are cut first, and the second pass is one steady gain.
+export function loudness(audio) {
+  const norm='loudnorm=I=-16:TP=-1.5:LRA=50';
+  const measure=before=>{
+    const {stderr,status}=spawnSync('ffmpeg',['-hide_banner','-nostdin','-i',audio,'-vn','-af',before+norm+':print_format=json','-f','null','-'],
+      {encoding:'utf8',maxBuffer:10*1024*1024});
+    if(status!==0)throw Error('Không đo được độ to '+audio);
+    return JSON.parse(stderr.slice(stderr.lastIndexOf('{'),stderr.lastIndexOf('}')+1));
+  };
+  let gain=-16-measure('').input_i;
+  if(!Number.isFinite(gain))return 'anull'; // Silence has no level.
+  // Cutting takes some level away, so the gain grows and may ask for a lower cut.
+  for(let n=0;n<6;n++){
+    const cut='aresample=192000,alimiter=level=false:latency=true:limit='+Math.min(1,Math.max(.0625,10**((-3-gain)/20))).toFixed(5)+
+      ',aresample=48000,';
+    const m=measure(cut);
+    gain=-16-m.input_i;
+    if(+m.input_tp+gain<=-1.5)return cut+norm+':linear=true:measured_I='+m.input_i+':measured_TP='+m.input_tp+
+      ':measured_LRA='+m.input_lra+':measured_thresh='+m.input_thresh+',aresample=48000';
+  }
+  throw Error('Tiếng chênh quá lớn, không nâng đều được '+audio);
+}
+
 export function render(source, output) {
   if (existsSync(output) || !output.endsWith('.mp4')) throw Error('Chọn tên MP4 mới');
   const temp = mkdtempSync(join(dirname(output),'.duel-film-'));
@@ -55,7 +79,7 @@ export function render(source, output) {
     writeFileSync(file,meta.join('\n')+'\n');
     run(['-nostdin','-n','-v','error','-xerror',...input,
       '-i',audio,'-f','ffmetadata','-i',file,'-map','0:v','-map','1:a','-map_chapters','2',
-      '-c:v','libx264','-threads','6','-preset','veryfast','-crf','15','-pix_fmt','yuv420p',
+      '-af',loudness(audio),'-c:v','libx264','-threads','6','-preset','veryfast','-crf','15','-pix_fmt','yuv420p',
       '-c:a','aac','-b:a','224k','-movflags','+faststart',partial]);
     const info = JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-show_chapters','-of','json',partial]));
     const v=info.streams.find(s=>s.codec_type==='video'), a=info.streams.find(s=>s.codec_type==='audio');
