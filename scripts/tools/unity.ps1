@@ -15,7 +15,7 @@ function Invoke-DuelUnity([string]$Editor, [string]$Project, [string]$Log, [stri
     try { $run.WaitForExit() }
     finally {
         $text = if (Test-Path -LiteralPath $raw) { [IO.File]::ReadAllText($raw) } else { '' }
-        [IO.File]::WriteAllText($raw, ($text -replace '(-accessToken\s+)\S+', '$1***'))
+        [IO.File]::WriteAllText($raw, ($text -replace '(-(?:accessToken|hubSessionId)\s+)\S+', '$1***'))
         Move-Item -LiteralPath $raw -Destination $Log -Force
     }
     $run.ExitCode
