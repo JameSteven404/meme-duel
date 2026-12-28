@@ -161,6 +161,10 @@ impl State {
         if zone != Zone::Monster && f.at.is_empty() || !f.at.is_empty() && !f.at.contains(&zone) {
             return false;
         }
+        // Lá bị vô hiệu kích hoạt còn nằm chờ dọn nhưng không được đếm là lá trên sân (NEG-2, DB 24148).
+        if on_field(zone) && self.voided(self.obj(u)) {
+            return false;
+        }
         self.matches(
             f,
             &self.look(u, deep && (f.atk.is_some() || f.level.is_some())),

@@ -65,7 +65,9 @@ Chạm tới lá thật:
 
 - Quái tự tăng công, thủ cho mình thì mất hẳn phần đó khi bị vô hiệu, hết vô hiệu cũng không có lại (ATK-14, [DB 18191](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18191&request_locale=ja)): AH-07.
 - Trả quái Extra Deck "về tay" thì nó vào Extra Deck, nên "nếu làm được, rút 1 lá" không chạy ([DB 14027](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14027&request_locale=ja), [DB 12317](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12317&request_locale=ja), [DB 21076](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21076&request_locale=ja)): CP15, CP44, Q3.
-- Quái Link không có thủ, nên không nhận tăng, giảm hay hoán đổi thủ (POS-7).
+- Quái Link không có thủ, nên không nhận tăng, giảm hay hoán đổi thủ, kể cả khi lệnh đó ghi chung với việc khác (POS-7).
+- Một lần bị phá dùng hết mọi lá chắn đang có, không thành nhiều lần thoát ([DB 23950](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23950&request_locale=ja), [DB 24283](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24283&request_locale=ja), [DB 19606](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19606&request_locale=ja)): TG-17, MC14, TG-02, PN15.
+- Lá bị vô hiệu kích hoạt còn nằm chờ dọn thì không được đếm là lá trên sân (NEG-2, [DB 24148](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24148&request_locale=ja)).
 - Bẫy tay đã úp xuống sân, hoặc phép nhanh dùng ở lượt mình, chỉ được mời một lần thay vì hai dòng giống nhau: N14, F1-7, PN8, PT19, Q6, PK7, Q12.
 - Quái đã thua trận giữ chỉ số lúc tính sát thương ở mọi chỗ đọc (DMG-17).
 - Lá rời sân cùng lúc được ghi chỉ số chung một thời điểm, không theo thứ tự dời (MOVE-7).
@@ -85,7 +87,7 @@ Chưa lá thật nào chạm tới, sửa trong lõi:
 
 Bộ kiểm lá nay từ chối: phí âm hoặc tự bỏ chính mình ở `own_way`; hai khoản phí cùng chọn lá, phí từ hai lá đi cùng mục tiêu, gỡ dấu hai lần (COST-2);
 đáp lượt gọi mà không vô hiệu nó (FET-21); hai lần gây sát thương nối bằng `if_so` hoặc nằm trong nhánh (WIN-2); phá nối bằng `and` (TRG-22);
-quái Xyz một nguyên liệu (SUM-50); xem tay rồi chọn trong bộ bài đối thủ; Nghi lễ không ghi phía mình; cấm gọi đặc biệt theo thế; hiệu ứng duy trì lọc theo công hay cấp.
+quái Xyz một nguyên liệu (SUM-50); xem tay rồi chọn trong bộ bài đối thủ; lật tay mình rồi chọn lá trên tay đối thủ; Nghi lễ không ghi phía mình; cấm gọi đặc biệt theo thế; hiệu ứng duy trì lọc theo công hay cấp.
 
 Câu hỏi còn mở, lõi giữ nguyên:
 

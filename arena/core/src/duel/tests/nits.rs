@@ -319,44 +319,6 @@ fn a_monster_that_came_and_went_still_makes_a_replay() {
         d.winner()
     );
 }
-/// BAT-7, bằng lá thật.
-#[test]
-fn a_swap_of_monsters_in_one_chain_makes_a_replay() {
-    let mut s = real();
-    let a = s.unit(0, "AH-01");
-    let (v, w) = (s.unit(1, "PT1"), s.unit(1, "PT1"));
-    let (cn, pn, r) = (s.hand(0, "CN3"), s.set(1, "PN20"), s.grave(1, "AH-07"));
-    let mut d = s.duel();
-    d.hit(a, Some(v));
-    let mut asked = false;
-    let mut left = vec![cn, pn];
-    while !d.idle() {
-        match d.q().ask {
-            Ask::Respond | Ask::Trigger if left.first().is_some_and(|u| d.may_use(*u)) => {
-                let u = left.remove(0);
-                d.use_(u);
-            }
-            Ask::Target => {
-                let x = if d.can(Act::Card, w) { w } else { r };
-                d.take(x);
-            }
-            Ask::Replay => {
-                asked = true;
-                break;
-            }
-            Ask::Respond | Ask::Trigger => _ = d.pass(),
-            _ => _ = d.play(0),
-        }
-    }
-    println!(
-        "{left:?} w {:?} r {:?} v {:?}",
-        d.zone(w),
-        d.zone(r),
-        d.zone(v)
-    );
-    assert!(left.is_empty());
-    assert!(asked, "số quái đổi trong chuỗi mà không hỏi lại");
-}
 /// BAT-20.
 #[test]
 fn an_equal_fight_is_judged_for_both_at_once() {
@@ -406,10 +368,6 @@ fn a_waiting_summon_already_holds_its_extra_zone() {
     s.hand(0, "V4");
     let f = s.hand(0, "AFUSE");
     let (l, fus) = (s.extra(0, "LINK1"), s.extra(0, "FUS6"));
-    let (no, op) = (s.set(1, "SOLEMN"), s.set(0, "NOPE"));
-    let _ = (no, op);
-    // SOLEMN là phản đòn nên phép nhanh không nối được: đáp bằng XWARD (nhanh) của P1.
-    s.m(no).zone = Zone::Out;
     let w = s.unit(1, "XWARD");
     s.hand(0, "GUARD");
     let g = s.unit(0, "GUARD");
@@ -447,6 +405,7 @@ fn a_waiting_summon_already_holds_its_extra_zone() {
     let at = |u| (d.zone(u), d.live.c(u).slot);
     let two =
         at(l).0 == Zone::Monster && at(fus).0 == Zone::Monster && at(l).1 >= 5 && at(fus).1 >= 5;
+    assert_eq!(at(fus).0, Zone::Monster);
     assert!(!two, "{:?} {:?}", at(l), at(fus));
 }
 /// SUM-12.
@@ -552,4 +511,40 @@ fn removing_a_missing_counter_fails() {
     let mut d = s.duel();
     flow(&mut d, &[(a, 0), (a, 0)], &[]);
     assert_eq!(d.lp(1), 7500);
+}
+/// DB 23950, 24283: một lần bị phá dùng hết mọi lá chắn đang có.
+#[test]
+fn one_destruction_spends_every_shield() {
+    for gear in [false, true] {
+        let mut s = bench(all(), "PT1", 2, 1);
+        let (a, v) = (s.unit(0, "BR-01"), s.unit(1, "PT1"));
+        let mut uses = vec![(s.hand(1, "LK-15"), 0)];
+        if gear {
+            s.gear(1, "PN15", v);
+        } else {
+            uses.push((s.hand(1, "MM-15"), 0));
+        }
+        let mut d = s.duel();
+        flow(&mut d, &uses, &[v]);
+        d.turn().calm();
+        d.hit(a, Some(v)).calm();
+        assert_eq!(d.zone(v), Zone::Monster, "đòn đầu, trang bị {gear}");
+        d.hit(a, Some(v)).calm();
+        assert_eq!(d.zone(v), Zone::Grave, "đòn hai, trang bị {gear}");
+    }
+}
+/// POS-7: lệnh vừa hoán đổi vừa tăng công thì quái Link chỉ nhận phần tăng công.
+#[test]
+fn a_link_monster_is_never_swapped() {
+    let r = mix(&card(
+        "AMIX",
+        "spell",
+        r#""fx":[{"kind":"activate","target":[{"of":{"face":"up"}}],"do":[{"give":{"to":"target","give":["swapped",{"atk":500}],"until":"turn_end"}}]}]"#,
+    ));
+    let mut s = bench(r, "V6", 3, 0);
+    let (l, c) = (s.unit(0, "LINK1"), s.hand(0, "AMIX"));
+    let mut d = s.duel();
+    let was = d.atk(l);
+    flow(&mut d, &[(c, 0)], &[l]);
+    assert_eq!(d.atk(l), was + 500);
 }

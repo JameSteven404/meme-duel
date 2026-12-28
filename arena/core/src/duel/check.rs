@@ -326,8 +326,11 @@ fn hidden(e: &Effect, all: &[&Op], say: &mut impl FnMut(&str)) {
         {
             say("không được chọn lá kín của đối thủ")
         }
+        // Lật tay mình thì không biết gì thêm về tay đối thủ.
         if let Op::Reveal(Sel::All(f)) = op {
-            shown.extend(&f.at);
+            if kept(f) {
+                shown.extend(&f.at);
+            }
         }
     }
 }

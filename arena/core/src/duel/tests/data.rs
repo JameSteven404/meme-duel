@@ -342,6 +342,12 @@ fn unbuilt_rules_are_refused() {
     let hurt = r#""do":[{"damage":100}]"#;
     let cases = [
         (
+            act(
+                r#""do":[{"reveal":{"all":{"side":"mine","at":["hand"]}}},"then",{"discard":{"pick":{"of":{"side":"theirs","at":["hand"]}}}}]"#,
+            ),
+            "không được chọn lá kín",
+        ),
+        (
             act(r#""do":[{"damage":{"atk_of":{"pick":{"of":{}}}}}]"#),
             "con số tính từ một lá phải chọn",
         ),

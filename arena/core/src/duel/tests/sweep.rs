@@ -674,3 +674,20 @@ fn them_luot_goi_thuong_chi_moi_khi_con_goi_duoc() {
     assert!(!offered(0, Stage::Main1, true));
     assert!(!offered(1, Stage::Main1, false));
 }
+/// DB 24148: lá có lượt kích hoạt bị vô hiệu không còn là lá trên sân, kể cả khi đếm.
+#[test]
+fn la_bi_vo_hieu_kich_hoat_khong_duoc_dem() {
+    let copied = |stop: bool| {
+        let mut s = real();
+        let (m, seen) = (s.hand(0, "CKG4"), s.hand(0, "AH-02"));
+        let (t, b) = (s.unit(1, "CP18"), s.set(1, "CN3"));
+        let mut d = s.duel();
+        assert_eq!(d.atk(t), 1900);
+        d.go(Act::Summon, m);
+        let uses = [(m, 0), (b, 0), (seen, 0)];
+        flow(&mut d, if stop { &uses } else { &uses[..1] }, &[t, m]);
+        d.atk(m)
+    };
+    assert_eq!(copied(false), 1900, "CN3 còn úp thì vẫn được đếm");
+    assert_eq!(copied(true), 1650, "CN3 bị vô hiệu kích hoạt");
+}

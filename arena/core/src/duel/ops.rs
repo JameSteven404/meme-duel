@@ -64,7 +64,7 @@ impl State {
         }
     }
     /// Lá có lượt kích hoạt đã bị vô hiệu: còn nằm chờ dọn nhưng không tính là ở trên sân (NEG-2).
-    fn voided(&self, o: Obj) -> bool {
+    pub(super) fn voided(&self, o: Obj) -> bool {
         self.chain.iter().any(|l| l.src == o && l.whole && l.no_act)
     }
     /// Con số đọc từ một mục tiêu không còn đó: không có gì để chép, khác với chép số 0.
@@ -643,7 +643,9 @@ impl State {
                 };
                 v.retain(|o| !give.is_empty() && self.apt(w, o.uid));
                 for o in &v {
-                    for &g in &give {
+                    // Quái Link không có thủ để đổi, kể cả khi lệnh ghi chung với việc khác (POS-7).
+                    let link = self.row(o.uid).ty == Type::Link;
+                    for &g in give.iter().filter(|g| !(link && g.guards())) {
                         self.give(*o, g, until.unwrap_or(Until::Forever), cx);
                         if *g == Give::Negated {
                             for l in self.chain.iter_mut().filter(|l| !l.done && l.src == *o) {
@@ -830,7 +832,8 @@ impl State {
             cx.paid.push(self.look(u, true));
         }
     }
-    /// Có gì giữ lá này khỏi bị phá không. Lá chắn dùng một lần thì mất ở đây.
+    /// Có gì giữ lá này khỏi bị phá không. Lá chắn dùng một lần thì mất ở đây, và một lần bị phá
+    /// dùng hết mọi lá chắn đang có chứ không thành nhiều lần thoát (DB 23950, 24283).
     pub(super) fn spared(&mut self, u: Uid, by: By) -> bool {
         let fits = |b: &By| *b == By::Any || *b == by;
         if self.has(u, |g| matches!(g, Give::NoDestroy(b) if fits(b))) {
@@ -841,15 +844,14 @@ impl State {
         // Lá chắn quái tự cho mình tắt khi nó bị vô hiệu (ATK-14).
         let mute = self.negated(u);
         let live = |m: &Mod| m.to == o && shield(&m.give) && !(m.own && mute);
-        if let Some(i) = self.mods.iter().position(live) {
-            self.mods.remove(i);
-            return true;
-        }
+        let had = self.mods.len();
+        self.mods.retain(|m| !live(m));
+        let mut kept = self.mods.len() < had;
         if !self.c(u).saved && self.has(u, shield) {
             self.m(u).saved = true;
-            return true;
+            kept = true;
         }
-        false
+        kept
     }
     /// Đổi thế, úp hoặc lật bằng hiệu ứng.
     pub(super) fn turn_to(&mut self, u: Uid, to: Pose) {
