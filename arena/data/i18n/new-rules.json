@@ -52,6 +52,19 @@
    "Alle 5 verschiedenen Teile auf der Hand",
    "Tutte e 5 le parti diverse in mano"
   ],
+  "unit.barred": [
+   "KHÔNG ĐÁNH",
+   "CAN’T ATTACK",
+   "攻撃不可",
+   "공격 불가",
+   "无法攻击",
+   "無法攻擊",
+   "NO ATACA",
+   "NÃO ATACA",
+   "N’ATTAQUE PAS",
+   "KEIN ANGRIFF",
+   "NON ATTACCA"
+  ],
   "ask.unusable": [
    "Lá này chưa dùng được lúc này.",
    "This card can’t be used right now.",

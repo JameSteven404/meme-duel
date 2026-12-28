@@ -144,13 +144,21 @@ namespace MemeDuel
             if(!link)Value(true,u.def,entry.def,d);
         }
 
+        const string NoAttack="KHÔNG ĐÁNH";
+        // A strong monster that stands still says why, from the moment the effect reaches it.
+        bool Barred(Station s,in Fighter u)
+        {
+            var marks=(stage.BeforeResult?stage.Before.sides[s.side].units[s.index]:u).marks;
+            return marks!=null&&Array.Exists(marks,m=>m.words!=null&&m.words.Contains("no_attack"));
+        }
         // An attack counts once it has been fought out or stopped, not when it is declared.
-        string UnitTag(Station s,in Fighter u)
+        string UnitTag(Station s,in Fighter u,bool barred)
         {
             var stopped=stage.Stopped(s);
             if(stopped==true)return "BỊ CHẶN";
             if(u.muted)return "KHÓA";
             if(s.count>0)return "X "+s.count;
+            if(barred)return NoAttack;
             var from=packet.view?.fight?.from;
             bool open=stopped==false||from!=null&&from.Where==Zone.Unit&&from.side==s.side&&from.slot==s.index;
             return u.used&&!open?"ĐÃ ĐÁNH":"";
@@ -173,8 +181,10 @@ namespace MemeDuel
                 bool above=s.side==1;
                 var card=stage.PrintBounds(s,s.guard);
                 bool counts=StoneStats(s,ref u,card,above,r.width);
-                var tag=counts?"":UnitTag(s,u);
-                if(tag!="")Outlined(R(card.center.x-60,card.center.y-13,120,26),tag,16,tag is "KHÓA" or "BỊ CHẶN"?RoseText:Ivory,Face.Bold);
+                bool barred=!counts&&Barred(s,u);
+                var tag=counts?"":UnitTag(s,u,barred);
+                if(tag!="")Outlined(R(card.center.x-60,card.center.y-13,120,26),tag,16,tag is "KHÓA" or "BỊ CHẶN" or NoAttack?RoseText:Ivory,Face.Bold);
+                if(barred&&tag!=NoAttack)Outlined(R(card.center.x-60,card.center.y+9,120,26),NoAttack,16,RoseText,Face.Bold);
             }else if(s.zone==Zone.Deck||s.zone==Zone.Extra){
                 string name=s.zone==Zone.Deck?"BỘ":"PHỤ",count=InPile(s).ToString();
                 if((profile.coach||over)&&page==Place.Arena){
