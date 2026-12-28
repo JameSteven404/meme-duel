@@ -182,7 +182,7 @@ namespace MemeDuel
                         if(last)endingLength=StrikeTiming.VerdictAt+WordLength;
                     }else Duration=Direct?.79f:.66f;
                 }else if(Telling||Worded)Duration=causes||Worded||Tosses(tales[0]).Length>0?(full?1.6f:.62f):full?.95f:.4f;
-                else if(Lone&&causes)Duration=full?1.75f:.7f;
+                else if(Lone&&causes)Duration=full?2.4f:.7f;
                 else if(causes)Duration=full?taleLength:taleLength*.45f;
                 else if((turnBanner||phaseBanner)&&!dramatic)Duration=Mathf.Max(Duration,BannerSeconds(full));
                 else if(replies.Count>0&&!wasReply)Duration=exits.Count>0||drawPhase||Shot.kind is "stopped" or "spared"?(full?.78f:.4f):.10f;
@@ -338,9 +338,9 @@ namespace MemeDuel
             bool cat=activated==null&&activeTo.HasValue&&Swallows(Shot.side);
             var rests=causes?tales[0].at:null;
             // With something to show for it, the card lies down in its slot first and only leaves after its work.
-            float rise=Travel(p/(causes?.17f:.27f)),lie=rests!=null?Travel(Mathf.InverseLerp(.25f,.41f,p)):0,
+            float rise=Travel(p/(causes?.12f:.27f)),lie=rests!=null?Travel(Mathf.InverseLerp(.34f,.42f,p)):0,
                 leave=Travel(Mathf.InverseLerp(causes?.68f:.62f,cat?.87f:.94f,p));
-            float a=Ease(0,causes?.10f:.16f,p)*(1-(causes?Ease(.27f,.41f,p):Ease(.72f,.94f,p)));
+            float a=Ease(0,causes?.10f:.16f,p)*(1-(causes?Ease(.34f,.42f,p):Ease(.72f,.94f,p)));
             if(p>=.93f&&activated!=null)activated.face.enabled=activated.shadow.enabled=true;
             string kind=Shot.kind=="trap"?"BẬT BẪY":Shot.kind=="cancel"?"BỊ CHẶN":"KÍCH HOẠT PHÉP";
             var c=Shot.kind=="spell"?Mint:Rose;
