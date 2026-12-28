@@ -5,7 +5,7 @@ Khi chạy game, lớp nhũ chỉ cần các mặt nạ alpha 256 × 256 có s�
 ## Thay tranh SR hoặc UR
 
 1. Duyệt nguồn, căn ảnh và cập nhật dấu vân tay theo [quy trình góp ảnh](../../../docs/rust/NHAN-ANH.md). Không thay ảnh trong lúc thử màu nhũ.
-2. Nếu thẻ có đường bao trong `SpotlightMask.cs`, bộ tạo dùng đường bao ấy. Với tranh nhiều ô hoặc ảnh chụp màn hình, có thể chỉ định vùng cần nhấn trong [scenes.json](scenes.json) theo toạ độ 640 × 640. Các ảnh còn lại dùng phân đoạn chủ thể chạy cục bộ.
+2. Nếu thẻ có đường bao trong `SpotlightMask.cs`, bộ tạo dùng đường bao ấy. Với tranh nhiều ô hoặc ảnh chụp màn hình, có thể chỉ định vùng cần nhấn trong [scenes.json](scenes.json) theo toạ độ 1000 × 1000. Các ảnh còn lại dùng phân đoạn chủ thể chạy cục bộ.
 3. So ảnh và mặt nạ ở hai góc trái, phải. Chú ý mắt, tóc, tai, chữ và mép khung. Khi chưa có ảnh hoặc dùng ảnh nhập riêng, game không áp mặt nạ của tranh cũ.
 4. Dùng `node scripts/arena/foil/pack.mjs --accept` sau khi duyệt, xem lại thay đổi trong hai tệp JSON và chạy lại lệnh kiểm tra không có cờ. Dựng game rồi chạy `.\scripts\arena\check-player.ps1 -Scenario foils` và `.\scripts\arena\check-player.ps1 -Scenario rarity`. Không đưa mô hình, bộ nhớ đệm hoặc ảnh riêng vào Git.
 

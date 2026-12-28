@@ -606,8 +606,8 @@
   },
   "hieu-roi-dung-noi-nua": {
     "code": "PT10",
-    "input": "470f2e2f69a5fc734182fcaba3450a5e7a9656d7199cc5e3243884ae7f0f50ef",
-    "image": "0b866747e9b2a97ae77682b8e9fb847c0308119698eb396b6b8c1988f6083c28"
+    "input": "b0c73a7c2bd5bc8f651ed56820991d602ebd46d10ee127681797a85b2abdc92d",
+    "image": "9164ec854b096fd9eb7a4c4235cfba33a1da179fe8029e2fff13f08cd45c3363"
   },
   "hinh-phat-cho-ke-thau-dem-xem": {
     "code": "RL20",
@@ -763,6 +763,11 @@
     "code": "BR-E2",
     "input": "e958e83a8e1bea6081b702a8ad31fb01747d5cb4855eb6aa0c603afaac80f19e",
     "image": "0d389e188ac570e1642b58caf06d064323116017061ce143e570d5638f65dcb7"
+  },
+  "khum-bit-noi-j": {
+    "code": "NG5",
+    "input": "cd8643976d8dba3e1110d89bad52cd05967f61af27d903c4e1cd95258965ed08",
+    "image": "2ec0392502fe111af14a3c1738ce36d0873605ed76004e150cf21bdb263ea22a"
   },
   "khum-quan-tam": {
     "code": "AH-06",
@@ -1496,8 +1501,8 @@
   },
   "thi-chu-ne-ra": {
     "code": "PT5",
-    "input": "a6bfcaee4857c9a5e716e324f5edf69a0836aaef52d574fdd203ebbe54439a4f",
-    "image": "646227920b410006e57f8740b881a3ccf38ffadc6ae462657d03b3df51fda120"
+    "input": "b2af9192ae860b4e66b3c61c3e4e1fc558bd5fdfdd8e70dfc07042640405d240",
+    "image": "e42aa4d63e2dd8a511f9e0321c4b391028333279025d4f4ffdce0e6fdd88c85e"
   },
   "thi-max-cap": {
     "code": "CK-E1",
@@ -1706,8 +1711,8 @@
   },
   "y-kien-hay-day-nhung": {
     "code": "AH-12",
-    "input": "28bc8e4327581ab46a1c7ec11ce6c5694149363c67ddb25db5453a97dbc29a8e",
-    "image": "ff3ded136cf23a7db45c2516dbae91870810414e3e465158a755323634ded634"
+    "input": "d87e85608b946fcf9f02a4000f6ada31e4a94ae8740a9cbad481ebd1f9d332e6",
+    "image": "5af0f008dfb1c71d7ec683f265fbb00b4fe80bab097422467f097afbba723eba"
   },
   "yare-yare-star-platinum": {
     "code": "JJ-E2",
