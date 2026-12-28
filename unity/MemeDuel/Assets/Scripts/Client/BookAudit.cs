@@ -337,6 +337,10 @@ namespace MemeDuel
                     Snap("print-"+code,true);
                     Back();Back();yield return Drawn;
                     Verify(!InPackReveal&&bookView.Version==before,"language tour is read only "+code);
+                    foreach(string problem in new[]{"book.version","book.damaged","book.unavailable"}){
+                        room=bookProblem=problem;yield return Drawn;
+                    }
+                    bookProblem=null;
                 }
             }finally{
                 G.Drawn=prior;

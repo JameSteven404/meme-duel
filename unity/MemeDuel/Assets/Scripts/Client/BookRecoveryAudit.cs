@@ -125,8 +125,11 @@ namespace MemeDuel
                 string partial=Without("rewards");
                 File.WriteAllText(path,partial);
                 OpenBook();
-                Verify(!BookWritable&&bookProblem=="book.unavailable"&&File.ReadAllText(path)==partial,
+                Verify(!BookWritable&&bookProblem=="book.damaged"&&File.ReadAllText(path)==partial,
                     "lost receipt field does not initialize an empty wallet");
+                words.Clear();yield return Drawn;
+                Verify(words.Contains(BookCopy("book.damaged")),"a damaged book says where it is kept");
+                Snap("book-recovery-damaged");
                 File.Move(backup+".aside",backup);
                 var future=AlbumLedger.Decode(json);
                 future.schema++;

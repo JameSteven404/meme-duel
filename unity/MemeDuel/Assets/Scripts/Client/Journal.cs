@@ -100,12 +100,13 @@ namespace MemeDuel
             return depth==0&&seen==(1<<names.Length)-1;
         }
 
-        // Do not surface storage keys such as "collection" or "pending-<id>".
+        // Do not surface storage keys such as "ledger" or "pending-<id>".
         // Labels are translated with the rest of the sentence when displayed.
         static string SaveLabel(string file)
         {
             if(file=="player")return "hồ sơ";
-            if(file=="collection"||file=="ledger")return "“Bộ sưu tập”";
+            if(file=="collection")return "“Kho bài”";
+            if(file=="ledger")return "“Sổ sưu tầm”";
             if(file=="framing")return "“Căn ảnh”";
             if(file=="last"||file.StartsWith("replay-",StringComparison.Ordinal))return "“Ván đã chơi”";
             if(file.StartsWith("practice-",StringComparison.Ordinal))return "“Tập mở màn”";

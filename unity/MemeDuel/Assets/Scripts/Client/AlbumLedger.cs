@@ -190,6 +190,9 @@ namespace MemeDuel
         }
         public AlbumProgress Progress(AlbumLedger snapshot,IEnumerable<Entry> catalogue)=>
             new AlbumProgress(Rules,snapshot,catalogue);
+        // What to tell a player whose book did not open. Closing windows does not mend a damaged file.
+        internal static string Problem(Exception e)=>e is NotSupportedException?"book.version":
+            (e is InvalidDataException or ArgumentException)&&Journal.NeedsRecovery(FileKey)?"book.damaged":"book.unavailable";
 
         bool Change((int revision,string stamp)? expected,Func<AlbumLedger,bool> apply)
         {

@@ -74,7 +74,7 @@ namespace MemeDuel
                 return true;
             }catch(Exception e){
                 BookWritable=false;
-                bookProblem=e is NotSupportedException?"book.version":"book.unavailable";
+                bookProblem=AlbumBank.Problem(e);
                 Debug.LogWarning("Sổ sưu tầm · "+e.Message);
                 return false;
             }

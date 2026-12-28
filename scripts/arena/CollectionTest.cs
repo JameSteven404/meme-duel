@@ -68,6 +68,10 @@ internal static class CollectionTest
     }
     static string SourcePath=>Journal.PathOf(AlbumBank.FileKey);
     static void Reset(string key)=>Journal.Root=Path.Combine(local,key);
+    static string Problem(AlbumBank bank)
+    {
+        try{bank.Read();return null;}catch(Exception e){return AlbumBank.Problem(e);}
+    }
     static void CheckSame(Action f,string name)
     {
         string a=File.ReadAllText(SourcePath);
@@ -376,6 +380,7 @@ internal static class CollectionTest
             using(new FileStream(SourcePath,FileMode.Open,FileAccess.Read,FileShare.None)){
                 Throws<IOException>(()=>bank.Read(),"fallback on transient read failure");
                 Throws<IOException>(()=>bank.Win("queued"),"award while the primary is busy");
+                Check(Problem(bank)=="book.unavailable","a busy book asks to close the other window");
             }
         },"a busy file is not a damaged save");
         Check(!Journal.NeedsRecovery(AlbumBank.FileKey)&&bank.Read().Version==main.Version,"busy read never rolls back");
@@ -384,6 +389,7 @@ internal static class CollectionTest
         CheckSame(()=>{
             Throws<NotSupportedException>(()=>bank.Read(),"downgrade to older ledger");
             Throws<NotSupportedException>(()=>bank.Win("queued"),"overwrite of a newer schema from backup");
+            Check(Problem(bank)=="book.version","a newer book asks for a newer game");
         },"future data is not replaced with a stale copy");
         // Even if the reader cannot bind a field before seeing the schema.
         File.WriteAllText(SourcePath,"{\"ink\":{\"N\":30},\"schema\":2}");
@@ -461,7 +467,10 @@ internal static class CollectionTest
             File.WriteAllText(SourcePath,JsonSerializer.Serialize(missing));
             CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("chapter/0"),"ledger without "+key),
                 "no duplicate award or reset without "+key);
+            Check(Problem(bank)=="book.damaged","a book without "+key+" is damaged, not busy");
         }
+        File.WriteAllText(SourcePath,"{bad}");
+        Check(Problem(bank)=="book.damaged","so is one that is not JSON");
         // The last primary lacks schema, the backup lacks balance.
         var older=fields.Where(p=>p.Name!="balance").ToDictionary(p=>p.Name,p=>p.Value);
         File.WriteAllText(SourcePath+".bak",JsonSerializer.Serialize(older));
