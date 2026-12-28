@@ -205,6 +205,12 @@ namespace MemeDuel
         {
             // Panels and cards share one small corner. Only a full circle keeps its radius.
             if(radius*2<Mathf.Min(r.width,r.height)-1)radius=Mathf.Min(radius,6);
+            // Without a fill only the frame is drawn, and what lies under it stays in sight.
+            if(fill.a<=0){
+                if(Event.current.type==EventType.Repaint&&r.width>0&&r.height>0)
+                    GUI.DrawTexture(r,Texture2D.whiteTexture,ScaleMode.StretchToFill,true,0,Shown(line),weight,radius);
+                return;
+            }
             Box(r,line,radius);
             Box(Inset(r,weight),fill,Mathf.Max(0,radius-weight));
         }
