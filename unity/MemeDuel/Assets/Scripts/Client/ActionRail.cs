@@ -146,7 +146,9 @@ namespace MemeDuel
             if(DrawerFolded){
                 // The match waits for this, so it keeps the colour and the pulse of a card to use.
                 Border(tray,C(0x101629,.97f),Alpha(EffectLight,RimPulse),6,3);
-                Text(R(tray.x+13,tray.y,tray.width-46,tray.height),ByEffect?"Đáp trả":"Chọn lá",18,EffectLight,Face.Bold,TextAnchor.MiddleLeft,false,12);
+                var words=R(tray.x+13,tray.y,tray.width-46,tray.height);
+                string call=ByEffect?"Đáp trả":"Chọn lá";
+                Text(words,call,18,EffectLight,Face.Bold,TextAnchor.MiddleLeft,Wraps(call,12,Face.Bold,words),12);
                 VerticalPointer(tray.xMax-23,tray.center.y,false,EffectLight,8,3);
                 if(Hit(tray,"drawer/fold"))Unfold();
                 return false;
