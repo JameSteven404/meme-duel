@@ -764,6 +764,11 @@
     "input": "e958e83a8e1bea6081b702a8ad31fb01747d5cb4855eb6aa0c603afaac80f19e",
     "image": "0d389e188ac570e1642b58caf06d064323116017061ce143e570d5638f65dcb7"
   },
+  "khum-bit-noi-j": {
+    "code": "NG5",
+    "input": "cd8643976d8dba3e1110d89bad52cd05967f61af27d903c4e1cd95258965ed08",
+    "image": "2ec0392502fe111af14a3c1738ce36d0873605ed76004e150cf21bdb263ea22a"
+  },
   "khum-quan-tam": {
     "code": "AH-06",
     "input": "6b4375354a86480049872b5348881b4a9979ab8d99c1138adf35b08de2536d0e",
@@ -1496,8 +1501,8 @@
   },
   "thi-chu-ne-ra": {
     "code": "PT5",
-    "input": "a6bfcaee4857c9a5e716e324f5edf69a0836aaef52d574fdd203ebbe54439a4f",
-    "image": "646227920b410006e57f8740b881a3ccf38ffadc6ae462657d03b3df51fda120"
+    "input": "b2af9192ae860b4e66b3c61c3e4e1fc558bd5fdfdd8e70dfc07042640405d240",
+    "image": "e42aa4d63e2dd8a511f9e0321c4b391028333279025d4f4ffdce0e6fdd88c85e"
   },
   "thi-max-cap": {
     "code": "CK-E1",
