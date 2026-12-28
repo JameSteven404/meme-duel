@@ -18,6 +18,10 @@ namespace MemeDuel
         float StrikePoint=>strike.Full?strike.WindUp:touchAt*(Direct?ArrivalAt:FightAt);
         public float StrikeAge=>Elapsed-StrikePoint;
         bool Connected=>Direct&&Shot.n>0;
+        // The table that the disc, the turn strip and the clocks name. A packet can end a blow in the next phase
+        // already, and a chain is told before what follows it.
+        internal Board Named(Board match)=>Busy&&!reduced&&previousView!=null&&
+            (Responding?!turnFirst:Striking&&goalView.phase!="battle")?previousView:Current(match);
         // Whether an effect that stops the attack of this monster has reached it. Null: nothing stops it now.
         internal bool? Stopped(Station s)
         {

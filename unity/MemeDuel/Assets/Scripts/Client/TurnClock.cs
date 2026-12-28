@@ -124,11 +124,16 @@ namespace MemeDuel
             var frame=LifeFrame(seat);
             return seat==0?R(frame.x+56,frame.y-42,96,36):R(frame.xMax-96,frame.yMax+6,96,36);
         }
+        // A new turn has already paid its seconds while the old one is still being shown.
+        readonly float[] clockShown=new float[2];
         void DrawClock(int seat)
         {
             if(!Timed)return;
-            float left=ClockLeft(seat);
-            bool runs=Board.actor==seat&&!Board.Over&&(!NetworkMatch||RoomClockReady);
+            if(stage.Named(Board).turn==Board.turn)clockShown[seat]=ClockLeft(seat);
+            float left=clockShown[seat];
+            // Nobody pays for a scene, so the frame stays with the one who acted until it ends.
+            int payer=stage.Busy&&stage.Before!=null?stage.Before.actor:Board.actor;
+            bool runs=payer==seat&&!Board.Over&&(!NetworkMatch||RoomClockReady);
             var tone=left<=LastSeconds?Rose:left<=LowClock?Sun:runs?Ivory:Pale;
             var r=ClockArea(seat);
             Border(r,Night,runs?tone:Thin,8,runs?2:1);

@@ -248,8 +248,8 @@ namespace MemeDuel
         void StoneSeal(Rect area,Color rim,bool open)
         {
             if(Event.current.type!=EventType.Repaint)return;
-            // While the last blow of a turn is still to be seen, it is still that turn.
-            var Board=stage.Current(this.Board);
+            // While the last blow of a turn or a phase is still to be seen, it is still that one.
+            var Board=stage.Named(this.Board);
             bool mine=Board.active==0,hot=open&&OnSeal&&!Block;
             bool menu=open&&PhaseMenu;
             float focus=sealHover.Read(hot,uiTime,profile.reduced);

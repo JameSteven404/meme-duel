@@ -213,7 +213,7 @@ namespace MemeDuel
         }
         void TurnStrip()
         {
-            var Board=stage.Current(this.Board);
+            var Board=stage.Named(this.Board);
             if(Board==null||Board.Over&&!isReview||Event.current.type!=EventType.Repaint)return;
             var r=TurnStripArea;
             int side=Board.active;
