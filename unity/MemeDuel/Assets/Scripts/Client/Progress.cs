@@ -125,7 +125,27 @@ namespace MemeDuel
             // A crash after committing the chapter but before committing the profile
             // is recoverable from the legal winning tape. Never replay a reward twice.
             try{ReadMatch("chapter",out _);}
-            catch(Exception){Tell("Chưa đọc được ván cốt truyện cũ. Tệp này sẽ được giữ riêng.");}
+            catch(Exception e){Debug.LogWarning("Meme Duel • chapter: "+e.Message);}
+        }
+        // A match of other rules cannot go on, and its button leaves the menu. Say so once the menu shows.
+        void TellUnopened()
+        {
+            if(Unfinished("table"))Tell(OldSave,9);
+            else if(Unfinished("chapter"))Tell("Chưa đọc được ván cốt truyện cũ. Tệp này sẽ được giữ riêng.",9);
+        }
+        // Whether a match that no longer opens was still going on. A finished one is also among the recordings.
+        bool Unfinished(string file)
+        {
+            if(!Journal.NeedsRecovery(file))return false;
+            try{ReadMatch(file,out _);return false;}catch(Exception){}
+            MatchFile Raw(string key){try{return Journal.Read<MatchFile>(key);}catch(Exception){return null;}}
+            var game=Raw(file);
+            if(game==null)return true;
+            if(game.episode>=0&&(profile.completed>>game.episode&1)!=0)return false;
+            string moves=JsonUtility.ToJson(game.tape);
+            for(int i=-1;i<RecordLimit;i++)
+                if(JsonUtility.ToJson(Raw(i<0?"last":RecordingKey(i))?.tape)==moves)return false;
+            return true;
         }
 
         bool RestoreChapter(MatchFile completed)

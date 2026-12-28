@@ -146,6 +146,7 @@ namespace MemeDuel
                 if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)
                     Debug.LogWarning("Không có GPU. Không thể ghi bản dựng 3D.");
                 Change(Place.Home);
+                TellUnopened();
                 ShelveOutdated();
                 if(Journal.ViewOnly)Tell("Một cửa sổ Meme Duel khác đang dùng hồ sơ này. Cửa sổ này chỉ để xem.",9);
                 else if(preview)OpenTablePreview();

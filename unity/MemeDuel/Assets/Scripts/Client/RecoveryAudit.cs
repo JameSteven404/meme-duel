@@ -297,6 +297,12 @@ namespace MemeDuel
                 }
                 Verify(refused&&!prints.Customized(third)&&Directory.GetFiles(photos).Length==before,"a frame that was not saved leaves no picture");
             }finally{File.SetAttributes(frames,FileAttributes.Normal);}
+
+            var dead=Kept(now);dead.tape.data="other rules";
+            Pair("table",dead,dead);
+            Verify(!Ongoing("table")&&Unfinished("table"),"a match that cannot go on is told");
+            File.WriteAllText(Journal.PathOf("last"),JsonUtility.ToJson(dead));
+            Verify(!Unfinished("table"),"a finished one is not");
         }
         [Serializable] sealed class Shelf{public string[] pins;public Deck[] slots;}
         IEnumerator RecoveryTest()
