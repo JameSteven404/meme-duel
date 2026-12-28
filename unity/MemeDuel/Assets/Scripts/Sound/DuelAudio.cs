@@ -336,10 +336,11 @@ namespace MemeDuel
                     break;
                 case "quake": case "directHit": case "finishHit": case "slam":
                     s = body;
-                    float length = kind == "slam" && variant >= 1 && variant <= LandingSound.Count
-                        ? LandingSound.Get(variant).Duck : StrikeSound.Applies(kind, variant)
+                    bool landing = kind == "slam" && variant >= 1 && variant <= LandingSound.Count;
+                    float length = landing ? LandingSound.Get(variant).Duck : StrikeSound.Applies(kind, variant)
                         ? StrikeSound.Get(variant).Duck : kind == "quake" ? 1.4f : HitDuck;
-                    duckRemaining = Mathf.Max(duckRemaining, length);
+                    // The wait for a big arrival ends here. Each way to land gives the music back in its own time.
+                    duckRemaining = landing ? length : Mathf.Max(duckRemaining, length);
                     break;
                 case "damage":
                     s = meter;
