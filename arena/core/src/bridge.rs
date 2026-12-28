@@ -67,6 +67,10 @@ impl Match {
         let seen = |f: &Self| f.duel.view(0).events.len();
         let start = if by > 0 { step } else { 0 };
         let mut f = Self::at(tape, start)?;
+        // Băng chưa đi nước nào thì mở được dù thuộc bộ lá cũ, nhưng đi tiếp là ra ván khác.
+        if by > 0 && start < tape.moves.len() && f.tape().data != tape.data {
+            return Err("Bản ghi thuộc bộ lá khác.".into());
+        }
         let (mut told, mut last) = (seen(&f), (0, 0));
         let (mut undone, mut fresh) = (false, false);
         for (i, &m) in tape.moves.iter().enumerate().skip(start) {
@@ -893,6 +897,7 @@ mod tests {
             json!({"op":"resume","tape":edit("moves", json!([60000]))}),
             json!({"op":"resume","tape":edit("moves", json!(vec![0; 70_000]))}),
             json!({"op":"review","tape":saved,"step":7}),
+            json!({"op":"review","tape":edit("data", json!("cu")),"step":0,"by":1}),
         ] {
             assert!(run(&input.to_string()).is_err(), "{input}");
             assert_eq!(run(r#"{"op":"observe"}"#).unwrap(), live);
