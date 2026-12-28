@@ -44,7 +44,7 @@ pub fn card_say(r: &Row, rows: &[Row]) -> Say {
     let effects = total.as_ref().map_or(r.fx.as_slice(), std::slice::from_ref);
     let mut first = true;
     for e in effects {
-        if let Some(line) = vi.from_hand(e) {
+        if let Some(line) = vi.hand_copy(e) {
             if !out.contains(&line) {
                 out.push(line)
             }
@@ -194,7 +194,7 @@ impl Vi<'_> {
     }
 
     /// Dòng "được kích hoạt từ tay" chép lại một dòng thường: nói một câu như Master Duel, không in lại cả khối.
-    fn from_hand(&self, e: &Effect) -> Option<Say> {
+    fn hand_copy(&self, e: &Effect) -> Option<Say> {
         let twin = |f: &Effect| {
             let (from, cond) = (e.from.clone(), e.cond.clone());
             let same = f.from.is_empty() && f.cond.is_empty();
