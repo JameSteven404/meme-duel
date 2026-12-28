@@ -25,12 +25,13 @@ namespace MemeDuel
 
         // Small and dry on the table. An outgoing strike has a harder edge.
         // The close one has more body and a longer tail. Leave the widest
-        // band and the longest ring for a single decisive collision.
+        // band and the longest ring for a single decisive collision. That one
+        // keeps the music down until the collapse of the table takes over.
         internal static Shape Get(int voice)=>voice switch{
             Card=>new Shape(.42f,1.05f,1.03f,.017f,.085f,.67f,.26f),
             Away=>new Shape(.53f,1.13f,1.17f,.038f,.15f,.77f,.44f),
             Home=>new Shape(.77f,1.17f,.77f,.057f,.23f,.81f,.58f),
-            Final=>new Shape(.91f,1.23f,1.11f,.094f,.54f,.89f,.86f),
+            Final=>new Shape(.91f,1.23f,1.11f,.094f,.54f,.89f,2.7f),
             _=>throw new ArgumentOutOfRangeException(nameof(voice))
         };
         internal static int Takes(int voice)=>voice==Card?3:2;

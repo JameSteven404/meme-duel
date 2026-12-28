@@ -12,7 +12,7 @@ namespace MemeDuel
         internal enum Tune { Menu, Duel, Tense, Boss }
         static readonly string[] Songs = { "nhac-sanh", "nhac-tran", "nhac-cang", "nhac-boss" };
         // How long after its start each file lands its blow.
-        internal const float HitLead = .19f, SummonLead = .22f, BossLead = .96f;
+        internal const float HitLead = .19f, SummonLead = .22f, BossLead = .96f, SetLead = .09f;
         const float JokeGap = 8f;
         static readonly Dictionary<string, (string file, int takes)> Files = new Dictionary<string, (string, int)>
         {
@@ -45,10 +45,27 @@ namespace MemeDuel
             lowest <= 2000 || now == Tune.Tense && lowest <= 3000 ? Tune.Tense : Tune.Duel;
 
         readonly Dictionary<string, int> turns = new Dictionary<string, int>();
+        // The file of the counter ticks seven times and stops with a thud. Longer counts get more ticks,
+        // so that the thud falls when the points stand still.
+        internal const float CountTick = .062f;
+        const int MoreTicks = 6;
+        internal static int TicksFor(float seconds) => Mathf.Clamp(Mathf.RoundToInt(seconds / CountTick) - 7, 0, MoreTicks);
+        static float[] Count(float[] pcm, int more)
+        {
+            // Cut in the silence just before the thud and go round the last three ticks.
+            int cut = 2 * (int)(.424f * Rate), tick = 2 * (int)(CountTick * Rate), extra = more * tick;
+            if (pcm.Length <= cut) return pcm;
+            var longer = new float[pcm.Length + extra];
+            for (int i = 0; i < longer.Length; i++)
+                longer[i] = pcm[i < cut ? i : i < cut + extra ? cut - 3 * tick + (i - cut) % (3 * tick) : i - extra];
+            return longer;
+        }
+
         // Every take of an approved sound plays in turn.
         string Pick(string kind, int variant)
         {
             if (kind == "horn" && variant == StrikeSound.Final) return "answer";
+            if (kind == "damage" && variant > 0) return "count " + Mathf.Min(variant, MoreTicks);
             if (kind == "linkup") return "chuoi-" + (Mathf.Clamp(variant, 0, 3) + 1) + "-1";
             if (kind == "slam" && variant >= 1 && variant <= LandingSound.Count) return "land " + variant;
             if (kind == "companion" && variant == 0) return "m-meo-1";
@@ -76,12 +93,15 @@ namespace MemeDuel
             for (int i = 1; i <= LandingSound.Count; i++) yield return "land " + i;
             for (int v = StrikeSound.Card; v <= StrikeSound.Final; v++)
                 for (int take = 1; take <= StrikeSound.Takes(v); take++) yield return StrikeSound.Key(v, take);
+            for (int i = 1; i <= MoreTicks; i++) yield return "count " + i;
             foreach (var kind in Synthesized) for (int v = 0; v < Variants(kind); v++) yield return kind + " " + v;
         }
 
         static float[] Load(string folder, string name)
         {
             if (name == "answer") return StrikeSound.Answer(Read(Path.Combine(folder,"m-coi-1.wav")),Rate);
+            if (name.StartsWith("count ", StringComparison.Ordinal))
+                return Count(Read(Path.Combine(folder, "mat-diem-1.wav")), int.Parse(name.Substring(6)));
             if (name.StartsWith("strike ", StringComparison.Ordinal))
             {
                 int dash = name.IndexOf('-');

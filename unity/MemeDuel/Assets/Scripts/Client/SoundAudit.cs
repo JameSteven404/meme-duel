@@ -113,6 +113,22 @@ namespace MemeDuel
             }
         }
 
+        // New headphones restart the sound engine. Every song and sound must be made again.
+        IEnumerator CheckDeviceChange()
+        {
+            Verify(AudioSettings.Reset(AudioSettings.GetConfiguration()),"sound engine restarted");
+            yield return Drawn;
+            for(int wait=0;wait<900&&!audioBus.MusicReady;wait++)yield return Drawn;
+            for(int wait=0;wait<3;wait++)yield return Drawn;
+            var songs=Array.FindAll(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.loop&&s.isPlaying);
+            Verify(songs.Length==1&&songs[0].clip,"music after a device change "+songs.Length);
+            SameSound(songs[0].clip,songs[0].clip.name);
+            audioBus.Cue("turn");
+            var voice=Array.Find(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.isPlaying&&s.clip&&s.clip.name=="den-luot-1");
+            Verify(voice!=null,"cue after a device change");
+            SameSound(voice.clip,"den-luot-1");
+        }
+
         static double CutWeight(int distance)
         {
             const int edge=3*48000/1000;
@@ -282,17 +298,25 @@ namespace MemeDuel
             foreach(string key in new[]{"hit-heavy","hit-final","heal"}){
                 heard.Clear();profile.familiar=0;
                 OpenProbe(key);
-                int launched=-1,cued=-1,met=-1,points=-1,horn=-1,n=0;
+                int launched=-1,cued=-1,met=-1,points=-1,still=-1,horn=-1,n=0;
+                float thud=0;
                 for(;n<1350&&(playingReplay||stage.Busy);n++){
                     int before=heard.Count;
                     yield return Drawn;
                     for(int i=before;i<heard.Count;i++){
                         if(heard[i]=="attack")launched=n;
-                        if(heard[i]=="damage")points=n;
+                        if(heard[i]=="damage"){
+                            points=n;
+                            string clip=Array.Find(audioBus.GetComponentsInChildren<AudioSource>(),
+                                s=>s.isPlaying&&s.clip&&(s.clip.name=="mat-diem-1"||s.clip.name.StartsWith("count ")))?.clip.name;
+                            Verify(clip!=null,"no counter sound in "+key);
+                            thud=(7+(clip[0]=='c'?int.Parse(clip.Substring(6)):0))*DuelAudio.CountTick;
+                        }
                         if(heard[i]=="horn")horn=n;
                         if(heard[i] is "directHit" or "finishHit")cued=n;
                     }
                     if(met<0&&stage.DirectContact)met=n;
+                    if(points>=0&&still<0&&stage.Striking&&stage.CounterTime>=1)still=n;
                     if(stage.Busy&&!Board.Over){
                         int low=Mathf.Min(stage.Points(0,Board.sides[0].lp),stage.Points(1,Board.sides[1].lp));
                         if(low<=2000)Verify(audioBus.Playing==Tune.Tense,"tense at "+low);
@@ -311,6 +335,7 @@ namespace MemeDuel
                 bool last=key=="hit-final";
                 Verify(heard.FindAll(k=>k=="damage").Count==1&&Math.Abs(points-met-(last?33:36))<=1,
                     "count cue follows the hit "+key+" "+points+"/"+met);
+                Verify(still>points&&Mathf.Abs((still-points)/30f-thud)<.06f,"the thud falls as the points stand still "+key+" "+points+"/"+still+" "+thud);
                 Verify(heard.FindAll(k=>k=="finishHit").Count==(last?1:0)&&
                     heard.FindAll(k=>k=="directHit").Count==(last?0:1),"one battle voice "+all);
                 Verify(heard.Contains("horn")==last&&heard.Contains("quake")==last&&heard.Contains("lose")==last,"only the last blow is a finish: "+all);
@@ -362,9 +387,24 @@ namespace MemeDuel
                 heard.Clear();
                 Board.cues=new[]{new Cue{kind=kind,text="",entry="",side=0,slot=-1,id=-1,dest=0,target=-1,paid=Array.Empty<Offering>()}};
                 stage.Play(Board,Board,true);
+                // A card that is set knocks when it is down, not when it leaves the hand.
+                bool laid=kind is "setunit" or "set";
+                Verify(!laid||heard.Count==0,"early knock of "+kind);
+                for(int n=0;laid&&heard.Count==0&&n<30;n++)stage.Tick(1/30f);
                 Verify(string.Join(" ",heard)==sound,"cue "+kind+": "+string.Join(" ",heard));
+                Verify(!laid||stage.LandsIn is >.05f and <.12f,"knock of "+kind+" "+stage.LandsIn);
                 stage.CancelScene();
             }
+            // The card drawn at the start of a turn is heard too, after the turn itself.
+            heard.Clear();
+            Board.sides[1].hand=new[]{-1};
+            Board.cues=Array.ConvertAll(new[]{"turn","draw"},kind=>
+                new Cue{kind=kind,text="",entry="",side=1,slot=-1,id=-1,dest=1,target=-1,paid=Array.Empty<Offering>()});
+            stage.Play(Board,Board,true);
+            Verify(string.Join(" ",heard)=="turn","the turn comes first: "+string.Join(" ",heard));
+            for(int n=0;heard.Count<2&&n<30;n++)stage.Tick(1/30f);
+            Verify(string.Join(" ",heard)=="turn draw","draw of a new turn: "+string.Join(" ",heard));
+            stage.CancelScene();
             // A long result stays with its match, and the decorating screen belongs to the lobby.
             audioBus.Cue("lose");
             Home();
@@ -379,27 +419,41 @@ namespace MemeDuel
             Verify(!heard.Contains("attack")&&heard.FindAll(c=>c=="slam").Count==1&&
                 heard.IndexOf("damage")>heard.IndexOf("slam")&&heard.IndexOf("horn")>heard.IndexOf("damage"),
                 "reduced direct strike before the meter and horn");
+            foreach(var (lead,other,want) in new[]{("turn","draw","turn draw"),("effect","return","move"),("effect","exile","move"),("return","effect","move")}){
+                heard.Clear();
+                Board.cues=Array.ConvertAll(new[]{lead,other},kind=>
+                    new Cue{kind=kind,text="",entry="",side=1,slot=-1,id=-1,dest=1,target=-1,paid=Array.Empty<Offering>()});
+                stage.Play(Board,Board,true);
+                Verify(string.Join(" ",heard)==want,"reduced "+lead+" "+other+": "+string.Join(" ",heard));
+                stage.CancelScene();
+            }
             foreach(float speed in new[]{.75f,2f}){
                 heard.Clear();
                 OpenProbe(Fight("fight-won",false,true));
                 rate=speed;
                 int impact=-1,broken=-1;
+                bool table=false;
                 for(int n=0;n<900&&(playingReplay||stage.Busy||n==0);n++){
                     int old=heard.Count;
                     yield return Drawn;
                     for(int i=old;i<heard.Count;i++){
-                        if(heard[i]=="slam")impact=n;
+                        if(heard[i]=="slam"){
+                            impact=n;
+                            table=Array.Exists(audioBus.GetComponentsInChildren<AudioSource>(),
+                                s=>s.isPlaying&&s.clip&&s.clip.name.StartsWith("strike "+StrikeSound.Card+"-"));
+                        }
                         if(heard[i]=="shatter")broken=n;
                     }
                 }
                 Debug.Log("SOUND reduced clash • "+speed+"x • "+string.Join(" ",heard)+" • "+impact+"/"+broken);
-                Verify(impact>=0&&impact==broken&&!heard.Contains("attack")&&heard.FindAll(c=>c=="slam").Count==1&&
+                Verify(table&&impact>=0&&impact==broken&&!heard.Contains("attack")&&heard.FindAll(c=>c=="slam").Count==1&&
                     heard.FindAll(c=>c=="shatter").Count==1,"reduced break on contact at "+speed);
             }
             rate=1;
             profile.reduced=false;
             audioBus.Heard=null;
             CheckSoundTransport();
+            yield return CheckDeviceChange();
         }
     }
 }

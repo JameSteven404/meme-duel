@@ -216,12 +216,12 @@ namespace MemeDuel
                 }
                 switch(c.kind){
                     case "trap":case "cancel": ScheduleSound("trap");break;
-                    case "summon":case "extra":break; // Timed to the landing in Motion.
+                    case "summon":case "extra":case "set":case "setunit":break; // Timed to the landing in Motion.
                     case "turn":ScheduleSound("turn");break;
                     case "attack":break; // A travelling card swishes. A reduced strike goes straight to contact.
                     case "spell":ScheduleSound("chain");break;
                     case "flip" when c.way=="flip":ScheduleSound(DuelAudio.Arrival(c.way,false));break;
-                    case "set":case "setunit":case "flip":case "turncard":ScheduleSound("flip");break;
+                    case "flip":case "turncard":ScheduleSound("flip");break;
                     case "draw":ScheduleSound("draw");break;
                     case "roll":ScheduleSound("coinland");break;
                     // The chain, the counter and the breaking card sound by themselves.
@@ -230,8 +230,14 @@ namespace MemeDuel
                     default:ScheduleSound("move");break;
                 }
             }
-            // With motion off, the compact attack fires its own break at contact.
-            if(reduced&&c.kind!="attack"&&previous!=null&&Array.Exists(goal.cues,e=>e.kind=="break"))sound?.Cue("shatter");
+            if(reduced&&previous!=null){
+                bool Told(string kind)=>Array.Exists(goal.cues,e=>e.kind==kind);
+                // With motion off, the compact attack fires its own break at contact.
+                if(c.kind!="attack"&&Told("break"))sound?.Cue("shatter");
+                // A card that changes place has no flight to wait for. Some scenes already opened with this sound.
+                if(c.kind is not ("draw" or "exile" or "return" or "sent" or "shown")&&(Told("draw")||Told("exile")||Told("return")))
+                    sound?.Cue(Told("draw")?"draw":"move");
+            }
             TimeBeats(full);
             // A chain that answers at once leaves no room for the cut-in.
             leaps&=dramatic||Duration>=Leap;
@@ -275,6 +281,10 @@ namespace MemeDuel
                 sealContactFrame=before<contact&&Elapsed>=contact-.00005f;
                 if(sealContactFrame)Elapsed=Mathf.Max(Elapsed,contact);
             }
+            // Asked before the end of the scene: a late frame can cross both the landing and the end.
+            if(!hit&&Shot.kind is "set" or "setunit"&&(reduced||Elapsed>=touchAt*Touchdown-DuelAudio.SetLead)){hit=true;
+                sound?.Cue("flip",from:reduced?DuelAudio.SetLead:0);
+            }
             if(Elapsed>=Duration){
                 // A fast review or one late frame can cross both impact and end.
                 if(reduced&&!lifeHit&&Shot.kind=="attack")Counters();
@@ -283,6 +293,8 @@ namespace MemeDuel
             }
             if(endingLength>0&&Elapsed>=bodyLength){EnterEnding();if(sealVictory)SealBeat();else EndingBeat();return;}
             Counters();
+            // Another cue may lead the scene, the turn itself above all. The card that leaves the deck still sounds.
+            if(!drew&&!dramatic&&Shot.kind!="draw"&&gaining[0]+gaining[1]>0&&DrawProgress(0)>0){drew=true;sound?.Cue("draw");}
             if(force>0 && Elapsed>=touchAt){Landing(Elapsed-touchAt);return;}
             if(dramatic){
                 if(heldPiles!=0&&ArtClock>=.45f)UpdateGraves();

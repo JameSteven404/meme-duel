@@ -188,6 +188,7 @@ namespace MemeDuel
         }
         // Quick to leave, slow to arrive.
         static float Travel(float t){t=Mathf.Clamp01(t);return Mathf.SmoothStep(0,1,1-(1-t)*Mathf.Sqrt(1-t));}
+        const float Touchdown=.963f;
         void Fly(Station zone,float p,int order)
         {
             var goal=OnTable(zone,zone.guard,zone.concealed);
@@ -195,7 +196,7 @@ namespace MemeDuel
             if(order>0)p=Mathf.InverseLerp(Mathf.Min(.4f,.2f*order),1,p);
             if(payLead>0)p=Mathf.InverseLerp(payLead,1,p);
             // Light cards are down a little before the end, and the real card fades in under the print.
-            float landed=force>0?1:.963f;
+            float landed=force>0?1:Touchdown;
             float f=Travel(p/landed);
             var start=order<starts.Count?starts[order]:null;
             // The rise carries the weight: a heavy card drops through the last quarter.

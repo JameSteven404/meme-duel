@@ -115,7 +115,7 @@ namespace MemeDuel
         float FightAt=>strike.Full?strike.WindUp/strike.Duration:.36f;
         float blow;
         bool Fighting=>Shot.kind=="attack"&&defender!=null;
-        internal bool SplitHeard=>Fighting&&broke;
+        internal bool SplitHeard=>Fighting&&broke&&strike.SplitCard;
         float AfterHit=>bodyLength-StrikePoint;
         // Everything after the blow is written for a full scene and squeezed into a short one.
         float FightPace=>Mathf.Max(1,.90f/AfterHit);
@@ -241,7 +241,12 @@ namespace MemeDuel
         void RemoveMotion(float p)
         {
             if(p<ExitAt&&Fighting)return;
-            if(!broke&&p>=ExitAt&&exits.Exists(e=>e.kind=="break")){broke=true;sound?.Cue("shatter");}
+            if(!broke&&p>=ExitAt){
+                broke=true;
+                if(exits.Exists(e=>e.kind=="break"))sound?.Cue("shatter");
+                // A card that leaves in one piece slides away, unless that is what the scene opened with.
+                else if(Shot.kind is not ("exile" or "return"))sound?.Cue("move");
+            }
             foreach(var e in exits){
                 if(e.zone==destination||secondary.Contains(e.zone))continue;
                 bool fighter=Fighting&&(e.zone==attacker||e.zone==defender);

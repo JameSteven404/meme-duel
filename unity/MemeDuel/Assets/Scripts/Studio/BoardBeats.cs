@@ -19,7 +19,7 @@ namespace MemeDuel
         StrikeTiming strike;
         int currentLink;
         string deferredSound;
-        bool broke,drawPhase,turnBanner,phaseBanner,sealVictory,deadly,beganOutro,wasReply;
+        bool broke,drew,drawPhase,turnBanner,phaseBanner,sealVictory,deadly,beganOutro,wasReply;
         readonly int[] gaining=new int[2];
         // Places in a hand whose card is still on its way back from the field.
         readonly HashSet<(int side,int index)> homing=new HashSet<(int,int)>();
@@ -73,7 +73,7 @@ namespace MemeDuel
             previousView=goalView=null;
             attacker=defender=null;
             heldPiles=0;
-            exits.Clear();broke=false;
+            exits.Clear();broke=drew=false;
             replies.Clear();
             ClearChainPlayback();
             replyTime=replyLength=bodyLength=endingLength=0;
