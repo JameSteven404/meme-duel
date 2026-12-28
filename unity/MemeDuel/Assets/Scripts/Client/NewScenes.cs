@@ -246,7 +246,7 @@ namespace MemeDuel
                         var turn=Made("turn","Lượt "+Board.turn+" • Rút bài",Board.active,-1);
                         turn.id=-1;cues.Add(turn);
                         break;
-                    case "tossed":LoadCoin();Add("roll",e.n>0?"Mặt ngửa":"Mặt sấp",Math.Max(0,e.by),-1);break;
+                    case "tossed":LoadCoin();Add("roll",e.n>0?"Mặt ngửa":"Mặt sấp",Math.Max(0,e.by),-1,e.n);break;
                     case "targeted":aimed.Add(e);break;
                     case "activated":
                         if(e.n==1)EndChain();

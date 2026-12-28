@@ -160,13 +160,13 @@ namespace MemeDuel
             }
             if(!Lone)tales.RemoveAll(t=>t.reached.Count==0&&!changes.ContainsValue(t.cue.by)&&Tosses(t).Length==0);
             causes=changes.Count>0||tales.Exists(t=>t.reached.Count>0||!Lone);
-            if(Lone)tales[0].hit=Telling?.36f:.54f;
+            if(Lone)tales[0].hit=Telling?Arrives(tales[0]):.54f;
             else for(int i=0;i<tales.Count;i++){
                 // Each has its own moment, and a long chain does not hold up the match.
                 float one=1.25f,step=tales.Count<2?0:Mathf.Min(.75f,2f/(tales.Count-1));
                 taleLength=one+step*(tales.Count-1);
                 var t=tales[i];
-                t.start=i*step/taleLength;t.end=(i*step+one)/taleLength;t.hit=Mathf.Lerp(t.start,t.end,.36f);
+                t.start=i*step/taleLength;t.end=(i*step+one)/taleLength;t.hit=Mathf.Lerp(t.start,t.end,Arrives(t));
             }
             if(tales.Count==0)return;
             resultAt=lifeAt=tales[0].hit;
@@ -266,8 +266,9 @@ namespace MemeDuel
             }
         }
         Cue[] Tosses(Tale t)=>Array.FindAll(goalView.cues,e=>e.kind=="roll"&&e.by==t.cue.by);
-        // A coin has fallen before anything that depends on it happens.
+        // A coin has fallen before anything that depends on it happens, and the line only leaves then.
         const float CoinDown=.84f;
+        float Arrives(Tale t)=>Tosses(t).Length>0?.5f:.36f;
         void RingCoins(float p)
         {
             foreach(var t in tales){
@@ -288,7 +289,8 @@ namespace MemeDuel
                 // It ends its turns with the side up that it fell on.
                 Picture(Central(new Vector2(x,at.y-96*up),96*Mathf.Max(.05f,Mathf.Abs(Cos(turn))),96),coin[Cos(turn)<0?1-side:side],Alpha(Color.white,seen));
                 if(fall<1)continue;
-                var tag=R(x-56,at.y+52,112,30);
+                // On the side away from the name of the card, which is also clear of the phase disc.
+                var tag=R(x-56,t.cue.side==0?at.y+52:at.y-82,112,30);
                 Box(tag,Alpha(Ink,.93f*seen),5);
                 Mid(tag,tossed[n].text,17,Alpha(side==0?Sun:Ivory,seen),Face.Bold,11);
             }
@@ -358,7 +360,7 @@ namespace MemeDuel
                 Mid(tag,name,17,Alpha(Color.white,seen),Face.Bold,10);
             }
             if(played)DrawCoins(t,source,p,r);
-            float start=played?.40f:.13f,run=Ease(start,r,p),line=Ease(start,start+.05f,p)*(1-Ease(r+.08f,r+.22f,p));
+            float start=Mathf.Max(played?.40f:.13f,Tosses(t).Length>0?r*CoinDown:0),run=Ease(start,r,p),line=Ease(start,start+.05f,p)*(1-Ease(r+.08f,r+.22f,p));
             float hitAge=Mathf.InverseLerp(r,r+.24f,p);
             foreach(var at in t.reached){
                 var u=(at-source).normalized;

@@ -224,6 +224,7 @@ namespace MemeDuel
             if(Array.Exists(links,l=>l.outcome=="negated"))names.Add("negated");
             bool turns=Array.Exists(Board.cues,c=>c.kind=="turn");
             foreach(var c in Board.cues){
+                if(c.kind=="roll")Verify(c.text==(c.n>0?"Mặt ngửa":"Mặt sấp"),"the coin shows the side it is said to show");
                 // A card that tells its own effect looks different for a monster, a spell and a trap, and for each seat.
                 if(c.way=="alone")names.Add("alone-"+c.kind+"-"+c.side+(turns?"-turn":""));
                 // And each kind of thing that an effect does is told in its own way.
