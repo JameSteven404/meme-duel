@@ -35,7 +35,8 @@ namespace MemeDuel
         public bool Busy => Duration>0 && Elapsed<Duration;
         internal float LandsIn=>(dramatic?staging.Open:touchAt)-Elapsed;
         public bool PlannedSpotlight=>Busy&&dramatic;
-        public bool Spotlight => PlannedSpotlight&&!contact&&!FullOverlay;
+        // While a card still points at the place, the table keeps its numbers.
+        public bool Spotlight => PlannedSpotlight&&!contact&&!FullOverlay&&!Pointing;
         public int Channel {get;private set;}
         public Cue Shot {get;private set;}
         public int Damage {get;private set;}
