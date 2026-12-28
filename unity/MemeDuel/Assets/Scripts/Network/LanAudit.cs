@@ -770,7 +770,9 @@ namespace MemeDuel
             }else if(host){
                 enterIP=true;manualIP="127.0.0.1";
                 yield return Drawn;Snap("host");
-                yield return Press("TẠO PHÒNG LAN");
+                // "Hủy chờ" takes the very place of this button.
+                yield return HitTwice(Control("TẠO PHÒNG LAN"),"double click to host");
+                Verify(RoomLocked,"a double click keeps the room it opens");
                 yield return NetworkWait(()=>roomInvite!=null,"listen");
                 yield return CheckInvitationLifetime();
                 Verify(roomCode!=null&&!showCode&&roomPort>=1024,"one-time credential");

@@ -175,6 +175,9 @@ namespace MemeDuel
             Select(id,false);
             modal=Window.Inspect;
         }
+        internal int SavedDecks=>slots.Count;
+        internal bool ShelfOpen=>modal==Window.Shelf;
+        internal bool Asking=>modal==Window.Confirm;
         internal bool Showing(int id)=>selected==id&&modal==Window.Inspect;
         internal bool HasSource(int id)=>sourceVisible&&sourceSelection==id;
         internal void ChangeDraftForTest()=>Edit(main[0],-1);

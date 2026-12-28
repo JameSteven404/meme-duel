@@ -448,7 +448,8 @@ namespace MemeDuel
             var previous=page;
             try{
                 if(isAudit&&printIndex!=null){RarityProof();return;}
-                GuardRepeatedPress();
+                // Nobody else sees a spent press. The settings would take it for a change of mind about the reset.
+                if(GuardRepeatedPress())return;
                 TrackFieldTap();
                 TrackCarry();
                 bool popup=overlay!=Overlay.None;

@@ -53,6 +53,8 @@ namespace MemeDuel
         float captionScale;
 
         Window modal, underneath;
+        // For the guard against double clicks. A new deck on the shelf counts, or one double click saves two copies.
+        internal object PressLayer => (modal, isEditor, sourceVisible, slots.Count);
         Action confirmed;
         string confirmTitle, confirmBody, confirmButton;
         string query = "", notice, issue;

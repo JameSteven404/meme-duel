@@ -287,6 +287,56 @@ namespace MemeDuel
             storyPending=false;profile.unlocked=1;
             OpenRoute(Route.Story);
             Verify(page==Place.Chapters&&chaptersPick==1,"preview the campaign deck before the next episode");
+            yield return TourDoublePress();
+        }
+        // On each of these spots the first press puts another control under the pointer.
+        IEnumerator TourDoublePress()
+        {
+            Home();yield return Drawn;
+            yield return HitTwice(Control(DockLabel(6)),"dock");
+            Verify(page==Place.Setup&&overlay==Overlay.None,"a double click on the dock starts no match");
+            yield return Press("Xem từng lá");
+            yield return HitTwice(Control("Quay lại"),"close the deck list");
+            Verify(page==Place.Setup&&overlay==Overlay.None,"closing the deck list starts no match");
+            yield return HitTwice(Control("Trước",0),"back");
+            Verify(page==Place.Home&&overlay==Overlay.None,"going back opens no journey");
+
+            yield return Press("Kho bài");
+            int kept=libraryRoom.SavedDecks;
+            yield return HitTwice(Control("SỬA BỘ"),"edit");
+            Verify(libraryRoom.SavedDecks==kept,"opening the editor saves no copy");
+            do{
+                kept=libraryRoom.SavedDecks;
+                yield return HitTwice(Control("Lưu bản sao"),"save a copy");
+                Verify(libraryRoom.SavedDecks==kept+1,"one copy for a double click");
+            }while(kept+1<5);
+            yield return HitTwice(Control("Tủ bộ bài"),"shelf");
+            Verify(libraryRoom.ShelfOpen,"the shelf stays open");
+            // The lower edge of the fifth delete button lies on the button that confirms it.
+            kept=libraryRoom.SavedDecks;
+            var delete=controls.FindAll(c=>c.label=="Xóa")[4].rect;
+            yield return HitTwice(new Vector2(delete.center.x,delete.yMax-8),"delete");
+            Verify(libraryRoom.Asking&&libraryRoom.SavedDecks==kept,"the question waits for an answer");
+            yield return Press("Hủy");
+            yield return Press("Đóng");
+            yield return HitTwice(Control("Quay lại"),"leave the editor");
+            Verify(page==Place.Library,"leaving the editor stays in the collection");
+
+            Home();yield return Drawn;
+            yield return Press("Cài đặt");
+            yield return HitTwice(Control("Đặt lại mục này"),"reset");
+            Verify(resetPending,"the reset still asks");
+            yield return HitTwice(Control("Đặt lại"),"confirm the reset");
+            Verify(!resetPending&&overlay==Overlay.Options,"the settings stay open after a reset");
+            yield return Press("Đã xong");
+
+            BeginLines(0,0);
+            while(lineNumber+1<dialogue.Length)TalkNext();
+            while(lineAge<.2f)yield return Drawn;
+            var reply=controls.Find(c=>c.label=="Trả lời").rect;
+            yield return HitTwice(new Vector2(reply.center.x,reply.yMax-8),"reply");
+            Verify(deciding&&lineChoice==0,"both answers can be read first");
+            Home();yield return Drawn;
         }
 
         IEnumerator TourLessonStep(int expected)
