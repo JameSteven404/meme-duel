@@ -98,7 +98,7 @@ namespace MemeDuel
             var pose=from.HasValue&&!from.Value.back?Between(from.Value,goal,down):goal;
             // A light card is down a little early and the real one comes up under the print.
             float fade=force>0?1:1-Mathf.InverseLerp(touchAt-.12f,touchAt,t);
-            if(fade<1)destination.face.enabled=destination.shadow.enabled=true;
+            if(fade<1)Reveal(destination,true);
             float fall=touchAt-LeapFall;
             float dark=Ease(LeapUp,LeapUp+.2f,t)*(1-Ease(fall+.1f,touchAt-.06f,t));
             Box(R(0,0,1600,900),Alpha(Night,.62f*dark));

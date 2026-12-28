@@ -25,7 +25,7 @@ namespace MemeDuel
         float nextProp;
         readonly ConcurrentQueue<(string name, float[] pcm)> prepared = new ConcurrentQueue<(string, float[])>();
         GameObject bus;
-        AudioSource links, arrival, accent, body, meter, joke, coin;
+        AudioSource wind, links, arrival, accent, body, meter, joke, coin;
         AudioSource button, hover, clock, preview;
         string previewKind;
         float nextPreview, nextPreviewDuck;
@@ -49,6 +49,7 @@ namespace MemeDuel
             bus = new GameObject("Duel audio");
             bus.transform.SetParent(transform, false);
             for (int i = 0; i < songs.Length; ++i) songs[i] = Source(true);
+            wind = Source();
             links = Source();
             arrival = Source();
             accent = Source();
@@ -216,7 +217,13 @@ namespace MemeDuel
             }
         }
         /// <summary>Linkup takes the zero-based chain index. The other approved kinds go through their takes in turn.</summary>
-        public void Cue(string kind, int variant = 0)=>PlayCue(kind,variant,0);
+        public void Cue(string kind, int variant = 0, float from = 0)
+        {
+            startAt=from;
+            try{PlayCue(kind,variant,0);}finally{startAt=0;}
+        }
+        // Seconds of a file to leave out at its start.
+        float startAt;
         public void SceneryCue(int id,float x)=>PlayCue("prop",id,x);
         public void MateCue(int index,float x)=>PlayCue("mate",index,x);
         // The giant key sounds like the arcade pad.
@@ -279,6 +286,8 @@ namespace MemeDuel
                 case "hover": s=hover;break;
                 case "tap": case "skip": s=button;break;
                 case "clock": s=clock;break;
+                // It blows on while the match opens behind it.
+                case "passage": s=wind;break;
                 case "coin": case "coinland": s=coin;break;
                 case "cadence": s=cadence;break;
                 case "parade": s=parade;break;
@@ -383,11 +392,12 @@ namespace MemeDuel
             bool follows = Array.IndexOf(timed, s) >= 0;
             if (capture != null)
             {
-                capture.Play(s, pcm, follows);
+                capture.Play(s, pcm, follows, startAt * Rate);
                 return;
             }
             s.pitch = follows ? speed : 1f;
             s.clip = clip;
+            s.time = startAt < clip.length ? startAt : 0;
             s.Play();
             if (paused && follows) s.Pause();
         }

@@ -163,11 +163,12 @@ namespace MemeDuel
             bool table=stage.IsDuel,wardrobe=stage.IsStudio;
             int look=stage.studioIndex;
             bool close=stage.CloseMate,own=stage.FieldStand;
+            var film=stage.Selection;bool prints2D=stage.PrintsOnly;
             stage.CancelScene();stage.Remove();
             DuelStage.Stone=stone;
             stage=new DuelStage(transform,db,prints){sound=audioBus,HandPrint=HandPrint,live=true};
             stage.Resize(Screen.width/(float)Math.Max(1,Screen.height));
-            stage.studioIndex=look;
+            stage.studioIndex=look;stage.Selection=film;stage.PrintsOnly=prints2D;
             stage.SetMode(table,wardrobe);
             if(close){stage.InspectMate(true);stage.MatchStand(own);}
             if(Board!=null&&page==Place.Arena)stage.State(Board);
@@ -183,7 +184,7 @@ namespace MemeDuel
             companions[0]=inMatch?DuelFamiliar.Safe(match.mine):profile.familiar;
             companions[1]=inMatch?DuelFamiliar.Safe(match.rival):RivalPet(profile.familiar);
             float shake=profile.reduced?0:profile.shake==0?1:profile.shake==1?.43f:0;
-            if(page==Place.Arena&&packet!=null&&(stage.reduced!=profile.reduced||stage.Shake!=shake)){
+            if(page==Place.Arena&&packet!=null&&(stage.reduced!=profile.reduced||stage.Shake!=shake||stage.ClipOnScreen&&prints.ClipsOn&&profile.stillCards)){
                 if(stage.Busy){stage.CancelScene();stage.State(Board);replayFrozen=false;}
                 if(profile.reduced&&dealing)EndDeal();
             }
@@ -272,6 +273,7 @@ namespace MemeDuel
                     clipDraft?.Tick(LocalClipVolume);
                     if(overlay!=Overlay.None){clipDraft?.Pause();dragCue=false;}
                 }
+                stage.PacePets(page!=Place.Arena||!isReview?1:replayFrozen?0:rate);
                 if(overlay==Overlay.None){
                     bool paused=page==Place.Arena && isReview && replayFrozen;
                     var tempo=page==Place.Arena && isReview?rate:1;

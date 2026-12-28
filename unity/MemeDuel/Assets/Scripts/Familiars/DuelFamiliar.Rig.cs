@@ -169,10 +169,13 @@ namespace MemeDuel
             Pose();
         }
 
+        // How fast time runs for it: a replay can be slower, faster or stopped.
+        internal float Pace=1;
         void LateUpdate()
         {
             if (root == null || !Application.isPlaying || defending) return;
             float dt=Time.captureDeltaTime>0?Time.captureDeltaTime:Mathf.Min(Time.unscaledDeltaTime,.075f);
+            dt*=Pace;
             if (!reducedMotion) clock += dt;
             elapsed += dt;
             Pose();

@@ -85,19 +85,28 @@ namespace MemeDuel
         {
             if(Busy)sound?.DropAction();
             if(Spotlight)sound?.Cue("skip");
-            if(destination!=null)destination.face.enabled=destination.shadow.enabled=destination.occupied;
-            foreach(var slot in secondary)slot.face.enabled=slot.shadow.enabled=slot.occupied;
+            if(destination!=null)Reveal(destination,destination.occupied);
+            foreach(var slot in secondary)Reveal(slot,slot.occupied);
             secondary.Clear();
             entries.Clear();
             RestoreTable();
+            // Over before the table is drawn again: a broken half must fall to where a finished ending leaves it.
+            Duration=0;
             ClearBeats();
-            Duration=Elapsed=force=PeakBoard=PeakNeighbor=0;
+            Elapsed=force=PeakBoard=PeakNeighbor=0;
             NeighborCount=0;
             gifts.Clear();giftsAt.Clear();
             ResetObjects();
             destination=null;playsClip=clipOpen=leaps=false;
             LookBase();
         }
+        // A card that has not arrived has nothing under it yet either. One that only turns keeps what it stands on.
+        void Reveal(Station s,bool on)
+        {
+            s.face.enabled=s.shadow.enabled=on;
+            if(s.zone==Zone.Unit&&(on||Shot.kind!="turncard"))for(int n=0;n<s.stack.Length;n++)s.stack[n].enabled=on&&!s.concealed&&n<s.count;
+        }
+        internal bool EarlyStack=>destination!=null&&Shot.kind!="turncard"&&destination.zone==Zone.Unit&&!destination.face.enabled&&Array.Exists(destination.stack,r=>r.enabled);
         // A successful arrival carries the public cost from Rust. A rewind or a
         // reconnect in the middle of a chain needs no private move history.
         void Collect(Board from,Cue cue)
@@ -176,7 +185,7 @@ namespace MemeDuel
                     if(place==null || place==destination || place.concealed || place.id!=next.id ||
                        secondary.Contains(place) || secondary.Count>=6)continue;
                     secondary.Add(place);
-                    place.face.enabled=place.shadow.enabled=false;
+                    Reveal(place,false);
                 }
                 if(full) Duration=(letGo!=null&&letGo==destination&&secondary.Count==0?.36f:.56f)+.07f*secondary.Count;
                 // Ordinary summons keep the table in view. Only the first public arrival
@@ -191,11 +200,11 @@ namespace MemeDuel
                 Collect(previous,c);
                 staging=SummonTiming.For(Channel,c.way=="special",playsClip,gifts.Count);
                 Duration=staging.Contact;
-                if(destination!=null)destination.face.enabled=destination.shadow.enabled=false;
+                if(destination!=null)Reveal(destination,false);
             }else{
                 if(destination!=null && destination.occupied && !reduced){
                     simpleFly=true;
-                    destination.face.enabled=destination.shadow.enabled=false;
+                    Reveal(destination,false);
                     // A flat print travels through the 2D overlay to the projected zone.
                 }
                 if(c.kind=="attack"){
@@ -276,7 +285,10 @@ namespace MemeDuel
                 if(!hit&&Elapsed>=staging.Open-DuelAudio.BossLead){hit=true;sound?.Cue(DuelAudio.Arrival(Shot.way,true));}
                 if(!shown&&Elapsed>=staging.Accent){shown=true;if(Boss(Shot.id)&&metBosses.Add(Shot.id))sound?.Cue("boom");}
             }else{
-                if(!hit&&Shot.kind is "summon" or "extra"&&Elapsed>=touchAt-DuelAudio.SummonLead){hit=true;sound?.Cue(DuelAudio.Arrival(Shot.way,false));}
+                if(!hit&&Shot.kind is "summon" or "extra"&&Elapsed>=touchAt-DuelAudio.SummonLead){hit=true;
+                    // With less motion the card is there at once, so its sound starts at the blow.
+                    sound?.Cue(DuelAudio.Arrival(Shot.way,false),from:reduced?DuelAudio.SummonLead:0);
+                }
                 Normal(ActionTime);
             }
         }

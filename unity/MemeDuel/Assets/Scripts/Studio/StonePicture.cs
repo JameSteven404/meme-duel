@@ -146,7 +146,7 @@ namespace MemeDuel
             var foot=new Slip("stand"+stand+"-"+side);
             foot.Rise(relief,nx);foot.Paint(sheet.px,sheet.w,sheet.h,0,top,light*(skin==Meme?stand==0?1:1/StandShade:stand==0?StandShade:1));
             Weave(sheet,relief,nx,ny,(seat==0?top:sheet.h)/(float)high,seat,hole);
-            if(states!=null)sheet.states=Array.ConvertAll(states,p=>State(sheet,under,relief,nx,ny,high,top,hole,p,tone));
+            if(states!=null)sheet.states=Array.ConvertAll(states,p=>State(sheet,under,relief,nx,ny,high,top,hole,p,tone,gate==ring?default:rim.GateRows(seat)));
             Crack(sheet,seat,true);
             if(sheet.states!=null)foreach(var state in sheet.states)Crack(state,seat,false);
             return sheet;
@@ -182,13 +182,15 @@ namespace MemeDuel
             // Both openings share one atlas tile. Replace the banished part
             // up to the grout line in both layers. The opposite side is rotated.
             // These dimensions are local to the mesh baker, not screen pixels.
+            static int Edge(int rows,int seat)=>Mathf.RoundToInt(rows*(seat==0?.474f:.563f));
+            public (int from,int to) GateRows(int seat)=>seat==0?(y,y+Edge(h,seat)):(y+Edge(h,seat),y+h);
             public void UseGate(Slip tile,int seat)
             {
                 if((x,y,w,h,i0,j0,gx,gy)!=(tile.x,tile.y,tile.w,tile.h,tile.i0,tile.j0,tile.gx,tile.gy))
                     throw new InvalidDataException("Hai khung mộ và khu loại không cùng kích thước.");
                 void Transfer(int at,int stride,int rows)
                 {
-                    int edge=Mathf.RoundToInt(rows*(seat==0?.474f:.563f));
+                    int edge=Edge(rows,seat);
                     int from=at+(seat==0?0:edge*stride);
                     Buffer.BlockCopy(tile.raw,from,raw,from,(seat==0?edge:rows-edge)*stride);
                 }
@@ -231,7 +233,7 @@ namespace MemeDuel
             }
         }
         // One state of a moving graveyard: a picture of its own over the hole, with depths twice as fine.
-        static Sheet State(Sheet all,byte[] under,Vector3[] relief,int nx,int ny,int high,int top,RectInt hole,Slip p,Vector3 tone)
+        static Sheet State(Sheet all,byte[] under,Vector3[] relief,int nx,int ny,int high,int top,RectInt hole,Slip p,Vector3 tone,(int from,int to) gate)
         {
             float cx=all.w/(nx-1f),cy=high/(ny-1f);
             int left=Mathf.FloorToInt(hole.xMin*cx),up=Mathf.Max(top,Mathf.FloorToInt(hole.yMin*cy));
@@ -244,12 +246,18 @@ namespace MemeDuel
                 if(row>=p.y&&row<p.y+p.h)Buffer.BlockCopy(under,from+(p.x-left)*4,s.px,to+(p.x-left)*4,p.w*4);
             }
             p.Paint(s.px,s.w,s.h,left,up,tone);
+            // The part of the banished zone keeps the frame chosen for it. The table already has it.
+            bool Gate(float row)=>row>=gate.from&&row<gate.to;
+            for(int j=0;j<s.h;j++){
+                int row=up+s.h-1-j;
+                if(Gate(row))Buffer.BlockCopy(all.px,((all.h-1-(row-top))*all.w+left)*4,s.px,j*s.w*4,s.w*4);
+            }
             int m=hole.width*2+1,n=hole.height*2+1;
             s.at=new Vector3[m*n];s.uv=new Vector2[m*n];
             for(int j=0;j<n;j++)for(int i=0;i<m;i++){
                 float gx=hole.xMin+i*.5f,gy=hole.yMin+j*.5f;
                 bool edge=i==0||j==0||i==m-1||j==n-1;
-                var at=edge?new Vector3(0,99,0):p.At(gx*cx,gy*cy);
+                var at=edge||Gate(gy*cy)?new Vector3(0,99,0):p.At(gx*cx,gy*cy);
                 if(at.y>=90){
                     int a=Mathf.Min((int)gx,nx-2),b=Mathf.Min((int)gy,ny-2);
                     at=Vector3.Lerp(Vector3.Lerp(relief[b*nx+a],relief[b*nx+a+1],gx-a),Vector3.Lerp(relief[(b+1)*nx+a],relief[(b+1)*nx+a+1],gx-a),gy-b);

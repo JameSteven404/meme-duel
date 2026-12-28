@@ -136,6 +136,7 @@ namespace MemeDuel
                 if(hidden)for(int i=0;i<m.bites.Count;i++)m.bites[i]=(m.bites[i].id,m.bites[i].at+dt,m.bites[i].flown);
                 bool coming=!hidden&&Busy&&!dramatic&&!reduced&&(ActionTime>.62f&&activated==null&&activeTo.HasValue&&Shot.side==seat||
                     ActionTime>.35f&&spent.Exists(c=>c.side==seat));
+                if(reduced)m.bites.Clear();
                 bool eating=m.bites.Count>0&&!hidden;
                 bool look=pit.occupied&&(pit.pointed||pit.glowing)&&!eating;
                 float want=eating||coming||look||clock<m.until?1:0,was=m.gape;

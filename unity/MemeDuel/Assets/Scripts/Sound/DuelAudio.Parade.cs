@@ -16,7 +16,7 @@ namespace MemeDuel
         void TimelineSources()
         {
             parade=Source();cadence=Source();companion=Source();
-            var dedicated = new[]{links,arrival,body,meter,joke,companion,parade,cadence,coin,accent};
+            var dedicated = new[]{wind,links,arrival,body,meter,joke,companion,parade,cadence,coin,accent};
             timed = new AudioSource[dedicated.Length + effects.Length + props.Length];
             dedicated.CopyTo(timed, 0);
             effects.CopyTo(timed, dedicated.Length);

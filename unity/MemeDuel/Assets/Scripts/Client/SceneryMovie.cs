@@ -81,6 +81,7 @@ namespace MemeDuel
             yield return SettleTable();
             yield return Frames(27);
             yield return TryOrnament(2,25);
+            Pop(Overlay.Pause);yield return Frames(12);
             yield return ShowControl("Góc toàn sân");
             yield return TryOrnament(11,26);
             yield return TryOrnament(5,24);

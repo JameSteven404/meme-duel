@@ -124,8 +124,8 @@ namespace MemeDuel
                 ShowZone(Find(Zone.Grave,c.side),previousView.sides[c.side]);
             }
             if(destination!=null&&(simpleFly||dramatic))
-                destination.face.enabled=destination.shadow.enabled=false;
-            foreach(var slot in secondary)slot.face.enabled=slot.shadow.enabled=false;
+                Reveal(destination,false);
+            foreach(var slot in secondary)Reveal(slot,false);
             foreach(var e in goalView.cues)
                 if(e.kind=="trap"||e.kind=="cancel")pets[e.side].React("trap");
             if(Shot.kind=="attack"||Shot.kind=="summon"||Shot.kind=="extra")

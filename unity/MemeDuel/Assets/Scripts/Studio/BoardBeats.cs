@@ -21,6 +21,8 @@ namespace MemeDuel
         string deferredSound;
         bool broke,drawPhase,turnBanner,phaseBanner,sealVictory,deadly,beganOutro,wasReply;
         readonly int[] gaining=new int[2];
+        // Places in a hand whose card is still on its way back from the field.
+        readonly HashSet<(int side,int index)> homing=new HashSet<(int,int)>();
         public bool Responding => Busy && replyTime<replyLength;
         public float BeatProgress=>Responding?replyTime/replyLength:Finale?OutroTime/endingLength:Mathf.Clamp01(Elapsed/Mathf.Max(.01f,touchAt));
         public int LinkNow=>Responding?currentLink+1:0;
@@ -50,7 +52,9 @@ namespace MemeDuel
         public bool HideDraw(int side,int index)
         {
             if(Gone(side))return true;
-            if(!Busy||reduced||Finale||gaining[side]<=0)return false;
+            if(!Busy||reduced||Finale)return false;
+            if(homing.Contains((side,index)))return Responding||!dramatic&&!Spotlight&&ActionTime<.93f;
+            if(gaining[side]<=0)return false;
             int rank=goalView.sides[side].hand.Length-index;
             if(rank>gaining[side])return false;
             if(Responding)return true;
@@ -76,7 +80,7 @@ namespace MemeDuel
             strike=default;
             if(sound!=null)sound.ResultBreath=0;
             deferredSound=null;beganOutro=sealVictory=closing=worded=quaked=deadly=turnBanner=phaseBanner=false;
-            gaining[0]=gaining[1]=0;
+            gaining[0]=gaining[1]=0;homing.Clear();
         }
         // The final response can resolve in the same revision that announces it.
         // Include that public card. Never infer an unpublished response from an AI move.
@@ -114,6 +118,14 @@ namespace MemeDuel
                 fresh++;
             }
             gaining[0]=fresh;
+            foreach(var e in next.cues)if(e.kind=="return"&&e.n==1&&exits.Exists(x=>x.kind=="return"&&x.side==e.side&&x.id==e.id)){
+                int[] was=before.sides[e.side].hand,now=next.sides[e.side].hand;
+                // A back tells nothing, so the last ones that were not drawn stand for the returned cards.
+                for(int i=now.Length-1-gaining[e.side];i>=0;i--){
+                    if(now[i]>=0&&(now[i]!=e.id||!Fewer(now,was,e.id)))continue;
+                    if(homing.Add((e.side,i)))break;
+                }
+            }
             turnBanner=before.turn!=next.turn;
             phaseBanner=!turnBanner&&before.phase!=next.phase;
             BeginChainPresentation(before,next,full);

@@ -241,6 +241,7 @@ namespace MemeDuel
                 if(style.CalcHeight(new GUIContent(text),area.width)<=area.height+1)told.Add(text);
             };
             for(int n=0,frame=0;stage.Busy&&frame<3000;frame++){
+                Verify(!stage.EarlyStack,"no materials under a card that has not arrived");
                 if(!paused&&stage.Resolving){
                     // The menu stops a chain halfway, and it goes on from the same link.
                     int at=stage.LinkNow;float beat=stage.BeatProgress;paused=true;

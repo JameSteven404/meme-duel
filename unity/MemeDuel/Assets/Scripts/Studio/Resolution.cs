@@ -36,6 +36,8 @@ namespace MemeDuel
         public void PlayEnding(Board b)
         {
             if(reduced||!Closes(b))return;
+            // A match that ends before its first scene still has the hand of the replay before it.
+            reviewHand=false;
             StartOutro(b,EndLength);closing=true;
             EnterEnding();
         }

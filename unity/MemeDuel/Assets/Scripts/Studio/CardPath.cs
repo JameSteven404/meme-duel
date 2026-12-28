@@ -55,14 +55,17 @@ namespace MemeDuel
             return n>0;
         }
         // Where the card lay in the previous snapshot. The rival's hand only tells its size.
-        Pose? Origin(int seat,int id,float towards)
+        Pose? Origin(int seat,int id,float towards,int slot=-1)
         {
             if(previousView==null)return null;
             var old=previousView.sides[seat];var now=goalView.sides[seat];
             if(id>=0&&old.hand.Length>0&&old.hand[0]>=0&&Fewer(old.hand,now.hand,id)){
                 for(int i=old.hand.Length-1;i>=0;i--)if(old.hand[i]==id&&left.Add(i))return InHand(previousView,seat,i);
             }
-            if(id>=0)for(int n=0;n<old.supports.Length;n++){
+            // The slot that the link names comes first. Two set cards can leave together.
+            if(id>=0)for(int k=-1;k<old.supports.Length;k++){
+                int n=k<0?slot:k;
+                if((uint)n>=(uint)old.supports.Length)continue;
                 var a=old.supports[n];var b=now.supports[n];
                 if(a.id!=-2&&(a.id==id||a.hidden&&(b.id==id||a.id<0&&b.id==-2))&&(b.id==-2||a.hidden&&!b.hidden))
                     return OnTable(Find(Zone.Back,seat,n),false,a.hidden);
@@ -97,9 +100,9 @@ namespace MemeDuel
                 // Links already shown by an earlier revision stay where they are.
                 bool fresh=false;
                 foreach(var beat in chainBeats)fresh|=beat.phase==LinkPhase.Attach&&beat.index==i;
-                linkFrom.Add(fresh?Origin(replies[i].side,replies[i].id,800):null);
+                linkFrom.Add(fresh?Origin(replies[i].side,replies[i].id,800,replies[i].from):null);
             }
-            if(wasReply&&!dramatic)foreach(var link in replies)Spend(link.side,link.id);
+            if(wasReply&&!dramatic)foreach(var link in replies)Spend(link.side,link.id,link.from);
             if(simpleFly){
                 settling=dropped==destination&&Shot.side==0;
                 starts.Add(settling?(Pose?)null:Origin(Shot.side,destination.id,Bounds(destination).center.x));
@@ -125,11 +128,13 @@ namespace MemeDuel
                 }
             }
         }
-        void Spend(int side,int id)
+        void Spend(int side,int id,int slot)
         {
             var old=previousView.sides[side];var now=goalView.sides[side];
             if(!Fewer(now.grave,old.grave,id))return;
-            for(int n=0;n<old.supports.Length;n++){
+            for(int k=-1;k<old.supports.Length;k++){
+                int n=k<0?slot:k;
+                if((uint)n>=(uint)old.supports.Length)continue;
                 var s=old.supports[n];
                 if(s.id==-2||now.supports[n].id!=-2||s.id!=id&&!(s.hidden&&s.id<0)||spent.Exists(c=>c.side==side&&c.slot==n))continue;
                 spent.Add((id,side,n,OnTable(Find(Zone.Back,side,n),false,s.hidden),OnTable(Find(Zone.Grave,side),false,false)));
@@ -174,7 +179,7 @@ namespace MemeDuel
                 start=goal;
             }
             if(p>=landed&&force<=0){
-                zone.face.enabled=zone.shadow.enabled=true;
+                Reveal(zone,true);
                 alpha=1-Mathf.InverseLerp(landed,1,p);
             }
             if(!zone.concealed&&Shot.kind is "summon" or "extra"){

@@ -30,6 +30,7 @@ namespace MemeDuel
                 default:return 0;
             }
         }
+        internal bool ClipsOn=>clipsOn;
         public void LightTick(float clock,float dt,bool reduced,bool playClips)
         {
             reduceFoil=reduced;

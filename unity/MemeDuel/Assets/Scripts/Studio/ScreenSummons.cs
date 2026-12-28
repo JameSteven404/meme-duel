@@ -26,7 +26,11 @@ namespace MemeDuel
             if(printSignal)Object.Destroy(printSignal);
             if(hitInk)Object.Destroy(hitInk);
             if(paper){paper.Release();Object.Destroy(paper);}
-            for(int n=0;n<2;n++){halves[n]?.Drop();halves[n]=null;}
+            for(int n=0;n<2;n++){
+                halves[n]?.Drop();halves[n]=null;
+                // A picture still being made for this stage has nobody else to take it.
+                if(wanted[n].skin>=0&&laid[n]!=wanted[n])StoneArt.Forget(wanted[n].skin,wanted[n].ring,wanted[n].stand,n,wanted[n].gate);
+            }
             foreach(var badge in badges)Object.Destroy(badge);
             CloseSeal();
             DisposeSurface();

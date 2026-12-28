@@ -56,6 +56,7 @@ namespace MemeDuel
         public bool Impacting => Busy && contact;
         public float SinceContact=>contact?Elapsed-touchAt:-1;
         public float Weight=>force;
+        internal void PacePets(float pace){foreach(var pet in pets)if(pet)pet.Pace=pace;}
         public float Shake {get;set;}=1;
         public float PeakBoard { get; private set; }
         public float PeakNeighbor { get; private set; }
@@ -87,8 +88,8 @@ namespace MemeDuel
             ResetObjects();
             LookBase();
             contact=true;
-            destination.face.enabled=destination.shadow.enabled=true;
-            foreach(var slot in secondary)slot.face.enabled=slot.shadow.enabled=slot.occupied;
+            Reveal(destination,true);
+            foreach(var slot in secondary)Reveal(slot,slot.occupied);
             if(dramatic)sound?.Cue("slam",staging.Voice); // The sound of an ordinary summon already holds its landing.
             // Only a crushing tribute or a top-weight plain arrival cracks
             // stone. Other channels carry their own mark at the card edge.

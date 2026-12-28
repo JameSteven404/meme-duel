@@ -96,7 +96,7 @@ namespace MemeDuel
             Stopped(1,"Hết bài để rút");
             while(stage.OutroTime<.4f)yield return Drawn;
             stage.CancelScene();yield return Drawn;yield return Drawn;
-            Verify(showResult&&!stage.Announced(Board)&&stage.AtRest,"a skipped ending");
+            Verify(showResult&&!stage.Announced(Board)&&stage.AtRest&&stage.TableGone(0),"a skipped ending leaves the table as a finished one does");
             // Short effects and reduced motion have none.
             foreach(bool less in new[]{false,true}){
                 yield return Crowded();

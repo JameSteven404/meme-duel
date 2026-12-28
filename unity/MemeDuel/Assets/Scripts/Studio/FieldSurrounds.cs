@@ -13,7 +13,7 @@ namespace MemeDuel
         public static int SafePrint(int id)=>id>=0&&id<FieldCount?id:0;
         // These ids are also used in saved profiles, replays and the LAN handshake.
         static readonly string[] names={"Toàn cầu","Phố đèn lồng","Vịnh san hô","Trạm quỹ đạo"};
-        public static string FieldName(int style)=>names[style];
+        public static string FieldName(int style)=>names[SafePrint(style)];
         public static Color Accent(int style,int seat)=>style switch {
             1=>C(seat==0?0xffbd37:0xff793a),2=>C(0x43f6e8),3=>C(0xdbabff),
             _=>Team(seat)
@@ -69,6 +69,7 @@ namespace MemeDuel
         {
             ClearPreview();
             CancelScene();
+            ended=null;Rebuild();
             for(int seat=0;seat<2;seat++)DisplayWear(seat,8000);
             foreach(var cell in slots){
                 if(cell.zone==Zone.Unit&&cell.index>=5)cell.side=0;

@@ -116,7 +116,9 @@ namespace MemeDuel
                         if(e.from.Where==Zone.Deck&&e.Where==Zone.Hand)Add("draw","Rút 1 lá",e.side,-1);
                         else if(e.from.Where==Zone.Unit&&!e.OnTable){
                             string way=e.Where==Zone.Out?"exile":e.why=="by_battle"||e.why=="by_effect"?"break":"return";
-                            Add(way,(way=="exile"?"Loại khỏi ván • ":way=="break"?"Bị phá • ":"Rời sân • ")+name,e.from.side,e.from.slot);
+                            Add(way,(way=="exile"?"Loại khỏi ván • ":way=="break"?"Bị phá • ":"Rời sân • ")+name,e.from.side,e.from.slot,
+                                // 1: it goes to the hand on its own side, where the scene lets it land.
+                                e.Where==Zone.Hand&&e.side==e.from.side?1:0);
                         }
                         break;
                     case "summoned":

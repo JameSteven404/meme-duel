@@ -326,8 +326,7 @@ namespace MemeDuel
             else{
                 if(take=="effects"){
                     yield return RecordProbe("hit-heavy","Mướp đỡ đòn · 3.200 công");
-                    profile.neon=true;profile.skin=1;profile.familiar=3;
-                    yield return RecordProbe("lp-run","Quạc trúng ba đòn · 8.000 LP về 0");
+                    profile.neon=true;profile.skin=1;
                     profile.familiar=2;
                     yield return RecordProbe("heal","Hồi phục nửa sân · 300 lên 1.700 LP");
                     profile.neon=true;profile.skin=0;profile.familiar=0;

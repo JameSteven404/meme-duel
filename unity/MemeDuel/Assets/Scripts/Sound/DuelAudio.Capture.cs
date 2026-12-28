@@ -62,7 +62,8 @@ namespace MemeDuel
                 public float[] pcm;
                 public double at;
                 public float pan;
-                public bool follows;
+                // Not heard yet. A sound can start past its beginning, so its position does not tell.
+                public bool follows, fresh;
 
                 public readonly float[] tail = new float[2 * CutSamples];
                 public float lastGain;
@@ -72,8 +73,8 @@ namespace MemeDuel
                     float previous = lastGain;
                     lastGain = 0f;
                     if (pcm == null || speed == 0) return;
-                    // Play resets at to zero. Keep a new attack intact, even during a gain change.
-                    bool rise = smoothGain && at > 0 && previous < gain;
+                    // Keep a new attack intact, even during a gain change.
+                    bool rise = smoothGain && !fresh && previous < gain;
                     int first = Math.Max(0, length - tail.Length);
                     int end = pcm.Length / 2;
                     float left = gain * (1 - Mathf.Max(0, pan)), right = gain * (1 + Mathf.Min(0, pan));
@@ -97,6 +98,7 @@ namespace MemeDuel
                         block[i+1] += r;
                         if (i >= first) { tail[i-first] = l; tail[i-first+1] = r; }
                     }
+                    fresh = false;
                     if (at >= end) pcm = null;
                     else lastGain = gain;
                 }
@@ -151,7 +153,7 @@ namespace MemeDuel
                 foreach (var pair in voices)
                 {
                     var v = pair.Value;
-                    bool continuing = v.pcm != null && v.at > 0 && !(v.follows && owner.paused);
+                    bool continuing = v.pcm != null && !v.fresh && !(v.follows && owner.paused);
                     float gain = pair.Key == owner.cadence ? owner.musicGain : owner.fxGain;
                     Fade(v.tail, v.lastGain, continuing ? gain : 0);
                 }
@@ -188,14 +190,15 @@ namespace MemeDuel
 
             public bool Active(AudioSource source) => voices.TryGetValue(source, out var voice) && voice.pcm != null;
 
-            public void Play(AudioSource source, float[] pcm, bool follows)
+            public void Play(AudioSource source, float[] pcm, bool follows, double from)
             {
                 if (!voices.TryGetValue(source, out var voice))
                     voices.Add(source, voice = new Cursor());
                 voice.pcm = pcm;
                 voice.pan = source.panStereo;
                 voice.follows = follows;
-                voice.at = 0;
+                voice.at = from;
+                voice.fresh = true;
             }
 
             public void Stop(AudioSource source)
