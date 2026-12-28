@@ -48,13 +48,12 @@ namespace MemeDuel
             if(Standing())called=packet.view.summon;
         }
         // While a summon can still be stopped, its monster is in no zone of the rules. The table shows it where it is going.
-        // shortcut: the packet does not say its stance, so it stands in attack. Send the stance once cards are called in defence.
         bool Standing()
         {
             var s=packet.view.summon;
             if(s.id<0||s.how=="flip"||(uint)s.side>1||(uint)s.slot>6)return false;
             ref var place=ref Board.sides[s.side].units[s.slot];
-            if(place.id==-2)place=new Fighter{id=s.id,atk=db.cards[s.id].atk,def=db.cards[s.id].def,
+            if(place.id==-2)place=new Fighter{id=s.id,atk=db.cards[s.id].atk,def=db.cards[s.id].def,guard=s.guard,
                 marks=Array.Empty<Mark>(),overlay=Array.Empty<int>()};
             return place.id==s.id;
         }

@@ -60,7 +60,7 @@ namespace MemeDuel
         public override void Turn(int[] pool){base.Turn(pool);foreach(var t in targets)t.Turn(pool);}
         public override void Cross(){base.Cross();seat=Over(seat);foreach(var t in targets)t.Cross();}
     }
-    [Serializable] internal sealed class Arrival:Spot { public string how; }
+    [Serializable] internal sealed class Arrival:Spot { public string how; public bool guard; }
     [Serializable] internal sealed class Blow { public Spot from,to; public bool direct; }
     [Serializable] internal sealed class Happening:Spot
     {

@@ -92,6 +92,8 @@ pub struct SummonView {
     #[serde(flatten)]
     pub card: CardView,
     pub how: String,
+    /// Sẽ đứng thế thủ.
+    pub guard: bool,
 }
 /// Đòn đánh đang diễn ra. `to` để trống khi đánh trực tiếp, và cả khi mục tiêu đã rời sân: chỉ `direct` phân biệt được.
 #[derive(Clone, PartialEq, Debug, Default, Serialize)]
@@ -580,6 +582,7 @@ impl Duel {
                 }),
             fight: s
                 .fight
+                    guard: t.guard,
                 .as_ref()
                 .map_or(FightView::default(), |f| FightView {
                     from: eye.obj(f.from),

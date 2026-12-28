@@ -712,6 +712,31 @@ fn goi_thuong_them_khong_cong_don() {
     d.calm();
     assert!(d.can(Act::Summon, c), "lượt sau gọi lại được");
 }
+/// Chọn thủ rồi thì bàn vẽ thế thủ ngay lúc còn hỏi có ai chặn không.
+#[test]
+fn quai_dang_cho_goi_cho_biet_the_dung() {
+    for guard in [false, true] {
+        let mut s = real();
+        for code in ["AH-01", "CK-02"] {
+            s.unit(0, code);
+        }
+        let boss = s.extra(0, "BD-E1");
+        s.set(1, "AH-13");
+        let mut d = s.duel();
+        d.play(d.find(Act::Xyz, Some(boss)).unwrap()).unwrap();
+        while d.live.summon.is_none() {
+            let pick = usize::from(guard && d.q().ask == Ask::Stance);
+            d.play(pick).unwrap();
+        }
+        assert_eq!((d.q().ask, d.who()), (Ask::Respond, 1));
+        for me in [0, 1] {
+            let v = serde_json::to_value(d.view(me)).unwrap();
+            assert_eq!(v["summon"]["guard"], guard, "ghế {me}");
+        }
+        d.pass().calm();
+        assert_eq!(d.live.c(boss).guard, guard);
+    }
+}
 /// ZONE-6: quái giữ ô Extra không làm nguyên liệu được thì ô Extra kia không sáng.
 #[test]
 fn o_extra_thu_hai_chi_sang_khi_vao_duoc() {
