@@ -504,10 +504,11 @@ namespace MemeDuel
         void ExitGame(){allowQuit=true;Application.Quit();}
         void OnApplicationQuit()
         {
-            StopRoom();
+            // Once its room is gone, a network match passes for a free one and could be saved as that.
             FinishMoveSave();
             if(needsSave||ClockUnsaved)SaveGame();
             if(profileDirty)SaveProfile();
+            StopRoom();
             OnlineTunnel.WaitClosed();
         }
     }
