@@ -111,7 +111,7 @@ namespace MemeDuel
         {
             if(reduced||previousView==null)return;
             if(Lone)tales.Add(Begin(Shot));
-            else if(!dramatic&&Shot.kind is not ("attack" or "summon" or "extra")){
+            else if(!dramatic&&pointer==null&&Shot.kind!="attack"){
                 // A chain that stops to ask something first tells what it has done so far.
                 var links=wasReply?Array.ConvertAll(goalView.resolution,l=>l.link):goalView.chain;
                 for(int i=links.Length-1;i>=0;i--){
@@ -132,6 +132,10 @@ namespace MemeDuel
                 else if(e.kind is "damage" or "heal"&&e.way!="cost")Touch(t,DefendedUI(e.side));
                 else if(e.kind is "stopped" or "spared")Touch(t,Find(e.zone,e.side,e.slot));
                 else if(e.kind=="shown"&&e.slot>=0)Touch(t,Find(e.zone,e.side,e.slot));
+                else if(e.kind is "summon" or "extra"&&e.slot>=0){
+                    // A card that calls itself tells the rest from its new place.
+                    if(e.id==t.cue.id)t.at=Find(Zone.Unit,e.side,e.slot);else Touch(t,Find(Zone.Unit,e.side,e.slot));
+                }
             }
             for(int side=0;side<2;side++)for(int n=0;n<goalView.sides[side].units.Length;n++){
                 var was=previousView.sides[side].units[n];var now=goalView.sides[side].units[n];
@@ -225,7 +229,7 @@ namespace MemeDuel
         // The seconds of the scene in which this monster changes.
         float ChangeAt(Station s)=>changes.TryGetValue(s,out int by)?touchAt*HitAt(by):
             // What one card gave the others ends when that card breaks, not when it is struck.
-            Fighting&&strike.SplitCard&&s!=attacker&&s!=defender?StrikePoint+StrikeTiming.Split:ImpactTime;
+            Fighting&&strike.SplitCard&&s!=attacker&&s!=defender?StrikePoint+StrikeTiming.Split:Lands?LandTime:ImpactTime;
         // The monster this scene ends with. The match itself can already be a turn further.
         internal Fighter Goal(Station s,Fighter now)=>
             Busy&&!reduced&&goalView!=null&&s.zone==Zone.Unit?goalView.sides[s.side].units[s.index]:now;

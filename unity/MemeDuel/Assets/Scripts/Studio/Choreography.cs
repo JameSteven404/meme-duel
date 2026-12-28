@@ -130,6 +130,60 @@ namespace MemeDuel
             }
             return end;
         }
+        // The table between a chain and the blow that waited for it. Null: the packet is one scene.
+        // shortcut: only a plain fight is taken back. Add its other moves once more of them share a packet with a chain.
+        Board ChainEnd(Board was,Board now)
+        {
+            if(reduced||was==null||now.Over||!(now.resolution?.Length>0))return null;
+            int cut=Array.FindIndex(now.cues,e=>e.kind=="attack");
+            if(cut<0)return null;
+            var blow=now.cues[cut];
+            // A covered defender is turned up on the way to the blow.
+            while(cut>0&&now.cues[cut-1].by==0&&now.cues[cut-1].kind=="flip")cut--;
+            var early=new Cue[cut];Array.Copy(now.cues,early,cut);
+            var late=new Cue[now.cues.Length-cut];Array.Copy(now.cues,cut,late,0,late.Length);
+            if(!Array.TrueForAll(late,e=>e.kind=="attack"||e.by==0&&(e.kind is "flip" or "spared" or "changed"||e.kind=="damage"&&e.way=="by_battle"||
+                e.kind is "break" or "exile"&&e.zone==Zone.None&&e.to is Zone.Grave or Zone.Out or Zone.None)))return null;
+            var mid=now.Copy();
+            mid.cues=early;mid.chain=Array.Empty<ChainLink>();
+            mid.sides=Array.ConvertAll(now.sides,s=>s.Copy());
+            // What one card gave the others ends when it breaks.
+            bool wide=Array.Exists(late,e=>e.kind is "break" or "exile")&&!Array.Exists(early,e=>e.kind is "break" or "exile" or "return");
+            for(int side=0;side<2;side++){
+                var p=mid.sides[side];int row=side;
+                p.lp=was.sides[side].lp;
+                foreach(var e in early)if(e.side==side&&e.kind is "damage" or "heal")p.lp=Math.Max(0,p.lp+(e.kind=="heal"?e.n:-e.n));
+                p.units=(Fighter[])p.units.Clone();
+                for(int n=0;n<p.units.Length;n++){
+                    var old=was.sides[side].units[n];int at=n;
+                    ref var u=ref p.units[n];
+                    if(u.id<0||u.id!=old.id)continue;
+                    u.used=old.used;
+                    if(!wide||Array.Exists(early,e=>e.kind=="changed"&&e.side==row&&e.slot==at))continue;
+                    u.atk=old.atk;u.def=old.def;u.muted=old.muted;
+                }
+            }
+            foreach(var e in late){
+                if(e.kind is not ("flip" or "break" or "exile"))continue;
+                var old=was.sides[e.side].units[e.slot];
+                if(old.id==-2||!old.hidden&&old.id!=e.id||Array.Exists(early,c=>c.kind is "flip" or "turncard"&&c.side==e.side&&c.slot==e.slot))return null;
+                mid.sides[e.side].units[e.slot]=old;
+                if(e.kind=="flip")continue;
+                var home=mid.sides[e.dest];
+                foreach(int under in old.overlay)home.grave=Without(home.grave,under);
+                if(e.to==Zone.Grave)home.grave=Without(home.grave,e.id);
+                if(e.to==Zone.Out)home.@out=Without(home.@out,e.id);
+            }
+            return mid.sides[blow.side].units[blow.slot].id==-2||blow.target>=0&&mid.sides[blow.dest].units[blow.target].id==-2?null:mid;
+        }
+        // The pile before this card came to it.
+        internal static int[] Without(int[] pile,int id)
+        {
+            int at=Array.LastIndexOf(pile,id);
+            if(at<0)return pile;
+            var left=new List<int>(pile);left.RemoveAt(at);
+            return left.ToArray();
+        }
         void NextTurn()
         {
             var end=goalView;var turn=queued;
@@ -199,7 +253,13 @@ namespace MemeDuel
         {
             CancelScene();
             reviewHand=review;
-            if(TurnEnd(previous,goal) is Board end){goal=end;queuedFull=full;}
+            var whole=goal;queuedFull=full;
+            if(TurnEnd(previous,goal) is Board end)goal=end;
+            if(ChainEnd(previous,goal) is Board mid){
+                // The blow and what comes after it play from this table on.
+                goal=mid;queued=whole.Copy();queued.resolution=Array.Empty<ResolvedLink>();
+                queued.cues=new Cue[whole.cues.Length-mid.cues.Length];Array.Copy(whole.cues,mid.cues.Length,queued.cues,0,queued.cues.Length);
+            }
             State(goal);
             feeding=previous!=null;
             Shot=default;Damage=0;hit=shown=false;dramatic=false;simpleFly=false;
@@ -312,8 +372,8 @@ namespace MemeDuel
             }
             TimeBeats(full);
             // A chain that answers at once leaves no room for the cut-in.
-            leaps&=dramatic||Duration>=Leap;
-            playsClip&=dramatic||Duration>=CutIn;
+            leaps&=dramatic||!causes&&Duration>=Leap;
+            playsClip&=dramatic||!causes&&Duration>=CutIn;
             // Only a clip that has really been shown counts as seen.
             if(playsClip)metClips.Add(c.id);
             PlanLanding(enter,full);

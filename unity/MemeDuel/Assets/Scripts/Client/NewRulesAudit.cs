@@ -222,6 +222,12 @@ namespace MemeDuel
             var names=new List<string>();
             if(links.Length>1)names.Add("chain-"+links.Length);
             if(Array.Exists(links,l=>l.outcome=="negated"))names.Add("negated");
+            // A chain and the blow behind it are two scenes. The first must not show anything of the second.
+            if(links.Length>0&&Array.Exists(Board.cues,c=>c.kind=="attack")&&stage.Current(Board) is Board cut&&cut!=Board){
+                names.Add("chain-attack");
+                foreach(var c in Board.cues)if(c.kind=="attack"&&stage.Shot.kind!="attack")
+                    Verify(cut.sides[c.side].units[c.slot].id==c.id&&(c.target<0||cut.sides[c.dest].units[c.target].id!=-2),"both fighters still stand while the chain is told");
+            }
             bool turns=Array.Exists(Board.cues,c=>c.kind=="turn");
             foreach(var c in Board.cues){
                 if(c.kind=="roll")Verify(c.text==(c.n>0?"Mặt ngửa":"Mặt sấp"),"the coin shows the side it is said to show");

@@ -142,7 +142,7 @@ namespace MemeDuel
                 if((uint)n>=(uint)old.supports.Length)continue;
                 var s=old.supports[n];
                 if(s.id==-2||now.supports[n].id!=-2||s.id!=id&&!(s.hidden&&s.id<0)||spent.Exists(c=>c.side==side&&c.slot==n))continue;
-                spent.Add((id,side,n,OnTable(Find(Zone.Back,side,n),false,s.hidden),OnTable(Find(Zone.Grave,side),false,false),0,true));
+                spent.Add((id,side,n,OnTable(Find(Zone.Back,side,n),false,false),OnTable(Find(Zone.Grave,side),false,false),0,true));
                 return;
             }
         }
@@ -205,7 +205,10 @@ namespace MemeDuel
             var goal=OnTable(zone,zone.guard,zone.concealed);
             // Partners follow one after another, so two cards never cross on their way.
             if(order>0)p=Mathf.InverseLerp(Mathf.Min(.4f,.2f*order),1,p);
-            if(payLead>0)p=Mathf.InverseLerp(payLead,1,p);
+            float lead=payLead;
+            // Each waits for the line of the link that calls it.
+            if(causes)foreach(var e in entries)if(Find(Zone.Unit,e.side,e.slot)==zone)lead=HitAt(e.by);
+            if(lead>0)p=Mathf.InverseLerp(lead,1,p);
             // Light cards are down a little before the end, and the real card fades in under the print.
             float landed=force>0?1:Touchdown;
             float f=Travel(p/landed);

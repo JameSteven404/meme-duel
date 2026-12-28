@@ -9,8 +9,10 @@ namespace MemeDuel
         Material hitInk;
         bool lifeHit,countHeard,quipChecked;
         // A monster changes the others when it lands, not while it is still in the air.
+        bool Lands=>!reduced&&simpleFly&&Shot.kind is "summon" or "extra";
+        float LandTime=>force>0?touchAt:touchAt*.963f;
         float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:
-            !reduced&&simpleFly&&Shot.kind is "summon" or "extra"?force>0?touchAt:touchAt*.963f:touchAt*(causes?lifeAt:.5f);
+            Lands&&!causes?LandTime:touchAt*(causes?lifeAt:.5f);
         float Remaining=>Mathf.Max(.04f,(lifeSteps.Count>0?touchAt*lifeSteps[0].at:bodyLength)-ImpactTime);
         public float PointFeedback=>!Busy||Responding||Finale?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
         public float CounterTime=>strike.Full?Mathf.InverseLerp(strike.CountAt,strike.CountEnd,StrikeAge):

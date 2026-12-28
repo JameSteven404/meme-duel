@@ -114,11 +114,7 @@ namespace MemeDuel
                 if(place.id!=-2)continue;
                 place=was;
                 var home=Board.sides[gone.side];
-                if(gone.Where!=Zone.Grave)continue;
-                var pile=new List<int>(home.grave);
-                int top=pile.LastIndexOf(gone.id);
-                if(top>=0)pile.RemoveAt(top);
-                home.grave=pile.ToArray();
+                if(gone.Where==Zone.Grave)home.grave=DuelStage.Without(home.grave,gone.id);
             }
         }
         void TellEvents(Board before)
