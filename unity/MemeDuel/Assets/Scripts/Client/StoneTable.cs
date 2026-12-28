@@ -99,13 +99,26 @@ namespace MemeDuel
             if(Event.current.type!=EventType.Repaint)return false;
             var final=stage.Goal(s,u);
             u=stage.Stats(s,u,out var before,out float changing);
+            StatPlate(u,r,above,slotWidth);
+            if(u.id<0||u.hidden||changing<0)return false;
+            // What the effect did, in plain numbers, above the card it did it to.
+            int gain=final.atk!=before.atk?final.atk-before.atk:final.def-before.def;
+            // It stays for a moment after the numbers have stopped, then gives the picture back.
+            float show=Mathf.Clamp01(changing/.08f)*(1-Mathf.Clamp01((changing-1.02f)/.2f));
+            if(gain==0||show<=0)return false;
+            Outlined(R(r.center.x-80,r.center.y-24-26*Mathf.SmoothStep(0,1,changing/.3f),160,48),(gain>0?"+":"")+gain,34,Alpha(gain>0?C(0x5fe3ff):C(0xff6b74),show),Face.Count,TextAnchor.MiddleCenter,0,4,true);
+            return true;
+        }
+        void StatPlate(in Fighter u,Rect r,bool above,float slotWidth)
+        {
+            if(Event.current.type!=EventType.Repaint)return;
             // No ground: the outline alone carries the numbers over stone, print and dark skins.
             // Attack always precedes defence. The one that counts in this stance is large and white.
             float x=r.center.x,y=StatLine(r,above,u.guard),k=StatScale(slotWidth),line=3*k;
             void Number(Rect at,string text,int px,Color ink)=>Outlined(at,text,px,ink,Face.Count,TextAnchor.MiddleCenter,0,line,true);
             if(u.id<0||u.hidden){
                 Outlined(R(x-r.width*.6f,y-14,r.width*1.2f,28),"THỦ  •  ÚP",Mathf.RoundToInt(17*k),Ivory,Face.Bold,TextAnchor.MiddleCenter,11,line);
-                return false;
+                return;
             }
             var entry=db.cards[u.id];
             bool link=entry.style=="link",guard=u.guard&&!link;
@@ -129,14 +142,6 @@ namespace MemeDuel
             }
             Value(false,u.atk,entry.atk,a);
             if(!link)Value(true,u.def,entry.def,d);
-            if(changing<0)return false;
-            // What the effect did, in plain numbers, above the card it did it to.
-            int gain=final.atk!=before.atk?final.atk-before.atk:final.def-before.def;
-            // It stays for a moment after the numbers have stopped, then gives the picture back.
-            float show=Mathf.Clamp01(changing/.08f)*(1-Mathf.Clamp01((changing-1.02f)/.2f));
-            if(gain==0||show<=0)return false;
-            Outlined(R(x-80,r.center.y-24-26*Mathf.SmoothStep(0,1,changing/.3f),160,48),(gain>0?"+":"")+gain,34,Alpha(gain>0?C(0x5fe3ff):C(0xff6b74),show),Face.Count,TextAnchor.MiddleCenter,0,4,true);
-            return true;
         }
 
         void StoneMarks(Station s,Rect r,bool can,bool over)

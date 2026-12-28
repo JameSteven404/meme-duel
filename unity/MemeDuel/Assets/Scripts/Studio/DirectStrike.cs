@@ -18,6 +18,21 @@ namespace MemeDuel
         float StrikePoint=>strike.Full?strike.WindUp:touchAt*(Direct?ArrivalAt:FightAt);
         public float StrikeAge=>Elapsed-StrikePoint;
         bool Connected=>Direct&&Shot.n>0;
+        // What a fighter counts for, shown at the place it struck from until its card breaks: the numbers decide the blow.
+        internal bool InFight(Station s,out Fighter u,out int seat)
+        {
+            bool strikes=s==attacker;
+            seat=strikes?Shot.side:Shot.dest;u=default;
+            if(previousView==null||!strikes&&s!=defender||exits.Exists(e=>e.zone==s&&ActionTime>=LeaveAt(e)))return false;
+            u=previousView.sides[seat].units[strikes?Shot.slot:Shot.target];
+            var now=Goal(s,u);
+            if(!u.hidden){
+                if(now.id==u.id)u=Stats(s,u,out _,out _);
+            }else if(faceDefender>=0&&ActionTime>=.38f*FightAt)
+                // Defend() has turned it face up by now. One that falls leaves only its printed numbers.
+                u=now.id==faceDefender?now:new Fighter{id=faceDefender,atk=db.cards[faceDefender].atk,def=db.cards[faceDefender].def,guard=u.guard};
+            return true;
+        }
         float Severity=>Connected?Mathf.Clamp01(Shot.n/3200f):0;
         float Power=>Connected?(deadly?1.18f:.64f+.46f*Severity):.18f;
 

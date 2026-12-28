@@ -339,7 +339,10 @@ namespace MemeDuel
         void Zones()
         {
             foreach(var s in stage.slots){
-                if(stage.Acting(s))continue;
+                if(stage.Acting(s)){
+                    if(stage.InFight(s,out var fighter,out int seat))StatPlate(fighter,stage.PrintBounds(s,fighter.guard),seat==1,stage.SlotBounds(s).width);
+                    continue;
+                }
                 Rect hit=stage.Bounds(s),r=stage.SlotBounds(s);
                 var p=Board.sides[s.side];
                 bool home=s.side==0,ready=home&&!stage.Busy;
