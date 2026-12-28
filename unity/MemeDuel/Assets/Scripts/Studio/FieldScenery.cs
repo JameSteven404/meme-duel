@@ -31,7 +31,7 @@ namespace MemeDuel
         sealed class HalfScene
         {
             public Transform holder;
-            public readonly Prop[] props=new Prop[ObjectsPerSeat];
+            public Prop[] props=System.Array.Empty<Prop>();
         }
         readonly HalfScene[,] variants=new HalfScene[2,FieldCount];
         readonly HalfScene[] playing=new HalfScene[2];
@@ -46,7 +46,7 @@ namespace MemeDuel
             if(playing[seat]!=null)playing[seat].holder.gameObject.SetActive(false);
             var scene=variants[seat,style]??=BuildScene(seat,style);
             playing[seat]=scene;
-            scene.holder.gameObject.SetActive(!Stone);
+            scene.holder.gameObject.SetActive(true);
             foreach(var p in scene.props)p.Reset(reduced);
         }
 
@@ -54,6 +54,9 @@ namespace MemeDuel
         {
             bool near=seat==0;
             var result=new HalfScene{holder=Node(FieldName(style)+(near?" • 1":" • 2"),dressing).transform};
+            // The stone table never shows them.
+            if(Stone)return result;
+            result.props=new Prop[ObjectsPerSeat];
             float sign=near?-1:1;
             var tint=Accent(style,seat);
             var plan=streetPlan[seat]??=Perimeter(near);
@@ -129,7 +132,7 @@ namespace MemeDuel
         }
         void TickScenery(float dt)
         {
-            // The stone table hides these.
+            // The stone table has none of these.
             if(Stone&&!ViewingItem)return;
             for(int n=0;n<2;n++){
                 var list=playing[n].props;
@@ -169,7 +172,7 @@ namespace MemeDuel
             for(int n=0;n<2;n++){
                 platforms[n].Hover(key==SeatKey(n,false)||key==SeatKey(n,true));
                 if(playing[n]==null)continue;
-                for(int j=0;j<ObjectsPerSeat;j++)
+                for(int j=0;j<playing[n].props.Length;j++)
                     playing[n].props[j].hover=key==n*ObjectsPerSeat+j?segment:-1;
             }
         }
@@ -178,7 +181,7 @@ namespace MemeDuel
         void WakePerimeter(Vector3 origin)
         {
             int seat=origin.z<0?0:1;
-            if(playing[seat]==null)return;
+            if(Stone||playing[seat]==null)return;
             int segment=Mathf.Clamp(7+Mathf.RoundToInt(origin.x/2.018f),3,11);
             playing[seat].props[StreetSlot].Start(segment,false);
         }

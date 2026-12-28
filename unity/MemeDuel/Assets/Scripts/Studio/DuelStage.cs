@@ -172,7 +172,7 @@ namespace MemeDuel
         {
             for(int side=0;side<2;side++){
                 int style=SafePrint(skin),id=DuelFamiliar.Safe(side==0?mine:rival);
-                if(variants[side,style]==null){
+                if(!Stone&&variants[side,style]==null){
                     (variants[side,style]=BuildScene(side,style)).holder.gameObject.SetActive(false);
                     return false;
                 }
