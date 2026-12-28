@@ -179,6 +179,7 @@ namespace MemeDuel
             var pick=Picks[n];
             eventsSeen=0;
             if(pick.act=="back"){
+                after.undone=true;
                 if(stepLog<history.Count)history.RemoveRange(stepLog,history.Count-stepLog);
                 logFocus=chainFocus=-1;
             }else if(!Array.Exists(Picks,p=>p.act=="back"))stepLog=history.Count;

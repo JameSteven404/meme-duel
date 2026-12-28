@@ -129,6 +129,8 @@ namespace MemeDuel
             int payment=-1,mark=0;
             bool shown=false,standing=Standing();
             ResolvedLink[] film=null;
+            // A price that was taken back pays for nothing that follows.
+            if(packet.undone){openCost.Clear();owed.Clear();}
             for(int k=0;k<openChain.Count;k++)if(openChain[k].link.acts>0){var seen=openChain[k];seen.link.acts=-1;openChain[k]=seen;}
             // What happened since the last word about the chain is the work of this link.
             void Claim(int n)
