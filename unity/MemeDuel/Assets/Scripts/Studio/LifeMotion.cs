@@ -8,8 +8,8 @@ namespace MemeDuel
     {
         Material hitInk;
         bool lifeHit,countHeard,quipChecked;
-        // A monster changes the others when it lands, not while it is still in the air.
-        bool Lands=>!reduced&&simpleFly&&Shot.kind is "summon" or "extra";
+        // A card changes the others when it lands, not while it is still in the air.
+        bool Lands=>!reduced&&simpleFly&&(Shot.kind is "summon" or "extra" or "set" or "setunit");
         float LandTime=>force>0?touchAt:touchAt*.963f;
         float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:
             Lands&&!causes?LandTime:touchAt*(causes?lifeAt:.5f);
