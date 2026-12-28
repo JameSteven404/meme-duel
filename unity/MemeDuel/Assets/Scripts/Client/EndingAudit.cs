@@ -106,6 +106,13 @@ namespace MemeDuel
                 Verify(showResult&&CardsOf(0)>0,"straight to the result "+less);
                 profile.reduced=profile.shortEffects=false;Apply();
             }
+            // Escape leaves a finished match like "Về sảnh", and asks first when it is not saved.
+            stage.CancelScene();
+            needsSave=true;saveIssue="Chưa lưu được ván.";Back();
+            Verify(page==Place.Arena&&overlay==Overlay.Abandon,"Escape asks before an unsaved result is lost");
+            ClosePopup();
+            needsSave=winReceiptPending=false;saveIssue=null;Back();yield return Drawn;
+            Verify(page==Place.Home&&overlay==Overlay.None,"Escape leaves a finished match for the lobby");
             // In a replay the table comes back, and a step back brings every card.
             OpenProbe("hit-final");
             bool seen=false;

@@ -331,15 +331,16 @@ namespace MemeDuel
             }
             if(CarryKeys())return;
             if(Input.GetKeyDown(KeyCode.Escape)){Back();return;}
-            if(page==Place.Field){if(overlay==Overlay.None)FieldKeys();return;}
-            if(page==Place.Themes){if(overlay==Overlay.None)ThemeKeys();return;}
             if(Input.GetKeyDown(KeyCode.F1)){
                 if(overlay==Overlay.Help)ClosePopup();
+                // These pages have no "Cách chơi" to press either.
                 else if((overlay==Overlay.Pause||overlay==Overlay.None)&&!RoomInterrupted&&
-                    (page==Place.Home||page==Place.Arena||page==Place.Academy||page==Place.Setup))
+                    page is not (Place.Library or Place.Framing or Place.Lines or Place.Field))
                     Pop(Overlay.Help);
                 return;
             }
+            if(page==Place.Field){if(overlay==Overlay.None)FieldKeys();return;}
+            if(page==Place.Themes){if(overlay==Overlay.None)ThemeKeys();return;}
             if(overlay!=Overlay.None||passage?.Landed==false)return;
             if(page==Place.Home){LobbyKeys();return;}
             if(page==Place.Academy){StudyKeys();return;}
@@ -352,7 +353,7 @@ namespace MemeDuel
             if(page==Place.Framing){FrameKeys();return;}
             if(page==Place.ClipRoom){ClipKeys();return;}
             if(page==Place.Lines){
-                if(Input.GetKeyDown(KeyCode.Space)||Input.GetKeyDown(KeyCode.Return))TalkNext();
+                if(Input.GetKeyDown(KeyCode.Space)||Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter))TalkNext();
                 return;
             }
             if(page==Place.Toss){if(Input.GetKeyDown(KeyCode.Space))SkipCoin();return;}
@@ -402,6 +403,7 @@ namespace MemeDuel
                 else if(dealing)SkipDeal();
                 else if(stage.Busy){stage.CancelScene();replayFrozen=false;}
                 else if(isReview)ExitReview();
+                else if(showResult&&!NetworkMatch)LeaveResult();
                 else if(PhaseMenu){phaseMenu=null;GUIReset();}
                 else if(hasChoice)GUIReset();
                 else Pop(Overlay.Pause);
@@ -448,7 +450,8 @@ namespace MemeDuel
             var previous=page;
             try{
                 if(isAudit&&printIndex!=null){RarityProof();return;}
-                GuardRepeatedPress();
+                // Nobody else sees a spent press. The settings would take it for a change of mind about the reset.
+                if(GuardRepeatedPress())return;
                 TrackFieldTap();
                 TrackCarry();
                 bool popup=overlay!=Overlay.None;

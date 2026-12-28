@@ -65,6 +65,11 @@ namespace MemeDuel
             foreach(string code in DuelLanguage.Codes){
                 Verify(DuelLanguage.Select(code),"language "+code);
                 profile.language=code;
+                // The text of a tray button marked with a key is 106 wide, the choice on the reply switch 90.
+                foreach(var (label,size,room) in new[]{("Thế công",20,104),("Tự động",16,88),("Luôn hỏi",16,88),("Không hỏi",16,88)})
+                    foreach(string word in DuelLanguage.Display(label).Split(' '))
+                        Verify(DuelLanguage.Script(word)!=0||G.Width(word,G.Unbroken(label,size,room),Face.Bold,true)<=room,
+                            "no word of a button is broken "+code+" "+word);
                 yield return Screens();
             }
             G.Drawn=old;G.Placed=null;
@@ -143,6 +148,13 @@ namespace MemeDuel
             Pop(Overlay.Help);yield return Laid("help");ClosePopup();
             Pop(Overlay.Language);yield return Laid("languages");overlay=Overlay.None;
             yield return Crowded();
+            var asked=replies;
+            foreach(Replies way in Enum.GetValues(typeof(Replies))){
+                replies=way;yield return Frames(3);
+                Verify(controls.Exists(c=>c.label=="Đáp trả"),"the reply switch is on the table");
+                foreach(string fault in badText)if(fault.EndsWith(" "+ReplyValue))layoutFaults.Add(DuelLanguage.Code+"\treplies\t"+fault);
+            }
+            replies=asked;
             Pop(Overlay.Pause);yield return Laid("pause");ClosePopup();
             OpenLog();yield return Laid("journal");ClosePopup();
             Inspect(db.Id("MM-E1"));yield return Laid("card");ClosePopup();

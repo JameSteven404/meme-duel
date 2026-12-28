@@ -39,8 +39,11 @@ namespace MemeDuel
         // QA sends the same pointer transitions through IMGUI as a mouse.
         CardPointer cardProbe;
         bool probeRepeat;
-        Overlay firstPressOverlay;
-        bool firstPressOnDrop,firstPressOnCommand;
+        object firstPressLayer;
+        bool firstPressOnCommand;
+        // All that one press can swap under a resting pointer. Tabs, steppers and switches stay out: they may be pressed fast.
+        object PressLayer=>(page,overlay,pendingDrop!=null,RoomLocked,deciding,studySummary,clipPage,pendingOutfit!=null,
+            resetPending,seeSource,chainFocus<0,logFocus<0,stage.CloseMate,libraryRoom?.PressLayer);
         bool Carrying=>carry!=null&&carry.moving;
         Rect ActivateHere=>R(722,stage.ToUI(Vector3.zero).y-40,156,79);
         CardPointer CardEvent
@@ -65,24 +68,24 @@ namespace MemeDuel
         }
         // A second mouse-down must not press what lies underneath the reader,
         // pass after closing the chain, or execute a command replacing a card.
-        // Keep rapid toggles and paging within the same sheet working.
-        void GuardRepeatedPress()
+        // Nor may it cancel the room, confirm the question or start the match that the first one brought up.
+        // Keep rapid toggles and paging within the same sheet working. True when the press is spent.
+        bool GuardRepeatedPress()
         {
-            if(page!=Place.Arena)return;
             bool test=isAudit&&Probe.HasValue;
-            if(CardEvent!=CardPointer.Press&&!(test&&ProbeClick&&Event.current.type==EventType.Repaint))return;
+            if(CardEvent!=CardPointer.Press&&!(test&&ProbeClick&&Event.current.type==EventType.Repaint))return false;
             bool repeat=test?probeRepeat:Event.current.clickCount>1;
             if(!repeat){
-                firstPressOverlay=overlay;
-                firstPressOnDrop=pendingDrop!=null;
+                firstPressLayer=PressLayer;
                 // Commands open over the field. Once they close, the same spot is a target.
                 firstPressOnCommand=page==Place.Arena&&pendingDrop==null&&(InsideCommands||PhaseMenu);
-                return;
+                return false;
             }
-            bool changed=overlay!=firstPressOverlay||firstPressOnDrop!=(pendingDrop!=null);
             bool command=page==Place.Arena&&overlay==Overlay.None&&pendingDrop==null&&
                 (firstPressOnCommand||HasCommands&&CommandArea.Contains(Mouse)||!isReview&&OnSeal);
-            if(changed||command)ConsumeCardEvent();
+            if(!command&&PressLayer.Equals(firstPressLayer))return false;
+            ConsumeCardEvent();
+            return true;
         }
         bool HoldCard(Rect rect,Zone zone,int side,int index,int id,bool pile=false)
         {

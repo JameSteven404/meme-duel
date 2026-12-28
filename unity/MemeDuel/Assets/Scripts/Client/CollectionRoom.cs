@@ -53,6 +53,8 @@ namespace MemeDuel
         float captionScale;
 
         Window modal, underneath;
+        // For the guard against double clicks. A new deck on the shelf counts, or one double click saves two copies.
+        internal object PressLayer => (modal, isEditor, sourceVisible, slots.Count);
         Action confirmed;
         string confirmTitle, confirmBody, confirmButton;
         string query = "", notice, issue;
@@ -1745,7 +1747,7 @@ namespace MemeDuel
             bool hover = Hot(close);
             Border(close, hover ? Rail : Card, hover ? Mint : Thin, 6);
             Mid(close, "×", 34, hover ? Mint : Ivory, Face.Bold);
-            if (Hit(close, "Đóng") || !panel.Contains(Mouse) && Hit(R(0, 0, 1600, 900))) Escape();
+            if (Hit(close, "Đóng") || !panel.Contains(Mouse) && Hit(R(0, 0, 1600, 900), bars: true)) Escape();
         }
 
         void Inspect(Action<int> openFraming)

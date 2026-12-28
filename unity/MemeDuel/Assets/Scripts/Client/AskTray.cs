@@ -34,7 +34,7 @@ namespace MemeDuel
                 return empty||replies==Replies.Never||packet.view.ask.closing?Array.FindIndex(Picks,p=>p.act=="pass"):-1;
             }
         }
-        static readonly Rect ReplyArea=R(1408,752,184,40);
+        static readonly Rect ReplyArea=R(1408,752,184,40),ReplyValue=R(1492,752,90,40);
         // A long list of commands stands in the same place, and then nothing can be asked anyway.
         void ReplySwitch()
         {
@@ -42,8 +42,10 @@ namespace MemeDuel
             bool hot=Hot(ReplyArea);
             Pane(ReplyArea);
             Text(R(1420,752,74,40),"Đáp trả",15,Pale,Face.Bold,TextAnchor.MiddleLeft,false,11);
-            Text(R(1492,752,90,40),replies==Replies.Auto?"Tự động":replies==Replies.Always?"Luôn hỏi":"Không hỏi",16,
-                hot?Ivory:replies==Replies.Never?RoseText:Mint,Face.Bold,TextAnchor.MiddleRight,false,11);
+            string way=replies==Replies.Auto?"Tự động":replies==Replies.Always?"Luôn hỏi":"Không hỏi";
+            bool two=Wraps(way,13,Face.Bold,ReplyValue);
+            Text(ReplyValue,way,two?Unbroken(way,16,ReplyValue.width-2):16,hot?Ivory:replies==Replies.Never?RoseText:Mint,
+                Face.Bold,TextAnchor.MiddleRight,two,11);
             if(!Hit(ReplyArea,"Đáp trả"))return;
             // The question on screen stays open, so passing through "Không hỏi" cannot throw it away.
             replies=(Replies)(((int)replies+1)%3);keepAsk=Board;askedOf=null;GUIReset();
@@ -372,7 +374,7 @@ namespace MemeDuel
             string place=PlaceName(chosen);
             if(room<150)Text(R(576,812,112,56),db.Shown(chosen.id),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,12,true);
             else{
-                Text(R(at,710,room,28),db.Shown(chosen.id),19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13,true);
+                SummaryText(R(at,710,room,28),db.Shown(chosen.id),19,Ivory,Face.Bold,13,verbatim:true);
                 SummaryText(R(at,740,room,64),chosen.text.Length>0?DuelLanguage.Sentence(chosen.text,chosen.words):OnlyFlips(faces[reply])?"Lật lá này lên mà chưa dùng hiệu ứng nào.":place,16,C(0xd3dbf5),align:TextAnchor.UpperLeft);
             }
             // The reader at the left may be showing the opposing link. Keep a

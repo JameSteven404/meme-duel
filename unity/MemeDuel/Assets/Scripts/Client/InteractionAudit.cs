@@ -288,6 +288,9 @@ namespace MemeDuel
             Verify(PhaseMenu,"the ways out are open");
             yield return HitPoint(ReplyArea.center,"beside the ways out");
             Verify(replies==before&&!PhaseMenu,"a press outside only closes the ways out");
+            phaseMenu=Board;yield return Drawn;
+            yield return HitPoint(new Vector2(-100,450),"the black bar beside the ways out");
+            Verify(!PhaseMenu,"a press on the black bar closes them too");
             yield return HitPoint(ReplyArea.center,"Đáp trả");
             Verify(replies!=before,"the next press reaches the switch");
             replies=before;

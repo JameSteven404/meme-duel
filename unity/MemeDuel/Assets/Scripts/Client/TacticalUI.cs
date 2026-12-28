@@ -312,9 +312,9 @@ namespace MemeDuel
                 if(retryWin)RetryFreeWin();else LoadReplay(match);
                 return;
             }
-            if(Button(R(808,608,340,48),"Về sảnh")){
-                if(retryWin)Pop(Overlay.Abandon);else Home();
-            }
+            if(Button(R(808,608,340,48),"Về sảnh"))LeaveResult();
         }
+        // The buttons of the result and Escape go the same way: ask first when something is not saved.
+        void LeaveResult(){if(needsSave&&!string.IsNullOrEmpty(saveIssue)||FreeWinPending)Pop(Overlay.Abandon);else Home();}
     }
 }

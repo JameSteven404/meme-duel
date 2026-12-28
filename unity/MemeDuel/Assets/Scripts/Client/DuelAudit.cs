@@ -25,6 +25,14 @@ namespace MemeDuel
             G.Probe=noPointer;
             yield return Drawn;
         }
+        // A double click: the second press comes down where the first one may have put something else.
+        IEnumerator HitTwice(Vector2 at,string label)
+        {
+            yield return HitPoint(at,label);
+            probeRepeat=true;
+            yield return HitPoint(at,label+" again");
+            probeRepeat=false;
+        }
         IEnumerator Press(string label,int column=-1,bool prefix=false)
         {
             var i=controls.FindLastIndex(x=>(prefix?x.label.StartsWith(label,StringComparison.Ordinal):x.label==label)&&

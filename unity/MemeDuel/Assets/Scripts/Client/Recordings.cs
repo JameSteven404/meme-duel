@@ -204,7 +204,7 @@ namespace MemeDuel
                     Color tint=m.outcome==0?Mint:m.outcome==1?Rose:Sun;
                     Border(r,Hot(r)?Lit:Panel,Hot(r)?tint:Thin,12);
                     Box(R(69,y+13,5,52),tint,2);
-                    Mid(R(85,y+10,99,57),m.outcome==0?"Thắng":m.outcome==1?"Thua":"Hòa",22,tint,Face.Smash);
+                    Mid(R(85,y+10,116,57),m.outcome==0?"Thắng":m.outcome==1?"Thua":"Hòa",22,tint,Face.Smash);
                     string when=RecordingTime(m);
                     Text(R(206,y+5,198,34),when,17,Ivory,Face.Bold);
                     Text(R(206,y+37,196,33),m.episode>=0?"Câu chuyện  /  "+(m.episode+1):string.IsNullOrEmpty(m.practice)?"Đấu tự do":"Tập mở màn",15,Pale);

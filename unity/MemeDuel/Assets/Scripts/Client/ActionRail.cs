@@ -67,8 +67,8 @@ namespace MemeDuel
             if(go>=0&&PhaseWay(new Vector2(both?971:1068,512),go,rows)){phaseMenu=null;Answer(go);return;}
             if(end>=0&&PhaseWay(new Vector2(both?1131:1068,512),end,rows)){phaseMenu=null;if(PhaseHint&&picked==end)Answer(end);else AskEnd(end);return;}
             // A press anywhere else only closes the choice. Nothing under it answers.
-            var all=R(-400,-400,2400,1700);
-            if(Hit(all,null,true)||Hit(all,null,true,1)){phaseMenu=null;GUIReset();}
+            var all=R(0,0,1600,900);
+            if(Hit(all,null,true,0,true)||Hit(all,null,true,1,true)){phaseMenu=null;GUIReset();}
         }
         bool PhaseWay(Vector2 at,int action,int rows)
         {
@@ -132,6 +132,7 @@ namespace MemeDuel
             var ink=main?Ink:Ivory;
             float width=r.width-(focused?38:16);
             bool wrap=!priced&&Wraps(label,Math.Min(15,size-3),Face.Bold,R(0,0,width,0));
+            if(wrap)size=Unbroken(label,size,width-2);
             Text(R(r.x+8,r.y+(priced?4:0),width,priced?r.height*.54f:r.height),label,size,ink,Face.Bold,TextAnchor.MiddleCenter,wrap,13);
             if(priced)SummaryText(R(r.x+8,r.y+r.height*.54f,width,r.height*.42f),price,18,main?Ink:Sun,Face.Bold,12,TextAnchor.MiddleCenter);
             if(focused)ReturnMark(r,ink);
@@ -145,7 +146,9 @@ namespace MemeDuel
             if(DrawerFolded){
                 // The match waits for this, so it keeps the colour and the pulse of a card to use.
                 Border(tray,C(0x101629,.97f),Alpha(EffectLight,RimPulse),6,3);
-                Text(R(tray.x+13,tray.y,tray.width-46,tray.height),ByEffect?"Đáp trả":"Chọn lá",18,EffectLight,Face.Bold,TextAnchor.MiddleLeft,false,12);
+                var words=R(tray.x+13,tray.y,tray.width-46,tray.height);
+                string call=ByEffect?"Đáp trả":"Chọn lá";
+                Text(words,call,18,EffectLight,Face.Bold,TextAnchor.MiddleLeft,Wraps(call,12,Face.Bold,words),12);
                 VerticalPointer(tray.xMax-23,tray.center.y,false,EffectLight,8,3);
                 if(Hit(tray,"drawer/fold"))Unfold();
                 return false;

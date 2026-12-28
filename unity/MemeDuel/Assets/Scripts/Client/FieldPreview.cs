@@ -170,7 +170,7 @@ namespace MemeDuel
                 else if(Input.GetKeyDown(KeyCode.UpArrow))StepDecor(-1);
                 else if(Input.GetKeyDown(KeyCode.RightArrow)||Input.GetKeyDown(KeyCode.Tab))OpenDecor((decor+1)%4);
                 else if(Input.GetKeyDown(KeyCode.LeftArrow))OpenDecor((decor+3)%4);
-                else if(Input.GetKeyDown(KeyCode.Return))LeaveField();
+                else if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter))LeaveField();
                 else if(Input.GetKeyDown(KeyCode.Space)&&decor==DuelStage.Prints2D)OpenItem(lastProp);
                 else if(Input.GetKeyDown(KeyCode.Home))stage.AimField(decorAims[decor].x,decorAims[decor].y);
                 else if(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.D))

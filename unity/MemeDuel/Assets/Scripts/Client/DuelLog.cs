@@ -69,7 +69,7 @@ namespace MemeDuel
                 if(face&&!hasChain&&Hit(r,"log-card/"+k)){Inspect(id);return;}
             }
             if(pages>1)logPage=G.Page(R(panel.x+16,panel.yMax-50,240,44),logPage,pages);
-            if(!Hot(panel)&&Hit(R(0,0,1600,900),null,true))ClosePopup();
+            if(!Hot(panel)&&Hit(R(0,0,1600,900),null,true,0,true))ClosePopup();
         }
         void LogMaterials()
         {

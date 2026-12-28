@@ -253,7 +253,8 @@ namespace MemeDuel
         public static bool Inside=>Mouse.x>=0&&Mouse.y>=0&&Mouse.x<Size.x&&Mouse.y<Size.y;
         public static bool Hot(Rect r)=>!Block&&Inside&&r.Contains(Mouse);
         public static void ConsumePointer()=>Consumed=true;
-        public static bool Hit(Rect r,string note=null,bool quiet=false,int button=0)
+        // A press that only closes something may land on the black bars too.
+        public static bool Hit(Rect r,string note=null,bool quiet=false,int button=0,bool bars=false)
         {
             if(note!=null && !Block && Event.current.type==EventType.Repaint){
                 Inspected?.Invoke(note,r);
@@ -262,7 +263,7 @@ namespace MemeDuel
             var e=Event.current;
             bool click=Probe.HasValue?ProbeClick&&e.type==EventType.Repaint&&button==0:
                 e.type==EventType.MouseDown&&e.button==button;
-            if(!click||Consumed||!Hot(r))return false;
+            if(!click||Consumed||!Hot(r)&&!(bars&&!Block&&!Inside))return false;
             Consumed=true;
             if(!Probe.HasValue)e.Use();else ProbeClick=false;
             GUI.FocusControl(null);
@@ -277,10 +278,16 @@ namespace MemeDuel
             float pad=r.width>72?12:4;
             var inner=R(r.x+pad,r.y+3,r.width-2*pad,r.height-6);
             bool two=Width(label,13,Face.Bold)>inner.width-2;
-            string shown=DuelLanguage.Display(label);
-            if(two&&DuelLanguage.Script(shown)==0)foreach(string word in shown.Split(' '))
-                while(size>11&&Width(word,size,Face.Bold,true)>inner.width-2)size--;
+            if(two)size=Unbroken(label,size,inner.width-2);
             Text(inner,label,size,c,Face.Bold,TextAnchor.MiddleCenter,two,11);
+        }
+        // The type size at which the longest word of a label still fits on one line.
+        public static int Unbroken(string label,int size,float width)
+        {
+            string shown=DuelLanguage.Display(label);
+            if(DuelLanguage.Script(shown)==0)foreach(string word in shown.Split(' '))
+                while(size>11&&Width(word,size,Face.Bold,true)>width)size--;
+            return size;
         }
         // A row of controls with words of different length: one type size and the same air beside every word.
         // Where a language needs more than the row has, its longest labels take two lines.
