@@ -15404,6 +15404,19 @@
    "Lecture seule, sans sauvegarde",
    "Nur ansehen, ohne Speichern",
    "Sola lettura, senza salvare"
+  ],
+  "player.1178": [
+   "Trận đấu gặp lỗi. Có thể tải lại bản lưu.",
+   "Something went wrong in the duel. You can reload your save.",
+   "対戦中にエラーが発生しました。セーブデータを読み込み直せます。",
+   "대전 중 오류가 발생했어요. 저장한 대전을 다시 불러올 수 있어요.",
+   "对战中出现错误。你可以重新载入存档。",
+   "對戰中發生錯誤。你可以重新載入存檔。",
+   "Hubo un error en el duelo. Puedes volver a cargar la partida guardada.",
+   "Ocorreu um erro no duelo. Você pode recarregar a partida salva.",
+   "Une erreur est survenue pendant le duel. Vous pouvez recharger votre sauvegarde.",
+   "Im Duell ist ein Fehler aufgetreten. Du kannst deinen Spielstand neu laden.",
+   "Si è verificato un errore nel duello. Puoi ricaricare il salvataggio."
   ]
  }
 }

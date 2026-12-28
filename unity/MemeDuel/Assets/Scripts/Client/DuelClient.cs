@@ -268,7 +268,7 @@ namespace MemeDuel
             if(isAudit||!room&&page!=Place.Arena){Fatal(e);return;}
             Debug.LogException(e);
             try{Home();}catch(Exception again){Fatal(again);return;}
-            Tell(room?LanAddress.Explain("protocol"):"Lỗi lõi trận đấu. Có thể tải lại bản lưu.",6);
+            Tell(room?LanAddress.Explain("protocol"):"Trận đấu gặp lỗi. Có thể tải lại bản lưu.",6);
         }
         void Update()
         {
