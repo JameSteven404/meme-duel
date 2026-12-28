@@ -157,6 +157,29 @@ namespace MemeDuel
             actor.Setup(id);
             return actor;
         }
+        DuelFamiliar Bench(int side,int id)
+        {
+            var actor=bench[side,id];
+            if(actor)return actor;
+            actor=bench[side,id]=NewMate(id,podiums[side],new Vector3(0,.285f,0));
+            // The same companion, on the smaller pedestal that fits next to the piles.
+            actor.transform.localScale=Vector3.one*((side==0?.98f:1.10f)*(Stone?1.19f:1));
+            actor.transform.localRotation=Quaternion.Euler(0,(side==0?-21:21)*(Stone?.2f:1),0);
+            return actor;
+        }
+        // What a table needs, made one piece a frame before it opens. True once there is nothing left to make.
+        internal bool SetOut(int skin,int mine,int rival)
+        {
+            for(int side=0;side<2;side++){
+                int style=SafePrint(skin),id=DuelFamiliar.Safe(side==0?mine:rival);
+                if(variants[side,style]==null){
+                    (variants[side,style]=BuildScene(side,style)).holder.gameObject.SetActive(false);
+                    return false;
+                }
+                if(!bench[side,id]){Bench(side,id).gameObject.SetActive(false);return false;}
+            }
+            return true;
+        }
         bool SeatMate(int side,int kind)
         {
             int id=petKinds[side]=DuelFamiliar.Safe(kind);
@@ -166,13 +189,7 @@ namespace MemeDuel
             }
             if(defendingSeat==side)EndContact();
             if(pets[side])pets[side].gameObject.SetActive(false);
-            var actor=bench[side,id];
-            if(!actor){
-                actor=bench[side,id]=NewMate(id,podiums[side],new Vector3(0,.285f,0));
-                // The same companion, on the smaller pedestal that fits next to the piles.
-                actor.transform.localScale=Vector3.one*((side==0?.98f:1.10f)*(Stone?1.19f:1));
-                actor.transform.localRotation=Quaternion.Euler(0,(side==0?-21:21)*(Stone?.2f:1),0);
-            }
+            var actor=Bench(side,id);
             pets[side]=actor;
             actor.gameObject.SetActive(true);
             actor.SetLookElevation(Tilt);

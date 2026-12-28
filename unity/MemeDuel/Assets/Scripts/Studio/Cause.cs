@@ -69,7 +69,7 @@ namespace MemeDuel
             old=now;age=-1;
             if(!Busy||reduced||Finale||previousView==null||goalView==null||s.zone!=Zone.Unit)return now;
             var was=previousView.sides[s.side].units[s.index];
-            if(Responding)return was.id==-2?now:was;
+            if(Responding)return old=was.id==-2?now:was;
             if(!Changed(was,now))return now;
             old=was;
             float t=Elapsed-ImpactTime;

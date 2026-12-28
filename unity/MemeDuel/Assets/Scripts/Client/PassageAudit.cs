@@ -16,7 +16,8 @@ namespace MemeDuel
             yield return Press("VÀO TRẬN");yield return Drawn;
             yield return Press(CoinSides[0]);
             while(!CoinLanded)yield return Drawn;
-            yield return Drawn;
+            // The order opens a moment after the coin has landed.
+            while(!OrderOpen)yield return Drawn;
             yield return Press("ĐI TRƯỚC");
             audioBus.Heard=heard.Add;
             for(int k=0;k<600&&passage==null;k++)yield return Drawn;
@@ -63,9 +64,11 @@ namespace MemeDuel
             float landed=-1,opened=-1;
             bool shot=false;
             int flown=0;
+            var frames=new List<int>();
             for(int k=0;k<1500&&passage!=null;k++){
                 bool before=page==Place.Arena;
                 yield return Drawn;
+                frames.Add(Mathf.RoundToInt(Time.unscaledDeltaTime*1000));
                 if(passage==null)break;
                 flown=passage.shown.Count;
                 if(page!=Place.Arena){Verify(!before,"never back to the menu");continue;}
@@ -83,6 +86,7 @@ namespace MemeDuel
                 if(passage.Opening&&opened>0&&passage.Open>.35f&&passage.Open<.6f)Snap(name+"-open");
                 Verify(dealClock==0&&!canPlay,"nothing moves behind the cover");
             }
+            Debug.Log("Audit • passage "+name+" ms "+string.Join(" ",frames.FindAll(ms=>ms>20)));
             float gone=Time.realtimeSinceStartup;
             if(shot)Verify(flown>2,"the player's own cards fly past "+flown);
             Verify(passage==null&&page==Place.Arena&&landed>0,"the table is reached "+name);

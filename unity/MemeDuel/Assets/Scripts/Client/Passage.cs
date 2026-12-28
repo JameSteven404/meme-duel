@@ -70,7 +70,7 @@ namespace MemeDuel
             if(p==null)return;
             p.age+=dt;
             if(!p.Landed){
-                if(p.enter!=null&&p.Cover>=1){var go=p.enter;p.enter=null;go();}
+                if(p.enter!=null&&p.Cover>=1&&stage.SetOut(profile.skin,profile.familiar,RivalPet(profile.familiar,episode<0?profile.away:episode))){var go=p.enter;p.enter=null;go();}
                 // The match did not open: a question or an error waits on the page.
                 if(passage==p&&!p.Landed&&p.enter==null&&page!=Place.Toss)ClosePassage();
                 return;

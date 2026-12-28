@@ -129,6 +129,8 @@ namespace MemeDuel
         }
         void TickScenery(float dt)
         {
+            // The stone table hides these.
+            if(Stone&&!ViewingItem)return;
             for(int n=0;n<2;n++){
                 var list=playing[n].props;
                 for(int j=0;j<list.Length;j++)list[j].Frame(dt,clock+.37f*j+1.61f*n,reduced);

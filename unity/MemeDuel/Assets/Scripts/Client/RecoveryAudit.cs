@@ -286,7 +286,7 @@ namespace MemeDuel
             Verify(SaveProfile()&&ReadProfile().custom?.name=="Bộ để dành","custom deck restored");
             profile.custom=null;
             TwoWindows();
-            StartGame(-1,true);EndDeal();
+            StartGame(-1,true);EndDeal();FinishMoveSave();
             var table=Journal.PathOf("table");
             var first=File.ReadAllText(table);
             Verify(Board.rev==0&&CompatibleSlot("table",match)&&!CompatibleSlot("chapter",match),"slot boundary");
