@@ -213,7 +213,7 @@ namespace MemeDuel
         void FinishTiming()
         {
             bodyLength=Duration;Duration+=endingLength;
-            if((wasReply||turnFirst||pointer!=null||exits.Count>0||held.Count>0)&&replyLength>0){
+            if((wasReply||turnFirst||pointer!=null||exits.Count>0||held.Count>0||simpleFly&&destination!=null)&&replyLength>0){
                 // Play() has planned landing positions from the final snapshot.
                 // Hold the public board at the decision until the last verdict.
                 chainTableHeld=true;
