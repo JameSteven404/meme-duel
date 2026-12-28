@@ -87,6 +87,9 @@ namespace MemeDuel
             match=new MatchFile{home="Bạn",away="Máy tập",mine=profile.familiar,rival=RivalPet(profile.familiar)};
             studying=true;studyEnding=studySummary=false;studyStep=step;
             OpenMatch(opened,false);
+            // A notice of the lobby, like the first warning of flashes, does not fit beside the table and would
+            // stand where the opening words of the lesson go.
+            toastEnd=0;
             // Going over a finished lesson again leaves it finished.
             if(!revisit&&(ResumeStep>=0||!StudyDone(CurrentStudy)))RememberStudy(studyPick,step+1);
         }
