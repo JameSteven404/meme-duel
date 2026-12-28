@@ -170,7 +170,7 @@ namespace MemeDuel
                 bool reveal=false,strike=false,damage=false,finale=false;int links=0;
                 for(int n=0;n<6000&&(playingReplay||stage.Busy||waitingForSeal);n++){
                     yield return Drawn;
-                    if(stage.Resolving)links=Math.Max(links,stage.ReplyCount);
+                    if(stage.Responding)links=Math.Max(links,stage.ReplyCount);
                     if(stage.Finale&&!finale){finale=true;Snap("finish-"+key);}
                     if(stage.Striking&&!strike&&stage.ActionTime>.54f){strike=true;Snap("strike-"+key);}
                     if(stage.Busy&&!damage&&stage.PointFeedback>.52f&&(stage.LifeChange(0)<0||stage.LifeChange(1)<0)){damage=true;Snap("damage-"+key);}

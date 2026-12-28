@@ -17,7 +17,8 @@ namespace MemeDuel
             Snap("chain-"+code,true);
             ClosePopup();ClosePopup();ExitReview();Home();yield return Frames(2);
         }
-        // The long chain of the archive: links come in one by one, then every result from the last link back to the first.
+        // The long chain of the archive: links come in one by one, then the results from the last link back to the first.
+        // The panel only shows the results that the table does not tell itself.
         IEnumerator ChainTest()
         {
             profile.shortEffects=profile.reduced=false;Apply();
@@ -35,7 +36,7 @@ namespace MemeDuel
                 int link=stage.LinkNow;
                 Verify(link>=1&&link<=stage.VisibleLinks,"visible link "+link);
                 if(stage.Attaching||stage.Sealing){
-                    if(solved.Count>0){added.Clear();solved.Clear();sealing=false;}
+                    if(solved.Count>0||stage.Attaching&&sealing){added.Clear();solved.Clear();sealing=false;}
                     for(int j=0;j<stage.VisibleLinks;j++)Verify(stage.OutcomeAt(j)==null,"no early verdict");
                     if(stage.Attaching&&(added.Count==0||added[added.Count-1]!=link)){
                         Verify(!sealing&&link==added.Count+1,"links come in order "+link);
@@ -47,21 +48,22 @@ namespace MemeDuel
                 if(stage.Resolving&&(solved.Count==0||solved[solved.Count-1]!=link)){
                     int total=Board.resolution.Length;
                     Verify(added.Count==total&&stage.ReplyCount==total,"every link is on the table before the first result "+added.Count+" / "+total);
-                    Verify(link==total-solved.Count,"results from the last link back "+link);
+                    Verify(link<=total&&(solved.Count==0||link<solved[solved.Count-1]),"results from the last link back "+link);
                     for(int j=0;j<link-1;j++)Verify(stage.OutcomeAt(j)==null,"earlier links still wait");
-                    solved.Add(link);longest=Math.Max(longest,total);
+                    solved.Add(link);
                     if(!recording)Snap("resolve-"+link);
-                    if(!paused&&total>=5&&link==total-1){
-                        paused=true;
-                        yield return Demonstrate("Tạm dừng");
-                        float at=stage.LinkProgress;
-                        yield return Frames(5);
-                        Verify(replayFrozen&&stage.LinkProgress==at&&stage.LinkNow==link,"one click pauses the result");
-                        yield return Demonstrate("Phát");
-                    }
+                }
+                if(stage.Sealing||stage.Resolving)longest=Math.Max(longest,stage.ReplyCount);
+                if(!paused&&stage.ReplyCount>=5&&(stage.Sealing||stage.Resolving)){
+                    paused=true;
+                    yield return Demonstrate("Tạm dừng");
+                    float at=stage.LinkProgress;link=stage.LinkNow;
+                    yield return Frames(5);
+                    Verify(replayFrozen&&stage.LinkProgress==at&&stage.LinkNow==link,"one click pauses the chain");
+                    yield return Demonstrate("Phát");
                 }
             }
-            Verify(longest>=5&&paused&&solved.Count>0&&solved[solved.Count-1]==1,"a long chain played to its first link "+longest);
+            Verify(longest>=5&&paused,"a long chain played to its end "+longest);
             yield return Frames(3);
             yield return Demonstrate("Nhật ký");
             yield return Demonstrate("Xem chuỗi");
@@ -74,7 +76,7 @@ namespace MemeDuel
                 Verify(page==Place.Academy&&CurrentStudy.key=="chain","the lesson on chains");
                 Home();
             }
-            Debug.Log("Chain PASS • "+longest+" links in, sealed, solved back");
+            Debug.Log("Chain PASS • "+longest+" links in, sealed, "+solved.Count+" results on the panel");
         }
     }
 }

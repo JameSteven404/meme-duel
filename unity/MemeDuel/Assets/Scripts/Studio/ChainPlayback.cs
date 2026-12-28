@@ -95,11 +95,14 @@ namespace MemeDuel
                 QueueLink(LinkPhase.Attach,i,full&&!(told&&i==0)?(i<5?.95f:.71f):.46f);
             if(wasReply){
                 bool single=replies.Count==1;
-                QueueLink(LinkPhase.Seal,replies.Count-1,full?(single?.2f:.5f):.2f);
+                // A panel that only says that the chain is closed must still be seen.
+                bool only=chainBeats.Count==0&&Array.TrueForAll(next.resolution,OnTheTable);
+                QueueLink(LinkPhase.Seal,replies.Count-1,only?.6f:full&&!single?.5f:.2f);
                 for(int i=replies.Count-1;i>=0;i--){
                     var outcome=next.resolution[i].outcome;
                     bool explain=outcome=="negated"||outcome=="lost";
-                    // What an applied link did is told on the table afterwards.
+                    // What an applied link did is told on the table, and only there.
+                    if(OnTheTable(next.resolution[i]))continue;
                     float length=explain?1.62f:single?.66f:.84f;
                     if(replies.Count>5)length*=.84f;
                     QueueLink(LinkPhase.Resolve,i,full?length:explain?.85f:.51f);
@@ -107,6 +110,15 @@ namespace MemeDuel
             }
             if(chainBeats.Count>0)StartChainBeat(0);
             else replies.Clear();
+        }
+        // An earlier step has told this link, or the scene after the panel will. See PlanCause.
+        bool OnTheTable(ResolvedLink r)
+        {
+            if(r.outcome!="applied")return false;
+            if(r.link.acts<0)return true;
+            // A blow or a big summon takes the whole scene for itself.
+            if(Shot.kind=="attack"||Shot.kind is "summon" or "extra"&&(!string.IsNullOrEmpty(Shot.entry)||db.cards[Shot.id].level>=7))return false;
+            return r.link.id>=0&&(r.link.Points?.Length>0||Array.Exists(goalView.cues,e=>e.by==r.link.n&&e.kind is not ("spell" or "trap" or "effect")));
         }
         void StartChainBeat(int cursor)
         {

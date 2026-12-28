@@ -247,6 +247,8 @@ namespace MemeDuel
             if(links.Length>0&&stage.Current(Board)==Board)Verify(stage.ReplyCount==links.Length,"the stage shows every link of "+key);
             if(links.Length==0&&Board.chain.Length>0&&Board.chain[0].quiet)Verify(stage.ReplyCount==0,"no panel for one link that nobody is asked about");
             float all=stage.Duration;
+            // The panel gives the words of a link as it joins, and again only for a result that the table does not tell.
+            var open=stage.Before?.chain??Array.Empty<ChainLink>();
             bool paused=links.Length<2;
             var told=new HashSet<string>();
             var listener=G.Drawn;
@@ -279,7 +281,7 @@ namespace MemeDuel
             }
             G.Drawn=listener;
             Verify(!stage.Busy,"the scene of "+key+" ends");
-            foreach(var l in links)Verify(l.link.Said.Length==0||told.Contains(l.link.Said),"the film tells all the words of "+db.Name(l.link.id));
+            foreach(var l in links)Verify(l.link.Said.Length==0||told.Contains(l.link.Said)||Array.Exists(open,k=>k.n==l.link.n),"the film tells all the words of "+db.Name(l.link.id));
             Debug.Log("Audit • film "+key+" "+all.ToString("0.00")+" s • "+string.Join(" | ",Array.ConvertAll(Board.cues,c=>c.kind+" "+c.text))+" • "+
                 string.Join(" ",Array.ConvertAll(links,l=>(l.link.id>=0?db.Name(l.link.id):"?")+"="+l.outcome+(l.cause>0?"<"+l.cause:""))));
         }
