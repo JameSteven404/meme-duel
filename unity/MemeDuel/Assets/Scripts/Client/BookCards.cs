@@ -242,7 +242,7 @@ namespace MemeDuel
             SummaryText(R(1016,263,512,76),BookName(leaf.id),25,Ivory,Face.Smash,16,TextAnchor.MiddleLeft,true);
             var face=R(1016,344,140,140f*Prints.FaceH/Prints.FaceW);
             Border(Inset(face,-3),Ink,Alpha(grade,.6f),6);
-            prints.DrawFace(face,leaf.index,5);
+            PlainFace(face,leaf.index);
             BookCardFact(342,BookCopy("book.cards.copies"),leaf.count,Ivory);
             BookCardFact(377,BookCopy("book.cards.earned"),leaf.Free,Mint);
             BookCardFact(412,BookCopy("book.cards.gifts"),leaf.gifts,Ivory);

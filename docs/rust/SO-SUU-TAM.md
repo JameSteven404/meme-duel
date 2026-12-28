@@ -20,7 +20,7 @@ Tiền chỉ do chơi. Mực in thu được khi phân rã được giữ riêng
 
 ## Bảng có thể điều chỉnh
 
-[AlbumPolicy.json](../../unity/MemeDuel/Assets/Resources/AlbumPolicy.json) là tệp nguồn. Unity đóng tệp vào Resources. Đổi tệp rồi dựng lại, không cần sửa hàm bốc. Đợt đầu dùng 94 lá thuộc bốn bộ đã duyệt ảnh, chung một kho và bốn gói theo chủ đề. Các lá còn lại chờ duyệt bậc. Mỗi mã phải có luật, có đối chiếu ảnh và đang mở. Không tạo lá. Mã ổn định trong bản lưu là `original.id`. Lưu nguyên bậc tại lúc nhận. `groups[].power` là bậc sức mạnh tạm phục vụ sổ, độc lập với `PrintInfo.rarity` của lớp trang trí cũ. `coat` của từng bản in có ba mức Giấy mộc, Ánh tơ, Vân sao. Sổ chưa thay hình trên bàn.
+[AlbumPolicy.json](../../unity/MemeDuel/Assets/Resources/AlbumPolicy.json) là tệp nguồn. Unity đóng tệp vào Resources. Đổi tệp rồi dựng lại, không cần sửa hàm bốc. Đợt đầu dùng 94 lá thuộc bốn bộ đã duyệt ảnh, chung một kho và bốn gói theo chủ đề. Các lá còn lại chờ duyệt bậc. Mỗi mã phải có luật, có đối chiếu ảnh và đang mở. Không tạo lá. Mã ổn định trong bản lưu là `original.id`. Lưu nguyên bậc tại lúc nhận. `groups[].power` là bậc của lá. Kho bài, hộp chi tiết và sổ đều ghi bậc này qua `GradeOf`. Lá chưa có bậc trong sổ vẫn ghi `PrintInfo.rarity`. Lớp nhũ cũ trên mặt lá vẽ theo `PrintInfo.rarity` nên có thể khác bậc: các trang của sổ vẽ mặt lá không kèm lớp này. `coat` của từng bản in có ba mức Giấy mộc, Ánh tơ, Vân sao. Sổ chưa thay hình trên bàn.
 
 Lúc 21:23 ngày 26/12/2026, Claude xác nhận đã đối chiếu bảng tỷ lệ gói 8 lá, bảo đảm UR và lớp in trong Master Duel. Xem mục 7 của hồ sơ đối chiếu `HO-SO-MASTER-DUEL.md` trong thư mục làm chung. Mỗi hàng tỷ lệ có tổng trọng số 10.000. Giá, thưởng và cách xếp bậc cho 94 mã của Meme Duel vẫn là đề xuất thử nghiệm.
 

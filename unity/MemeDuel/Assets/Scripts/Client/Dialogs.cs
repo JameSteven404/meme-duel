@@ -19,7 +19,7 @@ namespace MemeDuel
             if(libraryRoom==null){
                 examples=new AlbumExamples(db);
                 if(clock!=null)examplesMs=clock.Elapsed.TotalMilliseconds;
-                libraryRoom=new CollectionRoom(db,prints,examples,ShowExample,OpenClipRoom,preparedTitles){RefreshOwn=RefreshOwnDeck};
+                libraryRoom=new CollectionRoom(db,prints,examples,ShowExample,OpenClipRoom,preparedTitles){RefreshOwn=RefreshOwnDeck,GradeOf=GradeOf};
                 preparedTitles=null;
                 if(clock!=null)indexMs=clock.Elapsed.TotalMilliseconds-examplesMs;
             }
@@ -301,9 +301,7 @@ namespace MemeDuel
             string words=DuelLanguage.Exact(card.text);
             var rules=DetailRules(words);
             float end=rules.body.yMax,air=Mathf.Min(24,(744-end)/4);
-            int grade=page==Place.Book?CardAlbum.Rules.Grade(card.original.id):-1;
-            string badge=grade>=0?BookCopy("book.cards.grade")+" "+AlbumRules.Powers[grade]:card.original.rarity;
-            Text(R(x,153,490,32),card.original.code+"    /    "+badge+"    /    "+DuelLanguage.Exact(card.kind=="monster"?Clans.Name(card):card.Kind),18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
+            Text(R(x,153,490,32),card.original.code+"    /    "+GradeOf(id)+"    /    "+DuelLanguage.Exact(card.kind=="monster"?Clans.Name(card):card.Kind),18,Mint,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
             Right(R(x+493,153,w-493,32),card.GroupNames,17,Sky,Face.Bold,11);
             // A short effect leaves room, and that room goes between the groups.
             Text(R(x,184+air,w,64),card.Name,40,Ivory,Face.Smash,TextAnchor.MiddleLeft,true,17);

@@ -438,6 +438,15 @@ namespace MemeDuel
         }
         string PackName(AlbumCard card)=>PackArt(card)<0?card.id:BookName(card.id);
 
+        // Without the old foil, which may tell of another grade than the book does.
+        void PlainFace(Rect frame,int id,bool still=false)
+        {
+            if(Event.current.type!=EventType.Repaint)return;
+            var moving=still||profile.reduced||profile.stillCards?null:prints.MovingFace(id);
+            Picture(frame,still?prints.Reference(id):moving??prints.Get(id),null,6);
+            if(moving==null)prints.DrawCardLanguage(frame,id);
+        }
+
         // One full print in view. The eight smaller pictures use the bounded
         // gallery cache. Keep the physical grade and finish of this exact copy
         // separate from the decorative foil printed on the old battle card.
@@ -451,11 +460,7 @@ namespace MemeDuel
             else if(id<0){
                 Box(frame,Night,5);
                 SummaryText(Inset(frame,20),BookCopy("reveal.retired"),23,Pale,Face.Bold,14,TextAnchor.MiddleCenter);
-            }else{
-                var moving=still||profile.reduced||profile.stillCards?null:prints.MovingFace(id);
-                Picture(frame,still?prints.Reference(id):moving??prints.Get(id),null,6);
-                if(moving==null)prints.DrawCardLanguage(frame,id);
-            }
+            }else PlainFace(frame,id,still);
             if(card==null||card.coat==0)return;
             Color finish=card.coat==1?Sky:Sun;
             for(int i=0;i<2;i++){

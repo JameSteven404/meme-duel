@@ -95,6 +95,7 @@ namespace MemeDuel
         readonly Action openSeal;
         // Offers a saved deck, and whether it is legal, to the profile. False when the deck in use keeps its older list.
         internal Func<Deck, bool, bool> RefreshOwn;
+        internal Func<int, string> GradeOf;
 
         // These two keys depend only on the bundled catalogue. Never read
         // private artwork, deck slots, the translated rules or the save here.
@@ -1367,8 +1368,8 @@ namespace MemeDuel
             var c = db.cards[selected];
             float available = r.width - r.height * 2 - 4;
             float left = r.x + r.height + 2;
-            string grade = c.original.rarity;
-            Color paper = grade == "UR" ? Sun : grade == "SR" ? Sky : grade == "R" ? Mint : Pale;
+            string grade = GradeOf?.Invoke(selected) ?? c.original.rarity;
+            Color paper = DuelClient.AlbumTone(Array.IndexOf(AlbumRules.Powers, grade));
             var tag = R(left + 10, r.center.y - 14, 41, 28);
             Border(tag, C(0x0b1533), paper, 7);
             Mid(tag, grade, 16, paper, Face.Smash);

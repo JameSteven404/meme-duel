@@ -132,7 +132,7 @@ namespace MemeDuel
             Box(R(376,298,848,1),Thin);
             var face=R(376,324,212,212f*Prints.FaceH/Prints.FaceW);
             Border(Inset(face,-4),Ink,AlbumTone(order.grade),8,2);
-            prints.DrawFace(face,order.leaf.index,6);
+            PlainFace(face,order.leaf.index);
             SummaryText(R(624,316,600,78),BookName(order.leaf.id),26,Ivory,Face.Bold,16,TextAnchor.MiddleLeft,true);
             string finish=take?BookFinishName(order.coat)+"   ·   "+BookCopy("book.cards.earned")+" ×"+order.available:
                 BookCopy("book.cards.random");

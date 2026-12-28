@@ -210,9 +210,36 @@ namespace MemeDuel
             yield return Observe("end",40);
             filmingMatch=false;
             if(!recording){
+                yield return BookGrades();
                 yield return BookRecoveryTest();
                 Debug.Log("Book PASS • "+count+" cards • "+clicks+" clicks • "+DuelLanguage.Codes.Length+" languages");
             }
+        }
+
+        // The prints of these two were made with another grade than the packs give them.
+        IEnumerator BookGrades()
+        {
+            var draw=G.Drawn;
+            var words=new HashSet<string>();
+            try{
+                G.Drawn=(label,text,area,style)=>{draw?.Invoke(label,text,area,style);words.Add(text);};
+                foreach(var (code,grade) in new[]{("AH-20","UR"),("MM-02","N")}){
+                    int id=db.Id(code);
+                    string print=db.cards[id].original.rarity;
+                    Verify(print!=grade,"a print of another grade "+code);
+                    OpenLibrary(false);libraryRoom.SearchForMovie(code);yield return Drawn;
+                    words.Clear();yield return Press("Phóng to");
+                    Verify(libraryRoom.Showing(id)&&words.Contains(grade)&&!words.Contains(print),"grade in the library "+code);
+                    Snap("grade-library-"+code);
+                    Home();OpenBook();GoBookCard(db.cards[id].original.id);
+                    yield return Drawn;words.Clear();yield return Drawn;
+                    Verify(words.Contains(BookCopy("book.cards.grade")+"    "+grade),"grade in the book "+code);
+                    Snap("grade-book-"+code);
+                    Inspect(id);yield return Drawn;
+                    Verify(words.Any(w=>w.StartsWith(code+"    /    "+grade+"    /",StringComparison.Ordinal)),"grade in the reader "+code);
+                    Back();Home();yield return Drawn;
+                }
+            }finally{G.Drawn=draw;}
         }
 
         IEnumerator BookTradeTour(AlbumCard spare)

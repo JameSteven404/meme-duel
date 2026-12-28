@@ -29,9 +29,26 @@ namespace MemeDuel
             }
             return bookLabels[key][DuelLanguage.Current];
         }
-        static Color AlbumTone(int grade)=>grade switch{
+        internal static Color AlbumTone(int grade)=>grade switch{
             0=>Pale,1=>Sky,2=>Violet,3=>Sun,_=>Ivory
         };
+        // A card has one grade wherever it is shown: the one the packs go by, else the one of its print.
+        string[] cardGrades;
+        string GradeOf(int id)
+        {
+            if(cardGrades==null){
+                cardGrades=Array.ConvertAll(db.cards,c=>c.original.rarity);
+                // The library still opens when the pack table does not.
+                try{
+                    var rules=CardAlbum.Rules;
+                    for(int i=0;i<cardGrades.Length;i++){
+                        int g=rules.Grade(db.cards[i].original.id);
+                        if(g>=0)cardGrades[i]=AlbumRules.Powers[g];
+                    }
+                }catch(Exception e){Debug.LogWarning("Sổ sưu tầm · "+e.Message);}
+            }
+            return cardGrades[id];
+        }
         int BookIndex(string id)
         {
             int i=db.Id(id);

@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace MemeDuel
 {
-    // Power is album data, not PrintInfo.rarity (the older decorative foil).
+    // Power is album data, not PrintInfo.rarity (the older decorative foil). DuelClient.GradeOf shows it.
     // Codes are used only to author the catalogue. The journal stores stable card IDs.
 #pragma warning disable CS0649
     [Serializable] internal sealed class AlbumPolicy
