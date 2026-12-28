@@ -91,6 +91,12 @@ namespace MemeDuel
             Verify(!OfferBookTrade(false)&&!OfferBookTrade(true)&&!BookCardsModal,"no card is made or taken apart");
             Snap("book-cards");
             Home();yield return Drawn;
+            OpenThemes();yield return Drawn;
+            foreach(Action wear in new Action[]{()=>PrepareOutfit(ThemeSets.All),()=>CompleteOutfit(QuoteOutfit(0,ThemeSets.All))}){
+                toastEnd=0;wear();
+                Verify(page==Place.Themes&&pendingOutfit==null&&HasToast&&toast==Journal.ViewOnlyText,"the outfits say why nothing changes "+toast);
+            }
+            Home();yield return Drawn;
             Verify(ReadyToQuit(),"it closes without asking");
         }
     }

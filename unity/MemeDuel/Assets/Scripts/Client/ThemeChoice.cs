@@ -189,7 +189,7 @@ namespace MemeDuel
         }
         void PrepareOutfit(int part)
         {
-            if(pendingOutfit!=null||chooseWhole&&part!=ThemeSets.All)return;
+            if(pendingOutfit!=null||chooseWhole&&part!=ThemeSets.All||ViewingOnly())return;
             var order=QuoteOutfit(themePick,part);
             if(!order.CanUse(themeLedger.balance))return;
             if(order.Cost==0)CompleteOutfit(order);
@@ -202,7 +202,7 @@ namespace MemeDuel
         void CompleteOutfit(ThemeOrder order)
         {
             pendingOutfit=null;
-            if(!order.CanUse(themeLedger.balance))return;
+            if(ViewingOnly()||!order.CanUse(themeLedger.balance))return;
             bool paid=false;
             try{
                 // Always acquire player before collection. A change to the
