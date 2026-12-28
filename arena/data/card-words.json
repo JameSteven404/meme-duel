@@ -313,6 +313,19 @@
    "{0} bis {1} {2p}",
    "{0}–{1} {2p}"
   ],
+  "no_normal": [
+   "không gọi thường hay úp được",
+   "can’t be Posted face-up or face-down",
+   "ポストも裏ポストもできない",
+   "앞면으로도 뒷면으로도 업로드할 수 없다",
+   "不能表侧发图，也不能盖着发",
+   "不能表側PO圖，也不能蓋著發",
+   "no se puede Postear, ni boca arriba ni boca abajo",
+   "não pode ser Postada, nem virada para cima nem para baixo",
+   "ne peut être Postée ni face recto ni face verso",
+   "kann weder offen noch verdeckt gepostet werden",
+   "non può essere Postata, né scoperta né coperta"
+  ],
   "own_may": [
    "{0}bạn có thể gọi đặc biệt lá này từ tay{1}",
    "{0}you can Tag In this card from your hand{1}",
@@ -338,6 +351,19 @@
    " à condition de {0m1}",
    " {0m1} und dafür",
    " a patto di {0m1}"
+  ],
+  "own_rite": [
+   "lần đầu phải gọi Nghi lễ bằng {0}",
+   "must first be Script Summoned with {0}",
+   "最初は{0}で台本召喚しなければならない",
+   "처음에는 {0}(으)로 대본 소환해야 한다",
+   "首次必须用{0}进行剧本召唤",
+   "首次必須用{0}進行劇本召喚",
+   "primero hay que invocarla por Guion con {0}",
+   "primeiro deve ser invocada por Roteiro com {0}",
+   "doit d’abord être invoquée par Script avec {0}",
+   "muss zuerst mit {0} per Skript beschworen werden",
+   "deve prima essere evocata con un Copione usando {0}"
   ],
   "equip_only": [
    "chỉ trang bị cho {0}",

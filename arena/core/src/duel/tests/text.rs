@@ -108,6 +108,22 @@ fn a_name_with_quotes_is_not_quoted_twice() {
         assert!(!text.contains("\"\""), "{}: {text}", r.code);
     }
 }
+/// Quái Nghi lễ không có nút gọi thường, nên lời phải nói vậy và nói phép nào đưa nó ra sân.
+#[test]
+fn a_ritual_monster_names_its_spell() {
+    let rows = &pool().rules.rows;
+    for r in rows.iter().filter(|r| r.ty == Type::Ritual) {
+        let spell = match r.theme.as_str() {
+            "Pokémon" => "Tiến Hoá",
+            "Toang" => "Lễ cúng deadline",
+            theme => panic!("{}: hệ {theme} chưa có phép Nghi lễ", r.code),
+        };
+        let way =
+            format!("Không gọi thường hay úp được. Lần đầu phải gọi Nghi lễ bằng \"{spell}\".");
+        let text = card_text(r, rows);
+        assert!(text.starts_with(&way), "{}: {text}", r.code);
+    }
+}
 /// Bẫy và phép nhanh dùng được từ tay: một câu cho cả lá, không chép lại hiệu ứng.
 #[test]
 fn a_hand_trap_says_so_once() {

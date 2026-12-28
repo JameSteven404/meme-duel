@@ -202,6 +202,7 @@ phrases! {
     own_only "{0}lần đầu phải gọi đặc biệt từ tay{1}"
     own_may "{0}bạn có thể gọi đặc biệt lá này từ tay{1}"
     own_by " bằng cách {0}"
+    own_rite "lần đầu phải gọi Nghi lễ bằng {0}"
 
     // Khung của một hiệu ứng.
     equip_only "chỉ trang bị cho {0}"

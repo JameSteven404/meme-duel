@@ -24,7 +24,7 @@ FLOAT	Nếu lá này bị phá trong giao tranh: bạn có thể gọi đặc bi
 HANDSS	Nếu bạn không có quái trên sân và đối thủ có quái trên sân, bạn có thể gọi đặc biệt lá này từ tay.
 BOSS	Không gọi thường hay úp được. Lần đầu phải gọi đặc biệt từ tay bằng cách loại bỏ 1 quái trong mộ của bạn.
 FUS6	1 "V3" + 1 "V4"
-RIT6	
+RIT6	Không gọi thường hay úp được. Lần đầu phải gọi Nghi lễ bằng "RITE".
 SYN6	1 quái Tuner + 1 quái không phải Tuner trở lên
 XYZ4	2 quái cấp 4 / Mỗi lượt 1 lần: bạn có thể tháo 1 nguyên liệu của lá này; rút 1 lá.
 LINK1	1 quái
