@@ -108,8 +108,11 @@ namespace MemeDuel
             var old=RenderTexture.active;
             var saved=GUI.matrix;
             var srgb=GL.sRGBWrite;
+            // The face is kept for later, so it must not take on the fade of this moment.
+            float hud=G.HudAlpha;
             GL.PushMatrix();
             try{
+                G.HudAlpha=1;
                 GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
                 Graphics.Blit(print,translation);
                 // The text and boxes are already in display colours, as on the table.
@@ -120,6 +123,7 @@ namespace MemeDuel
                 DrawCardLanguage(new Rect(0,0,FaceW,FaceH),id);
                 slot.id=id;slot.code=DuelLanguage.Current;slot.print=print;
             }finally{
+                G.HudAlpha=hud;
                 GUI.matrix=saved;
                 GL.PopMatrix();
                 GL.sRGBWrite=srgb;

@@ -46,7 +46,7 @@ namespace MemeDuel
                     ("fusion",true) or ("ritual",true)=>9108,("synchro",true)=>9169,("xyz",true)=>9148,
                     _=>0};
             }
-            return what switch{"seal-0"=>9153,"hit-heavy"=>9105,"hit-final"=>9101,_=>0};
+            return what switch{"hit-heavy"=>9105,"hit-final"=>9101,_=>0};
         }
         static Packet NextOf(Packet p)=>p.state.actor==0?Engine.Play(p.state.rev,Engine.Hint()):Engine.Bot(p.state.rev,1);
         // Opens a match where the player has such a question.

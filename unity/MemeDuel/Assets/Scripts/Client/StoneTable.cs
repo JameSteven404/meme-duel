@@ -36,6 +36,12 @@ namespace MemeDuel
             Box(R(p.x-14,p.y-14,28,28),C(0x0a1233),14);Box(R(p.x-11.5f,p.y-11.5f,23,23),Mint,11.5f);
             Line(p.x-6,p.y,p.x-1.5f,p.y+5,Ink,3.4f);Line(p.x-1.5f,p.y+5,p.x+6.5f,p.y-5,Ink,3.4f);
         }
+        // A card with an effect to use now. The yellow rim alone would say it only by its colour.
+        static void Bolt(Vector2 p)
+        {
+            Box(R(p.x-13,p.y-13,26,26),Ivory,13);Box(R(p.x-11.4f,p.y-11.4f,22.8f,22.8f),C(0x0a1233),11.4f);
+            Line(p.x+2.6f,p.y-7,p.x-3.4f,p.y+.9f,EffectLight,3);Line(p.x-3.4f,p.y+.9f,p.x+3.4f,p.y-.9f,EffectLight,3);Line(p.x+3.4f,p.y-.9f,p.x-2.6f,p.y+7,EffectLight,3);
+        }
         static Texture2D DialFace(int size,bool hot,Color edge)=>
             StoneArt.Disc(size,C(hot?0x3b589c:0x253a66),C(0x0b1535),edge);
         // A round button. The picture is a little larger than the disc to hold its shadow.

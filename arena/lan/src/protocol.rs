@@ -1,6 +1,10 @@
 //! Only the UI boundary accepts an address or invitation. They are never network commands.
 use blake2::{Blake2s256, Digest};
-use meme_duel_core::{catalog, duel::pool, RULESET};
+use meme_duel_core::{
+    catalog,
+    duel::{pool, TAPE},
+    RULESET,
+};
 use serde::{Deserialize, Serialize};
 use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
 use std::sync::OnceLock;
@@ -154,6 +158,8 @@ pub(crate) struct ResultAck {
 pub(crate) struct Version {
     protocol: u32,
     build: String,
+    /// The rules, and the shape of a recorded game above them. It stays one number: an older
+    /// build must still read it to answer that the versions differ.
     ruleset: u32,
     catalog: [u8; 32],
 }
@@ -171,7 +177,7 @@ impl Version {
                 // v8 gives each seat its own stand and graveyard.
                 protocol: PROTOCOL,
                 build: env!("CARGO_PKG_VERSION").to_owned(),
-                ruleset: RULESET,
+                ruleset: TAPE << 16 | RULESET,
                 catalog: Blake2s256::digest(bytes).into(),
             }
         })
@@ -331,6 +337,13 @@ mod tests {
                 assert_ne!(v.local_label(&library).unwrap(), label);
             }
         }
+    }
+    #[test]
+    fn an_older_build_is_told_about_the_version() {
+        let mut old = serde_json::to_value(Version::local()).unwrap();
+        old["ruleset"] = 2.into();
+        let old: Version = serde_json::from_value(old).unwrap();
+        assert_eq!(old.check(), Err(Fault::Version));
     }
     #[test]
     fn exact_command_shape() {

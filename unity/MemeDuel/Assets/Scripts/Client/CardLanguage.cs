@@ -52,7 +52,10 @@ namespace MemeDuel
         }
         void DrawTitle(Entry e,Color ink,Color low)
         {
+            var color=GUI.color;
+            GUI.color=Shown(color);
             GUI.DrawTexture(plate,Plate(e));
+            GUI.color=color;
             string name=DuelLanguage.CardName(e.Name);
             var place=R(44,29,528,86);
             Text(R(place.x,place.y+3,place.width,place.height),name,43,low,Face.Title,TextAnchor.MiddleLeft,true,18,true);

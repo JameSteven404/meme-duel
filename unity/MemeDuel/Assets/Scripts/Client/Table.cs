@@ -164,8 +164,8 @@ namespace MemeDuel
             var ink=lit?Color.Lerp(Night,light,.24f*beat):Night;
             Plate(frame,ink,team);
             float right=frame.xMax-15,w=right-x;
-            Text(R(x,y+3,w-8,24),lit?(change>0?"+":"−")+Math.Abs(change):DuelLanguage.DeckName(seat==0?match.home:match.away),
-                lit?19:16,lit?light:Ivory,Face.Bold,TextAnchor.MiddleLeft,false,11,true);
+            SummaryText(R(x,y+1,w-8,28),lit?(change>0?"+":"−")+Math.Abs(change):DuelLanguage.DeckName(seat==0?match.home:match.away),
+                lit?19:16,lit?light:Ivory,Face.Bold,11,TextAnchor.MiddleLeft,true);
             float unit=Mathf.Clamp(Width(DuelLanguage.Display("LP"),16,Face.Bold)+5,35,54);
             Text(R(x,y+30,unit,32),"LP",17,OwnerText(seat),Face.Bold,TextAnchor.MiddleLeft,false,12);
             var pointsRect=R(x+unit,y+19,w-unit,47);
@@ -295,6 +295,7 @@ namespace MemeDuel
                     if(Aimed(aimed))AimTag(new Vector2(seen.center.x,seen.y+46));
                     if(cost)Tick(new Vector2(seen.x+15,seen.y+15));
                     else if(key){
+                        if(rim>0&&!strong&&Activates(Zone.Hand,i)){float hud=HudAlpha;HudAlpha*=rim;Bolt(new Vector2(seen.x+14,seen.y+46));HudAlpha=hud;}
                         // The tab leaves with the first part of the card's rise and returns with the last.
                         float low=keys*(1-Mathf.Clamp01((HandLayout.Center(0,n,i,isReview).y-pose.at.y)/24));
                         if(low>0){float hud=HudAlpha;HudAlpha*=low;HandKey(seen,i);HudAlpha=hud;}
@@ -349,6 +350,7 @@ namespace MemeDuel
                 // The cat keeps its cards out of sight. They still count, and the pile still answers.
                 if(s.occupied&&!s.face.enabled&&!(s.zone==Zone.Grave&&stage.Swallows(s.side)))continue;
                 if(paying&&s.occupied)Tick(new Vector2(r.x+16,r.y+16));
+                else if(home&&guide<0&&!spot&&s.occupied&&Activates(s.zone,s.index))Bolt(new Vector2(r.x+12,r.center.y));
                 if(guide>=0&&s.occupied&&!Stone){
                     var led=guide==picked?Sun:Mint;
                     stage.SlotCorners(s,out var tl,out var tr,out var br,out var bl);

@@ -20,8 +20,8 @@ namespace MemeDuel
             bool Hit(Packet p,int least,int most,bool last)=>p.state.Over==last&&Array.Exists(p.view.events,e=>e.kind=="lp"&&e.side==0&&e.n<=-least&&e.n>=-most)&&
                 Alone(e=>e.kind=="lp"&&e.why=="by_battle"&&e.side==0&&e.n<=-least)&&Array.Exists(Told(),e=>e.kind=="fight"&&e.why=="calc"&&e.side==1&&!e.to.Card);
             var film=key switch{
-                "seal-0"=>Film(key,(_,p)=>p.state.winner==0&&DuelStage.Sealed(p.state),seal.decks[0].id,seal.decks[1].id),
-                "seal-1"=>Film(key,(_,p)=>p.state.winner==1&&DuelStage.Sealed(p.state),seal.decks[0].id,seal.decks[1].id),
+                "seal-0"=>new Moment{key=key,label=key,step=seal.Length-1,tape=seal,codes=Array.Empty<string>(),shown=Array.Empty<string>()},
+                "seal-1"=>Film(key,(_,p)=>p.state.winner==1&&DuelStage.Sealed(p.state),"phong-an","phong-an"),
                 "hit-heavy"=>Film(key,(_,p)=>Hit(p,2800,9999,false)),
                 "hit-final"=>Film(key,(_,p)=>Hit(p,1500,9999,true)),
                 "heal"=>Film(key,(_,p)=>!p.state.Over&&p.state.sides[0].lp<8000&&Array.Exists(p.view.events,e=>e.kind=="lp"&&e.side==0&&e.n>=500)&&

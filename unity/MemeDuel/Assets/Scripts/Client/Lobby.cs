@@ -132,7 +132,7 @@ namespace MemeDuel
                 Mid(R(here.x+8,here.y,56,here.height),(n+1).ToString("00"),24,sel?col:Mute,Face.Number);
                 Text(R(here.x+72,here.y,328,here.height),db.decks[n].name,18,sel?Ivory:Pale,Face.Bold,TextAnchor.MiddleLeft,false,14);
                 if(!settingsAway&&Learned(n))Mid(R(here.x+400,here.y,80,here.height),"Đã tập",14,Mint);
-                Right(R(here.x+488,here.y,136,here.height),plan.theme,16,sel?col:Pale,Face.Bold,12);
+                Right(R(here.x+488,here.y,136,here.height),plan.theme,16,sel?Ivory:Pale,Face.Bold,12);
                 if(Hit(here,"deck "+n)){ChooseStock(n);selected=settingsAway?profile.away:profile.home;}
             }
             int pages=(db.decks.Length+9)/10;
