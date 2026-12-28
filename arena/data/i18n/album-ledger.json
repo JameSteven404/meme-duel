@@ -1,7 +1,9 @@
 {
   "locales": ["vi","en","ja","ko","zh-Hans","zh-Hant","es-419","pt-BR","fr","de","it"],
+  "parameters": {"album.late": ["num"]},
   "messages": {
     "album.hold": ["Đã lưu ván. Chưa ghi được phần thưởng, sẽ thử lại khi đọc kết quả.","Match saved. We’ll retry your reward when the result is read again.","対戦を保存しました。結果を読み直す際に報酬の記録を再試行します。","대전을 저장했습니다. 결과를 다시 읽을 때 보상 저장을 재시도합니다.","对局已保存。再次读取结果时会重试发放奖励。","對局已儲存。再次讀取結果時會重試發放獎勵。","Partida guardada. La recompensa aún no se guardó. Lo intentaremos de nuevo al leer el resultado.","Duelo salvo. A recompensa será registrada na próxima leitura do resultado.","Partie sauvegardée. La récompense sera enregistrée à la prochaine lecture du résultat.","Duell gespeichert. Beim nächsten Laden des Ergebnisses wird die Belohnung erneut verbucht.","Partita salvata. Riproveremo a registrare la ricompensa alla prossima lettura del risultato."],
+    "album.late": ["Đã cộng bù {0} Cá khô của ván thắng trước.","Added {0} dried fish for your earlier win.","前回の勝利で得たドライフィッシュ{0}個を追加しました。","이전 승리 보상으로 말린 생선 {0}개를 지급했습니다.","已补发上次获胜应得的{0}小鱼干。","已補發上次獲勝應得的{0}小魚乾。","Se añadieron {0} de pescado seco por tu victoria anterior.","{0} de peixe seco adicionados pela sua vitória anterior.","{0} poissons séchés ajoutés pour votre victoire précédente.","{0} Trockenfische für deinen letzten Sieg gutgeschrieben.","Aggiunti {0} pesci secchi per la tua vittoria precedente."],
     "album.fish": ["Cá khô","Dried fish","ドライフィッシュ","말린 생선","小鱼干","小魚乾","Pescado seco","Peixe seco","Poisson séché","Trockenfisch","Pesce secco"],
     "album.ink": ["Mực in","Ink","インク","잉크","油墨","油墨","Tinta","Tinta","Encre","Druckfarbe","Inchiostro"],
     "album.paper": ["Giấy mộc","Natural paper","クラフトペーパー","무지","素纸","素紙","Papel natural","Papel natural","Papier brut","Naturpapier","Carta naturale"],

@@ -36,6 +36,7 @@ namespace MemeDuel
                 case "negated":return "Bị chặn";
                 case "lost":return "Không xử lý được";
                 case "applied":return "Đã áp dụng";
+                case "blocked":return "Đã bị chặn";
                 case "ended":return "Chưa xử lý";
                 default:return null;
             }
@@ -44,7 +45,7 @@ namespace MemeDuel
         {
             switch(status){
                 case "negated":return C(0xff617e);
-                case "lost":return C(0xffc253);
+                case "lost":case "blocked":return C(0xffc253);
                 case "applied":return Mint;
                 case "ended":return Pale;
                 default:return accent;

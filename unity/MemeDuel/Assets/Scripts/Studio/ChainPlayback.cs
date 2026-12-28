@@ -49,7 +49,8 @@ namespace MemeDuel
         {
             if(!Resolving||index<currentLink||index>=replies.Count||
                (index==currentLink&&!ShowsOutcome))return null;
-            return goalView.resolution[index].outcome;
+            var item=goalView.resolution[index];
+            return item.blocked?"blocked":item.outcome;
         }
         internal int ResultSource
         {
@@ -194,7 +195,7 @@ namespace MemeDuel
                 string outcome=OutcomeAt(currentLink);
                 if(outcome=="applied")sound?.Cue("succeed");
                 else if(outcome=="negated"){sound?.Cue("negated");if(Boss(replies[currentLink].id))sound?.Cue("scratch");}
-                else if(outcome=="lost")sound?.Cue("lost");
+                else if(outcome is "lost" or "blocked")sound?.Cue("lost");
             }
             return true;
         }

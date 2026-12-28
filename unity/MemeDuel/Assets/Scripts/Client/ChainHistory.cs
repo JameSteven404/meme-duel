@@ -47,7 +47,7 @@ namespace MemeDuel
                 var line=R(left,y,width-96,96);
                 Box(line,row%2==0?Card:Night,10);
                 if(HistoryCard(R(left,y,cardWidth,96),item.link,number,"resolved/"+number))return;
-                var tint=HistoryResult(R(resultX+5,y+17,resultWidth-10,62),item.outcome);
+                var tint=HistoryResult(R(resultX+5,y+17,resultWidth-10,62),item.blocked?"blocked":item.outcome);
                 if(!causes)continue;
                 if(!HasChainCause(item,number,count))
                 {
@@ -99,6 +99,7 @@ namespace MemeDuel
             switch(outcome)
             {
                 case "applied":label="Đã áp dụng";tint=Mint;break;
+                case "blocked":label="Đã bị chặn";tint=Sun;break;
                 case "negated":label="Bị chặn";tint=RoseText;break;
                 case "lost":label="Không xử lý được";tint=Sun;break;
                 case "ended":label="Ván đấu đã kết thúc";tint=Pale;break;

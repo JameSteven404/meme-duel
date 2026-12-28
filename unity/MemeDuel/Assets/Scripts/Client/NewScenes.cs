@@ -35,7 +35,7 @@ namespace MemeDuel
                 openChain.Add(new ResolvedLink{link=Board.chain[k],outcome=packet.view.chain[k].state switch{"done"=>"applied","negated"=>"negated",_=>""}});
             }
             for(int i=Math.Max(0,Array.FindLastIndex(all,e=>e.kind=="activated"&&e.n==1));i<all.Length;i++)
-                if(all[i].kind=="resolved")Resolved(all[i]);
+                if(all[i].kind=="resolved")Resolved(all,i);
             int payment=-1;
             bool struck=false;
             foreach(var e in all)
@@ -75,10 +75,12 @@ namespace MemeDuel
             int spare=openCost.FindLastIndex(o=>o.id==e.id);
             if(spare>=0)openCost.RemoveAt(spare);
         }
-        void Resolved(Happening e)
+        void Resolved(Happening[] all,int i)
         {
+            var e=all[i];
             if(e.n<1||e.n>openChain.Count)return;
             var link=openChain[e.n-1];
+            link.blocked=e.why=="applied"&&ChainShield.Held(all,i,link.outcome==""&&link.link.acts==0);
             link.outcome=e.why=="muted"?"negated":e.why;
             // An answer negates the link right under it. A silenced card names the answer that was aimed at it.
             link.cause=e.why=="negated"&&e.n<openChain.Count?e.n+1:e.why!="muted"?0:1+openChain.FindIndex(e.n,l=>l.outcome=="applied"&&
@@ -296,7 +298,7 @@ namespace MemeDuel
                         mark=cues.Count;
                         break;
                     case "resolved":
-                        Resolved(e);
+                        Resolved(all,i);
                         if(e.n<1||e.n>openChain.Count)break;
                         Claim(e.n);
                         break;

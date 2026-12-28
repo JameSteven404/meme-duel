@@ -12,6 +12,7 @@ using UnityEngine;
 
 namespace UnityEngine
 {
+    internal struct Color {}
     internal static class Application { internal static string root; public static string persistentDataPath=>root??throw new InvalidOperationException("Private path only"); }
     internal static class Debug { public static void LogWarning(object text)=>Console.Error.WriteLine(text); }
     internal static class JsonUtility
@@ -38,7 +39,11 @@ namespace MemeDuel
     internal sealed class Entry { public string kind; public PrintInfo original; }
     internal sealed class PrintInfo { public string id,code,family; public bool held; }
     // Clans.Name runs unchanged. Only the display helper Clans.Line needs this stub.
-    internal static class DuelLanguage { public static bool Native=>true; public static string Exact(string text)=>text; }
+    internal static class DuelLanguage { public static bool Native=>true; public static string Exact(string text)=>text; public static string Present(string text)=>text; }
+    internal sealed class Happening { public string kind;public int n; }
+    // The colours of SummonNames are not under test.
+    internal static class G { public static Color C(int rgb)=>default; }
+    internal static class Swatch { public static readonly Color Sun=default,Rose=default; }
 }
 
 internal static class CollectionTest
@@ -491,6 +496,59 @@ internal static class CollectionTest
         CheckSame(()=>Throws<InvalidDataException>(()=>bank.Win("other"),"complementary broken records"),
             "a backup never inherits fields from an incomplete primary");
     }
+    // The core tests pin the events themselves: hieu_ung_pha_bi_can_het_thi_mat_xich_chi_co_su_kien_la_chan.
+    static void ShieldedLinks()
+    {
+        bool Held(bool fresh,string story)
+        {
+            var all=story.Split(' ').Select(s=>s.Split(':')).Select(s=>new Happening{kind=s[0],n=int.Parse(s[1])}).ToArray();
+            return ChainShield.Held(all,all.Length-1,fresh);
+        }
+        Check(Held(false,"activated:1 spared:0 resolved:1"),"all it met was a shield");
+        Check(Held(false,"activated:1 activated:2 stopped:0 resolved:2 spared:0 spared:0 resolved:1"),"the work of the link above is not its own");
+        Check(!Held(true,"activated:1 resolved:1"),"no shield at all");
+        Check(!Held(true,"activated:1 spared:1 resolved:1"),"a shield that broke");
+        Check(!Held(true,"activated:1 stopped:0 spared:0 resolved:1"),"it stopped the attack");
+        Check(!Held(true,"activated:1 spared:0 lp:-300 resolved:1"),"it dealt damage as well");
+        Check(Held(true,"spared:0 resolved:1"),"played before the list began, and only now at work");
+        Check(!Held(false,"spared:0 resolved:1"),"half of its work was told before the list began");
+    }
+    // "Mèo Meme" ends in the very word the game shows for a monster.
+    static void ThemeNames(string root)
+    {
+        Dictionary<string,string[]> Rows(string file,string part)
+        {
+            return JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"arena/data",file))).RootElement.GetProperty(part).EnumerateObject()
+                .ToDictionary(p=>p.Name,p=>p.Value.EnumerateArray().Select(v=>v.ToString()).ToArray());
+        }
+        var forms=Rows("card-words.json","phrases");
+        var themes=Rows("i18n/cards.json","messages").Where(r=>r.Key.StartsWith("family.")).Select(r=>r.Value).ToArray();
+        // A lesson that quotes the theme goes through the word swaps instead of the card phrases.
+        var lesson=Rows("i18n/lessons.json","messages")["lesson.fusion.1.why"];
+        Check(themes.Length>=35&&lesson.All(l=>l.Contains("Mèo Meme")),"themes read");
+        for(int i=1;i<11;i++){
+            var table=forms.ToDictionary(r=>r.Key,r=>r.Value[i]);
+            string kind=CardWords.Write("monster",table,i,s=>s);
+            foreach(var theme in themes){
+                string said=CardWords.Write("noun 10\nmonster\ngap 1\n="+theme[i]+new string('\n',8),table,i,s=>s);
+                Check(said.Contains(theme[i],StringComparison.OrdinalIgnoreCase),"theme kept: "+said);
+                foreach(string line in new[]{said,SummonNames.Apply(i,lesson[0],lesson[i].Replace("Mèo Meme",theme[i]))})
+                    Check(line.Contains(kind)&&new[]{""," ","の"}.All(gap=>!line.Contains(kind+gap+kind)),"theme and monster word: "+line);
+            }
+        }
+    }
+    static void LateWins(AlbumRules rules)
+    {
+        // The game was closed right after these wins, and the next visit to the lobby pays them.
+        Reset("late-wins");
+        var bank=new AlbumBank(rules,new First());
+        bank.Win("duel/now");
+        Check(bank.TakeLate()==0,"a win paid on its own result is not told again");
+        foreach(string receipt in new[]{"duel/a","duel/a","duel/now","duel/b"})bank.Win(receipt,null,out _,late:true);
+        Throws<InvalidDataException>(()=>bank.Win("duel/bad",new[]{"?"},out _,late:true),"late win that cannot be written");
+        Check(bank.TakeLate()==2*rules.Policy.win&&bank.Read().balance==3*rules.Policy.win,"the sum told is the sum added late");
+        Check(bank.TakeLate()==0,"and it is told once");
+    }
     static void Ledger(AlbumRules rules)
     {
         Reset("two-windows");
@@ -715,6 +773,9 @@ internal static class CollectionTest
         UnavailableLedger(rules);
         ConcurrentOrders(rules);
         IncompleteLedger(rules);
+        LateWins(rules);
+        ShieldedLinks();
+        ThemeNames(root);
         Ledger(rules);
         BusyFile(rules);
         NewerFormat(rules);

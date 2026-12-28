@@ -155,11 +155,12 @@ namespace MemeDuel
                 text.Length==0?text:char.ToUpperInvariant(text[0])+text.Substring(1);
         }
 
-        // Words that merge with, or change before, the word after them.
+        // Words that merge with, or change before, the word after them. A theme whose name already ends
+        // in the word for a monster takes it once.
         static readonly Dictionary<int,(string from,string to)[]> joins=new Dictionary<int,(string,string)[]>{
             {1,new[]{(@"\b([Aa]) other\b","$1nother"),(@"\b([Aa]) (?="")",""),(@"\b([Aa]) (?=[aeiouAEIOU])","$1n ")}},
-            {2,new[]{("(自分の|相手の)\\1","$1"),("(自分|相手)の場の([^、。：]+?が(?:いな|おら|い[るて]|あ[るり]))","$1の場に$2")}},
-            {3,new[]{("(내 |상대 )\\1","$1"),(@"(내|상대) 필드의 ([^,.:]+?이\(가\) [없있])","$1 필드에 $2"),(@"상대 (디스력 \d+ 이하인)","$1 상대"),
+            {2,new[]{("(自分の|相手の)\\1","$1"),("ミームのミーム","ミーム"),("(自分|相手)の場の([^、。：]+?が(?:いな|おら|い[るて]|あ[るり]))","$1の場に$2")}},
+            {3,new[]{("(내 |상대 )\\1","$1"),("밈 밈","밈"),(@"(내|상대) 필드의 ([^,.:]+?이\(가\) [없있])","$1 필드에 $2"),(@"상대 (디스력 \d+ 이하인)","$1 상대"),
                 ("선언한 때","선언했을 때"),("된 때","됐을 때")}},
             {4,new[]{("(自己|对手)(没有|有)(?:自己)?(场上|手牌中|墓地中)的","$1$3$2"),("并且有自己手牌中的","并且有"),("那些卡数量×1张卡","与那些卡相同数量的卡")}},
             {5,new[]{("(自己|對手)(沒有|有)(?:自己)?(場上|手牌中|墓地中)的","$1$3$2"),("並且有自己手牌中的","並且有"),("那些卡數量×1張牌","與那些卡相同數量的牌")}},

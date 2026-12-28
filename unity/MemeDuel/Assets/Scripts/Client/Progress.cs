@@ -406,7 +406,7 @@ namespace MemeDuel
         bool RetryFreeWin()
         {
             if(!FreeWinPending)return true;
-            if(!CreditLocalWin("table",match,Board))return false;
+            if(!CreditLocalWin("table",match,Board,out _))return false;
             winReceiptPending=false;
             if(toast==PendingWinMessage)toastEnd=0;
             return true;

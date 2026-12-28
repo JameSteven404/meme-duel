@@ -784,6 +784,84 @@ fn la_chan_cuu_quai_khoi_hieu_ung_thi_ke_theo_mat_xich() {
     assert!(at("activated") < at("spared") && at("stopped") < at("resolved"));
     assert_eq!(told(&d, 0, "resolved")[0].why, "applied");
 }
+/// Hiệu ứng phá bị lá chắn cản hết: giữa hai mốc của mắt xích chỉ có `spared` số 0, và nhật ký ghi "Đã bị chặn" nhờ đúng
+/// điều đó. Làm được thêm việc khác, hoặc lá chắn vỡ (1), thì khác.
+#[test]
+fn hieu_ung_pha_bi_can_het_thi_mat_xich_chi_co_su_kien_la_chan() {
+    for (shield, theme, want) in [
+        ("US18", false, &[("spared", 0)][..]),
+        ("US18", true, &[("spared", 0), ("lp", -300)]),
+        ("LK-15", false, &[("spared", 1)]),
+    ] {
+        let mut s = real();
+        let u = s.unit(1, "CK-02");
+        if theme {
+            s.unit(0, "PN12");
+        }
+        let gun = s.hand(0, "N13");
+        let mut uses = vec![(gun, 0)];
+        if shield == "US18" {
+            s.gear(1, shield, u);
+        } else {
+            // Đáp trả bằng lá chắn rồi mới tới lượt phá.
+            uses.push((s.set(1, shield), 0));
+        }
+        let mut d = s.duel();
+        flow(&mut d, &uses, &[u]);
+        d.calm();
+        assert_eq!(d.zone(u), Zone::Monster, "{shield}");
+        for me in [0, 1] {
+            let mut all = d.clone();
+            all.seen = [0, 0];
+            let line = all.view(me).events;
+            let end = line.iter().position(|e| e.kind == "resolved" && e.n == 1);
+            let end = end.unwrap();
+            assert_eq!(line[end].why, "applied");
+            let from = line[..end]
+                .iter()
+                .rposition(|e| matches!(e.kind.as_str(), "activated" | "resolved"));
+            let did: Vec<_> = line[from.unwrap() + 1..end]
+                .iter()
+                .map(|e| (e.kind.as_str(), e.n))
+                .collect();
+            assert_eq!(did, want, "{shield} {theme} ghế {me}");
+        }
+    }
+}
+/// Bàn vẽ tin rằng chỉ thấy `spared` là mắt xích không làm gì khác. Vì vậy hiệu ứng có phá không được làm thêm việc
+/// mà nhật ký không kể, như khóa hoặc cho một khả năng. Lá mới vướng ở đây thì sửa cả ChainShield.cs.
+#[test]
+fn hieu_ung_co_pha_chi_lam_nhung_viec_nhat_ky_co_ke() {
+    fn told(run: &[Item]) -> bool {
+        run.iter().all(|i| match i {
+            Item::Join(_) | Item::Op(Op::Coin { .. }) => true,
+            Item::Op(Op::If { run, .. }) => told(run),
+            Item::Op(Op::Give { give, .. }) => give
+                .iter()
+                .all(|g| matches!(g, Give::Atk(_) | Give::Def(_))),
+            Item::Op(op) => matches!(
+                op,
+                Op::Destroy(_)
+                    | Op::Negate(What::Attack)
+                    | Op::Draw(_)
+                    | Op::Damage(_)
+                    | Op::Gain(_)
+                    | Op::ToHand(_)
+                    | Op::Reveal(_)
+            ),
+        })
+    }
+    let mut seen = false;
+    for row in &all().rows {
+        for e in &row.fx {
+            if format!("{:?}", e.run).contains("Destroy(") {
+                seen = true;
+                assert!(told(&e.run), "{}: {:?}", row.code, e.run);
+            }
+        }
+    }
+    assert!(seen, "không thấy hiệu ứng nào có phá");
+}
 /// Đúng mắt xích đã chặn đòn, dù mắt xích khác giải sau nó cũng làm việc của mình.
 #[test]
 fn don_bi_chan_thi_biet_mat_xich_nao_chan() {

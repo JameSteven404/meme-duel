@@ -196,7 +196,7 @@ namespace MemeDuel
             Box(R(536,394,528,2),Thin);
             Text(R(536,410,300,44),DuelLanguage.Display("Món còn thiếu")+"   × "+order.prices.Count,17,Pale,Face.Bold);
             CostTag(R(936,409,122,44),order.Cost);
-            Text(R(536,463,300,44),"Số dư còn lại",17,Pale,Face.Bold);
+            Text(R(536,463,300,44),"Cá khô còn lại",17,Pale,Face.Bold);
             CostTag(R(936,461,122,44),themeLedger.balance-order.Cost);
             if(Button(R(536,548,222,62),"Hủy",null,true,19)){pendingOutfit=null;return;}
             if(Button(R(774,548,290,62),"Xác nhận mở",Sun,shownOutfit==order,19,true))CompleteOutfit(order);
