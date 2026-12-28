@@ -280,6 +280,8 @@ internal static class CollectionTest
             System.Threading.Thread.Sleep(60);hold.Dispose();
             Check(read.Result==newest&&!Journal.NeedsRecovery(AlbumBank.FileKey),"a file that was busy for a moment is current, not damaged");
         }
+        // The write below would fail anyway while the file is held. The read alone must refuse too.
+        using(Hold())Throws<IOException>(()=>Journal.Read<AlbumLedger>(AlbumBank.FileKey,refresh:true),"the copy before a busy ledger, for a write");
         CheckSame(()=>{using(Hold())Throws<IOException>(()=>bank.Win("three"),"a win written over a busy ledger");},"a busy ledger keeps every byte");
         Check(bank.Read().Version==newest&&bank.Win("three")&&bank.Read().rewards.Count==3,"the same win is paid later, on top of the others");
     }
