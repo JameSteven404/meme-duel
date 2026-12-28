@@ -160,6 +160,16 @@ namespace MemeDuel
                     "a match of the old rules gives way before a playable one");
                 for(int i=3;i<RecordLimit;i++)Journal.Store(RecordingKey(i),Made(Tape.Current,1000+i));
                 Verify(RecordingSlot(Made(Tape.Current,5000),Board,out slot)&&slot==RecordingKey(0),"then the oldest match");
+                // The clock ran a year ahead for the first matches, then it was set right.
+                long ahead=DateTime.UtcNow.AddYears(1).Ticks;
+                for(int i=0;i<RecordLimit;i++)Journal.Store(RecordingKey(i),Made(Tape.Current,ahead+i));
+                for(int i=0;i<RecordLimit;i++){
+                    var game=Made(Tape.Current,0);
+                    Verify(RecordingSlot(game,Board,out slot)&&slot==RecordingKey(i),"a wrong clock never drops the newest match");
+                    Journal.Store(slot,game);
+                }
+                RefreshRecordings();inShelf=false;
+                Verify(recorded.Count==RecordLimit&&recorded[0].order==RecordLimit&&recorded[^1].order==1,"the last match played comes first");
             }finally{Journal.Root=root;}
         }
 

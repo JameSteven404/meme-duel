@@ -52,6 +52,8 @@ namespace MemeDuel
         public string home,away,result,practice;
         public bool openingCompleted;
         public long closedUtc;
+        // Counts up with every match put on the shelf. Zero in a file saved before that.
+        public long order;
         public int outcome,turns;
         public Tape tape;
         // Seconds left for each player. Missing in a file saved before duels had a clock.
