@@ -57,6 +57,47 @@ Mỗi mục có phép thử đỏ trước khi sửa, bằng lá thật, ở `ar
 - Mỗi hiệu ứng duy trì có mốc bắt đầu riêng (ATK-4).
 - Đánh lại khi bên thủ có nhiều quái buộc phải đánh: người đánh chỉ chọn đánh tiếp hay thôi, bên thủ chọn con chịu đòn (BAT-15).
 
+## Soát tiếp ngày 28/12/2026
+
+Các lỗi nhẹ trong đợt soi 27/12. Mỗi mục có phép thử đỏ trước khi sửa, ở `arena/core/src/duel/tests/nits.rs`; dạng dữ liệu bị từ chối nằm ở `tests/data.rs`.
+
+Chạm tới lá thật:
+
+- Quái tự tăng công, thủ cho mình thì mất hẳn phần đó khi bị vô hiệu, hết vô hiệu cũng không có lại (ATK-14, [DB 18191](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=18191&request_locale=ja)): AH-07.
+- Trả quái Extra Deck "về tay" thì nó vào Extra Deck, nên "nếu làm được, rút 1 lá" không chạy ([DB 14027](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14027&request_locale=ja), [DB 12317](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12317&request_locale=ja), [DB 21076](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=21076&request_locale=ja)): CP15, CP44, Q3.
+- Quái Link không có thủ, nên không nhận tăng, giảm hay hoán đổi thủ, kể cả khi lệnh đó ghi chung với việc khác (POS-7).
+- Một lần bị phá dùng hết mọi lá chắn đang có, không thành nhiều lần thoát ([DB 23950](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23950&request_locale=ja), [DB 24283](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24283&request_locale=ja), [DB 19606](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19606&request_locale=ja)): TG-17, MC14, TG-02, PN15.
+- Mỗi lượt chỉ được thêm một lượt gọi thường, dù dùng mấy lá. Đã gọi bằng lượt thêm thì không bật được hiệu ứng cùng loại nữa, kể cả lá còn phần rút hay tìm bài (SUM-1, [DB 24288](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24288&request_locale=ja)): 27 lá, rõ nhất ở bộ Mixi.
+- Lá bị vô hiệu kích hoạt còn nằm chờ dọn thì không được đếm là lá trên sân (NEG-2, [DB 24148](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24148&request_locale=ja)).
+- Bẫy tay đã úp xuống sân, hoặc phép nhanh dùng ở lượt mình, chỉ được mời một lần thay vì hai dòng giống nhau: N14, F1-7, PN8, PT19, Q6, PK7, Q12.
+- Quái đã thua trận giữ chỉ số lúc tính sát thương ở mọi chỗ đọc (DMG-17).
+- Lá rời sân cùng lúc được ghi chỉ số chung một thời điểm, không theo thứ tự dời (MOVE-7).
+- Đấu mạng: hết bài trên tay mà còn bộ phụ thì vẫn dừng hỏi, để đối thủ không biết bộ phụ gọi được gì không (FET-13).
+- Nhật ký: hiệu ứng kết thúc Battle Phase có ghi mốc Battle End; lượt rút đầu lượt ghi là việc theo luật, không phải hiệu ứng (TURN-2); úp quái bằng hiến tế ghi đúng người hiến tế.
+
+Chưa lá thật nào chạm tới, sửa trong lõi:
+
+- Quái đến rồi đi trong cùng một chuỗi vẫn phải chọn lại mục tiêu (BAT-7, [DB 12911](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12911&request_locale=ja)).
+- Hai quái bằng công được xét phá cùng lúc (BAT-20).
+- Đổi công gốc xoá hẳn "công trở thành" trước đó (ATK-6, [DB 7944](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=7944&request_locale=ja)).
+- Lượt gọi còn chờ đã giữ ô Extra của người gọi (ZONE-6). Phép Nghi lễ, Dung hợp tính cả ô trống ra nhờ phí (SUM-12).
+- Quái úp không nghe sự kiện dù hiệu ứng ghi rõ vùng (TRG-9, [DB 24157](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24157&request_locale=ja)).
+- "Thêm mọi lá từ bộ bài lên tay" cũng là tìm bài (NEG-12, [DB 14668](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14668&request_locale=ja)).
+- Lệnh cấm hết hạn ở End Phase thì xét lại hiệu ứng bắt buộc của chặng đó (TURN-6, TURN-11).
+- Không quay lại được sau khi một lá kín của đối thủ đã lộ. Hai người cùng chọn một lá thì lá đó chỉ bị tác động một lần. Gỡ dấu không đủ thì tính là không làm được.
+
+Bộ kiểm lá nay từ chối: phí âm hoặc tự bỏ chính mình ở `own_way`; hai khoản phí cùng chọn lá, phí từ hai lá đi cùng mục tiêu, gỡ dấu hai lần (COST-2);
+đáp lượt gọi mà không vô hiệu nó (FET-21); hai lần gây sát thương nối bằng `if_so` hoặc nằm trong nhánh (WIN-2); phá nối bằng `and` (TRG-22);
+quái Xyz một nguyên liệu (SUM-50); xem tay rồi chọn trong bộ bài đối thủ; lật tay mình rồi chọn lá trên tay đối thủ; Nghi lễ không ghi phía mình; cấm gọi đặc biệt theo thế; hiệu ứng duy trì lọc theo công hay cấp.
+
+Câu hỏi còn mở, lõi giữ nguyên:
+
+- Lá chắn quái tự cho mình có trở lại khi hết vô hiệu không: DB 18191 chỉ nói công và thủ, lõi đang cho trở lại.
+- Hiệu ứng "khi rời sân" của lá vừa về tay kích hoạt trước hay sau lượt hỏi đối thủ (TRG-4). Chưa lá nào dùng.
+- Chủ lá chọn thứ tự các lá cùng xuống Mộ (MOVE-7), và thứ tự các việc hẹn tới End Phase: có luật nhưng cần thêm câu hỏi mới trong trận, chưa làm.
+- Đòn kết liễu vẫn ghi mốc "sau khi tính sát thương" vào nhật ký (BAT-25). Kết quả ván đúng.
+- Bản chụp trong bàn giả của bot còn mã thật của lá vừa úp (`view.rs`), chưa thấy làm bot đổi nước.
+
 ## Chưa soát
 
 - Năm câu trả lời của Konami về bẫy duy trì lật lên rồi dùng hiệu ứng ngay (ST-16: DB 15435, 14557, 15752, 22345, 8401) chưa tải được để đọc.

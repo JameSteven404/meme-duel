@@ -100,7 +100,7 @@
    "選擇儀式魔法生效時要解放的怪獸。",
    "Elige qué monstruos Sacrificar cuando se resuelva la Mágica de Ritual.",
    "Escolha os monstros para oferecer como Tributo quando a Magia de Ritual for resolvida.",
-   "Choisissez les monstres à Sacrifier à la résolution de la Magie Rituelle.",
+   "Choisissez les monstres à sacrifier à la résolution de la Magie Rituelle.",
    "Wähle die Monster, die du beim Auflösen des Ritualzaubers als Tribut anbietest.",
    "Scegli i mostri da offrire come Tributo quando si risolve la Magia Rituale."
   ],
@@ -328,7 +328,7 @@
   "decision.respond": [
    "Chọn lá để đáp trả",
    "Choose a response",
-   "応じるカードを選択",
+   "対応するカードを選択",
    "대응할 카드 선택",
    "选卡回应",
    "選牌回應",
@@ -412,14 +412,14 @@
    "選擇2隻怪獸解放",
    "Elige 2 Sacrificios",
    "Escolha 2 Tributos",
-   "Choisissez 2 Sacrifices",
+   "Choisissez 2 monstres à sacrifier",
    "2 Tribute wählen",
    "Scegli 2 Tributi"
   ],
   "decision.priority": [
    "Đến lượt bạn đáp trả",
    "Your turn to respond",
-   "あなたが応じる番です",
+   "あなたが対応する番です",
    "내가 대응할 차례",
    "轮到你回应",
    "輪到你回應",
@@ -432,7 +432,7 @@
   "decision.respondsTo": [
    "Đáp lại #{0}",
    "Replies to #{0}",
-   "#{0}への応答",
+   "#{0}への対応",
    "#{0}에 대응",
    "回应 #{0}",
    "回應 #{0}",
@@ -458,7 +458,7 @@
   "decision.ifPass": [
    "Nếu không đáp trả",
    "If you pass",
-   "応じない場合",
+   "対応しない場合",
    "대응하지 않으면",
    "如果不回应",
    "如果不回應",
@@ -529,7 +529,7 @@
    "翻開你的裡側牌",
    "Voltea tu carta boca abajo",
    "Revela sua carta virada",
-   "Révèle votre carte cachée",
+   "Révèle votre carte face verso",
    "Deckt deine Karte auf",
    "Scopre la tua carta coperta"
   ],

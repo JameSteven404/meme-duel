@@ -223,8 +223,17 @@ impl State {
                 }
             } else if !guard && atk > 0 {
                 // Hai bên bằng nhau và có công thì cùng chết; 0 công không phá được gì (BAT-24).
-                self.mark(a);
-                self.mark(v);
+                // Xét cả hai trước khi đánh dấu con nào: quái đã đánh dấu thì hiệu ứng duy trì của nó tắt.
+                let dead: Vec<Seen> = [a, v]
+                    .into_iter()
+                    .filter(|u| !self.spared(*u, By::Battle))
+                    .collect::<Vec<_>>()
+                    .into_iter()
+                    .map(|u| self.look(u, true))
+                    .collect();
+                for s in dead {
+                    self.m(s.obj.uid).marked = Some(s);
+                }
             }
         } else {
             lp[1 - tp as usize] = -atk;
@@ -247,6 +256,7 @@ impl State {
         // Ghi hết trước khi dời lá nào, vì quái mượn rời sân là về tay chủ.
         let blow = |u: Uid| (u, foe_of(u), foe_of(u).map(|o| self.c(o.uid).ctrl));
         let dead: Vec<_> = dead.into_iter().map(blow).collect();
+        let seen = self.shot(dead.iter().map(|d| d.0));
         // Cùng chết: lá khác vẫn thấy mỗi con phá một con, còn chính chúng đã rời sân nên không kích được (BAT-20).
         let tie = dead.len() > 1;
         if tie {
@@ -254,9 +264,9 @@ impl State {
                 self.tell(*foe, None, Some(self.obj(*u)), *by, Fact::Beat);
             }
         }
-        for (u, foe, by) in dead {
+        for ((u, foe, by), was) in dead.into_iter().zip(seen) {
             let old = self.obj(u);
-            self.mv_by(u, Zone::Grave, 0, Why::ByBattle, by);
+            self.mv_as(was, Zone::Grave, 0, Why::ByBattle, by);
             if let Some(o) = foe.filter(|o| !tie && self.here(*o)) {
                 self.tell(Some(o), None, Some(old), by, Fact::Beat);
             }

@@ -24,7 +24,7 @@
    "Um gato tricolor nos comentários. Onde ele senta, tem um teclado.",
    "Un chat tricolore aux commentaires. Partout où il s’assoit, il y a un clavier.",
    "Eine dreifarbige Katze am Mikro. Wo sie sitzt, wird jeder Platz zur Tastatur.",
-   "Una gatta tricolore al commento. Ovunque si sieda, spunta una tastiera."
+   "Un gatto tricolore al commento. Ovunque si sieda, spunta una tastiera."
   ],
   "player.1": [
    "Một chiếc máy chơi game đang học cách thổi nến.",
@@ -32,7 +32,7 @@
    "ろうそくの吹き消し方を練習中の小さなゲーム機。",
    "촛불 끄는 법을 배우는 꼬마 게임기예요.",
    "一台正在学吹蜡烛的小小游戏机。",
-   "一臺正在學吹蠟燭的小小遊戲機。",
+   "一台正在學吹蠟燭的小小遊戲機。",
    "Una pequeña consola que aprende a soplar las velas.",
    "Um pequeno console aprendendo a apagar velas com um sopro.",
    "Une petite console qui apprend à souffler les bougies.",
@@ -76,7 +76,7 @@
    "Comemorar jogada",
    "Fêter la pose d’une carte",
    "Karte ausspielen",
-   "Gioca una carta"
+   "Esulta per la giocata"
   ],
   "player.5": [
    "Mất LP",
@@ -136,7 +136,7 @@
    "表示中のデッキ ×",
    "현재 덱 ×",
    "当前卡组 ×",
-   "當前卡組 ×",
+   "目前牌組 ×",
    "DECK ACTUAL ×",
    "DECK ATUAL ×",
    "DECK ACTUEL ×",
@@ -149,7 +149,7 @@
    "デッキ編集",
    "덱 편집",
    "编辑卡组",
-   "編輯卡組",
+   "編輯牌組",
    "EDITAR DECK",
    "EDITAR DECK",
    "MODIFIER LE DECK",
@@ -362,7 +362,7 @@
    "no Deck Principal    /",
    "dans le Deck principal    /",
    "im Main Deck    /",
-   "nel deck principale    /"
+   "nel Main Deck    /"
   ],
   "player.27": [
    "lá phụ",
@@ -579,7 +579,7 @@
    "3D 의상",
    "3D装扮",
    "3D造型",
-   "ATUENDO 3D",
+   "TRAJE 3D",
    "TRAJE 3D",
    "TENUE 3D",
    "3D-OUTFIT",
@@ -783,8 +783,8 @@
   "player.61": [
    "Doge và Cheems",
    "Doge and Cheems",
-   "DogeとCheems",
-   "Doge와 Cheems",
+   "ドージとCheems",
+   "도지와 Cheems",
    "Doge和Cheems",
    "Doge和Cheems",
    "Doge y Cheems",
@@ -825,7 +825,7 @@
    "召喚ステージ",
    "소환 무대",
    "召唤舞台",
-   "召喚舞臺",
+   "召喚舞台",
    "GALERÍA DE INVOCACIONES",
    "GALERIA DE INVOCAÇÕES",
    "GALERIE D’INVOCATIONS",
@@ -874,7 +874,7 @@
   "player.68": [
    "Giao tranh và đáp trả",
    "Battle and responses",
-   "バトルと応戦",
+   "バトルと対応",
    "배틀과 대응",
    "战斗与回应",
    "戰鬥與回應",
@@ -944,10 +944,10 @@
    "X1 – X5    /    集齐五块碎片",
    "X1 – X5    /    集齊五塊碎片",
    "X1 – X5    /    CINCO PIEZAS REUNIDAS",
-   "X1 – X5    /    CINCO FRAGMENTOS REUNIDOS",
+   "X1 – X5    /    CINCO PARTES REUNIDAS",
    "X1 – X5    /    CINQ FRAGMENTS RÉUNIS",
    "X1 – X5    /    ALLE FÜNF TEILE",
-   "X1 – X5    /    TUTTI E CINQUE I FRAMMENTI"
+   "X1 – X5    /    TUTTE E CINQUE LE PARTI"
   ],
   "player.74": [
    "Đang giảm chuyển động. Clip X1 sẽ không phát.",
@@ -983,10 +983,10 @@
    "手牌集齐五块碎片即可获胜。",
    "手牌集齊五塊碎片即可獲勝。",
    "Ganas en cuanto tengas las cinco piezas en la mano.",
-   "Você vence assim que tiver os cinco fragmentos na mão.",
+   "Você vence assim que tiver as cinco partes na mão.",
    "Vous gagnez dès que les cinq fragments sont dans votre main.",
    "Du gewinnst sofort, sobald alle fünf Teile auf deiner Hand sind.",
-   "Vinci subito quando hai tutti e cinque i frammenti in mano."
+   "Vinci subito quando hai tutte e cinque le parti in mano."
   ],
   "player.77": [
    "Đã chọn clip X1 trên máy cho lần chơi này.",
@@ -1033,7 +1033,7 @@
    "「召喚ギャラリー」で他の動くイラストを見る",
    "‘소환 모음’에서 다른 움직이는 일러스트 보기",
    "在“召唤回放”中查看更多动态卡图",
-   "在「召喚回放」中查看更多動態卡圖",
+   "在「召喚重播」中查看更多動態卡圖",
    "Hay más arte animado en la Galería de invocaciones",
    "Veja mais cartas animadas na Galeria de invocações",
    "Plus d’illustrations animées dans la Galerie d’invocations",
@@ -1088,7 +1088,7 @@
    "7種召喚方式",
    "7 maneras de invocar",
    "7 maneiras de invocar",
-   "7 façons d'invoquer",
+   "7 façons d’invoquer",
    "7 Beschwörungsarten",
    "7 modi per evocare"
   ],
@@ -1233,7 +1233,7 @@
    "Principal    /",
    "Principal    /",
    "im Main Deck    /",
-   "nel deck principale    /"
+   "nel Main Deck    /"
   ],
   "player.96": [
    "phụ",
@@ -1283,7 +1283,7 @@
    "開啟「",
    "Abre “",
    "Abra “",
-   "Ouvrez «",
+   "Ouvrez « ",
    "Öffne „",
    "Apri «"
   ],
@@ -1296,7 +1296,7 @@
    "」即可練習或使用自組牌組。",
    "” para practicar o usar tu propio deck.",
    "” para treinar ou usar seu deck personalizado.",
-   "» pour vous entraîner ou utiliser votre deck personnalisé.",
+   " » pour vous entraîner ou utiliser votre deck personnalisé.",
    "“ zum Üben oder um dein eigenes Deck zu spielen.",
    "» per allenarti o usare il tuo deck personalizzato."
   ],
@@ -1311,7 +1311,7 @@
    "Deck Principal  ·",
    "Deck principal  ·",
    "Main Deck  ·",
-   "Deck principale  ·"
+   "Main Deck  ·"
   ],
   "player.102": [
    "Bộ phụ  ·",
@@ -2026,14 +2026,14 @@
    "A partir do turno 2, clique no botão redondo à direita da mesa e escolha “Ir à Fase de Batalha”. O mesmo botão encerra o turno. Clique no monstro em ataque, escolha “Atacar” e clique no inimigo. Ou arraste seu monstro até o alvo. Se o oponente não tiver monstros, arraste até o Companheiro dele para um ataque direto.\n\nATK à esquerda, DEF à direita. Se ambos estão em ataque, compare os ATK. Se o alvo está na horizontal, compare seu ATK com a DEF dele. Depois pode escolher “Fase Principal 2”.",
    "Dès le tour 2, cliquez sur le bouton rond à droite de la table et choisissez « Passer au combat ». Ce bouton sert aussi à finir le tour. Cliquez sur un monstre en attaque, puis sur « Attaquer » et sur la cible. Ou glissez le monstre sur sa cible. Si l’adversaire n’a aucun monstre, visez son Compagnon pour une attaque directe.\n\nATK à gauche, DEF à droite. Si les deux sont en attaque, comparez les ATK. Face à une cible horizontale, comparez votre ATK à sa DEF. Puis vous pouvez choisir « Phase Principale 2 ».",
    "Ab Zug 2 klicke auf den runden Knopf rechts am Feld und wähle „Zur Kampfphase“. Damit beendest du auch deinen Zug. Klicke auf ein Monster in Angriffsposition, wähle „Angreifen“ und klicke auf das gegnerische Monster. Oder ziehe deins zum Ziel. Hat der Gegner keine Monster, ziehe deins für einen direkten Angriff auf seinen Begleiter.\n\nATK links, DEF rechts. Sind beide in Angriffsposition, vergleiche ihre ATK. Liegt das Ziel quer, vergleiche deine ATK mit seiner DEF. Danach kannst du „Hauptphase 2“ wählen.",
-   "Dal turno 2, clicca sul pulsante rotondo a destra del campo e scegli «Inizia la battaglia». Con lo stesso pulsante finisci il turno. Clicca su un mostro in attacco, scegli «Attacca» e clicca sul nemico. O trascina il mostro sul bersaglio. Se il rivale non ha mostri, trascinalo sul suo Compagno per un attacco diretto.\n\nATK a sinistra, DEF a destra. Se entrambi sono in attacco, confronta gli ATK. Se il bersaglio è orizzontale, confronta il tuo ATK con la sua DEF. Poi puoi scegliere «Fase Principale 2»."
+   "Dal turno 2, clicca sul pulsante rotondo a destra del campo e scegli «Inizia la battaglia». Con lo stesso pulsante finisci il turno. Clicca su un mostro in attacco, scegli «Attacca» e clicca sul nemico. O trascina il mostro sul bersaglio. Se l’avversario non ha mostri, trascinalo sul suo Compagno per un attacco diretto.\n\nATK a sinistra, DEF a destra. Se entrambi sono in attacco, confronta gli ATK. Se il bersaglio è orizzontale, confronta il tuo ATK con la sua DEF. Poi puoi scegliere «Fase Principale 2»."
   ],
   "player.159": [
    "Lá có viền vàng có hiệu ứng dùng được ngay. Viền xanh là lá gọi, úp hoặc đánh được. Bấm vào lá rồi chọn lệnh. Khi được hỏi, bạn có thể chọn “Không đáp trả” để bỏ qua.\n\nKhi bạn đáp trả trong lượt đối thủ, họ vẫn giữ lượt. Bạn trả phí trước và không được hoàn phí nếu hiệu ứng bị chặn. Chuỗi được xử lý từ mắt xích cuối về đầu.",
    "A gold glow means an effect you can use now. A green glow means you can summon, set or attack. Click the card, then choose a command. To skip a response, choose “Pass”.\n\nIf you respond on your opponent’s turn, it’s still their turn. Pay costs up front. You won’t get a refund if the effect is blocked. The Chain resolves from the last link to the first.",
-   "金に光るカードは今すぐ効果を使えます。緑に光るカードは召喚、セット、攻撃ができます。カードをクリックしてからコマンドを選びます。見送る場合は「応じない」を選びます。\n\n相手のターンに応じても、相手のターンのままです。コストは先に支払い、効果を無効にされても戻りません。チェーンは最後の効果から逆順に処理します。",
+   "金に光るカードは今すぐ効果を使えます。緑に光るカードは召喚、セット、攻撃ができます。カードをクリックしてからコマンドを選びます。見送る場合は「対応しない」を選びます。\n\n相手のターンに応じても、相手のターンのままです。コストは先に支払い、効果を無効にされても戻りません。チェーンは最後の効果から逆順に処理します。",
    "금색으로 빛나면 지금 효과를 쓸 수 있고, 초록색으로 빛나면 소환, 세트, 공격을 할 수 있습니다. 카드를 클릭한 뒤 명령을 고르세요. 건너뛰려면 ‘대응 안 함’을 선택하세요.\n\n상대 턴에 대응해도 여전히 상대 턴입니다. 비용은 먼저 지불하며 효과가 무효가 되어도 돌려받지 못합니다. 체인은 마지막에 발동한 효과부터 역순으로 처리합니다.",
-   "发金光的卡现在就能使用效果。发绿光的卡可以召唤、盖放或攻击。点击卡牌，再选择指令。想跳过时，选择“不回应”。\n\n在对手的回合中回应后，仍是对手的回合。费用要先支付，即使效果被无效也不会退还。连锁从最后一环开始，按相反顺序处理。",
+   "发金光的卡现在就能使用效果。发绿光的卡可以召唤、盖放或攻击。点击卡牌，再选择指令。想跳过时，选择“不回应”。\n\n在对手的回合中回应后，仍是对手的回合。代价要先支付，即使效果被无效也不会退还。连锁从最后一环开始，按相反顺序处理。",
    "發金光的牌現在就能使用效果。發綠光的牌可以召喚、覆蓋或攻擊。點選卡牌，再選擇指令。想略過時，選擇「不回應」。\n\n在對手的回合中回應後，仍是對手的回合。代價要先支付，即使效果被無效也不會退還。連鎖從最後一環開始，依相反順序處理。",
    "El brillo dorado indica un efecto que puedes usar ya. El verde, que puedes invocar, colocar o atacar. Haz clic en la carta y elige una orden. Para no responder, elige «Pasar».\n\nSi respondes en el turno del rival, sigue siendo su turno. Los costos se pagan antes y no se devuelven si se niega el efecto. La Cadena se resuelve del último eslabón al primero.",
    "Brilho dourado: há um efeito para usar agora. Brilho verde: dá para invocar, baixar ou atacar. Clique na carta e selecione um comando. Para não responder, escolha “Passar”.\n\nSe responder no turno do oponente, a vez continua sendo dele. O custo é pago antes e não é devolvido se o efeito for negado. A Corrente é resolvida do último elo ao primeiro.",
@@ -2049,23 +2049,23 @@
    "打开额外卡组，选择发光的卡并查看可用的素材组合。同调需要恰好1只调整，且等级之和要吻合。超量通常要叠放等级相同的怪兽。连接怪兽放在共用区域或箭头指向的区域。\n\n融合可以用表侧表示的怪兽，也可以通过融合魔法使用手牌。请查看卡片详情中的条件。",
    "打開額外牌組，選擇發光的牌並查看可用的素材組合。同步需要剛好1隻協調，且等級總和要吻合。超量通常要疊放等級相同的怪獸。連結怪獸放在共用區域或箭頭指向的區域。\n\n融合可以用表側表示的怪獸，也能透過融合魔法使用手牌。請查看卡片詳情中的條件。",
    "Abre el Deck Extra, elige una carta iluminada y revisa los grupos de materiales. La Sincronía exige exactamente 1 Cantante y la suma correcta de Niveles. Para Xyz se superponen monstruos del mismo Nivel. Usa una zona compartida o señalada por una flecha para Enlace.\n\nPara la Fusión puedes usar monstruos boca arriba o cartas de la mano con una Mágica de Fusión. Revisa los requisitos de cada carta.",
-   "Abra o Deck Adicional, escolha uma carta iluminada e veja os grupos de materiais. Sincro exige exatamente 1 Regulador e a soma certa de Níveis. Para Xyz, em geral se sobrepõem monstros do mesmo Nível. Link usa uma zona compartilhada ou indicada por uma seta.\n\nNa Fusão você pode usar monstros com a face para cima ou cartas da mão por meio de uma Magia de Fusão. Consulte os requisitos de cada carta.",
+   "Abra o Deck Adicional, escolha uma carta iluminada e veja as combinações de matérias. Sincro exige exatamente 1 Regulador e a soma certa de Níveis. Para Xyz, em geral se sobrepõem monstros do mesmo Nível. Link usa uma zona compartilhada ou indicada por uma seta.\n\nNa Fusão você pode usar monstros com a face para cima ou cartas da mão por meio de uma Magia de Fusão. Consulte os requisitos de cada carta.",
    "Ouvrez l’Extra Deck et choisissez une carte éclairée pour voir les combinaisons de Matériels. La Synchro exige exactement 1 Syntoniseur et la bonne somme de Niveaux. En Xyz, on superpose généralement des monstres de même Niveau. Un Lien va dans une zone commune ou pointée par une flèche.\n\nUtilisez des monstres face recto pour une Fusion ou des cartes en main grâce à une Magie de Fusion. Consultez les conditions de la carte.",
    "Öffne dein Extra Deck und wähle eine leuchtende Karte, um die Materialgruppen zu sehen. Synchro erfordert genau 1 Empfänger und die passende Stufensumme. Für Xyz legst du meist Monster gleicher Stufe übereinander. Link nutzt eine gemeinsame Zone oder eine Zone, auf die ein Pfeil zeigt.\n\nFür Fusion kannst du offene Monster oder mit einem Fusionszauber auch Handkarten nutzen. Prüfe die Bedingungen in den Kartendetails.",
    "Apri l’Extra Deck e scegli una carta illuminata per vedere i gruppi di materiali. Synchro richiede esattamente 1 Tuner e la somma corretta dei Livelli. Per Xyz di solito si sovrappongono mostri dello stesso Livello. Link usa una zona condivisa o indicata da una freccia.\n\nPer la Fusione puoi usare mostri scoperti o anche carte in mano tramite una Magia Fusione. Verifica i requisiti nei dettagli della carta."
   ],
   "player.161": [
    "Nghi lễ dùng phép, quái đích trên tay và nguyên liệu trên tay hoặc trên sân. Tổng cấp nguyên liệu phải đủ cấp của quái đích.\n\nĐủ năm mảnh Phong Ấn khác nhau trên tay thì thắng ngay. Nếu cuối lượt có quá 6 lá, bạn chọn lá bỏ xuống mộ cho tới khi còn 6.",
-   "Ritual uses a Spell, the chosen monster in your hand and materials from your hand or field. The materials' total Level must cover the monster's Level.\n\nHold all 5 different Seal pieces in your hand to win at once. At the end of your turn, discard down to 6 cards.",
+   "Ritual uses a Spell, the chosen monster in your hand and materials from your hand or field. The materials’ total Level must cover the monster’s Level.\n\nHold all 5 different Seal pieces in your hand to win at once. At the end of your turn, discard down to 6 cards.",
    "儀式には魔法、手札の儀式モンスター、手札かフィールドの素材を使います。素材のレベルの合計が、呼ぶモンスターのレベル以上になるようにします。\n\n異なる封印のかけら5種が手札にそろうと即勝利。ターン終了時に手札が6枚を超えていたら、6枚になるまで選んで墓地に捨てます。",
    "의식에는 마법, 패에 있는 의식 몬스터, 패나 필드의 소재가 필요합니다. 소재의 레벨 합계가 소환할 몬스터의 레벨 이상이어야 합니다.\n\n서로 다른 봉인 조각 5종이 패에 모이면 즉시 승리합니다. 턴 종료 때 패가 6장보다 많으면 6장이 될 때까지 골라 묘지로 버립니다.",
    "仪式需要魔法、手牌中的仪式怪兽，以及手牌或场上的素材。素材的等级合计必须达到该怪兽的等级。\n\n手牌集齐5种不同的封印碎片即可立刻获胜。回合结束时若手牌超过6张，选择要丢弃到墓地的卡，直到剩下6张。",
    "儀式需要魔法、手牌中的儀式怪獸，以及手牌或場上的素材。素材的等級合計必須達到該怪獸的等級。\n\n手牌集齊5種不同的封印碎片即可立刻獲勝。回合結束時若手牌超過6張，選擇要丟棄至墓地的牌，直到剩下6張。",
    "El Ritual usa una Mágica, el monstruo elegido de tu mano y materiales de la mano o el Campo. La suma de Niveles de los materiales debe cubrir el Nivel del monstruo.\n\nGanas en cuanto tengas en la mano las 5 piezas distintas del Sello. Si al final de tu turno tienes más de 6 cartas en la mano, descarta al Cementerio hasta tener 6.",
-   "O Ritual usa uma Magia, o monstro escolhido da sua mão e materiais da mão ou do campo. A soma dos Níveis dos materiais deve cobrir o Nível do monstro.\n\nVocê vence ao ter na mão os 5 fragmentos diferentes do Selo. Se terminar o turno com mais de 6 cartas na mão, descarte para o Cemitério até ficar com 6.",
+   "O Ritual usa uma Magia, o monstro escolhido da sua mão e matérias da mão ou do campo. A soma dos Níveis das matérias deve cobrir o Nível do monstro.\n\nVocê vence ao ter na mão as 5 partes diferentes do Quebra-Internet. Se terminar o turno com mais de 6 cartas na mão, descarte para o Cemitério até ficar com 6.",
    "Le Rituel utilise une Magie, le monstre choisi dans votre main et des Matériels de la main ou du Terrain. Le total des Niveaux des Matériels doit couvrir le Niveau du monstre.\n\nRéunissez en main les 5 fragments différents du Sceau pour gagner aussitôt. À la fin de votre tour, si vous avez plus de 6 cartes en main, défaussez au Cimetière de quoi n’en garder que 6.",
-   "Für ein Ritual brauchst du einen Zauber, das gewählte Monster auf der Hand und Material von Hand oder Feld. Die Stufen des Materials müssen zusammen mindestens die Stufe des Monsters ergeben.\n\nHast du alle 5 verschiedenen Siegelteile auf der Hand, gewinnst du sofort. Hast du am Zugende mehr als 6 Handkarten, wirf Karten auf den Friedhof ab, bis du 6 hast.",
-   "Il Rituale usa una Magia, il mostro scelto nella tua mano e materiali dalla mano o dal Terreno. La somma dei Livelli dei materiali deve coprire il Livello del mostro.\n\nVinci subito con i 5 frammenti diversi del Sigillo in mano. Se a fine turno hai più di 6 carte in mano, scarta al Cimitero fino a tenerne 6."
+   "Für ein Ritual brauchst du einen Zauber, das gewählte Monster auf der Hand und Material von Hand oder Feld. Der Hype des Materials muss zusammen mindestens die Stufe des Monsters ergeben.\n\nHast du alle 5 verschiedenen Siegelteile auf der Hand, gewinnst du sofort. Hast du am Zugende mehr als 6 Handkarten, wirf Karten auf den Friedhof ab, bis du 6 hast.",
+   "Il Rituale usa una Magia, il mostro scelto nella tua mano e materiali dalla mano o dal Terreno. La somma dei Livelli dei materiali deve coprire il Livello del mostro.\n\nVinci subito con le 5 parti diverse dello Spaccaweb in mano. Se a fine turno hai più di 6 carte in mano, scarta al Cimitero fino a tenerne 6."
   ],
   "player.162": [
    "Hai lá tính là cùng chủ đề nếu trùng chủ đề, cùng hệ hoặc có chung một nhãn nhóm. Hệ Trung lập không tự nối các lá. Khi cần khác hệ, hãy so hai hệ chính.\n\nTrong Kho bài, bấm Phóng to rồi chọn Lá phối hợp. Hãy kiểm tra thêm cấp, vị trí và điều kiện trên từng lá. Bấm vào ảnh lớn để xem mặt sau.",
@@ -2074,11 +2074,11 @@
    "테마, 계열, 그룹 태그 중 하나를 공유하면 연계할 수 있는 카드입니다. 중립 계열만 같아서는 연계되지 않습니다. 계열이 달라야 할 때는 두 카드의 주 계열을 비교합니다.\n\n카드 목록에서 확대 후 연계 카드를 고르세요. 각 카드의 레벨, 위치와 조건도 확인하세요. 확대된 카드를 클릭하면 뒷면을 볼 수 있습니다.",
    "两张卡只要主题、系列或分组标签中有一项相同，就视为有关联。仅同属中立系列不算。要求不同系列时，请比较各自的主系列。\n\n在卡库中放大一张卡，再查看关联卡。别忘了检查每张卡的等级、位置和条件。点击放大的卡可查看背面。",
    "兩張牌只要主題、系列或群組標籤中有一項相同，就視為有關聯。僅同屬中立系列不算。要求不同系列時，請比較各自的主系列。\n\n在卡庫中放大一張牌，再查看關聯卡。別忘了檢查每張牌的等級、位置和條件。點一下放大的牌即可查看背面。",
-   "Las cartas se relacionan si comparten tema, arquetipo o etiqueta de grupo. El arquetipo Neutral por sí solo no cuenta. Si se piden arquetipos distintos, compara los principales.\n\nEn la colección, amplía una carta y consulta las cartas relacionadas. Revisa también el Nivel, la posición y los requisitos de cada una. Haz clic en la carta ampliada para ver el reverso.",
-   "Cartas que têm tema, arquétipo ou marcador de grupo em comum combinam entre si. Só ter o arquétipo Neutro em comum não basta. Se precisar de arquétipos diferentes, compare os principais.\n\nNa coleção, amplie a carta e veja as cartas relacionadas. Confira também o Nível, a posição e os requisitos de cada uma. Clique na carta ampliada para ver o verso.",
+   "Las cartas se relacionan si comparten tema, arquetipo o etiqueta de grupo. El arquetipo Neutral por sí solo no cuenta. Si se piden arquetipos distintos, compara los principales.\n\nEn el catálogo, amplía una carta y elige «Cartas que combinan». Revisa también el Nivel, la posición y los requisitos de cada una. Haz clic en la carta ampliada para ver el reverso.",
+   "Cartas que têm tema, arquétipo ou marcador de grupo em comum combinam entre si. Só ter o arquétipo Neutro em comum não basta. Se precisar de arquétipos diferentes, compare os principais.\n\nNo catálogo, amplie a carta e escolha “Cartas que combinam”. Confira também o Nível, a posição e os requisitos de cada uma. Clique na carta ampliada para ver o verso.",
    "Deux cartes sont liées si elles ont un thème, un archétype ou une étiquette de groupe en commun. L’archétype Neutre seul ne suffit pas. Pour des archétypes différents, comparez les deux principaux.\n\nDans la collection, agrandissez la carte et consultez les cartes liées. Vérifiez aussi le Niveau, la position et les conditions de chacune. Cliquez sur la carte agrandie pour voir son dos.",
    "Karten passen zusammen, wenn sie ein Thema, einen Archetyp oder eine Gruppenmarkierung teilen. Der neutrale Archetyp allein zählt nicht. Sind unterschiedliche Archetypen nötig, vergleiche die Hauptarchetypen.\n\nVergrößere eine Karte in der Sammlung und öffne die passenden Karten. Prüfe auch Stufe, Position und Bedingungen. Ein Klick auf die große Karte zeigt die Rückseite.",
-   "Due carte sono collegate se condividono tema, archetipo o etichetta di gruppo. L’archetipo Neutrale da solo non basta. Se servono archetipi diversi, confronta quelli principali.\n\nNella raccolta ingrandisci una carta e consulta le carte collegate. Controlla anche Livello, posizione e requisiti di ognuna. Clicca sulla carta ingrandita per vedere il retro."
+   "Due carte sono collegate se condividono tema, archetipo o etichetta di gruppo. L’archetipo Neutrale da solo non basta. Se servono archetipi diversi, confronta quelli principali.\n\nNel catalogo ingrandisci una carta e scegli «Carte compatibili». Controlla anche Livello, posizione e requisiti di ognuna. Clicca sulla carta ingrandita per vedere il retro."
   ],
   "player.163": [
    "Bấm phải vào một lá để đọc lớn. Dùng phím 1–9 chọn lá trên tay, H gợi ý, Enter xác nhận và Esc quay lại. Phím cách bỏ qua màn triệu hồi, F11 đổi toàn màn hình.\n\nTự do và cốt truyện có hai bản lưu riêng. Ở phòng LAN, máy chủ xử lý nước đi. Mất mạng thì cả hai cứ giữ phòng mở để nối lại trong 45 giây. Ván LAN không lưu khi rời phòng.",
@@ -2102,7 +2102,7 @@
    "明白了",
    "Lo tengo.",
    "Entendi.",
-   "Je l'ai.",
+   "Compris",
    "Habe ich verstanden",
    "Ho capito."
   ],
@@ -2335,7 +2335,7 @@
    "张卡的图片或来源待补。选择“全部卡牌”查看完整列表。",
    "張牌的圖片或來源待補。選擇「全部卡牌」查看完整清單。",
    "cartas por verificar. Elige Todas para ver la lista completa.",
-   "cartas sem imagem ou fonte confirmada. Escolha Todas para ver a lista completa.",
+   "cartas para conferir. Escolha Todas para ver a lista completa.",
    "cartes en attente d’une image ou d’une source. Choisissez Toutes les cartes pour voir la liste entière.",
    "Karten ohne Bild oder Quelle. Wähle „Alle Karten“ für die vollständige Liste.",
    "carte senza immagine o fonte. Scegli «Tutte le carte» per vedere l’elenco completo."
@@ -2364,7 +2364,7 @@
    "Fase de descarte",
    "Défausse",
    "Abwerfen",
-   "Scarta"
+   "Scarto"
   ],
   "player.185": [
    "Phát",
@@ -2450,7 +2450,7 @@
    "LANルーム",
    "LAN 방",
    "局域网房间",
-   "區域網房間",
+   "區域網路房間",
    "Sala LAN",
    "Sala LAN",
    "Salon LAN",
@@ -2480,7 +2480,7 @@
    "DEF • OCULTA",
    "DEF • BAIXA",
    "DÉF • VERSO",
-   "VERD. • DEF",
+   "VERD. • CHILL",
    "DIF • COP."
   ],
   "player.194": [
@@ -2551,9 +2551,9 @@
   "player.199": [
    "Ô CHUNG",
    "SHARED",
-   "共有",
+   "共用",
    "공용",
-   "共享区",
+   "共用区",
    "共用區",
    "COMPARTIDA",
    "COMPART.",
@@ -2597,7 +2597,7 @@
    "Invocar Nivel",
    "Invocar Nível",
    "Invoquer Niv.",
-   "Ruf Stufe",
+   "Beschwöre Stufe",
    "Evoca Liv."
   ],
   "player.203": [
@@ -2736,7 +2736,7 @@
    "ドラッグで攻撃",
    "끌어서 공격",
    "拖动攻击",
-   "拖動攻擊",
+   "拖曳攻擊",
    "ARRASTRA PARA ATACAR",
    "ARRASTE PARA ATACAR",
    "GLISSER POUR ATTAQUER",
@@ -2749,7 +2749,7 @@
    "カードをドラッグ",
    "카드 끌기",
    "拖动卡牌",
-   "拖動卡牌",
+   "拖曳卡牌",
    "ARRASTRA UNA CARTA",
    "ARRASTE UMA CARTA",
    "GLISSER UNE CARTE",
@@ -2877,7 +2877,7 @@
    "Hai thang đã sẵn sàng. Chọn quái trên tay hoặc thang ngửa trong bộ phụ rồi chọn Con lắc.",
    "Both scales are ready. Pick a monster in hand or a face-up scale in the Extra Deck, then choose Pendulum.",
    "両方のスケールがそろいました。手札のモンスターかEXデッキの表側のスケールを選び、「ペンデュラム」を押します。",
-   "두 스케일이 준비됐어요. 패의 몬스터나 엑스트라 덱의 앞면 스케일을 고른 뒤 ‘펜듈럼’을 누르세요.",
+   "두 스케일이 준비됐어요. 패의 몬스터나 엑스트라 덱의 앞면 스케일을 고른 뒤 ‘펜듈럼’ 버튼을 누르세요.",
    "两边刻度已就绪。选择手牌中的怪兽或额外卡组里表侧的刻度卡，再选“灵摆”。",
    "兩邊刻度已就緒。選擇手牌中的怪獸或額外牌組裡表側的刻度牌，再選「靈擺」。",
    "Ambas escalas están listas. Elige un monstruo en tu mano o una escala boca arriba del Deck Extra y pulsa Péndulo.",
@@ -3032,7 +3032,7 @@
   "player.236": [
    "Chọn lá đáp trả",
    "Choose response",
-   "応戦するカードを選択",
+   "対応するカードを選択",
    "대응할 카드 선택",
    "选择回应的卡牌",
    "選擇回應的卡牌",
@@ -3253,8 +3253,8 @@
   "player.253": [
    "NƯỚC ĐI",
    "MOVE",
-   "手順",
-   "한 수",
+   "手",
+   "수",
    "出招",
    "出牌",
    "JUGADA",
@@ -3294,8 +3294,8 @@
    "LP      /",
    "LP",
    "LP   /",
-   "专业人员以上职类",
-   "專業人員以上職類",
+   "LP      /",
+   "LP      /",
    "LP       /",
    "LP       /",
    "LP      /",
@@ -3364,27 +3364,27 @@
    "Ver la repetición",
    "Ver o replay deste duelo",
    "Revoir ce duel",
-   "Aufzeichnung ansehen",
+   "Wiederholung ansehen",
    "Rivedi il duello"
   ],
   "player.262": [
    "Gọi Mèo “Hả?” ở ô sáng để kéo đồng đội từ tay rồi ghép Đồng bộ.",
-   "Summon Mèo “Hả?” in the lit zone. It brings an ally from your hand. Use both for a Synchro Summon.",
-   "光るゾーンにMèo “Hả?”を召喚し、手札から仲間を呼んでシンクロ召喚します。",
-   "빛나는 칸에 Mèo “Hả?”를 소환해 패에서 동료를 불러내고 함께 싱크로 소환하세요.",
-   "在高亮区域召唤Mèo “Hả?”，从手牌带出同伴后进行同调召唤。",
-   "在亮起的區域召喚Mèo “Hả?”，從手牌帶出同伴後進行同步召喚。",
+   "Summon Huh? Cat in the lit zone. It brings an ally from your hand. Use both for a Synchro Summon.",
+   "光るゾーンに「はぁ？」猫を召喚し、手札から仲間を呼んでシンクロ召喚します。",
+   "빛나는 칸에 \"엥?\" 고양이를 소환해 패에서 동료를 불러내고 함께 싱크로 소환하세요.",
+   "在高亮区域召唤“哈？”猫，从手牌带出同伴后进行同调召唤。",
+   "在亮起的區域召喚「蛤？」貓，從手牌帶出同伴後進行同步召喚。",
    "Invoca a Mèo “Hả?” en la zona iluminada. Traerá a un aliado de tu mano. Usa a ambos para una Invocación por Sincronía.",
    "Invoque Mèo “Hả?” na zona iluminada. Ele traz um aliado da mão. Use os dois para uma Invocação-Sincro.",
-   "Invoquez Mèo “Hả?” dans la zone éclairée pour faire venir un allié de votre main. Utilisez les deux pour une Invocation Synchro.",
-   "Beschwöre Mèo “Hả?” auf dem leuchtenden Feld. Hole einen Verbündeten von der Hand und nutze beide für eine Synchrobeschwörung.",
+   "Invoquez Le chat « Huh ? » dans la zone éclairée pour faire venir un allié de votre main. Utilisez les deux pour une Invocation Synchro.",
+   "Beschwöre Die „Huh?“-Katze auf dem leuchtenden Feld. Hole einen Verbündeten von der Hand und nutze beide für eine Synchrobeschwörung.",
    "Evoca Mèo “Hả?” nella zona illuminata, chiama un alleato dalla mano e usa entrambi per un’Evocazione Synchro."
   ],
   "player.263": [
    "Ô hỗ trợ",
    "Support Zone",
-   "サポートゾーン",
-   "지원 칸",
+   "魔法＆罠ゾーン",
+   "마법 & 함정 존",
    "辅助区",
    "輔助區",
    "Zona de apoyo",
@@ -3425,7 +3425,7 @@
    "捨てる手札",
    "버릴 패",
    "弃掉手牌",
-   "捨棄手牌",
+   "丟棄手牌",
    "Descartar de la mano",
    "Descartar da mão",
    "Défausser de la main",
@@ -3482,7 +3482,7 @@
    "Deck Principal •",
    "Deck principal •",
    "Im Main Deck sind noch",
-   "Nel deck principale restano"
+   "Nel Main Deck restano"
   ],
   "player.271": [
    "lá. Thứ tự rút được giữ kín.",
@@ -3542,7 +3542,7 @@
    "ドラッグ中",
    "드래그 중",
    "拖动中",
-   "拖動中",
+   "拖曳中",
    "ARRASTRANDO",
    "ARRASTANDO",
    "DÉPLACEMENT",
@@ -3858,7 +3858,7 @@
    "Colocar",
    "Baixar",
    "Poser",
-   "Verdeckt",
+   "Setzen",
    "Coperta"
   ],
   "player.300": [
@@ -3916,7 +3916,7 @@
   "player.304": [
    "CHUỖI ĐÁP TRẢ",
    "RESPONSE CHAIN",
-   "応戦チェーン",
+   "対応チェーン",
    "대응 체인",
    "回应连锁",
    "回應連鎖",
@@ -3996,8 +3996,8 @@
    "SEASON 01   /   8 EPISODES",
    "シーズン 01   /   全8話",
    "시즌 01   /   총 8화",
-   "第 01 季   /   共 8 集",
-   "第 01 季   /   共 8 集",
+   "第 01 季   /   共 8 章",
+   "第 01 季   /   共 8 章",
    "TEMPORADA 01   /   8 EPISODIOS",
    "TEMPORADA 01   /   8 EPISÓDIOS",
    "SAISON 01   /   8 ÉPISODES",
@@ -4025,7 +4025,7 @@
    "已装备",
    "已裝備",
    "Equipado",
-   "Equipado",
+   "Equipada",
    "Équipé",
    "Angelegt",
    "In uso"
@@ -4364,7 +4364,7 @@
    "贏下章節「",
    "Gana el episodio “",
    "Vença o episódio “",
-   "Remportez l’épisode «",
+   "Remportez l’épisode « ",
    "Gewinne die Folge „",
    "Vinci l’episodio «"
   ],
@@ -4377,7 +4377,7 @@
    "」即可解鎖。",
    "” para desbloquearlo.",
    "” para liberar.",
-   "» pour le débloquer.",
+   " » pour le débloquer.",
    "“ zum Freischalten.",
    "» per sbloccarlo."
   ],
@@ -4442,7 +4442,7 @@
    "無法儲存玩家檔案。",
    "No se pudo guardar el perfil.",
    "Não foi possível salvar o perfil.",
-   "Impossible d'enregistrer le profil.",
+   "Impossible d’enregistrer le profil.",
    "Profil konnte nicht gespeichert werden.",
    "Impossibile salvare il profilo."
   ],
@@ -4481,7 +4481,7 @@
    "未能將獎勵儲存到玩家檔案。",
    "No se pudo guardar la recompensa en el perfil.",
    "Não foi possível salvar a recompensa no perfil.",
-   "Impossible d'enregistrer la récompense sur le profil.",
+   "Impossible d’enregistrer la récompense sur le profil.",
    "Die Belohnung konnte nicht im Profil gespeichert werden.",
    "Impossibile salvare la ricompensa nel profilo."
   ],
@@ -4520,7 +4520,7 @@
    "結果已儲存。未能寫入重播清單。",
    "Resultado guardado. No se pudo agregar a las repeticiones.",
    "Resultado salvo. Não foi possível adicioná-lo aos replays.",
-   "Résultat sauvegardé. Impossible de l’ajouter aux rediffusions.",
+   "Résultat sauvegardé. Impossible de l’ajouter aux replays.",
    "Ergebnis gespeichert. Die Wiederholung konnte nicht hinzugefügt werden.",
    "Risultato salvato. Impossibile aggiungerlo ai replay."
   ],
@@ -4568,8 +4568,8 @@
    "Your progress is saved on this device.",
    "あなたの進捗はこのデバイスに保存されます。",
    "진행 상황이 이 장치에 저장됩니다.",
-   "您的进度保存在此设备上。",
-   "您的進度儲存在此裝置上。",
+   "你的进度保存在此设备上。",
+   "你的進度儲存在此裝置上。",
    "Tu progreso se guarda en este dispositivo.",
    "Seu progresso é salvo neste dispositivo.",
    "Votre progression est enregistrée sur cet appareil.",
@@ -4778,8 +4778,8 @@
    "엄선 덱이 없어요. 설치 파일을 확인하세요.",
    "缺少精选卡组。请检查游戏安装文件。",
    "缺少精選牌組。請檢查遊戲安裝檔。",
-   "Faltan los decks seleccionados. Revisa la instalación.",
-   "Faltam os decks selecionados. Verifique a instalação.",
+   "Faltan los decks incluidos en el juego. Revisa la instalación.",
+   "Faltam os decks incluídos no jogo. Verifique a instalação.",
    "Les decks de la sélection sont introuvables. Vérifiez l’installation.",
    "Ein Deck mit vollständigen Bildern fehlt. Prüfe die Installation.",
    "Manca un deck con tutte le immagini. Controlla l’installazione."
@@ -4803,7 +4803,7 @@
    "応答を読み込めません。",
    "응답을 읽을 수 없습니다.",
    "无法读取响应。",
-   "無法讀取響應。",
+   "無法讀取回應。",
    "No se puede leer la respuesta.",
    "Não é possível ler a resposta.",
    "Impossible de lire la réponse.",
@@ -4873,7 +4873,7 @@
    "Por código",
    "Par code",
    "Nach ID",
-   "Per ID"
+   "Per codice"
   ],
   "player.378": [
    "Công cao",
@@ -5133,7 +5133,7 @@
    "cartas do Deck Principal",
    "cartes du Deck principal",
    "Karten im Main Deck",
-   "carte nel deck principale"
+   "carte nel Main Deck"
   ],
   "player.398": [
    "Nhập tên bộ trước khi lưu.",
@@ -5180,7 +5180,7 @@
    "上書き",
    "덮어쓰기",
    "覆盖",
-   "覆蓋",
+   "覆寫",
    "Sobrescribir",
    "Substituir",
    "Remplacer",
@@ -5401,7 +5401,7 @@
    "元に戻す",
    "실행 취소",
    "撤销",
-   "撤銷",
+   "復原",
    "Deshacer",
    "Desfazer",
    "Annuler l’action",
@@ -5505,7 +5505,7 @@
    "拡張",
    "확장",
    "扩展",
-   "擴充套件",
+   "已延伸",
    "Ampliada",
    "Expandida",
    "Agrandie",
@@ -5723,7 +5723,7 @@
   "player.443": [
    "Bộ lọc",
    "Filters",
-   "フィルタ",
+   "フィルター",
    "필터",
    "筛选",
    "篩選",
@@ -5939,7 +5939,7 @@
    "Escolha o Deck Principal ou o Deck Adicional de acordo com a carta que vai trocar.",
    "Choisissez le Deck principal ou l’Extra Deck selon la carte à remplacer.",
    "Wähle zum Tauschen das passende Deck, Main Deck oder Extra Deck.",
-   "Per scambiare carte, seleziona il deck corrispondente, principale o Extra Deck."
+   "Scegli il Main Deck o l’Extra Deck in base alla carta da scambiare."
   ],
   "player.460": [
    "Bấm lá trong bộ, bấm lá thay trong kho rồi nhấn Đổi.",
@@ -6100,8 +6100,8 @@
   "player.472": [
    "/     Đang có",
    "/     In deck",
-   "/     所持数",
-   "/     현재 보유",
+   "/     デッキに",
+   "/     덱에",
    "/     已有",
    "/     已有",
    "/     En el deck",
@@ -6207,7 +6207,7 @@
    "カードタイプ",
    "카드 종류",
    "卡片类型",
-   "卡片型別",
+   "卡片類型",
    "Tipo de carta",
    "Tipo de carta",
    "Type de carte",
@@ -6248,8 +6248,8 @@
    "可与搜索框和当前标签页结合使用",
    "可搭配搜尋框和目前分頁使用",
    "Funciona con la búsqueda y la pestaña actual",
-   "Funciona com a pesquisa e a guia atual",
-   "Fonctionne avec la recherche et l'onglet actuel",
+   "Funciona com a pesquisa e a aba atual",
+   "Fonctionne avec la recherche et l’onglet actuel",
    "Gilt zusammen mit der Suche und dem offenen Reiter",
    "Si combina con la ricerca e la scheda aperta"
   ],
@@ -6521,10 +6521,10 @@
    "五张封印碎片    /    内置版",
    "五張封印碎片    /    內建版",
    "CINCO PIEZAS DEL SELLO    /    INCLUIDAS",
-   "CINCO FRAGMENTOS DO SELO    /    INCLUÍDOS",
+   "CINCO PARTES DO QUEBRA-INTERNET    /    INCLUÍDAS",
    "CINQ FRAGMENTS DU SCEAU    /    INCLUS",
    "FÜNF SIEGELTEILE    /    ENTHALTEN",
-   "CINQUE FRAMMENTI DEL SIGILLO    /    INCLUSI"
+   "CINQUE PARTI DELLO SPACCAWEB    /    INCLUSE"
   ],
   "player.505": [
    "Mảnh",
@@ -6610,7 +6610,7 @@
    "仮想ネットワークです。2台で遊ぶ場合、相手と同じネットワークのWi-Fiか有線LANを選んでください。",
    "가상 네트워크입니다. 두 PC로 플레이하려면 상대와 같은 네트워크의 Wi-Fi 또는 이더넷을 선택하세요.",
    "这是虚拟网络。两台电脑对战时，请选择与对手在同一网络的 Wi-Fi 或以太网。",
-   "這是虛擬網路。兩臺電腦對戰時，請選擇與對手在同一網路的 Wi-Fi 或乙太網。",
+   "這是虛擬網路。兩台電腦對戰時，請選擇與對手在同一網路的 Wi-Fi 或乙太網路。",
    "Esta red es virtual. Si juegan en dos computadoras, elige una conexión Wi-Fi o Ethernet de la misma red que tu rival.",
    "Esta rede é virtual. Para jogar em dois PCs, escolha uma conexão Wi-Fi ou Ethernet na mesma rede do oponente.",
    "Ce réseau est virtuel. Sur deux PC, choisissez le même réseau Wi-Fi ou Ethernet que votre adversaire.",
@@ -7091,7 +7091,7 @@
    "これは自分のアドレスです。2台で遊ぶには、相手の端末からの招待を貼り付けてください。",
    "내 PC의 주소입니다. 다른 PC에서 보낸 초대를 붙여넣으세요.",
    "这是本机地址。两台电脑对战时，请粘贴另一台电脑发来的邀请。",
-   "這是本機地址。兩臺電腦對戰時，請貼上另一臺電腦發來的邀請。",
+   "這是本機地址。兩台電腦對戰時，請貼上另一台電腦發來的邀請。",
    "Es tu propia dirección. Para jugar en dos PC, pega la invitación de la otra PC.",
    "Este é o seu endereço. Para jogar em dois PCs, cole o convite do outro PC.",
    "C’est votre adresse. Pour jouer à deux sur deux PC, collez l’invitation de l’autre PC.",
@@ -7273,7 +7273,7 @@
    "自動再接続のため、両方の端末でゲームを開いたままにしてください。",
    "두 PC 모두 게임을 켜 두면 자동으로 다시 연결돼요.",
    "请保持两台电脑上的游戏都打开，以便自动重连。",
-   "請讓兩臺電腦上的遊戲保持開啟，以便自動重新連線。",
+   "請讓兩台電腦上的遊戲保持開啟，以便自動重新連線。",
    "Mantén el juego abierto en ambos dispositivos para volver a conectarte automáticamente.",
    "Mantenha o jogo aberto em ambos os dispositivos para se reconectar automaticamente.",
    "Gardez le jeu ouvert sur les deux appareils pour vous reconnecter automatiquement.",
@@ -7302,7 +7302,7 @@
    "取消等待",
    "Cancelar la espera",
    "Cancelar a espera",
-   "Annuler l'attente",
+   "Annuler l’attente",
    "Warten abbrechen",
    "Annulla attesa"
   ],
@@ -7481,7 +7481,7 @@
    "両方の端末でゲームを開いたままにしてください。接続が戻ると、双方とも最後に確認された手から再開します。",
    "두 PC에서 게임을 켜 두세요. 연결이 복구되면 양쪽 모두 마지막으로 확인된 수부터 이어서 플레이해요.",
    "两台电脑都请保持游戏开启。网络恢复后，双方会从最后确认的一步继续对战。",
-   "兩臺電腦都請保持遊戲開啟。網路恢復後，雙方會從最後確認的一步繼續對戰。",
+   "兩台電腦都請保持遊戲開啟。網路恢復後，雙方會從最後確認的一步繼續對戰。",
    "Mantén el juego abierto en ambas computadoras. Al volver la conexión, la partida seguirá desde la última jugada confirmada.",
    "Mantenha o jogo aberto nos dois PCs. Quando a conexão voltar, a partida continuará da última jogada confirmada.",
    "Gardez le jeu ouvert sur les deux PC. Au retour de la connexion, la partie reprendra au dernier coup confirmé.",
@@ -7585,7 +7585,7 @@
    "再接続のため両方の端末でルームを開いたままにしてください。",
    "다시 연결하려면 두 PC에서 모두 방을 나가지 마세요.",
    "两台电脑都请保持房间开启，以便重连。",
-   "兩臺電腦都請保持房間開啟，以便重新連線。",
+   "兩台電腦都請保持房間開啟，以便重新連線。",
    "Mantén la sala abierta en ambas computadoras para reconectarte.",
    "Mantenha a sala aberta nos dois PCs para reconectar.",
    "Laissez le salon ouvert sur les deux PC pour vous reconnecter.",
@@ -7677,7 +7677,7 @@
    "메뉴를 열어 둔 동안에도 상대는 계속 플레이할 수 있어요.",
    "你打开菜单时，对手仍可继续出牌。",
    "你開啟選單時，對手仍可繼續出牌。",
-   "Tu oponente todavía puede jugar mientras el menú está abierto.",
+   "Tu rival todavía puede jugar mientras el menú está abierto.",
    "Seu oponente ainda pode jogar enquanto o menu estiver aberto.",
    "Votre adversaire peut toujours jouer pendant que le menu est ouvert.",
    "Dein Gegner kann bei offenem Menü weiterspielen.",
@@ -7784,7 +7784,7 @@
    "Hubo otra jugada. Revisa el campo y pulsa «Rendirse en este duelo» si aún quieres rendirte.",
    "Houve outra jogada. Confira o campo e escolha “Desistir deste duelo” se ainda quiser desistir.",
    "Un nouveau coup a été joué. Vérifiez le terrain et sélectionnez « Abandonner ce duel » si vous le souhaitez toujours.",
-   "Eine neue Aktion wurde gespielt. Prüfe das Feld und wähle bei Bedarf erneut „Aufgeben“.",
+   "Eine neue Aktion wurde gespielt. Prüfe das Feld und wähle bei Bedarf erneut „Duell aufgeben“.",
    "È arrivata una nuova mossa. Controlla il Terreno e scegli «Arrenditi» se vuoi ancora cedere il duello."
   ],
   "player.604": [
@@ -7883,7 +7883,7 @@
    "Your opponent received the result. The next duel starts with a new coin toss.",
    "相手に結果が届きました。次のデュエルでは再びコイントスを行います。",
    "상대가 결과를 받았어요. 다음 듀얼에서는 동전을 다시 던져요.",
-   "对手已收到结果。下一局会重新抛硬币。",
+   "对手已收到结果。下一局会重新掷硬币。",
    "對手已收到結果。下一局會重新擲硬幣。",
    "Tu rival recibió el resultado. En el próximo duelo se lanzará la moneda de nuevo.",
    "O oponente recebeu o resultado. No próximo duelo, a moeda será lançada de novo.",
@@ -7896,7 +7896,7 @@
    "A rematch starts with a new coin toss",
    "再戦では再びコイントスを行います",
    "재대결하면 동전을 다시 던져요",
-   "再战时重新抛硬币",
+   "再战时重新掷硬币",
    "再戰時重新擲硬幣",
    "En la revancha se vuelve a lanzar la moneda",
    "Na revanche, a moeda será lançada de novo",
@@ -7954,7 +7954,7 @@
    "Conexão restabelecida. O duelo continua. Você não desistiu.",
    "Connexion rétablie. Le duel continue. Vous n’avez pas abandonné.",
    "Wieder verbunden. Das Duell geht weiter. Du hast nicht aufgegeben.",
-   "Connessione ripristinata. Il duello continua, non ti sei arreso."
+   "Connessione ripristinata. Il duello continua. La resa non è stata inviata."
   ],
   "player.617": [
    "Chưa nhận yêu cầu tái đấu. Bấm TÁI ĐẤU để gửi lại.",
@@ -8004,7 +8004,7 @@
    "連線失敗。請檢查位址和邀請。",
    "No se pudo conectar. Revisa la dirección y la invitación.",
    "Não foi possível conectar. Confira o endereço e o convite.",
-   "Impossible de se connecter. Vérifiez l'adresse et l'invitation.",
+   "Impossible de se connecter. Vérifiez l’adresse et l’invitation.",
    "Verbindung fehlgeschlagen. Prüfe Adresse und Einladung.",
    "Impossibile connettersi. Controlla l’indirizzo e l’invito."
   ],
@@ -8058,7 +8058,7 @@
    "/     Código do campo",
    "/     Code du terrain",
    "/     Feld-ID",
-   "/     ID del campo"
+   "/     ID del Terreno"
   ],
   "player.625": [
    "Đã nối lại phòng. Tiếp tục từ lượt",
@@ -8270,16 +8270,16 @@
   ],
   "player.641": [
    "Năm mảnh của Kẻ Nhảy Múa",
-   "The five pieces of Kẻ Nhảy Múa",
-   "Kẻ Nhảy Múaの5つのかけら",
-   "Kẻ Nhảy Múa의 다섯 조각",
-   "Kẻ Nhảy Múa的五块碎片",
-   "Kẻ Nhảy Múa的五塊碎片",
+   "The five pieces of the Dancer",
+   "ブラジル人ダンサーの5つのかけら",
+   "브라질 댄서의 다섯 조각",
+   "巴西妖王的五块碎片",
+   "巴西猛男的五塊碎片",
    "Las cinco piezas de Kẻ Nhảy Múa",
-   "Os cinco fragmentos de Kẻ Nhảy Múa",
-   "Les cinq fragments de Kẻ Nhảy Múa",
-   "Die fünf Teile von Kẻ Nhảy Múa",
-   "I cinque frammenti di Kẻ Nhảy Múa"
+   "As cinco partes de Kẻ Nhảy Múa",
+   "Les cinq fragments du danseur",
+   "Die fünf Teile des Tänzers",
+   "Le cinque parti di Kẻ Nhảy Múa"
   ],
   "player.642": [
    "Có ảnh riêng. Vào Gốc meme để xem bản đi kèm.",
@@ -8353,7 +8353,7 @@
    "타격 순간에 멈추고 좌우 방향키로 한 프레임씩 조정하세요.",
    "在击中瞬间暂停，用左右方向键逐帧调整。",
    "在擊中瞬間暫停，用左右方向鍵逐格調整。",
-   "Pausa en el golpe. Usa las flechas izquierda y derecha para ajustar cuadro por cuadro.",
+   "Pausa en el golpe. Usa las flechas izquierda y derecha para ajustar fotograma a fotograma.",
    "Pause no momento do golpe. Use as setas para a esquerda e a direita para ajustar quadro a quadro.",
    "Faites une pause au moment du coup. Utilisez les flèches gauche et droite pour ajuster image par image.",
    "Pausiere genau beim Treffer. Mit den Pfeiltasten gehst du Bild für Bild vor oder zurück.",
@@ -8459,7 +8459,7 @@
    "在想用的那一刻按空白鍵暫停。",
    "Pulsa Espacio para hacer una pausa en el fotograma que quieras.",
    "Pressione Espaço para pausar no quadro que você deseja.",
-   "Appuyez sur Espace pour faire une pause sur l'image que vous voulez.",
+   "Appuyez sur Espace pour faire une pause sur l’image que vous voulez.",
    "Drücke die Leertaste, um beim gewünschten Bild anzuhalten.",
    "Premi Spazio per fermarti sul fotogramma desiderato."
   ],
@@ -8496,8 +8496,8 @@
    "카드로도 미리 볼 수 있어요",
    "可用卡面预览",
    "可用牌面預覽",
-   "Prueba con las seis cartas",
-   "Teste com as seis cartas",
+   "Prueba con las cinco cartas",
+   "Teste com as cinco cartas",
    "Essayez avec les six cartes",
    "Vorschau mit den sechs Karten",
    "Anteprima con le carte del catalogo"
@@ -8510,10 +8510,10 @@
    "跳过视频选择，在之前的对战中查看五张碎片。",
    "跳過影片選擇，在之前的對戰中檢視五張碎片。",
    "Omite el video y mira las cinco piezas en un duelo anterior.",
-   "Pule a seleção do vídeo para ver os cinco fragmentos em um duelo anterior.",
+   "Pule a seleção do vídeo para ver as cinco partes em um duelo anterior.",
    "Ignorez la sélection de la vidéo pour voir les cinq fragments dans un ancien duel.",
    "Überspringe die Clipwahl, um die fünf Teile in einem früheren Duell anzusehen.",
-   "Salta la scelta della clip per vedere i cinque frammenti in un duello già giocato."
+   "Salta la scelta della clip per vedere le cinque parti in un duello già giocato."
   ],
   "player.660": [
    "Thử lại clip đã chọn",
@@ -8625,7 +8625,7 @@
    "召喚ステージに戻る",
    "소환 무대로 돌아가기",
    "返回召唤舞台",
-   "回到召喚舞臺",
+   "回到召喚舞台",
    "Volver a la galería",
    "Voltar à galeria",
    "Retour à la galerie",
@@ -8860,7 +8860,7 @@
    "연습 목록과 기본 덱 목록이 일치하지 않습니다.",
    "练习与预组卡组列表不匹配。",
    "練習與預組牌組清單不符。",
-   "El ejercicio no coincide con la lista de Decks prediseñados.",
+   "El ejercicio no coincide con la lista de decks de ejemplo.",
    "O exercício não corresponde à lista de Decks prontos.",
    "L’exercice ne correspond pas à la liste des Decks prédéfinis.",
    "Die Übung passt nicht zur Liste der Startdecks.",
@@ -8954,8 +8954,8 @@
    "La partida guardada usa un ejercicio anterior. Elige Continuar práctica para conservar esa mano o Volver a empezar para aprender el ejemplo actual.",
    "O jogo salvo usa um exercício anterior. Escolha Retomar treino para manter aquela mão ou Recomeçar para aprender o exemplo atual.",
    "La sauvegarde utilise un ancien exercice. Choisissez Reprendre l’entraînement pour garder cette main ou Recommencer pour faire l’exercice affiché.",
-   "Der Spielstand nutzt ein älteres Deck. Mit „Fortfahren“ behältst du diese Hand, mit „Neu starten“ übst du das aktuelle Beispiel.",
-   "Il salvataggio usa un deck precedente. Scegli «Continua» per tenere la stessa mano oppure «Ripeti» per provare l’esempio attuale."
+   "Der Spielstand nutzt eine ältere Übung. Mit „Übung fortsetzen“ behältst du diese Hand, mit „Neu anfangen“ übst du das aktuelle Beispiel.",
+   "Il salvataggio usa un esercizio precedente. Scegli «Riprendi allenamento» per tenere la stessa mano oppure «Ricomincia» per provare l’esempio attuale."
   ],
   "player.694": [
    "Enter để theo gợi ý. Bạn có thể đổi nước hoặc đấu tiếp với máy sau bài tập.",
@@ -9770,11 +9770,11 @@
    "표시 형식 변경 대상",
    "改变表示形式，目标为",
    "改變表示形式，目標為",
-   "Cambia la posición de",
-   "Mude a posição de",
+   "Cambia el modo de",
+   "Mude o modo de",
    "Changez la position de",
-   "Wechsle die Position von",
-   "Cambia la posizione di"
+   "Wechsle den Modus von",
+   "Cambia il Mood di"
   ],
   "player.757": [
    "bên địch.",
@@ -9865,7 +9865,7 @@
    "Encontre uma Magia ou Armadilha no Deck Principal.",
    "Cherchez une Magie ou un Piège dans le Deck principal.",
    "Suche im Main Deck nach einem Zauber oder einer Falle.",
-   "Cerca una Magia o Trappola nel deck principale."
+   "Cerca una Magia o Trappola nel Main Deck."
   ],
   "player.764": [
    "Bạn còn",
@@ -9899,7 +9899,7 @@
    "さらにデッキから元々の攻撃力が1,200以下のモンスター1体を召喚する。",
    "덱에서 원래 공격력이 1,200 이하인 몬스터 1장도 소환합니다.",
    "再从卡组召唤一只原本攻击力不超过 1,200 的怪兽。",
-   "再從卡組召喚一隻原本攻擊力不超過 1,200 的怪獸。",
+   "再從牌組召喚一隻原本攻擊力不超過 1,200 的怪獸。",
    "Invoca también un monstruo de tu Deck con un ATK original de hasta 1200.",
    "Invoque também um monstro do Deck com ATK original de até 1200.",
    "Invoquez aussi depuis le Deck un monstre avec une ATK d’origine de 1200 maximum.",
@@ -9926,8 +9926,8 @@
    "상대 뒷줄의 첫 카드를 파괴해요.",
    "破坏对手后排的第一张卡。",
    "破壞對手後排的第一張牌。",
-   "Destruye la primera carta de la fila trasera del oponente.",
-   "Destrua a primeira carta na fila de trás do oponente.",
+   "Destruye la primera carta de la fila trasera del rival.",
+   "Destrua a primeira carta na fileira de trás do oponente.",
    "Détruisez la première carte de la rangée arrière de l’adversaire.",
    "Zerstöre die erste Karte in der hinteren Reihe des Gegners.",
    "Distruggi la prima carta nella retrovia avversaria."
@@ -10021,7 +10021,7 @@
    "Cause dano ao entrar em campo, sem precisar atacar.",
    "Infligez des dégâts dès l’entrée en jeu sans avoir à attaquer.",
    "Füge schon bei der Beschwörung Schaden zu, noch vor dem Angriff.",
-   "Infliggi danni appena entri sul Terreno, prima di attaccare."
+   "Infliggi danni appena entra sul Terreno, prima di attaccare."
   ],
   "player.776": [
    "Tung xúc xắc để rút bài hoặc nhận thêm công.",
@@ -10121,7 +10121,7 @@
    "이 몬스터를 공격하면 상대가 LP를 잃어요.",
    "对手攻击这只怪兽时会失去LP。",
    "對手攻擊這隻怪獸時會失去LP。",
-   "El adversario pierde LP por atacar a este monstruo.",
+   "Tu rival pierde LP por atacar a este monstruo.",
    "O oponente perde LP ao atacar este monstro.",
    "L’adversaire perd des LP s’il attaque ce monstre.",
    "Der Gegner verliert LP, wenn er dieses Monster angreift.",
@@ -10223,7 +10223,7 @@
    "Prepare an attack with a monster that gains ATK on a coin flip.",
    "コイントスで攻撃力が上がるモンスターで攻撃準備。",
    "동전 던지기로 공격력이 오르는 몬스터의 공격을 준비해요.",
-   "准备用能靠投硬币提高攻击力的怪兽攻击。",
+   "准备用能靠掷硬币提高攻击力的怪兽攻击。",
    "準備用能靠擲硬幣提高攻擊力的怪獸攻擊。",
    "Prepara un ataque con un monstruo que gana ATK al lanzar una moneda.",
    "Prepare um ataque com um monstro que ganha ATK ao jogar uma moeda.",
@@ -10329,7 +10329,7 @@
    "(상대 뒷줄).",
    "号位（对方后排）。",
    "號位（對方後排）。",
-   "de la fila trasera del oponente.",
+   "de la fila trasera del rival.",
    "da fileira de trás do oponente.",
    "de la rangée arrière adverse.",
    "der gegnerischen hinteren Reihe.",
@@ -10341,7 +10341,7 @@
    "を手札から捨ててドロー。",
    "패에서 버리고 카드 뽑기.",
    "，从手牌丢弃后抽卡。",
-   "，從手牌捨棄後抽牌。",
+   "，從手牌丟棄後抽牌。",
    "de tu mano para robar.",
    "da mão para comprar.",
    "de votre main pour piocher.",
@@ -10485,7 +10485,7 @@
    "상대에게 반환.",
    "给对手。",
    "給對手。",
-   "al oponente.",
+   "al rival.",
    "ao oponente.",
    "à l’adversaire.",
    "an den Gegner zurück.",
@@ -10645,7 +10645,7 @@
    "Encontre um monstro de Nível 1–4 no Deck Principal.",
    "Cherchez un monstre de Niveau 1 à 4 dans le Deck principal.",
    "Suche ein Monster der Stufe 1–4 im Main Deck.",
-   "Cerca un mostro di Livello 1–4 nel deck principale."
+   "Cerca un mostro di Livello 1–4 nel Main Deck."
   ],
   "player.824": [
    "Tìm phép hoặc bẫy trong bộ chính.",
@@ -10658,7 +10658,7 @@
    "Encontre uma Magia ou Armadilha no Deck Principal.",
    "Cherchez une Magie ou un Piège dans le Deck principal.",
    "Suche im Main Deck nach einem Zauber oder einer Falle.",
-   "Cerca una Magia o Trappola nel deck principale."
+   "Cerca una Magia o Trappola nel Main Deck."
   ],
   "player.825": [
    "Hồi LP khi bạn còn",
@@ -10769,7 +10769,7 @@
    "Flip a coin to draw. On tails, lose 300 LP.",
    "コイントスでドロー。裏なら300 LP失う。",
    "동전을 던져 카드를 뽑아요. 뒷면이면 300 LP를 잃어요.",
-   "投硬币抽卡。反面会失去300 LP。",
+   "掷硬币抽卡。反面会失去300 LP。",
    "擲硬幣抽牌。反面會失去300 LP。",
    "Lanza una moneda para robar. Si sale cruz, pierdes 300 LP.",
    "Jogue uma moeda para comprar. Se der coroa, perca 300 LP.",
@@ -10847,8 +10847,8 @@
    "LP.",
    "LP。",
    "LP.",
-   "LP 音乐。",
-   "LP 音樂。",
+   "LP。",
+   "LP。",
    "LP.",
    "LP.",
    "LP.",
@@ -11318,7 +11318,7 @@
    "护盾保住了你的怪兽。对手的怪兽被破坏。",
    "護盾保住了你的怪獸。對手的怪獸被破壞。",
    "El escudo salvó a tu monstruo. El monstruo rival fue destruido.",
-   "Seu escudo salvou seu monstro. O monstro adversário foi destruído.",
+   "Seu escudo salvou seu monstro. O monstro do oponente foi destruído.",
    "Votre bouclier a sauvé votre monstre. Le monstre adverse a été détruit.",
    "Dein Schild hat dein Monster gerettet. Das gegnerische Monster wurde zerstört.",
    "Il tuo scudo ha salvato il tuo mostro. Il mostro avversario è stato distrutto."
@@ -11537,7 +11537,7 @@
    "1枚捨ててドロー",
    "1장 버리고 드로우",
    "丢弃1张卡，抽",
-   "捨棄1張牌，抽",
+   "丟棄1張牌，抽",
    "Descartaste 1 carta y robaste",
    "Você descartou 1 carta e comprou",
    "Vous avez défaussé 1 carte et pioché",
@@ -11632,8 +11632,8 @@
    "Ahora en",
    "Mudou para",
    "Passage en",
-   "Neue Position ·",
-   "Nuova posizione ·"
+   "Neuer Modus ·",
+   "Nuovo Mood ·"
   ],
   "player.900": [
    "công và đánh xuyên thủ.",
@@ -11802,7 +11802,7 @@
    "cartas do Deck Principal.",
    "cartes du Deck principal.",
    "Karten aus dem Main Deck.",
-   "carte dal deck principale."
+   "carte dal Main Deck."
   ],
   "player.913": [
    "Quái mới bù lại 300 công từ đồng đội đã dùng để gọi.",
@@ -11820,7 +11820,7 @@
   "player.914": [
    "quái của bạn cùng tăng",
    "of your monsters each gain",
-   "体の自分のモンスターにそれぞれ追加",
+   "体の自分のモンスターがそれぞれ",
    "마리의 내 몬스터가 각각 얻은",
    "只己方怪兽各增加",
    "隻己方怪獸各增加",
@@ -11833,7 +11833,7 @@
   "player.915": [
    "công, 300 nhờ cùng chủ đề.",
    "ATK, including 300 for a shared theme.",
-   "の攻撃力に上昇。うち300は同じテーマのボーナス。",
+   "攻撃力アップ。うち300は同じテーマのボーナス。",
    "공격력. 이 중 300은 같은 테마 보너스예요.",
    "攻击力，其中300来自同主题加成。",
    "攻擊力，其中300來自相同主題加成。",
@@ -11968,7 +11968,7 @@
    "次通常召唤或盖放怪兽的机会。",
    "次通常召喚或覆蓋怪獸的機會。",
    "Invocaciones Normales o colocaciones de monstruos.",
-   "Invocações Normais ou colocações de monstros virados para baixo.",
+   "Invocações Normais ou colocações de monstros.",
    "Invocations Normales ou poses de monstres.",
    "Normalbeschwörungen oder Möglichkeiten zum Setzen.",
    "Evocazioni Normali o Posizionamenti di mostri."
@@ -12344,7 +12344,7 @@
    ". 파괴되면 상대가 700 LP를 잃어요.",
    "。被破坏时，对手失去700 LP。",
    "。被破壞時，對手失去700 LP。",
-   ". Si es destruido, el oponente pierde 700 LP.",
+   ". Si es destruido, tu rival pierde 700 LP.",
    ". Se destruído, o oponente perde 700 LP.",
    ". S’il est détruit, l’adversaire perd 700 LP.",
    ". Bei Zerstörung verliert der Gegner 700 LP.",
@@ -12396,7 +12396,7 @@
    "엑스트라 덱.",
    "额外卡组。",
    "額外牌組。",
-   "el Deck Extra.",
+   "tu Deck Extra.",
    "o Deck Adicional.",
    "l’Extra Deck.",
    "Extra Deck.",
@@ -12459,7 +12459,7 @@
    ". Flip 3 coins on attack to boost ATK.",
    "。攻撃時にコインを3枚投げて攻撃力アップ。",
    ". 공격 시 동전 3개를 던져 공격력을 올려요.",
-   "。攻击时投3枚硬币提高攻击力。",
+   "。攻击时掷3枚硬币提高攻击力。",
    "。攻擊時擲3枚硬幣提高攻擊力。",
    ". Al atacar, lanza 3 monedas para aumentar el ATK.",
    ". Ao atacar, jogue 3 moedas para aumentar o ATK.",
@@ -12529,7 +12529,7 @@
    "Imagen de carta",
    "Imagem da carta",
    "Image de carte",
-   "Druckversion",
+   "Kartenbild",
    "Carta stampata"
   ],
   "player.969": [
@@ -12538,7 +12538,7 @@
    "このデバイスでは画像のプレビューがサポートされていません。",
    "이 장치에서 이미지 미리보기가 지원되지 않습니다.",
    "此设备不支持图像预览。",
-   "此裝置不支援影象預覽。",
+   "此裝置不支援影像預覽。",
    "Este equipo no admite la vista previa de imágenes.",
    "Este dispositivo não permite a prévia de imagens.",
    "L’aperçu des images n’est pas disponible sur cet appareil.",
@@ -12564,7 +12564,7 @@
    "オリジナルの画像がありません。",
    "원본 이미지가 없습니다.",
    "原始图像缺失。",
-   "原始影象缺失。",
+   "原始影像缺失。",
    "Falta la imagen original.",
    "Imagem de origem ausente.",
    "Image originale manquante.",
@@ -12627,9 +12627,9 @@
    "Hãy chọn một ảnh trước khi lưu.",
    "Choose an image before saving.",
    "保存する前に画像を選択してください。",
-   "저장하기 전에 이미지를 선택합니다.",
+   "저장하기 전에 이미지를 선택하세요.",
    "保存之前选择图像。",
-   "儲存之前選擇影象。",
+   "儲存之前選擇影像。",
    "Elige una imagen antes de guardar.",
    "Escolha uma imagem antes de salvar.",
    "Choisissez une image avant d’enregistrer.",
@@ -12659,7 +12659,7 @@
    "Falta el archivo de origen. Elígelo de nuevo para ajustar la imagen o restaura la de la carta. La anterior se conserva hasta que guardes.",
    "Falta o arquivo original. Selecione-o de novo para ajustar a imagem ou restaure a da carta. A imagem anterior fica até você salvar.",
    "Fichier source manquant. Sélectionnez-le à nouveau pour recadrer ou restaurez l’image de la carte. L’ancienne reste jusqu’à l’enregistrement.",
-   "Quelldatei fehlt. Wähle sie erneut, um das Bild anzupassen, oder stelle die Druckversion wieder her. Das bisherige Bild bleibt bis zum Speichern erhalten.",
+   "Quelldatei fehlt. Wähle sie erneut, um das Bild anzupassen, oder stelle das Kartenbild wieder her. Das bisherige Bild bleibt bis zum Speichern erhalten.",
    "Manca il file originale. Selezionalo di nuovo per regolare l’immagine o ripristina la carta inclusa. L’immagine precedente resta fino al salvataggio."
   ],
   "player.979": [
@@ -12746,7 +12746,7 @@
    "この画像は使えません。",
    "이 이미지를 사용할 수 없습니다.",
    "无法使用此图像。",
-   "無法使用此影象。",
+   "無法使用此影像。",
    "No se puede usar esta imagen.",
    "Não é possível usar esta imagem.",
    "Impossible d’utiliser cette image.",
@@ -12774,7 +12774,7 @@
    "未保存的更改",
    "未儲存的更改",
    "CAMBIOS SIN GUARDAR",
-   "ALTERAÇÕES NÃO SALVADAS",
+   "ALTERAÇÕES NÃO SALVAS",
    "MODIFICATIONS NON ENREGISTRÉES",
    "UNGESPEICHERTE ÄNDERUNGEN",
    "MODIFICHE NON SALVATE"
@@ -13097,7 +13097,7 @@
    "リセット",
    "초기화",
    "重置",
-   "重置",
+   "重設",
    "Restablecer",
    "Redefinir",
    "Réinitialiser",
@@ -13140,8 +13140,8 @@
    "RESTAURAR IMAGEN DE CARTA",
    "RESTAURAR IMAGEM DA CARTA",
    "RÉTABLIR L’IMAGE DE CARTE",
-   "DRUCKVERSION WIEDERHERSTELLEN",
-   "RIPRISTINA STAMPA"
+   "KARTENBILD WIEDERHERSTELLEN",
+   "RIPRISTINA CARTA INCLUSA"
   ],
   "player.1016": [
    "LƯU ẢNH",
@@ -13384,7 +13384,7 @@
    "이 기기에서 프레임별로 읽을 수 없어요. 고정 프레임 속도의 MP4 H.264로 시도하세요.",
    "本机无法逐帧读取。请试试固定帧率的MP4 H.264。",
    "本機無法逐格讀取。請試試固定影格率的MP4 H.264。",
-   "Este equipo no puede avanzar cuadro a cuadro. Prueba un MP4 H.264 con FPS constantes.",
+   "Este equipo no puede avanzar fotograma a fotograma. Prueba un MP4 H.264 con FPS constantes.",
    "Não foi possível ler quadro a quadro. Tente um MP4 H.264 com taxa de quadros fixa.",
    "Lecture image par image indisponible. Essayez un MP4 H.264 à cadence fixe.",
    "Einzelbildschritte nicht verfügbar. Probiere eine MP4-Datei in H.264 mit konstanter Bildrate.",
@@ -13500,7 +13500,7 @@
    "保存した画像ファイルが変更されました。",
    "저장된 이미지 파일이 변경되었습니다.",
    "保存的图像文件已更改。",
-   "儲存的影象檔案已更改。",
+   "儲存的影像檔案已更改。",
    "El archivo de imagen guardado ha cambiado.",
    "O arquivo de imagem salvo foi alterado.",
    "Le fichier image enregistré a été modifié.",
@@ -13591,7 +13591,7 @@
    "保存した画像のサイズが不正です。",
    "저장된 이미지 크기가 잘못되었습니다.",
    "保存的图像大小不正确。",
-   "儲存的影象大小不正確。",
+   "儲存的影像大小不正確。",
    "El tamaño de la imagen guardada es incorrecto.",
    "O tamanho da imagem salva está incorreto.",
    "Dimensions incorrectes de l’image enregistrée.",
@@ -14047,7 +14047,7 @@
    "이 덱을 찾을 수 없어요. 기본 덱을 다시 선택하세요.",
    "找不到这副卡组，请重新选择预组卡组。",
    "找不到這副牌組，請重新選擇預組牌組。",
-   "No se encontró el Deck. Vuelve a elegir un Deck prediseñado.",
+   "No se encontró el Deck. Vuelve a elegir un deck de ejemplo.",
    "Deck não encontrado. Selecione de novo um Deck pronto.",
    "Deck introuvable. Sélectionnez à nouveau un Deck prédéfini.",
    "Deck nicht gefunden. Wähle erneut ein Startdeck.",
@@ -14138,7 +14138,7 @@
    "필드 상태가 바뀌었어요. 턴을 다시 동기화하고 있어요.",
    "场上状态已变，正在重新同步回合。",
    "場上狀態已變更，正在重新同步回合。",
-   "El tablero cambió. Sincronizando el turno de nuevo.",
+   "El campo cambió. Sincronizando el turno de nuevo.",
    "O campo mudou. Sincronizando o turno de novo.",
    "Le terrain a changé. Resynchronisation du tour.",
    "Feld geändert. Der Zug wird erneut synchronisiert.",
@@ -14181,7 +14181,7 @@
    "Tudo pronto do seu lado. Aguardando o oponente.",
    "Vous êtes prêt. En attente de l’adversaire.",
    "Du bist bereit. Warte auf deinen Gegner.",
-   "Sei pronto. In attesa dell’avversario."
+   "Tutto pronto da parte tua. In attesa dell’avversario."
   ],
   "player.1096": [
    "Đang xử lý lệnh trước. Thử lại sau giây lát.",
@@ -14381,10 +14381,10 @@
   "player.1111": [
    "Vũ Công Người Brazil   /",
    "Vũ Công Người Brazil   /",
-   "ブラジルのダンサー",
-   "브라질 댄서 .",
-   "巴西舞者",
-   "巴西舞者",
+   "ブラジル人ダンサー   /",
+   "브라질 댄서   /",
+   "Vũ Công Người Brazil   /",
+   "Vũ Công Người Brazil   /",
    "Vũ Công Người Brazil   /",
    "Vũ Công Người Brazil   /",
    "Vũ Công Người Brazil   /",
@@ -14461,12 +14461,12 @@
    "High Level",
    "上級",
    "상급",
-   "上级",
+   "解放",
    "上級",
    "Alto nivel",
    "Alto nível",
-   "Haut niveau",
-   "Hohe Stufe",
+   "Gros Buzz",
+   "Hoher Hype",
    "Livello alto"
   ],
   "player.1118": [
@@ -14480,7 +14480,7 @@
    "RESOLVENDO A CORRENTE",
    "RÉSOLUTION DE LA CHAÎNE",
    "KETTE AUFLÖSEN",
-   "RISOLVI CATENA"
+   "THREAD IN RISOLUZIONE"
   ],
   "player.1119": [
    "MỞ CHUỖI",
@@ -14493,7 +14493,7 @@
    "INÍCIO DA CORRENTE",
    "DÉBUT DE LA CHAÎNE",
    "KETTE BEGINNEN",
-   "INIZIA CATENA"
+   "INIZIO DEL THREAD"
   ],
   "player.1120": [
    "Từ mắt xích cuối về đầu",
@@ -14503,10 +14503,10 @@
    "从最后一环开始逆序处理",
    "從最後一環開始反向處理",
    "Resuelve el último eslabón primero",
-   "Resolva o último elo primeiro",
+   "Da última resposta à primeira",
    "Résolvez le dernier maillon en premier",
    "Letztes Kettenglied zuerst auflösen",
-   "Risolvi prima l’ultimo anello"
+   "Dall’ultimo commento al primo"
   ],
   "player.1121": [
    "thêm mắt xích",
@@ -14643,8 +14643,8 @@
    "NGƯỜI BRAZIL",
    "ダンサー",
    "댄서",
-   "舞者",
-   "舞者",
+   "妖王",
+   "猛男",
    "NGƯỜI BRAZIL",
    "NGƯỜI BRAZIL",
    "NGƯỜI BRAZIL",
@@ -15000,7 +15000,7 @@
    "Aro de bronze",
    "Anneau de bronze",
    "Bronzering",
-   "Anello di bronzo"
+   "Cerchio di bronzo"
   ],
   "player.1161": [
    "Giếng cổ",
@@ -15030,16 +15030,16 @@
   ],
   "player.1163": [
    "Bệ linh thú",
-   "Mascot stand",
-   "マスコット台",
-   "마스코트 받침대",
-   "吉祥物底座",
-   "吉祥物底座",
-   "Base de mascota",
-   "Base do mascote",
-   "Socle de mascotte",
-   "Maskottchensockel",
-   "Base mascotte"
+   "Companion stand",
+   "相棒の台座",
+   "동료 받침대",
+   "灵兽底座",
+   "靈獸底座",
+   "Base del compañero",
+   "Base do companheiro",
+   "Socle du compagnon",
+   "Begleitersockel",
+   "Base del compagno"
   ],
   "player.1164": [
    "Mộ và vùng loại",
@@ -15057,14 +15057,14 @@
   "player.1165": [
    "Sân in",
    "Printed fields",
-   "印刷",
+   "プリントフィールド",
    "인쇄 필드",
    "印刷场地",
    "印刷場地",
    "Impresos",
    "Impressos",
    "Imprimés",
-   "Druckfelder",
+   "Bedruckte Felder",
    "Stampati"
   ],
   "player.1166": [
@@ -15096,7 +15096,7 @@
   "player.1168": [
    "Sân meme",
    "Meme field",
-   "ミーム場",
+   "ミームフィールド",
    "밈 필드",
    "梗图场地",
    "迷因場地",
@@ -15104,7 +15104,7 @@
    "Campo meme",
    "Terrain mème",
    "Meme-Feld",
-   "Campo meme"
+   "Terreno meme"
   ],
   "player.1169": [
    "Bệ phím F",
@@ -15143,7 +15143,7 @@
    "Decorar o campo",
    "Décorer le terrain",
    "Feld gestalten",
-   "Decora il campo"
+   "Decora il Terreno"
   ],
   "player.1172": [
    "Ảnh GIF trong lá",
@@ -15177,7 +15177,7 @@
    "続きは「召喚ギャラリー」で",
    "‘소환 모음’에서 더 보기",
    "在“召唤回放”中查看更多",
-   "在「召喚回放」中查看更多",
+   "在「召喚重播」中查看更多",
    "Más en la Galería de invocaciones",
    "Veja mais na Galeria de invocações",
    "Voir plus dans la Galerie d’invocations",
@@ -15189,7 +15189,7 @@
    "COIN TOSS",
    "コイントス",
    "동전 던지기",
-   "抛硬币",
+   "掷硬币",
    "擲硬幣",
    "LANZAMIENTO DE MONEDA",
    "CARA OU COROA",
@@ -15350,7 +15350,7 @@
    "Otra ventana de Meme Duel está usando este perfil. Esta ventana es solo para ver.",
    "Outra janela do Meme Duel está usando este perfil. Esta janela é só para ver.",
    "Une autre fenêtre Meme Duel utilise ce profil. Cette fenêtre est en lecture seule.",
-   "Ein anderes Meme Duel-Fenster nutzt dieses Profil. Dieses Fenster ist nur zum Ansehen.",
+   "Ein anderes Meme-Duel-Fenster nutzt dieses Profil. Dieses Fenster ist nur zum Ansehen.",
    "Un’altra finestra di Meme Duel sta usando questo profilo. Questa finestra è di sola lettura."
   ],
   "player.1176": [

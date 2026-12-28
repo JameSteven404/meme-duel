@@ -56,14 +56,15 @@ impl State {
             // Quái đang úp không nhận thay đổi chỉ số, và hiệu ứng nó tự cho mình cũng không còn chỗ bám.
             Op::Give { to, give, .. } => {
                 let bare = *to == Sel::This || give.iter().any(Give::stat);
-                c.up || !bare || c.zone != Zone::Monster
+                let idle = ty == Type::Link && give.iter().all(Give::guards);
+                !idle && (c.up || !bare || c.zone != Zone::Monster)
             }
             Op::Attach(_) => ty != Type::Token,
             _ => true,
         }
     }
     /// Lá có lượt kích hoạt đã bị vô hiệu: còn nằm chờ dọn nhưng không tính là ở trên sân (NEG-2).
-    fn voided(&self, o: Obj) -> bool {
+    pub(super) fn voided(&self, o: Obj) -> bool {
         self.chain.iter().any(|l| l.src == o && l.whole && l.no_act)
     }
     /// Con số đọc từ một mục tiêu không còn đó: không có gì để chép, khác với chép số 0.
@@ -234,6 +235,7 @@ impl State {
             // Lượt này không gọi thường được nữa thì có thêm lượt gọi cũng vô ích (RES-4).
             Op::MoreSummon(_) => {
                 self.active == seat
+                    && !self.p[seat as usize].boosted
                     && !matches!(self.stage, Stage::End | Stage::HandLimit | Stage::TurnEnd)
                     && !self.barred(seat, |n| *n == No::NormalSummon)
             }
@@ -336,7 +338,12 @@ impl State {
                     &|_, _| p.up_to,
                 )?
             };
-            out.extend(got.into_iter().map(|u| self.obj(u)));
+            // Hai người cùng chọn một lá thì lá đó vẫn chỉ bị tác động một lần.
+            for o in got.into_iter().map(|u| self.obj(u)) {
+                if !out.contains(&o) {
+                    out.push(o);
+                }
+            }
         }
         Ok(out)
     }
@@ -391,7 +398,7 @@ impl State {
         match op {
             Op::Draw(d) => {
                 let n = self.dose(d, me, cx).map(|n| n as usize);
-                self.draw(n)?;
+                self.draw(n, Why::Effect)?;
                 return Ok(n != [0; 2]);
             }
             Op::Mill(d) => {
@@ -464,9 +471,10 @@ impl State {
                     .filter(|o| void || !self.spared(o.uid, By::Effect))
                     .collect();
                 cx.it.clear();
-                for o in safe {
-                    self.mv(o.uid, Zone::Grave, 0, Why::ByEffect);
-                    cx.it.push(self.obj(o.uid));
+                let by = self.actor;
+                for was in self.shot(safe.iter().map(|o| o.uid)) {
+                    self.mv_as(was, Zone::Grave, 0, Why::ByEffect, by);
+                    cx.it.push(self.obj(was.obj.uid));
                 }
                 return Ok(!cx.it.is_empty());
             }
@@ -490,10 +498,13 @@ impl State {
                 let v = self.select(cx, s, op, cost)?;
                 let mut mixed: Vec<Seat> = vec![];
                 cx.it.clear();
-                for o in &v {
+                let (by, seen) = (self.actor, self.shot(v.iter().map(|o| o.uid)));
+                if cost {
+                    cx.paid.extend(&seen);
+                }
+                for (o, was) in v.iter().zip(seen) {
                     let (from, owner) = (self.c(o.uid).zone, self.c(o.uid).owner);
-                    self.pay_with(cx, o.uid);
-                    self.mv(o.uid, to, 0, why);
+                    self.mv_as(was, to, 0, why, by);
                     let now = self.obj(o.uid);
                     if from == Zone::Deck && to == Zone::Hand {
                         self.emit(Some(now), Fact::Shown); // INFO-7
@@ -512,6 +523,10 @@ impl State {
                 }
                 for seat in mixed {
                     self.shuffle(seat);
+                }
+                // Quái Extra Deck không bao giờ về tay, nên phần nối sau không coi là đã trả về tay (SET-4, DB 14027).
+                if matches!(op, Op::ToHand(_)) {
+                    return Ok(cx.it.iter().any(|o| self.c(o.uid).zone == Zone::Hand));
                 }
                 return Ok(!v.is_empty());
             }
@@ -629,7 +644,9 @@ impl State {
                 };
                 v.retain(|o| !give.is_empty() && self.apt(w, o.uid));
                 for o in &v {
-                    for &g in &give {
+                    // Quái Link không có thủ để đổi, kể cả khi lệnh ghi chung với việc khác (POS-7).
+                    let link = self.row(o.uid).ty == Type::Link;
+                    for &g in give.iter().filter(|g| !(link && g.guards())) {
                         self.give(*o, g, until.unwrap_or(Until::Forever), cx);
                         if *g == Give::Negated {
                             for l in self.chain.iter_mut().filter(|l| !l.done && l.src == *o) {
@@ -728,8 +745,18 @@ impl State {
             }
             Op::Counter { on, name, n } => {
                 let mut v = self.select(cx, on, op, cost)?;
-                // Lá úp không mang dấu (CNT-2).
-                v.retain(|o| *n < 0 || self.c(o.uid).up);
+                // Lá úp không mang dấu (CNT-2). Không đủ dấu để gỡ thì không gỡ dấu nào.
+                let has = |s: &Self, o: &Obj| {
+                    let mine = s.counters.iter().find(|c| c.0 == *o && c.1 == *name);
+                    mine.map_or(0, |c| i32::from(c.2))
+                };
+                v.retain(|o| {
+                    if *n < 0 {
+                        has(self, o) + n >= 0
+                    } else {
+                        self.c(o.uid).up
+                    }
+                });
                 for o in &v {
                     let i = self
                         .counters
@@ -744,9 +771,13 @@ impl State {
                 self.counters.retain(|c| c.2 > 0);
                 return Ok(!v.is_empty());
             }
+            // Mỗi lượt chỉ được thêm một lần, dù dùng mấy lá (DB 24288).
             Op::MoreSummon(n) => {
-                let left = &mut self.p[me as usize].normal;
-                *left = left.saturating_add(*n);
+                let p = &mut self.p[me as usize];
+                if p.boosted {
+                    return Ok(false);
+                }
+                (p.boosted, p.normal) = (true, p.normal.saturating_add(*n));
             }
             Op::EndBattle => {
                 if self.stage.phase() != PhaseIs::Battle {
@@ -755,7 +786,10 @@ impl State {
                 // Quái đã thua trận vẫn xuống Mộ, không nằm lại chờ trận sau.
                 self.bury();
                 self.fight = None;
-                self.stage = Stage::BattleEnd;
+                if self.stage != Stage::BattleEnd {
+                    self.stage = Stage::BattleEnd;
+                    self.enters(Stage::BattleEnd);
+                }
             }
             Op::If { test, run } => {
                 return if self.conds(test, me, cx.src.uid, true) {
@@ -803,7 +837,8 @@ impl State {
             cx.paid.push(self.look(u, true));
         }
     }
-    /// Có gì giữ lá này khỏi bị phá không. Lá chắn dùng một lần thì mất ở đây.
+    /// Có gì giữ lá này khỏi bị phá không. Lá chắn dùng một lần thì mất ở đây, và một lần bị phá
+    /// dùng hết mọi lá chắn đang có chứ không thành nhiều lần thoát (DB 23950, 24283).
     pub(super) fn spared(&mut self, u: Uid, by: By) -> bool {
         let fits = |b: &By| *b == By::Any || *b == by;
         if self.has(u, |g| matches!(g, Give::NoDestroy(b) if fits(b))) {
@@ -814,15 +849,14 @@ impl State {
         // Lá chắn quái tự cho mình tắt khi nó bị vô hiệu (ATK-14).
         let mute = self.negated(u);
         let live = |m: &Mod| m.to == o && shield(&m.give) && !(m.own && mute);
-        if let Some(i) = self.mods.iter().position(live) {
-            self.mods.remove(i);
-            return true;
-        }
+        let had = self.mods.len();
+        self.mods.retain(|m| !live(m));
+        let mut kept = self.mods.len() < had;
         if !self.c(u).saved && self.has(u, shield) {
             self.m(u).saved = true;
-            return true;
+            kept = true;
         }
-        false
+        kept
     }
     /// Đổi thế, úp hoặc lật bằng hiệu ứng.
     pub(super) fn turn_to(&mut self, u: Uid, to: Pose) {

@@ -98,8 +98,10 @@ impl State {
         }
         let opts = self.open_options();
         // Ở chặng chính thì lá nào trên tay cũng có thể là việc để làm, ở chặng khác chỉ có phép nhanh và bẫy.
+        // Hết tay mà còn bộ phụ thì cũng vậy: tự bỏ qua là nói bộ phụ không gọi được gì (FET-13).
+        let me = &self.p[tp as usize];
         let main = matches!(self.stage, Stage::Main1 | Stage::Main2)
-            && !self.p[tp as usize].hand.is_empty();
+            && !(me.hand.is_empty() && me.extra.is_empty());
         let bait = self.decoy && (main || self.might(tp));
         let p = Prompt {
             seat: tp,
@@ -232,7 +234,7 @@ impl State {
         self.enters(to);
     }
     /// Chỉ để người xem biết: vào chặng không kích trigger nào (TURN-6).
-    fn enters(&mut self, to: Stage) {
+    pub(super) fn enters(&mut self, to: Stage) {
         self.note(Event {
             batch: self.batch,
             card: None,
@@ -255,7 +257,8 @@ impl State {
             Stage::Draw => {
                 let mut n = [0; 2];
                 n[self.active as usize] = 1;
-                self.draw(n)?;
+                // Lượt rút đầu lượt là việc theo luật, không phải hiệu ứng (TURN-2).
+                self.draw(n, Why::Rule)?;
             }
             Stage::DmgStart
             | Stage::DmgBefore
@@ -307,7 +310,7 @@ impl State {
             (c.attacks, c.turned, c.used, c.saved) = (0, false, 0, false);
         }
         for p in &mut self.p {
-            p.normal = 1;
+            (p.normal, p.boosted) = (1, false);
             p.called.clear();
         }
         self.phased.clear();
@@ -363,7 +366,7 @@ impl State {
                     && (until == Until::EndPhase
                         || matches!(until, Until::NextTurnEnd | Until::TheirTurnEnd) && from < turn)
         };
-        let before = (self.mods.len(), self.loans.len());
+        let before = (self.mods.len(), self.bars.len(), self.loans.len());
         self.mods.retain(|m| !done(m.until, m.turn));
         self.bars.retain(|b| !done(b.until, b.turn));
         // Lá bị mượn qua mượn lại: khoản mượn cũ hết thì khoản mới hơn nhận luôn chỗ phải trả.
@@ -381,7 +384,7 @@ impl State {
                 self.loans.push(l);
             }
         }
-        let changed = before != (self.mods.len(), self.loans.len());
+        let changed = before != (self.mods.len(), self.bars.len(), self.loans.len());
         if !home.is_empty() {
             self.split();
         }

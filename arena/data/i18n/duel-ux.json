@@ -107,7 +107,7 @@
     "card.conditionalResponse": [
       "Đáp trả khi đủ điều kiện",
       "Respond when conditions are met",
-      "条件を満たすと応じられます",
+      "条件を満たすと対応できます",
       "조건 충족 시 대응 가능",
       "满足条件时可回应",
       "符合條件時可回應",
@@ -146,7 +146,7 @@
     "blocked.chain": [
       "Chỉ có thể đáp trả trong chuỗi này.",
       "You can only respond to this Chain.",
-      "今はこのチェーンにしか応じられません。",
+      "今はこのチェーンにしか対応できません。",
       "지금은 이 체인에만 대응할 수 있어요.",
       "现在只能回应这条连锁。",
       "現在只能回應這條連鎖。",
@@ -178,7 +178,7 @@
       "需要解放1隻怪獸。",
       "Debes Sacrificar 1 monstruo.",
       "Você precisa oferecer 1 monstro como Tributo.",
-      "Vous devez Sacrifier 1 monstre.",
+      "Vous devez sacrifier 1 monstre.",
       "Du musst 1 Monster als Tribut anbieten.",
       "Devi offrire 1 mostro come Tributo."
     ],
@@ -191,7 +191,7 @@
       "需要解放2隻怪獸。",
       "Debes Sacrificar 2 monstruos.",
       "Você precisa oferecer 2 monstros como Tributo.",
-      "Vous devez Sacrifier 2 monstres.",
+      "Vous devez sacrifier 2 monstres.",
       "Du musst 2 Monster als Tribut anbieten.",
       "Devi offrire 2 mostri come Tributo."
     ],
@@ -266,7 +266,7 @@
       "別のカードを選んで捨ててください。",
       "다른 카드를 골라 버리세요.",
       "请选择另一张卡丢弃。",
-      "請另選一張牌捨棄。",
+      "請另選一張牌丟棄。",
       "Elige otra carta para descartar.",
       "Escolha outra carta para descartar.",
       "Choisissez une autre carte à défausser.",
@@ -328,7 +328,7 @@
     "banner.respond": [
       "ĐÁP TRẢ NGAY",
       "RESPOND NOW",
-      "今すぐ応じる",
+      "今すぐ対応",
       "지금 대응",
       "立即回应",
       "立即回應",
@@ -504,7 +504,7 @@
       "No puedes atacar en el primer turno. Invoca un monstruo o Coloca una Trampa.",
       "Você não pode atacar no primeiro turno. Invoque um monstro ou baixe uma Armadilha.",
       "Vous ne pouvez pas attaquer au premier tour. Invoquez un monstre ou Posez un Piège.",
-      "Im ersten Zug kannst du nicht angreifen. Beschwöre ein Monster oder lege eine Falle verdeckt.",
+      "Im ersten Zug kannst du nicht angreifen. Beschwöre ein Monster oder setze eine Falle.",
       "Non puoi attaccare al primo turno. Evoca un mostro o Posiziona una Trappola."
     ],
     "tip.attack": [
@@ -614,11 +614,11 @@
     "select.opponentSupport": [
       "Chọn lá hỗ trợ hoặc phép sân của đối thủ.",
       "Choose your opponent’s Support card or Field Spell.",
-      "相手のサポートカードかフィールド魔法を選んでください。",
-      "상대의 지원 카드나 필드 마법을 고르세요.",
+      "相手の魔法・罠カードかフィールド魔法を選んでください。",
+      "상대의 마법·함정 카드나 필드 마법을 고르세요.",
       "选择对手的辅助卡或场地魔法。",
-      "選擇對手的輔助牌或場地魔法。",
-      "Elige una carta de Soporte o una Mágica de Campo de tu rival.",
+      "選擇對手的輔助卡或場地魔法。",
+      "Elige una carta de apoyo o una Mágica de Campo de tu rival.",
       "Escolha uma carta de Suporte ou uma Magia de Campo do oponente.",
       "Choisissez une carte de Soutien ou une Magie de Terrain de l’adversaire.",
       "Wähle eine Unterstützungskarte oder einen Spielfeldzauber deines Gegners.",
@@ -630,7 +630,7 @@
       "手札から捨てるカードを1枚選んでください。",
       "패에서 버릴 카드 1장을 고르세요.",
       "从手牌中选择一张卡丢弃。",
-      "從手牌中選擇一張牌捨棄。",
+      "從手牌中選擇一張牌丟棄。",
       "Elige una carta de tu mano para descartar.",
       "Escolha uma carta da sua mão para descartar.",
       "Choisissez une carte à défausser dans votre main.",
@@ -1024,7 +1024,7 @@
       "Colocar carta",
       "Baixar carta",
       "Poser la carte",
-      "Verdeckt legen",
+      "Setzen",
       "Posiziona carta"
     ],
     "status.yourResponse": [
@@ -1108,7 +1108,7 @@
     "tip.respond": [
       "Bạn có thể đáp trả bằng các lá bên dưới.",
       "You can respond with the cards below.",
-      "下のカードで応じられます。",
+      "下のカードで対応できます。",
       "아래 카드로 대응할 수 있어요.",
       "你可以用下方的卡回应。",
       "你可以用下方的牌回應。",

@@ -50,7 +50,7 @@
    "level": 0,
    "title": "Đánh vào LP",
    "intro": "Tấn công ở pha Giao tranh. Hai quái cùng thế công thì so công với nhau, bên thua mất LP bằng phần chênh lệch.",
-   "summary": "Hạ hết quái chắn đường thì những quái còn lại được đánh thẳng vào LP.",
+   "summary": "Hạ hết quái chắn đường thì những quái còn lại được đánh trực tiếp vào LP.",
    "board": {
     "turn": 3,
     "active": 0,
@@ -90,7 +90,7 @@
      ]
     },
     {
-     "goal": "Cho Mèo Trọc Bingus đánh thẳng.",
+     "goal": "Cho Mèo Trọc Bingus đánh trực tiếp.",
      "why": "Đối thủ không còn quái nào. Toàn bộ 1.550 công trừ vào LP.",
      "picks": [
       "attack MM-07"
@@ -143,6 +143,10 @@
      "goal": "Kết thúc lượt.",
      "why": "Đối thủ sẽ đánh vào lá úp mà không biết nó có 2.000 thủ.",
      "picks": [
+      "go end",
+      "go battle_start",
+      "attack AH-08",
+      "card PK20",
       "go end"
      ]
     },
@@ -150,10 +154,6 @@
      "goal": "Chuyển Bộ trưởng trả lời? sang thế công.",
      "why": "Đòn 1.400 công vừa rồi không qua nổi 2.000 thủ, đối thủ mất 600 LP. Giờ tới bạn phản công.",
      "picks": [
-      "go battle_start",
-      "attack AH-08",
-      "card PK20",
-      "go end",
       "turn AH-03"
      ]
     },
@@ -610,7 +610,7 @@
      ]
     },
     {
-     "goal": "Đánh thẳng vào LP.",
+     "goal": "Đánh trực tiếp vào LP.",
      "why": "Đối thủ không còn gì để đỡ 2.800 công.",
      "picks": [
       "go battle_start",
@@ -683,7 +683,7 @@
      ]
     },
     {
-     "goal": "Cho cả hai quái đánh thẳng.",
+     "goal": "Cho cả hai quái đánh trực tiếp.",
      "why": "2.200 cộng 1.550 là 3.750 sát thương trong một lượt.",
      "picks": [
       "go battle_start",
@@ -725,24 +725,24 @@
    },
    "turns": [
     {
-     "goal": "Dùng Coffin dance từ tay khi bị đánh thẳng.",
+     "goal": "Dùng Coffin dance từ tay khi bị đánh trực tiếp.",
      "why": "Bạn không có quái và quái đang đánh có không quá 2.100 công. Bẫy chặn đòn rồi phá nó.",
      "picks": [
       "go battle_start",
       "attack TG-09",
-      "activate Q12"
+      "activate Q12",
+      "go end"
      ]
     },
     {
      "goal": "Tới lượt bạn. Gọi thường Mèo Trọc Bingus.",
      "why": "Đối thủ vừa mất quái duy nhất. Đây là lúc phản công.",
      "picks": [
-      "go end",
       "summon MM-07"
      ]
     },
     {
-     "goal": "Đánh thẳng vào LP.",
+     "goal": "Đánh trực tiếp vào LP.",
      "why": "Sân đối thủ trống. Cả 1.550 công vào LP.",
      "picks": [
       "go battle_start",
@@ -848,7 +848,7 @@
      ]
     },
     {
-     "goal": "Cho Mèo Cầu Vồng Bánh Quy đánh thẳng.",
+     "goal": "Cho Mèo Cầu Vồng Bánh Quy đánh trực tiếp.",
      "why": "Đòn thứ nhất lấy 1.000 LP. Còn 700.",
      "picks": [
       "attack CP17"

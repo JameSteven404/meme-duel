@@ -342,6 +342,12 @@ fn unbuilt_rules_are_refused() {
     let hurt = r#""do":[{"damage":100}]"#;
     let cases = [
         (
+            act(
+                r#""do":[{"reveal":{"all":{"side":"mine","at":["hand"]}}},"then",{"discard":{"pick":{"of":{"side":"theirs","at":["hand"]}}}}]"#,
+            ),
+            "không được chọn lá kín",
+        ),
+        (
             act(r#""do":[{"damage":{"atk_of":{"pick":{"of":{}}}}}]"#),
             "con số tính từ một lá phải chọn",
         ),
@@ -527,6 +533,89 @@ fn unbuilt_rules_are_refused() {
                 r#"{"kind":"activate","do":[{"draw":1}],"limit":{"activate":1}},{"kind":"activate","do":[{"gain":500}],"limit":{"activate":1}}"#,
             ),
             "hai khối kích hoạt",
+        ),
+        // Dạng dữ liệu chưa lá nào dùng, lõi sẽ chơi sai nếu nhận (28/12/2026)
+        (own(r#"{"cost":[{"pay":-1000}]}"#), "`pay` quá nhỏ"),
+        (
+            own(r#"{"cost":[{"discard":{"pick":{"of":{"side":"mine","at":["hand"]}}}}]}"#),
+            "phải ghi `other`",
+        ),
+        (
+            own(
+                r#"{"cost":[{"banish":{"pick":{"of":{"side":"mine","at":["grave"]}}}},{"banish":{"pick":{"of":{"side":"mine","at":["grave"],"class":"monster"}}}}]}"#,
+            ),
+            "hai khoản phí cùng phải chọn lá",
+        ),
+        (
+            ignite(
+                r#""cost":[{"discard":{"pick":{"of":{"side":"mine","at":["hand"],"class":"monster"}}}},{"discard":{"pick":{"of":{"side":"mine","at":["hand"]}}}}],"do":[{"gain":500}]"#,
+            ),
+            "hai khoản phí cùng phải chọn lá",
+        ),
+        (
+            act(
+                r#""cost":[{"banish":{"pick":{"n":2,"of":{"side":"mine","at":["grave"]}}}}],"target":[{"of":{"side":"mine","at":["grave"]}}],"do":[{"to_hand":"target"}]"#,
+            ),
+            "từ hai lá trở lên đi cùng mục tiêu",
+        ),
+        (
+            ignite(
+                r#""cost":[{"counter":{"on":"this","name":"x","n":-1}},{"counter":{"on":"this","name":"x","n":-1}}],"do":[{"gain":500}]"#,
+            ),
+            "hai lần gỡ dấu",
+        ),
+        (
+            spell(
+                "trap",
+                r#"{"kind":"activate","on":{"summoning":{"by":"theirs"}},"do":[{"draw":1}]}"#,
+            ),
+            "phải vô hiệu lượt gọi",
+        ),
+        (
+            act(r#""do":[{"damage":{"n":1000,"who":"mine"}},"if_so",{"damage":1000}]"#),
+            "cùng lúc",
+        ),
+        (
+            act(
+                r#""do":[{"if":{"test":["lp_behind"],"run":[{"damage":{"n":1000,"who":"mine"}},"also",{"damage":1000}]}}]"#,
+            ),
+            "cùng lúc",
+        ),
+        (
+            act(r#""target":[{"of":{}}],"do":[{"destroy":"target"},"and",{"gain":1000}]"#),
+            "phá nối với việc khác",
+        ),
+        (
+            row(
+                "A",
+                r#""type":"xyz","level":4,"needs":[{"n":[1,1],"of":{"level":[4,4]}}]"#,
+            ),
+            "từ hai nguyên liệu",
+        ),
+        (
+            act(
+                r#""do":[{"reveal":{"all":{"side":"theirs","at":["hand"]}}},"then",{"banish":{"pick":{"of":{"side":"theirs","at":["deck"]}}}}]"#,
+            ),
+            "không được chọn lá kín",
+        ),
+        (
+            spell(
+                "rite",
+                r#"{"kind":"activate","do":[{"rite_summon":{"of":{"at":["hand"]},"with":{"side":"mine","at":["hand","monster"]}}}]}"#,
+            ),
+            "quái Nghi lễ phải ghi `side`",
+        ),
+        (
+            monster(
+                r#"{"kind":"static","do":[{"lock":{"who":"mine","no":{"special_summon":{"pose":"defense"}}}}]}"#,
+            ),
+            "cấm gọi đặc biệt theo thế",
+        ),
+        (
+            monster(
+                r#"{"kind":"static","do":[{"give":{"to":{"all":{"side":"mine","atk":[1500,99999]}},"give":["pierce"]}}]}"#,
+            ),
+            "lọc theo công hay cấp",
         ),
     ];
     for (text, want) in &cases {
