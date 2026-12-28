@@ -29,8 +29,14 @@ namespace MemeDuel
 
         // The first window on a profile keeps this file open until its process ends, even after a crash.
         // Any later window may read the profile and never writes to it.
-        public const string ViewOnlyText="Cửa sổ này chỉ để xem. Đóng cửa sổ kia rồi mở lại game để chơi và lưu.";
+        public static string ViewOnlyText=>Newer?"Hồ sơ này đã mở bằng bản Meme Duel mới hơn. Bản này chỉ để xem, hãy mở bản mới để chơi và lưu.":
+            "Cửa sổ này chỉ để xem. Đóng cửa sổ kia rồi mở lại game để chơi và lưu.";
         public static bool ViewOnly {get;private set;}
+        // An older game drops every field it does not know from the files it saves, so window.lock
+        // carries the newest format that wrote here, and a game of a lower one only looks. Raise this
+        // in the release that first saves something the last release would lose.
+        const int Format=1;
+        public static bool Newer {get;private set;}
         static FileStream claim;
         public static void Claim()
         {
@@ -39,6 +45,10 @@ namespace MemeDuel
                 try{
                     Directory.CreateDirectory(Root);
                     claim=new FileStream(Path.Combine(Root,"window.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
+                    // Empty up to 0.4.0-beta.2.
+                    int seen=claim.ReadByte();
+                    if(seen>Format){Release();ViewOnly=Newer=true;}
+                    else if(seen<Format){claim.Position=0;claim.WriteByte(Format);claim.Flush(true);}
                     return;
                 }catch(IOException e) when((e.HResult&0xffff)==32){
                     // The last game may still be closing.
@@ -50,7 +60,7 @@ namespace MemeDuel
                 }
             }
         }
-        public static void Release(){claim?.Dispose();claim=null;ViewOnly=false;}
+        public static void Release(){claim?.Dispose();claim=null;ViewOnly=Newer=false;}
         static void RequireWriter(){if(ViewOnly)throw new InvalidOperationException(ViewOnlyText);}
         public static void DismissWarning()=>Warning=null;
 

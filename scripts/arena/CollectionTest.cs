@@ -283,6 +283,27 @@ internal static class CollectionTest
         CheckSame(()=>{using(Hold())Throws<IOException>(()=>bank.Win("three"),"a win written over a busy ledger");},"a busy ledger keeps every byte");
         Check(bank.Read().Version==newest&&bank.Win("three")&&bank.Read().rewards.Count==3,"the same win is paid later, on top of the others");
     }
+    static void NewerFormat(AlbumRules rules)
+    {
+        Reset("newer-format");
+        var bank=new AlbumBank(rules,new First());
+        string door=Path.Combine(Journal.Root,"window.lock");
+        Directory.CreateDirectory(Journal.Root);
+        File.WriteAllBytes(door,Array.Empty<byte>());
+        Journal.Claim();
+        Check(!Journal.ViewOnly&&bank.Win("a"),"a profile of an older game opens and saves");
+        Journal.Release();
+        byte own=File.ReadAllBytes(door).Single();
+        Journal.Claim();
+        Check(own>0&&!Journal.ViewOnly&&bank.Win("b"),"so does one of this format");
+        Journal.Release();
+        File.WriteAllBytes(door,new[]{(byte)(own+1)});
+        Journal.Claim();
+        Check(Journal.ViewOnly&&Journal.Newer&&File.ReadAllBytes(door).Single()==own+1,"a newer one keeps its mark and stays free for its own game");
+        CheckSame(()=>Throws<InvalidOperationException>(()=>bank.Win("c"),"a write to a newer profile"),"and every byte");
+        Journal.Release();
+        Check(!Journal.ViewOnly&&!Journal.Newer,"the next profile starts afresh");
+    }
     static void Ledger(AlbumRules rules)
     {
         Reset("two-windows");
@@ -505,6 +526,7 @@ internal static class CollectionTest
         RecoveredOrders(rules);
         Ledger(rules);
         BusyFile(rules);
+        NewerFormat(rules);
         Themes(rules,root);
         Reset("race");
         var bank=new AlbumBank(rules,new First());
