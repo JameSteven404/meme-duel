@@ -424,16 +424,21 @@ namespace MemeDuel
                 OpenProbe(Fight("fight-won",false,true));
                 rate=speed;
                 int impact=-1,broken=-1;
+                bool table=false;
                 for(int n=0;n<900&&(playingReplay||stage.Busy||n==0);n++){
                     int old=heard.Count;
                     yield return Drawn;
                     for(int i=old;i<heard.Count;i++){
-                        if(heard[i]=="slam")impact=n;
+                        if(heard[i]=="slam"){
+                            impact=n;
+                            table=Array.Exists(audioBus.GetComponentsInChildren<AudioSource>(),
+                                s=>s.isPlaying&&s.clip&&s.clip.name.StartsWith("strike "+StrikeSound.Card+"-"));
+                        }
                         if(heard[i]=="shatter")broken=n;
                     }
                 }
                 Debug.Log("SOUND reduced clash • "+speed+"x • "+string.Join(" ",heard)+" • "+impact+"/"+broken);
-                Verify(impact>=0&&impact==broken&&!heard.Contains("attack")&&heard.FindAll(c=>c=="slam").Count==1&&
+                Verify(table&&impact>=0&&impact==broken&&!heard.Contains("attack")&&heard.FindAll(c=>c=="slam").Count==1&&
                     heard.FindAll(c=>c=="shatter").Count==1,"reduced break on contact at "+speed);
             }
             rate=1;

@@ -47,8 +47,9 @@ namespace MemeDuel
             if(reduced&&Connected)DefendAt(StrikeAge);
             if(!lifeHit&&reduced&&Shot.kind=="attack"){
                 // The 230 ms swish peak would arrive after the entire 220 ms
-                // reduced scene. The approved hit starts immediately instead.
-                sound?.Cue("slam");
+                // reduced scene. The approved hit starts immediately instead. Between
+                // two cards it is the table version, which leaves room for the break.
+                sound?.Cue("slam",Direct?0:StrikeSound.Card);
                 if(previousView!=null&&System.Array.Exists(goalView.cues,e=>e.kind=="break"))
                     sound?.Cue("shatter");
             }
