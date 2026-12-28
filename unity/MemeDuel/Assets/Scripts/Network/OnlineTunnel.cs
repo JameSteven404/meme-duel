@@ -47,6 +47,7 @@ namespace MemeDuel
             CultureInfo.InvariantCulture,out int port)&&port>=1024&&port<=65535&&
             value==port.ToString(CultureInfo.InvariantCulture);
 
+        static Thread worker;
         readonly object gate=new object();
         Process process;
         bool stopping;
@@ -59,6 +60,7 @@ namespace MemeDuel
             if(host?!ValidPort(target):!ValidTicket(target))throw new ArgumentException();
             string path=Executable;
             var thread=new Thread(()=>Run(path,host,target)){IsBackground=true,Name="Meme Duel Internet"};
+            worker=thread;
             thread.Start();
         }
         void Run(string path,bool host,string target)
@@ -98,6 +100,8 @@ namespace MemeDuel
             try{child.StandardInput.Close();}catch(Exception){}
             try{if(!child.WaitForExit(1500))child.Kill();}catch(Exception){}
         }
+        // A game that ends while its helper still runs stays in memory without a window.
+        public static void WaitClosed()=>worker?.Join(2500);
         public void Dispose()
         {
             Process child;

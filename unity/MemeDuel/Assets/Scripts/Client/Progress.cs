@@ -475,6 +475,7 @@ namespace MemeDuel
             FinishMoveSave();
             if(needsSave||ClockUnsaved)SaveGame();
             if(profileDirty)SaveProfile();
+            OnlineTunnel.WaitClosed();
         }
     }
 }
