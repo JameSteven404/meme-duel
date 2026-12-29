@@ -336,9 +336,10 @@ namespace MemeDuel
             profile.home=0;profile.away=2;profile.difficulty=2;
             yield return Press("Đấu lại từ đầu");
             yield return Press("Chơi ván mới");
-            EndDeal();
-            Verify(Board.rev==0&&match.level==1&&match.tape.seed==981&&match.tape.decks[0].id=="meo"
-                &&match.tape.decks[1].id=="ai-hoi","rematch preserves actual pair and draw");
+            EndDeal();FinishMoveSave();
+            Verify(Board.rev==0&&match.level==1&&match.tape.seed!=981&&match.tape.decks[0].id=="meo"
+                &&match.tape.decks[1].id=="ai-hoi","a new game keeps the pair and deals a new hand");
+            first=File.ReadAllText(table);
             var oldAttributes=File.GetAttributes(table);
             File.SetAttributes(table,oldAttributes|FileAttributes.ReadOnly);
             try{

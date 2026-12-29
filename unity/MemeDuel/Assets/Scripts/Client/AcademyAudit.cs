@@ -58,6 +58,7 @@ namespace MemeDuel
             for(int i=0;i<book.lessons.Length;i++){
                 var l=book.lessons[i];
                 Verify(CurrentStudy==l&&studying&&studyStep==0,"open "+l.key);
+                if(StoryNext)yield return StudyReady();
                 Verify(read.Contains(l.intro),"the opening words come before the first move of "+l.key);
                 Verify(Board.sides[1].hand.Length==0||System.Array.TrueForAll(Board.sides[1].hand,x=>x==-1),"the rival's hand stays hidden");
                 int shown=-1,furthest=-1;

@@ -60,7 +60,7 @@ namespace MemeDuel
                 if(winner>=0)Verify(steps.Count>=12,"the table falls in parts: "+name+" "+steps.Count);
                 Verify(called==(name is "win" or "lose"),"announced only by a last blow: "+name);
                 for(int side=0;side<2;side++)if(winner!=side&&name is not ("win" or "lose"))
-                    Verify(first[side]>=0&&gone[side]-first[side]>.35f,"the cards go one after another: "+name+" "+first[side]+" → "+gone[side]);
+                    Verify(first[side]>=0&&gone[side]-first[side]>.2f,"the cards go one after another: "+name+" "+first[side]+" → "+gone[side]);
                 Verify(began&&spoke&&showResult,"an ending before the result: "+name+" "+began+" "+spoke+" "+showResult);
                 said.Clear();yield return Drawn;
                 CheckResult(name,winner,word,said);

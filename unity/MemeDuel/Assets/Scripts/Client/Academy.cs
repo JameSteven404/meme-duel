@@ -184,8 +184,9 @@ namespace MemeDuel
             var tone=StudyColor;var r=StudyArea;var task=Exercise;
             int steps=CurrentStudy.turns.Length;
             float x=r.x+12,w=r.width-24,span=(w+4)/steps;
-            // No summary comes before the first lesson. Its opening words wait where the last event will stand.
-            if(studyPick==0&&Board.rev==0&&!HasToast){
+            // No summary comes before the first lesson, and the way into the story takes its place after the basics.
+            // Those opening words wait where the last event will stand.
+            if((studyPick==0||StoryNext)&&Board.rev==0&&!HasToast){
                 var opening=R(r.x,384,r.width,98);
                 Pane(opening);
                 Para(R(opening.x+10,opening.y+5,opening.width-20,opening.height-10),CurrentStudy.intro,16,Ivory,Face.Plain,13);

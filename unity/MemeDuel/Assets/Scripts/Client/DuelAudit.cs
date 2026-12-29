@@ -231,6 +231,7 @@ namespace MemeDuel
             Snap("dialog");
             yield return Press(Current.b);
             yield return Press("Vào trận");
+            FinishMoveSave();
             Verify(page==Place.Arena&&episode==0&&match.level==0&&match.answer==2&&Journal.Read<MatchFile>("chapter").answer==2,"start story");
             Verify(match.rival==StoryRival(match.mine,0)&&companions[1]==match.rival,"the far seat of the first episode");
             EndDeal();yield return WaitForHuman(false);
