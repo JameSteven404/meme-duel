@@ -59,3 +59,25 @@ fn own_statics_stay_out_after_becomes() {
     d.calm();
     assert_eq!(d.atk(m), 1000, "hết vô hiệu");
 }
+/// ST-11: quái bị hiến tế hay làm nguyên liệu thì trang bị xuống Mộ trước khi hỏi vô hiệu lượt gọi.
+#[test]
+fn an_equip_leaves_before_the_summon_can_be_negated() {
+    let mut s = real();
+    let m = s.unit(0, "PK4");
+    let (e, boss, trap) = (s.gear(0, "PN14", m), s.hand(0, "CP29"), s.set(1, "AH-13"));
+    let mut d = s.duel();
+    d.go(Act::Summon, boss);
+    assert!(d.may_use(trap));
+    assert_eq!((d.zone(m), d.zone(e)), (Zone::Grave, Zone::Grave));
+
+    let mut s = real();
+    let m = s.unit(0, "X2");
+    s.unit(0, "X3");
+    let (e, boss, trap) = (s.gear(0, "PN14", m), s.extra(0, "AH-E2"), s.set(1, "AH-13"));
+    let mut d = s.duel();
+    d.go(Act::Link, boss);
+    while !d.may_use(trap) {
+        d.play(0).unwrap();
+    }
+    assert_eq!((d.zone(m), d.zone(e)), (Zone::Grave, Zone::Grave));
+}

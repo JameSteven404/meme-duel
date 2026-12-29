@@ -356,6 +356,8 @@ impl State {
             paid,
             negated: false,
         });
+        // Trang bị trên vật hiến tế, nguyên liệu mất chỗ bám ngay, trước cửa sổ vô hiệu (ST-11).
+        self.settle();
         self.win = Win::Negation(self.active);
     }
     /// Hết cửa sổ vô hiệu: gọi thành công, hoặc xuống Mộ.
