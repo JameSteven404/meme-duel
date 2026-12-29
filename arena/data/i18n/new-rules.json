@@ -741,6 +741,32 @@
    "Linkbeschwörung",
    "Evocazione Link"
   ],
+  "show.advance": [
+   "Triệu hồi Cao cấp",
+   "Make Room Summon",
+   "枠ゆずり召喚",
+   "양보 소환",
+   "让位召唤",
+   "讓位召喚",
+   "Post haciendo lugar",
+   "Post abrindo vaga",
+   "Dégager et poster",
+   "Platzmacher-Post",
+   "Posta facendo spazio"
+  ],
+  "show.pendulum": [
+   "Triệu hồi Con lắc",
+   "Pendulum Summon",
+   "ペンデュラム召喚",
+   "펜듈럼 소환",
+   "灵摆召唤",
+   "靈擺召喚",
+   "Invocación por Péndulo",
+   "Invocação por Pêndulo",
+   "Invocation Pendule",
+   "Pendelbeschwörung",
+   "Evocazione Pendulum"
+  ],
   "show.entry": [
    "Ra sân",
    "Enters the field",
