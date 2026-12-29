@@ -99,7 +99,7 @@ namespace MemeDuel
             yield return null;
             var off=C(0x6d7796);
             foreach(var (mine,hot,rim) in new[]{(true,false,Mint),(false,false,RoseText),(true,false,PhaseGold),
-                (true,true,PhaseGold),(true,true,Mint),(true,false,FocusGold),(true,true,FocusGold)}){SealFace(mine,hot,rim);yield return null;}
+                (true,true,PhaseGold),(true,true,Mint),(true,false,FocusGold),(true,true,FocusGold),(true,false,CoolLine),(true,true,CoolLine)}){SealFace(mine,hot,rim);yield return null;}
             foreach(var (size,hot,rim) in new[]{(224,false,Mint),(224,false,CoolLine),(224,false,Sun),(224,false,RoseText),(224,true,Color.white),
                 (160,false,CoolLine),(160,false,BrassLight),(160,false,Mint),(160,false,off),(160,true,Color.white)}){DialFace(size,hot,rim);yield return null;}
         }

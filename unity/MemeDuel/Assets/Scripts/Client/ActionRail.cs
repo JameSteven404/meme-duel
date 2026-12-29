@@ -16,7 +16,8 @@ namespace MemeDuel
         {
             if(choicesOf==Board&&actionWindow==human)return;
             choicesOf=Board;actionWindow=human;reply=0;
-            playableCard=human&&Array.Exists(Picks,p=>p.Card);
+            // A lesson plays one move, so its other cards do not count.
+            playableCard=human&&(studying?(uint)packet.hint<(uint)Picks.Length&&Picks[packet.hint].Card:Array.Exists(Picks,p=>p.Card));
         }
         bool ChainOpen=>Board.chain.Length>0;
         // The phase disc sits where the two halves meet, right of the shared zones.
@@ -34,7 +35,8 @@ namespace MemeDuel
         {
             float shown=HudAlpha;
             HudAlpha*=1-stage.BandOpacity;
-            StoneSeal(SealArea,!SealReady?C(0xb99a62):playableCard?PhaseGold:Mint,SealReady);
+            // In a lesson gold is the move to make, so the seal has it only when the step ends the phase.
+            StoneSeal(SealArea,!SealReady?C(0xb99a62):studying&&playableCard?CoolLine:studying||playableCard?PhaseGold:Mint,SealReady);
             HudAlpha=shown;
             // Below the last event, which may still be on show.
             var under=R(1352,RecentArea.yMax,232,48);
@@ -78,7 +80,7 @@ namespace MemeDuel
             // The words answer too, as they do under a card command.
             var press=R(at.x-76,disc.y,152,disc.height+rows*21+5);
             float reveal=phaseReveal.Read(Board.rev,uiTime,ActionSeconds,profile.reduced);
-            var rim=advised?Sun:Board.actions[action].verb=="end"?RoseText:!playableCard?Mint:CoolLine;
+            var rim=advised?Sun:Board.actions[action].verb=="end"?RoseText:!playableCard&&!studying?Mint:CoolLine;
             var button=new CommandButton(press,label,WayRadius+29);
             bool hot=button.Hot;
             float focus=wayHover[Board.actions[action].verb=="end"?1:0].Read(hot,uiTime,profile.reduced);
