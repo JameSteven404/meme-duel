@@ -130,6 +130,7 @@ namespace MemeDuel
                 return !p.state.Over&&b.state.turn!=p.state.turn&&p.state.active==0&&b.state.chain.Length+p.state.chain.Length==0&&
                     now.Length==was.Length+1&&Array.IndexOf(was,now[^1])<0&&!Array.Exists(p.view.events,e=>e.kind is "activated" or "summoned");
             }));
+            if(stage.Cutting)yield return NewTable();
             for(int k=0;k<120&&!stage.Busy;k++)yield return Drawn;
             drawnTall=0;drawnTop=900;
             yield return RollTake("own-draw");
@@ -139,15 +140,17 @@ namespace MemeDuel
         // The number of a waiting link lies on the card that it comes from.
         readonly List<(string text,Vector2 at)> tagged=new List<(string,Vector2)>();
         void NoteTag(string source,string rendered,Rect area,GUIStyle style){if(source.StartsWith("#"))tagged.Add((source,area.center));}
-        static bool FromTable(Link l)=>l.state=="waiting"&&l.Where is Zone.Unit or Zone.Back;
+        // Its card may have left the table as a cost.
+        static bool FromTable(Board b,Link l)=>l.state=="waiting"&&
+            (l.Where==Zone.Unit?b.sides[l.side].units[l.slot].id==l.id:l.Where==Zone.Back&&b.sides[l.side].supports[l.slot].id==l.id);
         IEnumerator LinkTake()
         {
-            OpenProbe(Film("a link that waits on the table",(_,p)=>!p.state.Over&&Array.Exists(p.view.chain,FromTable)));
+            OpenProbe(Film("a link that waits on the table",(_,p)=>!p.state.Over&&Array.Exists(p.view.chain,l=>FromTable(p.state,l))));
             for(int k=0;k<900&&(playingReplay||stage.Busy);k++)yield return Drawn;
             tagged.Clear();G.Drawn+=NoteTag;
             yield return Drawn;yield return Drawn;
             G.Drawn-=NoteTag;
-            int at=Array.FindIndex(packet.view.chain,FromTable);
+            int at=Array.FindIndex(packet.view.chain,l=>FromTable(Board,l));
             var link=packet.view.chain[at];
             var place=stage.Bounds(stage.Find(link.Where,link.side,link.slot));
             Verify(tagged.Exists(t=>t.text==LinkTag(at+1)&&place.Contains(t.at)),"the number of link "+(at+1)+" on "+db.Name(link.id)+" "+place);
