@@ -93,10 +93,10 @@ namespace MemeDuel
                 yield return Observe("dry-"+i,54);
             }
             Mark("Tắt tiếng · Mở lại vẫn giữ mức nhạc 0%");
-            yield return Demonstrate("Tắt tiếng");
+            yield return Demonstrate("M");
             Verify(profile.muted&&!audioBus.PreviewPlaying&&!controls.Exists(c=>c.label=="Lật bài"),"mute disables auditions");
             yield return Observe("silent",48);
-            yield return Demonstrate("Nghe");
+            yield return Demonstrate("M");
             Verify(!profile.muted&&profile.music==0&&!audioBus.PreviewPlaying&&profile.effects==originalEffects,
                 "unmute does not replay a sample or change a fader");
             yield return Frames(recording?35:3);

@@ -85,12 +85,10 @@ namespace MemeDuel
         }
         bool MotionSwitch(Rect area)
         {
-            Border(area,Hot(area)?Card:Night,profile.reduced?Mint:Thin,9,2);
-            var state=R(area.xMax-79,area.center.y-18,67,36);
+            Keycap(area,Hot(area));
             Text(R(area.x+12,area.y,area.width-97,area.height),"Giảm chuyển động",17,Ivory,
                 Face.Bold,TextAnchor.MiddleLeft,true,13);
-            Box(state,profile.reduced?Mint:Card,7);
-            Mid(state,profile.reduced?"Bật":"Tắt",16,profile.reduced?Ink:Ivory,Face.Bold,12);
+            SwitchPlate(R(area.xMax-79,area.center.y-18,67,36),profile.reduced,Hot(area));
             if(!Hit(area,"Giảm chuyển động"))return false;
             profile.reduced=!profile.reduced;
             Apply();SaveProfile();
@@ -200,20 +198,12 @@ namespace MemeDuel
             if(Event.current.type==EventType.Repaint)settingsStep=0;
             SettingsFooter(hint);
         }
-        bool Toggle(int row,string name,string no,string yes,ref bool value)
-        {
-            var area=SettingsRow(row,name);
-            bool prior=value;
-            if(SettingsChoice(area,0,2,no,!value))value=false;
-            if(SettingsChoice(area,1,2,yes,value))value=true;
-            return prior!=value;
-        }
         bool Volume(int row,string label)
         {
             bool focused=row==volumeFocus;
             bool silent=profile.muted||profile.master==0||LevelAt(row)==0;
             Color tone=silent?Mute:row==0?Mint:row==1?Sky:Violet;
-            float y=248+row*64;
+            float y=SettingsTop(row);
             if(focused){
                 Box(R(329,y-3,942,54),Alpha(tone,.07f),5);
                 Box(R(329,y+5,4,38),tone,2);

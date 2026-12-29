@@ -1794,32 +1794,6 @@
    "Voll",
    "Completo"
   ],
-  "player.140": [
-   "Chuyển động",
-   "Motion",
-   "動き",
-   "모션",
-   "动态效果",
-   "動態效果",
-   "Movimiento",
-   "Movimento",
-   "Animations",
-   "Bewegung",
-   "Movimento"
-  ],
-  "player.141": [
-   "Giảm",
-   "Reduced",
-   "控えめ",
-   "줄이기",
-   "减少",
-   "減少",
-   "Reducido",
-   "Reduzido",
-   "Réduit",
-   "Reduziert",
-   "Ridotto"
-  ],
   "player.142": [
    "Gợi ý trên bàn",
    "Field hints",
@@ -14624,32 +14598,6 @@
    "L’ADVERSAIRE GAGNE",
    "DER GEGNER GEWINNT",
    "VINCE L’AVVERSARIO"
-  ],
-  "player.1136": [
-   "Nghe",
-   "On",
-   "オン",
-   "켜기",
-   "开启",
-   "開啟",
-   "Activado",
-   "Ligado",
-   "Activé",
-   "Ton an",
-   "Audio attivo"
-  ],
-  "player.1137": [
-   "Tắt tiếng",
-   "Mute",
-   "ミュート",
-   "음소거",
-   "静音",
-   "靜音",
-   "Silenciar",
-   "Silenciar",
-   "Couper le son",
-   "Stumm",
-   "Senza audio"
   ],
   "player.1138": [
    "Chưa tải được ngôn ngữ này.",
