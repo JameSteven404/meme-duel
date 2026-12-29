@@ -39,10 +39,13 @@ namespace MemeDuel
         // Leave the score running through the short pause before a finishing
         // verdict. The music slider and the result voice keep their own gains.
         internal float ResultBreath { get; set; }
+        // No music from the verdict until the players leave the table.
+        internal bool Hush;
         float Underscore()
         {
             if (!paused && performing) return .045f;
-            if (!paused && ResultBreath > 0) return Mathf.Lerp(DuckGain,.075f,ResultBreath);
+            if (Hush) return 0;
+            if (!paused && ResultBreath > 0) return DuckGain * (1 - ResultBreath);
             bool foreground = !paused && (duckRemaining > 0f || accentDuck > 0f);
             return foreground || previewDuck > 0f ? DuckGain : 1f;
         }

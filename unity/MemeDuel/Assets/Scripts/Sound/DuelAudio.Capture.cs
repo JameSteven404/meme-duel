@@ -154,7 +154,7 @@ namespace MemeDuel
                 {
                     var v = pair.Value;
                     bool continuing = v.pcm != null && !v.fresh && !(v.follows && owner.paused);
-                    float gain = pair.Key == owner.cadence ? owner.musicGain : owner.fxGain;
+                    float gain = owner.GainOf(pair.Key);
                     Fade(v.tail, v.lastGain, continuing ? gain : 0);
                 }
                 if (!changed) return;
@@ -243,7 +243,7 @@ namespace MemeDuel
                     lastRampStart = audibleSamples;
                     float speed = owner.paused ? 0f : owner.speed;
                     foreach (var pair in voices)
-                        pair.Value.Add(block, length, pair.Key == owner.cadence ? owner.musicGain : owner.fxGain,
+                        pair.Value.Add(block, length, owner.GainOf(pair.Key),
                             pair.Value.follows ? speed : 1f, transition);
                     SmoothMute(muted, length);
                     Encode(length);

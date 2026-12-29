@@ -99,10 +99,12 @@ namespace MemeDuel
                 Verify(buttons==1&&Live("nut-")!=null&&Live("goi-thuong-")==null,"one button sound and full skip cleanup");
                 audioBus.SetVolume(0,0);audioBus.SetVolume(0,.5f);audioBus.Cue("skip");
                 Verify(buttons==2&&Live("nut-")!=null,"keyboard skip after unmuting");
+                Verify(Mathf.Abs(Live("nut-").volume-.21f)<.0001f,"a button stays under the table");
                 audioBus.MateCue(1,0);audioBus.Cue("companion",1);audioBus.Cue("clock");audioBus.Cue("hover");
                 Verify(Live("mate 1")!=null&&Live("companion 1")!=null&&Live("hover ")!=null,"wardrobe and menu tails");
                 Verify(audioBus.Preview("flip",inWardrobe:true)&&Live("nut-")==null&&Live("hover ")==null&&
                     Live("mate 1")==null&&Live("companion 1")==null&&Live("sap-het-gio-")!=null,"clean audition, live warning");
+                Verify(Live("sap-het-gio-").volume==.5f&&Live("up-").volume==.5f,"the warning and an audition keep their level");
                 audioBus.Heard=heard;
                 CheckSoundCapture();
                 CheckMuteEdges();
@@ -142,8 +144,8 @@ namespace MemeDuel
         void CheckSoundCapture()
         {
             const int block=48000/movieRate;
-            var attack=PackedSound("lao-1");var flip=PackedSound("up-1");
-            var rates=new[]{1f,1f,0f,0f,2f,2f,.75f,0f,0f};
+            var attack=PackedSound("lao-1");var flip=PackedSound("up-1");var button=PackedSound("nut-2");
+            var rates=new[]{1f,1f,0f,0f,2f,2f,.75f,0f,0f,1f,1f};
             string path=Path.Combine(audit,"sound-transport.wav");
             audioBus.BeginCapture(movieRate);
             try{
@@ -157,17 +159,19 @@ namespace MemeDuel
                     if(n==4){audioBus.StopPreview();audioBus.SetPlayback(false,2,0);}
                     if(n==6)audioBus.SetPlayback(false,.75f,0);
                     if(n==7)audioBus.DropAction();
+                    if(n==9)audioBus.Cue("tap");
                     audioBus.CaptureFrame();
                 }
             }finally{audioBus.EndCapture(path);}
             var wav=File.ReadAllBytes(path);
             Verify(wav.Length==44+4*block*rates.Length,"transport movie length");
             double at=0;
-            for(int n=0;n<rates.Length;n++){
+            // The end of a recording fades out, so its last frame is not compared.
+            for(int n=0;n<rates.Length-1;n++){
                 for(int i=0;i<block;i++,at+=rates[n]){
                     for(int ch=0;ch<2;ch++){
                         int pos=(int)at*2+ch;
-                        double value=n==3 ? flip[i*2+ch] : rates[n]==0 ? 0 :
+                        double value=n==9 ? button[i*2+ch]*.42 : n==3 ? flip[i*2+ch] : rates[n]==0 ? 0 :
                             attack[pos]+(attack[pos+2]-attack[pos])*(at-(int)at);
                         if(n is 1 or 3 or 6)value*=CutWeight(block-1-i);
                         if(n==4)value*=CutWeight(i);
@@ -220,7 +224,7 @@ namespace MemeDuel
                     int p=2*(n*block+i)+ch;
                     // The result survives skip until the seek at 35. Replacing a preview
                     // at 51 only softens the old tail. By 76 the music must be back.
-                    double want=silent||n==88?0:song[p]*.25*(n is 34 or 49 or 50 or 51 ? .36 : 1);
+                    double want=silent||n==88?0:song[p]*.25*(n is 34 or 49 or 50 or 51 ? .7 : 1);
                     double release=CutWeight(block-1-i);
                     if(n==34)want+=result[p-2*18*block]*.5*release;
                     if(n is 49 or 50 or 51 or 76){
@@ -282,7 +286,8 @@ namespace MemeDuel
             for(int wait=0;wait<900&&!audioBus.MusicReady;wait++)yield return Drawn;
             foreach(Tune tune in Enum.GetValues(typeof(Tune))){
                 audioBus.Playing=tune;
-                for(int wait=0;wait<40;wait++)yield return Drawn;
+                // One song hands over to the next in 1.7 s of real time.
+                for(float end=Time.unscaledTime+2;Time.unscaledTime<end;)yield return Drawn;
                 var songs=Array.FindAll(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.loop&&s.isPlaying);
                 Verify(songs.Length==1&&songs[0].volume>0,"one song at a time "+tune+" "+songs.Length);
                 SameSound(songs[0].clip,"nhac-"+tune switch{Tune.Menu=>"sanh",Tune.Duel=>"tran",Tune.Tense=>"cang",_=>"boss"});
@@ -326,7 +331,12 @@ namespace MemeDuel
                 Debug.Log("SOUND "+key+" • "+all+" • attack "+launched+" • cue "+cued+" • contact "+met);
                 foreach(string old in new[]{"coil","rush","drop","charge","impact","tick","stop","empty","resolve","land"})
                     Verify(!heard.Contains(old),"retired "+old+" in "+key);
-                if(key=="heal"){Verify(heard.Contains("heal")&&!heard.Contains("damage"),"heal: "+all);continue;}
+                bool Music()=>Array.Exists(audioBus.GetComponentsInChildren<AudioSource>(),s=>s.loop&&s.volume>0);
+                if(key=="heal"){
+                    Verify(heard.Contains("heal")&&!heard.Contains("damage"),"heal: "+all);
+                    Verify(Music(),"the next table has music again");
+                    continue;
+                }
                 // The blow in the file lands 0.19 s after it starts, on the frame the card arrives.
                 Verify(cued>=0&&met-cued is >=4 and <=8,"blow on contact "+key+" "+cued+"/"+met);
                 Verify(heard.FindAll(c=>c=="attack").Count==1&&launched>=0&&launched<cued&&met-launched is >=8 and <=10,
@@ -343,6 +353,8 @@ namespace MemeDuel
                     Verify(heard.FindAll(k=>k=="horn").Count==1&&Math.Abs(horn-met-9)<=1&&points-horn>=21,
                         "one short answer between impact and count "+met+"/"+horn+"/"+points);
                     Verify(audioBus.Playing==Tune.Duel,"calm after the end");
+                    yield return Frames(20);
+                    Verify(!Music(),"no music after the verdict");
                 }
             }
             // Each way to summon, filmed on its own: one voice, the right one, and its blow falls when the card lands.

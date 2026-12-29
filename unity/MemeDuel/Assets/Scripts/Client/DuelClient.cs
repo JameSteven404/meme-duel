@@ -324,9 +324,10 @@ namespace MemeDuel
             }catch(Exception e){Broken(e);}
         }
         float LocalClipVolume=>overlay==Overlay.None&&!recording&&(isAudit?scenario=="clipaudio":Application.isFocused)?audioBus.ClipGain:0;
-        // The last match of the season is the boss. The calm song returns once the ending has played.
+        // The last match of the season is the boss. After the verdict the table is silent, and a step back brings the calm song.
         void FollowMusic()
         {
+            audioBus.Hush=Board.Over&&(!stage.Busy||stage.Announced(Board));
             if(Board.Over){if(!stage.Busy)audioBus.Playing=DuelAudio.Tune.Duel;return;}
             int low=Mathf.Min(stage.Points(0,Board.sides[0].lp),stage.Points(1,Board.sides[1].lp));
             audioBus.Playing=DuelAudio.TuneFor(match.episode==season.episodes.Length-1,low,audioBus.Playing);

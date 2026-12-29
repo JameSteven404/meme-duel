@@ -14,7 +14,7 @@ namespace MemeDuel
     {
         const int Rate = 48000;
         const int Voices = 7;
-        const float DuckGain = .36f, HitDuck = .7f;
+        const float DuckGain = .7f, HitDuck = .7f;
         readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
         readonly AudioSource[] effects = new AudioSource[Voices];
         // Three short sounds can overlap at the tap limit. The pond and prize
@@ -130,6 +130,7 @@ namespace MemeDuel
         public void SetBattle(bool battle)
         {
             Playing = battle ? Tune.Duel : Tune.Menu;
+            Hush = false;
             if (bus == null) return;
             ResetReplaySound();
             StopPreview();
@@ -145,9 +146,12 @@ namespace MemeDuel
         void ApplyVolumes()
         {
             ApplyMusicVolumes();
-            foreach (var s in timed) s.volume = s == cadence ? musicGain : fxGain;
-            button.volume = hover.volume = clock.volume = preview.volume = fxGain;
+            foreach (var s in timed) s.volume = GainOf(s);
+            button.volume = hover.volume = GainOf(button);
+            clock.volume = preview.volume = fxGain;
         }
+        // A finger or a pointer makes far more noises than the table, so they stay well under it.
+        float GainOf(AudioSource s) => s == cadence ? musicGain : s == button || s == hover ? fxGain * .42f : fxGain;
 
         static AudioClip Clip(string name, float[] pcm)
         {
@@ -202,7 +206,7 @@ namespace MemeDuel
             bool changing = ready && power[target] < 1f;
             if (changing)
             {
-                float nextPower = Mathf.Min(1f, power[target] + dt * 1.7f);
+                float nextPower = Mathf.Min(1f, power[target] + dt * .6f);
                 float retain = (1f - nextPower) / (1f - power[target]);
                 for (int i = 0; i < level.Length; i++)
                 {
