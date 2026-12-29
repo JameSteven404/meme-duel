@@ -95,7 +95,7 @@ namespace MemeDuel
         void FullArtPicks()
         {
             int selected=settingsAway?pickAway:pickHome;
-            var accent=settingsAway?Rose:Mint;
+            var accent=settingsAway?RoseText:Mint;
             for(int i=0;i<db.curated.Length;i++){
                 var item=db.curated[i];
                 var row=R(48,200+i*127,640,117);
@@ -109,7 +109,7 @@ namespace MemeDuel
                     Box(R(row.xMax-110,row.y+17,91,36),accent,6);
                     Mid(R(row.xMax-110,row.y+17,91,36),who,16,Ink);
                 }else if(i==(settingsAway?pickHome:pickAway)){
-                    Right(R(row.xMax-166,row.y+17,143,36),settingsAway?"Bạn":"Máy",16,settingsAway?Mint:Rose);
+                    Right(R(row.xMax-166,row.y+17,143,36),settingsAway?"Bạn":"Máy",16,settingsAway?Mint:RoseText);
                 }
                 if(Hit(row,"Chọn "+item.deck.name)){
                     if(settingsAway)pickAway=i;
@@ -207,7 +207,7 @@ namespace MemeDuel
                 var entry=db.cards[id];
                 var slot=R(96+177*(n%RosterColumns),130+215*(n/RosterColumns),169,206);
                 bool hot=Hot(slot);
-                var tone=entry.kind=="spell"?Mint:entry.kind=="trap"?Rose:entry.extra?Sky:Sun;
+                var tone=entry.kind=="spell"?Mint:entry.kind=="trap"?RoseText:entry.extra?Sky:Sun;
                 Border(slot,hot?Lit:C(0x111f41),hot?Ivory:Thin,9,hot?2:1);
                 prints.Artwork(R(slot.x+20,slot.y+10,130,130),id);
                 Box(R(slot.x+6,slot.y+143,25,20),tone,4);
@@ -225,7 +225,7 @@ namespace MemeDuel
             if(page==Place.Arena)Text(R(96,784,840,48),"Danh sách khi vào trận, không theo thứ tự rút.",18,Mint,Face.Bold,TextAnchor.MiddleLeft,true,14);
             else Text(R(96,784,840,48),members.Count+" mã khác nhau    /    "+help,17,flagged?Sun:Pale,Face.Bold);
             if(pages>1)rosterPage=G.Page(R(952,784,224,48),rosterPage,pages);
-            if(Button(R(1216,784,288,48),"Quay lại",Mint,true,18))ClosePopup();
+            if(Button(R(1216,784,288,48),"Quay lại",null,true,18))ClosePopup();
         }
     }
 }

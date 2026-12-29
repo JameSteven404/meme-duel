@@ -70,7 +70,7 @@ namespace MemeDuel
         {
             Place(r,key);
             bool hot=Hot(r);
-            Border(r,hot?C(0x2b3769):Card,hot?Ivory:tone,4,2);
+            Border(r,hot?Bright:Band,hot?Ivory:tone,4,2);
             if(words)Label(r,key,14,Ivory);
             else if(hot){
                 var tip=R(ReplayBar.x,ReplayBar.y-42,145,36);
@@ -273,7 +273,7 @@ namespace MemeDuel
         void ResultView()
         {
             Box(R(0,0,1600,900),C(0x020617,DuelStage.EndShade));
-            Color key=Board.winner==0?Mint:Board.winner==1?Rose:Sun;
+            Color key=Board.winner==0?Mint:Board.winner==1?RoseText:Sun;
             Border(R(386,145,828,587),Panel,key,21,2);
             // Online revisions count only this seat's replies, including
             // automatic passes. Both players know the round and turn.

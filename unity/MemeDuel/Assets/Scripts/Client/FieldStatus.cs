@@ -45,7 +45,7 @@ namespace MemeDuel
             void Bans()
             {
                 foreach(var ban in Board.sides[statusSeat].bans)
-                    activeRules.Add((ban.id,ban.id<0?ban.Told:db.Name(ban.id),ban.id<0?"":ban.Told,Rose));
+                    activeRules.Add((ban.id,ban.id<0?ban.Told:db.Name(ban.id),ban.id<0?"":ban.Told,RoseText));
             }
             if(location<0){Bans();return;}
             var u=Board.sides[statusSeat].units[location];
@@ -96,7 +96,7 @@ namespace MemeDuel
                 if(overlay!=Overlay.Status)return;
             }
             Text(R(174,770,892,51),"Hiệu ứng và giới hạn đang tác động lên các lá ngửa.",16,Pale,Face.Plain,TextAnchor.MiddleLeft,true,12);
-            if(Button(R(1138,770,292,49),"Về bàn đấu",Mint,true,17))ClosePopup();
+            if(Button(R(1138,770,292,49),"Về bàn đấu",null,true,17))ClosePopup();
         }
         void StatusCard(Fighter u)
         {

@@ -126,7 +126,7 @@ namespace MemeDuel
             var tone=take?C(0xff98a8):Mint;
             string title=BookCopy(take?"book.cards.breakAsk":"book.cards.makeAsk");
             Box(R(0,0,1600,900),C(0x030718,.84f));
-            Border(R(336,208,928,640),Panel,Thin,8,2);
+            Box(R(336,208,928,640),Panel,4);
             Text(R(376,232,644,56),title,29,tone,Face.Smash,TextAnchor.MiddleLeft,false,19,true);
             Right(R(1024,232,200,56),db.cards[order.leaf.index].original.code+"    /    "+order.Power,19,AlbumTone(order.grade));
             Box(R(376,298,848,1),Thin);

@@ -221,13 +221,11 @@ namespace MemeDuel
         {
             var tab=R(320+324*index,160,312,56);
             bool active=index==settingsTab;
-            Color tone=index==0?Mint:index==1?Sky:Sun;
-            Color fill=active?Band:Hot(tab)?Lit:Card;
-            Border(tab,fill,active?tone:Thin,6,2);
-            if(active)Box(R(tab.x+16,tab.yMax-5,tab.width-32,4),tone,2);
+            Color tone=active?Ink:index==0?Mint:index==1?Sky:Sun,fill=Ivory;
+            if(active)Box(tab,fill,4);else fill=Keycap(tab,Hot(tab));
             G.Place(tab,name);
             MenuSymbol(index==0?12:index==1?13:10,tab.x+44,tab.center.y,tone,fill);
-            Text(R(tab.x+76,tab.y,tab.width-92,tab.height),name,19,active?Ivory:Pale,Face.Bold,TextAnchor.MiddleLeft,false,15);
+            Text(R(tab.x+76,tab.y,tab.width-92,tab.height),name,19,active?Ink:Hot(tab)?Ivory:Pale,Face.Bold,TextAnchor.MiddleLeft,false,15);
             if(Hit(tab,name)&&!active)SwitchSettingsTab(index);
         }
         void SwitchSettingsTab(int index)
@@ -268,21 +266,18 @@ namespace MemeDuel
             float step=(area.width+8-extra)/count;
             var r=R(area.x+index*step,area.y,step-8+(index==count-1?extra:0),area.height);
             bool hot=enabled&&Hot(r);
-            Color ink=!enabled?selected?Mute:Steel:selected||hot?Ivory:C(0xa9b4e6);
-            Border(r,selected?Band:hot?Lit:C(0x101629),selected?C(0x6f84c9):Thin,4,2);
+            Color ink=!enabled?selected?Mute:C(0x94a0c8):selected?Ink:hot?Ivory:Pale;
+            if(selected)Box(r,enabled?Ivory:Band,4);else Keycap(r,hot,enabled);
             G.Place(r,label);
-            Color accent=enabled?Mint:Steel;
             if(sampleSize>0){
-                if(selected)Box(R(r.x+2,r.y+2,42,r.height-4),accent,3);
-                Mid(R(r.x+4,r.y,38,r.height),sampleSize.ToString(),16,selected?Ink:ink);
-                if(!selected)Box(R(r.x+42,r.y+10,1,r.height-20),Thin);
+                Mid(R(r.x+4,r.y,38,r.height),sampleSize.ToString(),16,ink);
                 Mid(R(r.x+50,r.y,r.width-62,r.height),label,sampleSize,ink,Face.Plain,16);
             }else{
                 // Selection survives monochrome and reduced contrast.
                 if(selected){
                     float x=r.x+12,y=r.center.y;
-                    Line(x,y,x+4,y+4,accent,2.8f);
-                    Line(x+4,y+4,x+12,y-5,accent,2.8f);
+                    Line(x,y,x+4,y+4,ink,2.8f);
+                    Line(x+4,y+4,x+12,y-5,ink,2.8f);
                 }
                 Mid(R(r.x+26,r.y,r.width-38,r.height),label,size,ink,Face.Bold,13);
             }
@@ -405,7 +400,7 @@ namespace MemeDuel
             if(profileDirty&&volumeDrag<0&&heldVolumeKey==KeyCode.None){
                 if(Button(R(648,760,304,56),"Thử lưu lại",Sun,true,17))SaveProfile();
             }else Mid(R(616,760,368,56),Journal.ViewOnly?"Chỉ xem, không lưu":"Tự động lưu",16,Mute,Face.Plain,13);
-            if(Button(R(1000,760,280,56),"Đã xong",Mint,true,20))ClosePopup();
+            if(Button(R(1000,760,280,56),"Đã xong",null,true,20))ClosePopup();
         }
     }
 }

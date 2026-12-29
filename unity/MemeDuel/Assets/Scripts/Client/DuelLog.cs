@@ -100,7 +100,7 @@ namespace MemeDuel
                 if(Hit(row,"log-material/"+k)){Inspect(cost.id);return;}
             }
             if(pages>1)materialPage=G.Page(R(568,728,232,40),materialPage,pages);
-            if(Button(R(1008,720,320,48),"Trở lại nhật ký",Mint,true,17))logFocus=-1;
+            if(Button(R(1008,720,320,48),"Trở lại nhật ký",null,true,17))logFocus=-1;
         }
     }
 }

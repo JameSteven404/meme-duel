@@ -48,7 +48,7 @@ namespace MemeDuel
         {
             var r = R(1016, 32, 168, 48);
             bool ready = issue == null, hot = ready && Hot(r);
-            Border(r, hot ? Lit : Card, hot ? Ivory : ready ? Mint : Thin, 4, 2);
+            Keycap(r, hot, ready);
             Mid(R(r.x + 6, r.y + 3, r.width - 12, 21), DrawFive, 15, ready ? Mint : Mute, Face.Bold, 11);
             Text(R(r.x + 6, r.y + 24, r.width - 12, 21), Caption(DuelLanguage.DeckName(draft.name), 15, 154, false),
                 15, Ivory, Face.Bold, TextAnchor.MiddleCenter, false, 11, true);

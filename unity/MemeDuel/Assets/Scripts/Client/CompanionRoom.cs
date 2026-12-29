@@ -87,8 +87,9 @@ namespace MemeDuel
         {
             var r=target;
             bool hot=!chosen&&Hot(target);
-            var ink=hot?Ivory:color;
-            Border(r,Color.Lerp(C(0x101629),color,hot?.24f:.12f),hot?Ivory:color,4,2);
+            var ink=hot?Ivory:chosen?color:Color.Lerp(color,Color.white,.5f);
+            // A mate that is already chosen is a fact and no key.
+            if(chosen)Box(r,Color.Lerp(Panel,color,.12f),4);else Keycap(r,hot);
             float x=r.x+21,w=r.width-66;
             Text(R(x,r.y+6,w,26),label,18,ink,Face.Smash,TextAnchor.MiddleLeft,false,13);
             Text(R(x,r.y+31,w,21),sub,14,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,11);

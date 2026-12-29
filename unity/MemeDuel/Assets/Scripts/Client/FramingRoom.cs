@@ -410,7 +410,7 @@ namespace MemeDuel
                 "Kéo để di chuyển, lăn chuột để thu phóng. Phím mũi tên dịch 1 px, giữ Shift để dịch 10 px.";
             Para(R(48,784,600,46),instructions,17,Pale,Face.Plain,15);
 
-            Border(R(672,168,432,600),Panel,Thin,14,2);
+            Box(R(672,168,432,600),Panel,4);
             Text(R(688,180,200,36),"ẢNH NGUỒN",15,Mint,Face.Bold);
             Right(R(896,180,192,36),f.SourceLabel,16,Ivory);
             if(Button(R(688,224,192,48),"Bản in",null,f.Supplied,16))TryFrame(()=>f.BuiltIn(false));

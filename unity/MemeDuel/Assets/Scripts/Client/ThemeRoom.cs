@@ -54,7 +54,7 @@ namespace MemeDuel
         }
         static void CostTag(Rect r,int price,bool enabled=true)
         {
-            var c=enabled?Sun:Rose;
+            var c=enabled?Sun:RoseText;
             Fish(r.x+18,r.center.y,c,Ink);
             Right(R(r.x+40,r.y,r.width-40,r.height),price.ToString(),22,c,Face.Bold,15);
         }
@@ -113,7 +113,7 @@ namespace MemeDuel
                 var tone=ThemeInk(i);bool on=themePick==i;
                 Border(t,on?Color.Lerp(Card,tone,.19f):Hot(t)?Lit:Card,on?tone:Thin,6,2);
                 Diamond(t.x+18,t.center.y,9,tone);
-                Text(R(t.x+31,t.y+1,t.width-39,54),list[i].title,18,on?tone:Ivory,Face.Bold,TextAnchor.MiddleLeft,true,13);
+                Text(R(t.x+31,t.y+1,t.width-39,54),list[i].title,18,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,13);
                 if(Hit(t,list[i].title)){PickOutfit(i);Block=blocked;return;}
             }
             // Full-bleed static art and a tangible sample of the bundle.
@@ -185,7 +185,7 @@ namespace MemeDuel
             // The price has to be seen before a press can accept it.
             if(Event.current.type==EventType.Repaint)shownOutfit=order;
             Box(R(0,0,1600,900),C(0x020615,.82f));
-            Border(R(500,210,600,460),Card,Thin,8,2);
+            Box(R(500,210,600,460),Panel,4);
             Text(R(536,230,528,46),"Mở trang trí",29,Sun,Face.Bold);
             // The suggestion on the poster is independent of the target deck.
             var target=DuelLanguage.DeckName(dressingFor.name);

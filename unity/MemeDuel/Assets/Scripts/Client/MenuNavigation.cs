@@ -189,9 +189,8 @@ namespace MemeDuel
                 var accent=main?Sun:entry==Route.Friends?Sky:entry==Route.Story?Rose:Mint;
                 var ink=main?Ink:Ivory;
                 FocusFrame(r,i);
-                if(main)Box(R(r.x+5,r.y+5,r.width,r.height),C(0xff4574),5);
-                Border(r,main?Color.Lerp(Sun,Ivory,hot?.38f:0):hot?Band:C(0x161f44,.98f),hot?Ivory:main?Sun:Thin,6,2);
-                MenuSymbol(8+(int)entry,r.x+37,r.center.y,main?Ink:accent,main?Sun:Card);
+                Color fill=Keycap(r,hot,true,main);
+                MenuSymbol(8+(int)entry,r.x+37,r.center.y,main?Ink:accent,fill);
                 Box(R(x+68,r.center.y-15,2,30),main?Alpha(Ink,.25f):Thin);
                 string key=RouteLabel(entry);
                 string caption=entry==Route.Lesson?lessonCaption:key;

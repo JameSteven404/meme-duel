@@ -182,7 +182,7 @@ namespace MemeDuel
             string label=add?"Sau":"Trước";
             G.Place(area,label);
             bool hot=enabled&&Hot(area);
-            Border(area,!enabled?C(0x121830):hot?Band:Card,!enabled?C(0x2b3558):hot?Ivory:Thin,4,2);
+            Keycap(area,hot,enabled);
             var p=area.center;
             Box(R(p.x-9,p.y-1.5f,18,3),enabled?Ivory:Steel,1.5f);
             if(add)Box(R(p.x-1.5f,p.y-9,3,18),enabled?Ivory:Steel,1.5f);
@@ -200,8 +200,8 @@ namespace MemeDuel
             bool live=previewOpen&&previewIndex==index&&audioBus.PreviewPlaying;
             bool hot=CanSample&&Hot(r);
             Color tint=CanSample?Violet:Steel;
-            Color fill=live?C(0x39285c):hot?Band:CanSample?Card:C(0x121830);
-            Border(r,fill,hot?Ivory:live?Violet:CanSample?Thin:C(0x2b3558),5,2);
+            Color fill=C(0x39285c);
+            if(live)Border(r,fill,hot?Ivory:Violet,4,2);else fill=Keycap(r,hot,CanSample);
             if(live)MenuSymbol(12,r.x+28,r.center.y,tint,fill);
             else AudioKeycap(R(r.x+12,r.y+10,28,28),index==0?"1":index==1?"2":"3",tint);
             Text(R(r.x+48,r.y+2,r.width-60,r.height-4),label,17,CanSample?Ivory:Mute,Face.Bold,TextAnchor.MiddleCenter,true,13);

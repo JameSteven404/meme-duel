@@ -187,7 +187,7 @@ namespace MemeDuel
                 Header(BookCopy("book.title"));
                 if(page!=Place.Book)return;
                 if(bookProblem!=null){
-                    Border(R(404,298,792,264),Panel,Thin);
+                    Box(R(404,298,792,264),Panel,4);
                     Text(R(444,320,712,112),BookCopy(bookProblem),23,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,16,true);
                     if(Button(R(536,455,244,62),BookCopy("book.retry"),Mint,true,19))OpenBook();
                     else if(Button(R(812,455,244,62),BookCopy("book.home"),null,true,19))Home();
@@ -201,8 +201,9 @@ namespace MemeDuel
                     bool selected=i==(int)bookPage;
                     var tab=R(48+228*i,128,216,60);
                     string caption=BookCopy(bookTabs[i]);
-                    Border(tab,selected?Band:Hot(tab)?Lit:Panel,selected?Mint:Thin,5,selected?2:1);
-                    MenuSymbol(i==0?14:i==1?0:5,tab.x+35,tab.center.y,selected?Mint:Mute,selected?Band:Card);
+                    Color fill=selected?Band:Hot(tab)?Lit:Panel;
+                    Border(tab,fill,selected?Mint:Thin,5,selected?2:1);
+                    MenuSymbol(i==0?14:i==1?0:5,tab.x+35,tab.center.y,selected?Mint:Mute,fill);
                     Text(R(tab.x+65,tab.y+3,tab.width-75,54),caption,19,selected?Ivory:Pale,Face.Bold,TextAnchor.MiddleLeft,true,13,true);
                     string tag="book/tab/"+i;
                     G.Place(tab,tag);
@@ -275,7 +276,7 @@ namespace MemeDuel
             PreviewRecord(line);
             var cards=line.cards;
             var tone=AlbumTone(Array.IndexOf(AlbumRules.Powers,cards[previewCards[0]].power));
-            Border(R(608,206,944,640),Color.Lerp(Panel,tone,.035f),Thin,6);
+            Box(R(608,206,944,640),Color.Lerp(Panel,tone,.035f),4);
             Box(R(633,229,5,76),tone,3);
             Text(R(658,219,628,60),BookPackTitle(line.pack),30,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,17,true);
             Text(R(658,275,640,38),string.Format(BookCopy("book.order"),line.quantity,cards.Length),

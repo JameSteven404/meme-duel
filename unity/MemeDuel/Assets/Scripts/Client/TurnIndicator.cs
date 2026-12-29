@@ -10,7 +10,7 @@ namespace MemeDuel
         // On LAN, both fields are already rotated into the local player's view.
         static string OwnerLabel(int owner)=>owner==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ";
         static Color OwnerInk(int owner)=>owner==0?Mint:C(0xff7297);
-        static readonly Color RoseText=C(0xff8fab);
+        static readonly Color RoseText=C(0xff9ab3);
         // A live duel shows only what the next move needs. Replays keep their captions.
         bool Duelling=>page==Place.Arena&&!isReview;
         static Color OwnerText(int owner)=>owner==0?Mint:RoseText;

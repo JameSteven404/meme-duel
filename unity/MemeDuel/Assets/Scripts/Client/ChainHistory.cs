@@ -65,7 +65,7 @@ namespace MemeDuel
             if(pages>1)chainHistoryPage=G.Page(R(left,bottom,207,46),chainHistoryPage,pages);
             float hint=left+(pages>1?227:5);
             Text(R(hint,bottom,panel.xMax-387-hint,48),"Bấm lá để đọc chi tiết",16,Pale,Face.Plain,TextAnchor.MiddleLeft,true,12);
-            if(Button(R(panel.xMax-362,bottom,314,48),"Trở lại nhật ký",Mint,true,17))
+            if(Button(R(panel.xMax-362,bottom,314,48),"Trở lại nhật ký",null,true,17))
             {
                 chainFocus=-1;
                 chainHistoryPage=0;

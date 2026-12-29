@@ -34,7 +34,8 @@ namespace MemeDuel
         // One scale for every screen. Gaps are 8, 16, 24 or 32. A menu keeps 48 from the
         // edges, a duel 16. A control is 40, 48 or 64 high.
         public const float Edge=48,Foot=848;
-        public static readonly Color Panel=C(0x101629,.97f),Thin=C(0x44568c),Band=C(0x2f3b6c),Lit=C(0x232d57),Mute=C(0xabbde6),Card=C(0x1b2447);
+        // From the sheet that lies still to the key under the pointer. The steps are wide enough to need no edge.
+        public static readonly Color Panel=C(0x1c2650,.97f),Card=C(0x263263),Lit=C(0x2d396e),Band=C(0x36447f),Bright=C(0x4a5aa0),Thin=C(0x44568c),Mute=C(0xabbde6);
         public static readonly Vector2 Size=new Vector2(1600,900);
         public static Rect R(float x,float y,float w,float h)=>new Rect(x,y,w,h);
         public static Rect Inset(Rect r,float delta)=>R(r.x+delta,r.y+delta,r.width-2*delta,r.height-2*delta);
@@ -319,16 +320,22 @@ namespace MemeDuel
             }
             return (cells,size);
         }
+        // The flat plate of every key. Gold is the one main action of a screen and casts the pink shadow of the logo.
+        public static Color Keycap(Rect r,bool hot,bool enabled=true,bool main=false)
+        {
+            if(main)Box(R(r.x+5,r.y+5,r.width,r.height),Rose,4);
+            Color fill=main?Color.Lerp(Sun,Color.white,hot?.35f:0):!enabled?Panel:hot?Bright:Band;
+            Box(r,fill,4);
+            return fill;
+        }
         public static bool Button(Rect r,string label,Color? key=null,bool enabled=true,int size=17,bool arrow=false,bool quiet=false)
         {
             Place(r,label);
             bool hot=enabled&&Hot(r);
-            // Gold is the one main action of a screen. Any other colour only tints the edge and the words.
             bool main=enabled&&key.HasValue&&key.Value==Sun;
-            Color tone=enabled&&key.HasValue?key.Value:Thin;
-            Color b=main?Color.Lerp(Sun,Color.white,hot?.35f:0):enabled&&key.HasValue?Color.Lerp(C(0x101629),tone,hot?.24f:.12f):C(!enabled?0x121830:hot?0x2b3769:0x1b2447);
-            Color c=main?Ink:!enabled?C(0x7f8bb5):hot||!key.HasValue?Ivory:Color.Lerp(tone,Color.white,.25f);
-            Border(r,b,hot?Ivory:enabled?tone:C(0x2b3558),4,2);
+            // Any other colour only tints the words.
+            Color c=main?Ink:!enabled?C(0x94a0c8):hot||!key.HasValue?Ivory:Color.Lerp(key.Value,Color.white,.5f);
+            Keycap(r,hot,enabled,main);
             // A long command gets the room of the arrow.
             if(arrow&&Event.current.type==EventType.Repaint)
                 arrow=Width(DuelLanguage.Display(label),DuelLanguage.Native?13:11,Face.Smash)<=r.width-54;
@@ -342,16 +349,16 @@ namespace MemeDuel
         {
             Place(r,label);
             bool hot=Hot(r);
-            Border(r,selected?Band:hot?Lit:C(0x101629),selected?C(0x6f84c9):Thin,4,2);
-            if(selected)Box(R(r.x+2,r.y+2,r.width-4,4),Mint);
-            Label(r,label,size,selected||hot?Ivory:C(0xa9b4e6));
+            // The chosen one is a sticker on the table: cream with dark words.
+            if(selected)Box(r,Ivory,4);else Keycap(r,hot);
+            Label(r,label,size,selected?Ink:hot?Ivory:Pale);
             return Hit(r,label);
         }
         public static bool Arrow(Rect r,int side,bool enabled=true)
         {
             Place(r,side>0?"Sau":"Trước");
             bool hot=enabled&&Hot(r);
-            Border(r,!enabled?C(0x121830):hot?C(0x2b3769):Card,!enabled?C(0x2b3558):hot?Ivory:Thin,4,2);
+            Keycap(r,hot,enabled);
             Chevron(r.center,side,enabled?Ivory:Steel);
             return enabled&&Hit(r,side>0?"Sau":"Trước");
         }

@@ -57,7 +57,7 @@ namespace MemeDuel
             }
             if(Button(R(48,784,144,64),"Về sảnh",null,true,18)){Home();return;}
             if(Button(R(208,784,352,64),"Đấu tự do",null,true,19)){GoSetup(OpenVerified);return;}
-            Border(R(584,136,968,712),Panel,Thin,17);
+            Box(R(584,136,968,712),Panel,4);
             Box(R(616,184,5,72),tone,2);
             Text(R(640,176,576,32),"BÀI "+(studyPick+1).ToString("00")+"    /    "+Levels[l.level].ToUpperInvariant(),18,tone,Face.Bold);
             Text(R(640,208,584,56),l.title,35,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,21);

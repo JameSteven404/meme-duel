@@ -179,7 +179,7 @@ namespace MemeDuel
             int total=recorded.Count;
             int pages=Math.Max(1,(total+PerPage-1)/PerPage);
             if(total==0){
-                Border(R(48,200,1504,560),Panel,Thin,16);
+                Box(R(48,200,1504,560),Panel,4);
                 // Keep a first visit useful even if there isn't a single replay.
                 // The three covers are from the same public set as free duel.
                 for(int i=-1;i<=1;i++){
@@ -206,7 +206,7 @@ namespace MemeDuel
                     var m=recorded[n];
                     var y=200+i*88;
                     var r=R(48,y,1504,80);
-                    Color tint=m.outcome==0?Mint:m.outcome==1?Rose:Sun;
+                    Color tint=m.outcome==0?Mint:m.outcome==1?RoseText:Sun;
                     Border(r,Hot(r)?Lit:Panel,Hot(r)?tint:Thin,12);
                     Box(R(69,y+13,5,52),tint,2);
                     Mid(R(85,y+10,116,57),m.outcome==0?"Thắng":m.outcome==1?"Thua":"Hòa",22,tint,Face.Smash);
