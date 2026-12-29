@@ -20,7 +20,7 @@ namespace MemeDuel
         static void Check(NewPacket raw,int seat)
         {
             var b=raw?.state;
-            if((uint)seat>1||raw.rules!=3||b?.sides?.Length!=2||b.actions==null
+            if((uint)seat>1||raw.rules!=Tape.Current||b?.sides?.Length!=2||b.actions==null
                 ||(b.actions.Length>0)!=(b.actor==seat&&b.winner==-2)
                 ||(b.actions.Length==0?raw.hint!=-1:(uint)raw.hint>=b.actions.Length))
                 throw new InvalidDataException("Gói phòng không khớp ghế hoặc phiên bản.");

@@ -11,7 +11,7 @@ const MOVES: usize = 20_000;
 /// Số lần được bỏ câu trả lời trong một bước.
 const BACKS: u8 = 3;
 /// Đổi cách chạy của lõi thì tăng, vì băng cũ sẽ không còn ra cùng một ván.
-pub const TAPE: u32 = 3;
+pub const TAPE: u32 = 4;
 /// Luật hay thứ tự lựa chọn đổi mà dạng băng vẫn vậy thì tăng số này: dấu dữ liệu đổi theo,
 /// nên băng cũ bị từ chối và hai máy LAN khác luật không ghép được, thay vì chạy ra ván khác.
 const RULING: u64 = 2;

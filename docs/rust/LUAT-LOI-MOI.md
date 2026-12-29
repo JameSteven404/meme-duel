@@ -294,7 +294,7 @@ Nhờ vậy hiệu ứng hỏi giữa chừng là mã Rust bình thường có d
 | Bị úp (POS-8, OPT-1) | giữ | `used`, `used_up`, `Mod`, dấu, trang bị, `came`, mốc trong `began` | quyền điều khiển, nguyên liệu Xyz, `how`, mục tiêu đang nhắm vào nó vẫn là lá đó |
 | Đổi chủ (CTRL-4) | giữ | không mất gì | tất cả, kể cả số lần đã đánh |
 
-`State.began` giữ mốc bắt đầu của **từng hiệu ứng duy trì** (lá, số thứ tự hiệu ứng, mốc), cùng bộ đếm với `Mod.stamp`. `settle()` cập nhật sau mỗi lệnh: hiệu ứng vừa có tác dụng (lá vừa ngửa, vừa được trang bị, vừa hết bị vô hiệu, điều kiện `if` vừa đúng) thì nhận mốc mới; vừa ngừng tác dụng thì bị bỏ khỏi danh sách. Nhờ nó, trang bị gắn **sau** khi ATK bị chia đôi được cộng thêm, còn gắn **trước** thì đã nằm trong số bị chia (ATK-4, T152).
+`State.began` giữ mốc bắt đầu của **từng hiệu ứng duy trì** (lá, số thứ tự hiệu ứng, mốc), cùng bộ đếm với `Mod.stamp`. `settle()` cập nhật sau mỗi lệnh: hiệu ứng vừa có tác dụng (lá vừa ngửa, vừa được trang bị, vừa hết bị vô hiệu, điều kiện `if` vừa đúng) thì nhận mốc mới; vừa ngừng tác dụng thì bị bỏ khỏi danh sách. Nhờ nó, trang bị gắn **sau** khi ATK bị chia đôi được cộng thêm, còn gắn **trước** thì đã nằm trong số bị chia (ATK-4, T152). Riêng hiệu ứng duy trì của chính con quái thì không dùng mốc này: nó luôn tính là có trước mọi "trở thành" đã giải.
 
 ---
 
@@ -934,7 +934,7 @@ Tất cả xoá ở bước 30, trong một commit. Trước đó không xoá g�
 | Bàn trong gói LAN | Giữ `units[7]`, `supports[5]` và luật "có lựa chọn khi và chỉ khi tới lượt trả lời" | Sửa `Packet` và `Board` trong `verify_guest`, vẫn từ chối trường lạ và mã lá kín |
 | Đếm nước đi bị lỡ khi mất mạng | `NoteRoomGap` ở `LanMatch.cs` giả định `rev` tăng đúng 1 mỗi gói. Với `rev` riêng từng ghế thì sai | Vỏ gói LAN có thêm `serial`, tăng 1 mỗi khi nội dung gói của đúng ghế đó đổi; gửi lại gói cũ thì giữ số cũ. Phim chạy khi `serial` đổi. `rev` chỉ còn là mã gửi kèm lệnh. **Đã làm ở bước 26** |
 | Xác nhận kết quả | `ResultAck.rev` phải so với `rev` của ghế khách, không phải độ dài băng | Sửa ở `Duel::acknowledge` |
-| Băng ghi ván | Phiên bản 3. `moves` là mảng số, trước là mảng đối tượng khoảng 108 byte mỗi nước | Trần 20.000 câu trả lời, dưới 100 KB, vừa giới hạn 768 KiB của phòng. Trần thứ hai là 10.000 bước liền không có câu trả lời |
+| Băng ghi ván | Phiên bản 4 (bản 3 trước đợt sửa luật ngày 29/12/2026). `moves` là mảng số, trước là mảng đối tượng khoảng 108 byte mỗi nước | Trần 20.000 câu trả lời, dưới 100 KB, vừa giới hạn 768 KiB của phòng. Trần thứ hai là 10.000 bước liền không có câu trả lời |
 | Bản ghi và ván lưu cũ | Không mở được bằng lõi mới | C# đọc `version` **trước** khi đọc `moves`, vì `JsonUtility` có thể cho ra mảng sai mà không báo lỗi. Báo rõ và giữ tệp. `Journal` đang giữ tệp cũ sẵn |
 | Dữ liệu lá thay đổi giữa hai bản game | Chỉ băng có dùng lá bị sửa mới hỏng. Thêm lá mới hay sửa chính tả thì 1.004 băng và ván lưu của người chơi vẫn mở được | `data` là FNV-1a 64 bit trên `serde_json` của các dòng **đã đọc**, chỉ gồm lá trong hai bộ và token chúng tạo ra, xếp theo mã, bỏ `name`. Không băm byte của tệp, vì `autocrlf` làm hai máy ra hai kết quả. Khác thì từ chối kèm câu "bản ghi thuộc bộ lá khác". Sửa lõi làm đổi cách chạy thì tăng `version` |
 | Hồ sơ người chơi | Giữ nguyên: tiến độ, vật phẩm, ngôn ngữ | Không đổi định dạng. `RecoverProgress` gặp ván cũ thì bỏ qua |

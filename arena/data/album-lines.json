@@ -1,4 +1,4 @@
-{"version":3,"lines":[
+{"version":4,"lines":[
 {"code":"5B11","home":"cs","away":"dau-do","data":"6a9c1d5f66beb00f","seed":5674,"first":0,"step":2,"how":"effect","picks":[1,0,0,0]},
 {"code":"5B22","home":"500bro","away":"truyen-tranh","data":"ac9eb5977b8e0881","seed":3008,"first":0,"step":0,"how":"effect","picks":[0,0,0,0]},
 {"code":"5B23","home":"500bro","away":"toang","data":"2a7c10fe9d77a2cc","seed":166223,"first":1,"step":10,"how":"effect","picks":[1,0,0,0,0,2,0,2,5,0,0,0]},

@@ -42,7 +42,7 @@ def stats(values):
 def duel(call, home, away, seed, first, level, timings=None, reject=False):
     single, batches, sizes = timings or ([], [], [])
     p = call("start", home=home, away=away, seed=seed, first=first)
-    assert p["rules"] == 3
+    assert p["rules"] == 4
     selected = False
     resumed = False
     while p["state"]["actor"] >= 0:

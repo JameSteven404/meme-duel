@@ -6,7 +6,7 @@
 
 | Lệnh | Trường bắt buộc |
 |---|---|
-| `start` | `home` và `away` là mã bộ mẫu. `seed` là chuỗi đúng 16 chữ số thập lục phân. `first` là 0 hoặc 1. `rules` tùy chọn: 3 là lõi luật mới, bỏ trống là lõi cũ (tới bước 30 của `docs/rust/LUAT-LOI-MOI.md`). |
+| `start` | `home` và `away` là mã bộ mẫu. `seed` là chuỗi đúng 16 chữ số thập lục phân. `first` là 0 hoặc 1. `rules` là số phiên bản băng của lõi (`TAPE` trong `duel/run.rs`), hiện là 4. |
 | `sync` | `tape` là chuỗi bản ghi mới nhất do lõi trả về. |
 | `play` | `tape`, `seat`, `rev` và `index`. Chỉ số nước đi bắt đầu từ 0 trong `state.actions` của ghế đang có quyền đi. |
 

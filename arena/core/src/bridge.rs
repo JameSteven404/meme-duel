@@ -422,7 +422,7 @@ mod tests {
         let mut p = ask(json!({"op":"lesson","index":4,"step":0}));
         assert_eq!(
             (&p["rules"], &p["rev"], &p["step"]),
-            (&json!(3), &json!(0), &json!(0))
+            (&json!(TAPE), &json!(0), &json!(0))
         );
         assert!(run(r#"{"op":"save"}"#).is_err());
         assert!(run(r#"{"op":"expire","rev":0,"seat":0}"#).is_err());
@@ -703,7 +703,7 @@ mod tests {
         };
         let begin = json!({"op":"start","home":"meo","away":"ai-hoi","first":0,"seed":81});
         let mut p = ask(begin.clone());
-        assert_eq!(p["rules"], 3);
+        assert_eq!(p["rules"], TAPE);
         let first = p.clone();
         let mut moves = 0;
         while p["state"]["winner"] == -2 {
@@ -778,7 +778,7 @@ mod tests {
         };
         let short = spoil(&|t| drop(t["decks"][0]["main"].as_array_mut().unwrap().split_off(3)));
         assert!(short.contains("Main Deck"), "{short}");
-        for old in [1, 2, 4] {
+        for old in [1, 2, 3, 5] {
             let why = spoil(&|t| t["version"] = json!(old));
             assert_eq!(why, "Bản ghi thuộc phiên bản khác.");
         }

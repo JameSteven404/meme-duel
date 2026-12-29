@@ -1,6 +1,6 @@
 # Phòng hai người chơi thử trên máy phát triển
 
-> **Chưa chuyển sang luật mới.** `worker.mjs` còn đọc gói của luật cũ, lõi phòng giờ chỉ nhận `rules: 3`. Muốn chạy lại các số dưới đây thì dùng commit `451d2438`.
+> **Chưa chuyển sang luật mới.** `worker.mjs` còn đọc gói của luật cũ, lõi phòng giờ chỉ nhận `rules: 4`. Muốn chạy lại các số dưới đây thì dùng commit `451d2438`.
 
 Bản Windows dùng [Rust LAN v2](../../arena/lan/README.md). Mục này dành cho thử nghiệm **phòng Internet v1 ở địa chỉ nội bộ 127.0.0.1**. Cả hai cùng gọi [lõi phòng](../../arena/room/src/lib.rs). Hai giao thức có bộ tính năng khác nhau. Xem [so sánh phương án và chi phí](../../docs/rust/CHOI-VOI-BAN.md).
 
