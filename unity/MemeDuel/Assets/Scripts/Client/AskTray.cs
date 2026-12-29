@@ -257,6 +257,12 @@ namespace MemeDuel
             string words=Question(out var name);
             return name.Length>0?words+"  ·  "+name:words;
         }
+        // Nothing but the draw of the turn has happened since the phase began.
+        static bool PhaseBegins(Position v)
+        {
+            int at=Array.FindLastIndex(v.events,e=>e.kind!="moved");
+            return at>=0&&v.events[at].kind=="enter";
+        }
         string Question(out string source)
         {
             var ask=packet.view.ask;
@@ -274,7 +280,8 @@ namespace MemeDuel
                     }else if(packet.view.fight.from.Card){
                         words=packet.view.fight.from.side==0?"Quái của bạn đang đánh. Có đáp trả không?":"Đối thủ đang đánh. Bạn có đáp trả không?";
                         name=db.Name(packet.view.fight.from.id);
-                    }else words="Bạn có muốn kích hoạt gì không?";
+                    }else words=ask.closing?"Đối thủ sắp hết pha. Bạn có kích hoạt gì không?":
+                        PhaseBegins(packet.view)?"Đầu pha. Bạn có kích hoạt gì không?":"Bạn có muốn kích hoạt gì không?";
                     break;
                 case "trigger":words="Chọn hiệu ứng muốn kích hoạt";name="";break;
                 case "order":words="Chọn hiệu ứng lên chuỗi trước";name="";break;

@@ -107,13 +107,13 @@ namespace MemeDuel
             var last=Engine.Review(tape,tape.Length-1,1);
             return last.state.rev==tape.Length?last.view.events[last.told..]:Array.Empty<Happening>();
         }
-        IEnumerator InPosition(Tape tape)
+        IEnumerator InPosition(Tape tape,Replies way=Replies.Auto)
         {
             var initial=Engine.Resume(tape);
             episode=-1;
             match=new MatchFile{episode=-1,first=tape.first,mine=0,rival=1,level=1,
                 home=tape.decks[0].name,away=tape.decks[1].name,tape=tape};
-            OpenMatch(initial,false);
+            OpenMatch(initial,false);replies=way;
             G.Probe=noPointer;toastEnd=wait=0;
             Verify(canPlay&&Board.rev==tape.Length,"resume at a decision");
             if(stage.Cutting)yield return NewTable();

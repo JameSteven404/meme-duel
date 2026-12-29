@@ -377,6 +377,32 @@
    "Möchtest du etwas aktivieren?",
    "Vuoi attivare qualcosa?"
   ],
+  "ask.phaseStart": [
+   "Đầu pha. Bạn có kích hoạt gì không?",
+   "Start of the phase. Activate anything?",
+   "フェイズ開始時です。何か発動しますか？",
+   "페이즈 시작입니다. 발동할 것이 있나요?",
+   "阶段开始。要发动什么吗？",
+   "階段開始。要發動什麼嗎？",
+   "Comienza la fase. ¿Activar algo?",
+   "Início da fase. Ativar algo?",
+   "Début de phase. Activer quelque chose ?",
+   "Phasenbeginn. Etwas aktivieren?",
+   "Inizio fase. Attivare qualcosa?"
+  ],
+  "ask.phaseEnd": [
+   "Đối thủ sắp hết pha. Bạn có kích hoạt gì không?",
+   "Your opponent is ending the phase. Activate anything?",
+   "相手がフェイズを終えます。何か発動しますか？",
+   "상대가 페이즈를 끝냅니다. 발동할 것이 있나요?",
+   "对手要结束阶段。要发动什么吗？",
+   "對手要結束階段。要發動什麼嗎？",
+   "El rival termina la fase. ¿Activar algo?",
+   "O oponente vai encerrar a fase. Ativar algo?",
+   "L’adversaire termine la phase. Activer quelque chose ?",
+   "Der Gegner beendet die Phase. Etwas aktivieren?",
+   "L’avversario termina la fase. Attivare qualcosa?"
+  ],
   "ask.trigger": [
    "Chọn hiệu ứng muốn kích hoạt",
    "Choose an effect to activate",

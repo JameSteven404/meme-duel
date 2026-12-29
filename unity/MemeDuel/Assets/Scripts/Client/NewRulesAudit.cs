@@ -168,6 +168,22 @@ namespace MemeDuel
                 Verify(new List<string>(seen.Keys).Exists(s=>s.StartsWith(kind)),"never asked: "+kind);
             yield return DefenderChoice();
             yield return OwnMove();
+            yield return Moments();
+        }
+        // A question without a card to answer says when it is asked.
+        IEnumerator Moments()
+        {
+            foreach(bool closing in new[]{false,true}){
+                yield return InPosition(Search(closing?"a question at the end of a phase":"a question at the start of a phase",(_,p)=>
+                    !p.state.Over&&p.state.actor==0&&p.state.active==1&&p.state.chain.Length==0&&p.view.ask.kind=="respond"&&
+                    !p.view.fight.from.Card&&!p.view.summon.Card&&p.view.ask.closing==closing&&(closing||PhaseBegins(p.view))&&
+                    Array.Exists(p.view.actions,a=>a.act=="activate")),Replies.Always);
+                for(int k=0;k<120&&!TraySettled;k++)yield return Drawn;
+                yield return Frames(3);
+                Verify(Question(out _)==DuelLanguage.Display(closing?"Đối thủ sắp hết pha. Bạn có kích hoạt gì không?":"Đầu pha. Bạn có kích hoạt gì không?"),
+                    "the question names its moment");
+                Snap(closing?"ask-phase-end":"ask-phase-start");
+            }
         }
         // After an own move the table opens again anyway, so automatic replies do not stop there.
         IEnumerator OwnMove()

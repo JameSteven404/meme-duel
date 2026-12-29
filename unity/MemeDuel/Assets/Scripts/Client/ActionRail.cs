@@ -162,7 +162,7 @@ namespace MemeDuel
             Pane(tray,10);
             // Hold the question and the buttons still. Draw the accent from its centre.
             float accent=(tray.width-32)*reveal;
-            Box(R(tray.center.x-accent*.5f,tray.y+2,accent,3),Mint,1);
+            Box(R(tray.center.x-accent*.5f,tray.y+2,accent,3),ChainOpen?EffectLight:Mint,1);
             Box(R(tray.x+16,tray.y+(ReplyHeading?64:36),tray.width-32,1),Thin);
             var fold=FoldTab;
             Pane(fold);VerticalPointer(fold.center.x,fold.center.y-2,true,Ivory,8,3);
