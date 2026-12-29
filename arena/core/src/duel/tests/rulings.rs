@@ -21,6 +21,27 @@ fn a_gain_that_starts_in_the_chain_is_not_added_twice() {
     let now = d.live.stats(m);
     assert_eq!((now.atk, now.def), (1000, 2200));
 }
+/// Như trên nhưng phần tăng đến từ lá khác, nên chỉ `settle` lúc kích hoạt mới cho nó mốc đúng.
+#[test]
+fn a_gain_from_another_card_that_starts_in_the_chain_is_not_added_twice() {
+    let r = made(
+        &[
+            r#"{"code":"GIVER","name":"GIVER","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{"kind":"static","if":[{"have":{"of":{"side":"mine","at":["support","ground"]}}}],"do":[{"give":{"to":{"all":{"side":"mine","face":"up","other":true}},"give":[{"def":500}]}}]}]}"#,
+            r#"{"code":"OPEN","name":"OPEN","type":"continuous","theme":"T","fx":[{"kind":"activate","do":[]}]}"#,
+            r#"{"code":"SWAP","name":"SWAP","type":"quick","theme":"T","fx":[{"kind":"activate","target":[{"of":{"face":"up"}}],"do":[{"give":{"to":"target","give":["swapped"],"until":"forever"}}]}]}"#,
+        ]
+        .join("\n"),
+    );
+    let mut s = bench(r, "V6", 3, 0);
+    let m = s.unit(0, "V4");
+    s.unit(0, "GIVER");
+    let (open, swap) = (s.hand(0, "OPEN"), s.hand(0, "SWAP"));
+    let mut d = s.duel();
+    let was = d.live.stats(m);
+    flow(&mut d, &[(open, 0), (swap, 0)], &[m]);
+    let now = d.live.stats(m);
+    assert_eq!((now.atk, now.def), (was.def + 500, was.atk));
+}
 /// Trang bị vừa bật chưa có quái mang vì chưa giải, không phải vì mất quái (ST-11).
 #[test]
 fn an_equip_still_in_the_chain_is_not_destroyed() {
