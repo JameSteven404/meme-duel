@@ -51,7 +51,8 @@ namespace MemeDuel
             Border(area,hot?C(0x1d2c5a):Night,hot?Ivory:CoolLine,6,1.6f);
             var key=R(area.x+8,area.y+10,44,28);
             Box(key,hot?Ivory:Pale,4);
-            Text(key,"Esc",15,Ink,Face.Bold,TextAnchor.MiddleCenter,false,12,true);
+            if(glossaryOpen)Chevron(key.center,-1,Ink,6);
+            else Text(key,"Esc",15,Ink,Face.Bold,TextAnchor.MiddleCenter,false,12,true);
             Text(R(key.xMax+10,area.y,area.width-70,area.height),dropped?"Hủy":"Bỏ chọn",17,Ivory,
                 Face.Bold,TextAnchor.MiddleLeft,false,11);
             if(!Hit(area,dropped?"drop/cancel":"card/deselect"))return false;

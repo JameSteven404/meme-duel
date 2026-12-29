@@ -107,9 +107,28 @@ namespace MemeDuel
             yield return Drop(pos,dst);
             yield return HitPoint(PlaceOf(Zone.Unit,0,4),"change destination");
             Verify(Untouched()&&pendingDrop.goal.at==stage.Find(Zone.Unit,0,4),"new cell before accepting");
+            var retained=pendingDrop;
+            var goal=retained.goal;
+            int action=retained.action;
+            int cursor=retained.cursor;
+            bool SameDrop()=>Untouched()&&pendingDrop==retained&&retained.goal.Equals(goal)&&
+                retained.cursor==cursor&&retained.action==action;
+            if(glossDrawn&&glossLinks.Count>0){
+                yield return HitPoint(glossLinks[0].area.center,"explain a term before confirming");
+                Verify(glossaryOpen&&SameDrop(),"opening a term keeps the pending action");
+                yield return DragEvent(CardPointer.Next,GlossPanel.center);
+                Verify(glossaryOpen&&SameDrop()&&!retained.followPointer,"the glossary owns scroll above a drop menu");
+                Probe=GlossClose.center;ProbeClick=true;
+                yield return Drawn;
+                Verify(Consumed&&!glossaryOpen&&SameDrop()&&!retained.followPointer,"closing a term keeps the command");
+                yield return Drawn;
+                Verify(SameDrop()&&!retained.followPointer,"a stationary pointer stays out after closing");
+                Probe=noPointer;yield return Drawn;
+            }
             yield return HitPoint(new Vector2(ReaderFrame.center.x,ReaderFrame.yMax-18),"card text beside the choice");
             Verify(Untouched(),"the reader does not play the card");
             if(overlay!=Overlay.None)yield return Press("Quay lại");
+            Verify(SameDrop(),"reading keeps the same object, goal and action");
             CancelChoice(false);yield return Drawn;
             Verify(Untouched()&&pendingDrop==null,"choice cancels");
             // The core asks for a place of its own. The drop has already answered it.
@@ -162,6 +181,19 @@ namespace MemeDuel
             yield return Drop(CardPoint(0),PlaceOf(Zone.Unit,0,2));
             int set=Offered("set");
             DropCursor(pendingDrop.options.IndexOf(set)-1);
+            var choice=pendingDrop;
+            int original=choice.cursor;
+            var under=new Vector2(380,GlossPanel.center.y);
+            TrackDropPointer(choice,under,true);
+            Verify(!choice.followPointer&&choice.pointer==under,"reader suspends command hover");
+            var close=GlossClose.center;
+            TrackDropPointer(choice,close,true);
+            TrackDropPointer(choice,close,false);
+            Verify(!choice.followPointer&&choice.cursor==original&&choice.action==choice.options[original],
+                "repainting after close cannot move the keyboard selection");
+            TrackDropPointer(choice,close+Vector2.right,false);
+            Verify(choice.followPointer,"fresh motion restores hover");
+            TrackDropPointer(choice,Mouse,true);
             // Let the sound of opening the choice finish before the first key.
             float ready=uiTime+FocusGap+.04f;
             while(uiTime<ready)yield return Drawn;

@@ -93,12 +93,12 @@ namespace MemeDuel
         {
             var d=pendingDrop;
             if(!DropValid(d)){CancelChoice(false);return;}
-            if(overlay==Overlay.Inspect)return;
+            if(overlay==Overlay.Inspect||glossaryOpen||Consumed)return;
             if(CardEvent==CardPointer.Cancel){
                 ConsumeCardEvent();CancelChoice(true);return;
             }
             if(CardEvent==CardPointer.Next||CardEvent==CardPointer.Previous){
-                if(ReaderFrame.Contains(Mouse))return;
+                if(OverDropReader)return;
                 if(d.options.Count>DropPageSize)DropCursor(d.cursor+(CardEvent==CardPointer.Next?1:-1));
                 ConsumeCardEvent();
             }
@@ -134,21 +134,35 @@ namespace MemeDuel
             if(over.y<100)over.y=slot.yMax+12;
             return over;
         }
+        // During a drop the reader belongs to the carried card, even if no
+        // card was selected. Include a glossary open beyond its normal frame.
+        bool OverDropReader=>ReaderFrame.Contains(Mouse)||OverEffectReader||OverGlossary;
+        static void TrackDropPointer(DropChoice d,Vector2 pointer,bool reading)
+        {
+            // The close event may already have dismissed the glossary. Record
+            // the pointer there too, so a repaint cannot change the chosen way.
+            if(reading)d.followPointer=false;
+            else if(pointer!=d.pointer)d.followPointer=true;
+            d.pointer=pointer;
+        }
         void DropMenu()
         {
             var d=pendingDrop;
             // Keep reading available until confirmation. Viewing the card
             // must neither spend a resource nor dismiss a chosen cell.
-            ReadOnBoard(d.owner.id,false,-1,0,dropRules);
+            bool reading=OverDropReader;
+            ReadOnBoard(d.owner.id,false,d.owner.zone==Zone.Unit?d.owner.index:-1,0,dropRules,
+                d.owner.zone,d.owner.index,action:Picks[d.action]);
+            reading|=OverDropReader;
+            if(reading){
+                if(!Consumed&&CardEvent==CardPointer.Press)ConsumeCardEvent();
+                else if(!Consumed&&Probe.HasValue&&ProbeClick){ConsumePointer();ProbeClick=false;}
+            }
+            TrackDropPointer(d,Mouse,reading||Consumed||glossaryOpen);
             if(overlay!=Overlay.None||CancelSelection(true))return;
             var panel=DropPanel(d);
             int first=DropPageStart(d),visible=Math.Min(DropPageSize,d.options.Count-first);
             bool pages=d.options.Count>DropPageSize;
-            // A stationary mouse must not undo an arrow key on the next repaint.
-            if(Event.current.type!=EventType.Layout&&Mouse!=d.pointer){
-                d.pointer=Mouse;
-                d.followPointer=true;
-            }
             float reveal=dropReveal.Read(d.goal.GetHashCode()*8+first/DropPageSize,uiTime,ActionSeconds,profile.reduced);
             if(panel.x==ListLeft){
                 if(CommandList(panel,first,visible,reveal,d))return;
@@ -161,7 +175,7 @@ namespace MemeDuel
                 var candidate=insidePanel?null:DropAt(Mouse,d.owner);
                 if(CardEvent==CardPointer.Press)ConsumeCardEvent();
                 else {ConsumePointer();ProbeClick=false;}
-                if(insidePanel||ReaderFrame.Contains(Mouse))return;
+                if(insidePanel||OverDropReader)return;
                 // Only a place on the table can take over. The middle of the table is a way out, not a command.
                 if(candidate is Goal other&&(other.at!=null||other.Equals(d.goal))){
                     if(!other.Equals(d.goal))AskDrop(d.owner,other);

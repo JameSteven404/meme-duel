@@ -44,7 +44,7 @@ namespace MemeDuel
             readonly int scale;
             readonly RulesFonts fonts;
             int Expected=>expectedReaderSizes[scale];
-            int complete,overflow,pagingErrors,fontErrors,untranslated,maxPages,minReader,minBody;
+            int complete,overflow,pagingErrors,fontErrors,untranslated,maxPages,minReader,minBody,terms,links;
             bool clipped,badFont;
             public int Passed {get;private set;}
             public int Count=>rows.Count;
@@ -71,6 +71,36 @@ namespace MemeDuel
                 untranslated++;
                 rows.Add($"{locale}\t{card.original.code}\t{Expected}\t0\t0\t0\t0\t0\t"+why);
             }
+            // Exercise IMGUI's wrapped cursor positions, including terms split
+            // across a line or a page. Use the actual non-zero reader origin.
+            void CheckLinks(RulesPages book,Entry card,string text)
+            {
+                var found=Gloss.Read(text,card.words,book.language==1);
+                terms+=found.Count;
+                var hits=new List<(Rect area,Gloss.Word word)>();
+                var area=new Rect(24,263,ReaderWidth,book.PageHeight);
+                int page=book.at;
+                try{
+                    for(book.at=0;book.at<book.parts.Count;book.at++){
+                        LocateTerms(area,book,found,hits);
+                        links+=hits.Count;
+                        int offset=book.Start,end=offset+book.parts[book.at].Length;
+                        foreach(var word in found){
+                            int a=Math.Max(offset,word.start),b=Math.Min(end,word.end);
+                            while(a<b&&char.IsWhiteSpace(text[a]))a++;
+                            if(a<b&&!hits.Exists(h=>h.word.start==word.start))
+                                issues.Add($"missing link {word.start} on page {book.at+1}");
+                        }
+                        foreach(var hit in hits){
+                            var r=hit.area;
+                            if(!area.Contains(r.center)||r.width<=0||r.height<=0||r.xMin<area.xMin||r.yMin<area.yMin||
+                               r.xMax>area.xMax+.01f||r.yMax>area.yMax+.01f||
+                               hits.Exists(h=>h.word.start!=hit.word.start&&h.area.Contains(r.center)))
+                                issues.Add($"ambiguous link {hit.word.start} on page {book.at+1}");
+                        }
+                    }
+                }finally{book.at=page;}
+            }
             public void Check(RulesPages reader,int id,Entry card)
             {
                 issues.Clear();clipped=badFont=false;
@@ -93,6 +123,7 @@ namespace MemeDuel
                         issues.Add("split Unicode character on page "+(n+1));
                 }
                 if(string.Concat(reader.parts)!=text)issues.Add("text changed across pages");
+                if(reader.language<=1)CheckLinks(reader,card,text);
                 if(card.original.code=="RL29"&&DuelLanguage.Current<=1){
                     // Its second hand effect has a different condition but the
                     // same damage and draw as the first one. Keep both in view.
@@ -146,6 +177,7 @@ namespace MemeDuel
                     File.WriteAllLines(Path.Combine(path,file),new[]{header}.Concat(run.rows));
                     summary.Add($"size={run.Expected} pairs={run.Count} complete={run.complete} passed={run.Passed} overflow={run.overflow} untranslated={run.untranslated}");
                     summary.Add($"  pagination_errors={run.pagingErrors} font_errors={run.fontErrors} report={file}");
+                    summary.Add($"  glossary_terms={run.terms} glossary_regions={run.links}");
                     summary.Add(FormattableString.Invariant($"  max_pages={run.maxPages} min_reader_size={run.minReader} scaled_reader_size={run.minReader*G.Scale:0.##} min_body_size={run.minBody}"));
                 }
                 File.WriteAllLines(Path.Combine(path,"reader.txt"),summary);
@@ -154,6 +186,7 @@ namespace MemeDuel
 
         IEnumerator RulesTest()
         {
+            AuditEffectGlossary();
             const string cost="Trả 1.700 Điểm sống; thêm “Một. Hai” lên tay.";
             const string choice=" Mỗi lượt chỉ dùng một trong hai hiệu ứng.";
             var shared=RulesPages.Passage(cost+choice,cost+" Mỗi lượt dùng một lần.");
@@ -402,6 +435,7 @@ namespace MemeDuel
             Verify(FreeTurn&&canPlay,"reader sample waits for the first move");
             try{
                 yield return ReaderHover(fonts);
+                yield return AuditGlossaryClicks();
                 foreach(var (code,locale,scale) in new[]{("AE-20","vi",0),("VC20","vi",0),("MM-01","vi",0),("Q15","vi",0),
                     ("LK-E5","de",2),("GS6","fr",2),("MM-01","ja",1),("TG-09","vi",0)}){
                     int id=db.Id(code);

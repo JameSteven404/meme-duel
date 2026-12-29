@@ -357,6 +357,7 @@ namespace MemeDuel
                 if(Input.GetKeyDown(KeyCode.Escape))prints.ReleaseInspection();
                 return;
             }
+            if(GlossaryKeys())return;
             if(CarryKeys())return;
             if(Input.GetKeyDown(KeyCode.Escape)){Back();return;}
             if(Input.GetKeyDown(KeyCode.F1)){
@@ -481,6 +482,7 @@ namespace MemeDuel
                 if(isAudit&&printIndex!=null){RarityProof();return;}
                 // Nobody else sees a spent press. The settings would take it for a change of mind about the reset.
                 if(GuardRepeatedPress())return;
+                GlossaryInput();
                 TrackFieldTap();
                 TrackCarry();
                 bool popup=overlay!=Overlay.None;
@@ -509,6 +511,7 @@ namespace MemeDuel
                 G.Block=false;
                 if(page==Place.Toss&&!popup&&RoomInterrupted)BrokenLink();
                 if(pendingDrop!=null&&overlay==Overlay.None)DropMenu();
+                FinishGlossary();
                 DrawReturningCard();
                 if(previous==Place.Arena&&page==Place.Arena&&NetworkMatch&&!popup){
                     if(RoomInterrupted)BrokenLink();else NetworkBanner();

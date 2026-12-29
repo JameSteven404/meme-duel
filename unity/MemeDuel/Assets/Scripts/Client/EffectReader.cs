@@ -213,7 +213,7 @@ namespace MemeDuel
         int pointedUnit=-1,pointedSide;
         Zone pointedZone,previewZone;
         bool ReaderOpen=>selectedId>=0||Board.chain.Length>0&&!DrawerFolded||readerBoard==Board&&shownRules!=null;
-        bool OverEffectReader=>!isReview&&ReaderFrame.Contains(Mouse)&&ReaderOpen;
+        bool OverEffectReader=>!isReview&&(ReaderFrame.Contains(Mouse)&&ReaderOpen||OverGlossary);
 
         // -2 is empty space, -1 is a concealed card. A concealed card must
         // never inherit the face or live stats of the last visible card.
@@ -250,13 +250,37 @@ namespace MemeDuel
             if(shownRules!=null)shownRules.at=Mathf.Clamp(shownRules.at+by,0,shownRules.parts.Count-1);
         }
         Vector2 pointerAtSelection;
+        bool waitingForPointer;
         void PinReply(Pick action)
         {
             replyFocus=action;
-            pointerAtSelection=Mouse;
+            pointerAtSelection=Mouse;waitingForPointer=true;
             preview=(-2,-1,0);approachUntil=0;
         }
-        void ShowBoardRules()
+        // The core resolves links in reverse order and marks one "done"
+        // before it asks for choices inside that effect. Its source may have
+        // moved or paid itself as a cost. Never identify a link by name.
+        static int ResolvingChoice(Position view)
+        {
+            // Ritual Summons ask for tributes while resolving their Spell.
+            if(view.ask?.kind is not ("pick" or "option" or "material" or "tribute" or "slot" or "stance"))return -1;
+            for(int i=0;i<view.chain.Length;i++)if(view.chain[i].state=="done")return i;
+            return -1;
+        }
+        // Visit the current link first, then all the others from newest to oldest.
+        // Two different effects can come from exactly the same card and slot.
+        static int ReadingLink(int descending,int count,int active)
+        {
+            if(active<0||descending<active)return descending;
+            return descending==count-1?active:descending+1;
+        }
+        int ReaderLink{
+            get{
+                int active=ResolvingChoice(packet.view);
+                return (uint)active<Board.chain.Length?active:Board.chain.Length-1;
+            }
+        }
+        void ShowBoardRules(int command=-1)
         {
             shownRules=null;
             Pick answer=DrawerOpen&&!DrawerFolded&&Faced&&replyFocus!=null&&Array.IndexOf(Picks,replyFocus)>=0?replyFocus:null;
@@ -271,17 +295,25 @@ namespace MemeDuel
                 if(readerBoard!=Board||readerSelection.zone!=selectedZone||
                    readerSelection.index!=selectedIndex||readerSelection.side!=selectedSide||
                    readerSelection.action!=action)reader.Rewind();
-                readerBoard=Board;readerSelection=selection;pointerAtSelection=Mouse;
+                readerBoard=Board;readerSelection=selection;pointerAtSelection=Mouse;waitingForPointer=true;
                 preview=(-2,-1,0);approachUntil=0;
                 previewPages.Rewind();
             }
-            bool reading=ReaderFrame.Contains(Mouse);
+            bool reading=ReaderFrame.Contains(Mouse)||OverGlossary;
             // A card chosen with a key keeps the reader until the mouse moves.
-            bool resting=(selectedId>=0||answer!=null)&&Mouse==pointerAtSelection;
-            if(!Block&&overlay==Overlay.None&&(selectedId<0||selectedZone!=Zone.None)){
+            if(Mouse!=pointerAtSelection)waitingForPointer=false;
+            bool resting=waitingForPointer&&(selectedId>=0||answer!=null);
+            // Holding a word open pins this exact copy, effect and page.
+            // Changing the board or losing the choice still invalidates it.
+            if(!glossaryOpen&&!Block&&overlay==Overlay.None&&(selectedId<0||selectedZone!=Zone.None)){
+                // Looking at an adjacent command changes only the preview.
+                // The last arrow key retains its selection until the mouse moves.
+                bool overCommand=!resting&&selectedId>=0&&(uint)command<Picks.Length&&methods.Contains(command);
+                if(overCommand)PointAtCard(selectedId,selectedZone==Zone.Unit?selectedIndex:-1,
+                    selectedSide,selectedZone,selectedIndex,Picks[command]);
                 // A command can refer to a second effect of the same copy.
                 // Returning from the tray to its source keeps that command.
-                bool selected=pointedAction!=null?pointedAction==answer:
+                bool selected=pointedAction!=null?pointedAction==action:
                     selectedId>=0?cardUnderPointer==selectedId&&selectedZone==pointedZone&&selectedSide==pointedSide&&
                         (selectedZone==Zone.Ground||selectedIndex==pointedSlot):
                     answer!=null&&answer.id==cardUnderPointer&&answer.Where==pointedZone&&answer.side==pointedSide&&
@@ -294,10 +326,10 @@ namespace MemeDuel
                 if(Mouse.x<=ReaderFrame.xMax||Mouse.x>previousPointerX+2f)approachUntil=0;
                 else if(preview.id>=0&&Mouse.x<previousPointerX-2f)approachUntil=uiTime+.10f;
                 previousPointerX=Mouse.x;
-                if(cardUnderPointer==-1||resting||pointedAction!=null&&answer==null||
+                if(cardUnderPointer==-1||resting||pointedAction!=null&&answer==null&&!overCommand||
                     !reading&&(Consumed||Event.current.type==EventType.MouseDown)){
                     preview=(-2,-1,0);
-                }else if(preview.id>=0&&(reading||uiTime<approachUntil)){
+                }else if(preview.id>=0&&(reading||!overCommand&&uiTime<approachUntil)){
                     previewUntil=uiTime+1f;
                 }else if(selected){
                     preview=(-2,-1,0);
@@ -310,12 +342,12 @@ namespace MemeDuel
                 }else if(uiTime>=previewUntil||InsideCommands)preview=(-2,-1,0);
             }
             if(preview.id>=0&&previewAction!=null&&Array.IndexOf(Picks,previewAction)<0)preview=(-2,-1,0);
-            if(preview.id>=0&&cardUnderPointer!=-1)ReadOnBoard(preview.id,false,preview.unit,preview.side,previewPages,previewZone,previewSlot,previewAction);
+            if(preview.id>=0&&(glossaryOpen||cardUnderPointer!=-1))ReadOnBoard(preview.id,false,preview.unit,preview.side,previewPages,previewZone,previewSlot,previewAction);
             else if(selectedId>=0)ReadOnBoard(selectedId,true,action:action);
             else if(answer!=null&&answer.id>=0)ReadOnBoard(answer.id,false,answer.Where==Zone.Unit?answer.slot:-1,
                 Math.Max(0,answer.side),reader,answer.Where,answer.slot,answer);
             else if(answer==null&&Board.chain.Length>0&&!TrayNext&&!DrawerFolded){
-                var link=Board.chain[Board.chain.Length-1];
+                var link=Board.chain[ReaderLink];
                 // The source may already have left this slot. Its printed
                 // numbers remain public; a replacement's live values do not.
                 ReadOnBoard(link.id,false,-1,link.side,reader,link.zone,link.from,chainEffect:link.Said);
@@ -340,8 +372,10 @@ namespace MemeDuel
                 return usable;
             }
             if(zone==Zone.None)return usable;
-            for(int i=packet.view.chain.Length-1;i>=0;i--){
-                var l=packet.view.chain[i];
+            int active=ResolvingChoice(packet.view);
+            var links=packet.view.chain;
+            for(int i=links.Length-1;i>=0;i--){
+                var l=links[ReadingLink(i,links.Length,active)];
                 if(l.seat!=side||!Matches(l)||string.IsNullOrEmpty(l.text))continue;
                 usable.Add(DuelLanguage.Sentence(l.text,l.words));
                 return usable;
@@ -441,9 +475,12 @@ namespace MemeDuel
             if(room>0)Text(R(band.xMax-room-8,band.y,room,28),note,16,status!=null?RoseText:Sun,Face.Bold,TextAnchor.MiddleRight,false,11);
             var body=R(x+4,band.yMax,w-8,frame.yMax-band.yMax-3);
             if(Hot(body))Box(body,C(0x19244a),4);
-            Marked(R(x+12,band.yMax+6,ReaderWidth,readerHeight),pages.parts[pages.at],pages.size,Ivory,EffectLight,pages.lit,pages.Start);
-            // The words open the whole card, as the picture does.
-            if(Hit(body,"Đọc toàn bộ")||Hit(frame,null,true,1))Inspect(id);
+            var textArea=R(x+12,band.yMax+6,ReaderWidth,readerHeight);
+            Marked(textArea,pages.parts[pages.at],pages.size,Ivory,EffectLight,pages.lit,pages.Start);
+            if(EffectGlossary(textArea,pages,id,side,zone,slot,chainOnly:chainEffect!=null))return;
+            // Plain text and the margin still open the whole card. Keep the
+            // named target in the margin, away from the links on every page.
+            if(Hit(R(body.x,body.y,6,body.height),"Đọc toàn bộ")||Hit(body)||Hit(frame,null,true,1))Inspect(id);
         }
     }
 }
