@@ -124,6 +124,7 @@ test('the offline walkthrough follows the actual opening, battle and response le
     for(const phrase of ['Where Banana','Mèo Xoay Ú Ì Á','Mèo Trọc Bingus','Ctrl+F']){
       assert.ok(copy.includes(phrase),path+' / '+phrase)
     }
+    assert.ok(copy.includes(lessons[1].board.seats[1].lp.toLocaleString('vi')+' Fan'),path+' / the rival of lesson 2')
     for(const turn of lessons[1].turns){
       for(const n of turn.why.match(/\d\.\d{3}/g)??[])assert.ok(copy.includes(n),path+' / '+n)
     }
