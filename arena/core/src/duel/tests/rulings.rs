@@ -1,5 +1,5 @@
 //! Lỗi luật tìm ra trong đợt soi đêm 28/12/2026, dựng lại bằng lá thật.
-
+use super::defects::{bench, made};
 use super::sweep::{flow, real};
 use crate::duel::*;
 
@@ -205,5 +205,30 @@ fn a_new_shield_saves_again_in_the_same_turn() {
             flow(&mut d, &[(open[1], 0), (hits[2], 0)], &[m]);
             assert_eq!(d.zone(m), Zone::Grave, "hết cả hai lá chắn");
         }
+    }
+}
+/// TRG-14, DB 24340: hiệu ứng tự gọi mình dùng được trên tay thì tính chung một lần mỗi chuỗi, dù đang kích từ Mộ.
+#[test]
+fn a_self_summon_usable_in_the_hand_counts_from_the_grave_too() {
+    let row = |code: &str, from: &str| {
+        format!(
+            r#"{{"code":"{code}","name":"{code}","type":"effect","theme":"T","level":4,"atk":1000,"def":1000,"fx":[{{"kind":"trigger","from":[{from}],"on":{{"summoned":{{"of":{{}},"how":["normal"]}}}},"do":[{{"summon":{{"what":"this"}}}}]}}]}}"#
+        )
+    };
+    let r = made(
+        &[
+            row("BOTH", r#""hand","grave""#),
+            row("ONLYGY", r#""grave""#),
+        ]
+        .join("\n"),
+    );
+    for (code, again) in [("BOTH", false), ("ONLYGY", true)] {
+        let mut s = bench(r, "V6", 3, 0);
+        let (m, a, b) = (s.hand(0, "V4"), s.grave(0, code), s.grave(0, code));
+        let mut d = s.duel();
+        d.go(Act::Summon, m);
+        assert!(d.may_use(a) && d.may_use(b));
+        d.use_(a);
+        assert_eq!(d.may_use(b), again, "{code}");
     }
 }

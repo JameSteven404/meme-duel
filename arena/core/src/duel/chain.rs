@@ -668,7 +668,7 @@ impl State {
         let starter = |l: &Link| {
             l.seat == seat && hand_starter(&self.r.rows[l.print as usize].fx[l.effect as usize])
         };
-        if hand_starter(e) && c.zone == Zone::Hand && self.chain.iter().any(starter) {
+        if hand_starter(e) && self.chain.iter().any(starter) {
             return false;
         }
         let cause = match trigger {
