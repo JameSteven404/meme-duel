@@ -467,7 +467,9 @@ impl State {
             for op in ops(&e.run) {
                 if let Op::Give { to, give, .. } = op {
                     if self.hits(to, src, u) {
-                        let stamp = self.since(src, k);
+                        // Hiệu ứng duy trì của chính con quái luôn tính là có trước mọi "trở thành"
+                        // đã giải, kể cả khi điều kiện đúng sau đó (DB 11911, 13052).
+                        let stamp = if src == u { 0 } else { self.since(src, k) };
                         for give in give.iter().filter(|g| !(link && g.guards())) {
                             let hit = f(
                                 self,

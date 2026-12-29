@@ -334,7 +334,8 @@ fn chiso4_hai_hieu_ung_duy_tri() {
     d.turn();
     d.calm();
     d.go(Act::Summon, g).calm();
-    assert_eq!(d.atk(m), 1100);
+    // DB 11911, 13052: phần tăng của chính con quái đúng điều kiện sau khi hoán đổi thì không cộng nữa.
+    assert_eq!(d.atk(m), 800);
 }
 #[test]
 fn khien_bi_vo_hieu_van_cuu() {
