@@ -280,6 +280,7 @@ namespace MemeDuel
             }
             bool focus=isReview||!profile.shortEffects;
             stage.AnswerComes=Board.chain.Length>0&&!Board.Over&&!NetworkMatch&&!Training&&!studying&&(isReview?playingReplay&&Board.rev<endStep:Board.actor==1);
+            stage.AskComes=Asks;
             stage.Play(prev,Board,focus,isReview);
             GUIReset();
             Record(Board);

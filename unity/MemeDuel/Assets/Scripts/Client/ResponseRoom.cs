@@ -57,24 +57,34 @@ namespace MemeDuel
             int id=(blow.from.side*8+blow.from.slot)*16+(direct?15:blow.to.side*8+blow.to.slot);
             Ribbon(a,Vector2.Lerp(a,b,threatReveal.Read(id,uiTime,.25f,profile.reduced)),Charge(blow.from.side));
         }
-        // The cards on the table that the open chain points at, in the colour of the one who chose them.
+        static readonly List<string> linkTags=new List<string>();
+        static string LinkTag(int n){while(linkTags.Count<=n)linkTags.Add("#"+linkTags.Count);return linkTags[n];}
+        // The cards on the table that the open chain points at, in the colour of the one who chose them. The card
+        // that a link comes from has the same number in a seal at its foot.
         void DrawTargets()
         {
             if(Board.Over||stage.Busy||Event.current.type!=EventType.Repaint)return;
             for(int k=0;k<packet.view.chain.Length;k++){
                 var link=packet.view.chain[k];
                 if(link.state!="waiting")continue;
+                var tone=Charge(link.seat);
                 foreach(var t in link.targets){
                     if(!t.OnTable||stage.Find(t.Where,t.side,Math.Max(0,t.slot)) is not Station s)continue;
                     var r=Inset(stage.Bounds(s),-6);
-                    var tone=Charge(link.seat);
-                    foreach(var (ink,wide) in new[]{(Ink,9f),(tone,5f)})for(int j=0;j<4;j++){
+                    for(int coat=0;coat<2;coat++)for(int j=0;j<4;j++){
+                        var ink=coat==0?Ink:tone;float wide=coat==0?9:5;
                         float x=j%2==0?r.x:r.xMax,y=j<2?r.y:r.yMax,dx=j%2==0?26:-26,dy=j<2?26:-26;
                         Line(x,y,x+dx,y,ink,wide);Line(x,y,x,y+dy,ink,wide);
                     }
                     var tag=R(r.center.x-20,r.y-15,40,28);
                     Border(tag,tone,Ink,7,2);
-                    Mid(tag,"#"+(k+1),17,Color.white,Face.Bold,12);
+                    Mid(tag,LinkTag(k+1),17,Color.white,Face.Bold,12);
+                }
+                if(link.OnTable&&stage.Find(link.Where,link.side,Math.Max(0,link.slot)) is Station own&&own.id==link.id){
+                    var place=stage.Bounds(own);
+                    var seal=R(place.xMax-34,place.yMax-36,34,34);
+                    Box(seal,Ink,17);Box(Inset(seal,2),tone,15);
+                    Mid(seal,LinkTag(k+1),16,Color.white,Face.Bold,11);
                 }
             }
         }
