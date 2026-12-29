@@ -619,10 +619,14 @@ impl State {
             }
             Op::Fuse { of, with } => return self.fuse(cx, of, with),
             Op::RiteSummon { of, with, exact } => return self.rite(cx, of, with, *exact),
-            Op::Negate(What::Summon) => match &mut self.summon {
-                Some(t) => t.negated = true,
-                None => return Ok(false),
-            },
+            // Quái đang lật mà đã rời sân hay bị úp thì không còn lượt gọi nào để vô hiệu.
+            Op::Negate(What::Summon) => {
+                let card = self.summon.as_ref().map(|t| t.card);
+                if !card.is_some_and(|o| self.here(o)) {
+                    return Ok(false);
+                }
+                self.summon.as_mut().expect("vừa xét").negated = true;
+            }
             // Quái đánh đã đổi thế hay rời sân thì đòn đã hết, không còn gì để vô hiệu (BAT-12, BAT-16).
             Op::Negate(What::Attack) => {
                 let f = self.fight.take();
@@ -883,6 +887,8 @@ impl State {
                 for l in self.chain.iter_mut().filter(|l| !l.done && l.src == o) {
                     l.muted = false;
                 }
+                // Đang lật để gọi mà bị úp thì lượt gọi đó hết, không thành công cũng không bị vô hiệu.
+                self.summon.take_if(|t| t.card == o && !t.negated);
             }
             Pose::Attack => (c.up, c.guard) = (true, false),
             Pose::Defense => (c.up, c.guard) = (true, true),

@@ -371,9 +371,8 @@ impl State {
                 self.mv(u, Zone::Grave, 0, Why::Rule);
             }
         } else if t.how == How::Flip {
+            // Đã ngửa từ lúc gọi, và giữ thế mà một lá đáp vừa đổi (DB 24013).
             self.actor = Some(t.seat);
-            let c = self.m(u);
-            (c.up, c.guard) = (true, false);
             self.settle();
             self.emit(Some(t.card), Fact::Flipped);
             self.emit(Some(t.card), Fact::Summoned(How::Flip));

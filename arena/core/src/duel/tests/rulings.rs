@@ -135,3 +135,46 @@ fn a_coin_needs_one_side_the_deck_can_pay() {
     d.go(Act::Summon, m);
     assert!(d.may_use(m), "mặt sấp không rút");
 }
+/// Quái đang lật để gọi mà bị đổi thế thì giữ thế mới; bị úp thì lượt gọi đó hết (DB 24013).
+#[test]
+fn a_monster_turned_while_being_flip_summoned_stays_turned() {
+    let flips = |d: &Duel| {
+        let hit = |n: &&Note| n.fact == Fact::Summoned(How::Flip);
+        d.past.iter().filter(hit).count()
+    };
+    // Lượt lật không bị vô hiệu: AH-02 chặn AH-13.
+    for (code, up) in [("PN4", false), ("CN8", true)] {
+        let mut s = real();
+        let (m, save) = (s.wall(0, "X5", false), s.hand(0, "AH-02"));
+        let (trap, turn) = (s.set(1, "AH-13"), s.set(1, code));
+        let mut d = s.duel();
+        d.go(Act::Flip, m);
+        flow(&mut d, &[(trap, 0), (save, 0), (turn, 0)], &[m]);
+        let c = d.live.c(m);
+        assert_eq!((c.zone, c.up, c.guard), (Zone::Monster, up, true), "{code}");
+        assert_eq!(flips(&d), usize::from(up), "{code}");
+    }
+    // Úp xuống trước khi AH-13 giải: không còn lượt lật nào để vô hiệu.
+    let mut s = real();
+    let m = s.wall(0, "TG-09", false);
+    let (trap, down) = (s.set(1, "AH-13"), s.set(1, "RP8"));
+    let mut d = s.duel();
+    d.go(Act::Flip, m);
+    flow(&mut d, &[(trap, 0), (down, 0)], &[m]);
+    let c = d.live.c(m);
+    assert_eq!(
+        (c.zone, c.up, c.guard, flips(&d)),
+        (Zone::Monster, false, true, 0)
+    );
+}
+/// DB 24013, 8166: quái đang lật để gọi đã là quái ngửa, nên BR-17 đếm nó.
+#[test]
+fn a_monster_being_flip_summoned_counts_as_face_up() {
+    let mut s = real();
+    let (m, answer) = (s.wall(0, "BR-05", false), s.set(0, "BR-17"));
+    let trap = s.set(1, "AH-13");
+    let mut d = s.duel();
+    d.go(Act::Flip, m);
+    flow(&mut d, &[(trap, 0), (answer, 0)], &[]);
+    assert_eq!((d.lp(1), d.live.c(m).up), (7100, true));
+}
