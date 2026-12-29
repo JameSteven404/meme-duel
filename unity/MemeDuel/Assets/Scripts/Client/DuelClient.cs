@@ -388,7 +388,6 @@ namespace MemeDuel
                 if(dealing)SkipDeal();
                 else if(isReview)ToggleReview();
                 else if(stage.Busy)stage.CancelScene();
-                else if(human)CommandKey(KeyCode.Space);
                 return;
             }
             if(dealing)return;

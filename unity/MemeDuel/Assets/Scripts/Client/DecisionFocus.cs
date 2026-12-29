@@ -90,7 +90,7 @@ namespace MemeDuel
         {
             if(!canPlay||!clickableBoard||WithoutPanels||prints.HeldToInspect||carry!=null||pendingDrop!=null)return;
             int before=picked;
-            if(key==KeyCode.H||key==KeyCode.Space){
+            if(key==KeyCode.H){
                 if(!FreeTurn&&!DrawerOpen)return;
                 if(DrawerOpen&&DrawerFolded)Unfold();
                 Hint();

@@ -175,6 +175,7 @@ namespace MemeDuel
         void Answer(int n)
         {
             if(!canPlay||n<0||n>=Picks.Length)return;
+            answeredAt=Mouse;
             if(NetworkMatch){PlayOnline(n);return;}
             FinishMoveSave();
             try{Answered(n,Engine.Play(Board.rev,n));}

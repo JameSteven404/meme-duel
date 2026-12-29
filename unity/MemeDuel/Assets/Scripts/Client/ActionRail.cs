@@ -119,7 +119,10 @@ namespace MemeDuel
         float trayOpened;
         // The tray opens where the hand was. A press already on its way to a card must not answer.
         bool TraySettled=>uiTime-trayOpened>.25f;
-        bool PointerReady=>trayBoard==Board&&(isAudit||TraySettled);
+        // The next card of the same question may follow at once. Only the second press of a double click may not.
+        Vector2 answeredAt;
+        bool NextPick=>packet.view.ask.picked>0&&(Mouse-answeredAt).sqrMagnitude>400;
+        bool PointerReady=>trayBoard==Board&&(isAudit||TraySettled||NextPick);
         // Every panel of a duel: night blue, a thin edge, no ornament.
         static void Pane(Rect r,float radius=6){Border(r,C(0x101629,.97f),C(0x44568c),radius,2);}
         bool Choice(Rect r,string label,string price,Color tone,bool main,bool focused=false,string key=null,int size=20)
