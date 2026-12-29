@@ -112,7 +112,7 @@ namespace MemeDuel
                 case Overlay.ConfirmChapter: ReplacementPanel(true);break;
                 case Overlay.ConfirmNew:
                     if(page==Place.Setup&&episode<0){ReplacementPanel(false);break;}
-                    Confirm("Bắt đầu ván mới?","Bạn còn một ván đang chơi trong chế độ này. Ván mới sẽ thay bản lưu đó.","Chơi ván mới",()=>{if(page==Place.Arena)RestartMatch(false);else if(episode<0)OpenFreeToss(menuFree);else StartGame(episode,true,queuedAnswer);});break;
+                    Confirm("Bắt đầu ván mới?","Bạn còn một ván đang chơi trong chế độ này. Ván mới sẽ thay bản lưu đó.","Chơi ván mới",()=>{if(page==Place.Arena){if(episode<0){if(RematchAllowed())OpenToss(()=>RestartMatch(true));}else RestartMatch(false);}else if(episode<0)OpenFreeToss(menuFree);else StartGame(episode,true,queuedAnswer);});break;
                 case Overlay.Abandon:
                     Confirm("Rời khi chưa lưu?", "Nước vừa đi hoặc phần thưởng mới có thể mất. Bạn có thể quay lại để thử lưu lần nữa.",
                         "Rời không lưu",()=>{needsSave=false;Home();});break;
