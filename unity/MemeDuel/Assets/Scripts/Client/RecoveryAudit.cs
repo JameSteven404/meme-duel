@@ -339,7 +339,7 @@ namespace MemeDuel
             EndDeal();FinishMoveSave();
             Verify(Board.rev==0&&match.level==1&&match.tape.seed!=981&&match.tape.decks[0].id=="meo"
                 &&match.tape.decks[1].id=="ai-hoi","a new game keeps the pair and deals a new hand");
-            first=File.ReadAllText(table);
+            first=File.ReadAllText(table);ulong dealt=match.tape.seed;
             var oldAttributes=File.GetAttributes(table);
             File.SetAttributes(table,oldAttributes|FileAttributes.ReadOnly);
             try{
@@ -368,7 +368,7 @@ namespace MemeDuel
             Verify(File.ReadAllText(table+".bak")==first&&Directory.GetFiles(Journal.Root,"*.new").Length==0,"backup and no temporary leftovers");
             File.WriteAllText(table,"{bad save");
             var rescued=ReadMatch("table",out var initial);
-            Verify(initial.rev==0&&rescued.tape.seed==981&&Journal.NeedsRecovery("table"),"recover legal backup");
+            Verify(initial.rev==0&&rescued.tape.seed==dealt&&Journal.NeedsRecovery("table"),"recover legal backup");
             Verify(Journal.Warning?.Contains("ván đấu")==true&&!Journal.Warning.Contains("table"),"describe recovered slot without its storage key");
             LoadGame("table");
             Verify(SaveGame()&&!Journal.NeedsRecovery("table"),"resume and save recovered position");

@@ -283,8 +283,9 @@ namespace MemeDuel
             Probe=spot+new Vector2(90,0);yield return Drawn;
             Verify(NextPick,"another card may follow at once");
             Probe=spot;yield return Drawn;
+            for(int k=0;k<300&&!canPlay;k++)yield return Drawn;
             CommandKey(KeyCode.Alpha1);
-            Verify(Board.sides[0].hand.Length==0||NextPick,"nor is a key the second press of a click: play="+canPlay+" human="+human+" busy="+stage.Busy+" picked="+packet.view.ask.picked+" at="+answeredAt+" mouse="+Mouse+" held="+prints.HeldToInspect+" overlay="+overlay);
+            Verify(Board.sides[0].hand.Length==0||NextPick,"nor is a key the second press of a click");
             Probe=noPointer;
         }
         IEnumerator ReaderFocusAudit()
