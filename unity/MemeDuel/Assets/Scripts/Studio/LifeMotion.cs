@@ -110,7 +110,6 @@ namespace MemeDuel
             hitInk.SetVector("_Damage",new Vector4(near*edge,far*edge,striking?1:0,FinishingStrike?1:0));
             hitInk.SetVector("_Ink",hue);
             Composite(hitInk,1);
-            DirectNumber();
         }
     }
 }

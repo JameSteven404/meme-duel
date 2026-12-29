@@ -79,6 +79,9 @@ namespace MemeDuel
         Station attacker,defender;
         int faceDefender;
         Vector3 strikeUnit,strikeSide;
+        // The points that the blow takes, as they are written, and the seat that pays them.
+        string toll;
+        int owed,payer;
         public bool Acting(Station z)
         {
             if(!Busy||Finale||reduced)return false;
@@ -101,6 +104,9 @@ namespace MemeDuel
             foreach(var exit in exits)if(exit.zone==slot)return;
             exits.Add(new Removal(slot,cue,before));
         }
+        // Over a card in defence, from the last of the run until the blow is spent.
+        internal float Shield=>Striking&&Fighting&&previousView.sides[Shot.dest].units[Shot.target].guard?
+            Ease(-.30f,-.16f,StrikeAge)*(1-Ease(.20f,.38f,StrikeAge)):0;
         static Vector3 Over(Station zone)=>zone.at+Vector3.up*(.080f+zone.lift*.41f);
         void StartStrike()
         {
@@ -111,7 +117,8 @@ namespace MemeDuel
             dst=defender!=null?Over(defender):DefendedPoint(c.dest);
             strikeUnit=dst-src;strikeUnit.y=0;strikeUnit.Normalize();
             strikeSide=Vector3.Cross(strikeUnit,Vector3.up);
-            faceDefender=-1;
+            faceDefender=-1;toll=null;
+            foreach(var e in goalView.cues)if(e.kind=="damage"&&e.way=="by_battle"&&e.n>0){owed=e.n;payer=e.side;toll="−"+owed;}
             if(defender!=null){
                 var f=previousView.sides[c.dest].units[c.target];
                 if(!f.hidden)faceDefender=f.id;
@@ -374,6 +381,12 @@ namespace MemeDuel
             var u=(b-a).normalized;
             float weight=Ease(0,.30f,k)*(1-Ease(.62f,.80f,k));
             if(weight>0)StrikePath(a+u*52,Vector2.Lerp(a+u*92,b-u*52,Ease(0,.46f,k)),DuelClient.Charge(Shot.side),weight);
+            float guard=Shield;
+            if(guard>0){
+                float size=52*(1+.2f*Throb(StrikeAge,-.02f,.04f,.24f));
+                DuelClient.StanceIcon(b,true,size*1.12f,Alpha(C(0x060b18),.85f*guard));
+                DuelClient.StanceIcon(b,true,size,Alpha(Ivory,guard));
+            }
             float after=StrikeAge*FightPace-Freeze;
             if(StrikeAge<0)return;
             // Printed at full size while everything stands still, then it flies off along the blow.

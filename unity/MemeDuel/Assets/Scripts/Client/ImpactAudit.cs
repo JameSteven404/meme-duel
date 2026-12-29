@@ -408,6 +408,26 @@ namespace MemeDuel
             }
             profile.reduced=profile.stillCards=false;Apply();
         }
+        // The big number of a blow: when it stands, and from where to where it goes.
+        float tollFrom,tollTo;
+        Vector2 tollStart,tollEnd;
+        void WatchToll(string source,string rendered,Rect area,GUIStyle style)
+        {
+            if(area.width!=590||!stage.Striking)return;
+            if(tollFrom<0){tollFrom=stage.StrikeAge;tollStart=area.center;}
+            tollTo=stage.StrikeAge;tollEnd=area.center;
+        }
+        // There with the blow, and at the counter of the one who pays when that starts to run.
+        void CheckToll(string name,float counts)
+        {
+            var paid=Array.Find(Board.cues,e=>e.kind=="damage"&&e.way=="by_battle");
+            Debug.Log("TOLL "+name+" "+paid.n+" from "+tollFrom+" "+tollStart+" to "+tollTo+" "+tollEnd);
+            Verify(paid.n>0==tollFrom>=0,"a number only when the blow takes points "+name);
+            if(paid.n<=0)return;
+            var goal=LifeFrame(paid.side).center;
+            Verify(tollFrom<.12f&&tollTo<=counts&&tollTo>counts-.12f,"the number stays until the points run "+name+" "+tollFrom+" "+tollTo);
+            Verify(Vector2.Distance(tollEnd,goal)<.6f*Vector2.Distance(tollStart,goal),"the number flies to the counter "+name+" "+tollStart+" "+tollEnd);
+        }
         IEnumerator FightTest()
         {
             profile.shortEffects=profile.reduced=false;profile.shake=0;
@@ -422,6 +442,9 @@ namespace MemeDuel
                 Verify(stage.Swallowing(0)+stage.Swallowing(1)==0&&stage.Gape(0)==0&&stage.Gape(1)==0,
                     "fresh replay has no pending bite "+what);
                 bool left=false,right=false;
+                var before=Board;
+                int shields=0;
+                tollFrom=-1;G.Drawn+=WatchToll;
                 var heard=audioBus.Heard;
                 audioBus.Heard=kind=>{
                     heard?.Invoke(kind);
@@ -433,6 +456,10 @@ namespace MemeDuel
                     for(int n=0;n<900&&(playingReplay||stage.Busy);n++){
                         yield return Drawn;
                         if(stage.Striking&&shot<marks.Length&&stage.StrikeAge>=marks[shot])Snap(what+"-"+(shot++).ToString("00"));
+                        if(stage.Striking&&stage.StrikeAge is >=0 and <.15f){
+                            Verify(stage.Shield==(before.sides[stage.Shot.dest].units[stage.Shot.target].guard?1:0),"a shield only over a card in defence "+what);
+                            if(stage.Shield>0)shields++;
+                        }
                         peakLeft=Math.Max(peakLeft,stage.Swallowing(0));
                         peakRight=Math.Max(peakRight,stage.Swallowing(1));
                         left|=stage.Swallowing(0)>0;right|=stage.Swallowing(1)>0;
@@ -442,8 +469,10 @@ namespace MemeDuel
                         Verify(left&&right&&pops==2,"two mouths, one open and one close "+pops+
                             " at"+beats+" queued "+peakLeft+"/"+peakRight);
                     }
-                }finally{audioBus.Heard=heard;}
+                }finally{audioBus.Heard=heard;G.Drawn-=WatchToll;}
                 Verify(shot==marks.Length&&stage.AtRest,"filmed "+what);
+                Verify(what!="fight-wall"||shields>0,"the wall shows its shield");
+                CheckToll(what,1.20f);
                 FightContact(clip,what);
             }
         }
@@ -548,6 +577,7 @@ namespace MemeDuel
                 bool released=false,impact=false,settled=false,emptied=false;
                 int checkedFrames=0;
                 var marks=new[]{-.325f,-.094f,.053f,.133f,.253f,.32f,.454f};
+                tollFrom=-1;G.Drawn+=WatchToll;
                 for(int n=0;n<1350&&(playingReplay||stage.Busy);n++){
                     yield return Drawn;
                     Verify(!stage.SealShown,"wrong win cause");
@@ -593,6 +623,8 @@ namespace MemeDuel
                         Snap(key+"-hit-"+seen);impact=true;hits++;
                     }
                 }
+                G.Drawn-=WatchToll;
+                CheckToll(key,key=="hit-final"?1.10f:1.20f);
                 Verify(Board.rev==endStep&&stage.AtRest&&!stage.Busy&&stage.DefendingSeat<0,"settled "+key);
                 Verify(hits==(key=="heal"?0:1)&&warnings==(key=="hit-final"?1:0),"impact and warning count "+key);
                 Verify(settled==(key!="heal")&&emptied==(key=="hit-final"),"the count was seen "+key+" "+settled+" "+emptied);

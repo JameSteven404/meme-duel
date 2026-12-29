@@ -144,7 +144,7 @@ namespace MemeDuel
         }
         // Each plate owns its player's corner. The companion's face hangs over its left end,
         // the rival's only a little: their extra deck lies right next to it.
-        Rect LifeFrame(int seat,float shown=1)
+        internal static Rect LifeFrame(int seat,float shown=1)
         {
             float x=seat==0?64:1352;
             // Your own ends before the workshop pile.
