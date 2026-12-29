@@ -180,13 +180,13 @@ namespace MemeDuel
                 G.Place(r,power);
                 Border(r,chosen?Color.Lerp(Card,color,.21f):Hot(r)?Lit:Panel,chosen?color:Thin,5,2);
                 if(chosen)Box(R(r.x+2,r.y+2,r.width-4,4),color);
-                Mid(r,power,18,color);
+                Mid(r,power,18,chosen?Ivory:color);
                 if(Hit(r,power))FilterBook(bookOwner,g);
             }
         }
         void EmptyBookCards()
         {
-            Border(R(48,272,1504,576),Panel,Thin);
+            Box(R(48,272,1504,576),Panel,4);
             Racing(780,420,20,Mint);
             Mid(R(240,468,1120,48),BookCopy("book.cards.empty"),27,Ivory);
             Mid(R(240,522,1120,48),BookCopy("book.cards.obtain"),18,Pale,Face.Plain,14);
@@ -235,7 +235,7 @@ namespace MemeDuel
             var grade=AlbumTone(leaf.grade);
             var card=db.cards[leaf.index];
             string power=AlbumRules.Powers[leaf.grade];
-            Border(R(992,208,560,640),Panel,Thin,6);
+            Box(R(992,208,560,640),Panel,4);
             Box(R(993,209,558,4),grade,2);
             Text(R(1016,227,254,32),BookCopy("book.cards.grade")+"    "+power,18,grade,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
             Right(R(1272,227,256,32),DuelLanguage.Exact(card.Kind)+"    /    "+card.original.code,17,Pale,Face.Bold,13);

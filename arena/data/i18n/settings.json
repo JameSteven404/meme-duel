@@ -105,7 +105,7 @@
    "Gira una carta"
   ],
   "muted": [
-   "Đang tắt tiếng. Chọn Nghe để dùng lại các mức âm lượng trên.",
+   "Đang tắt tiếng. Bật lại để dùng các mức âm lượng trên.",
    "Sound is muted. Turn it back on to hear your saved levels.",
    "ミュート中です。音声をオンにすると、設定した音量で再生されます。",
    "음소거 상태입니다. 소리를 켜면 설정한 음량으로 재생됩니다.",
@@ -402,19 +402,6 @@
    "Sauvegarde automatique",
    "Automatisches Speichern",
    "Salvataggio automatico"
-  ],
-  "music-source": [
-   "Nguồn âm thanh",
-   "Audio credits",
-   "サウンドの出典",
-   "사운드 출처",
-   "音频来源",
-   "音訊來源",
-   "Créditos de audio",
-   "Créditos de áudio",
-   "Crédits audio",
-   "Audio-Credits",
-   "Crediti audio"
   ],
   "music-credit": [
    "Nhạc: ACE Music. Nhạc cụ trong tiếng động: MS Basic (MuseScore)",

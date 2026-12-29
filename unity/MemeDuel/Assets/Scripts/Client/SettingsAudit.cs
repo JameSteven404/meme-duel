@@ -54,7 +54,7 @@ namespace MemeDuel
             SettingsKey(KeyCode.RightArrow);StepVolume(true);StepVolume(true);
             EndVolumeDrag(true);
             Verify(profile.effects==.4f&&!previewOpen&&ReadProfile().muted,"fine and coarse steps keep mute");
-            yield return Press("Nghe");
+            yield return Press("M");
             yield return Press("Lật bài");
             Verify(!profile.muted&&Mathf.Approximately(audioBus.ClipGain,.2f)&&previewOpen&&previewIndex==0,"unmute restores levels");
             SettingsKey(KeyCode.DownArrow);
@@ -135,7 +135,7 @@ namespace MemeDuel
             Verify(profileDirty&&ReadProfile().effects==.45f&&Mathf.Approximately(audioBus.ClipGain,.2f),"live drag uses memory only");
             EndVolumeDrag();
             Verify(!profileDirty&&ReadProfile().effects==.4f,"drag commits on release");
-            yield return Press("Tắt tiếng");
+            yield return Press("M");
             Verify(profile.muted&&audioBus.ClipGain==0&&!controls.Exists(c=>c.label=="Lật bài"),"mute blocks preview");
             yield return CheckAudioInput();
 
@@ -182,6 +182,12 @@ namespace MemeDuel
             yield return Press("Trận đấu");
             CheckSettingsControls();
             Snap("settings-duel");
+            SettingsKey(KeyCode.DownArrow);SettingsKey(KeyCode.RightArrow);yield return Drawn;yield return Drawn;
+            Verify(settingsFocus==0&&ReadProfile().reduced,"right turns a switch on");
+            SettingsKey(KeyCode.RightArrow);yield return Drawn;yield return Drawn;
+            Verify(profile.reduced,"right leaves it on");
+            SettingsKey(KeyCode.LeftArrow);yield return Drawn;yield return Drawn;
+            Verify(!ReadProfile().reduced,"left turns it off");
             foreach(var choice in new[]{("Lớn",1),("Thường",0),("Rất lớn",2)}){
                 yield return Press(choice.Item1);
                 Verify(profile.readerScale==choice.Item2&&ReadProfile().readerScale==choice.Item2,
@@ -189,18 +195,16 @@ namespace MemeDuel
             }
             yield return Press("Nhẹ");
             yield return Press("Rút gọn");
-            // Three rows end in "Tắt". The clips have the first one, the hints the last one.
-            yield return HitPoint(controls.Find(c=>c.label=="Tắt").rect.center,"clips off");
+            yield return Press("Ảnh GIF trong lá");
             Verify(profile.stillCards&&ReadProfile().stillCards&&profile.shake==1&&profile.coach,"saved still cards");
-            yield return Press("Tắt");
-            // The clock's row has the one before the hints.
-            yield return HitPoint(controls.FindLast(c=>c.label=="Tắt"&&c.rect.y<controls.FindLast(d=>d.label=="Tắt").rect.y).rect.center,"clock off");
+            yield return Press("Gợi ý trên bàn");
+            yield return Press("Giới hạn giờ với máy");
             Verify(profile.untimed&&ReadProfile().untimed,"saved without a clock");
-            yield return Press("Giảm");
+            yield return Press("Giảm chuyển động");
             Verify(stage.reduced&&stage.Shake==0&&profile.shake==1&&profile.shortEffects&&!profile.coach&&
-                !controls.Exists(c=>c.label=="Nhẹ"),"reduced motion overrides shake");
+                !controls.Exists(c=>c.label is "Nhẹ" or "Ảnh GIF trong lá"),"reduced motion overrides shake");
             Snap("settings-reduced");
-            yield return Press("Đầy đủ");
+            yield return Press("Giảm chuyển động");
             Verify(!stage.reduced&&stage.Shake==.43f&&profile.shortEffects,"restore separate motion choices");
             yield return Press("Đặt lại mục này");
             Back();yield return Drawn;
@@ -229,7 +233,9 @@ namespace MemeDuel
 
             var measure=new GUIContent();
             var overflow=new SortedSet<string>();
+            bool credited=false;
             G.Drawn=(source,rendered,area,style)=>{
+                credited|=source==SoundCredit;
                 if(G.Block||area.yMin<150||area.yMax>829||string.IsNullOrWhiteSpace(source))return;
                 int sample=settingsTab==2?Array.IndexOf(readerLabels,source):-1;
                 if(sample>=0&&style.fontSize!=ReaderPointSize(sample))
@@ -266,6 +272,7 @@ namespace MemeDuel
                     }
                 }
                 Verify(overflow.Count==0,"settings overflow "+string.Join(" | ",overflow));
+                Verify(credited,"the makers of the sound are named");
             }finally{
                 G.Drawn=null;DuelLanguage.Select(profile.language);
             }

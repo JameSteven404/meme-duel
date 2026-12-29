@@ -18,7 +18,6 @@ namespace MemeDuel
         float RuinTime=>strike.Last?StrikeTiming.RuinTime(OutroTime,FallsAt,FallsAt+StoneArt.FallSpread+Sinking):OutroTime;
         // The sound of the collapse has its big fall this far in.
         const float QuakeLead=.60f;
-        internal const float EndShade=.40f;
         // Every blow of the collapse and how hard the table takes it.
         static readonly (float at,float power)[] tremors={(0,.42f),(CracksAt,.26f),(CracksAt+.17f,.34f),(CracksAt+.34f,.45f),(FallsAt,Ruin),(FallsAt+.42f,.62f),(FallsAt+.80f,.48f)};
         bool closing,worded,quaked;
@@ -204,17 +203,14 @@ namespace MemeDuel
                 for(int i=0;i<hand.Length;i++)if(RuinTime<BreaksAt(hand.Length,i))
                     FlatPrint(hand[i],HandLayout.Bounds(seat,hand.Length,i,reviewHand),HandLayout.Angle(seat,hand.Length,i),1,Team(seat));
             }
-            // Nothing covers the table while it falls. The light shade of the result comes in at the very end,
-            // and a replay goes back to its table.
-            float last=Ease(endingLength-.45f,endingLength,t),leave=1-Ease(endingLength-.25f,endingLength,t);
-            if(!reviewHand)Box(R(0,0,1600,900),C(0x020617,EndShade*last));
+            // Nothing covers the table while it falls, and the result stands in the dark that it leaves.
+            float leave=1-Ease(endingLength-.25f,endingLength,t);
             float wordTime=ResultWordAt;
             float a=Ease(wordTime,wordTime+.12f,t)*leave;
             if(a<=0)return;
             Color key=goalView.winner==0?Mint:goalView.winner==1?Rose:Sun;
             var centre=new Vector2(800,420);
             Box(R(0,300,1600,240),Alpha(Ink,.62f*a));
-            Box(R(0,300,1600,5),Alpha(key,a));Box(R(0,535,1600,5),Alpha(key,a));
             if(goalView.winner==0){hue=key;VictoryConfetti(centre,Mathf.InverseLerp(wordTime,wordTime+1.5f,t),a,720);}
             var saved=GUI.matrix;
             // It lands from close up and keeps drifting a little.
@@ -222,8 +218,8 @@ namespace MemeDuel
             GUI.matrix=saved*Matrix4x4.TRS(centre,Quaternion.identity,new Vector3(size,size,1))*Matrix4x4.Translate(-centre);
             var word=goalView.winner==0?"BẠN THẮNG!":goalView.winner==1?"THUA RỒI":"HÒA";
             var area=Central(centre,1380,220);
-            Mid(new Rect(area.x+8,area.y+10,area.width,area.height),word,168,Alpha(Ink,a),Face.Smash,64);
-            Mid(area,word,168,Alpha(key,a),Face.Smash,64);
+            Mid(new Rect(area.x+8,area.y+10,area.width,area.height),word,168,Alpha(Ink,a),Face.Title,64);
+            Mid(area,word,168,Alpha(key,a),Face.Title,64);
             GUI.matrix=saved;
         }
     }

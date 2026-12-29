@@ -91,7 +91,8 @@ namespace MemeDuel
                 ActionMenu();
                 if(Board!=snapshot||page!=Place.Arena)return;
             }
-            if(!isReview&&Board.chain.Length>0)ChainCounter();
+            // The tray and the reader already show a single link. A lesson teaches the list, so it keeps it.
+            if(!isReview&&Board.chain.Length>(studying?0:1))ChainCounter();
             if(!isReview)FieldDuringDuel(was||covered);
             if(!was&&!covered&&overlay==Overlay.None&&!isReview&&hasChoice&&Inside&&!Consumed&&
                Event.current.type==EventType.MouseDown&&Event.current.button==0){

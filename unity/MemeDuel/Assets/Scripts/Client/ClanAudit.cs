@@ -253,11 +253,10 @@ namespace MemeDuel
             yield return Press("Giảm chuyển động");yield return Waited(.3f);
             yield return Compare("pause-again",Shown(true),true,true);
             yield return Press("Cài đặt");yield return Press("Trận đấu");
-            // The clips have the first row with these two values.
-            yield return HitPoint(controls.Find(c=>c.label=="Tắt").rect.center,"clips off");
+            yield return Press("Ảnh GIF trong lá");
             Verify(profile.stillCards&&!profile.reduced,"the clips go off from the pause menu");
             yield return Compare("pause-off",Shown(true),false,true);
-            yield return HitPoint(controls.Find(c=>c.label=="Bật").rect.center,"clips on");yield return Waited(.3f);
+            yield return Press("Ảnh GIF trong lá");yield return Waited(.3f);
             Verify(!profile.stillCards,"the clips go on from the pause menu");
             yield return Compare("pause-on",Shown(true),true,true);
             Back();Back();Verify(overlay==Overlay.None,"back at the table");

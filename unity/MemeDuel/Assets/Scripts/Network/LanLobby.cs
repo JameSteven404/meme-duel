@@ -126,7 +126,7 @@ namespace MemeDuel
             if(page!=Place.Rooms)return;
             if(Block||overlay!=Overlay.None)ConcealRoomCodes();
             DrawRoomDeck();
-            Border(R(752,136,800,664),Panel,Thin,18);
+            Box(R(752,136,800,664),Panel,4);
             if(roomInstallError!=null){
                 Mid(R(784,336,736,56),"CHƯA THỂ MỞ PHÒNG LAN",28,Sun,Face.Smash);
                 Text(R(832,408,640,112),roomInstallError,20,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,16);
@@ -160,7 +160,7 @@ namespace MemeDuel
         void DrawRoomDeck()
         {
             bool locked=RoomLocked;
-            Border(R(48,136,680,664),Panel,Thin,18);
+            Box(R(48,136,680,664),Panel,4);
             var plan=db.PlayPlan(roomDeck);
             var shown=db.PlayDeck(roomDeck);
             int id=MenuCover(2,roomDeck,shown);
@@ -173,8 +173,7 @@ namespace MemeDuel
             Text(R(248,200,448,56),shown.name,32,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,18);
             Para(R(248,264,448,80),plan.plan,17,Ivory,Face.Plain,14);
             Text(R(248,344,448,32),DuelFamiliar.Names[roomOutfit.familiar]+"     /     "+DuelLanguage.Display(StoneArt.Name(StoneArt.Shown(roomOutfit.skin))),16,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);
-            ReviewCount(shown,R(248,384,248,40),false);
-            if(!locked&&Button(R(504,384,192,40),"Xem từng lá",null,true,15))OpenRoster(shown);
+            if(!locked&&Button(R(248,384,192,40),"Xem từng lá",null,true,15))OpenRoster(shown);
             Box(R(80,440,616,2),Thin);
             if(locked){
                 Text(R(80,464,616,40),"LỐI CHƠI",18,Sun,Face.Smash);
@@ -236,7 +235,7 @@ namespace MemeDuel
                 enterIP=!enterIP;AcceptRoomAddress();
             }
             Right(R(1040,392,480,40),enterIP?"Dùng địa chỉ của chính máy này":"Chọn Wi-Fi hoặc Ethernet đang kết nối",15,Pale,Face.Plain,13);
-            if(Button(R(784,608,736,64),"TẠO PHÒNG LAN",Mint,CanHostHere,22,true)){
+            if(Button(R(784,608,736,64),"TẠO PHÒNG LAN",Sun,CanHostHere,22,true)){
                 GUI.FocusControl(null);AcceptRoomAddress();OpenRoom(true,Address,null);
             }
         }

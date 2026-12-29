@@ -199,7 +199,7 @@ namespace MemeDuel
             Text(R(r.x+102,r.y+10,r.width-122,r.height-51),BookPackTitle(offer.pack.key),21,on?Ivory:Pale,
                 Face.Bold,TextAnchor.MiddleLeft,true,14,true);
             Text(R(r.x+102,r.yMax-45,r.width-119,32),BookCopy(offer.pack.featured.Length>0?"book.featured":"book.shared"),16,
-                tone,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
+                on?Ivory:tone,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
             var label="book/pack/"+i;
             G.Place(r,label);
             if(!Hit(r,label))return false;
@@ -256,7 +256,7 @@ namespace MemeDuel
             var pack=PackNow.pack;
             var quote=new PackQuote(bookView,policy,pack.key,chooseBox);
             bool promised=bookView.promises.Contains(pack.key);
-            Border(R(1046,206,506,640),Panel,Thin,6);
+            Box(R(1046,206,506,640),Panel,4);
             Text(R(1074,224,450,60),BookCopy("book.quantity"),26,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,16,true);
             if(AmountOption(1074,1,!chooseBox)||AmountOption(1308,policy.box,chooseBox))return;
             string slots=pack.common==policy.size?string.Format(BookCopy("book.any"),policy.size):

@@ -146,7 +146,7 @@ namespace MemeDuel
             var r=R(seat==0?176:1184,344,240,272);
             bool won=CoinLanded&&toss.chooser==seat;
             Border(r,won?Band:Panel,won?Team(seat):Thin,10,won?2:1);
-            Mid(R(r.x+16,r.y+16,208,40),seat==0?"Bạn":"Đối thủ",22,Team(seat));
+            Mid(R(r.x+16,r.y+16,208,40),seat==0?"Bạn":"Đối thủ",22,OwnerText(seat));
             int side=seat==0?toss.mine:1-toss.mine;
             CoinFace(new Vector2(r.center.x,r.y+128),128,side);
             Mid(R(r.x+16,r.y+208,208,40),CoinSides[side],22,Ivory);
@@ -189,7 +189,7 @@ namespace MemeDuel
             Mid(R(200,152,1200,64),mine?"Bạn được quyền chọn":"Đối thủ được quyền chọn",40,Team(toss.chooser),Face.Bold,20);
             if(toss.first>=0){
                 Border(R(480,728,640,80),Band,Team(toss.first),10,2);
-                Mid(R(496,728,608,80),toss.first==0?"BẠN ĐI TRƯỚC":"ĐỐI THỦ ĐI TRƯỚC",32,Team(toss.first),Face.Bold,16);
+                Mid(R(496,728,608,80),toss.first==0?"BẠN ĐI TRƯỚC":"ĐỐI THỦ ĐI TRƯỚC",32,OwnerText(toss.first),Face.Bold,16);
                 return;
             }
             TossTime();

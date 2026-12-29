@@ -46,34 +46,6 @@ namespace MemeDuel
             return setupPet??profile.familiar;
         }
 
-        // Show counts for copies, just as the adjacent main and extra totals do.
-        Deck countedDeck;
-        int countedArt;
-        string countedLabel;
-        bool countedComplete;
-        void ReviewCount(Deck deck,Rect rect,bool alignRight)
-        {
-            if(countedDeck!=deck||countedArt!=prints.ArtRevision){
-                countedArt=prints.ArtRevision;
-                int personal=0;
-                int Count(string[] zone){
-                    int result=0;
-                    foreach(string key in zone){
-                        int id=db.Id(key);
-                        if(prints.Matched(id))result++;
-                        if(prints.PrivateArt(id))personal++;
-                    }
-                    return result;
-                }
-                countedDeck=deck;
-                int matched=Count(deck.main)+Count(deck.extra),all=deck.main.Length+deck.extra.Length;
-                countedLabel="Có ảnh "+matched+" / "+all+(personal>0?"  ·  "+personal+" ảnh riêng":" lá");
-                countedComplete=matched==all;
-            }
-            var tint=countedComplete?Mint:Sun;
-            if(alignRight)Right(rect,countedLabel,15,tint,Face.Bold,12);
-            else Text(rect,countedLabel,15,tint,Face.Bold);
-        }
         int CoverCard(int index,Deck deck)
         {
             if(db.IsCurated(index))return db.Id(db.curated[index-db.decks.Length].face);
@@ -95,7 +67,7 @@ namespace MemeDuel
         void FullArtPicks()
         {
             int selected=settingsAway?pickAway:pickHome;
-            var accent=settingsAway?Rose:Mint;
+            var accent=settingsAway?RoseText:Mint;
             for(int i=0;i<db.curated.Length;i++){
                 var item=db.curated[i];
                 var row=R(48,200+i*127,640,117);
@@ -109,7 +81,7 @@ namespace MemeDuel
                     Box(R(row.xMax-110,row.y+17,91,36),accent,6);
                     Mid(R(row.xMax-110,row.y+17,91,36),who,16,Ink);
                 }else if(i==(settingsAway?pickHome:pickAway)){
-                    Right(R(row.xMax-166,row.y+17,143,36),settingsAway?"Bạn":"Máy",16,settingsAway?Mint:Rose);
+                    Right(R(row.xMax-166,row.y+17,143,36),settingsAway?"Bạn":"Máy",16,settingsAway?Mint:RoseText);
                 }
                 if(Hit(row,"Chọn "+item.deck.name)){
                     if(settingsAway)pickAway=i;
@@ -119,12 +91,9 @@ namespace MemeDuel
                     }
                 }
             }
-            Box(R(48,732,640,116),C(0x101f40),11);
-            Racing(71,758,13,Mint);
-            Text(R(112,738,552,40),"Lá nào trong các bộ này cũng có ảnh meme.",17,Ivory,Face.Bold);
             if(settingsAway)
-                Text(R(72,782,600,48),"Mở “"+StockLabel+"” để tập chơi hoặc dùng bộ đã tự chỉnh.",16,Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
-            else if(Button(R(64,784,608,48),"Chỉnh bộ trong kho bài",null,true,17,true))OpenLibrary(true);
+                Text(R(48,800,640,48),"Mở “"+StockLabel+"” để tập chơi hoặc dùng bộ đã tự chỉnh.",16,Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
+            else if(Button(R(48,800,640,48),"Chỉnh bộ trong kho bài",null,true,17,true))OpenLibrary(true);
         }
 
         Deck roster;
@@ -207,7 +176,7 @@ namespace MemeDuel
                 var entry=db.cards[id];
                 var slot=R(96+177*(n%RosterColumns),130+215*(n/RosterColumns),169,206);
                 bool hot=Hot(slot);
-                var tone=entry.kind=="spell"?Mint:entry.kind=="trap"?Rose:entry.extra?Sky:Sun;
+                var tone=entry.kind=="spell"?Mint:entry.kind=="trap"?RoseText:entry.extra?Sky:Sun;
                 Border(slot,hot?Lit:C(0x111f41),hot?Ivory:Thin,9,hot?2:1);
                 prints.Artwork(R(slot.x+20,slot.y+10,130,130),id);
                 Box(R(slot.x+6,slot.y+143,25,20),tone,4);
@@ -225,7 +194,7 @@ namespace MemeDuel
             if(page==Place.Arena)Text(R(96,784,840,48),"Danh sách khi vào trận, không theo thứ tự rút.",18,Mint,Face.Bold,TextAnchor.MiddleLeft,true,14);
             else Text(R(96,784,840,48),members.Count+" mã khác nhau    /    "+help,17,flagged?Sun:Pale,Face.Bold);
             if(pages>1)rosterPage=G.Page(R(952,784,224,48),rosterPage,pages);
-            if(Button(R(1216,784,288,48),"Quay lại",Mint,true,18))ClosePopup();
+            if(Button(R(1216,784,288,48),"Quay lại",null,true,18))ClosePopup();
         }
     }
 }

@@ -56,7 +56,7 @@ namespace MemeDuel
                 "Mặt sấp. Rút 2 lá và mất 500 LP.","Xúc xắc • 5","3 mặt ngửa • +900 công","Xúc xắc ra 4, rút 1 lá.",
                 "Nước 7     /     Mã bàn  A113 52F0","Bước 8 • Nước đi không còn hợp lệ.",
                 "Mèo Cau Có tấn công","1–8  /  885 lá","Xem 885 lá","Bộ chính     /     Đang có 2 trên 3 bản cho phép","Bộ chính   ·   Đã có 2 bản",
-                "Có ảnh 40 / 50 lá","Có ảnh 40 / 50  ·  3 ảnh riêng","40 lá chính    /    15 lá phụ","Sang 35 bộ mẫu","Đã trở lại lượt 3.",
+                "40 lá chính    /    15 lá phụ","Sang 35 bộ mẫu","Đã trở lại lượt 3.",
                 "Đã khóa mép. 35% ảnh nằm ngoài khung. Kéo để căn lại hoặc chọn Trọn ảnh nếu thiếu chữ.","Không phát được ván. Bản ghi hỏng ở nước 12.",
                 "Mở bộ khác sẽ bỏ thay đổi chưa lưu trong “"+custom+"”."
             }){

@@ -134,16 +134,6 @@
   "client.practiceLearned": [
    "num"
   ],
-  "client.practicePersonal": [
-   "raw"
-  ],
-  "client.practiceUnknown": [
-   "raw"
-  ],
-  "client.practiceProgress": [
-   "num",
-   "num"
-  ],
   "client.practiceComplete": [
    "label"
   ],
@@ -1323,45 +1313,6 @@
    "Terminé    /    Étapes • {0}",
    "Geübt    /    Schritte • {0}",
    "Provato    /    Passi • {0}"
-  ],
-  "client.practicePersonal": [
-   "{0}  ·  Ảnh riêng",
-   "{0}  ·  Custom art",
-   "{0}  ·  カスタム画像",
-   "{0}  ·  개인 이미지",
-   "{0}  ·  自用图",
-   "{0}  ·  自用圖",
-   "{0}  ·  Imagen propia",
-   "{0}  ·  Imagem própria",
-   "{0}  ·  Image personnelle",
-   "{0}  ·  Eigenes Bild",
-   "{0}  ·  Immagine personale"
-  ],
-  "client.practiceUnknown": [
-   "{0}  ·  Chưa rõ",
-   "{0}  ·  Unverified",
-   "{0}  ·  未確認",
-   "{0}  ·  미확인",
-   "{0}  ·  待核实",
-   "{0}  ·  待確認",
-   "{0}  ·  Sin verificar",
-   "{0}  ·  Sem verificação",
-   "{0}  ·  À vérifier",
-   "{0}  ·  Ungeprüft",
-   "{0}  ·  Da verificare"
-  ],
-  "client.practiceProgress": [
-   "Ảnh khớp meme trong bài mẫu    {0} / {1}",
-   "Meme images matched in this example    {0} / {1}",
-   "お手本でミームと画像が一致    {0} / {1}",
-   "예시에서 밈과 이미지 일치    {0} / {1}",
-   "示范中与梗相符的图片    {0} / {1}",
-   "示範中與迷因相符的圖片    {0} / {1}",
-   "Imágenes que coinciden con el meme en este ejemplo    {0} / {1}",
-   "Imagens que correspondem aos memes no exemplo    {0} / {1}",
-   "Images conformes au mème dans cet exemple    {0} / {1}",
-   "Geprüfte Meme-Bilder in dieser Übung    {0} / {1}",
-   "Immagini dei meme verificate per questo esercizio    {0} / {1}"
   ],
   "client.practiceComplete": [
    "Đã tập xong {0}. Bạn có thể đánh tiếp với máy.",

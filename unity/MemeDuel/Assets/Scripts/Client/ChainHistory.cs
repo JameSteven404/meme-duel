@@ -65,7 +65,7 @@ namespace MemeDuel
             if(pages>1)chainHistoryPage=G.Page(R(left,bottom,207,46),chainHistoryPage,pages);
             float hint=left+(pages>1?227:5);
             Text(R(hint,bottom,panel.xMax-387-hint,48),"Bấm lá để đọc chi tiết",16,Pale,Face.Plain,TextAnchor.MiddleLeft,true,12);
-            if(Button(R(panel.xMax-362,bottom,314,48),"Trở lại nhật ký",Mint,true,17))
+            if(Button(R(panel.xMax-362,bottom,314,48),"Trở lại nhật ký",null,true,17))
             {
                 chainFocus=-1;
                 chainHistoryPage=0;
@@ -76,7 +76,7 @@ namespace MemeDuel
         {
             bool visible=(uint)link.id<(uint)db.cards.Length;
             Color accent=OwnerText(link.side);
-            if(visible&&Hot(area))Box(Inset(area,2),C(0x203760),8);
+            if(visible&&Hot(area))Box(Inset(area,2),Band,8);
             var badge=R(area.x+12,area.y+27,48,42);
             Border(badge,Ink,accent,8);
             Mid(badge,"#"+number,18,accent,Face.Bold,13);

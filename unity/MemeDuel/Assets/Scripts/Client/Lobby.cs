@@ -40,7 +40,7 @@ namespace MemeDuel
             (Face.Bold, 15, Titles),
             (Face.Plain, 15, Titles),
             (Face.Plain, 17, Titles),
-            (Face.Smash, 37, "KHO BÀI"),
+            (Face.Title, 40, "KHO BÀI"),
             (Face.Smash, 20, "SỬA BỘ"),
             (Face.Smash, 19, Titles),
             (Face.Bold, 18, Titles + "LÁ"),
@@ -99,7 +99,7 @@ namespace MemeDuel
             yield return null;
             var off=C(0x6d7796);
             foreach(var (mine,hot,rim) in new[]{(true,false,Mint),(false,false,RoseText),(true,false,PhaseGold),
-                (true,true,PhaseGold),(true,true,Mint),(true,false,FocusGold),(true,true,FocusGold)}){SealFace(mine,hot,rim);yield return null;}
+                (true,true,PhaseGold),(true,true,Mint),(true,false,FocusGold),(true,true,FocusGold),(true,false,CoolLine),(true,true,CoolLine)}){SealFace(mine,hot,rim);yield return null;}
             foreach(var (size,hot,rim) in new[]{(224,false,Mint),(224,false,CoolLine),(224,false,Sun),(224,false,RoseText),(224,true,Color.white),
                 (160,false,CoolLine),(160,false,BrassLight),(160,false,Mint),(160,false,off),(160,true,Color.white)}){DialFace(size,hot,rim);yield return null;}
         }
@@ -116,11 +116,12 @@ namespace MemeDuel
         void Header(string caption,bool onRoom=false)
         {
             if(!onRoom)DarkBackdrop();
-            Box(R(0,0,1600,112),C(0x101629,onRoom?.80f:.92f));Box(R(0,110,1600,2),Thin);
+            Box(R(0,0,1600,112),C(0x101629,onRoom?.80f:.92f));
             if(Arrow(R(Edge,32,48,48),-1))Back();
             Picture(R(120,36,238,40),Tile("meme-duel"));
-            Box(R(376,36,2,40),Thin);
-            Text(R(400,28,page==Place.Setup?208:page==Place.Book?500:832,56),caption,28,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,16);
+            // The name leans like the logo. Some screens have controls beside it. Marks over a capital need the height.
+            Text(R(384,12,page==Place.Setup?224:page==Place.Rooms||page==Place.ClipRoom?336:500,88),caption.ToUpperInvariant(),
+                40,Ivory,Face.Title,TextAnchor.MiddleLeft,false,20);
             if(Button(R(1248,32,144,48),"Cách chơi",null,true,16))Pop(Overlay.Help);
             if(Button(R(1408,32,144,48),"Cài đặt",null,true,16))Pop(Overlay.Options);
         }
@@ -156,8 +157,9 @@ namespace MemeDuel
             if(mine!=null){
                 var pin=R(Edge,200,640,48);
                 bool active=profile.custom!=null;
-                Border(pin,active?Band:Hot(pin)?Lit:Panel,active?Mint:Sun,5,2);
-                MenuSymbol(6,Edge+36,224,Sun,active?Band:Card);
+                Color fill=active?Band:Hot(pin)?Lit:Panel;
+                Border(pin,fill,active?Mint:Sun,5,2);
+                MenuSymbol(6,Edge+36,224,Sun,fill);
                 SummaryText(R(Edge+72,200,342,48),mine.name,18,Ivory,Face.Bold,14,TextAnchor.MiddleLeft,true);
                 Right(R(Edge+420,200,202,48),"Bộ tự chọn",17,active?Mint:Sun,Face.Bold,14);
                 G.Place(pin,"Bộ tự chọn");
@@ -169,7 +171,7 @@ namespace MemeDuel
                 var plan=db.plans[n];
                 var here=R(Edge,(mine==null?200:256)+row*step,640,step-8);
                 bool sel=n==selected&&(settingsAway||profile.custom==null);
-                var col=settingsAway?Rose:Mint;
+                var col=settingsAway?RoseText:Mint;
                 Border(here,sel?Band:Hot(here)?Lit:Panel,sel?col:Thin,4,2);
                 if(sel)Box(R(here.x,here.y+9,5,here.height-18),col,2);
                 Mid(R(here.x+8,here.y,56,here.height),(n+1).ToString("00"),24,sel?col:Mute,Face.Number);
@@ -196,7 +198,7 @@ namespace MemeDuel
         void MatchSide(bool rival,int index,Deck deck)
         {
             var r=R(rival?1184:720,568,368,88);
-            var tone=rival?Rose:Mint;
+            var tone=rival?RoseText:Mint;
             bool selected=rival==settingsAway;
             Border(r,selected?Lit:Hot(r)?Band:Panel,selected?tone:Thin,6,2);
             prints.Artwork(R(r.x+10,578,68,68),MenuCover(rival?1:0,index,deck));
@@ -228,14 +230,13 @@ namespace MemeDuel
             var selectedPlan=db.PlayPlan(selected);
             var example=MenuCover(settingsAway?1:0,selected,d);
             const float left=720,right=1552;
-            Border(R(left,136,right-left,416),Panel,Thin,6,2);
-            var face=R(left+24,160,229,368);
+            Box(R(left,136,right-left,416),Panel,4);
+            var face=R(left+24,176,229,229f*Prints.FaceH/Prints.FaceW);
             prints.DrawFace(face,example,11);
             if(Hit(face,"Chi tiết chủ lực"))Inspect(example);
             const float x=1000,w=528;
-            var accent=settingsAway?Rose:Mint;
+            var accent=settingsAway?RoseText:Mint;
             Text(R(x,160,256,24),settingsAway?"ĐỐI THỦ":"BỘ ĐANG CHỌN",16,accent,Face.Bold);
-            ReviewCount(d,R(x+264,160,w-264,24),true);
             SummaryText(R(x,188,w,64),DuelLanguage.DeckName(d.name),36,Ivory,Face.Bold,16,TextAnchor.MiddleLeft,true);
             Text(R(x,256,w-176,48),d.main.Length+" lá chính    /    "+d.extra.Length+" lá phụ",18,Pale,Face.Bold);
             if(Button(R(x+w-160,256,160,48),"Xem từng lá",null,true,16))OpenRoster(d);
@@ -312,7 +313,7 @@ namespace MemeDuel
                 int j=i-first;
                 float x=Edge+(j%3)*(wide+16),y=200+j/3*184;
                 var rect=R(x,y,wide,168);
-                var color=i<5?StylesColor[i]:i%3==0?Rose:i%3==1?Sky:Sun;
+                var color=i<5?StylesColor[i]:i%3==0?RoseText:i%3==1?Sky:Sun;
                 bool hot=Hot(rect);
                 Border(rect,hot?Lit:Panel,hot?color:Thin,6,2);
                 ArchiveArt(x,y,e.codes[0],color);
@@ -336,12 +337,12 @@ namespace MemeDuel
                     stage.Selection==null?"Thắng ngay khi đủ năm mảnh trên tay.":"Đã chọn clip X1 trên máy cho lần chơi này.",
                     16,Pale,Face.Bold,TextAnchor.MiddleLeft,true,13);
                 var call=R(1256,628,272,48);
-                Border(call,active?C(0x2b3769):C(0x1b2447),active?Ivory:Thin,4,2);
+                Keycap(call,active);
                 Mid(R(1264,628,224,48),"Xem Phá Phong Ấn",18,Ivory,Face.Smash);
                 Chevron(new Vector2(1504,652),1,Ivory,7);
                 if(Hit(feature,"Xem Phá Phong Ấn")){TrySealReplay();return;}
             }else{
-                Border(R(48,568,1504,168),Panel,Thin,13);
+                Box(R(48,568,1504,168),Panel,4);
                 ArchiveArt(48,568,"LK-02",Mint);
                 Text(R(216,592,600,48),"Ai đáp trả sau sẽ xử lý trước",25,Mint,Face.Smash);
                 Text(R(216,648,600,56),"Bài học về chuỗi cho bạn tự đáp trả ngay trên bàn đấu.",17,Pale,Face.Bold,TextAnchor.MiddleLeft,true,14);

@@ -168,7 +168,7 @@ namespace MemeDuel
                     if(stage.Busy)stage.CancelScene();
                     yield return Drawn;
                     yield return Press("Tạm dừng");yield return Press("Cài đặt");
-                    yield return Press("Giảm");yield return Press("Đã xong");yield return Press("TIẾP TỤC");
+                    yield return Press("Giảm chuyển động");yield return Press("Đã xong");yield return Press("TIẾP TỤC");
                 }
                 count++;
             }

@@ -405,10 +405,10 @@ namespace MemeDuel
                 yield return Demonstrate("Quay lại");
                 Verify(page==Place.Mascots&&profile.skin==0,"back to the wardrobe");
             }else{
-                yield return Demonstrate("M2");
+                yield return Demonstrate("2");
                 Verify(profile.catForm==1&&ReadProfile().catForm==1,"alternate cat shape");
                 yield return Observe("wardrobe-scarf",50);
-                yield return Demonstrate("M1");
+                yield return Demonstrate("1");
                 Verify(profile.catForm==0&&ReadProfile().catForm==0,"return to the first cat");
                 yield return Observe("wardrobe-seat",35);
             }
@@ -486,6 +486,7 @@ namespace MemeDuel
             Verify(Board.active==1&&Asks&&Array.Exists(Picks,p=>p.act=="pass"),"defender has priority");
             int asked=Board.rev;
             yield return Observe("reply-prompt",63);
+            Verify(controls.Exists(c=>c.label=="Xem chuỗi")==Board.chain.Length>1,"a single link has no list beside the table");
             if(!recording){
                 yield return Press("drawer/fold");
                 Verify(DrawerFolded&&!TrayOverHand,"a folded tray gives the hand back");

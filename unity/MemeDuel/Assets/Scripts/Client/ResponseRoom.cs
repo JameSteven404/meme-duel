@@ -78,6 +78,7 @@ namespace MemeDuel
                         float x=j%2==0?r.x:r.xMax,y=j<2?r.y:r.yMax,dx=j%2==0?26:-26,dy=j<2?26:-26;
                         Line(x,y,x+dx,y,ink,wide);Line(x,y,x,y+dy,ink,wide);
                     }
+                    if(packet.view.chain.Length<2)continue;
                     var tag=R(r.center.x-20,r.y-15,40,28);
                     Border(tag,tone,Ink,7,2);
                     Mid(tag,LinkTag(k+1),17,Color.white,Face.Bold,12);
@@ -109,7 +110,7 @@ namespace MemeDuel
             }
             float bottom=panel.yMax-80;
             if(pages>1)chainPage=G.Page(R(left,bottom,211,47),chainPage,pages);
-            if(Button(R(panel.xMax-358,bottom,310,52),"Về bàn đấu",Mint,true,19))ClosePopup();
+            if(Button(R(panel.xMax-358,bottom,310,52),"Về bàn đấu",null,true,19))ClosePopup();
         }
     }
 }

@@ -44,7 +44,7 @@ namespace MemeDuel
         static Color ChainTone(string status,Color accent)
         {
             switch(status){
-                case "negated":return C(0xff617e);
+                case "negated":return DuelClient.RoseText;
                 case "lost":case "blocked":return C(0xffc253);
                 case "applied":return Mint;
                 case "ended":return Pale;
@@ -65,9 +65,7 @@ namespace MemeDuel
             // The live board beneath this layer still shows the public decision.
             Box(R(0,0,1600,900),C(0x04091b,(wasReply?.79f:.76f)*opacity));
             string title=Attaching?"LẬP CHUỖI":Sealing?"CHỐT CHUỖI":"GIẢI QUYẾT";
-            Mid(R(357,20,886,72),title,44,Alpha(accent,opacity),Face.Bold,27);
-            float clear=Width(DuelLanguage.Display(title),44,Face.Bold)*.5f+44;
-            foreach(int side in new[]{-1,1})DuelClient.VerticalPointer(800+side*clear,56,!Resolving,Alpha(accent,opacity),13,4);
+            Mid(R(357,8,886,96),title,44,Alpha(accent,opacity),Face.Title,27);
 
             int n=VisibleLinks,count=Mathf.Min(WindowLinks,n);
             int start=Mathf.Clamp(currentLink-2,0,n-count);
@@ -83,8 +81,8 @@ namespace MemeDuel
             int source=ResultSource-1;
             for(int j=0;j<n;j++)DrawLinkRow(j,t,opacity*RowAlpha(j),j==source);
             if(source>=0)DrawCause(source,ChainTone(OutcomeAt(currentLink),Rose),opacity,t);
-            if(start>0)Mid(R(RowsX,96,RowsWidth,32),"+"+start,22,Alpha(Pale,opacity),Face.Bold);
-            if(start+count<n)Mid(R(RowsX,772,RowsWidth,32),"+"+(n-start-count),22,Alpha(Pale,opacity),Face.Bold);
+            if(start>0)MoreLinks(106,start,opacity);
+            if(start+count<n)MoreLinks(766,n-start-count,opacity);
             // A returning card passes under the one that takes its place.
             for(int j=0;j<n;j++)if(j!=currentLink)DrawLinkCard(j,t,opacity);
             DrawLinkCard(currentLink,t,opacity);
@@ -96,8 +94,16 @@ namespace MemeDuel
         static void DrawWords(string said,int side,float shown)
         {
             var words=R(264,804,1096,84);
-            Border(words,Alpha(C(0x0c1330),shown),Alpha(Team(side),shown),10,2);
+            Box(words,Alpha(G.Panel,shown),4);
+            Box(R(words.x,words.y,6,words.height),Alpha(Team(side),shown),2);
             Text(R(words.x+20,words.y+6,words.width-40,words.height-12),said,23,Alpha(Ivory,shown),Face.Plain,TextAnchor.MiddleCenter,true,15,true);
+        }
+        // The links outside the window, on the axis of the numbered ones.
+        static void MoreLinks(float y,int count,float shown)
+        {
+            var area=R(RowsX+14,y,52,32);
+            Box(area,Alpha(G.Panel,shown),4);
+            Mid(area,"+"+count,22,Alpha(Pale,shown),Face.Bold,14);
         }
         float RowY(int index)=>ChainMiddle+(index-chainMid)*RowPitch;
         float RowAlpha(int index)=>1-Mathf.InverseLerp(2.05f,2.6f,Mathf.Abs(index-chainMid));
@@ -110,19 +116,20 @@ namespace MemeDuel
             Color owner=Team(link.side),tone=ChainTone(status,owner);
             bool active=index==currentLink&&!Sealing;
             float y=RowY(index);
-            alpha*=active&&Attaching?Ease(0,.3f,t):Resolving&&index>currentLink&&!cause?.62f:1;
+            alpha*=active&&Attaching?Ease(0,.3f,t):Resolving&&index>currentLink&&!cause?.72f:1;
             var row=R(RowsX,y-RowHeight*.5f,RowsWidth,RowHeight);
             if(alpha>.5f)chainRects.Add((index,row));
-            Border(row,Alpha(active?C(0x1b2853):C(0x0c1330),alpha),Alpha(active||cause?tone:C(0x44568c),alpha),10,active||cause?3:2);
-            // The link that joins this row to the one above it.
-            if(index>0)Border(R(RowsX+31,row.y-22,18,30),Alpha(Ink,alpha*RowAlpha(index-1)),Alpha(owner,alpha*RowAlpha(index-1)),9,4);
+            Box(row,Alpha(active?G.Band:G.Panel,alpha),4);
+            if(active||cause)Box(R(row.x,row.y,6,row.height),Alpha(owner,alpha),2);
             var badge=R(RowsX+14,y-26,52,52);
-            Border(badge,Alpha(owner,alpha),Alpha(Ink,alpha),12,3);
+            // From the number above down to this one.
+            if(index>0)Line(badge.center.x,badge.yMax-RowPitch,badge.center.x,badge.y,Alpha(owner,alpha*RowAlpha(index-1)),4);
+            Box(badge,Alpha(owner,alpha),4);
             Mid(badge,(index+1).ToString(),30,Alpha(Ink,alpha),Face.Number,18);
             Border(RowFace(y),Alpha(Ink,alpha),Alpha(C(0x44568c),alpha),5,1);
             float x=RowsX+176,width=row.xMax-x-18;
             Text(R(x,y-44,width,46),db.Shown(link.id),24,Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,false,15,true);
-            Text(R(x,y+6,130,32),link.side==0?"Bạn":"Đối thủ",18,Alpha(owner,alpha),Face.Bold,TextAnchor.MiddleLeft,false,13);
+            Text(R(x,y+6,130,32),link.side==0?"Bạn":"Đối thủ",18,Alpha(DuelClient.OwnerText(link.side),alpha),Face.Bold,TextAnchor.MiddleLeft,false,13);
             string result=LinkResult(status);
             var plate=R(x+136,y+4,width-136,36);
             if(result==null){
@@ -132,7 +139,7 @@ namespace MemeDuel
                     Alpha(Ivory,alpha),Face.Bold,TextAnchor.MiddleLeft,false,12,true);
                 return;
             }
-            Box(plate,Alpha(tone,.16f*alpha),8);
+            Box(plate,Alpha(Ink,.35f*alpha),4);
             Mid(plate,result,19,Alpha(tone,alpha),Face.Bold,13);
         }
         // From the link that stopped the effect up to the one it stopped.

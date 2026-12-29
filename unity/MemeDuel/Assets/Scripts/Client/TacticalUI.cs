@@ -39,7 +39,7 @@ namespace MemeDuel
                 var link=Board.chain[i];
                 float y=area.y+34+LinkPitch*(i-first),h=LinkPitch-3;
                 bool last=i==n-1;
-                Box(R(area.x+3,y,area.width-6,h),last?C(0x1b2853):Card,4);
+                Box(R(area.x+3,y,area.width-6,h),last?Band:Card,4);
                 Box(R(area.x+3,y,4,h),OwnerInk(link.side));
                 Mid(R(area.x+9,y,26,h),(i+1).ToString(),20,OwnerText(link.side),Face.Number,13);
                 float art=h-6,left=studying?64:75;
@@ -70,7 +70,7 @@ namespace MemeDuel
         {
             Place(r,key);
             bool hot=Hot(r);
-            Border(r,hot?C(0x2b3769):Card,hot?Ivory:tone,4,2);
+            Border(r,hot?Bright:Band,hot?Ivory:tone,4,2);
             if(words)Label(r,key,14,Ivory);
             else if(hot){
                 var tip=R(ReplayBar.x,ReplayBar.y-42,145,36);
@@ -241,16 +241,16 @@ namespace MemeDuel
             Box(R(0,895,1600*stage.BeatProgress,5),accent);
         }
         // Who played, what was left, and a crown for the winner. The own side is always on the left.
-        void FinalPlate(int seat)
+        void FinalPlate(int seat,float y)
         {
-            var r=R(seat==0?452:808,432,340,68);
+            var r=R(seat==0?452:808,y,340,64);
             bool won=Board.winner==seat;
-            Border(r,Ink,won?Sun:Alpha(Team(seat),.6f),8,won?3:2);
+            Box(r,Panel,4);
             var face=stage.Badge(seat);
-            if(face)Picture(R(r.x+8,r.y+4,60,60),face);
-            Text(R(r.x+76,r.y+6,204,26),DuelLanguage.DeckName(seat==0?match.home:match.away),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
-            Text(R(r.x+76,r.y+34,36,28),"LP",16,OwnerText(seat),Face.Bold,TextAnchor.MiddleLeft,false,12);
-            Text(R(r.x+114,r.y+30,166,34),Board.sides[seat].lp.ToString(),29,won?Color.white:Pale,Face.Count,TextAnchor.MiddleLeft,false,18);
+            if(face)Picture(R(r.x+8,r.y+2,60,60),face);
+            Text(R(r.x+76,r.y+4,204,26),DuelLanguage.DeckName(seat==0?match.home:match.away),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
+            Text(R(r.x+76,r.y+32,36,28),"LP",16,OwnerText(seat),Face.Bold,TextAnchor.MiddleLeft,false,12);
+            Text(R(r.x+114,r.y+28,166,34),Board.sides[seat].lp.ToString(),29,won?Color.white:Pale,Face.Count,TextAnchor.MiddleLeft,false,18);
             if(won)Crown(new Vector2(r.xMax-34,r.center.y));
         }
         static void Crown(Vector2 c)
@@ -270,50 +270,58 @@ namespace MemeDuel
             resultEnter=false;G.Touch?.Invoke();
             return true;
         }
+        // The result stands where the half of the loser fell: above the cards that won, or below them.
         void ResultView()
         {
-            Box(R(0,0,1600,900),C(0x020617,DuelStage.EndShade));
-            Color key=Board.winner==0?Mint:Board.winner==1?Rose:Sun;
-            Border(R(386,145,828,587),Panel,key,21,2);
-            // Online revisions count only this seat's replies, including
-            // automatic passes. Both players know the round and turn.
-            string totals=NetworkMatch
-                ?DuelLanguage.Exact("VÁN")+" "+roomRound+"     /     "+DuelLanguage.Display("Lượt "+Board.turn).ToUpperInvariant()
-                :"LƯỢT "+Board.turn+"     /     "+Board.rev+" NƯỚC ĐI";
-            Mid(R(445,189,710,49),totals,17,Pale);
-            Mid(R(422,242,758,126),Board.winner==0?"BẠN THẮNG!":Board.winner==1?"THUA RỒI":"HÒA",71,key,Face.Smash);
+            // A room also has a deck to choose, so it stays in the middle.
+            float top=NetworkMatch||Board.winner<0?248:Board.winner==0?24:464;
+            bool whole=!stage.TableGone(0)&&!stage.TableGone(1);
+            if(whole)Box(R(0,0,1600,900),C(0x020617,.4f));
+            if(NetworkMatch){
+                Box(R(0,192,1600,512),Alpha(Ink,.8f));
+                Mid(R(445,204,710,28),DuelLanguage.Exact("VÁN")+" "+roomRound,17,Pale);
+            }else if(whole)Box(R(0,top-24,1600,392),Alpha(Ink,.8f));
+            string word=Board.winner==0?"BẠN THẮNG!":Board.winner==1?"THUA RỒI":"HÒA";
+            // Taller than its letters, for the two marks over one capital.
+            var area=R(300,top-24,1000,200);
+            var level=GUI.matrix;
+            G.Rotate(-4,area.center);
+            Mid(R(area.x+7,area.y+8,area.width,area.height),word,96,Ink,Face.Title,32);
+            Mid(area,word,96,Board.winner==0?Mint:Board.winner==1?Rose:Sun,Face.Title,32);
+            GUI.matrix=level;
             // A completed chapter can still have a pending album credit.
             // Its dialogue and replay remain available while the proof waits.
             bool retryWin=FreeWinPending;
             bool notice=retryWin||winReceiptPending&&savedAtEnd&&episode>=0&&!isReview&&!NetworkMatch&&Board.winner==0;
             bool prize=episode>=0&&Board.winner==0&&!needsSave&&!notice;
-            Mid(R(435,prize?358:373,730,prize?36:50),VictoryLabel(Board),23,Ivory,Face.Bold,15);
-            if(!needsSave&&!notice){FinalPlate(0);FinalPlate(1);}
+            Mid(R(435,top+146,730,34),VictoryLabel(Board),23,Ivory,Face.Bold,15);
+            if(!needsSave&&!notice){FinalPlate(0,top+184);FinalPlate(1,top+184);}
             if(NetworkMatch){NextRoundPanel();return;}
             bool story=episode>=0;
             if(needsSave&&!string.IsNullOrEmpty(saveIssue)){
-                Text(R(442,429,717,75),saveIssue,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,13);
-                if(MainButton(R(452,528,696,64),"Thử lưu kết quả",Sun,true,20))SaveGame();
-                if(Button(R(452,608,696,48),"Rời không lưu"))Pop(Overlay.Abandon);
+                Text(R(442,top+184,717,64),saveIssue,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,13);
+                if(MainButton(R(452,top+256,340,64),"Thử lưu kết quả",Sun,true,20))SaveGame();
+                if(Button(R(808,top+256,340,64),"Rời không lưu"))Pop(Overlay.Abandon);
                 return;
             }
-            if(notice)Text(R(442,429,717,75),PendingWinMessage,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,13);
+            if(notice)Text(R(442,top+184,717,64),PendingWinMessage,17,Sun,Face.Bold,TextAnchor.MiddleCenter,true,13);
             if(prize){
-                Picture(R(390,137,144,144),Award(episode));
-                Mid(R(435,394,730,32),"Đã nhận   /   "+Current.prize,20,Sun,Face.Bold,15);
+                Picture(R(240,top+24,144,144),Award(episode));
+                Text(R(180,top+176,264,48),Current.prize,18,Sun,Face.Bold,TextAnchor.UpperCenter,true,13);
             }
-            if(paidGame==match)Text(R(435,662,730,62),PaidLine(),20,Sun,Face.Bold,TextAnchor.MiddleCenter,false,13,true);
-            if(MainButton(R(452,528,696,64),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23)){
+            // A card in the middle of the table can lie behind this line.
+            if(paidGame==match)Outlined(R(435,top+328,730,32),PaidLine(),20,Sun,Face.Bold,min:13,verbatim:true);
+            if(MainButton(R(452,top+256,340,64),story?(Board.winner==0?"XEM ĐOẠN KẾT":"THỬ LẠI"):"ĐẤU LẠI",Sun,true,23)){
                 if(story)BeginLines(episode,Board.winner==0?1:2);
                 else if(Training)RestartMatch(false);
                 else if(RematchAllowed())OpenToss(()=>RestartMatch(true));
                 return;
             }
-            if(Button(R(452,608,340,48),retryWin?"Thử lưu kết quả":"Xem lại ván này")){
+            if(Button(R(808,top+256,166,64),retryWin?"Thử lưu kết quả":"Xem lại ván này")){
                 if(retryWin)RetryFreeWin();else LoadReplay(match);
                 return;
             }
-            if(Button(R(808,608,340,48),"Về sảnh"))LeaveResult();
+            if(Button(R(982,top+256,166,64),"Về sảnh"))LeaveResult();
         }
         // The buttons of the result and Escape go the same way: ask first when something is not saved.
         void LeaveResult(){if(needsSave&&!string.IsNullOrEmpty(saveIssue)||FreeWinPending)Pop(Overlay.Abandon);else Home();}

@@ -29,7 +29,7 @@ namespace MemeDuel
         void ChoosePoolCard(int index){poolPick=index;Inspect(PackList[index]);}
         void PackContents()
         {
-            Border(R(132,52,1336,796),Panel,Thin,6,2);
+            Box(R(132,52,1336,796),Panel,4);
             Text(R(170,74,970,56),BookPackTitle(PackNow.pack.key),32,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,19,true);
             if(Button(R(1234,76,198,52),BookCopy("book.close"),null,true,18)){BackPackDesk();return;}
             var cards=PackList;
@@ -81,7 +81,7 @@ namespace MemeDuel
         }
         void PackRates()
         {
-            Border(R(184,52,1232,796),Panel,Thin,6,2);
+            Box(R(184,52,1232,796),Panel,4);
             Text(R(228,73,900,60),BookCopy("book.rates"),29,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,19,true);
             if(Button(R(1176,77,194,54),BookCopy("book.close"),null,true,18)){BackPackDesk();return;}
             var policy=PackRules;

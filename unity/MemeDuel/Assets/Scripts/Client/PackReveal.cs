@@ -262,8 +262,7 @@ namespace MemeDuel
         static bool PackCommand(Rect area,string name,string label,bool main=false,bool enabled=true)
         {
             bool hot=enabled&&Hot(area);
-            Color fill=!enabled?C(0x121830):main?(hot?Color.Lerp(Sun,Ivory,.35f):Sun):hot?Lit:Card;
-            Border(area,fill,hot?Ivory:enabled&&main?Sun:Thin,6,2);
+            Keycap(area,hot,enabled,enabled&&main);
             SummaryText(Inset(area,7),label,19,!enabled?Mute:main?Ink:Ivory,Face.Bold,12,TextAnchor.MiddleCenter,true);
             return PackHit(area,name,enabled);
         }
@@ -323,7 +322,7 @@ namespace MemeDuel
                 Mid(number,(i+1).ToString("00"),small?19:22,Ivory,Face.Count);
                 if(rare){
                     var tag=small?R(area.x,area.y+24,area.width,24):R(area.center.x-1,area.y,area.width*.46f,52);
-                    Mid(tag,AlbumRules.Powers[r.best[i]],small?15:18,tint);
+                    Mid(tag,AlbumRules.Powers[r.best[i]],small?15:18,current?Ivory:tint);
                 }
                 if(r.opened[i]>0)Box(R(area.x+5,area.yMax-8,(area.width-10)*r.opened[i]/r.size,4),Mint,2);
                 if(PackHit(area,"reveal/pack/"+i,!r.Busy&&!current)){

@@ -1077,20 +1077,23 @@ namespace MemeDuel
         {
             Picture(R(0, 0, 1600, 900), StoneArt.Wall());
             Box(R(0, 0, 1600, 112), C(0x101629, .92f));
-            Box(R(0, 110, 1600, 2), Rail);
         }
 
         void Header(Action exit)
         {
             var back = R(48, 32, 48, 48);
             bool hot = Hot(back);
-            Border(back, hot ? Lit : Card, hot ? Ivory : Thin, 4, 2);
+            Keycap(back, hot);
             Chevron(back.center, -1, Ivory, 9);
             if (Hit(back, "Quay lại") && !Escape(false)) exit();
-            Text(R(120, 28, 288, 56), isEditor ? "SỬA BỘ BÀI" : "KHO BÀI", 28, Ivory, Face.Bold);
+            string name = isEditor ? "SỬA BỘ BÀI" : "KHO BÀI";
+            float room = isEditor ? 432 : 288;
+            int size = 40;
+            while (size > 20 && Width(name, size, Face.Title) > room - 3) size--;
+            Text(R(120, 12, room, 88), name, size, Ivory, Face.Title);
             if (!isEditor)
             {
-                Text(R(144 + Mathf.Min(288, Width(DuelLanguage.Display("KHO BÀI"), 28, Face.Bold)), 34, 128, 48), db.Playable + " LÁ", 18, Pale, Face.Bold);
+                Text(R(144 + Width(name, size, Face.Title), 34, 128, 48), db.Playable + " LÁ", 18, Pale, Face.Bold);
                 DrawSampleButton();
                 if (Button(R(1352, 32, 200, 48), "SỬA BỘ", Sun, true, 20, true))
                 {
@@ -1403,8 +1406,7 @@ namespace MemeDuel
             if (db.cards[id].original.held) return "Chờ duyệt";
             if (prints.NeedsRepair(id)) return "Cần lưu lại";
             if (prints.Customized(id)) return prints.IsPrivate(id) ? "Ảnh riêng" : "Đã căn";
-            if (prints.Pending(id)) return "Chờ ảnh";
-            return prints.Expanded(id) ? "Mở rộng" : null;
+            return prints.Pending(id) ? "Chờ ảnh" : null;
         }
 
         internal void AnimatedArt()
@@ -1418,16 +1420,16 @@ namespace MemeDuel
             string pending = "Chờ ảnh  " + pendingCount, expanded = "Mở rộng  " + expandedCount,
                 animated = "Tranh động  " + animatedCount, verified = "Đã khớp  " + verifiedCount;
             var (cells, size) = Spread(row, 16, pending, expanded, animated, verified);
-            ArtOption(cells[0], ArtFilter.Pending, pending, pendingCount, Sun, size);
-            ArtOption(cells[1], ArtFilter.Expanded, expanded, expandedCount, Sky, size);
-            ArtOption(cells[2], ArtFilter.Animated, animated, animatedCount, Mint, size);
-            ArtOption(cells[3], ArtFilter.Verified, verified, verifiedCount, Mint, size);
+            ArtOption(cells[0], ArtFilter.Pending, pending, pendingCount, size);
+            ArtOption(cells[1], ArtFilter.Expanded, expanded, expandedCount, size);
+            ArtOption(cells[2], ArtFilter.Animated, animated, animatedCount, size);
+            ArtOption(cells[3], ArtFilter.Verified, verified, verifiedCount, size);
         }
 
-        void ArtOption(Rect r, ArtFilter option, string title, int count, Color color, int size)
+        void ArtOption(Rect r, ArtFilter option, string title, int count, int size)
         {
             bool active = artFilter == option;
-            if (!Button(r, title, active ? color : (Color?)null, active || count > 0, size)) return;
+            if (!(active ? Tab(r, title, true, size) : Button(r, title, null, count > 0, size))) return;
             artFilter = active ? ArtFilter.All : option;
             Filter();
         }
@@ -1450,7 +1452,7 @@ namespace MemeDuel
         {
             float w = isEditor ? 336 : 432;
             Rect panel = R(48, 128, w, 720);
-            Border(panel, Slab, Rail, 6, 2);
+            Box(panel, Slab, 4);
             NavigationBar(R(64, 136, w - 32, 40));
             if (selected < 0)
             {
@@ -1499,7 +1501,7 @@ namespace MemeDuel
         void PinButton(Rect r)
         {
             bool pinned = pins.Contains(selected);
-            if (Button(r, pinned ? "Bỏ ghim" : "Ghim lá", pinned ? Sun : (Color?)null, !readOnly, 16)) TogglePin();
+            if (Button(r, pinned ? "Bỏ ghim" : "Ghim lá", null, !readOnly, 16)) TogglePin();
         }
 
         void Gallery()
@@ -1520,7 +1522,7 @@ namespace MemeDuel
             }
             if (Button(isEditor ? R(end - 248, 128, 104, 48) : R(end - 208, 128, 88, 48), FilterCount == 0 ? "Bộ lọc" : "Lọc (" + FilterCount + ")",
                 FilterCount > 0 ? Sky : (Color?)null, true, 16)) modal = Window.Filter;
-            if (Button(isEditor ? R(end - 136, 128, 136, 48) : R(end - 112, 128, 112, 48), "Đã ghim " + pins.Count, pinsOnly ? Sun : (Color?)null, true, 16))
+            if (Tab(isEditor ? R(end - 136, 128, 136, 48) : R(end - 112, 128, 112, 48), "Đã ghim " + pins.Count, pinsOnly))
             {
                 pinsOnly = !pinsOnly;
                 Filter();
@@ -1630,7 +1632,7 @@ namespace MemeDuel
             Box(R(art.x, art.yMax, art.width, 2), Tone(c));
             string name = TileName(db.Shown(id), (int)r.width - 13, out bool two);
             Text(R(r.x + 6, art.yMax + 3, r.width - 12, 33), name, two ? 13 : 15, Ivory, Face.Bold, TextAnchor.MiddleCenter, two, two ? 11 : 14, true);
-            // Code, copies and the state of the art sit in the corners of the picture. The name has the foot to itself.
+            // Copies and the state of the art sit in the corners of the picture. The name has the foot to itself.
             void Tag(string text, Color ink, bool right, bool low)
             {
                 float w = Width(text, 12, Face.Bold) + 12;
@@ -1638,12 +1640,10 @@ namespace MemeDuel
                 Box(tag, Alpha(Ink, .88f), 3);
                 Mid(tag, text, 12, ink);
             }
-            // The stand-in for a missing picture already says its code and that the picture is missing.
-            bool standIn = prints.Pending(id) && !c.original.held;
-            if (!standIn) Tag(c.original.code, Tone(c), false, true);
             if (counts[id] != 0) Tag("×" + counts[id], Mint, true, true);
             string status = ArtLabel(id);
-            if (status != null && !(standIn && status == "Chờ ảnh")) Tag(status,
+            // The stand-in for a missing picture already says that it is missing.
+            if (status != null && status != "Chờ ảnh") Tag(status,
                 prints.PrivateArt(id) ? Sun : prints.Customized(id) ? Mint : prints.Pending(id) ? Sun : Sky, false, false);
             if (pins.Contains(id))
             {
@@ -1665,7 +1665,7 @@ namespace MemeDuel
 
         void Editor(Action<Deck> choose)
         {
-            Border(R(1088, 128, 464, 720), Slab, Rail, 6, 2);
+            Box(R(1088, 128, 464, 720), Slab, 4);
             const float x = 1104, w = 432;
             string value = InputField(R(x, 144, 248, 48), draft.name, NameField, "Tên bộ bài", MaxName);
             if (value != draft.name) { draft.name = value; Changed(); }
@@ -1688,14 +1688,13 @@ namespace MemeDuel
             else if (DeckTools(R(x, 656, w, 48), Chosen)) return;
             bool named = !string.IsNullOrWhiteSpace(draft.name);
             bool ready = named && issue == null;
-            Mid(R(x, 712, w, 32), ready ? "Bộ hợp lệ" : named ? issue : "Nhập tên để lưu bộ",
-                18, ready ? Mint : Warning, Face.Bold, 12);
+            if (!ready) Mid(R(x, 712, w, 32), named ? issue : "Nhập tên để lưu bộ", 18, Warning, Face.Bold, 12);
             string hint = Rows.Count == 0 ? "Bạn có thể lưu bộ chưa đủ lá để sửa tiếp." :
                 selected >= 0 && db.cards[selected].extra != onExtra ?
                 "Chọn đúng bộ chính hoặc bộ phụ để đổi lá." : "Bấm lá trong bộ, bấm lá thay trong kho rồi nhấn Đổi.";
             Mid(R(x, 744, w, 24), hint, 15, Pale, Face.Plain, 12);
             if (Button(R(x, 784, 176, 48), ready ? "Lưu bộ" : "Lưu nháp", null, named && !readOnly)) SaveSlot(false);
-            if (Button(R(x + 184, 784, 248, 48), "DÙNG BỘ NÀY", Mint, ready, 19, true)) Choose(choose);
+            if (Button(R(x + 184, 784, 248, 48), "DÙNG BỘ NÀY", Sun, ready, 19, true)) Choose(choose);
         }
 
         // The deck card the tools under the grid work on. Browsing the library does not change it.
@@ -1726,7 +1725,7 @@ namespace MemeDuel
             if (prints.Pending(id)) Mid(R(r.x + 2, r.y + 2, r.width - 4, r.width - 4), c.original.code, 13, Pale, Face.Bold, 9);
             else Artwork(R(r.x + 2, r.y + 2, r.width - 4, r.width - 4), id);
             Mid(R(r.x + 2, r.y + r.width - 2, r.width - 4, r.height - r.width), c.kind == "monster" ? c.atk.ToString() : c.kind == "spell" ? "Phép" : "Bẫy",
-                onExtra ? 18 : 15, Tone(c), Face.Count, 11);
+                onExtra ? 18 : 15, active ? Ivory : Tone(c), Face.Count, 11);
             if (Hit(r, "Xem " + c.original.code))
             {
                 if (id == selected && fromDeck) { flipped = false; modal = Window.Inspect; }
@@ -1762,19 +1761,14 @@ namespace MemeDuel
             }
         }
 
-        // A dialog here opens like every other dialog of the game: a title on a blue band.
-        static void Framed(Rect panel)
-        {
-            Border(panel, Slab, Rail, 6, 2);
-            Box(R(panel.x + 2, panel.y + 2, panel.width - 4, 70), C(0x323e6f), 5);
-        }
+        // A dialog here opens like every other dialog of the game.
+        static void Framed(Rect panel) => Box(panel, Slab, 4);
         // The close button ends where the content ends.
         void CloseButton(Rect panel, float right, float down = 13)
         {
             var close = R(right - 48, panel.y + down, 48, 48);
-            bool hover = Hot(close);
-            Border(close, hover ? Rail : Card, hover ? Mint : Thin, 6);
-            Mid(close, "×", 34, hover ? Mint : Ivory, Face.Bold);
+            Keycap(close, Hot(close));
+            Mid(close, "×", 34, Ivory, Face.Bold);
             if (Hit(close, "Đóng") || !panel.Contains(Mouse) && Hit(R(0, 0, 1600, 900), bars: true)) Escape();
         }
 
@@ -1782,7 +1776,7 @@ namespace MemeDuel
         {
             if (selected < 0) { modal = Window.None; return; }
             var panel = R(172, 38, 1256, 810);
-            Border(panel, Slab, Rail, 20, 2);
+            Box(panel, Slab, 4);
             if (!sourceVisible) NavigationBar(R(742, 96, 556, 40));
             else Text(R(742, 96, 556, 40), "GỐC MEME", 26, Ivory, Face.Smash);
             // Browsing another printed fragment must not switch the actual

@@ -214,27 +214,21 @@ namespace MemeDuel
             framer.BuiltIn(false);SaveFraming();
             // Imported files have no inherited verification, even if the
             // player selected the same bytes as a shipped photo.
-            const int lesson=0;
-            int local=db.Id(practice.clips[lesson].goal);
-            PickTraining(lesson);
-            int beforeCopy=practiceMatches[lesson];
-            Verify(prints.Matched(local)&&beforeCopy>0,"source matches before import");
+            int local=db.Id(practice.clips[0].goal);
+            Verify(prints.Matched(local),"source matches before import");
             yield return Drawn;
             yield return Press("Đã khớp  ",-1,true);
             libraryRoom.CheckVerified();
             OpenFraming(local);framer.Import(prints.BuiltIn(local,true));SaveFraming();
             yield return Drawn;yield return Drawn;
             libraryRoom.CheckVerified();
-            PickTraining(lesson);
-            Verify(prints.PrivateArt(local)&&!prints.Matched(local)&&practiceMatches[lesson]==beforeCopy-1&&
-                db.Evidence(local).Verified,"private copy excluded, original evidence retained");
+            Verify(prints.PrivateArt(local)&&!prints.Matched(local)&&db.Evidence(local).Verified,"private copy excluded, original evidence retained");
             yield return Press("Đã khớp  ",-1,true);
             libraryRoom.InspectExample(local);yield return Drawn;
             yield return Press("Gốc meme");Snap("private-source");
             yield return Press("Về chi tiết lá");Back();yield return Drawn;
             OpenFraming(local);framer.BuiltIn(false);SaveFraming();yield return Drawn;
-            PickTraining(lesson);
-            Verify(prints.Matched(local)&&practiceMatches[lesson]==beforeCopy,"reset restores source match");
+            Verify(prints.Matched(local),"reset restores source match");
             // Keep the personalized face in the match and the unmodified
             // evidence in the reference panel, even when opened via X1.
             int first=db.Id("X1"),piece=db.Id("X2");

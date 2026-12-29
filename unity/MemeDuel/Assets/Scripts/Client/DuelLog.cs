@@ -54,7 +54,7 @@ namespace MemeDuel
                 bool visible=(uint)id<(uint)db.cards.Length,face=hasChain||!chain&&entry.id>=0;
                 var more=R(r.xMax-40,r.y,40,r.height);
                 var tone=chain?Sky:entry.side<0?Sun:OwnerText(entry.side);
-                Box(r,face&&Hot(r)?C(0x203760):n%2==0?Card:Night,4);
+                Box(r,face&&Hot(r)?Band:n%2==0?Card:Night,4);
                 Box(R(r.x,r.y,4,r.height),tone);
                 if(face)prints.DrawFace(R(r.x+12,r.y+9,42.4f,62),visible?id:-1,3);
                 float x=face?r.x+64:r.x+16,wide=r.xMax-x-(hasChain||hasMaterials?40:8);
@@ -100,7 +100,7 @@ namespace MemeDuel
                 if(Hit(row,"log-material/"+k)){Inspect(cost.id);return;}
             }
             if(pages>1)materialPage=G.Page(R(568,728,232,40),materialPage,pages);
-            if(Button(R(1008,720,320,48),"Trở lại nhật ký",Mint,true,17))logFocus=-1;
+            if(Button(R(1008,720,320,48),"Trở lại nhật ký",null,true,17))logFocus=-1;
         }
     }
 }

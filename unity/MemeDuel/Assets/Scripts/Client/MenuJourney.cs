@@ -116,7 +116,7 @@ namespace MemeDuel
                 menuFree!=null?DuelLanguage.DeckName(menuFree.home)+"   /   "+DuelLanguage.DeckName(menuFree.away):DuelLanguage.Exact("Đấu tự do");
             SummaryText(R(432,326,736,50),current,25,Sun,Face.Bold,16,TextAnchor.MiddleLeft,true);
             Para(R(432,390,736,88),"Bạn còn một ván đang chơi trong chế độ này. Ván mới sẽ thay bản lưu đó.",21,Ivory,Face.Plain,16);
-            if(Button(R(432,486,736,60),"Tiếp tục trận đã lưu",Mint,true,20,true)){overlay=returnTo=Overlay.None;LoadGame(key);return;}
+            if(Button(R(432,486,736,60),"Tiếp tục trận đã lưu",Sun,true,20,true)){overlay=returnTo=Overlay.None;LoadGame(key);return;}
             if(Button(R(432,566,288,56),"Quay lại")){ClosePopup();return;}
             if(!Button(R(736,566,432,56),"Chơi ván mới",Rose,true,19))return;
             overlay=returnTo=Overlay.None;

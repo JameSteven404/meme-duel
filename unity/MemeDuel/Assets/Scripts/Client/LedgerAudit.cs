@@ -64,7 +64,7 @@ namespace MemeDuel
                         var shown=new System.Collections.Generic.HashSet<string>();
                         G.Drawn=(source,text,r,style)=>{priorDraw?.Invoke(source,text,r,style);shown.Add(source);};
                         yield return Drawn;
-                        Verify(showResult&&shown.Contains(PendingWinMessage)&&!shown.Contains("Đã nhận   /   "+Current.prize)&&
+                        Verify(showResult&&shown.Contains(PendingWinMessage)&&!shown.Contains(Current.prize)&&
                             shown.Contains("XEM ĐOẠN KẾT")&&shown.Contains("Xem lại ván này")&&
                             shown.Contains("Về sảnh")&&!shown.Contains("Thử lưu kết quả"),"chapter notice and normal buttons");
                         Snap("chapter-wait");
@@ -125,8 +125,8 @@ namespace MemeDuel
                 G.Drawn=(source,text,r,style)=>{priorDraw?.Invoke(source,text,r,style);shown.Add(source);};
                 yield return Drawn;
             }finally{G.Drawn=priorDraw;}
-            Verify(paidGame==match&&paidCoins==policy.win&&paidDeck==deck.name&&shown.Contains(PaidLine()),
-                "the result names the coins and the deck just paid");
+            Verify(paidGame==match&&paidCoins==policy.win&&paidDeck==deck.name&&shown.Contains(PaidLine())&&shown.Contains(Current.prize),
+                "the result names the coins, the deck and the souvenir just paid");
             Snap("earned");
             var earned=wallet.Read();
             Verify(earned.balance==policy.win&&earned.rewards.SequenceEqual(new[]{"chapter/0"})&&

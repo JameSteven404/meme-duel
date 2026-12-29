@@ -79,19 +79,16 @@ namespace MemeDuel
         }
         void Sheet(Rect r,string title,bool close=true,float titleWidth=0,bool verbatim=false)
         {
-            Border(r,C(0x101629),C(0x44568c),8,2);
-            Box(R(r.x+2,r.y+2,r.width-4,80),C(0x323e6f),6);
+            Box(r,Panel,4);
             Text(R(r.x+48,r.y+11,(titleWidth>0?Mathf.Min(titleWidth,r.width-173):r.width-173)+13,62),title,26,Color.white,Face.Bold,TextAnchor.MiddleLeft,false,17,verbatim);
             if(close&&Button(R(r.xMax-96,r.y+18,48,48),"×",null,true,34))ClosePopup();
         }
         bool MotionSwitch(Rect area)
         {
-            Border(area,Hot(area)?Card:Night,profile.reduced?Mint:Thin,9,2);
-            var state=R(area.xMax-79,area.center.y-18,67,36);
+            Keycap(area,Hot(area));
             Text(R(area.x+12,area.y,area.width-97,area.height),"Giảm chuyển động",17,Ivory,
                 Face.Bold,TextAnchor.MiddleLeft,true,13);
-            Box(state,profile.reduced?Mint:Card,7);
-            Mid(state,profile.reduced?"Bật":"Tắt",16,profile.reduced?Ink:Ivory,Face.Bold,12);
+            SwitchPlate(R(area.xMax-79,area.center.y-18,67,36),profile.reduced,Hot(area));
             if(!Hit(area,"Giảm chuyển động"))return false;
             profile.reduced=!profile.reduced;
             Apply();SaveProfile();
@@ -195,26 +192,18 @@ namespace MemeDuel
             SettingsTab(0,"Âm thanh");
             SettingsTab(1,"Hiển thị");
             SettingsTab(2,"Trận đấu");
-            Border(R(320,240,960,384),C(0x101e41),Thin,12);
+            Box(R(320,240,960,384),C(0x101e41),4);
             for(int i=1;i<SettingsRows;i++)Box(R(344,240+384f*i/SettingsRows,912,1),Thin);
             string hint=settingsTab==0?SoundOptions():settingsTab==1?DisplayOptions():DuelOptions();
             if(Event.current.type==EventType.Repaint)settingsStep=0;
             SettingsFooter(hint);
-        }
-        bool Toggle(int row,string name,string no,string yes,ref bool value)
-        {
-            var area=SettingsRow(row,name);
-            bool prior=value;
-            if(SettingsChoice(area,0,2,no,!value))value=false;
-            if(SettingsChoice(area,1,2,yes,value))value=true;
-            return prior!=value;
         }
         bool Volume(int row,string label)
         {
             bool focused=row==volumeFocus;
             bool silent=profile.muted||profile.master==0||LevelAt(row)==0;
             Color tone=silent?Mute:row==0?Mint:row==1?Sky:Violet;
-            float y=248+row*64;
+            float y=SettingsTop(row);
             if(focused){
                 Box(R(329,y-3,942,54),Alpha(tone,.07f),5);
                 Box(R(329,y+5,4,38),tone,2);
@@ -356,10 +345,10 @@ namespace MemeDuel
             if(isReview&&archivePick>=0&&archivePick<reel.clips.Length&&side==0&&z==Zone.Extra){
                 foreach(var item in visible)if(!prints.Matched(item.Item3))unverified++;
                 if(unverified>0){
-                    if(Button(R(968,80,216,40),"Đã khớp  ·  "+(visible.Count-unverified),!showAllPrints?(Color?)Mint:null,true,17)){
+                    if(Tab(R(968,80,216,40),"Đã khớp  ·  "+(visible.Count-unverified),!showAllPrints,17)){
                         showAllPrints=false;pilePage=0;
                     }
-                    if(Button(R(1192,80,224,40),"Đủ bộ  ·  "+visible.Count,showAllPrints?(Color?)Mint:null,true,17)){
+                    if(Tab(R(1192,80,224,40),"Đủ bộ  ·  "+visible.Count,showAllPrints,17)){
                         showAllPrints=true;pilePage=0;
                     }
                     if(!showAllPrints)visible.RemoveAll(item=>!prints.Matched(item.Item3));

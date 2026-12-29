@@ -47,7 +47,7 @@ namespace MemeDuel
                 var rect=R(48,y,664,74);
                 bool active=i==chaptersPick;
                 Border(rect,active?Band:Hot(rect)?Lit:Panel,active?Mint:Thin,10,active?2:1);
-                Mid(R(64,y,64,74),(i+1).ToString("00"),30,open?active?Mint:Ivory:Steel,Face.Number);
+                Mid(R(64,y,64,74),(i+1).ToString("00"),30,open?active?Mint:Ivory:Mute,Face.Number);
                 Text(R(144,y,432,74),season.episodes[i].title,20,open?Ivory:Mute,Face.Bold,TextAnchor.MiddleLeft,false,15);
                 if(storyPending&&i==SavedChapter){
                     Box(R(578,y+16,112,42),Sun,4);
@@ -63,7 +63,7 @@ namespace MemeDuel
                     else {chaptersPick=i;e=season.episodes[i];}
                 }
             }
-            Border(R(736,136,816,552),Panel,Thin,17);
+            Box(R(736,136,816,552),Panel,4);
             Box(R(736,160,6,104),Mint,2);
             Box(R(760,288,768,2),Thin);
             Box(R(756,492,492,180),C(0x172142),6);
@@ -71,7 +71,7 @@ namespace MemeDuel
             Text(R(768,200,752,80),e.title,42,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,23);
             var cardId=db.Id(e.card);
             Para(R(768,304,464,120),e.pitch,24,Ivory,Face.Bold,18);
-            Text(R(768,504,464,40),"Gặp  •  "+db.decks[db.Preset(e.away)].name,19,Rose,Face.Bold);
+            Text(R(768,504,464,40),"Gặp  •  "+db.decks[db.Preset(e.away)].name,19,RoseText,Face.Bold);
             Picture(R(768,560,48,48),Award(chaptersPick));
             Text(R(832,564,400,40),(Won(chaptersPick)?"Đã có":"Thắng nhận")+"  •  "+e.prize,
                 17,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);
@@ -193,8 +193,8 @@ namespace MemeDuel
             Mid(R(96,y-24,224,48),deciding?"BẠN":who.ToUpperInvariant(),22,Ink,Face.Smash);
             if(deciding){
                 Text(R(96,y+36,1140,43),"Bạn sẽ làm gì?",24,Pale,Face.Bold);
-                if(Button(R(96,y+112,696,64),Current.a,Mint,true,20,true))Answer(false);
-                if(Button(R(808,y+112,696,64),Current.b,Sun,true,20,true))Answer(true);
+                if(Button(R(96,y+112,696,64),Current.a,null,true,20,true))Answer(false);
+                if(Button(R(808,y+112,696,64),Current.b,null,true,20,true))Answer(true);
             }else{
                 Text(R(96,y+32,1092,144),line,31,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,DuelLanguage.Native?23:16,true);
                 bool last=lineNumber>=dialogue.Length-1;

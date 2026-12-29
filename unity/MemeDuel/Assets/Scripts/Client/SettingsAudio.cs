@@ -9,6 +9,7 @@ namespace MemeDuel
         static readonly string[] previewLabels={"Lật bài","Triệu hồi","Va chạm"};
         static readonly string[] previewCues={"flip","summon","slam"};
         const string AudioKeyHint="Tab đổi mục. Lên, xuống chọn kênh. Trái, phải chỉnh 5%, giữ Shift để chỉnh 1%.";
+        const string SoundCredit="Nhạc: ACE Music. Nhạc cụ trong tiếng động: MS Basic (MuseScore)";
         const string ReadoutHint="Bấm vào số % để chọn kênh. Kéo ngang trên số để chỉnh từng 1%.";
         bool dragByValue;
         float levelStartX;
@@ -182,7 +183,7 @@ namespace MemeDuel
             string label=add?"Sau":"Trước";
             G.Place(area,label);
             bool hot=enabled&&Hot(area);
-            Border(area,!enabled?C(0x121830):hot?Band:Card,!enabled?C(0x2b3558):hot?Ivory:Thin,4,2);
+            Keycap(area,hot,enabled);
             var p=area.center;
             Box(R(p.x-9,p.y-1.5f,18,3),enabled?Ivory:Steel,1.5f);
             if(add)Box(R(p.x-1.5f,p.y-9,3,18),enabled?Ivory:Steel,1.5f);
@@ -200,8 +201,8 @@ namespace MemeDuel
             bool live=previewOpen&&previewIndex==index&&audioBus.PreviewPlaying;
             bool hot=CanSample&&Hot(r);
             Color tint=CanSample?Violet:Steel;
-            Color fill=live?C(0x39285c):hot?Band:CanSample?Card:C(0x121830);
-            Border(r,fill,hot?Ivory:live?Violet:CanSample?Thin:C(0x2b3558),5,2);
+            Color fill=C(0x39285c);
+            if(live)Border(r,fill,hot?Ivory:Violet,4,2);else fill=Keycap(r,hot,CanSample);
             if(live)MenuSymbol(12,r.x+28,r.center.y,tint,fill);
             else AudioKeycap(R(r.x+12,r.y+10,28,28),index==0?"1":index==1?"2":"3",tint);
             Text(R(r.x+48,r.y+2,r.width-60,r.height-4),label,17,CanSample?Ivory:Mute,Face.Bold,TextAnchor.MiddleCenter,true,13);
@@ -212,23 +213,15 @@ namespace MemeDuel
             bool readout=Volume(0,"Âm lượng tổng");
             readout|=Volume(1,"Âm nhạc");
             readout|=Volume(2,"Hiệu ứng âm thanh");
-            var area=SettingsRow(3,"Âm thanh",230);
-            AudioKeycap(R(area.x-56,area.y+10,32,28),"M",profile.muted?Sun:Pale);
-            bool unmute=SettingsChoice(area,0,2,"Nghe",!profile.muted);
-            bool mute=SettingsChoice(area,1,2,"Tắt tiếng",profile.muted);
-            if(unmute&&profile.muted||mute&&!profile.muted){
-                profile.muted=!profile.muted;
+            if(SettingsSwitch(3,"Âm thanh",ref profile.muted,true,key:"M")){
                 ApplyAudioSettings();SaveProfile();
             }
-            area=SettingsRow(4,"Nghe thử hiệu ứng");
+            var area=SettingsRow(4,"Nghe thử hiệu ứng");
             float step=(area.width+8)/3;
             for(int i=0;i<3;i++)PreviewButton(R(area.x+i*step,area.y,step-8,48),i);
-            const string credits="Nhạc: ACE Music. Nhạc cụ trong tiếng động: MS Basic (MuseScore)";
-            area=SettingsRow(5,"Nguồn âm thanh");
-            if(Event.current.type==EventType.Repaint)
-                Text(area,credits,18,Sky,Face.Plain,TextAnchor.MiddleCenter,Width(credits,15)>area.width-4,14);
+            Mid(R(320,822,960,20),SoundCredit,14,Mute,Face.Plain);
             if(readout)return ReadoutHint;
-            if(profile.muted)return "Đang tắt tiếng. Chọn Nghe để dùng lại các mức âm lượng trên.";
+            if(profile.muted)return "Đang tắt tiếng. Bật lại để dùng các mức âm lượng trên.";
             if(profile.master==0)return profile.effects==0?"Tăng âm lượng tổng và hiệu ứng để nghe thử.":"Tăng âm lượng tổng để nghe thử.";
             if(profile.effects==0)return "Tăng âm lượng hiệu ứng để nghe thử.";
             return AudioKeyHint;

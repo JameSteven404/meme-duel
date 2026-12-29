@@ -113,11 +113,11 @@ namespace MemeDuel
             }
             if(loaded)ClipRuler(v,busy);
             else{
-                Border(R(48,704,968,144),Panel,Thin,12);
+                Box(R(48,704,968,144),Panel,4);
                 Text(R(80,728,904,40),"Cảnh Phá Phong Ấn",25,Sun,Face.Smash);
                 Para(R(80,776,872,64),"Năm lá tụ lại trước. Khi có clip, đoạn phim xuất hiện ở giữa, rồi đến đòn kết thúc ở giây thứ 8. Bạn có thể thử ngay với năm lá trong kho.",17,Pale,Face.Bold);
             }
-            Border(R(1040,144,512,704),Panel,Thin,14);
+            Box(R(1040,144,512,704),Panel,4);
             Racing(1075,177,15,Sun);
             Text(R(1120,160,392,48),"PHONG ẤN    /    X1 – X5",16,Sun,Face.Bold);
             Text(R(1072,208,456,56),"Vũ Công Người Brazil",30,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,20);

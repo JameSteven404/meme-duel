@@ -11,10 +11,9 @@ namespace MemeDuel
         {
             Place(r,"Ngôn ngữ");
             bool hot=Hot(r);
-            Border(r,hot?C(0x2b3769):Card,hot?Ivory:Thin,4,2);
+            Keycap(r,hot);
             Text(R(r.x+12,r.y,51,r.height),DuelLanguage.Code.ToUpperInvariant(),14,Mint,Face.Bold,
                 TextAnchor.MiddleCenter,false,10,true);
-            Box(R(r.x+68,r.y+11,1,r.height-22),Thin);
             Text(R(r.x+79,r.y,r.width-105,r.height),DuelLanguage.Names[DuelLanguage.Current],16,Ivory,Face.Bold,
                 TextAnchor.MiddleLeft,false,11,true);
             Chevron(new Vector2(r.xMax-15,r.center.y),1,Mint,6);

@@ -123,7 +123,15 @@ namespace MemeDuel
                     if(i==1&&shown==0&&first){
                         Back();yield return Drawn;yield return Drawn;
                         Verify(!PhaseMenu&&!PhaseHint,"the phase ring closes, so the cards can be read");
+                        Verify(NextPrompt()==PhaseAction,"the strip names the phase button while no card is lit");
                         yield return Press("Gợi ý nước đi   [H]");yield return Drawn;
+                    }
+                    if(FreeTurn){
+                        var taught=Picks[packet.hint];
+                        for(int k=0;k<Board.sides[0].hand.Length;k++)
+                            Verify((Usable(Zone.Hand,k)||Activates(Zone.Hand,k))==(taught.Card&&taught.side==0&&taught.Where==Zone.Hand&&taught.slot==k),
+                                "only the taught card of the hand is lit: "+l.key+" "+shown+" "+k);
+                        Verify(sealRim==(taught.Card?CoolLine:PhaseGold),"the phase button is gold only when the step teaches it: "+l.key+" "+shown);
                     }
                     int rev=Board.rev;
                     yield return StudyPress(first);
