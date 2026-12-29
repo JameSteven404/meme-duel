@@ -4,7 +4,7 @@ import {readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'n
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-import {renamed} from './names.mjs';
+import {ending,renamed} from './names.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const data=join(root,'arena/data');
@@ -114,16 +114,6 @@ for(const c of read(join(data,'source.json')).cards)for(const name of [c.name,ef
 for(const [key,row] of Object.entries(read(join(dir,'cards.json')).messages))if(key.startsWith('family.')&&!called.has(row[0]))called.set(row[0],row);
 const latin='A-Za-zÀ-ỹ0-9';
 const quoted=new RegExp('(?<!['+latin+'])(?:'+[...called.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?!['+latin+'])','g');
-// Korean endings follow the last sound of the word before them.
-function ending(before,rest){
-  const last=before.match(/[\p{L}\p{N}](?=[^\p{L}\p{N}]*$)/u)?.[0];
-  if(!/[가-힣]/.test(last??''))return rest;
-  const sound=(last.charCodeAt(0)-0xac00)%28;
-  return rest.replace(/^(은|는|이|가|을|를|과|와|으로|로)(?![가-힣])/,now=>{
-    const [closed,open]=[['은','는'],['이','가'],['을','를'],['과','와'],['으로','로']].find(e=>e.includes(now));
-    return sound&&!(closed==='으로'&&sound===8)?closed:open;
-  });
-}
 const mark='\u0001';
 let swapped=0;
 for(const [source,row] of entries){
