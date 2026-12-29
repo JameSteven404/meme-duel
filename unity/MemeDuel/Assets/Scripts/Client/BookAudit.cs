@@ -9,6 +9,14 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
+        // What lies face down has no grade on it. Only the first pack, which is open, may show its own.
+        IEnumerator NoGrades(string what,int open=-1)
+        {
+            var told=new List<string>();
+            void Hear(string source,string text,Rect area,GUIStyle style){if(Array.IndexOf(AlbumRules.Powers,text)>=0)told.Add(text);}
+            G.Drawn+=Hear;yield return Drawn;yield return Drawn;G.Drawn-=Hear;
+            Verify(told.TrueForAll(t=>open>=2&&t==AlbumRules.Powers[open]),what+" tells "+string.Join(" ",told));
+        }
         IEnumerator BookSettle()
         {
             for(int i=0;i<36&&PackRevealBusy;i++)yield return Drawn;
@@ -84,7 +92,13 @@ namespace MemeDuel
             else{
                 var entry=db.cards[PackList[0]].original;
                 yield return Press("book/pool/"+entry.code);
-                Verify(bookPage==BookPage.Cards&&bookFocusId==entry.id&&!PackOverlay,"jump from list to card");
+                Verify(overlay==Overlay.Inspect&&inspectId==PackList[0]&&packSheet==PackSheet.Contents,"read a card of the list in place");
+                yield return Observe("list-read");
+                Back();yield return Drawn;
+                Verify(overlay==Overlay.None&&packSheet==PackSheet.Contents&&packPick==1,"back to the same list");
+                yield return Press(BookCopy("book.close"));
+                GoBookCard(entry.id);yield return Drawn;
+                Verify(bookPage==BookPage.Cards&&bookFocusId==entry.id&&!PackOverlay,"the same card in the collection");
                 yield return Press(BookCopy("book.cards.read")+"    [Enter]");
                 Verify(overlay==Overlay.Inspect,"read a card without owning it");
                 yield return Observe("inspect");
@@ -120,9 +134,11 @@ namespace MemeDuel
             Verify(bank.Read().Version==saved&&receipt.cost==cost,"second submit ignored");
             Mark("Gói đầu tiên · Bóc gói và lật từng lá");
             yield return Observe("seal",43);
+            yield return NoGrades("a sealed pack");
             yield return Press("reveal/open");yield return BookSettle();
             Verify(PackRevealShown==0&&!reveal.Sealed,"seal opens without flipping");
             yield return Observe("sealed-cards",24);
+            yield return NoGrades("cards that lie face down");
             yield return Press("reveal/next");yield return BookSettle();
             Verify(PackRevealShown==1,"first card");
             yield return Observe("first",22);
@@ -151,6 +167,7 @@ namespace MemeDuel
             yield return Press("reveal/skip");
             Verify(PackRevealIndex==next&&reveal.Sealed,"skip to a real rare pack");
             yield return Observe("skip",27);
+            yield return NoGrades("the next sealed pack",reveal.best[0]);
             yield return Press("reveal/fast");yield return BookSettle();
             yield return Observe("next-pack",46);
             Mark("Tổng kết cả hộp · Lọc các lá hiếm");
