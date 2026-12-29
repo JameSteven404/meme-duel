@@ -59,6 +59,8 @@ namespace MemeDuel
         }
         static readonly List<string> linkTags=new List<string>();
         static string LinkTag(int n){while(linkTags.Count<=n)linkTags.Add("#"+linkTags.Count);return linkTags[n];}
+        // Above the line where a fighter has its numbers.
+        static Rect LinkSeal(Rect place)=>R(place.xMax-34,place.yMax-64,34,34);
         // The cards on the table that the open chain points at, in the colour of the one who chose them. The card
         // that a link comes from has the same number in a seal at its foot.
         void DrawTargets()
@@ -81,8 +83,7 @@ namespace MemeDuel
                     Mid(tag,LinkTag(k+1),17,Color.white,Face.Bold,12);
                 }
                 if(link.OnTable&&stage.Find(link.Where,link.side,Math.Max(0,link.slot)) is Station own&&own.id==link.id){
-                    var place=stage.Bounds(own);
-                    var seal=R(place.xMax-34,place.yMax-36,34,34);
+                    var seal=LinkSeal(stage.Bounds(own));
                     Box(seal,Ink,17);Box(Inset(seal,2),tone,15);
                     Mid(seal,LinkTag(k+1),16,Color.white,Face.Bold,11);
                 }

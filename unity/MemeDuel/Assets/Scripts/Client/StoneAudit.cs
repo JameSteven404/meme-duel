@@ -83,6 +83,7 @@ namespace MemeDuel
                     var plate=R(card.center.x-card.width*.6f,StatLine(card,s.side==1,guard)-half,card.width*1.2f,half*2);
                     var cut=Mathf.Max(0,Mathf.Min(plate.yMax,card.yMax)-Mathf.Max(plate.y,card.y));
                     Verify(cut/card.height<=.06f,where+": numbers hide at most 6 % of the print "+s.side+" "+s.index+" "+cut+" of "+card.height);
+                    Verify(!plate.Overlaps(LinkSeal(r)),where+": the number of a link clear of the numbers of "+s.side+" "+s.index+" "+plate);
                     foreach(var other in stage.slots)
                         Verify(other==s||other.zone!=Zone.Unit&&other.zone!=Zone.Back||!plate.Overlaps(stage.PrintBounds(other,false)),
                             where+": numbers of "+s.side+" "+s.index+(guard?" on its side":"")+" clear of "+other.zone+" "+other.side+" "+other.index);
