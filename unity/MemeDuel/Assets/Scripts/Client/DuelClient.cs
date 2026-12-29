@@ -162,6 +162,12 @@ namespace MemeDuel
         }
         static int RivalPet(int mine,int seed=0)=>
             (mine+1+Math.Max(0,seed)%(DuelFamiliar.Count-1))%DuelFamiliar.Count;
+        // The first four speak in the story on the player's side. The far seat goes to one of the others.
+        static int StoryRival(int mine,int chapter)
+        {
+            int cast=DuelFamiliar.Originals,free=DuelFamiliar.Count-cast,pet=cast+chapter%free;
+            return pet==mine?cast+(chapter+1)%free:pet;
+        }
         // The stone and the printed fields are built from different parts, so changing
         // between them builds the stage again. The match itself lives in the client.
         void UseField(bool stone)

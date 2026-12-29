@@ -81,7 +81,7 @@ namespace MemeDuel
             // the player's current deck. This is labelled on the campaign screen.
             if(chapter==0){home=db.Preset("meo");built=null;}
             if(!NetworkMatch)prints.PrepareFaces(built??db.PlayDeck(home),db.PlayDeck(away));
-            int pet=RivalPet(profile.familiar,chapter<0?away:chapter);
+            int pet=chapter<0?RivalPet(profile.familiar,away):StoryRival(profile.familiar,chapter);
             if(Enter(()=>StartGame(chapter,true,answer,accepted),profile.familiar,pet))return;
             try{
                 // Behind the cover the core deals in one frame and the table is laid in the next.

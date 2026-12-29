@@ -217,6 +217,13 @@ namespace MemeDuel
             yield return Press("Khoảnh khắc khác");
             yield return Press("Trước");
             Verify(page==Place.Home&&!freePending&&profile.familiar==equipped,"completed slot");
+            for(int chapter=0;chapter<8;chapter++)for(int mine=0;mine<DuelFamiliar.Count;mine++){
+                int rival=StoryRival(mine,chapter);
+                Verify(rival!=mine&&DuelFamiliar.Valid(rival)&&!Array.Exists(season.episodes,e=>
+                    Array.Exists(e.intro,s=>s.StartsWith(DuelStage.Names[rival]+"|",StringComparison.Ordinal))||
+                    Array.Exists(e.win,s=>s.StartsWith(DuelStage.Names[rival]+"|",StringComparison.Ordinal))),
+                    "nobody of the story sits opposite: episode "+(chapter+1)+", "+DuelStage.Names[mine]+" meets "+DuelStage.Names[rival]);
+            }
             yield return Press("Danh sách tập");
             yield return Press("VÀO TẬP 1");
             for(int k=0;k<20&&!deciding;k++)yield return Press("Tiếp lời");
@@ -225,6 +232,7 @@ namespace MemeDuel
             yield return Press(Current.b);
             yield return Press("Vào trận");
             Verify(page==Place.Arena&&episode==0&&match.level==0&&match.answer==2&&Journal.Read<MatchFile>("chapter").answer==2,"start story");
+            Verify(match.rival==StoryRival(match.mine,0)&&companions[1]==match.rival,"the far seat of the first episode");
             EndDeal();yield return WaitForHuman(false);
             yield return Press("Tạm dừng");yield return Press("LƯU VÀ VỀ SẢNH");
             queuedAnswer=1; // stale value from another game, as after a program restart
