@@ -117,9 +117,10 @@ impl State {
         any.unwrap_or(true)
     }
     /// Có lá rút sau "rồi" hay "nếu làm được" thì bộ bài phải đủ cho mọi lá rút chắc chắn, kể cả lá lấy ra trước đó (WIN-6).
-    pub(super) fn can_draw(&self, run: &[Item], cx: &Cx) -> bool {
+    /// `sure`: lá rút nối bằng "đồng thời" cũng phải đủ bài. Đồng xu cần ít nhất một mặt như vậy.
+    pub(super) fn can_draw(&self, run: &[Item], cx: &Cx, sure: bool) -> bool {
         let mut need = [0; 2];
-        let (mut late, mut asked) = (false, false);
+        let (mut late, mut asked) = (false, sure);
         for i in run {
             match i {
                 Item::Join(j) => late |= matches!(j, Join::Then | Join::IfSo),
@@ -135,6 +136,11 @@ impl State {
                     },
                 ) if p.of.at == [Zone::Deck] && p.of.side == Side::Mine && !p.up_to => {
                     need[cx.seat as usize] += i32::from(p.n);
+                }
+                Item::Op(Op::Coin { heads, tails })
+                    if !self.can_draw(heads, cx, true) && !self.can_draw(tails, cx, true) =>
+                {
+                    return false
                 }
                 Item::Op(_) => {}
             }
@@ -613,10 +619,14 @@ impl State {
             }
             Op::Fuse { of, with } => return self.fuse(cx, of, with),
             Op::RiteSummon { of, with, exact } => return self.rite(cx, of, with, *exact),
-            Op::Negate(What::Summon) => match &mut self.summon {
-                Some(t) => t.negated = true,
-                None => return Ok(false),
-            },
+            // Quái đang lật mà đã rời sân hay bị úp thì không còn lượt gọi nào để vô hiệu.
+            Op::Negate(What::Summon) => {
+                let card = self.summon.as_ref().map(|t| t.card);
+                if !card.is_some_and(|o| self.here(o)) {
+                    return Ok(false);
+                }
+                self.summon.as_mut().expect("vừa xét").negated = true;
+            }
             // Quái đánh đã đổi thế hay rời sân thì đòn đã hết, không còn gì để vô hiệu (BAT-12, BAT-16).
             Op::Negate(What::Attack) => {
                 let f = self.fight.take();
@@ -853,11 +863,17 @@ impl State {
         let had = self.mods.len();
         self.mods.retain(|m| !live(m));
         let broke = self.mods.len() < had;
-        let mut kept = broke;
-        if !self.c(u).saved && self.has(u, shield) {
-            self.m(u).saved = true;
-            kept = true;
-        }
+        // Còn lại là lá chắn duy trì: mỗi nguồn cứu một lần mỗi lượt (DB 17684, 19606).
+        let mut fresh = vec![];
+        self.gifts(u, |s, g| {
+            let pair = (o, s.obj(g.src));
+            if shield(g.give) && !s.saved.contains(&pair) {
+                fresh.push(pair);
+            }
+            None::<()>
+        });
+        let kept = broke || !fresh.is_empty();
+        self.saved.append(&mut fresh);
         if kept {
             self.hint(o, Fact::Spared(broke));
         }
@@ -873,6 +889,12 @@ impl State {
                 // POS-8, OPT-1: úp xuống là mất dấu, thay đổi và lượt đã dùng.
                 (c.up, c.guard, c.used, c.used_up, c.came) = (false, true, 0, 0, None);
                 self.shed(o);
+                // Úp xuống cũng hết vô hiệu, nên mắt xích đang chờ của nó chạy lại được (NEG-6, DB 12314).
+                for l in self.chain.iter_mut().filter(|l| !l.done && l.src == o) {
+                    l.muted = false;
+                }
+                // Đang lật để gọi mà bị úp thì lượt gọi đó hết, không thành công cũng không bị vô hiệu.
+                self.summon.take_if(|t| t.card == o && !t.negated);
             }
             Pose::Attack => (c.up, c.guard) = (true, false),
             Pose::Defense => (c.up, c.guard) = (true, true),

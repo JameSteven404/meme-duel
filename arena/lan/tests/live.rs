@@ -117,7 +117,7 @@ fn check(event: &Value, seat: usize, round: u32, resumed: bool) {
     check_decor(event, false);
     let packet = &event["packet"];
     let b = &packet["state"];
-    assert_eq!(packet["rules"], 3);
+    assert_eq!(packet["rules"], 4);
     let n = b["actions"].as_array().unwrap().len();
     let actor = b["actor"] == seat && b["winner"] == -2;
     assert_eq!(n > 0, actor);

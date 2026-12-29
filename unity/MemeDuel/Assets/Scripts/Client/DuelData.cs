@@ -113,7 +113,7 @@ namespace MemeDuel
     }
     [Serializable] internal sealed class Tape
     {
-        public const int Current=3;
+        public const int Current=4;
         public int version, first;
         public ulong seed;
         public Deck[] decks;
@@ -284,10 +284,10 @@ namespace MemeDuel
             return db;
         }
         public static void Validate(Deck deck) =>
-            Send("{\"op\":\"validate\",\"rules\":3,\"deck\":"+JsonUtility.ToJson(deck)+"}");
+            Send("{\"op\":\"validate\",\"rules\":"+Tape.Current+",\"deck\":"+JsonUtility.ToJson(deck)+"}");
         public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom)
         {
-            var payload="{\"op\":\"start\",\"rules\":3,\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
+            var payload="{\"op\":\"start\",\"rules\":"+Tape.Current+",\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
                 "\",\"seed\":"+seed+",\"first\":"+first;
             if(custom!=null)payload+=",\"custom\":"+JsonUtility.ToJson(custom);
             return Run(payload+"}");

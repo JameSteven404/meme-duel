@@ -8,7 +8,7 @@ fn ask(room: &mut Room, request: Value) -> Value {
 fn start(room: &mut Room, home: &str, away: &str, n: u64) -> Value {
     ask(
         room,
-        json!({"op":"start","rules":3,"home":home,"away":away,"first":n%2,"seed":format!("{n:016x}")}),
+        json!({"op":"start","rules":4,"home":home,"away":away,"first":n%2,"seed":format!("{n:016x}")}),
     )
 }
 /// Ghế đang được hỏi.

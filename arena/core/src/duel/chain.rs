@@ -447,7 +447,7 @@ impl State {
             || !spent
                 && self.enough_targets(e, &cx)
                 && self.can_items(&e.run, &cx)
-                && self.can_draw(&e.run, &cx)
+                && self.can_draw(&e.run, &cx, false)
     }
     fn payable(&self, cx: &Cx, cost: &[Op]) -> bool {
         // Chỉ tính trước khi trả phí, không tính lại ở mỗi lần chọn.
@@ -668,7 +668,7 @@ impl State {
         let starter = |l: &Link| {
             l.seat == seat && hand_starter(&self.r.rows[l.print as usize].fx[l.effect as usize])
         };
-        if hand_starter(e) && c.zone == Zone::Hand && self.chain.iter().any(starter) {
+        if hand_starter(e) && self.chain.iter().any(starter) {
             return false;
         }
         let cause = match trigger {
@@ -853,6 +853,9 @@ impl State {
             done: false,
             muted,
         });
+        // Phần duy trì vừa bật vì lá này lên sân có mốc ngay, trước mọi mắt xích sau (ATK-4).
+        // Phải sau `push`, để trang bị vừa bật được coi là chưa có hiệu lực.
+        self.settle();
         self.tell(
             Some(src),
             None,

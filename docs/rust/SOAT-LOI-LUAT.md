@@ -93,10 +93,31 @@ quái Xyz một nguyên liệu (SUM-50); xem tay rồi chọn trong bộ bài đ
 Câu hỏi còn mở, lõi giữ nguyên:
 
 - Lá chắn quái tự cho mình có trở lại khi hết vô hiệu không: DB 18191 chỉ nói công và thủ, lõi đang cho trở lại.
-- Hiệu ứng "khi rời sân" của lá vừa về tay kích hoạt trước hay sau lượt hỏi đối thủ (TRG-4). Chưa lá nào dùng.
 - Chủ lá chọn thứ tự các lá cùng xuống Mộ (MOVE-7), và thứ tự các việc hẹn tới End Phase: có luật nhưng cần thêm câu hỏi mới trong trận, chưa làm.
 - Đòn kết liễu vẫn ghi mốc "sau khi tính sát thương" vào nhật ký (BAT-25). Kết quả ván đúng.
 - Bản chụp trong bàn giả của bot còn mã thật của lá vừa úp (`view.rs`), chưa thấy làm bot đổi nước.
+
+## Soát tiếp ngày 29/12/2026
+
+Mỗi mục có phép thử đỏ trước khi sửa, ở `arena/core/src/duel/tests/rulings.rs`. Bản ghi ván lên phiên bản 4: ván dở và bản ghi của phiên bản 3 không mở được nữa.
+
+Chạm tới lá thật:
+
+- Phần tăng công, thủ vừa bật vì một lá mới lên chuỗi có mốc ngay lúc đó. Trước đây lá đổi công với thủ ở mắt sau làm nó bị cộng hai lần (ATK-4): F1-19, CP4, US10, TB20 với các quái tăng khi có phép, bẫy hay khi LP thấp hơn.
+- Hiệu ứng duy trì của chính con quái không cộng thêm sau khi công, thủ đã "trở thành" một số khác, kể cả khi điều kiện đúng về sau hay hết vô hiệu (ATK-4, [DB 11911](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11911&request_locale=ja), [DB 13052](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13052&request_locale=ja), [DB 9494](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9494&request_locale=ja)).
+  Mục này đổi lại điều suy ra ngày 27/12, nên `chiso4_hai_hieu_ung_duy_tri` nay đòi 800 thay vì 1100.
+- Trang bị trên quái bị hiến tế hay làm nguyên liệu xuống Mộ trước khi hỏi vô hiệu lượt gọi (ST-11).
+- Quái bị vô hiệu rồi bị úp thì hết vô hiệu, mắt xích đang chờ của nó vẫn chạy (NEG-6, [DB 12314](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12314&request_locale=ja)): PN4, RP8, LL5, MX15.
+- Lá tung xu mà cả hai mặt đều rút quá số bài còn lại thì không bật được (WIN-6), kể cả khi lá còn vế khác làm được. Còn 1 lá mà một mặt rút 1 thì vẫn bật được: 12 lá, như BD12, RL18.
+- Quái đang lật để gọi mà bị úp thì nằm úp, lượt gọi đó hết; bị đổi thế thì giữ thế mới (NEG-11, [DB 24013](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24013&request_locale=ja)). Nó vẫn được đếm và chọn như quái ngửa, nên BR-17 gây 300 sát thương là đúng.
+- Mỗi trang bị che chắn có lượt cứu riêng, cái gắn sau vẫn cứu trong cùng lượt (OPT-1, [DB 17684](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=17684&request_locale=ja), [DB 19606](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=19606&request_locale=ja)): PN15, US18. Hai câu trả lời đó nói về lá chắn do phép, bẫy cho; chưa có câu nào nói riêng về hai trang bị.
+
+Chưa lá thật nào chạm tới:
+
+- Hiệu ứng tự gọi mình dùng được trên tay tính chung một lần mỗi chuỗi, dù đang kích từ Mộ (TRG-14, [DB 24340](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24340&request_locale=ja)).
+- Bộ kiểm lá từ chối trigger bắt buộc nghe chính nó rời sân mà không ghi `from`: lá về tay thì người chơi bỏ qua được. [DB 24174](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=24174&request_locale=ja) trả lời câu còn mở của TRG-4: hiệu ứng này kích trong nhóm trigger, trước các lá đáp nhanh.
+
+Còn để lại: "rồi" làm lỡ thời điểm cả khi vế sau không làm được. Nguồn mới chỉ là bản thuật lại [DB 204](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=204&request_locale=ja), chưa lá nào dính.
 
 ## Chưa soát
 

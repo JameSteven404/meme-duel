@@ -606,6 +606,10 @@ fn unbuilt(r: &Row, e: &Effect, say: &mut impl FnMut(&str)) {
     if e.must && e.kind == Kind::Trigger && e.from.contains(&Zone::Hand) {
         say("chưa xây: trigger bắt buộc trên tay")
     }
+    // Rời sân thì có thể về tay, mà trigger trên tay người chơi bỏ qua được (TRG-4, DB 24174).
+    if e.must && e.from.is_empty() && matches!(&e.on, Some(On::Left(w)) if w.this) {
+        say("chưa xây: trigger bắt buộc nghe chính nó rời sân mà không ghi `from`")
+    }
     if e.kind == Kind::Flip && !e.from.is_empty() || e.when && e.on.is_none() {
         say("`flip` không có `from`, và `when` cần `on`")
     }

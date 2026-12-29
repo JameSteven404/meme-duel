@@ -67,11 +67,11 @@ pub(super) fn half(n: i32) -> i32 {
 }
 
 /// Một lệnh `give` đang có tác dụng lên một lá.
-struct Gift<'a> {
-    give: &'a Give,
+pub(super) struct Gift<'a> {
+    pub give: &'a Give,
     stamp: u32,
     lasting: bool,
-    src: Uid,
+    pub src: Uid,
 }
 pub struct Stats {
     pub atk: i32,
@@ -439,7 +439,11 @@ impl State {
     pub(super) fn negated(&self, u: Uid) -> bool {
         self.lasting().1.contains(&u)
     }
-    fn gifts<T>(&self, u: Uid, mut f: impl FnMut(&Self, Gift) -> Option<T>) -> Option<T> {
+    pub(super) fn gifts<T>(
+        &self,
+        u: Uid,
+        mut f: impl FnMut(&Self, Gift) -> Option<T>,
+    ) -> Option<T> {
         let o = self.obj(u);
         let found = self.lasting();
         let (live, out) = &*found;
@@ -467,7 +471,9 @@ impl State {
             for op in ops(&e.run) {
                 if let Op::Give { to, give, .. } = op {
                     if self.hits(to, src, u) {
-                        let stamp = self.since(src, k);
+                        // Hiệu ứng duy trì của chính con quái luôn tính là có trước mọi "trở thành"
+                        // đã giải, kể cả khi điều kiện đúng sau đó (DB 11911, 13052).
+                        let stamp = if src == u { 0 } else { self.since(src, k) };
                         for give in give.iter().filter(|g| !(link && g.guards())) {
                             let hit = f(
                                 self,
