@@ -178,3 +178,32 @@ fn a_monster_being_flip_summoned_counts_as_face_up() {
     flow(&mut d, &[(trap, 0), (answer, 0)], &[]);
     assert_eq!((d.lp(1), d.live.c(m).up), (7100, true));
 }
+/// DB 17684, 19606: mỗi trang bị che chắn có lượt cứu riêng, cái gắn sau vẫn cứu được trong cùng lượt.
+#[test]
+fn a_new_shield_saves_again_in_the_same_turn() {
+    for turned in [false, true] {
+        let mut s = real();
+        let m = s.unit(0, "X2");
+        let old = s.gear(0, "PN15", m);
+        let new = s.hand(0, "US18");
+        // Mỗi lá chỉ để mở một chuỗi cho đối thủ đáp.
+        let open = [(); 3].map(|_| s.hand(0, "CP37"));
+        let hits = [(); 3].map(|_| s.set(1, "CN3"));
+        let down = s.set(1, "PN4");
+        let mut d = s.duel();
+        flow(&mut d, &[(open[0], 0), (hits[0], 0)], &[m]);
+        assert_eq!((d.zone(m), d.zone(old)), (Zone::Monster, Zone::Support));
+        if turned {
+            flow(&mut d, &[(open[1], 0), (down, 0)], &[m]);
+            assert_eq!(d.zone(old), Zone::Grave);
+            d.go(Act::Flip, m).calm();
+        }
+        flow(&mut d, &[(new, 0)], &[m]);
+        flow(&mut d, &[(open[2], 0), (hits[1], 0)], &[m]);
+        assert_eq!(d.zone(m), Zone::Monster, "bị úp: {turned}");
+        if !turned {
+            flow(&mut d, &[(open[1], 0), (hits[2], 0)], &[m]);
+            assert_eq!(d.zone(m), Zone::Grave, "hết cả hai lá chắn");
+        }
+    }
+}

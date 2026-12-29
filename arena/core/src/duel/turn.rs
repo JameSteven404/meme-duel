@@ -307,13 +307,14 @@ impl State {
         self.turn += 1;
         self.spent.retain(|s| matches!(s.limit, Limit::Duel(_)));
         for c in &mut self.cards {
-            (c.attacks, c.turned, c.used, c.saved) = (0, false, 0, false);
+            (c.attacks, c.turned, c.used) = (0, false, 0);
         }
         for p in &mut self.p {
             (p.normal, p.boosted) = (1, false);
             p.called.clear();
         }
         self.phased.clear();
+        self.saved.clear();
         (self.stage, self.win) = (Stage::Draw, Win::Enter);
         self.enters(Stage::Draw);
     }

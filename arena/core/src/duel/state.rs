@@ -83,8 +83,6 @@ pub struct Inst {
     /// Bốn bit mỗi hiệu ứng: số lần đã dùng trong lượt, và khi còn ngửa.
     pub used: u32,
     pub used_up: u32,
-    /// Lượt này đã dùng "lần đầu bị diệt thì không bị diệt" của một hiệu ứng duy trì.
-    pub saved: bool,
     /// Quái đang mang trang bị này, hoặc quái Xyz đang giữ nguyên liệu này.
     pub host: Option<Obj>,
     /// Thua đòn đánh, chờ rời sân ở nhịp cuối Damage Step. Giữ chỉ số lúc tính sát thương (DMG-17).
@@ -462,6 +460,8 @@ pub struct State {
     pub held: Vec<Pending>,
     /// Hiệu ứng `on: phase` đã dùng trong chặng này.
     pub phased: Vec<(Obj, u8)>,
+    /// Lượt này lá nào đã được "lần đầu bị phá thì không bị phá" của lá duy trì nào cứu.
+    pub saved: Vec<(Obj, Obj)>,
     pub chain: Vec<Link>,
     pub summon: Option<Try>,
     pub fight: Option<Fight>,
@@ -607,6 +607,7 @@ impl State {
             pending: vec![],
             held: vec![],
             phased: vec![],
+            saved: vec![],
             chain: vec![],
             summon: None,
             fight: None,
@@ -678,7 +679,6 @@ impl State {
             turned: false,
             used: 0,
             used_up: 0,
-            saved: false,
             host: None,
             marked: None,
         });
@@ -947,7 +947,6 @@ impl State {
             turned: false,
             used: 0,
             used_up: 0,
-            saved: false,
             host: None,
             marked: None,
             ..old
@@ -980,6 +979,7 @@ impl State {
     pub(super) fn shed(&mut self, o: Obj) {
         self.mods.retain(|m| m.to != o);
         self.counters.retain(|c| c.0 != o);
+        self.saved.retain(|s| s.0 != o && s.1 != o);
         // Việc hẹn "tới End Phase" trên nó cũng hết (POS-8, POS-11).
         for d in &mut self.due {
             let Cx { it, targets, .. } = &mut d.cx;

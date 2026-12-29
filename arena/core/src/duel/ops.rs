@@ -863,11 +863,17 @@ impl State {
         let had = self.mods.len();
         self.mods.retain(|m| !live(m));
         let broke = self.mods.len() < had;
-        let mut kept = broke;
-        if !self.c(u).saved && self.has(u, shield) {
-            self.m(u).saved = true;
-            kept = true;
-        }
+        // Còn lại là lá chắn duy trì: mỗi nguồn cứu một lần mỗi lượt (DB 17684, 19606).
+        let mut fresh = vec![];
+        self.gifts(u, |s, g| {
+            let pair = (o, s.obj(g.src));
+            if shield(g.give) && !s.saved.contains(&pair) {
+                fresh.push(pair);
+            }
+            None::<()>
+        });
+        let kept = broke || !fresh.is_empty();
+        self.saved.append(&mut fresh);
         if kept {
             self.hint(o, Fact::Spared(broke));
         }

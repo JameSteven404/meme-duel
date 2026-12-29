@@ -67,11 +67,11 @@ pub(super) fn half(n: i32) -> i32 {
 }
 
 /// Một lệnh `give` đang có tác dụng lên một lá.
-struct Gift<'a> {
-    give: &'a Give,
+pub(super) struct Gift<'a> {
+    pub give: &'a Give,
     stamp: u32,
     lasting: bool,
-    src: Uid,
+    pub src: Uid,
 }
 pub struct Stats {
     pub atk: i32,
@@ -439,7 +439,11 @@ impl State {
     pub(super) fn negated(&self, u: Uid) -> bool {
         self.lasting().1.contains(&u)
     }
-    fn gifts<T>(&self, u: Uid, mut f: impl FnMut(&Self, Gift) -> Option<T>) -> Option<T> {
+    pub(super) fn gifts<T>(
+        &self,
+        u: Uid,
+        mut f: impl FnMut(&Self, Gift) -> Option<T>,
+    ) -> Option<T> {
         let o = self.obj(u);
         let found = self.lasting();
         let (live, out) = &*found;
