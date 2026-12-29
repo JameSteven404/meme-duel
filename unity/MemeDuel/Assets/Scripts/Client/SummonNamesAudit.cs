@@ -163,7 +163,7 @@ namespace MemeDuel
         {
             foreach(var (old,now) in new[]{("dung hợp","cắt ghép"),("đồng bộ","remix"),("xyz","xếp chồng"),("nghi lễ","kịch bản"),
                 ("link","lập group"),("link 3","group 3"),("tuner","dj"),
-                ("link 3","group x3"),("trừ nghi lễ","trừ kịch bản"),
+                ("link 3","group x3"),("lần đầu phải gọi nghi lễ","lần đầu phải gọi kịch bản"),
                 ("công 2300","gắt 2300"),("atk 2.300","diss 2300"),("thủ 2000","lì 2000"),("cấp 4","độ hot 4"),("hạng 4","đỉnh 4"),("hạng 4","dinh 4"),
                 ("bộ phụ","xưởng chế"),("phép sân","phép phông nền"),("phép nhanh","phép rep ngay"),("bẫy phản công","bẫy chốt hạ"),
                 ("phép liên tục","phép 24/7"),("phép trang bị","phép đạo cụ"),("tốc độ 2","mạng 4G"),("quái","meme"),("quái đồng bộ","meme remix"),
