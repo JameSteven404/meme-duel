@@ -40,13 +40,15 @@ namespace MemeDuel
         }
         // A pile answers for all its cards.
         static int Within(Zone z,int index)=>z==Zone.Extra||z==Zone.Grave||z==Zone.Out?-1:index;
+        // A lesson refuses every other move, so it lights only the card of the move that it teaches.
+        bool Taught(Zone z,int index)=>!studying||(uint)packet.hint<(uint)Picks.Length&&Offers(packet.hint,z,0,Within(z,index));
         // What the tray holds is lit where it lies too.
-        bool Usable(Zone z,int index)=>FreeTurn?FirstPick(z,0,Within(z,index))>=0:
+        bool Usable(Zone z,int index)=>FreeTurn?Taught(z,index)&&FirstPick(z,0,Within(z,index))>=0:
             DrawerOpen&&Faced&&faces.Exists(i=>Offers(i,z,0,Within(z,index)));
         // Two kinds of light: one for a card with an effect to use now, one for a card that can only be played.
         bool Activates(Zone z,int index)
         {
-            if(!FreeTurn&&!DrawerOpen)return false;
+            if(FreeTurn?!Taught(z,index):!DrawerOpen)return false;
             for(int i=0;i<Picks.Length;i++)if(Picks[i].act=="activate"&&Offers(i,z,0,Within(z,index)))return true;
             return false;
         }

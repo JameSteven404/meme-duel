@@ -125,6 +125,12 @@ namespace MemeDuel
                         Verify(!PhaseMenu&&!PhaseHint,"the phase ring closes, so the cards can be read");
                         yield return Press("Gợi ý nước đi   [H]");yield return Drawn;
                     }
+                    if(FreeTurn){
+                        var taught=Picks[packet.hint];
+                        for(int k=0;k<Board.sides[0].hand.Length;k++)
+                            Verify((Usable(Zone.Hand,k)||Activates(Zone.Hand,k))==(taught.Card&&taught.side==0&&taught.Where==Zone.Hand&&taught.slot==k),
+                                "only the taught card of the hand is lit: "+l.key+" "+shown+" "+k);
+                    }
                     int rev=Board.rev;
                     yield return StudyPress(first);
                     for(int k=0;k<40&&page==Place.Arena&&Board.rev==rev;k++)yield return Drawn;
