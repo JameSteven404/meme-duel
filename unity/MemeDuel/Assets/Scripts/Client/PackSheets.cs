@@ -25,8 +25,8 @@ namespace MemeDuel
             if(Button(R(460,608,246,60),BookCopy("book.cancel"),null,true,19)){BackPackDesk();return;}
             if(Button(R(724,608,414,60),BookCopy("book.pay"),Sun,BookWritable,19,true))ConfirmPack();
         }
-        // The list stays open under the reader.
-        void ChoosePoolCard(int index)=>Inspect(PackList[index]);
+        // The list stays open under the reader, at the card that was read.
+        void ChoosePoolCard(int index){poolPick=index;Inspect(PackList[index]);}
         void PackContents()
         {
             Border(R(132,52,1336,796),Panel,Thin,6,2);

@@ -90,12 +90,12 @@ namespace MemeDuel
             yield return Observe("contents",58);
             if(recording)yield return Press(BookCopy("book.close"));
             else{
-                var entry=db.cards[PackList[0]].original;
+                var entry=db.cards[PackList[1]].original;
                 yield return Press("book/pool/"+entry.code);
-                Verify(overlay==Overlay.Inspect&&inspectId==PackList[0]&&packSheet==PackSheet.Contents,"read a card of the list in place");
+                Verify(overlay==Overlay.Inspect&&inspectId==PackList[1]&&packSheet==PackSheet.Contents,"read a card of the list in place");
                 yield return Observe("list-read");
                 Back();yield return Drawn;
-                Verify(overlay==Overlay.None&&packSheet==PackSheet.Contents&&packPick==1,"back to the same list");
+                Verify(overlay==Overlay.None&&packSheet==PackSheet.Contents&&packPick==1&&poolPick==1,"back to the same card of the list");
                 yield return Press(BookCopy("book.close"));
                 GoBookCard(entry.id);yield return Drawn;
                 Verify(bookPage==BookPage.Cards&&bookFocusId==entry.id&&!PackOverlay,"the same card in the collection");
