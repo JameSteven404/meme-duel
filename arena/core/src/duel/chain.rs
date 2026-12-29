@@ -447,7 +447,7 @@ impl State {
             || !spent
                 && self.enough_targets(e, &cx)
                 && self.can_items(&e.run, &cx)
-                && self.can_draw(&e.run, &cx)
+                && self.can_draw(&e.run, &cx, false)
     }
     fn payable(&self, cx: &Cx, cost: &[Op]) -> bool {
         // Chỉ tính trước khi trả phí, không tính lại ở mỗi lần chọn.

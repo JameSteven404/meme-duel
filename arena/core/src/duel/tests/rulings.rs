@@ -112,3 +112,26 @@ fn turning_face_down_frees_a_link_from_negation() {
     flow(&mut d, &[(m, 0), (down, 0)], &[m]);
     assert_eq!(d.held(0), 2, "vô hiệu từ trước lúc kích hoạt");
 }
+/// WIN-6: mặt nào của đồng xu cũng rút quá số bài còn lại thì không bật được, dù còn việc khác để làm.
+#[test]
+fn a_coin_needs_one_side_the_deck_can_pay() {
+    for deck in 0..3 {
+        for ally in [false, true] {
+            let mut s = real();
+            s.p[0].deck.truncate(deck);
+            let (c, open) = (s.hand(0, "RL18"), s.open(0, "BD12"));
+            if ally {
+                s.unit(0, "RL4");
+            }
+            let d = s.duel();
+            assert_eq!(d.may_use(c), deck > 0, "bộ còn {deck}, bạn: {ally}");
+            assert_eq!(d.may_use(open), deck > 0, "bộ còn {deck}");
+        }
+    }
+    let mut s = real();
+    s.p[0].deck.clear();
+    let m = s.hand(0, "BD13");
+    let mut d = s.duel();
+    d.go(Act::Summon, m);
+    assert!(d.may_use(m), "mặt sấp không rút");
+}

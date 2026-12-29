@@ -117,9 +117,10 @@ impl State {
         any.unwrap_or(true)
     }
     /// Có lá rút sau "rồi" hay "nếu làm được" thì bộ bài phải đủ cho mọi lá rút chắc chắn, kể cả lá lấy ra trước đó (WIN-6).
-    pub(super) fn can_draw(&self, run: &[Item], cx: &Cx) -> bool {
+    /// `sure`: lá rút nối bằng "đồng thời" cũng phải đủ bài. Đồng xu cần ít nhất một mặt như vậy.
+    pub(super) fn can_draw(&self, run: &[Item], cx: &Cx, sure: bool) -> bool {
         let mut need = [0; 2];
-        let (mut late, mut asked) = (false, false);
+        let (mut late, mut asked) = (false, sure);
         for i in run {
             match i {
                 Item::Join(j) => late |= matches!(j, Join::Then | Join::IfSo),
@@ -135,6 +136,11 @@ impl State {
                     },
                 ) if p.of.at == [Zone::Deck] && p.of.side == Side::Mine && !p.up_to => {
                     need[cx.seat as usize] += i32::from(p.n);
+                }
+                Item::Op(Op::Coin { heads, tails })
+                    if !self.can_draw(heads, cx, true) && !self.can_draw(tails, cx, true) =>
+                {
+                    return false
                 }
                 Item::Op(_) => {}
             }
