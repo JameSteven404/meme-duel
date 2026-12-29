@@ -382,6 +382,7 @@ namespace MemeDuel
                 if(stage.HasPreview(s))continue;
                 // The cat keeps its cards out of sight. They still count, and the pile still answers.
                 if(s.occupied&&!s.face.enabled&&!(s.zone==Zone.Grave&&stage.Swallows(s.side)))continue;
+                if(Pays(s)){FrameTarget(s,true,1);AimTag(r.center,"Hiến tế");}
                 if(paying&&s.occupied)Tick(new Vector2(r.x+16,r.y+16));
                 else if(ready&&guide<0&&!spot&&s.occupied&&Activates(s.zone,s.index))Bolt(new Vector2(r.x+12,r.center.y));
                 if(guide>=0&&s.occupied&&!Stone){

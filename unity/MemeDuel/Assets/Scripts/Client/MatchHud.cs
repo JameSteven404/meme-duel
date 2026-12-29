@@ -32,7 +32,7 @@ namespace MemeDuel
                 if(c.kind!="monster")verbs.Append(DuelLanguage.Display(c.role)).Append(' ');
             }
             foreach(var word in new[]{"Công","Thủ","Bỏ chọn","Hủy"})labels.Append(DuelLanguage.Display(word)).Append(' ');
-            foreach(var word in new[]{"Triệu hồi thường","Úp quái ở thế thủ","Úp phép, bẫy","Kích hoạt phép"})
+            foreach(var word in new[]{"Triệu hồi thường","Triệu hồi hiến tế","Úp quái ở thế thủ","Hiến tế và úp","Úp phép, bẫy","Kích hoạt phép"})
                 verbs.Append(DuelLanguage.Display(word)).Append(' ');
             Width(rules.ToString(),ReaderPointSize(profile.readerScale),Face.Plain,true);
             Width(titles.ToString(),21,Face.Bold,true);

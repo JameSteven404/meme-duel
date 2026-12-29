@@ -142,11 +142,18 @@ namespace MemeDuel
             GUIReset();picked=n;
         }
         bool Aimed(int n)=>n>=0&&n==picked&&Asks&&Aims(Picks[n]);
+        // A summon that needs every monster we have asks nothing more. These are the ones it takes.
+        bool Pays(Station s)
+        {
+            int n=pendingDrop!=null?pendingDrop.action:HasCommands||CardHint?picked:-1;
+            return n>=0&&Picks[n].act is "summon" or "set"&&Picks[n].n>0&&s.zone==Zone.Unit&&s.side==0&&s.occupied&&
+                Array.FindAll(Board.sides[0].units,u=>u.id!=-2).Length==Picks[n].n;
+        }
         // On the marked card: what the next press on it does.
-        void AimTag(Vector2 at)
+        void AimTag(Vector2 at,string word=null)
         {
             if(Event.current.type!=EventType.Repaint)return;
-            string word=PickLabel(picked);
+            word??=PickLabel(picked);
             float w=Mathf.Clamp(Width(DuelLanguage.Display(word),18,Face.Bold)+28,84,132);
             var r=R(at.x-w*.5f,at.y-19,w,38);
             Box(Inset(r,-3),Ink,11);Box(r,FocusGold,8);
@@ -222,8 +229,8 @@ namespace MemeDuel
             string kind=packet.view.ask.kind;
             switch(p.act){
                 case "go":return p.stage=="battle_start"?"Vào giao tranh":p.stage=="end"?"Kết thúc lượt":p.stage=="battle_end"?"Sang Chính 2":"Tiếp tục";
-                case "summon":return "Triệu hồi thường";
-                case "set":return Board.actions[n].verb=="summon"?"Úp quái ở thế thủ":"Úp phép, bẫy";
+                case "summon":return p.n>0?"Triệu hồi hiến tế":"Triệu hồi thường";
+                case "set":return p.n>0?"Hiến tế và úp":Board.actions[n].verb=="summon"?"Úp quái ở thế thủ":"Úp phép, bẫy";
                 case "flip":return "Triệu hồi lật";
                 case "turn":return Board.sides[0].units[p.slot].guard?"Chuyển sang công":"Chuyển sang thủ";
                 case "own_way":return "Gọi đặc biệt";

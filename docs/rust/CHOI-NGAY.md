@@ -26,7 +26,7 @@ Mở **Choi-ngay.html** để xem hướng dẫn có hình khi ngoại tuyến.
 
 ## Nhường chỗ một meme
 
-Nếu trên sân có ba meme và bạn muốn đăng một meme độ hot 5, hãy bấm lá trên tay rồi chọn **Đăng meme** ngay trên lá. Dòng **Chọn meme nhường chỗ** hiện ra. Bấm meme bạn muốn dùng để đánh dấu, rồi bấm lần nữa để chốt. Hai meme còn lại ở lại sân.
+Nếu trên sân có ba meme và bạn muốn đăng một meme độ hot 5, hãy bấm lá trên tay rồi chọn **Triệu hồi nhường chỗ** ngay trên lá. Dòng **Chọn meme nhường chỗ** hiện ra. Bấm meme bạn muốn dùng để đánh dấu, rồi bấm lần nữa để chốt. Hai meme còn lại ở lại sân. Nếu sân chỉ có vừa đủ meme phải nhường, game không hỏi thêm: những meme sẽ mất sáng viền và ghi **Nhường chỗ** ngay khi bạn mở lệnh.
 
 - Bấm chuột phải vào một lá để đọc. Khi đã đánh dấu, bấm meme khác để đổi. Bấm **Chọn lại** để bỏ lệnh và chọn từ đầu, chưa mất meme nào.
 - Nếu cần hai meme, bạn phải tự chọn cả hai. Số cạnh câu hỏi cho biết đã chọn mấy lá: **1/2** nghĩa là còn thiếu một meme.

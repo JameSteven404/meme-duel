@@ -134,7 +134,26 @@ namespace MemeDuel
             yield return SpellDrops();
             yield return AttackDrops();
             yield return ExtraDrop();
+            yield return TributeDrop();
             Debug.Log("Drag checks • click, release, cancel, set, summon, spell, attack, direct, extra");
+        }
+        // A Tribute Summon names its price and marks what it takes, before anything is paid.
+        IEnumerator TributeDrop()
+        {
+            yield return Reach("a tribute summon without a question",p=>Turn(p)&&Array.Find(p.view.actions,a=>a.act=="summon"&&a.n>0)is Pick way&&
+                way.n==Array.FindAll(p.state.sides[0].units,u=>u.id!=-2).Length);
+            int rev=Board.rev,summon=Array.FindIndex(Picks,a=>a.act=="summon"&&a.n>0),free=Array.FindIndex(Board.sides[0].units,u=>u.id==-2);
+            var card=Picks[summon];
+            bool Told(int n)=>PickLabel(n)==(Picks[n].act=="set"?"Hiến tế và úp":"Triệu hồi hiến tế")&&stage.slots.FindAll(Pays).Count==card.n;
+            yield return ClickHand(card.slot+1);
+            // The card may offer an effect of its own first.
+            SetMethod(methods.IndexOf(summon));yield return Drawn;
+            Verify(picked==summon&&Told(picked),"the command says what it costs");Snap("tribute-command");
+            GUIReset();yield return Drawn;
+            yield return Drop(CardPoint(card.slot),PlaceOf(Zone.Unit,0,free));
+            Verify(Board.rev==rev&&Told(Offered("summon"))&&Told(Offered("set")),"a drop asks before it takes a monster");Snap("tribute-drop");
+            CancelChoice(false);yield return Drawn;
+            Verify(Board.rev==rev&&stage.slots.FindAll(Pays).Count==0,"cancelling keeps every monster");
         }
         IEnumerator CheckDropKeys()
         {
