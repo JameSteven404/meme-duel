@@ -873,6 +873,10 @@ impl State {
                 // POS-8, OPT-1: úp xuống là mất dấu, thay đổi và lượt đã dùng.
                 (c.up, c.guard, c.used, c.used_up, c.came) = (false, true, 0, 0, None);
                 self.shed(o);
+                // Úp xuống cũng hết vô hiệu, nên mắt xích đang chờ của nó chạy lại được (NEG-6, DB 12314).
+                for l in self.chain.iter_mut().filter(|l| !l.done && l.src == o) {
+                    l.muted = false;
+                }
             }
             Pose::Attack => (c.up, c.guard) = (true, false),
             Pose::Defense => (c.up, c.guard) = (true, true),

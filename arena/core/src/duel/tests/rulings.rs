@@ -81,3 +81,34 @@ fn an_equip_leaves_before_the_summon_can_be_negated() {
     }
     assert_eq!((d.zone(m), d.zone(e)), (Zone::Grave, Zone::Grave));
 }
+/// NEG-6, DB 12314: bị vô hiệu rồi bị úp thì hết vô hiệu, mắt xích đang chờ vẫn chạy. Về tay thì vẫn hỏng.
+#[test]
+fn turning_face_down_frees_a_link_from_negation() {
+    for (last, drawn) in [("PN4", 1), ("DD14", 0)] {
+        for negated_first in [true, false] {
+            let mut s = real();
+            let (m, mute, away) = (s.hand(0, "AH-05"), s.set(1, "PT28"), s.set(1, last));
+            let mut d = s.duel();
+            d.go(Act::Summon, m);
+            let deck = d.live.p[0].deck.len();
+            // Mắt sau giải trước.
+            let uses = if negated_first {
+                [(m, 0), (away, 0), (mute, 0)]
+            } else {
+                [(m, 0), (mute, 0), (away, 0)]
+            };
+            flow(&mut d, &uses, &[m]);
+            // Đi trước thì phép vô hiệu mất mục tiêu, nên hiệu ứng vẫn chạy.
+            let want = if negated_first { drawn } else { 1 };
+            assert_eq!(deck - d.live.p[0].deck.len(), want, "{last}");
+        }
+    }
+    let mut s = real();
+    let (m, spell) = (s.unit(0, "PT8"), s.hand(0, "CP37"));
+    s.hand(0, "X2");
+    let (mute, down) = (s.set(1, "PT28"), s.set(1, "PN4"));
+    let mut d = s.duel();
+    flow(&mut d, &[(spell, 0), (mute, 0)], &[m]);
+    flow(&mut d, &[(m, 0), (down, 0)], &[m]);
+    assert_eq!(d.held(0), 2, "vô hiệu từ trước lúc kích hoạt");
+}
