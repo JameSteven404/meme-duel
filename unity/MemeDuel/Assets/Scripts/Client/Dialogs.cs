@@ -123,7 +123,9 @@ namespace MemeDuel
                     else Confirm(RoomText("Rời phòng LAN?"),RoomText("Kết nối với người kia sẽ đóng. Ván LAN không được lưu để chơi lại."),"Rời phòng",Home);
                     break;
                 case Overlay.Surrender:
-                    SurrenderPrompt();break;
+                    if(NetworkMatch)SurrenderPrompt();
+                    else Confirm("Xin thua ván này?","Ván này tính là thua. Bạn có thể đấu lại ngay sau đó.","Xin thua",Resign);
+                    break;
                 case Overlay.Pause:
                     if(NetworkMatch){RoomMenu();break;}
                     // Back to the duel, then what can be read, then the ways out.
@@ -136,7 +138,8 @@ namespace MemeDuel
                     if(Button(R(804,424,244,48),"Xem bộ của bạn",null,StartingList!=null,16))ViewStartingList();
                     if(Button(R(552,480,244,48),"Xem khu loại đối thủ",null,true,16))OpenPile(1,Zone.Out);
                     if(Button(R(804,480,244,48),"Cài đặt",null,true,16))Pop(Overlay.Options);
-                    if(MotionSwitch(R(552,536,496,48)))return;
+                    if(MotionSwitch(R(552,536,studying?496:244,48)))return;
+                    if(!studying&&Button(R(804,536,244,48),"Xin thua ván này",null,!Board.Over&&!dealing,16))Pop(Overlay.Surrender);
                     float exits=(496-8*(unsaved?2:1))/(unsaved?3f:2f);
                     if(studying){
                         if(Button(R(552,616,exits,64),"Tập lại bài này",null,true,16)){StartStudy(0,true);return;}
@@ -167,7 +170,7 @@ namespace MemeDuel
         // discard work, overwrite a save or disconnect the other player.
         bool PreferBack=>overlay switch{
             Overlay.ConfirmQuit=>Unsaved||RoomLocked||AwaitingReceipt,
-            Overlay.LeaveFraming or Overlay.Abandon or Overlay.LeaveRoom or
+            Overlay.LeaveFraming or Overlay.Abandon or Overlay.LeaveRoom or Overlay.Surrender or
                 Overlay.ConfirmTraining or Overlay.ConfirmNew=>true,
             _=>false
         };

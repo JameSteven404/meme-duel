@@ -91,6 +91,24 @@ namespace MemeDuel
             // The match stops without a move, as when someone gives up in a room.
             Stopped(0,"Xin thua");
             yield return WatchEnding("surrender",0);
+            // Giving up against the machine: asked first, a loss, kept, and playable again at once.
+            yield return Crowded();
+            int stoppedAt=Board.rev;
+            Pop(Overlay.Pause);yield return Drawn;Snap("give-up-pause");
+            yield return Press("Xin thua ván này");
+            Verify(overlay==Overlay.Surrender&&!Board.Over,"giving up is asked first");Snap("give-up-ask");
+            yield return Press("Quay lại");
+            Verify(overlay==Overlay.Pause&&!Board.Over,"changing your mind keeps the duel");
+            yield return Press("Xin thua ván này");
+            yield return Press("Xin thua");
+            yield return WatchEnding("give-up",1);
+            Verify(Board.rev==stoppedAt&&Board.reason=="Xin thua"&&history.FindAll(l=>l.label=="Xin thua ván này."&&l.side==0).Count==1,"the log says who gave up");
+            FinishMoveSave();
+            Verify(savedAtEnd&&recordedAtEnd&&match.tape.quit&&!match.tape.late&&!Ongoing("table"),"the loss is kept and not offered again");
+            var gaveUp=Engine.Review(match.tape,match.tape.Length).state;
+            Verify(gaveUp.Over&&gaveUp.winner==1&&gaveUp.reason=="Xin thua","its replay ends the same way");
+            yield return Press("ĐẤU LẠI");
+            Verify(page==Place.Toss||page==Place.Arena&&!Board.Over,"a new duel right after giving up");
             // Nobody wins: both halves go.
             yield return Crowded();
             Stopped(-1,"LP về 0");

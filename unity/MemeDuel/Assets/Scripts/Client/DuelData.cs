@@ -122,6 +122,8 @@ namespace MemeDuel
         public bool decoy;
         // Whoever had to answer after the last of them ran out of time.
         public bool late;
+        // The player gave up after the last of them.
+        public bool quit;
         public int[] picks;
         // Below zero when there is nothing to play: no answers, or a file of the rules before these.
         public int Length=>version==Current&&picks!=null?picks.Length:-1;

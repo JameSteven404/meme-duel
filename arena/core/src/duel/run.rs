@@ -39,6 +39,9 @@ pub struct Tape {
     /// Sau nước cuối, người đang phải trả lời hết giờ.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub late: bool,
+    /// Sau nước cuối, người chơi ở ghế 0 xin thua.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub quit: bool,
 }
 #[derive(Clone)]
 pub struct Duel {
@@ -59,8 +62,8 @@ pub struct Duel {
     pub(super) seen: [usize; 2],
     /// `past` dài bao nhiêu lúc có câu trả lời gần nhất.
     mark: usize,
-    /// Ghế đã hết giờ.
-    pub(super) late: Option<Seat>,
+    /// Ghế đang phải trả lời lúc ván dừng vì hết giờ hoặc xin thua.
+    pub(super) halted: Option<Seat>,
 }
 impl Duel {
     /// Bắt đầu từ một trạng thái bất kỳ.
@@ -79,7 +82,7 @@ impl Duel {
             past: vec![],
             seen: [0; 2],
             mark: 0,
-            late: None,
+            halted: None,
         };
         d.run();
         d
@@ -124,6 +127,9 @@ impl Duel {
         if t.late {
             d.expire().map_err(|_| "Bản ghi bị hỏng.")?;
         }
+        if t.quit {
+            d.resign().map_err(|_| "Bản ghi bị hỏng.")?;
+        }
         Ok(d)
     }
     pub fn tape(&self, decks: &[Deck; 2], seed: u64, first: Seat) -> Tape {
@@ -136,6 +142,7 @@ impl Duel {
         first: Seat,
         data: String,
     ) -> Tape {
+        let why = self.halted.and(self.base.over).map(|o| o.1);
         Tape {
             version: TAPE,
             data,
@@ -144,7 +151,8 @@ impl Duel {
             decks: decks.clone(),
             decoy: self.base.decoy,
             moves: self.moves.clone(),
-            late: self.late.is_some(),
+            late: why == Some(Reason::Time),
+            quit: why == Some(Reason::Surrender),
         }
     }
     /// Sự kiện của các bước đã xong kể từ câu trả lời gần nhất.
@@ -175,8 +183,14 @@ impl Duel {
     /// Người đang phải trả lời hết giờ và thua ván. Lõi không đo giờ, bên gọi giữ đồng hồ.
     pub fn expire(&mut self) -> Result<(), Refused> {
         let seat = self.ask.take().ok_or(Refused::Over)?.seat;
-        self.late = Some(seat);
+        self.halted = Some(seat);
         self.base.over = Some((1 - seat as i8, Reason::Time));
+        Ok(())
+    }
+    /// Người chơi ở ghế 0 xin thua, kể cả khi đang đợi ghế kia.
+    pub fn resign(&mut self) -> Result<(), Refused> {
+        self.halted = Some(self.ask.take().ok_or(Refused::Over)?.seat);
+        self.base.over = Some((1, Reason::Surrender));
         Ok(())
     }
     /// Bỏ được khi trong bước này chưa có gì không thể rút lại: chưa tung xu, chưa lộ lá kín, ghế kia chưa trả lời.

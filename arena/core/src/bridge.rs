@@ -47,6 +47,7 @@ impl Match {
         let part = Tape {
             moves: moves.ok_or("Bản ghi không có nước đó.")?.to_vec(),
             late: tape.late && step == tape.moves.len(),
+            quit: tape.quit && step == tape.moves.len(),
             ..tape.clone()
         };
         let kept = REEL.lock().unwrap_or_else(|e| e.into_inner()).take();
@@ -93,7 +94,7 @@ impl Match {
             }
             let end = i + 1 == tape.moves.len();
             if by > 0 && (now > told || end) {
-                if end && tape.late {
+                if end && (tape.late || tape.quit) {
                     f = Self::open(tape.clone())?;
                 }
                 return Ok((f, told, undone, fresh));
@@ -197,6 +198,10 @@ enum Request {
     Expire {
         rev: usize,
         seat: u8,
+    },
+    /// Người chơi xin thua, cả khi máy đang phải trả lời.
+    Resign {
+        rev: usize,
     },
     Save,
     Resume {
@@ -308,6 +313,16 @@ fn run(input: &str) -> Result<String, String> {
                 f.duel.expire().map_err(|_| "Ván đã kết thúc.")?
             }
             Table::Study(_) => return Err("Bài học không tính giờ.".into()),
+        },
+        Request::Resign { rev } => match lock.as_mut().ok_or(empty)? {
+            Table::New(f, pending) => {
+                if f.duel.moves.len() != rev {
+                    return Err("Ván đấu đã thay đổi.".into());
+                }
+                *pending = None;
+                f.duel.resign().map_err(|_| "Ván đã kết thúc.")?
+            }
+            Table::Study(_) => return Err("Bài học không có thắng thua.".into()),
         },
         Request::Observe => {}
         Request::Save => {
@@ -642,6 +657,7 @@ mod tests {
                 decoy: false,
                 moves: vec![],
                 late: false,
+                quit: false,
             };
             let mut f = Match::open(start).unwrap();
             // Các nước còn lại sau khi bỏ những bước đã rút, và chỗ bước đang dở bắt đầu.
@@ -799,6 +815,58 @@ mod tests {
         deck.main[0] = gone.id.clone();
         let bad = run(&json!({"op":"validate","deck":deck}).to_string());
         assert!(bad.unwrap_err().contains(&gone.name));
+    }
+
+    #[test]
+    fn giving_up_loses_on_either_turn_and_replays_the_same() {
+        let _session = SESSION.lock().unwrap();
+        let ask =
+            |v: Value| -> Value { serde_json::from_str(&run(&v.to_string()).unwrap()).unwrap() };
+        let mut waited = [0; 2];
+        for seed in 0..12 {
+            let mut p = ask(
+                json!({"op":"start","home":"meo","away":"ai-hoi","first":seed % 2,"seed":seed}),
+            );
+            // Có cả ván chưa đi nước nào.
+            for _ in 0..seed * 7 {
+                let n = ask(json!({"op":"hint"}))["hint"].clone();
+                let op = if p["state"]["actor"] == 0 {
+                    "play"
+                } else {
+                    "bot"
+                };
+                p = ask(json!({"op":op,"rev":p["rev"],"index":n,"level":1}));
+            }
+            let rev = &p["rev"];
+            assert!(run(r#"{"op":"resign","rev":9999}"#).is_err());
+            assert!(ask(json!({"op":"save"})).get("quit").is_none());
+            let end = ask(json!({"op":"resign","rev":rev}));
+            let s = &end["state"];
+            assert_eq!(
+                (&s["winner"], &s["reason"]),
+                (&json!(1), &json!("surrender"))
+            );
+            assert_eq!((&s["actor"], &s["actions"]), (&json!(-1), &json!([])));
+            for same in ["sides", "events", "turn", "stage"] {
+                assert_eq!(s[same], p["state"][same], "{same}");
+            }
+            assert!(run(&json!({"op":"resign","rev":rev}).to_string()).is_err());
+            let tape = ask(json!({"op":"save"}));
+            assert_eq!(tape["quit"], true);
+            assert!(tape.get("late").is_none());
+            assert_eq!(ask(json!({"op":"resume","tape":tape})), end);
+            assert_eq!(ask(json!({"op":"review","tape":tape,"step":rev})), end);
+            let mut at = json!(0);
+            while at != *rev {
+                let next = ask(json!({"op":"review","tape":tape,"step":at,"by":1}));
+                assert_eq!(next["state"]["winner"] == 1, next["rev"] == *rev);
+                at = next["rev"].clone();
+            }
+            waited[p["state"]["actor"].as_i64().unwrap() as usize] += 1;
+        }
+        assert!(waited[0] > 0 && waited[1] > 0, "{waited:?}");
+        ask(json!({"op":"lesson","index":4,"step":0}));
+        assert!(run(r#"{"op":"resign","rev":0}"#).is_err());
     }
 
     #[test]

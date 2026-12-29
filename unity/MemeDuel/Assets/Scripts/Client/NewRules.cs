@@ -186,8 +186,8 @@ namespace MemeDuel
         public string data;
         public ulong seed;
         public Deck[] decks;
-        // The one who had to answer after the last move ran out of time.
-        public bool decoy,late;
+        // After the last move, whoever had to answer ran out of time, or the player gave up.
+        public bool decoy,late,quit;
         public int[] moves;
     }
     [Serializable] internal sealed class Pool { public string effects; public PoolCard[] cards; }
@@ -216,11 +216,11 @@ namespace MemeDuel
             return parsed;
         }
         static string Wire(Tape t)=>JsonUtility.ToJson(new NewTape{
-            version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,late=t.late,moves=t.picks});
+            version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,late=t.late,quit=t.quit,moves=t.picks});
         public static Tape Recorded()
         {
             var t=JsonUtility.FromJson<NewTape>(Save());
-            return new Tape{version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,late=t.late,picks=t.moves};
+            return new Tape{version=t.version,first=t.first,data=t.data,seed=t.seed,decks=t.decks,decoy=t.decoy,late=t.late,quit=t.quit,picks=t.moves};
         }
         internal static string BookJson()=>Send("{\"op\":\"book\"}");
         public static Packet Lesson(int index,int step)=>Run("{\"op\":\"lesson\",\"index\":"+index+",\"step\":"+step+"}");

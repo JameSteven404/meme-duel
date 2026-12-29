@@ -491,8 +491,8 @@ impl Duel {
     pub fn view(&self, me: Seat) -> View {
         let asked = self.ask.as_ref().filter(|p| p.seat == me);
         // Ghế không được hỏi chỉ thấy những gì đã xong, hoặc những gì chính nó đã thấy lúc trả lời.
-        // Hết giờ giữa chừng thì mỗi ghế giữ nguyên bàn đang thấy.
-        let near = asked.is_some() || self.late == Some(me);
+        // Hết giờ hay xin thua giữa chừng thì mỗi ghế giữ nguyên bàn đang thấy.
+        let near = asked.is_some() || self.halted == Some(me);
         let s = match &self.mid[me as usize] {
             _ if near => &self.live,
             Some(m) => m,
@@ -562,8 +562,8 @@ impl Duel {
             chain: s
                 .chain
                 .iter()
-                // Hết giờ thì chuỗi đang chờ không bao giờ giải quyết.
-                .filter(|_| self.late.is_none())
+                // Hết giờ hay xin thua thì chuỗi đang chờ không bao giờ giải quyết.
+                .filter(|_| self.halted.is_none())
                 .map(|l| (l, effect_text(&s.r.rows, l.print, l.effect as usize)))
                 .map(|(l, say)| LinkView {
                     seat: l.seat,

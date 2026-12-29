@@ -70,8 +70,8 @@ fn same(d: &Duel, e: &Duel) {
     );
     assert!(d.ask == e.ask && d.answers == e.answers && d.moves == e.moves && d.own == e.own);
     assert_eq!(
-        (d.steps, d.idle, d.backs, d.late),
-        (e.steps, e.idle, e.backs, e.late)
+        (d.steps, d.idle, d.backs, d.halted),
+        (e.steps, e.idle, e.backs, e.halted)
     );
     for me in [0, 1] {
         assert!(

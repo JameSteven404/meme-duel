@@ -241,7 +241,7 @@ namespace MemeDuel
         void Record(Board state)
         {
             bool late=state.Over&&state.reason==OutOfTime;
-            if((late||NetworkMatch&&RoomStopped(state))&&(uint)state.winner<2)
+            if(RoomStopped(state)&&(uint)state.winner<2)
                 AddHistory(late?OutOfTime:"Xin thua ván này.",1-state.winner);
             // A final discard and the next draw share a Rust packet. Replay,
             // resume and live play must all show the discard on the old turn.
@@ -261,6 +261,14 @@ namespace MemeDuel
             }
             if(state.resolution?.Length>0)
                 AddHistory(state.resolution.Length>1?"Đã giải chuỗi":"Đã xử lý 1 mắt xích",ChainEvent,state.turn,resolution:state.resolution);
+        }
+        // Against the machine. In a room the host decides: see Concede.
+        void Resign()
+        {
+            if(NetworkMatch||isReview||studying||dealing||Board.Over)return;
+            FinishMoveSave();
+            stage.CancelScene();waitingForSeal=false;
+            Observe(Engine.Resign(Board.rev));
         }
         // Without its film, a step only puts the new table in place.
         void Observe(Packet next,bool film=true)

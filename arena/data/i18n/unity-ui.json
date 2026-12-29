@@ -15222,6 +15222,19 @@
    "Une erreur est survenue pendant le duel. Vous pouvez recharger votre sauvegarde.",
    "Im Duell ist ein Fehler aufgetreten. Du kannst deinen Spielstand neu laden.",
    "Si è verificato un errore nel duello. Puoi ricaricare il salvataggio."
+  ],
+  "player.1179": [
+   "Ván này tính là thua. Bạn có thể đấu lại ngay sau đó.",
+   "This duel will count as a loss. You can play again right after.",
+   "この対戦は負けになります。すぐに再戦できます。",
+   "이번 듀얼은 패배로 처리돼요. 바로 다시 대결할 수 있어요.",
+   "本局将计为失败。之后可以马上再来一局。",
+   "本局將計為落敗。之後可以馬上再來一局。",
+   "Este duelo contará como derrota. Puedes volver a jugar enseguida.",
+   "Este duelo contará como derrota. Você pode jogar de novo em seguida.",
+   "Ce duel comptera comme une défaite. Vous pourrez rejouer juste après.",
+   "Dieses Duell zählt als Niederlage. Du kannst danach sofort noch einmal spielen.",
+   "Questo duello conterà come sconfitta. Potrai rigiocare subito dopo."
   ]
  }
 }

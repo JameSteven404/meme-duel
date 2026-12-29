@@ -57,6 +57,7 @@ impl Film {
             decoy: false,
             moves: self.picks.clone(),
             late: false,
+            quit: false,
         }
     }
 }
@@ -723,6 +724,7 @@ fn check() {
             decoy: false,
             moves: l.picks.clone(),
             late: false,
+            quit: false,
         };
         shows(tape, l.step, &l.code);
     }

@@ -10,6 +10,7 @@ namespace MemeDuel
     {
         // The core keeps no time. It is only told whose bank is empty.
         public static Packet Expire(int rev,int seat)=>Run("{\"op\":\"expire\",\"rev\":"+rev+",\"seat\":"+seat+"}");
+        public static Packet Resign(int rev)=>Run("{\"op\":\"resign\",\"rev\":"+rev+"}");
     }
     internal sealed partial class DuelClient
     {
