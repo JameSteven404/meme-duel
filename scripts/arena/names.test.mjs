@@ -24,7 +24,7 @@ test('the rules read the same in JavaScript as in the app', () => {
 
 test('a Korean ending follows the name before it, also past a closing quote', () => {
   for (const [name,rest,said] of [['고양이','을 소환','를 소환'],['집게손','를 소환','을 소환'],['고양이','’은 강해요','’는 강해요'],['집게손','”가 와요','”이 와요'],
-    ['서울','」으로 가요','」로 가요'],['고양이','’은하','’은하'],['고양이',' 이 카드',' 이 카드'],['CP27','’을','’을']])
+    ['서울','」으로 가요','」로 가요'],['집게손','\u0002’와 함께','\u0002’과 함께'],['고양이','’은하','’은하'],['고양이',' 이 카드',' 이 카드'],['CP27','’을','’을']])
     assert.equal(ending(name,rest),said);
 });
 

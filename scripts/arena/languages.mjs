@@ -11,7 +11,8 @@ const data=join(root,'arena/data');
 const dir=join(data,'i18n');
 const read=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));
 const args=process.argv.slice(2);
-const output=join(root,'unity/MemeDuel/Assets/Resources/GameArt');
+// --unity [folder] writes what the player loads.
+const output=args[args.indexOf('--unity')+1]??join(root,'unity/MemeDuel/Assets/Resources/GameArt');
 const locales=['vi','en','ja','ko','zh-Hans','zh-Hant','es-419','pt-BR','fr','de','it'];
 const tags=s=>(s.match(/\{[0-9]+\}/g)??[]).sort();
 const clean=s=>typeof s==='string'&&s.trim()&&!s.includes('\ufffd');
@@ -111,14 +112,16 @@ for(const [i,locale] of locales.entries()){
 // A translated sentence can quote a card or a theme by its Vietnamese name. It gets the name the player sees on the card.
 const called=new Map();
 for(const c of read(join(data,'source.json')).cards)for(const name of [c.name,effects.get(c.code),printed.get(c.code)])if(name)called.set(name,named.names[c.code]);
-for(const [key,row] of Object.entries(read(join(dir,'cards.json')).messages))if(key.startsWith('family.')&&!called.has(row[0]))called.set(row[0],row);
+const themes=new Set();
+for(const [key,row] of Object.entries(read(join(dir,'cards.json')).messages))if(key.startsWith('family.')&&!called.has(row[0])){called.set(row[0],row);themes.add(row[0]);}
 const latin='A-Za-zÀ-ỹ0-9';
 const quoted=new RegExp('(?<!['+latin+'])(?:'+[...called.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?!['+latin+'])','g');
-const mark='\u0001';
+// "hold" stays around a card's name in the packed line: SummonNames.Apply keeps the words between two of them.
+const mark='\u0001',hold='\u0002';
 let swapped=0;
 for(const [source,row] of entries){
   const here=new Set(source.match(quoted)??[]);
-  if(here.size)entries.set(source,row.map((text,i)=>i?text.replace(quoted,m=>here.has(m)&&++swapped?called.get(m)[i]+mark:m).split(mark)
+  if(here.size)entries.set(source,row.map((text,i)=>i?text.replace(quoted,m=>here.has(m)&&++swapped?(themes.has(m)?called.get(m)[i]:hold+called.get(m)[i]+hold)+mark:m).split(mark)
     .reduce((out,part)=>out+(locales[i]==='ko'?ending(out,part):part)):text));
 }
 // The pets and Ngọt keep their Vietnamese names. Any other Vietnamese word left is mostly a card called by a part of its name.

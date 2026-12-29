@@ -119,6 +119,9 @@ namespace MemeDuel
                         told=DuelLanguage.Display(DuelLanguage.Keep("Đã chọn bộ "+DuelLanguage.DeckName(deck.name)+"."));
                         Verify(told.Contains(DuelLanguage.DeckName(deck.name)),code+" message "+told);
                     }
+                    // A sentence quotes a card by its name on the card, "Fusion Dance" once became "Montage Dance".
+                    told=DuelLanguage.Exact("Dùng Điệu Nhảy Hợp Thể để gọi lá trong bộ phụ.");
+                    Verify(told.Contains(DuelLanguage.CardName("Điệu Nhảy Hợp Thể"))&&!told.Contains('\u0002'),code+" quotes "+told);
                     // The core still reports a renamed card by its old name.
                     foreach(var card in db.cards)if(card.former!=null)foreach(string verb in new[]{"Triệu hồi • ","Bị phá • "}){
                         told=DuelLanguage.Display(verb+card.former);

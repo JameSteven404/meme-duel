@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using MemeDuel;
 using UnityEngine;
@@ -537,6 +538,25 @@ internal static class CollectionTest
             }
         }
     }
+    // languages.mjs marks each card a line quotes. In any of those lines the word swaps must leave every card name as it is.
+    static void QuotedNames(string root,string folder)
+    {
+        var codes=JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"arena/data/card-names.json"))).RootElement.GetProperty("locales").EnumerateArray().Select(c=>c.GetString()).ToArray();
+        for(int i=1;i<codes.Length;i++){
+            var file=JsonDocument.Parse(File.ReadAllText(Path.Combine(folder,"lang-"+codes[i]+".json"))).RootElement;
+            string all=string.Join(" ",file.GetProperty("names").EnumerateArray().Select(n=>n.GetProperty("value").GetString()));
+            int lines=0;
+            foreach(string part in new[]{"lines","formats"})foreach(var line in file.GetProperty(part).EnumerateArray()){
+                string text=line.GetProperty("value").GetString();
+                string key=part=="lines"?line.GetProperty("source").GetString():string.Concat(line.GetProperty("chunks").EnumerateArray().Select(c=>c.GetString()));
+                if(!text.Contains('\u0002'))continue;
+                lines++;
+                string shown=SummonNames.Apply(i,key,Regex.Replace(text,"\u0002[^\u0002]*\u0002","\u0002"+all+"\u0002"));
+                Check(shown.Contains(all)&&!shown.Contains('\u0002')&&!Regex.IsMatch(shown,"[Ѐ-ӿ]"),codes[i]+" changes a card name in: "+key);
+            }
+            Check(lines>100,"lines with card names in "+codes[i]);
+        }
+    }
     static void LateWins(AlbumRules rules)
     {
         // The game was closed right after these wins, and the next visit to the lobby pays them.
@@ -743,7 +763,7 @@ internal static class CollectionTest
 
     static void Main(string[] args)
     {
-        string root=args[0];local=args[1];
+        string root=args[0];local=args[2];
         // Initialize the test's substituted persistentDataPath before invoking Journal.
         Application.root=Path.Combine(local,"stub");
         string Read(string file)=>File.ReadAllText(Path.Combine(root,"arena/data",file));
@@ -776,6 +796,7 @@ internal static class CollectionTest
         LateWins(rules);
         ShieldedLinks();
         ThemeNames(root);
+        QuotedNames(root,args[1]);
         Ledger(rules);
         BusyFile(rules);
         NewerFormat(rules);

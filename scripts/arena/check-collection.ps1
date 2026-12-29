@@ -11,4 +11,7 @@ $files+=Join-Path $PSScriptRoot 'CollectionTest.cs'
 $files+=Join-Path $client 'Clans.cs'
 $files+=@('SummonLook','LeapPath')|ForEach-Object {Join-Path $client "../Studio/$_.cs"}
 $files+=Join-Path $PSScriptRoot 'LookTest.cs'
-Invoke-DuelTest $Editor $Scratch $files @($root)
+$lang=Join-Path $Scratch 'lang'
+node (Join-Path $PSScriptRoot 'languages.mjs') --unity $lang | Out-Null
+if($LASTEXITCODE){throw 'languages.mjs failed'}
+Invoke-DuelTest $Editor $Scratch $files @($root,$lang)
