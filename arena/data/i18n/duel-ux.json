@@ -114,7 +114,7 @@
       "Responde si se cumplen las condiciones",
       "Responda se atender às condições",
       "Réponse possible sous conditions",
-      "Reaktion unter Bedingungen",
+      "Bedingte Reaktion",
       "Risposta a determinate condizioni"
     ],
     "card.setOnly": [
@@ -342,7 +342,7 @@
       "ĐANG CHỜ ĐỐI THỦ",
       "WAITING FOR OPPONENT",
       "相手の操作待ち",
-      "상대 대기 중",
+      "상대를 기다리는 중",
       "等待对手",
       "等待對手",
       "ESPERANDO AL RIVAL",
@@ -516,7 +516,7 @@
       "點選怪獸並選擇「攻擊」，或直接拖到目標上。",
       "Haz clic en un monstruo y elige Atacar, o arrástralo hasta el objetivo.",
       "Clique no monstro e escolha Atacar ou arraste-o direto até o alvo.",
-      "Cliquez sur un monstre et choisissez Attaquer ou faites-le glisser sur la cible.",
+      "Cliquez sur un monstre et choisissez « Attaquer » ou faites-le glisser sur la cible.",
       "Klicke auf ein Monster und wähle „Angreifen“ oder ziehe es direkt auf das Ziel.",
       "Clicca su un mostro e scegli Attacca oppure trascinalo sul bersaglio."
     ],
@@ -758,7 +758,7 @@
       "Nước gợi ý",
       "Suggested move",
       "おすすめの一手",
-      "추천 수",
+      "추천 플레이",
       "推荐行动",
       "建議行動",
       "Jugada sugerida",
@@ -862,7 +862,7 @@
       "Bấm H để xem một nước gợi ý. Bạn có thể đổi ý trước khi ra bài.",
       "Press H for a suggested move. You can change your mind before playing a card.",
       "Hキーでおすすめの一手を表示します。カードを出すまでは選び直せます。",
-      "H를 누르면 추천 수가 표시돼요. 카드를 내기 전까지는 마음을 바꿀 수 있어요.",
+      "H를 누르면 추천 플레이가 표시돼요. 카드를 내기 전까지는 마음을 바꿀 수 있어요.",
       "按H查看推荐行动。出牌前可以改变主意。",
       "按H查看建議行動。出牌前可以改變主意。",
       "Pulsa H para ver una jugada sugerida. Puedes cambiar de idea antes de jugar la carta.",
@@ -996,7 +996,7 @@
       "第一次玩？直接在场上学习吧。",
       "第一次玩嗎？直接在場上學習吧。",
       "¿Es tu primera partida? Aprende aquí mismo en el Campo.",
-      "É sua primeira partida? Aprenda aqui mesmo no Campo.",
+      "É sua primeira partida? Aprenda aqui mesmo no campo.",
       "C’est votre première partie ? Apprenez directement sur le Terrain.",
       "Deine erste Partie? Lerne direkt auf dem Spielfeld.",
       "Prima partita? Impara direttamente sul Terreno."

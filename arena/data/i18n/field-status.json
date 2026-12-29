@@ -146,7 +146,7 @@
   "fieldStatus.base": [
    "Gốc",
    "Base",
-   "元の数値",
+   "元々の値",
    "원래 수치",
    "原始值",
    "原始值",
@@ -255,7 +255,7 @@
    "这一侧没有表侧表示的怪兽。",
    "這一側沒有表側表示的怪獸。",
    "No hay monstruos boca arriba de este lado.",
-   "Não há monstros com a face para cima deste lado.",
+   "Não há monstros virados para cima deste lado.",
    "Aucun monstre face recto de ce côté.",
    "Auf dieser Seite liegen keine offenen Monster.",
    "Non ci sono mostri scoperti da questo lato."

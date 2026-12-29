@@ -23,7 +23,7 @@
    "Revisar",
    "Revisar",
    "À corriger",
-   "Anpassen",
+   "Ungültig",
    "Da correggere"
   ],
   "deckStatus.played": [
@@ -43,13 +43,13 @@
    "Thiếu {0} lá chính",
    "Main Deck short by {0}",
    "メインデッキがあと{0}枚必要です。",
-   "메인 덱에 {0}장 더 필요합니다.",
+   "메인 덱 {0}장 부족",
    "主卡组还缺{0}张。",
    "主要牌組還缺{0}張。",
    "Por añadir al Deck Principal · {0}",
-   "Para adicionar ao Deck Principal · {0}",
-   "À ajouter au Main Deck · {0}",
-   "Noch ins Main Deck · {0}",
+   "Faltam no Deck Principal: {0}",
+   "Deck principal : {0} à ajouter",
+   "Main Deck: {0} zu wenig",
    "Da aggiungere al Main Deck · {0}"
   ],
   "deckStatus.limit": [
@@ -74,7 +74,7 @@
    "主要牌組{0} / 額外{1}",
    "Principal {0} / Extra {1}",
    "Principal {0} / Extra {1}",
-   "Main {0} / Extra {1}",
+   "Principal {0} / Extra {1}",
    "Main {0} / Extra {1}",
    "Main {0} / Extra {1}"
   ]
