@@ -63,6 +63,8 @@ namespace MemeDuel
             foreach(string part in new[]{match.home,match.away,Board.sides[0].lp.ToString(),Board.sides[1].lp.ToString()})
                 Verify(said.Contains(part),"both players on the result: "+name+" "+part);
             for(int side=0;side<2;side++)Verify(winner==side||stage.reduced||CardsOf(side)==0,"the cards do not come back: "+name);
+            if(winner>=0)foreach(var s in stage.slots)if(s.side==winner&&s.zone==Zone.Unit&&s.index<5&&s.occupied)
+                Verify(!controls.Exists(c=>c.rect.Overlaps(stage.SlotBounds(s))),"no button lies on a card that won: "+name+" "+s.index);
             Snap("end-"+name+"-result");
         }
         IEnumerator EndingTest()
