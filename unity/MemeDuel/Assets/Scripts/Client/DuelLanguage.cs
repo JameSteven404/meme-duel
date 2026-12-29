@@ -166,8 +166,11 @@ namespace MemeDuel
                 foreach(string gap in new[]{" ","   "})Add("LINK"+gap+n,link.ToUpperInvariant()+gap+prefix+n);
             }
             // The message that quotes a deck name, which can hold any word.
-            int at=formats.Length;
-            Array.Resize(ref formats,at+(index==1?4:1));
+            // A quoted limit must match before the old unquoted pattern:
+            // only the title inside the outer quotes goes to Present.
+            var translationsFromFile=formats;
+            int at=0;
+            formats=new Pattern[translationsFromFile.Length+(index==1?8:1)];
             formats[at++]=new Pattern{chunks=new[]{"Đã chọn bộ ","."},kinds=new[]{"deck"},value=Exact("Đã chọn bộ")+" {0}."};
             // Saved decks can fail legal_deck even if the current editor
             // prevents making that change. A quoted name may contain quotes.
@@ -176,9 +179,19 @@ namespace MemeDuel
                     value=Exact("Bộ chính")+": {0} (40–60 required)."};
                 formats[at++]=new Pattern{chunks=new[]{"Extra Deck có "," lá, tối đa 15."},kinds=new[]{"num"},
                     value=Exact("Bộ phụ")+": {0} (maximum 15)."};
-                formats[at]=new Pattern{chunks=new[]{"Bộ bài có "," lá \"","\", tối đa 3."},kinds=new[]{"num","raw"},
+                formats[at++]=new Pattern{chunks=new[]{"Bộ bài có "," lá \"","\", tối đa 3."},kinds=new[]{"num","raw"},
                     value=Exact("Bộ bài")+": {0} copies of “{1}”. Maximum: 3."};
+                Add("Bộ bài có lá không tồn tại.","This deck contains an unknown card.");
+                formats[at++]=new Pattern{chunks=new[]{"\"","\" chỉ dùng tối đa "," bản."},kinds=new[]{"raw","num"},
+                    value="“{0}” • Maximum of {1} in this deck."};
+                formats[at++]=new Pattern{chunks=new[]{"\"","\" không nằm trong Main Deck được."},kinds=new[]{"raw"},
+                    value="“{0}” cannot go in the "+Exact("Bộ chính")+"."};
+                formats[at++]=new Pattern{chunks=new[]{"\"","\" không nằm trong Extra Deck được."},kinds=new[]{"raw"},
+                    value="“{0}” cannot go in the "+Exact("Bộ phụ")+"."};
+                formats[at++]=new Pattern{chunks=new[]{"\"","\" chưa dùng được ở luật mới."},kinds=new[]{"raw"},
+                    value="“{0}” is unavailable under the current rules."};
             }
+            translationsFromFile.CopyTo(formats,at);
             foreach(var p in labels){
                 if(p.Key.Length<2||p.Key.Length>200||p.Key==p.Value||fixedNames.Contains(p.Key))continue;
                 char first=p.Key[0];
@@ -195,6 +208,11 @@ namespace MemeDuel
             }
             foreach(string name in fixedNames)Name(name,CardName(name));
             foreach(var p in former)Name(p.Key,CardName(p.Value));
+            // A rendered event can go through Display again when it reaches
+            // the log. Match the whole title before a term inside it (Thang
+            // Ngot) or a shorter title it contains (Menacing ゴゴゴゴ).
+            if(index==1)foreach(string name in named.Values)
+                if(!fixedNames.Contains(name)&&!former.ContainsKey(name)&&!labels.ContainsKey(name))Name(name,name);
             foreach(var list in phrases.Values)list.Sort((x,y)=>y.source.Length.CompareTo(x.source.Length));
             foreach(var p in input.words)phrasebook[p.source]=index==1?SummonNames.Apply(index,p.source,p.value):p.value;
             var told=new string[printed.Length];

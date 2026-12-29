@@ -195,6 +195,8 @@ CON LẮC|~PENDULUM
 (?<=• )Kết thúc$|~end
 ^Main Deck(?= có \d+ lá, phải từ 40 tới 60\.$)|~main
 ^Extra Deck(?= có \d+ lá, tối đa 15\.$)|~extra
+^(\x22.+\x22) không nằm trong Main Deck được\.$|Không thể xếp $1 vào ~main.
+^(\x22.+\x22) không nằm trong Extra Deck được\.$|Không thể xếp $1 vào ~extra.
 \b[Bb]ộ chính\b|~main
 BỘ CHÍNH|~MAIN
 \b[Bb]ộ phụ\b|~extra

@@ -103,6 +103,8 @@ namespace MemeDuel
                     Verify(gate&&reveal,"summon plays "+i);
                 }
                 Home();yield return Drawn;
+                var lessons=JsonUtility.FromJson<StudyBook>(Engine.BookJson()).lessons;
+                string fusionGoal=Array.Find(lessons,l=>l.key=="fusion").turns[0].goal;
                 foreach(string code in DuelLanguage.Codes){
                     Verify(DuelLanguage.Select(code),"language "+code);
                     foreach(string old in new[]{"Đồng bộ","Xyz","Con lắc","Tuner","Thang","Nghi lễ","Link","Dung hợp"})
@@ -127,6 +129,11 @@ namespace MemeDuel
                             ("Main Deck có 61 lá, phải từ 40 tới 60.","Bộ bài chính có 61 lá, phải từ 40 tới 60.","Main Deck: 61 (40–60 required)."),
                             ("Extra Deck có 16 lá, tối đa 15.","Bộ bài phụ có 16 lá, tối đa 15.","Extra Deck: 16 (maximum 15)."),
                             ("Thiếu 1 lá chính","Thiếu 1 lá chính","Main Deck short by 1"),
+                            ("\"Chân Phải của Vũ Công Người Brazil\" chỉ dùng tối đa 1 bản.","\"Đá Chân Phải\" chỉ dùng tối đa 1 bản.","“Right Leg Kick” • Maximum of 1 in this deck."),
+                            ("\"Mèo \"Hả?\"\" không nằm trong Extra Deck được.","Không thể xếp \"Mèo \"Hả?\"\" vào Bộ bài phụ.","“Huh? Cat” cannot go in the Extra Deck."),
+                            ("\"Chimpanzini Bananini (Dung Hợp)\" không nằm trong Main Deck được.","Không thể xếp \"Chimpanzini Bananini (Cắt Ghép)\" vào Bộ bài chính.","“Chimpanzini Bananini (Collage)” cannot go in the Main Deck."),
+                            ("\"Phần Giữa của Vũ Công Người Brazil\" chưa dùng được ở luật mới.","\"Lắc Hông\" chưa dùng được ở luật mới.","“Hip Sway” is unavailable under the current rules."),
+                            ("Bộ bài có lá không tồn tại.","Bộ bài có lá không tồn tại.","This deck contains an unknown card."),
                             ("Link 3","Liên kết 3","Link 3"),("Công","Công","ATK"),("Thủ","Thủ","DEF"),("Cấp","Cấp","Level"),("LP","Điểm sống","LP")})
                             Verify(DuelLanguage.Display(source)==(code=="vi"?vi:en),code+" • "+source+" => "+DuelLanguage.Display(source));
                         string four="Bộ bài có 4 lá \"Mèo \"Hả?\"\", tối đa 3.";
@@ -138,6 +145,11 @@ namespace MemeDuel
                             ("PK14","vô hiệu lần triệu hồi đó","negate that summon"),
                             ("PJ21","kết thúc Pha Chiến đấu","end the Battle Phase")})
                             Verify(DuelLanguage.Exact(db.cards[db.Id(id)].text).Contains(code=="vi"?native:english),code+" • "+id);
+                        foreach(var card in db.cards){
+                            string eventLine=DuelLanguage.Display("Triệu hồi • "+(card.former??card.Name));
+                            Verify(eventLine.EndsWith(DuelLanguage.CardName(card.Name),StringComparison.Ordinal)&&
+                                DuelLanguage.Display(eventLine)==eventLine,code+" • repeated event "+card.original.code);
+                        }
                         if(code=="en")foreach(var card in db.cards)if(!card.original.held&&!string.IsNullOrEmpty(card.text))
                             Verify(!oldEnglish.IsMatch(DuelLanguage.Exact(card.text)),"English rules "+card.original.code+" • "+DuelLanguage.Exact(card.text));
                     }
@@ -161,7 +173,7 @@ namespace MemeDuel
                         Verify(told.Contains(DuelLanguage.DeckName(deck.name)),code+" message "+told);
                     }
                     // A sentence quotes a card by its name on the card, "Fusion Dance" once became "Montage Dance".
-                    told=DuelLanguage.Exact("Dùng Điệu Nhảy Hợp Thể để gọi lá trong bộ phụ.");
+                    told=DuelLanguage.Exact(fusionGoal);
                     Verify(told.Contains(DuelLanguage.CardName("Điệu Nhảy Hợp Thể"))&&!told.Contains('\u0002'),code+" quotes "+told);
                     // The core still reports a renamed card by its old name.
                     foreach(var card in db.cards)if(card.former!=null)foreach(string verb in new[]{"Triệu hồi • ","Bị phá • "}){
