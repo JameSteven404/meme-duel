@@ -95,9 +95,9 @@ fn every_hit_leaves_the_lp_its_words_promise() {
         (
             "strike",
             &[
-                (8000, &[]),
-                (6300, &["2.000", "300", "1.700"]),
-                (4750, &["1.550"]),
+                (3250, &[]),
+                (1550, &["2.000", "300", "1.700"]),
+                (0, &["1.550"]),
             ],
         ),
         (
@@ -163,7 +163,7 @@ fn lessons_end_where_their_words_say() {
         [d.base.p[0].lp, d.base.p[1].lp]
     };
     assert_eq!(lp("first"), [8000, 8000]);
-    assert_eq!(lp("strike"), [8000, 4750]);
+    assert_eq!(lp("strike"), [8000, 0]);
     assert_eq!(lp("guard"), [8000, 6600]);
     assert_eq!(lp("tribute"), [8000, 7400]);
     assert_eq!(lp("support"), [8500, 7550]);
@@ -174,6 +174,7 @@ fn lessons_end_where_their_words_say() {
     assert_eq!(lp("handtrap"), [8000, 6450]);
     assert_eq!(lp("chain"), [8000, 8000]);
     let won = |key: &str| end(key).base.over;
+    assert_eq!(won("strike"), Some((0, Reason::Lp)));
     assert_eq!(won("lethal"), Some((0, Reason::Lp)));
     assert_eq!(won("five"), Some((0, Reason::WinCard)));
 }

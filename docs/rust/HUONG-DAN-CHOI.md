@@ -10,7 +10,7 @@ Mỗi bên bắt đầu với 8.000 Fan. Đưa Fan bên kia về 0 để thắng
 2. Lá cần dùng sáng vàng và lệnh đã hiện sẵn cạnh lá. Bấm **Đăng meme** để đưa **Where Banana** ra sân.
 3. Bấm **Kết thúc lượt**. Trên màn tổng kết, chọn **Bài tiếp theo** để học tiếp hoặc **Tập lại bài này** để làm lại.
 
-Ở bài 2, chọn **Vào khẩu chiến** rồi bấm **Tấn công**. Where Banana có 2.000 Gắt, đánh bại **Mèo Xoay Ú Ì Á** có 300 Gắt. Đối thủ mất 1.700 Fan, còn 6.300. Cho **Mèo Trọc Bingus** đánh thẳng thêm 1.550, đối thủ còn 4.750 Fan.
+Ở bài 2, chọn **Vào khẩu chiến** rồi bấm **Tấn công**. Where Banana có 2.000 Gắt, đánh bại **Mèo Xoay Ú Ì Á** có 300 Gắt. Đối thủ có 3.250 Fan, mất 1.700 còn 1.550. Cho **Mèo Trọc Bingus** đánh thẳng 1.550 nữa là thắng ván.
 
 Nếu chọn nước khác, game nhắc bằng một dòng chữ và bàn vẫn giữ nguyên để bạn thử lại. Nút **Bước trước** và **Tập lại bước** nằm dưới bảng. Muốn nghỉ hoặc chọn bài khác, bấm **Tạm dừng → Danh sách bài**. Lần sau game đưa bạn về đúng bước đang học.
 
