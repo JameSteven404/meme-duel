@@ -243,6 +243,13 @@ namespace MemeDuel
             Snap("echo");for(int i=0;page==Place.Lines&&i<30;i++)yield return Press("Tiếp lời");
             Verify(page==Place.Chapters&&chaptersPick==1,"new chapter visible");
             Snap("firstwin");
+            Verify(!controls.Exists(c=>c.label=="XEM ĐOẠN KẾT"),"no ending before the win");
+            yield return Press("Tập 1");yield return Drawn;Snap("won-episode");
+            yield return Press("XEM ĐOẠN KẾT");
+            Verify(page==Place.Lines&&part==1&&dialogue[0]==Current.echo[1],"the ending again, with the answer given then");
+            for(int i=0;page==Place.Lines&&i<30;i++)yield return Press("Tiếp lời");
+            Verify(page==Place.Chapters&&chaptersPick==0&&overlay==Overlay.None,"back at the same episode");
+            yield return Press("Tập 2");
             yield return Press("Kỷ vật   ",-1,true);
             Verify(overlay==Overlay.Souvenirs&&tokenPick==0&&PrizeCount()==1,"first prize");
             Snap("earned");
@@ -363,7 +370,11 @@ namespace MemeDuel
             Verify(recordingCaption==null,"leaving the shelf clears the caption");
             File.WriteAllLines(Path.Combine(audit,"matches.csv"),counts);
             Change(Place.Chapters);chaptersPick=7;yield return Drawn;yield return Drawn;Snap("unlocked");
-            OpenSouvenirs(7);yield return Drawn;yield return Drawn;Snap("trophies");ClosePopup();
+            Home();BeginLines(7,1);while(page==Place.Lines)TalkNext();
+            Verify(page==Place.Chapters&&overlay==Overlay.Souvenirs&&tokenPick==7&&PrizeCount()==8,"the last ending shows every prize");
+            yield return Drawn;yield return Drawn;Snap("trophies");ClosePopup();
+            BeginLines(7,1);while(page==Place.Lines)TalkNext();
+            Verify(page==Place.Chapters&&overlay==Overlay.None,"seen again, it only returns to the list");
             Debug.Log("Long PASS • games="+played+" steps="+steps+" hints="+hints+" loads="+restored+
                 " chains="+chains+" wins="+won+" losses="+lost+" draws="+draws);
             Debug.Log("Action coverage • "+string.Join(", ",acts));
