@@ -1261,19 +1261,6 @@
    "Beide",
    "Entrambi"
   ],
-  "player.98": [
-   "Lá nào trong các bộ này cũng có ảnh meme.",
-   "Every card in these decks has its meme picture.",
-   "これらのデッキは、すべてのカードにミーム画像があります。",
-   "이 덱들은 모든 카드에 밈 이미지가 있어요.",
-   "这些卡组的每张卡都有梗图。",
-   "這些牌組的每張卡都有迷因圖。",
-   "Todas las cartas de estos decks tienen su imagen de meme.",
-   "Todas as cartas destes decks têm sua imagem de meme.",
-   "Chaque carte de ces decks a son image de mème.",
-   "Jede Karte dieser Decks hat ihr Meme-Bild.",
-   "Ogni carta di questi deck ha la sua immagine meme."
-  ],
   "player.99": [
    "Mở “",
    "Open “",
@@ -5902,19 +5889,6 @@
    "Wähle eine Karte im Katalog und drücke „+ Hinzufügen“.",
    "Scegli una carta nel catalogo e premi «+ Aggiungi»."
   ],
-  "player.456": [
-   "Bộ hợp lệ",
-   "Valid deck",
-   "対戦できるデッキ",
-   "사용 가능한 덱",
-   "卡组合规",
-   "牌組符合規則",
-   "Deck válido",
-   "Deck válido",
-   "Deck valide",
-   "Gültiges Deck",
-   "Deck valido"
-  ],
   "player.457": [
    "Nhập tên để lưu bộ",
    "Enter a name to save",
@@ -8892,19 +8866,6 @@
    "Fehler in der Übung",
    "Errore nell’esercizio"
   ],
-  "player.688": [
-   "Ảnh khớp meme trong bài mẫu",
-   "Images matching their memes in this example",
-   "お手本でミームと画像が一致するカード",
-   "예시에서 밈과 이미지가 일치하는 카드",
-   "示范中图片与梗相符的卡牌",
-   "示範中圖片與迷因相符的卡牌",
-   "Imágenes que coinciden con el meme en este ejemplo",
-   "Imagens que correspondem aos memes no exemplo",
-   "Images conformes au mème dans cet exemple",
-   "Geprüfte Meme-Bilder in dieser Übung",
-   "Immagini dei meme verificate per questo esercizio"
-  ],
   "player.689": [
    "TẬP MỞ MÀN    /",
    "OPENING PRACTICE    /",
@@ -8944,19 +8905,6 @@
    "Du beginnst    /    Bot-Deck",
    "Inizi tu    /    Deck del bot"
   ],
-  "player.692": [
-   "/    Lưu riêng từng bộ",
-   "/    Separate save per deck",
-   "/    デッキごとに保存",
-   "/    덱별로 따로 저장",
-   "/    每套卡组单独保存",
-   "/    每副牌組分開儲存",
-   "/    Guardado por Deck",
-   "/    Partida salva por Deck",
-   "/    Sauvegarde par Deck",
-   "/    Eigener Spielstand pro Deck",
-   "/    Salvataggio separato per ogni deck"
-  ],
   "player.693": [
    "Ván đã lưu dùng bài cũ. Chọn Tiếp tục để giữ tay bài ấy, hoặc Tập lại để học bài đang xem.",
    "Your save uses an older exercise. Choose Resume practice to keep that hand, or Start over to learn the exercise shown here.",
@@ -8982,19 +8930,6 @@
    "Appuyez sur Entrée pour suivre l’indice. Vous pouvez jouer un autre coup ou poursuivre contre le bot après l’exercice.",
    "Mit Enter folgst du dem Tipp. Du kannst auch anders spielen oder nach der Übung gegen den Bot weiterspielen.",
    "Premi Invio per seguire il suggerimento. Puoi scegliere una mossa diversa o continuare contro il bot dopo l’esercizio."
-  ],
-  "player.695": [
-   "Bài khác đã khớp ảnh",
-   "Another exercise with matching art",
-   "画像がすべて一致する別の練習",
-   "이미지가 모두 일치하는 다른 연습",
-   "换一组图片全匹配的练习",
-   "換一組圖片全相符的練習",
-   "Otra práctica con imágenes correctas",
-   "Outro treino com imagens conferidas",
-   "Autre exercice aux images vérifiées",
-   "Andere Übung mit geprüften Bildern",
-   "Altro esercizio con immagini verificate"
   ],
   "player.696": [
    "Tiếp tục ván tập",

@@ -7,9 +7,9 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        static readonly string[] boardTags={"S1","S2","S3"},catTags={"M1","M2","M3"};
-        // Stable comparison labels match the folder of screenshots. They are local
-        // preferences with no shop value, replay data, or new LAN identifiers.
+        // Only the tests press a board by its tag. The player reads its name.
+        static readonly string[] boardTags={"S1","S2","S3"};
+        // Local preferences with no shop value, replay data, or new LAN identifiers.
         void RestoreTableReview()
         {
             // RestoreThemeRights checks all seven pieces together, even on a backup.
@@ -35,8 +35,8 @@ namespace MemeDuel
         void CatSamples()
         {
             Text(R(589,712,149,56),"Dáng mèo",17,Pale,Face.Bold,TextAnchor.MiddleLeft,false,12);
-            for(int i=0;i<catTags.Length;i++)
-                if(Tab(R(744+98*i,712,90,56),catTags[i],profile.catForm==i,19)){
+            for(int i=0;i<StoneArt.DraftCount;i++)
+                if(Tab(R(744+98*i,712,90,56),(i+1).ToString(),profile.catForm==i,19)){
                     ReviewChoice(profile.defaultDesk,i);return;
                 }
         }
@@ -47,14 +47,10 @@ namespace MemeDuel
             for(int i=0;i<boardTags.Length;i++){
                 var r=R(572+228*i,792,220,56);
                 bool selected=profile.defaultDesk==i;
-                var ink=i==0?Mint:i==1?C(0xffbf89):C(0xddb0ff);
                 var label=boardTags[i];
                 G.Place(r,label);
-                Border(r,selected?Color.Lerp(Ink,ink,.20f):Hot(r)?Lit:C(0x101629),selected?ink:Thin,5,2);
-                Mid(R(r.x+3,r.y,55,56),label,18,ink,Face.Bold);
-                Box(R(r.x+57,r.y+14,2,28),Alpha(ink,.42f));
-                Text(R(r.x+70,r.y,141,56),StoneArt.BoardName(i),16,selected||Hot(r)?Ivory:Pale,
-                    Face.Bold,TextAnchor.MiddleLeft,false,12);
+                if(selected)Box(r,Ivory,4);else Keycap(r,Hot(r));
+                Label(r,StoneArt.BoardName(i),17,selected?Ink:Hot(r)?Ivory:Pale);
                 if(Hit(r,label)){ReviewChoice(i,profile.catForm);return;}
             }
         }

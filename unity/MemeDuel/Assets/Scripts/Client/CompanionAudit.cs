@@ -118,9 +118,9 @@ namespace MemeDuel
             yield return TapSeatTest(0,true);
             Verify(stage.PodiumAngle(0)==angle&&stage.PodiumLight(0)>0,"light only in reduced mode");
             yield return Press("Quay lại");
-            yield return Press("Ban đầu");yield return Press("M3");
+            yield return Press("Ban đầu");yield return Press("3");
             Verify(DuelFamiliar.CatOption==2&&ReadProfile().catForm==2,"local cat shape");
-            yield return Press("M1");yield return Press("Bộ sân");
+            yield return Press("1");yield return Press("Bộ sân");
             Verify(DuelFamiliar.CatOption==0&&stage.studioIndex==6,"switch cat colour after returning to first shape");
             yield return Press("Sa thạch");yield return Press("Sân in");
             Verify(!Stone&&profile.neon&&profile.skin==3&&stage.studioIndex==6&&!stage.CloseMate,"the stands change with the kind of field");

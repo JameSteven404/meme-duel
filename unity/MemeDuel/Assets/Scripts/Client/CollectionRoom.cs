@@ -1406,8 +1406,7 @@ namespace MemeDuel
             if (db.cards[id].original.held) return "Chờ duyệt";
             if (prints.NeedsRepair(id)) return "Cần lưu lại";
             if (prints.Customized(id)) return prints.IsPrivate(id) ? "Ảnh riêng" : "Đã căn";
-            if (prints.Pending(id)) return "Chờ ảnh";
-            return prints.Expanded(id) ? "Mở rộng" : null;
+            return prints.Pending(id) ? "Chờ ảnh" : null;
         }
 
         internal void AnimatedArt()
@@ -1633,7 +1632,7 @@ namespace MemeDuel
             Box(R(art.x, art.yMax, art.width, 2), Tone(c));
             string name = TileName(db.Shown(id), (int)r.width - 13, out bool two);
             Text(R(r.x + 6, art.yMax + 3, r.width - 12, 33), name, two ? 13 : 15, Ivory, Face.Bold, TextAnchor.MiddleCenter, two, two ? 11 : 14, true);
-            // Code, copies and the state of the art sit in the corners of the picture. The name has the foot to itself.
+            // Copies and the state of the art sit in the corners of the picture. The name has the foot to itself.
             void Tag(string text, Color ink, bool right, bool low)
             {
                 float w = Width(text, 12, Face.Bold) + 12;
@@ -1641,12 +1640,10 @@ namespace MemeDuel
                 Box(tag, Alpha(Ink, .88f), 3);
                 Mid(tag, text, 12, ink);
             }
-            // The stand-in for a missing picture already says its code and that the picture is missing.
-            bool standIn = prints.Pending(id) && !c.original.held;
-            if (!standIn) Tag(c.original.code, Tone(c), false, true);
             if (counts[id] != 0) Tag("×" + counts[id], Mint, true, true);
             string status = ArtLabel(id);
-            if (status != null && !(standIn && status == "Chờ ảnh")) Tag(status,
+            // The stand-in for a missing picture already says that it is missing.
+            if (status != null && status != "Chờ ảnh") Tag(status,
                 prints.PrivateArt(id) ? Sun : prints.Customized(id) ? Mint : prints.Pending(id) ? Sun : Sky, false, false);
             if (pins.Contains(id))
             {
@@ -1691,8 +1688,7 @@ namespace MemeDuel
             else if (DeckTools(R(x, 656, w, 48), Chosen)) return;
             bool named = !string.IsNullOrWhiteSpace(draft.name);
             bool ready = named && issue == null;
-            Mid(R(x, 712, w, 32), ready ? "Bộ hợp lệ" : named ? issue : "Nhập tên để lưu bộ",
-                18, ready ? Mint : Warning, Face.Bold, 12);
+            if (!ready) Mid(R(x, 712, w, 32), named ? issue : "Nhập tên để lưu bộ", 18, Warning, Face.Bold, 12);
             string hint = Rows.Count == 0 ? "Bạn có thể lưu bộ chưa đủ lá để sửa tiếp." :
                 selected >= 0 && db.cards[selected].extra != onExtra ?
                 "Chọn đúng bộ chính hoặc bộ phụ để đổi lá." : "Bấm lá trong bộ, bấm lá thay trong kho rồi nhấn Đổi.";

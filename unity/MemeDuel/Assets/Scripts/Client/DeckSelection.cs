@@ -46,34 +46,6 @@ namespace MemeDuel
             return setupPet??profile.familiar;
         }
 
-        // Show counts for copies, just as the adjacent main and extra totals do.
-        Deck countedDeck;
-        int countedArt;
-        string countedLabel;
-        bool countedComplete;
-        void ReviewCount(Deck deck,Rect rect,bool alignRight)
-        {
-            if(countedDeck!=deck||countedArt!=prints.ArtRevision){
-                countedArt=prints.ArtRevision;
-                int personal=0;
-                int Count(string[] zone){
-                    int result=0;
-                    foreach(string key in zone){
-                        int id=db.Id(key);
-                        if(prints.Matched(id))result++;
-                        if(prints.PrivateArt(id))personal++;
-                    }
-                    return result;
-                }
-                countedDeck=deck;
-                int matched=Count(deck.main)+Count(deck.extra),all=deck.main.Length+deck.extra.Length;
-                countedLabel="Có ảnh "+matched+" / "+all+(personal>0?"  ·  "+personal+" ảnh riêng":" lá");
-                countedComplete=matched==all;
-            }
-            var tint=countedComplete?Mint:Sun;
-            if(alignRight)Right(rect,countedLabel,15,tint,Face.Bold,12);
-            else Text(rect,countedLabel,15,tint,Face.Bold);
-        }
         int CoverCard(int index,Deck deck)
         {
             if(db.IsCurated(index))return db.Id(db.curated[index-db.decks.Length].face);
@@ -119,12 +91,9 @@ namespace MemeDuel
                     }
                 }
             }
-            Box(R(48,732,640,116),C(0x101f40),11);
-            Racing(71,758,13,Mint);
-            Text(R(112,738,552,40),"Lá nào trong các bộ này cũng có ảnh meme.",17,Ivory,Face.Bold);
             if(settingsAway)
-                Text(R(72,782,600,48),"Mở “"+StockLabel+"” để tập chơi hoặc dùng bộ đã tự chỉnh.",16,Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
-            else if(Button(R(64,784,608,48),"Chỉnh bộ trong kho bài",null,true,17,true))OpenLibrary(true);
+                Text(R(48,800,640,48),"Mở “"+StockLabel+"” để tập chơi hoặc dùng bộ đã tự chỉnh.",16,Pale,Face.Plain,TextAnchor.MiddleLeft,false,14);
+            else if(Button(R(48,800,640,48),"Chỉnh bộ trong kho bài",null,true,17,true))OpenLibrary(true);
         }
 
         Deck roster;

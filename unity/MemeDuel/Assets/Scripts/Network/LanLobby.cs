@@ -173,8 +173,7 @@ namespace MemeDuel
             Text(R(248,200,448,56),shown.name,32,Ivory,Face.Smash,TextAnchor.MiddleLeft,false,18);
             Para(R(248,264,448,80),plan.plan,17,Ivory,Face.Plain,14);
             Text(R(248,344,448,32),DuelFamiliar.Names[roomOutfit.familiar]+"     /     "+DuelLanguage.Display(StoneArt.Name(StoneArt.Shown(roomOutfit.skin))),16,Pale,Face.Bold,TextAnchor.MiddleLeft,false,13);
-            ReviewCount(shown,R(248,384,248,40),false);
-            if(!locked&&Button(R(504,384,192,40),"Xem từng lá",null,true,15))OpenRoster(shown);
+            if(!locked&&Button(R(248,384,192,40),"Xem từng lá",null,true,15))OpenRoster(shown);
             Box(R(80,440,616,2),Thin);
             if(locked){
                 Text(R(80,464,616,40),"LỐI CHƠI",18,Sun,Face.Smash);

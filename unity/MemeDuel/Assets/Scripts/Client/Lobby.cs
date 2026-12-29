@@ -237,7 +237,6 @@ namespace MemeDuel
             const float x=1000,w=528;
             var accent=settingsAway?RoseText:Mint;
             Text(R(x,160,256,24),settingsAway?"ĐỐI THỦ":"BỘ ĐANG CHỌN",16,accent,Face.Bold);
-            ReviewCount(d,R(x+264,160,w-264,24),true);
             SummaryText(R(x,188,w,64),DuelLanguage.DeckName(d.name),36,Ivory,Face.Bold,16,TextAnchor.MiddleLeft,true);
             Text(R(x,256,w-176,48),d.main.Length+" lá chính    /    "+d.extra.Length+" lá phụ",18,Pale,Face.Bold);
             if(Button(R(x+w-160,256,160,48),"Xem từng lá",null,true,16))OpenRoster(d);

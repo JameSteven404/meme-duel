@@ -26,22 +26,7 @@ namespace MemeDuel
                 yield return Press("Học cách đánh");
                 var line=practice.clips[n];
                 Verify(overlay==Overlay.Training&&!resumeTraining,"new practice "+line.key);
-                Verify(practiceMatches[n]>=0&&practiceMatches[n]<=line.shown.Length,"practice face count "+line.key);
-                if(n==0){
-                    int clean=0;
-                    for(int k=0;k<practice.clips.Length;k++)
-                        if(practiceMatches[k]==practice.clips[k].shown.Length)clean++;
-                    Verify(clean==practice.clips.Length,"each practice opening uses verified pictures, "+clean);
-                    var seen=new System.Collections.Generic.HashSet<int>();
-                    for(int j=0;j<clean;j++){
-                        Verify(practiceMatches[trainingPick]==practice.clips[trainingPick].shown.Length&&seen.Add(trainingPick),
-                            "verified lesson order "+j);
-                        yield return Press("Bài khác đã khớp ảnh");
-                    }
-                    Verify(trainingPick==n&&profile.home==n&&!resumeTraining,"lesson cycle without changing free play");
-                    Snap("checked-openings");
-                    Debug.Log("Checked lesson art • "+clean+" / "+practice.clips.Length);
-                }
+                Verify(Array.TrueForAll(line.shown,c=>prints.Matched(db.Id(c))),"the opening uses verified pictures "+line.key);
                 if(n==6||line.codes.Length>=6||n==db.decks.Length-1||n==10||n==20||n==27){
                     Snap("intro-"+n);
                     yield return Press("Đọc "+line.codes[0]);

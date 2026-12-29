@@ -22,9 +22,9 @@ namespace MemeDuel
             yield return Observe("roster",35);
             yield return Press("Xem gần");
             for(int i=0;i<StoneArt.DraftCount;i++){
-                var tag=catTags[i];
+                string key=(i+1).ToString(),tag="M"+key;
                 Mark(tag+" · "+new[]{"Tam thể cuộn đuôi","Khăn đỏ giơ chân","Mèo vàng nằm dài"}[i]);
-                yield return Press(tag);
+                yield return Press(key);
                 Verify(page==Place.Mascots&&stage.CloseMate&&stage.studioIndex==0&&DuelFamiliar.CatOption==i&&ReadProfile().catForm==i,
                     "same cat ID, new pose "+tag);
                 yield return Frames(28);
@@ -38,7 +38,7 @@ namespace MemeDuel
                 if(recording)yield return TurnSample(32,14.3f,29);else stage.AimMate(0,14.3f);
             }
             yield return Press("Về danh sách");
-            yield return Press("M1");
+            yield return Press("1");
             // Exercise the controls before relying on the same selection path in a match.
             for(int n=1;n<=3;n++){
                 int option=n%3;
@@ -64,7 +64,7 @@ namespace MemeDuel
                     yield return Drawn;
                     for(int j=0;j<600&&stage.Cutting;j++)yield return Drawn;
                     if(position<0)position=Board.rev;
-                    string pair=tag+"-"+catTags[cat];
+                    string pair=tag+"-M"+(cat+1);
                     Verify(Stone&&!stage.Cutting&&Board.rev==position&&stage.FieldSkin(0)==0&&stage.FieldSkin(1)==0&&
                         stage.ShowsDefault(desk)&&DuelFamiliar.CatOption==cat, "correct halves, shape and game state "+pair);
                     yield return Frames(18);

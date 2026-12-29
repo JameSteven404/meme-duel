@@ -72,9 +72,7 @@ namespace MemeDuel
             }
             if(studySummary){StudyRecap();return;}
             bool resume=ResumeStep>=0;
-            Para(R(640,296,560,200),l.intro,24,Ivory,Face.Plain,18);
-            Text(R(640,520,568,40),"THAO TÁC",18,tone,Face.Bold);
-            Para(R(640,560,560,112),"Bài học chơi ngay trên bàn đấu. Lá cần dùng sáng vàng: bấm lá rồi bấm lệnh hiện ra. Đi sai thì được đi lại.",21,Pale,Face.Plain,17);
+            Para(R(640,296,560,360),l.intro,24,Ivory,Face.Plain,18);
             float segment=864f/l.turns.Length;
             for(int i=0;i<l.turns.Length;i++){
                 bool past=StudyDone(l)&&!resume||resume&&i<ResumeStep;
@@ -85,7 +83,6 @@ namespace MemeDuel
                 StartStudy(Math.Max(0,ResumeStep));return;
             }
             if(ResumeStep>0&&Button(R(640,792,240,48),"Tập lại bài này",null,true,17)){StartStudy(0,true);return;}
-            Right(R(904,792,592,48),l.turns.Length+" bước",18,Pale);
         }
         void StudyRecap()
         {

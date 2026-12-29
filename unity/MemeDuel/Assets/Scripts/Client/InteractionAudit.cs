@@ -385,10 +385,10 @@ namespace MemeDuel
                 yield return Demonstrate("Quay lại");
                 Verify(page==Place.Mascots&&profile.skin==0,"back to the wardrobe");
             }else{
-                yield return Demonstrate("M2");
+                yield return Demonstrate("2");
                 Verify(profile.catForm==1&&ReadProfile().catForm==1,"alternate cat shape");
                 yield return Observe("wardrobe-scarf",50);
-                yield return Demonstrate("M1");
+                yield return Demonstrate("1");
                 Verify(profile.catForm==0&&ReadProfile().catForm==0,"return to the first cat");
                 yield return Observe("wardrobe-seat",35);
             }
