@@ -1077,7 +1077,6 @@ namespace MemeDuel
         {
             Picture(R(0, 0, 1600, 900), StoneArt.Wall());
             Box(R(0, 0, 1600, 112), C(0x101629, .92f));
-            Box(R(0, 110, 1600, 2), Rail);
         }
 
         void Header(Action exit)
@@ -1087,10 +1086,14 @@ namespace MemeDuel
             Keycap(back, hot);
             Chevron(back.center, -1, Ivory, 9);
             if (Hit(back, "Quay lại") && !Escape(false)) exit();
-            Text(R(120, 28, 288, 56), isEditor ? "SỬA BỘ BÀI" : "KHO BÀI", 28, Ivory, Face.Bold);
+            string name = isEditor ? "SỬA BỘ BÀI" : "KHO BÀI";
+            float room = isEditor ? 432 : 288;
+            int size = 40;
+            while (size > 20 && Width(name, size, Face.Title) > room - 3) size--;
+            Text(R(120, 12, room, 88), name, size, Ivory, Face.Title);
             if (!isEditor)
             {
-                Text(R(144 + Mathf.Min(288, Width(DuelLanguage.Display("KHO BÀI"), 28, Face.Bold)), 34, 128, 48), db.Playable + " LÁ", 18, Pale, Face.Bold);
+                Text(R(144 + Width(name, size, Face.Title), 34, 128, 48), db.Playable + " LÁ", 18, Pale, Face.Bold);
                 DrawSampleButton();
                 if (Button(R(1352, 32, 200, 48), "SỬA BỘ", Sun, true, 20, true))
                 {

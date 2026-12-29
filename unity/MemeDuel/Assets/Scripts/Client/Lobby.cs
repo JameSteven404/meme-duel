@@ -40,7 +40,7 @@ namespace MemeDuel
             (Face.Bold, 15, Titles),
             (Face.Plain, 15, Titles),
             (Face.Plain, 17, Titles),
-            (Face.Smash, 37, "KHO BÀI"),
+            (Face.Title, 40, "KHO BÀI"),
             (Face.Smash, 20, "SỬA BỘ"),
             (Face.Smash, 19, Titles),
             (Face.Bold, 18, Titles + "LÁ"),
@@ -116,11 +116,12 @@ namespace MemeDuel
         void Header(string caption,bool onRoom=false)
         {
             if(!onRoom)DarkBackdrop();
-            Box(R(0,0,1600,112),C(0x101629,onRoom?.80f:.92f));Box(R(0,110,1600,2),Thin);
+            Box(R(0,0,1600,112),C(0x101629,onRoom?.80f:.92f));
             if(Arrow(R(Edge,32,48,48),-1))Back();
             Picture(R(120,36,238,40),Tile("meme-duel"));
-            Box(R(376,36,2,40),Thin);
-            Text(R(400,28,page==Place.Setup?208:page==Place.Book?500:832,56),caption,28,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,16);
+            // The name leans like the logo. Some screens have controls beside it. Marks over a capital need the height.
+            Text(R(384,12,page==Place.Setup?224:page==Place.Rooms||page==Place.ClipRoom?336:500,88),caption.ToUpperInvariant(),
+                40,Ivory,Face.Title,TextAnchor.MiddleLeft,false,20);
             if(Button(R(1248,32,144,48),"Cách chơi",null,true,16))Pop(Overlay.Help);
             if(Button(R(1408,32,144,48),"Cài đặt",null,true,16))Pop(Overlay.Options);
         }

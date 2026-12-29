@@ -367,10 +367,9 @@ namespace MemeDuel
             var f=framer;
             if(f==null){Change(Place.Library);return;}
             DarkBackdrop();
-            Box(R(0,0,1600,112),C(0x101629,.92f));Box(R(0,110,1600,2),Thin);
+            Box(R(0,0,1600,112),C(0x101629,.92f));
             if(Arrow(R(48,32,48,48),-1)){LeaveFraming();return;}
-            Text(R(120,28,200,56),"CĂN ẢNH",28,Ivory,Face.Bold);
-            Box(R(328,36,2,40),Thin);
+            Text(R(120,12,216,88),"CĂN ẢNH",40,Ivory,Face.Title,TextAnchor.MiddleLeft,false,20);
             Text(R(352,32,128,48),f.code,24,Mint,Face.Bold);
             Text(R(488,32,696,48),f.title,22,Pale,Face.Bold,TextAnchor.MiddleLeft,false,14);
             Right(R(1200,32,352,48),f.Dirty?"CÓ THAY ĐỔI CHƯA LƯU":"CHỈ LƯU TRÊN MÁY NÀY",15,f.Dirty?Sun:Mute,Face.Bold);
