@@ -74,7 +74,7 @@ namespace MemeDuel
         }
         internal static Color Charge(int side)=>side==0?C(0x3f6df0):C(0xf3435f);
         // The same blade and shield mark the two values on a print and in its reader.
-        static void StanceIcon(Vector2 center,bool guard,float size,Color ink)
+        internal static void StanceIcon(Vector2 center,bool guard,float size,Color ink)
         {
             float x=center.x,y=center.y;
             void Stroke(float x1,float y1,float x2,float y2,float weight)

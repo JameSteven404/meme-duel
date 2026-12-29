@@ -313,7 +313,7 @@ namespace MemeDuel
             float width=1512f/r.quantity;
             for(int i=0;i<r.quantity;i++){
                 Rect area=R(48+i*width,124,width-8,57);
-                bool current=i==r.pack,rare=r.best[i]>=2;
+                bool current=i==r.pack,rare=r.opened[i]==r.size&&r.best[i]>=2;
                 Color tint=rare?AlbumTone(r.best[i]):Pale;
                 bool hot=Hot(area)&&!r.Busy;
                 Border(area,current?Color.Lerp(Panel,tint,.23f):hot?Lit:Panel,
@@ -359,15 +359,12 @@ namespace MemeDuel
             Line(x,y-size*1.3f,x,y+size*1.3f,color,size*.16f);
         }
 
-        // Only a real SR/UR gets a halo. The foil and its tear strip are graphic
-        // shapes, not transforms applied to a card illustration.
-        void PackFoil(Rect box,Color tint,float peel,bool rare)
+        // Every sealed pack looks the same: its grades show once its cards are turned. The foil and
+        // its tear strip are graphic shapes, not transforms applied to a card illustration.
+        void PackFoil(Rect box,Color tint,float peel)
         {
             float x=box.x,y=box.y,w=box.width,h=box.height;
             Box(R(x+10,y+14,w,h),C(0x04071d,.54f),8);
-            if(rare){
-                for(int n=3;n>0;--n)Border(Inset(box,-n*9),C(0x0b1631),Alpha(tint,.28f/n),8,2);
-            }
             Border(box,Color.Lerp(C(0x101632),tint,.11f),tint,5,2);
             Border(Inset(box,14),C(0x0b1230),Alpha(tint,.65f),5,2);
             Picture(R(x+.12f*w,y+48,w*.76f,w*.128f),Tile("meme-duel"));
@@ -408,20 +405,12 @@ namespace MemeDuel
 
         bool PackEnvelope(PackDisplay r)
         {
-            int grade=r.best[r.pack];
-            bool rare=grade>=2;
-            Color tint=rare?AlbumTone(grade):Sky;
             float peel=r.Busy&&!profile.reduced?Mathf.Clamp01((uiTime-r.start)/.14f):0;
             var foil=R(275,229,368,474);
-            if(Event.current.type==EventType.Repaint)PackFoil(foil,tint,peel,rare);
+            if(Event.current.type==EventType.Repaint)PackFoil(foil,Sky,peel);
             if(PackHit(foil,"reveal/seal",!r.Busy)){TurnPack(r,-2);return true;}
             float x=780;
-            if(rare){
-                Border(R(x,274,105,50),Color.Lerp(Night,tint,.12f),tint,5,2);
-                Mid(R(x,274,105,50),AlbumRules.Powers[grade],26,tint);
-                Text(R(x+125,274,509,50),BookCopy("reveal.inside"),19,tint,Face.Bold,
-                    TextAnchor.MiddleLeft,false,13);
-            }else Racing(x+4,280,32,Sky);
+            Racing(x+4,280,32,Sky);
             SummaryText(R(x,335,650,128),r.title,46,Ivory,Face.Bold,25,TextAnchor.MiddleLeft,true);
             Text(R(x,467,650,44),BookCopy("reveal.cards")+"   "+r.size,26,Pale,Face.Bold,
                 TextAnchor.MiddleLeft,false,15);
@@ -477,11 +466,11 @@ namespace MemeDuel
         void PackTile(PackDisplay r,Rect cell,int at)
         {
             int i=r.order[at],grade=r.grades[i];
-            bool visible=r.summary||r.shown[i],rare=grade>=2;
-            Color tone=visible||rare?AlbumTone(grade):Steel;
+            bool visible=r.summary||r.shown[i];
+            Color tone=visible?AlbumTone(grade):Steel;
             bool selected=at==r.cursor;
             Border(cell,Hot(cell)&&!r.Busy?Lit:selected?Color.Lerp(Panel,tone,.18f):Panel,
-                selected?Ivory:Hot(cell)&&!r.Busy?Pale:rare?tone:Thin,6,selected?3:1);
+                selected?Ivory:Hot(cell)&&!r.Busy?Pale:visible&&grade>=2?tone:Thin,6,selected?3:1);
             var art=R(cell.center.x-92,cell.y+12,184,184);
             var card=r.cards[i];
             if(visible){
@@ -503,10 +492,10 @@ namespace MemeDuel
                 Border(art,C(0x0d1838),Alpha(tone,.47f),6,1);
                 Diamond(art.center.x,art.center.y,103,Alpha(tone,.3f));
                 Diamond(art.center.x,art.center.y,96,Ink);
-                PackStar(art.center.x,art.center.y,rare?27:18,tone);
+                PackStar(art.center.x,art.center.y,18,tone);
                 Mid(R(cell.x,cell.y+204,cell.width,36),(i%r.size+1).ToString("00"),22,Pale,Face.Count);
             }
-            if(visible||rare){
+            if(visible){
                 var badge=R(cell.x+8,cell.y+16,54,30);
                 Border(badge,Ink,tone,4,2);Mid(badge,AlbumRules.Powers[grade],17,tone);
             }
@@ -531,7 +520,7 @@ namespace MemeDuel
             }
             int i=r.Selected,g=r.grades[i];
             bool visible=r.summary||r.shown[i];
-            var tone=visible||g>=2?AlbumTone(g):Pale;
+            var tone=visible?AlbumTone(g):Pale;
             Rect well=R(1105,202,447,525);
             Border(well,C(0x0c132e),Hot(well)?Ivory:Thin,6,2);
             float progress=(uiTime-r.land)/(profile.shortEffects ? .22f : .52f);
@@ -551,7 +540,7 @@ namespace MemeDuel
                 BookCopy("reveal.card")+"  "+(i%r.size+1)+" / "+r.size;
             Mid(R(1125,211,407,35),info,21,tone,Face.Bold,14);
             const float height=382,width=height*Prints.FaceW/Prints.FaceH;
-            PackPrint(R(well.center.x-width/2,257,width,height),visible?r.cards[i]:null,visible||g>=2?g:-1);
+            PackPrint(R(well.center.x-width/2,257,width,height),visible?r.cards[i]:null,visible?g:-1);
             string name=visible?PackName(r.cards[i]):BookCopy("reveal.flip");
             SummaryText(R(1122,652,413,64),name,22,Ivory,Face.Bold,14,TextAnchor.MiddleCenter,true);
             if(PackHit(well,"reveal/focus",!r.Busy)){PackCard(r,r.cursor);return true;}

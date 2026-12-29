@@ -62,6 +62,9 @@ namespace MemeDuel
         public float PeakNeighbor { get; private set; }
         public int NeighborCount {get;private set;}
         public float ContactAt=>touchAt;
+        // The player has to answer something once this scene is over.
+        internal bool AskComes;
+        internal float TailLength=>bodyLength-touchAt;
         public bool AtRest=>!HasChips&&!HasCrater&&poses.Count==0 && arena.localPosition.sqrMagnitude<.000001f &&
             Quaternion.Angle(arena.localRotation,Quaternion.identity)<.001f;
 
@@ -87,7 +90,8 @@ namespace MemeDuel
                 if(full&&previousView!=null&&(AnyChanged()||lifeOld[0]!=lifeTo[0]||lifeOld[1]!=lifeTo[1]))Duration=touchAt+.45f;
                 return;
             }
-            Duration=touchAt+(full&&power>=.76f?.79f:.60f);
+            // The table is at rest after .56 s. Without a question the card stays a little longer on its own.
+            Duration=touchAt+(AskComes&&!reviewHand?.56f:full&&power>=.76f?.79f:.60f);
         }
         float Impulse=>force<.32f?0:force*Shake;
         void BeginLanding()

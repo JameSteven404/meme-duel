@@ -12,7 +12,8 @@ namespace MemeDuel
         internal const float Split=1.10f,CollapseAt=1.06f,StillAt=2.48f;
         internal const float VerdictAt=StillAt+1.50f;
         internal float CountAt=>Last?1.10f:1.20f;
-        internal float CountEnd=>Last?1.90f:1.76f;
+        // The last points are gone just before the table falls, at Tail+CollapseAt.
+        internal float CountEnd=>Last?2.95f:1.76f;
 
         internal StrikeTiming(bool direct,bool last,bool broken,bool points)
         {

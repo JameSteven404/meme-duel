@@ -12,6 +12,9 @@ namespace MemeDuel
         internal float FinishWarning=>FinishingStrike?
             Ease(-.61f,-.45f,StrikeAge)*(1-Ease(-.126f,-.015f,StrikeAge)):0;
 
+        // The strips along the edges stay until the card is about to land.
+        internal float LastCall=>FinishingStrike?1-Ease(-.126f,-.015f,StrikeAge):0;
+
         void WarnOfFinish()
         {
             float amount=FinishWarning;

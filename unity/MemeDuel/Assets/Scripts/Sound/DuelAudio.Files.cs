@@ -48,8 +48,9 @@ namespace MemeDuel
         // The file of the counter ticks seven times and stops with a thud. Longer counts get more ticks,
         // so that the thud falls when the points stand still.
         internal const float CountTick = .062f;
-        const int MoreTicks = 6;
-        internal static int TicksFor(float seconds) => Mathf.Clamp(Mathf.RoundToInt(seconds / CountTick) - 7, 0, MoreTicks);
+        // Only the last blow of a match counts for as long as LastTicks.
+        const int MoreTicks = 6, LastTicks = 23;
+        internal static int TicksFor(float seconds) => Mathf.Clamp(Mathf.RoundToInt(seconds / CountTick) - 7, 0, LastTicks);
         static float[] Count(float[] pcm, int more)
         {
             // Cut in the silence just before the thud and go round the last three ticks.
@@ -65,7 +66,7 @@ namespace MemeDuel
         string Pick(string kind, int variant)
         {
             if (kind == "horn" && variant == StrikeSound.Final) return "answer";
-            if (kind == "damage" && variant > 0) return "count " + Mathf.Min(variant, MoreTicks);
+            if (kind == "damage" && variant > 0) return "count " + Mathf.Min(variant, LastTicks);
             if (kind == "linkup") return "chuoi-" + (Mathf.Clamp(variant, 0, 3) + 1) + "-1";
             if (kind == "slam" && variant >= 1 && variant <= LandingSound.Count) return "land " + variant;
             if (kind == "companion" && variant == 0) return "m-meo-1";
@@ -94,6 +95,7 @@ namespace MemeDuel
             for (int v = StrikeSound.Card; v <= StrikeSound.Final; v++)
                 for (int take = 1; take <= StrikeSound.Takes(v); take++) yield return StrikeSound.Key(v, take);
             for (int i = 1; i <= MoreTicks; i++) yield return "count " + i;
+            yield return "count " + LastTicks;
             foreach (var kind in Synthesized) for (int v = 0; v < Variants(kind); v++) yield return kind + " " + v;
         }
 

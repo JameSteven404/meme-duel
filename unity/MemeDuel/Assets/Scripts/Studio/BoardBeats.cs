@@ -267,10 +267,12 @@ namespace MemeDuel
             // The card that tells goes back to the hand itself.
             if(carried==(seat,i))return ActionTime<.9f?0:1;
             // The draw of a turn waits for no effect.
-            if(!causes||gains[seat][i].by==0)return Ease(turnBanner?.25f+.046f*i:.14f+.063f*i,.73f+.056f*i,ActionTime);
+            if(!causes||gains[seat][i].by==0)return Ease(turnBanner?.25f+.046f*i:.14f+.063f*i,Mathf.Min(1,(Presents(seat)?.92f:.73f)+.056f*i),ActionTime);
             float from=HitAt(gains[seat][i].by),room=Mathf.Min(1,(.95f-from)/.42f);
             return Ease(from+(.02f+.03f*i)*room,from+(.30f+.03f*i)*room,ActionTime);
         }
+        // The own card of a new turn grows under the band on its way, to be seen before it joins the hand.
+        bool Presents(int seat)=>turnBanner&&seat==0;
         void DrawNewCards()
         {
             for(int seat=0;seat<2;seat++){
@@ -287,9 +289,9 @@ namespace MemeDuel
                     int k=hand.Length-later[seat]-shown+i;
                     float arc=Sin(Mathf.PI*v);
                     var pos=HandLayout.Center(seat,hand.Length,k,reviewHand);
-                    var point=Vector2.Lerp(deck.at,pos,v)+new Vector2(seat==0?60:-60,seat==0?-62:32)*arc;
+                    var point=Vector2.Lerp(deck.at,pos,v)+(Presents(seat)?new Vector2(-200,-170):new Vector2(seat==0?60:-60,seat==0?-62:32))*arc;
                     float angle=Mathf.Lerp(seat*180,HandLayout.Angle(seat,hand.Length,k),v);
-                    var rect=FaceRect(point,Mathf.Lerp(deck.size.y,HandLayout.Height(seat),v)+31*arc);
+                    var rect=FaceRect(point,Mathf.Lerp(deck.size.y,HandLayout.Height(seat),v)+(Presents(seat)?110:31)*arc);
                     bool open=known||seat==0&&v>=.5f;
                     if(seat==0&&!known)rect=Central(point,rect.width*Mathf.Max(.034f,Mathf.Abs(Cos(v*Mathf.PI))),rect.height);
                     FlatPrint(known?cue.id:open?hand[k]:-1,rect,angle+(seat==0?-13:14)*arc,1,Team(seat),.56f*arc);
@@ -321,15 +323,18 @@ namespace MemeDuel
         void AnnouncePhase(float p)
         {
             var c=Team(goalView.active);
-            var title=turnBanner||turnFirst?(goalView.active==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ"):
+            bool turn=turnBanner||turnFirst;
+            var title=turn?(goalView.active==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ"):
                 goalView.phase=="encore"?"CHÍNH 2":goalView.phase=="battle"?"GIAO TRANH":
                 goalView.phase=="discard"?"DỌN TAY":goalView.phase=="draw"?"RÚT BÀI":
                 goalView.phase=="standby"?"CHỜ":goalView.phase=="end"?"KẾT THÚC":"CHÍNH 1";
             float a=Banner;
-            // A level band across the middle, with one line to read.
-            Box(R(0,340,1600,104),C(0x101629,.95f*a));
-            Box(R(0,340,1600,5),Alpha(c,a));Box(R(0,439,1600,5),Alpha(c,a));
+            // A new turn crosses the whole screen. A phase takes the middle of it, with one line to read.
+            var band=turn?R(0,340,1600,104):R(480,356,640,72);
+            Box(band,C(0x101629,.95f*a));
+            Box(R(band.x,band.y,band.width,5),Alpha(c,a));Box(R(band.x,band.yMax-5,band.width,5),Alpha(c,a));
             float x=800-(1-a)*60*(p<.4f?1:-1);
+            if(!turn){Mid(R(x-300,band.y,600,band.height),title,36,Alpha(Color.white,a),Face.Bold,22);return;}
             Mid(R(x-400,350,800,28),"LƯỢT "+goalView.turn,19,Alpha(c,a),Face.Bold);
             Mid(R(x-560,378,1120,62),title,46,Alpha(Color.white,a),Face.Bold,26);
         }

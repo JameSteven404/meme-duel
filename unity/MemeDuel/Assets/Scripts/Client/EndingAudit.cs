@@ -18,7 +18,8 @@ namespace MemeDuel
             var said=new HashSet<string>();
             var before=G.Drawn;
             G.Drawn=(source,rendered,area,style)=>{before?.Invoke(source,rendered,area,style);said.Add(source);};
-            bool began=false,spoke=false;int shot=0;
+            bool began=false,spoke=false,called=false;int shot=0;
+            var first=new[]{-1f,-1f};var gone=new[]{-1f,-1f};
             var steps=new HashSet<int>();
             int[] cards=null;
             try{
@@ -27,6 +28,8 @@ namespace MemeDuel
                     yield return Drawn;
                     if(showResult)break;
                     Verify(!said.Contains("ĐẤU LẠI"),"no result before its time: "+name);
+                    // Before the small banner comes, only the strips along the edges say it.
+                    if(stage.LastCall>0&&stage.StrikeAge<-.64f){called=true;Verify(said.Contains("Đòn quyết định"),"the last blow is announced: "+name);}
                     if(!stage.Finale){Verify(!began,"nothing between the ending and the result: "+name);continue;}
                     float t=stage.OutroTime;
                     cards??=new[]{CardsOf(0),CardsOf(1)};
@@ -46,12 +49,18 @@ namespace MemeDuel
                         }
                         // One thing after the other: first the cards, then the ground under them, piece by piece.
                         if(CardsOf(side)>0||stage.Broken>0)Verify(left==stage.PiecesOf(side),"the table waits for the cards: "+name+" "+t);
+                        if(expected>3)Verify(left==stage.PiecesOf(side)||stage.Points(side,0)==0,"the points are gone before the ground goes: "+name);
+                        if(first[side]<0&&CardsOf(side)<cards[side])first[side]=t;
+                        if(gone[side]<0&&CardsOf(side)==0)gone[side]=t;
                         if(t>1.35f)Verify(CardsOf(side)==0,"nothing of the losing side is left: "+name+" "+CardsOf(side));
                         if(winner>=0)steps.Add(left);
                         if(t>4.5f)Verify(left==0&&stage.TableGone(side),"the losing half is gone: "+name);
                     }
                 }
                 if(winner>=0)Verify(steps.Count>=12,"the table falls in parts: "+name+" "+steps.Count);
+                Verify(called==(name is "win" or "lose"),"announced only by a last blow: "+name);
+                for(int side=0;side<2;side++)if(winner!=side&&name is not ("win" or "lose"))
+                    Verify(first[side]>=0&&gone[side]-first[side]>.35f,"the cards go one after another: "+name+" "+first[side]+" → "+gone[side]);
                 Verify(began&&spoke&&showResult,"an ending before the result: "+name+" "+began+" "+spoke+" "+showResult);
                 said.Clear();yield return Drawn;
                 CheckResult(name,winner,word,said);
@@ -70,6 +79,7 @@ namespace MemeDuel
             profile.reduced=profile.shortEffects=false;profile.familiar=0;replies=Replies.Never;
             // Out of time, with a full table on both sides.
             yield return Crowded();
+            CheckLastCall();
             Verify(Timed,"a clock to run out");
             match.clock[0]=.01f;
             yield return WatchEnding("time",1);
@@ -123,6 +133,22 @@ namespace MemeDuel
             Step(-1);yield return Drawn;
             Verify(!Board.Over&&CardsOf(0)>0,"a step back from the end");
             Home();
+        }
+        // The warning goes by what both players can see, and only when that takes the last points.
+        void CheckLastCall()
+        {
+            var b=JsonUtility.FromJson<Packet>(JsonUtility.ToJson(packet)).state;
+            b.sides[1].lp=1500;b.sides[0].units[2].atk=1500;
+            ref var wall=ref b.sides[1].units[2];
+            var blow=new Blow{from=new Spot{side=0,slot=2,id=0,zone="monster"},to=new Spot(),direct=true};
+            Verify(CanEnd(b,blow),"a direct blow for all the points");
+            b.sides[1].lp=1501;Verify(!CanEnd(b,blow),"one point is left");
+            blow.to=new Spot{side=1,slot=2,id=0,zone="monster"};blow.direct=false;
+            wall.atk=500;wall.hidden=wall.guard=false;
+            b.sides[1].lp=1000;Verify(CanEnd(b,blow),"the difference is enough");
+            b.sides[1].lp=1001;Verify(!CanEnd(b,blow),"the difference is one short");
+            b.sides[1].lp=1000;wall.guard=true;Verify(!CanEnd(b,blow),"defence costs no points");
+            wall.guard=false;wall.hidden=true;Verify(!CanEnd(b,blow),"a covered card stays a secret");
         }
         void Stopped(int winner,string reason)
         {

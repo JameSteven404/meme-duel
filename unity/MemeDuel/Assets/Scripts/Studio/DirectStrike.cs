@@ -125,35 +125,42 @@ namespace MemeDuel
                 float r=65+45*(1-begin);
                 Stroke(b+d*r,b+d*(r-16),Alpha(warm,visible*.81f),3);
             }
+            // Between the common places, clear of the phase disc in every language.
+            Rimmed(new Vector2(800,412),520,"Đánh trực tiếp",60,C(0x060b18),Ivory,visible,Face.Smash,34);
         }
-        void DirectNumber()
+        // Stands for .7 s where the blow landed, then flies into the counter and is there when that starts to run.
+        const float TollFlight=.30f;
+        void DrawToll()
         {
-            if(!Striking||!Connected)return;
-            int font=78+8*Mathf.RoundToInt(17*Severity/8);
-            var text="−"+Shot.n;
+            if(!Striking||toll==null||Event.current.type!=EventType.Repaint)return;
+            int font=78+8*Mathf.RoundToInt(17*Mathf.Clamp01(owed/3200f)/8);
             // Leave space for the outline and rotation, even for five digits.
-            font=Mathf.Min(font,Mathf.FloorToInt(570f/text.Length));
+            font=Mathf.Min(font,Mathf.FloorToInt(570f/toll.Length));
             // Cut the digits while the card is still on its way, not in the frame of the hit.
-            if(!collided){if(launched)Width(text,font,Face.Number);return;}
+            if(!collided){if(launched||swung)Width(toll,font,Face.Number);return;}
             float time=StrikeAge;
-            float visible=Ease(.016f,.074f,time)*(1-(strike.Full?Ease(.72f,1.06f,time):Ease(.82f,.98f,ActionTime)));
+            float fly=strike.Full?Mathf.InverseLerp(strike.CountAt-TollFlight,strike.CountAt,time):0;
+            float visible=Ease(.016f,.074f,time)*(1-(strike.Full?Ease(.8f,1,fly):Ease(.82f,.98f,ActionTime)));
             if(visible<=0)return;
-            bool local=Shot.dest==0;
-            var point=new Vector2(local?268:1344,local?752:221);
-            float scale=1+.43f*(1-Ease(.043f,.182f,time));
-            // It rises away from the own points. The rival's stand above it already.
-            if(local)point.y-=(1-Mathf.Exp(-time*5.3f))*41;
+            fly*=fly;
+            bool local=payer==0;
+            // On the card of the one who pays, or beside the companion that was hit.
+            var point=Direct?new Vector2(local?268:1344,local?752:221):
+                ToUI(arena.TransformPoint(payer==Shot.dest?dst:dst-strikeUnit*Contact));
             point.x+=Mathf.Exp(-time*17)*(local?-34:24);
+            point=Vector2.Lerp(point,DuelClient.LifeFrame(payer).center,fly);
+            float scale=(1+.43f*(1-Ease(.043f,.182f,time)))*(1-.55f*fly);
             var matrix=GUI.matrix;
-            G.Rotate(local?5:-5,point);
+            G.Rotate((local?5:-5)*(1-fly),point);
             // One size of letters for the whole hit. A new size every frame would stop the picture just when it lands.
             GUI.matrix*=Matrix4x4.Translate(point)*Matrix4x4.Scale(new Vector3(scale,scale,1))*Matrix4x4.Translate(-point);
-            for(int j=0;j<8;j++){
-                var pos=point+Rot2(j*Tau/8)*6;
-                Mid(Central(pos,590,187),text,font,C(0x260614,.93f*visible),Face.Number,52);
-            }
-            Mid(Central(point,590,187),text,font,Alpha(Color.Lerp(Ivory,C(0xff4139),Ease(.06f,.21f,time)),visible),Face.Number,52);
+            Rimmed(point,590,toll,font,C(0x260614),Color.Lerp(Ivory,C(0xff4139),Ease(.06f,.21f,time)),visible,Face.Number,52);
             GUI.matrix=matrix;
+        }
+        static void Rimmed(Vector2 at,float width,string text,int font,Color rim,Color ink,float visible,Face face,int min)
+        {
+            for(int j=0;j<8;j++)Mid(Central(at+Rot2(j*Tau/8)*6,width,187),text,font,Alpha(rim,.93f*visible),face,min);
+            Mid(Central(at,width,187),text,font,Alpha(ink,visible),face,min);
         }
     }
 }

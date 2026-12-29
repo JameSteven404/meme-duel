@@ -107,7 +107,8 @@ public static class ArrivalTest
         foreach(bool broken in new[]{false,true}){
             var scene=new StrikeTiming(direct,last,broken,true);
             Need(scene.Full&&scene.WindUp>.64f&&scene.WindUp<.87f,"anticipation");
-            Need(scene.CountAt>=1.09f&&scene.CountEnd+.06f<scene.Tail,"room to read the count");
+            // The last blow still counts while the cards break, but not when the table falls.
+            Need(scene.CountAt>=1.09f&&scene.CountEnd+.06f<scene.Tail+(last?StrikeTiming.CollapseAt:0),"room to read the count");
             if(broken)Need(StrikeTiming.Split+.66f<=scene.Tail,"room for broken cards");
             float word=scene.Tail+StrikeTiming.VerdictAt;
             if(last)Need(word>5.5f&&word<6.1f&&word-(scene.Tail+StrikeTiming.StillAt)>=1.49f,"quiet before result");

@@ -86,8 +86,8 @@ namespace MemeDuel
         }
         // A card stands still with its cracks for this long before it flies apart.
         const float Strain=.09f;
-        static float BreaksAt(Station s)=>.03f+(s.zone==Zone.Unit?.05f*Mathf.Abs(s.index%5-2):s.zone==Zone.Back?.07f+.05f*Mathf.Abs(s.index%5-2):.20f);
-        static float BreaksAt(int cards,int i)=>.03f+.035f*Mathf.Abs(i-.5f*(cards-1));
+        static float BreaksAt(Station s)=>.03f+(s.zone==Zone.Unit?.12f*Mathf.Abs(s.index%5-2):s.zone==Zone.Back?.07f+.12f*Mathf.Abs(s.index%5-2):.45f);
+        static float BreaksAt(int cards,int i)=>.03f+.06f*Mathf.Abs(i-.5f*(cards-1));
         // The hand lies in front of the camera: the same cards, held up to it at the same size.
         void BreakHand(int seat,float t)
         {

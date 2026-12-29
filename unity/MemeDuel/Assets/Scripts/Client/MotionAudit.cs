@@ -24,6 +24,7 @@ namespace MemeDuel
                 flown[id]=(motionFrame,alpha>=.999f);
             }
             if(source=="flight"&&id>=0&&leaving!=null&&!leaving.ContainsKey(id))leaving[id]=angle;
+            if(source=="flight"&&motionTake=="own-draw"){drawnTall=Mathf.Max(drawnTall,h);drawnTop=Mathf.Min(drawnTop,at.y-h*.5f);}
             foreach(float v in new[]{at.x,at.y,w,h,angle,alpha})motionLog.Append(v.ToString("0.###",CultureInfo.InvariantCulture)).Append(',');
             motionLog.Length--;motionLog.Append('\n');
             Follow(source,id,at,h,alpha);
@@ -120,6 +121,42 @@ namespace MemeDuel
             Verify(turned>0,"a partner lay turned for side "+side);
             leaving=null;ExitReview();
         }
+        // The card of a new turn is held up on its way to the hand, and stays under the band.
+        float drawnTall,drawnTop;
+        IEnumerator DrawTake()
+        {
+            OpenProbe(Film("a card drawn for the own turn",(b,p)=>{
+                int[] was=b.state.sides[0].hand,now=p.state.sides[0].hand;
+                return !p.state.Over&&b.state.turn!=p.state.turn&&p.state.active==0&&b.state.chain.Length+p.state.chain.Length==0&&
+                    now.Length==was.Length+1&&Array.IndexOf(was,now[^1])<0&&!Array.Exists(p.view.events,e=>e.kind is "activated" or "summoned");
+            }));
+            if(stage.Cutting)yield return NewTable();
+            for(int k=0;k<120&&!stage.Busy;k++)yield return Drawn;
+            drawnTall=0;drawnTop=900;
+            yield return RollTake("own-draw");
+            Verify(drawnTall>HandLayout.Height(0)+60&&drawnTop>444,"the drawn card is shown under the band "+drawnTall+" "+drawnTop);
+            ExitReview();
+        }
+        // The number of a waiting link lies on the card that it comes from.
+        readonly List<(string text,Vector2 at)> tagged=new List<(string,Vector2)>();
+        void NoteTag(string source,string rendered,Rect area,GUIStyle style){if(source.StartsWith("#"))tagged.Add((source,area.center));}
+        // Its card may have left the table as a cost.
+        static bool FromTable(Board b,Link l)=>l.state=="waiting"&&
+            (l.Where==Zone.Unit?b.sides[l.side].units[l.slot].id==l.id:l.Where==Zone.Back&&b.sides[l.side].supports[l.slot].id==l.id);
+        IEnumerator LinkTake()
+        {
+            OpenProbe(Film("a link that waits on the table",(_,p)=>!p.state.Over&&Array.Exists(p.view.chain,l=>FromTable(p.state,l))));
+            for(int k=0;k<900&&(playingReplay||stage.Busy);k++)yield return Drawn;
+            tagged.Clear();G.Drawn+=NoteTag;
+            yield return Drawn;yield return Drawn;
+            G.Drawn-=NoteTag;
+            int at=Array.FindIndex(packet.view.chain,l=>FromTable(Board,l));
+            var link=packet.view.chain[at];
+            var place=stage.Bounds(stage.Find(link.Where,link.side,link.slot));
+            Verify(tagged.Exists(t=>t.text==LinkTag(at+1)&&place.Contains(t.at)),"the number of link "+(at+1)+" on "+db.Name(link.id)+" "+place);
+            Snap("link-number");
+            ExitReview();
+        }
         IEnumerator MotionTest()
         {
             profile.reduced=false;profile.shortEffects=false;profile.coach=true;Shader.WarmupAllShaders();
@@ -148,6 +185,7 @@ namespace MemeDuel
                     still=0;
                     var c=stage.Shot;
                     string key=string.Join("-",c.kind,c.entry??"",stage.PlannedSpotlight?"big":"small",c.side).Replace("--","-");
+                    if(stage.Busy&&stage.AskComes&&c.kind is "summon" or "extra")Verify(stage.TailLength<.57f,"a question does not wait after the landing "+key+" "+stage.TailLength);
                     if(!stage.Busy||!seen.Add(key))continue;
                     yield return RollTake(game+"-"+rev+"-"+key);
                 }
@@ -167,6 +205,8 @@ namespace MemeDuel
             yield return RollTake("drop");
             yield return PartnerTake(0);
             yield return PartnerTake(1);
+            yield return DrawTake();
+            yield return LinkTake();
             Prints.Watch=null;
             File.WriteAllText(Path.Combine(audit,"motion.csv"),motionLog.ToString());
             Verify(seen.Count>8,"enough kinds of motion "+seen.Count);

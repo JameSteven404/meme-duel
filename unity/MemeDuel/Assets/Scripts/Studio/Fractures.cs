@@ -51,7 +51,8 @@ namespace MemeDuel
             if(wearLP[side]==life)return;
             wearLP[side]=life;
             var s=scars[side];
-            s.enabled=life<8000;
+            // Points that still run down must not bring back scars that the falling table has taken over.
+            s.enabled=life<8000&&!(Finale&&Gone(side)&&RuinTime>=CracksAt);
             if(!s.enabled)return;
             float sign=side==0?-1:1;
             // Dark cracks are far stronger on pale stone: let them cover less of it.

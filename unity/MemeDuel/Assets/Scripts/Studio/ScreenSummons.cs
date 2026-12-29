@@ -517,7 +517,7 @@ namespace MemeDuel
         {
             ClearFlightState();
             if(Responding||Finale){DrawBeat();return;}
-            if(!reduced&&!dramatic){DrawBeat();DrawSpent();Fragments();DrawLifeFeedback();}
+            if(!reduced&&!dramatic){DrawBeat();DrawSpent();Fragments();DrawLifeFeedback();DrawToll();}
             if(contact){
                 if(destination==null)return;
                 ContactInk(SinceContact);

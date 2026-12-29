@@ -47,6 +47,8 @@ namespace MemeDuel
             var snapshot=Board;
             // The travelling print, spell and phase banners intercept the play area.
             // The player may still pause, skip or scrub a replay via the outer controls.
+            // Under the reader, whose left edge lies on the strip.
+            DrawLastCall();
             if(!WithoutPanels)Overview(false);
             bool covered=stage.CoversPlayArea(Mouse)||InsideCommands||InsideDrawer||PhaseMenu||OnSeal&&SealReady||!WithoutPanels&&OverEffectReader||
                 isReview&&(ReplayBar.Contains(Mouse)||ReplayNote&&ReplaySide.Contains(Mouse));
@@ -142,7 +144,7 @@ namespace MemeDuel
         }
         // Each plate owns its player's corner. The companion's face hangs over its left end,
         // the rival's only a little: their extra deck lies right next to it.
-        Rect LifeFrame(int seat,float shown=1)
+        internal static Rect LifeFrame(int seat,float shown=1)
         {
             float x=seat==0?64:1352;
             // Your own ends before the workshop pile.
