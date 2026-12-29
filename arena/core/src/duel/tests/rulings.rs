@@ -51,6 +51,35 @@ fn an_equip_still_in_the_chain_is_not_destroyed() {
     flow(&mut d, &[(e, 0)], &[m]);
     assert_eq!((d.zone(e), d.atk(m)), (Zone::Support, 1000));
 }
+/// DB 11911, 13052: công đã "trở thành" thì hiệu ứng duy trì của chính con quái không đổi nó nữa.
+#[test]
+fn own_statics_stay_out_after_becomes() {
+    let mut s = real();
+    let (copy, ally, v) = (s.hand(0, "RL12"), s.hand(0, "RL4"), s.unit(1, "DO4"));
+    let mut d = s.duel();
+    d.go(Act::Summon, copy);
+    flow(&mut d, &[(copy, 0)], &[v]);
+    assert_eq!(d.atk(copy), 2200);
+    d.turn().turn();
+    d.calm();
+    d.go(Act::Summon, ally).calm();
+    assert_eq!(d.atk(copy), 2200, "bạn tới sau");
+
+    let mut s = real();
+    (s.turn, s.active) = (4, 1);
+    let m = s.unit(0, "PK17");
+    s.unit(0, "PT1");
+    let (swap, mute) = (s.hand(1, "VC26"), s.hand(1, "PT28"));
+    s.settle();
+    let mut d = s.duel();
+    // Hai lần riêng, để PT28 không nối chuỗi vào VC26.
+    flow(&mut d, &[(swap, 0)], &[m]);
+    flow(&mut d, &[(mute, 0)], &[m]);
+    assert_eq!(d.atk(m), 500);
+    d.turn();
+    d.calm();
+    assert_eq!(d.atk(m), 1000, "hết vô hiệu");
+}
 /// ST-11: quái bị hiến tế hay làm nguyên liệu thì trang bị xuống Mộ trước khi hỏi vô hiệu lượt gọi.
 #[test]
 fn an_equip_leaves_before_the_summon_can_be_negated() {

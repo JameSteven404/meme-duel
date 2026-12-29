@@ -104,7 +104,7 @@ Mỗi mục có phép thử đỏ trước khi sửa, ở `arena/core/src/duel/t
 Chạm tới lá thật:
 
 - Phần tăng công, thủ vừa bật vì một lá mới lên chuỗi có mốc ngay lúc đó. Trước đây lá đổi công với thủ ở mắt sau làm nó bị cộng hai lần (ATK-4): F1-19, CP4, US10, TB20 với các quái tăng khi có phép, bẫy hay khi LP thấp hơn.
-- **Chờ chủ dự án duyệt, chưa áp dụng** (bản sửa ở `bfb5ade0`): hiệu ứng duy trì của chính con quái không cộng thêm sau khi công, thủ đã "trở thành" một số khác, kể cả khi điều kiện đúng về sau hay hết vô hiệu (ATK-4, [DB 11911](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11911&request_locale=ja), [DB 13052](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13052&request_locale=ja), [DB 9494](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9494&request_locale=ja)).
+- Hiệu ứng duy trì của chính con quái không cộng thêm sau khi công, thủ đã "trở thành" một số khác, kể cả khi điều kiện đúng về sau hay hết vô hiệu (ATK-4, [DB 11911](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=11911&request_locale=ja), [DB 13052](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=13052&request_locale=ja), [DB 9494](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=9494&request_locale=ja)).
   Mục này đổi lại điều suy ra ngày 27/12, nên `chiso4_hai_hieu_ung_duy_tri` nay đòi 800 thay vì 1100.
 - Trang bị trên quái bị hiến tế hay làm nguyên liệu xuống Mộ trước khi hỏi vô hiệu lượt gọi (ST-11).
 - Quái bị vô hiệu rồi bị úp thì hết vô hiệu, mắt xích đang chờ của nó vẫn chạy (NEG-6, [DB 12314](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=12314&request_locale=ja)): PN4, RP8, LL5, MX15.
