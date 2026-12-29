@@ -10,13 +10,13 @@ namespace MemeDuel
         // On LAN, both fields are already rotated into the local player's view.
         static string OwnerLabel(int owner)=>owner==0?"LƯỢT CỦA BẠN":"LƯỢT ĐỐI THỦ";
         static Color OwnerInk(int owner)=>owner==0?Mint:C(0xff7297);
-        static readonly Color RoseText=C(0xff9ab3);
+        internal static readonly Color RoseText=C(0xff9ab3);
         // A live duel shows only what the next move needs. Replays keep their captions.
         bool Duelling=>page==Place.Arena&&!isReview;
-        static Color OwnerText(int owner)=>owner==0?Mint:RoseText;
+        internal static Color OwnerText(int owner)=>owner==0?Mint:RoseText;
         // The open chain and its result take turns on the free bricks right of the table.
         static readonly Rect RecentArea=R(1352,392,232,48);
-        internal static void VerticalPointer(float x,float y,bool down,Color color,float size,float weight)
+        static void VerticalPointer(float x,float y,bool down,Color color,float size,float weight)
         {
             float dy=(down?1:-1)*size*.63f;
             Line(x-size,y-dy*.4f,x,y+dy*.6f,color,weight);
