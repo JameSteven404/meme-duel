@@ -5,7 +5,7 @@ use crate::duel::view::*;
 use crate::duel::*;
 
 /// Dùng lần lượt các hiệu ứng trong `uses`, chọn mục tiêu theo `aims`, còn lại bỏ qua. Dừng khi người đang lượt rảnh và hết việc.
-fn flow(d: &mut Duel, uses: &[(Uid, u8)], aims: &[Uid]) {
+pub fn flow(d: &mut Duel, uses: &[(Uid, u8)], aims: &[Uid]) {
     let mut left = uses.to_vec();
     for _ in 0..400 {
         let Some(q) = d.ask.clone() else { return };
@@ -45,7 +45,7 @@ fn effects_of(d: &Duel, u: Uid) -> Vec<u8> {
         .map(|o| o.n)
         .collect()
 }
-fn real() -> State {
+pub fn real() -> State {
     bench(all(), "PT1", 3, 0)
 }
 

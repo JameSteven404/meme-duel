@@ -853,6 +853,9 @@ impl State {
             done: false,
             muted,
         });
+        // Phần duy trì vừa bật vì lá này lên sân có mốc ngay, trước mọi mắt xích sau (ATK-4).
+        // Phải sau `push`, để trang bị vừa bật được coi là chưa có hiệu lực.
+        self.settle();
         self.tell(
             Some(src),
             None,

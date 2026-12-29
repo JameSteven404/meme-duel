@@ -16,6 +16,7 @@ mod oddities;
 mod play;
 mod reviews;
 mod rules;
+mod rulings;
 mod summons;
 mod sweep;
 mod text;
