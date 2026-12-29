@@ -603,6 +603,39 @@ fn a_question_that_loses_a_card_when_skipped_is_never_spare() {
     assert_eq!((d.who(), d.q().ask), (0, Ask::Respond));
     assert!(d.may_use(up) && !d.view(0).ask.spare);
 }
+/// BAT-7: cả hai bỏ qua thì phải chọn lại mục tiêu trước khi dùng được lá nhanh.
+#[test]
+fn a_reply_before_reselecting_the_target_is_not_spare() {
+    for revive in [true, false] {
+        let mut s = table();
+        let a = s.unit(0, if revive { "V4" } else { "XDIRECT" });
+        let foe = if revive {
+            s.grave(1, "V3")
+        } else {
+            s.unit(1, "V3")
+        };
+        let change = s.set(1, if revive { "CALL" } else { "CHALICE" });
+        let mine = s.set(0, "TD1");
+        let mut d = s.at(Stage::BattleStep).duel();
+        d.hit(a, None);
+        assert!(d.may_use(mine) && d.view(0).ask.spare);
+        d.pass().use_(change);
+        if !revive {
+            // Mất quyền đánh thẳng dù không có quái nào đổi chỗ.
+            d.take(a);
+        }
+        while !d.live.chain.is_empty() {
+            d.pass();
+        }
+        assert_eq!((d.who(), d.q().ask), (0, Ask::Respond));
+        assert!(d.may_use(mine));
+        let ask = d.view(0).ask;
+        d.calm();
+        assert_eq!(d.q().ask, Ask::Replay);
+        assert!(d.can(Card, foe) && !d.may_use(mine));
+        assert!(!ask.spare, "hồi sinh: {revive}");
+    }
+}
 /// Trong ván bừa, câu nào ghi là bỏ qua được thì bỏ qua xong mọi lá vẫn còn dùng được.
 #[test]
 fn skipping_a_spare_question_keeps_every_choice() {

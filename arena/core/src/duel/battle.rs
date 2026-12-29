@@ -103,20 +103,22 @@ impl State {
             self.fight.as_mut().expect("đang đánh").moved = true;
         }
     }
-    /// BAT-7: bên thủ thêm, bớt quái, hoặc không được đánh trực tiếp nữa, thì người đánh chọn lại.
+    /// BAT-7: quái phải chọn lại mục tiêu vì bên thủ đổi quái hoặc mất quyền đánh thẳng.
+    /// `stir` đã ghi nhận các lần đổi quái trước khi mở cửa đáp trả.
+    pub(super) fn replay_attacker(&self) -> Option<Obj> {
+        let f = self.fight.as_ref()?;
+        (self.stage == Stage::BattleStep && (f.moved || f.to.is_none() && !self.aims(f.from.uid).1))
+            .then_some(f.from)
+    }
     /// Chỉ đổi luật chọn mục tiêu thì đòn đánh vẫn tiếp tục. Không phải tuyên bố mới (BAT-10).
     pub(super) fn replay(&mut self) -> Go<bool> {
-        let Some(f) = self.fight.clone() else {
+        self.stir();
+        let Some(from) = self.replay_attacker() else {
             return Ok(false);
         };
-        self.stir();
-        let moved = self.fight.as_ref().is_some_and(|f| f.moved);
-        if !moved && (f.to.is_some() || self.aims(f.from.uid).1) {
-            return Ok(false);
-        }
         self.split();
-        if let Some(to) = self.aim(f.from.uid, true)? {
-            self.aimed(f.from, to);
+        if let Some(to) = self.aim(from.uid, true)? {
+            self.aimed(from, to);
         }
         Ok(true)
     }
