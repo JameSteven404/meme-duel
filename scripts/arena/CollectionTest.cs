@@ -556,6 +556,8 @@ internal static class CollectionTest
             }
             Check(lines>100,"lines with card names in "+codes[i]);
         }
+        foreach(string range in new[]{"1至4","1到4","1–4","1星至4"})foreach(var (language,level) in new[]{(4,"人气"),(5,"人氣")})
+            Check(SummonNames.Apply(language,"cấp 1–4",range+"星")==level+range.Replace("星",""),"level range "+range);
     }
     static void LateWins(AlbumRules rules)
     {
