@@ -282,6 +282,9 @@ namespace MemeDuel
             Verify(packet.view.ask.picked==1&&!NextPick,"a double click is not a second pick");
             Probe=spot+new Vector2(90,0);yield return Drawn;
             Verify(NextPick,"another card may follow at once");
+            Probe=spot;yield return Drawn;
+            CommandKey(KeyCode.Alpha1);
+            Verify(Board.sides[0].hand.Length==0||NextPick,"nor is a key the second press of a click");
             Probe=noPointer;
         }
         IEnumerator ReaderFocusAudit()
