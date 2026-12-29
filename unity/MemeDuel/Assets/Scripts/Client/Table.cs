@@ -47,6 +47,8 @@ namespace MemeDuel
             var snapshot=Board;
             // The travelling print, spell and phase banners intercept the play area.
             // The player may still pause, skip or scrub a replay via the outer controls.
+            // Under the reader, whose left edge lies on the strip.
+            DrawLastCall();
             if(!WithoutPanels)Overview(false);
             bool covered=stage.CoversPlayArea(Mouse)||InsideCommands||InsideDrawer||PhaseMenu||OnSeal&&SealReady||!WithoutPanels&&OverEffectReader||
                 isReview&&(ReplayBar.Contains(Mouse)||ReplayNote&&ReplaySide.Contains(Mouse));

@@ -216,6 +216,8 @@ namespace MemeDuel
                         Verify(stage.TableGone(seat),"half of the field still visible "+dt+" seat "+seat);
                         quiet=true;
                     }
+                    if(last&&stage.Finale&&stage.StrikeAge is <2.9f or >=2.95f)
+                        Verify(stage.Points(seat,0)>0==stage.StrikeAge<2.9f,"the points run out before the table does "+dt+" "+stage.StrikeAge);
                     if(!stage.DirectContact)continue;
                     if(stage.CounterTime>0&&!counted){
                         float begins=last?1.10f:1.20f;
@@ -543,7 +545,7 @@ namespace MemeDuel
                 int old=Board.sides[0].lp,last=old,seen=-1;
                 int hits=0,warnings=0;
                 bool warning=false;
-                bool released=false,impact=false,settled=false;
+                bool released=false,impact=false,settled=false,emptied=false;
                 int checkedFrames=0;
                 var marks=new[]{-.325f,-.094f,.053f,.133f,.253f,.32f,.454f};
                 for(int n=0;n<1350&&(playingReplay||stage.Busy);n++){
@@ -561,9 +563,20 @@ namespace MemeDuel
                     Verify(Mathf.Abs(stage.Wear(1)-Mathf.Clamp01(1-stage.Points(1,Board.sides[1].lp)/8000f))<.0001f,"far wear "+key);
                     Verify(key=="heal"?current>=last:current<=last,"counter direction "+key);
                     last=current;
-                    if(!stage.Striking||!stage.Direct)continue;
+                    if(!stage.Direct||!stage.Striking&&!stage.Finale)continue;
                     if(Board.rev!=seen){
                         seen=Board.rev;released=impact=settled=false;checkedFrames=0;
+                    }
+                    if(!settled&&stage.CounterTime>.49f){
+                        Verify(stage.PeakBoard>.21f&&current<old&&current>Board.sides[0].lp,"impulse before count "+key+" rev="+seen+" peak="+stage.PeakBoard+" "+old+"/"+current+"/"+Board.sides[0].lp);
+                        // The last blow creeps first. Any other has lost most of its points by now.
+                        Verify(current>.8f*old==stage.Finale||key!="hit-final","the last points creep first "+old+"/"+current);
+                        Snap(key+"-count-"+seen);
+                        settled=true;old=Board.sides[0].lp;
+                    }
+                    if(stage.Finale){
+                        if(stage.StrikeAge is >=2.95f and <3.04f){Verify(current==0,"no points left when the table goes "+current);emptied=true;}
+                        continue;
                     }
                     Verify(stage.DefendingSeat==0,"correct defending side");
                     Verify(Vector2.Distance(stage.StrikeDestination,stage.DefendedUI(0))<.06f,"target anchored under shake");
@@ -579,14 +592,10 @@ namespace MemeDuel
                         Verify(stage.EdgeIntensity(0)>.2f&&stage.HasCrater&&stage.HasChips,"contact "+key);
                         Snap(key+"-hit-"+seen);impact=true;hits++;
                     }
-                    if(!settled&&stage.CounterTime>.49f){
-                        Verify(stage.PeakBoard>.21f&&current<old&&current>Board.sides[0].lp,"impulse before count "+key+" rev="+seen+" peak="+stage.PeakBoard+" "+old+"/"+current+"/"+Board.sides[0].lp);
-                        Snap(key+"-count-"+seen);
-                        settled=true;old=Board.sides[0].lp;
-                    }
                 }
                 Verify(Board.rev==endStep&&stage.AtRest&&!stage.Busy&&stage.DefendingSeat<0,"settled "+key);
                 Verify(hits==(key=="heal"?0:1)&&warnings==(key=="hit-final"?1:0),"impact and warning count "+key);
+                Verify(settled==(key!="heal")&&emptied==(key=="hit-final"),"the count was seen "+key+" "+settled+" "+emptied);
                 Snap(key+"-after");
                 Debug.Log("LIFE "+key+" • hits "+hits+" • LP "+last+" • wear "+stage.Wear(0));
             }

@@ -316,7 +316,7 @@ namespace MemeDuel
                         if(heard[i] is "directHit" or "finishHit")cued=n;
                     }
                     if(met<0&&stage.DirectContact)met=n;
-                    if(points>=0&&still<0&&stage.Striking&&stage.CounterTime>=1)still=n;
+                    if(points>=0&&still<0&&(stage.Striking||stage.Finale)&&stage.CounterTime>=1)still=n;
                     if(stage.Busy&&!Board.Over){
                         int low=Mathf.Min(stage.Points(0,Board.sides[0].lp),stage.Points(1,Board.sides[1].lp));
                         if(low<=2000)Verify(audioBus.Playing==Tune.Tense,"tense at "+low);

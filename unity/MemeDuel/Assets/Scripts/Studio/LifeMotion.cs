@@ -14,7 +14,9 @@ namespace MemeDuel
         float ImpactTime=>dramatic?touchAt:Shot.kind=="attack"?StrikePoint:
             Lands&&!causes?LandTime:touchAt*(causes?lifeAt:.5f);
         float Remaining=>Mathf.Max(.04f,(lifeSteps.Count>0?touchAt*lifeSteps[0].at:bodyLength)-ImpactTime);
-        public float PointFeedback=>!Busy||Responding||Finale?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
+        // The points of the last blow run on while the cards of the loser break.
+        bool Counted=>Finale&&(!strike.Last||CounterTime>=1);
+        public float PointFeedback=>!Busy||Responding||Counted?0:Mathf.Clamp01((Elapsed-ImpactTime)/Remaining);
         public float CounterTime=>strike.Full?Mathf.InverseLerp(strike.CountAt,strike.CountEnd,StrikeAge):
             Mathf.InverseLerp(ImpactTime+Mathf.Min(.102f,.23f*Remaining),ImpactTime+CountLength,Elapsed);
         // From the first tick to the last digit.
@@ -34,13 +36,14 @@ namespace MemeDuel
         }
         public int Points(int side,int final)
         {
-            if(!Busy||reduced||Finale)return final;
+            if(!Busy||reduced||Counted)return final;
             if(Responding)return lifeOld[side];
             float t=CounterTime;
             if(t<=0&&lifeOld[side]!=lifeFrom[side])
                 return Mathf.RoundToInt(Mathf.Lerp(lifeOld[side],lifeFrom[side],Mathf.InverseLerp(.04f,resultAt*.8f,ActionTime)));
-            // Let the last few points accelerate into the fall.
-            float ease=strike.Last?t*t*(1.22f-.22f*t):t*(1.76f-.76f*t);
+            // The last ones creep for a second and then fall faster and faster.
+            float fall=(t-.54f)/.46f;
+            float ease=!strike.Last?t*(1.76f-.76f*t):fall<0?.278f*t:.15f+.85f*fall*(.15f+.85f*fall);
             return Mathf.RoundToInt(Mathf.Lerp(lifeFrom[side],lifeTo[side],ease));
         }
         void PrepareCounters()
