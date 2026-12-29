@@ -70,7 +70,7 @@ namespace MemeDuel
         {
             bool enter=Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter);
             if(studySummary){
-                if(enter)NextStudy();
+                if(enter)StudyOnward();
                 return;
             }
             if(Input.GetKeyDown(KeyCode.UpArrow)&&studyPick>0)ChooseLesson(studyPick-1);
@@ -138,6 +138,9 @@ namespace MemeDuel
             }
             return -1;
         }
+        // With the basics done and no episode won, the story comes first. The lobby offers the same.
+        bool StoryNext=>profile.unlocked==0&&Array.TrueForAll(book.lessons,l=>l.level>0||StudyDone(l));
+        void StudyOnward(){if(StoryNext)OpenRoute(Route.Story);else NextStudy();}
         void NextStudy()
         {
             int next=FollowingStudy();

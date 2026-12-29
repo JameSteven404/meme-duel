@@ -133,7 +133,15 @@ namespace MemeDuel
                 }
                 Verify(shown==l.turns.Length-1&&furthest==shown,"the last step is played: "+l.key);
                 Verify(page==Place.Academy&&StudyDone(l)&&studySummary&&!showResult,"summary of "+l.key);
-                if(i is 0 or 13 or 14){yield return Drawn;Snap("recap-"+(i+1));}
+                bool basics=l.level==0&&book.lessons[i+1].level>0;
+                if(basics||i is 0 or 13 or 14){yield return Drawn;Snap("recap-"+(i+1));}
+                string story=RouteLabel(Route.Story);
+                Verify(controls.Exists(c=>c.label==story)==(profile.unlocked==0&&(basics||l.level>0)),"the story follows the basics: "+l.key);
+                if(basics&&StoryNext&&!storyPending){
+                    yield return Press(story);
+                    Verify(page==Place.Lines&&episode==0&&part==0,"the gold button opens the first episode");
+                    Change(Place.Academy);studySummary=true;yield return Drawn;yield return Drawn;
+                }
                 yield return Press(i+1<book.lessons.Length?"BÀI TIẾP THEO":"ĐẤU TỰ DO");
             }
             Verify(page==Place.Setup&&curatedMatch==OpenVerified,"the last lesson opens the preferred free duel");
