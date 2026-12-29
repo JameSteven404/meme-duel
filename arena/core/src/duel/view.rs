@@ -39,6 +39,8 @@ pub struct AskView {
     pub picked: u8,
     /// Được chen vì đối thủ muốn rời chặng, không phải vì vừa có chuyện gì xảy ra.
     pub closing: bool,
+    /// Hỏi ngay sau việc của chính mình, và bỏ qua thì không mất gì: đối thủ cũng bỏ qua là mọi lá đang mời lại dùng được.
+    pub spare: bool,
 }
 /// Một lá và chỗ nó đứng. Không có lá thì `zone` rỗng.
 #[derive(Clone, PartialEq, Debug, Serialize)]
@@ -536,6 +538,15 @@ impl Duel {
                     max: p.max,
                     picked: p.picked,
                     closing: s.win == Win::Closing && s.chain.is_empty(),
+                    // Trigger trên tay và lá "khi có chuyện vừa xảy ra" chỉ dùng được đúng lúc này (TRG-6, TRG-10).
+                    spare: p.ask == Ask::Respond
+                        && s.win == Win::Fast(s.active)
+                        && s.chain.is_empty()
+                        && !s.stage.damage()
+                        && !p.opts.iter().any(|o| {
+                            o.card
+                                .is_some_and(|u| s.row(u).fx[o.n as usize].on.is_some())
+                        }),
                 },
                 None => AskView {
                     kind: if self.ask.is_some() {

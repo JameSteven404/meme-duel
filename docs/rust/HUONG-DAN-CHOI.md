@@ -35,7 +35,7 @@ Các lệnh tùy thuộc vào lá và tình huống. Dùng phím mũi tên để
 4. **Khẩu chiến.** Lượt đầu tiên của ván chưa được đánh. Từ lượt 2, bấm nút tròn bên phải bàn, chọn **Vào khẩu chiến**, rồi chọn meme thế gắt, bấm **Tấn công** rồi chọn meme địch. Bạn cũng có thể kéo meme của mình thẳng tới mục tiêu. Khi đối thủ trống meme, chọn **Đánh trực tiếp** hoặc kéo đến linh thú bên dưới thanh Fan của họ.
 5. **Kết thúc lượt.** Sau khẩu chiến có thể **Sang Hậu chiến** để ra bài tiếp. Khi đã xong, bấm nút tròn rồi chọn **Kết thúc lượt**. Nếu còn quá sáu lá trên tay, chọn lá bỏ xuống mộ cho tới khi còn sáu.
 
-Trong ván tự do, bấm **Đáp trả** ở góc dưới bên phải để đổi chế độ. **Tự động** hỏi khi có lá dùng được, trừ lúc hết pha. **Luôn hỏi** cho bạn cơ hội đáp cả lúc hết pha. **Không hỏi** tự bỏ qua các lần đáp sau. Đổi chế độ vẫn giữ câu hỏi đang mở. Ván mới trở về **Tự động**.
+Trong ván tự do, bấm **Đáp trả** ở góc dưới bên phải để đổi chế độ. **Tự động** hỏi khi có lá dùng được, trừ lúc hết pha và ngay sau nước đi của chính bạn nếu bỏ qua không mất gì. **Luôn hỏi** cho bạn cơ hội đáp cả lúc hết pha. **Không hỏi** tự bỏ qua các lần đáp sau. Đổi chế độ vẫn giữ câu hỏi đang mở. Ván mới trở về **Tự động**.
 
 ## Vì sao Cà khịa không làm bạn mất 700 Fan?
 

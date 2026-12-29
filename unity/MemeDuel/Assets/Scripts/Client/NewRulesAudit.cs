@@ -167,6 +167,15 @@ namespace MemeDuel
             foreach(string kind in new[]{"act","respond","target","slot"})
                 Verify(new List<string>(seen.Keys).Exists(s=>s.StartsWith(kind)),"never asked: "+kind);
             yield return DefenderChoice();
+            yield return OwnMove();
+        }
+        // After an own move the table opens again anyway, so automatic replies do not stop there.
+        IEnumerator OwnMove()
+        {
+            var tape=Search("a reply that can wait",(_,p)=>!p.state.Over&&p.state.actor==0&&p.view.ask.spare&&Array.Exists(p.view.actions,a=>a.act=="activate"));
+            yield return InPosition(tape);
+            for(int k=0;k<120&&Board.rev==tape.Length;k++)yield return Drawn;
+            Verify(replies==Replies.Auto&&Board.rev>tape.Length,"no question after an own move");
         }
         // The finished match, walked from its first hand to its end and back.
         IEnumerator ReplayTest()

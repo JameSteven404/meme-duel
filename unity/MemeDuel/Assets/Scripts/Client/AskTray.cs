@@ -31,7 +31,8 @@ namespace MemeDuel
                 if(packet.view.ask.kind=="trigger")return Picks.Length==1&&Picks[0].act=="pass"?0:-1;
                 if(packet.view.ask.kind!="respond")return -1;
                 bool empty=!Array.Exists(Picks,p=>p.act=="activate");
-                return empty||replies==Replies.Never||packet.view.ask.closing?Array.FindIndex(Picks,p=>p.act=="pass"):-1;
+                // A spare question comes right after an own move, and passing it loses nothing.
+                return empty||replies==Replies.Never||packet.view.ask.closing||packet.view.ask.spare?Array.FindIndex(Picks,p=>p.act=="pass"):-1;
             }
         }
         static readonly Rect ReplyArea=R(1408,752,184,40),ReplyValue=R(1492,752,90,40);
@@ -49,7 +50,7 @@ namespace MemeDuel
             if(!Hit(ReplyArea,"Đáp trả"))return;
             // The question on screen stays open, so passing through "Không hỏi" cannot throw it away.
             replies=(Replies)(((int)replies+1)%3);keepAsk=Board;askedOf=null;GUIReset();
-            Tell(replies==Replies.Auto?"Hỏi khi bạn có lá đáp được, trừ lúc hết pha.":replies==Replies.Always?
+            Tell(replies==Replies.Auto?"Chỉ hỏi khi bỏ qua là mất dịp đáp trả, trừ lúc hết pha.":replies==Replies.Always?
                 "Hỏi mọi lúc bạn đáp được, kể cả lúc hết pha.":"Tự bỏ qua mọi lần đáp trả.");
         }
         Pick[] Picks=>packet.view.actions;

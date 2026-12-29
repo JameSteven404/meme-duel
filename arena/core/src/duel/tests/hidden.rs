@@ -548,3 +548,87 @@ fn a_question_at_the_end_of_a_phase_says_so() {
     let ask = d.view(1).ask;
     assert_eq!((ask.kind.as_str(), ask.closing), ("respond", true));
 }
+/// Bỏ qua ở những lúc này không mất gì: bàn mở lại ngay sau đó và lá vẫn dùng được.
+#[test]
+fn a_question_after_your_own_move_that_costs_nothing_to_skip_says_so() {
+    let asked = |d: &Duel| {
+        let ask = d.view(d.who()).ask;
+        (d.who(), ask.kind, ask.spare)
+    };
+    // Bẫy nào cũng dùng được: hỏi mình trước, rồi hỏi đối thủ, rồi bàn mở lại.
+    let mut s = table();
+    let (unit, trap) = (s.hand(0, "V4"), s.set(0, "TD1"));
+    let answer = s.set(1, "TD1");
+    let mut d = s.duel();
+    d.go(Summon, unit);
+    assert_eq!(asked(&d), (0, "respond".into(), true));
+    d.pass();
+    assert_eq!(asked(&d), (1, "respond".into(), false));
+    // Đối thủ mở chuỗi thì câu hỏi sau đó là câu thật.
+    let mut chain = d.clone();
+    chain.use_(answer);
+    assert_eq!(asked(&chain), (0, "respond".into(), false));
+    d.pass();
+    assert!(d.idle() && d.who() == 0 && d.may_use(trap));
+}
+/// Lá chờ đúng việc vừa xảy ra thì bỏ qua là mất, kể cả ở lượt mình.
+#[test]
+fn a_question_that_loses_a_card_when_skipped_is_never_spare() {
+    // Trigger đang chờ trên tay, rồi bẫy "khi có quái được gọi".
+    for (zone, code) in [(Zone::Hand, "HANDWATCH"), (Zone::Support, "TORRENT")] {
+        let mut s = table();
+        let unit = s.hand(0, "V4");
+        let waits = s.add(0, code, zone);
+        s.set(0, "TD1");
+        let mut d = s.duel();
+        d.go(Summon, unit);
+        assert_eq!(d.who(), 0, "{code}");
+        assert!(d.may_use(waits), "{code}");
+        assert!(!d.view(0).ask.spare, "{code}");
+        d.pass();
+        assert!(d.idle() && !d.may_use(waits), "{code}");
+    }
+    // Trong Damage Step, cả hai bỏ qua là sang nhịp sau chứ không mở lại.
+    let mut s = table();
+    let mine = s.unit(0, "V4");
+    let foe = s.unit(1, "V3");
+    let up = s.set(0, "UP");
+    let mut d = s.duel();
+    d.hit(mine, Some(foe));
+    // Lúc vừa tuyên bố đánh thì bỏ qua không mất gì.
+    assert_eq!((d.who(), d.view(0).ask.spare), (0, true));
+    d.pass();
+    assert!(d.idle() && d.may_use(up));
+    d.end(Stage::DmgStart);
+    assert_eq!((d.who(), d.q().ask), (0, Ask::Respond));
+    assert!(d.may_use(up) && !d.view(0).ask.spare);
+}
+/// Trong ván bừa, câu nào ghi là bỏ qua được thì bỏ qua xong mọi lá vẫn còn dùng được.
+#[test]
+fn skipping_a_spare_question_keeps_every_choice() {
+    let mut seen = 0;
+    for seed in 0..40 {
+        super::fuzz::play(book(), &decks(&mut Rng(seed)), seed, |d| {
+            let Some(p) = d.ask.as_ref().filter(|p| d.view(p.seat).ask.spare) else {
+                return;
+            };
+            let uses = |p: &Prompt| -> Vec<Opt> {
+                let all = p.opts.iter().filter(|o| o.act == Activate);
+                all.copied().collect()
+            };
+            let (me, had) = (p.seat, uses(p));
+            assert_eq!((p.ask, me), (Ask::Respond, d.live.active));
+            let mut d = d.clone();
+            d.calm();
+            if had.is_empty() {
+                return;
+            }
+            let next = d.q();
+            assert_eq!((next.seat, next.ask), (me, Ask::Act));
+            let now = uses(next);
+            assert!(had.iter().all(|o| now.contains(o)), "{had:?} {now:?}");
+            seen += 1;
+        });
+    }
+    assert!(seen > 20, "{seen}");
+}

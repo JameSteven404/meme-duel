@@ -170,17 +170,17 @@
    "Non chiedere"
   ],
   "reply.autoTip": [
-   "Hỏi khi bạn có lá đáp được, trừ lúc hết pha.",
-   "Asks when you have a card to respond with, except at the end of a phase.",
-   "対応できるカードがある時に確認します。フェイズ終了時は除きます。",
-   "대응할 카드가 있을 때 묻습니다. 페이즈가 끝날 때는 제외합니다.",
-   "有可连锁的卡时询问，阶段结束时除外。",
-   "有可回應的牌時詢問，階段結束時除外。",
-   "Pregunta cuando puedes responder, salvo al final de una fase.",
-   "Pergunta quando você pode responder, exceto no fim de uma fase.",
-   "Demande quand vous pouvez répondre, sauf en fin de phase.",
-   "Fragt, wenn du antworten kannst, außer am Ende einer Phase.",
-   "Chiede quando puoi rispondere, tranne a fine fase."
+   "Chỉ hỏi khi bỏ qua là mất dịp đáp trả, trừ lúc hết pha.",
+   "Asks only when passing would lose the chance, except at the end of a phase.",
+   "見送ると機会を失う時だけ確認します。フェイズ終了時は除きます。",
+   "넘기면 기회를 잃을 때만 묻습니다. 페이즈가 끝날 때는 제외합니다.",
+   "只在跳过就会错失机会时询问，阶段结束时除外。",
+   "只在跳過就會錯失機會時詢問，階段結束時除外。",
+   "Pregunta si al pasar pierdes la ocasión, salvo a fin de fase.",
+   "Pergunta só se passar perder a chance, exceto no fim da fase.",
+   "Demande si passer fait perdre l’occasion, sauf en fin de phase.",
+   "Fragt nur, wenn Passen die Chance kostet, außer am Phasenende.",
+   "Chiede se passando perdi l’occasione, tranne a fine fase."
   ],
   "reply.alwaysTip": [
    "Hỏi mọi lúc bạn đáp được, kể cả lúc hết pha.",
