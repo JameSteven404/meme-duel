@@ -38,7 +38,7 @@ namespace MemeDuel
                 ("Úp quái ở thế thủ","Đăng úp ở thế lì"),("Chuyển sang công","Chuyển sang thế gắt"),("Tháo 1 nguyên liệu","Gỡ 1 lớp"),
                 ("Bẫy phản công","Bẫy chốt hạ"),("Phép nhanh","Phép rep ngay"),("Phép sân","Phép phông nền"),("Phép liên tục","Phép 24/7"),
                 ("Phép trang bị","Phép đạo cụ"),("Bộ phụ","Xưởng chế"),("Chờ","Đầu lượt"),("Chính 1","Khởi động"),("Giao tranh","Khẩu chiến"),
-                ("Chính 2","Hậu chiến"),("CHỜ","ĐẦU LƯỢT"),("Mắt xích 2","Rep 2"),("Đủ 6 mảnh Phong Ấn","Đủ 6 phần Phá Đảo"),("Ô quái 3","Ô meme 3"),
+                ("Chính 2","Hậu chiến"),("CHỜ","ĐẦU LƯỢT"),("Mắt xích 2","Rep 2"),("Đủ 5 mảnh Phong Ấn","Đủ 5 phần Phá Đảo"),("Ô quái 3","Ô meme 3"),
                 ("Bạn đánh trực tiếp từ ô quái 2 với 2200 công.","Bạn đánh trực tiếp từ ô meme 2 với 2200 Gắt."),
                 ("Nếu lá này được gọi thường hoặc gọi lật: rút 1 lá.","Nếu lá này được đăng hoặc hiện hình: rút 1 lá."),
                 ("Trong pha Chờ của bạn: gọi đặc biệt mục tiêu đó ở thế thủ.","Trong pha Đầu lượt của bạn: tag mục tiêu đó vào sân ở thế lì."),

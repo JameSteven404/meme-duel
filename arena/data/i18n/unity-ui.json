@@ -10972,19 +10972,6 @@
    "Du erhältst",
    "Recupera"
   ],
-  "player.848": [
-   "Đã đủ 6 mảnh Phong Ấn trên tay và sân. Bạn thắng!",
-   "You have all 6 Seal pieces in hand or face-up on your field. You win!",
-   "手札と場の表側に封印のかけらが6種類そろい、勝利！",
-   "패와 필드의 앞면 카드에 봉인 조각 6종이 모두 모여 승리했어요!",
-   "手牌和场上的表侧卡集齐6种封印碎片，你赢了！",
-   "手牌和場上的表側牌集齊6種封印碎片，你贏了！",
-   "Tienes las 6 piezas del sello en tu mano o boca arriba en tu campo. ¡Ganaste!",
-   "Você tem os 6 fragmentos do Selo na mão ou virados para cima no seu campo. Vitória!",
-   "Vous avez les 6 fragments du sceau en main ou face recto sur votre terrain. Victoire !",
-   "Alle 6 Siegelteile sind auf deiner Hand oder offen auf deinem Feld. Du gewinnst!",
-   "Hai tutti e 6 i frammenti del Sigillo in mano o scoperti sul tuo Terreno. Hai vinto!"
-  ],
   "player.849": [
    "Đã chặn đòn của",
    "Blocked the attack by",
@@ -14378,19 +14365,6 @@
    "Das Raumpaket passt nicht zu deinem Platz oder deiner Spielversion.",
    "Il pacchetto della stanza non corrisponde al tuo posto o alla versione del gioco."
   ],
-  "player.1110": [
-   "Đủ 6 mảnh Phong Ấn",
-   "All 6 Seal pieces collected",
-   "封印のかけら6種がそろった",
-   "봉인 조각 6종 완성",
-   "集齐6种封印碎片",
-   "集齊6種封印碎片",
-   "Las 6 piezas del sello reunidas",
-   "Os 6 fragmentos do Selo reunidos",
-   "Les 6 fragments du sceau réunis",
-   "Alle 6 Siegelteile",
-   "Tutti e 6 i frammenti del Sigillo"
-  ],
   "player.1111": [
    "Vũ Công Người Brazil   /",
    "Vũ Công Người Brazil   /",
@@ -14598,32 +14572,6 @@
    "SCEAU     /",
    "DAS SIEGEL     /",
    "IL SIGILLO     /"
-  ],
-  "player.1129": [
-   "SÁU MẢNH HỢP NHẤT",
-   "SIX PIECES UNITE",
-   "6つのかけらがひとつに",
-   "여섯 조각이 하나로",
-   "六块碎片合而为一",
-   "六塊碎片合而為一",
-   "SE UNEN LAS SEIS PIEZAS",
-   "OS SEIS FRAGMENTOS SE UNEM",
-   "LES SIX FRAGMENTS S’UNISSENT",
-   "SECHS TEILE VEREINT",
-   "I SEI FRAMMENTI SI UNISCONO"
-  ],
-  "player.1130": [
-   "Đủ 6 mảnh khác nhau trên tay và trên sân ngửa",
-   "All 6 different pieces in hand or face-up on your field",
-   "手札と自分の場の表側カードを合わせて6種がそろった",
-   "패와 내 필드의 앞면 카드를 합쳐 서로 다른 조각 6종 완성",
-   "手牌和自己场上的表侧卡合计集齐6种碎片",
-   "手牌和自己場上的表側卡合計集齊6種碎片",
-   "Las 6 piezas distintas en tu mano o boca arriba en tu campo",
-   "Os 6 fragmentos diferentes na mão ou virados para cima no seu campo",
-   "Les 6 fragments distincts en main ou face recto sur votre terrain",
-   "Alle 6 verschiedenen Teile auf der Hand oder offen auf deinem Feld",
-   "Tutti e 6 i frammenti diversi in mano o scoperti sul tuo Terreno"
   ],
   "player.1131": [
    "X1   /   PHONG ẤN",
