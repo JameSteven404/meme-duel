@@ -955,7 +955,7 @@
    "flip a coin (heads: {0}; tails: {1})",
    "コインを投げ、表なら『{0m0}』、裏なら『{1m0}』を適用[m:する|し|する]",
    "동전을 던져 앞면이면 ‘{0m0}’, 뒷면이면 ‘{1m0}’ 효과를 적용[m:한다|하고|할 수 있다]",
-   "抛硬币，正面则‘{0}’，反面则‘{1}’",
+   "掷硬币，正面则‘{0}’，反面则‘{1}’",
    "擲硬幣，正面則『{0}』，反面則『{1}』",
    "[m:lanza|lanzar] una moneda: si sale cara, {0m0d}; si sale cruz, {1m0d}",
    "[m:jogue|jogar] uma moeda: se der cara, {0m0d}; se der coroa, {1m0d}",
