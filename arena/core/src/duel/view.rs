@@ -543,6 +543,7 @@ impl Duel {
                         && s.win == Win::Fast(s.active)
                         && s.chain.is_empty()
                         && !s.stage.damage()
+                        && !s.aims_anew()
                         && !p.opts.iter().any(|o| {
                             o.card
                                 .is_some_and(|u| s.row(u).fx[o.n as usize].on.is_some())

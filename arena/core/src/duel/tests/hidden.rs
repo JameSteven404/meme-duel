@@ -603,6 +603,29 @@ fn a_question_that_loses_a_card_when_skipped_is_never_spare() {
     assert_eq!((d.who(), d.q().ask), (0, Ask::Respond));
     assert!(d.may_use(up) && !d.view(0).ask.spare);
 }
+/// Quái thủ vừa đổi giữa đòn thì bỏ qua là phải chọn lại mục tiêu ngay, không được mở lại bàn (BAT-7).
+#[test]
+fn a_question_before_a_new_choice_of_target_is_never_spare() {
+    let mut s = table();
+    let mine = s.unit(0, "V4");
+    let (up, call) = (s.set(0, "UP"), s.set(1, "CALL"));
+    let back = s.grave(1, "V3");
+    let mut d = s.duel();
+    d.hit(mine, None);
+    assert_eq!((d.who(), d.view(0).ask.spare), (0, true));
+    d.pass().use_(call);
+    if d.q().ask == Ask::Target {
+        d.take(back);
+    }
+    while d.q().ask == Ask::Respond && !d.live.chain.is_empty() {
+        d.pass();
+    }
+    assert_eq!((d.who(), d.q().ask), (0, Ask::Respond));
+    assert!(d.may_use(up));
+    assert!(!d.view(0).ask.spare);
+    d.calm();
+    assert_eq!(d.q().ask, Ask::Replay);
+}
 /// Trong ván bừa, câu nào ghi là bỏ qua được thì bỏ qua xong mọi lá vẫn còn dùng được.
 #[test]
 fn skipping_a_spare_question_keeps_every_choice() {

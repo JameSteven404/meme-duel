@@ -104,14 +104,20 @@ impl State {
         }
     }
     /// BAT-7: bên thủ thêm, bớt quái, hoặc không được đánh trực tiếp nữa, thì người đánh chọn lại.
-    /// Chỉ đổi luật chọn mục tiêu thì đòn đánh vẫn tiếp tục. Không phải tuyên bố mới (BAT-10).
+    /// Chỉ đổi luật chọn mục tiêu thì đòn đánh vẫn tiếp tục.
+    pub(super) fn aims_anew(&self) -> bool {
+        self.stage == Stage::BattleStep
+            && self.fight.as_ref().is_some_and(|f| {
+                let u = f.from.uid;
+                f.moved || self.foes(u) != f.foes || f.to.is_none() && !self.aims(u).1
+            })
+    }
+    /// Không phải tuyên bố mới (BAT-10).
     pub(super) fn replay(&mut self) -> Go<bool> {
         let Some(f) = self.fight.clone() else {
             return Ok(false);
         };
-        self.stir();
-        let moved = self.fight.as_ref().is_some_and(|f| f.moved);
-        if !moved && (f.to.is_some() || self.aims(f.from.uid).1) {
+        if !self.aims_anew() {
             return Ok(false);
         }
         self.split();
