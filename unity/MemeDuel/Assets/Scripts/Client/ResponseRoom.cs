@@ -43,6 +43,7 @@ namespace MemeDuel
                         float x=j%2==0?r.x:r.xMax,y=j<2?r.y:r.yMax,dx=j%2==0?26:-26,dy=j<2?26:-26;
                         Line(x,y,x+dx,y,ink,wide);Line(x,y,x,y+dy,ink,wide);
                     }
+                    if(packet.view.chain.Length<2)continue;
                     var tag=R(r.center.x-20,r.y-15,40,28);
                     Border(tag,tone,Ink,7,2);
                     Mid(tag,"#"+(k+1),17,Color.white,Face.Bold,12);

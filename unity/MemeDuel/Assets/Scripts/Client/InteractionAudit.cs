@@ -466,6 +466,7 @@ namespace MemeDuel
             Verify(Board.active==1&&Asks&&Array.Exists(Picks,p=>p.act=="pass"),"defender has priority");
             int asked=Board.rev;
             yield return Observe("reply-prompt",63);
+            Verify(controls.Exists(c=>c.label=="Xem chuỗi")==Board.chain.Length>1,"a single link has no list beside the table");
             if(!recording){
                 yield return Press("drawer/fold");
                 Verify(DrawerFolded&&!TrayOverHand,"a folded tray gives the hand back");

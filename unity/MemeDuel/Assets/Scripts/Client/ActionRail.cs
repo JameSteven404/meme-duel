@@ -24,7 +24,7 @@ namespace MemeDuel
         static readonly Vector2 Seal=new Vector2(1131,398);
         const float SealRadius=65,WayRadius=38;
         static readonly Rect ToolRow=R(1408,800,184,84);
-        Rect BanishedButton=>Stone?stage.VoidBounds(0):R(1412,(studying?StudyArea.y:Board?.chain?.Length>0?ChainStack(Board.chain.Length).y:752)-48,172,40);
+        Rect BanishedButton=>Stone?stage.VoidBounds(0):R(1412,(studying?StudyArea.y:Board?.chain?.Length>1?ChainStack(Board.chain.Length).y:752)-48,172,40);
         static readonly Rect PhaseTab=R(Seal.x-63,Seal.y+18,126,29);
         static bool OnSeal=>(Mouse-Seal).sqrMagnitude<=SealRadius*SealRadius||PhaseTab.Contains(Mouse);
         Board phaseMenu;

@@ -242,6 +242,14 @@ namespace MemeDuel
                 default:return "Chọn";
             }
         }
+        // Whose card a reply answers: the last link, the summon or the attacker, in the order Question names them.
+        int Asker
+        {
+            get{
+                var v=packet.view;
+                return v.chain.Length>0?v.chain[^1].seat:v.summon.Card?v.summon.side:v.fight.from.Card?v.fight.from.side:0;
+            }
+        }
         // What is asked in the player's words, then the card that asks.
         string Question()
         {
@@ -314,7 +322,7 @@ namespace MemeDuel
                 return;
             }
             Text(R(head.x,head.y,width,28),words,19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14,true);
-            SummaryText(R(head.x,head.y+28,width,28),name,19,Mint,Face.Bold,15,verbatim:true);
+            SummaryText(R(head.x,head.y+28,width,28),name,19,OwnerText(Asker),Face.Bold,15,verbatim:true);
         }
         bool AskKey(Rect r,int n)
         {
