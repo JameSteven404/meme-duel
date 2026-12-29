@@ -315,9 +315,8 @@ namespace MemeDuel
                 Fact(120,card.style=="link"?"Link":card.style=="xyz"?"Hạng":"Cấp",card.level.ToString());
                 Fact(120,"Công",card.atk.ToString());
                 if(card.style!="link")Fact(120,"Thủ",card.def.ToString());
-            }else Fact(240,"Loại",card.Net);
-            Fact(213,"Vai trò",card.role);
-            Fact(213,"Chủ đề",card.theme);
+            }else Fact(360,"Loại",Prints.TypeLabel(card));
+            Fact(426,"Chủ đề",card.theme);
             float down=3*air;
             rules.body.y+=down;end+=down;
             Border(R(x,328+down,w,end+8-328-down),Night,Thin,6);

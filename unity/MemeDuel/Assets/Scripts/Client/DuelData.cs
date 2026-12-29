@@ -44,7 +44,7 @@ namespace MemeDuel
         public string Name => original.name;
         // The printed name before the rename, for the album search. Decks and tapes store IDs, never names.
         [NonSerialized] public string former;
-        public string Net => DuelLanguage.Exact("Tốc độ")+" "+(speed+2)+"G";
+        public string SpellSpeed => DuelLanguage.Exact("Tốc độ")+" "+speed;
         public string Kind => kind=="monster" ? "Quái" : kind=="trap" ? "Bẫy" : "Phép";
     }
     [Serializable] internal sealed class Deck
@@ -280,7 +280,7 @@ namespace MemeDuel
             var db=JsonUtility.FromJson<Library>(LibraryJson());
             db.Index();library=db;Pool();
             foreach(var card in db.cards){
-                string name=SummonNames.Apply(0,card.Name,card.Name);
+                string name=SummonNames.CardTitle(card.original.code,card.Name);
                 if(name!=card.Name){card.former=card.Name;card.original.name=name;}
             }
             return db;

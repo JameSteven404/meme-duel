@@ -25,16 +25,24 @@ const queryCounts={
     ...Object.fromEntries(Object.entries(config("print-aliases")).map(([code,alias])=>[alias,+ruled.has(code)])),
     'Ricardo Milos':6,'Confused Nick Young':1,'BR-12':0,'BR-13':0,'N4':0,'N22':0,'Tuner':27,'con lac':5,'con lắc':5,'đồng bộ':24,'Pendulum':0,'Phép liên tục':50,'bay lien tuc':23,
     'Link 3':10,'Xyz 4':15,'Thang 4':3,'Thang':15,'Bộ phụ':96,'Quái Nghi lễ':4,'Nghi lễ':6,'Bẫy phản công':28,
-    'Meme GIF':165,'gif':165,'Meme tĩnh':303,'gif remix':4,'meme tĩnh remix':20,'Meme GIF • Group':15,'Remix':24,'Group 3':10,'Group x3':10,'Group x2':12,'biến':5,'giữa hai biên':0,'Bound 4':0,'Script':6,'Xếp chồng 4':15,'Biên 4':1,'Biên':5,'Spam':0,'DJ':27,'Quái Kịch bản':4,
+    // Loose text searches include the type on the print. OP22 no longer
+    // contains the "4" of "24/7"; 14 more cards match "đồng" via "Đồng bộ".
+    'Meme GIF':165,'gif':165,'Meme tĩnh':303,'gif remix':4,'meme tĩnh remix':20,'Meme GIF • Group':15,'Remix':24,'Group 3':10,'Group x3':10,'Group x2':12,'biến':5,'giữa hai biên':0,'Bound 4':0,'Script':6,'Xếp chồng 4':15,'Biên 4':0,'Biên':5,'Spam':0,'DJ':27,'Quái Kịch bản':4,
     'Net Speed 4G':207,'clapback spell':105,'final say trap':28,'Meme Group x2':12,'Đỉnh nóc':1,'Mèo Meme':42,'Phong Ấn':5,'Phá Đảo':5,'Tay Phải của Vũ Công Người Brazil':1,
     'Gắt 2.300':8,'Diss 2300':8,'Lì 2000':35,'Độ hot 4':177,'Đỉnh 4':15,'dinh 4':15,'Mạng 4G':207,'Xưởng chế':96,'Bẫy chốt hạ':28,'Phép 24/7':50,'bẫy 24/7':23,'Phép rep ngay':105,'Phép phông nền':13,'Meme Remix':24,'gia đình':1,
-    'Công 2.300':8,'ATK 2,300':8,'Thắng':5,
-    'Tốc độ 2':207,'Đồng đội':207,'MM-01':1,'mm01':1,'Mèo “Hả?”':1,'chuỗi không tồn tại 99999':0,
+    'Công 2.300':8,'ATK 2,300':8,'Thắng':5,'LP':159,'Fan':159,'Điểm sống':159,
+    'DEF 2000':35,'Cấp 4':177,'Hạng 4':15,'Rank 4':15,'Level 4':177,'Extra Deck':96,'Link-3':10,
+    'Quái GIF':165,'Quái tĩnh':303,'GIF Monster':165,'Still Monster':303,'Quái Synchro':24,'Spell Speed 2':207,
+    'Quái Điều chỉnh':27,'Liên kết 3':10,'Bộ bài phụ':96,'Quái Nghi thức':4,'Nghi thức':6,
+    'Tốc độ 2':207,'Đồng đội':221,'MM-01':1,'mm01':1,'Mèo “Hả?”':1,'chuỗi không tồn tại 99999':0,
 };
 try{
     const ctx=await browser.newContext({viewport:{width:1512,height:936},reducedMotion:'reduce',offline:true});
     const page=await ctx.newPage();
     page.setDefaultTimeout(6500);
+    // Initial file: navigation loads the entire inline catalogue and fonts.
+    // Keep the tighter bound on user actions even on a busy build machine.
+    page.setDefaultNavigationTimeout(45000);
     page.on('pageerror',e=>errors.push(e.message));
     page.on('requestfailed',r=>{
         // Navigating immediately after a completed check can cancel a speculative favicon request.
@@ -99,8 +107,11 @@ try{
     assert.match(await page.locator('#position').textContent(),/^2 /);
     await clicked('#back');
     await page.selectOption('#preset','meo');
-    await clicked('#deck button[data-code="CE1-MM1"]');
+    const drill=config('practice').clips.find(clip=>clip.key==='meo');
+    assert.deepEqual(await page.locator('#deck button[data-code]').evaluateAll(buttons=>buttons.map(b=>b.dataset.code)),drill.codes);
+    await clicked(`#deck button[data-code="${drill.goal}"]`);
     assert.ok(await page.locator('#dialog').isVisible());
+    assert.ok((await page.locator('#text').textContent()).includes(drill.goal));
     await page.keyboard.press('Escape');
     await clicked('#reset');
     const decks=await page.evaluate(()=>choices.map(d=>[d.id,new Set([...d.main,...d.extra]).size]));

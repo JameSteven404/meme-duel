@@ -93,7 +93,7 @@ namespace MemeDuel
                 Text(R(50,793,626,161),DuelLanguage.Exact(e.text),25,ink,Face.Plain,TextAnchor.UpperLeft,true,12,true);
                 if(e.kind!="monster"){
                     Box(R(456,984,229,45),strip);
-                    Text(R(457,980,225,51),e.Net.ToUpperInvariant(),
+                    Text(R(457,980,225,51),e.SpellSpeed.ToUpperInvariant(),
                          20,Alpha(Ivory,opacity),Face.Bold,TextAnchor.MiddleRight,false,13,true);
                 }else{
                     // The two labels sit between the numbers and the thin line, which starts later when a word is long.

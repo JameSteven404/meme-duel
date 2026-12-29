@@ -15,7 +15,7 @@
  "messages": {
   "seal.all": [
    "Đủ 5 mảnh Phong Ấn",
-   "Broke the Internet with all 5 pieces",
+   "All 5 Seal pieces collected",
    "封印のかけら5種がそろった",
    "봉인 조각 5종 완성",
    "集齐5种封印碎片",
@@ -457,7 +457,7 @@
   ],
   "ask.stance": [
    "Chọn tư thế",
-   "Choose a stance",
+   "Choose a battle position",
    "表示形式を選ぶ",
    "표시 형식 선택",
    "选择表示形式",
@@ -639,7 +639,7 @@
   ],
   "log.position": [
    "Đổi thế • {0}",
-   "Changed stance • {0}",
+   "Changed battle position • {0}",
    "表示形式を変更 • {0}",
    "표시 형식 변경 • {0}",
    "改变表示形式 • {0}",
@@ -769,7 +769,7 @@
   ],
   "show.advance": [
    "Triệu hồi Cao cấp",
-   "Make Room Summon",
+   "Tribute Summon",
    "枠ゆずり召喚",
    "양보 소환",
    "让位召唤",

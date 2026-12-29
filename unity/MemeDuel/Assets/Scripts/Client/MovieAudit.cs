@@ -290,7 +290,7 @@ namespace MemeDuel
                         Mark("Bài "+(lesson+1)+" · "+DuelLanguage.Display(Exercise.goal));
                         yield return Frames(122);
                         if(item.key=="chain"&&shown==1){
-                            Mark("Xem luồng rep · Ba lá chờ giải quyết");
+                            Mark("Xem chuỗi · Ba lá chờ giải quyết");
                             yield return Demonstrate("Xem chuỗi");
                             yield return Frames(118);
                             Verify(overlay==Overlay.Chain&&Board.chain.Length==3,"show three pending links");
@@ -352,7 +352,7 @@ namespace MemeDuel
                     yield return RecordProbe("hit-heavy","Mướp đỡ đòn · 3.200 công");
                     profile.neon=true;profile.skin=1;
                     profile.familiar=2;
-                    yield return RecordProbe("heal","Hồi phục nửa sân · 300 lên 1.700 LP");
+                    yield return RecordProbe("heal","Hồi phục nửa sân · 300 lên 1.700 Điểm sống");
                     profile.neon=true;profile.skin=0;profile.familiar=0;
                 }
                 for(int i=0;i<clipTitles.Length;i++)yield return ShootClip(i);

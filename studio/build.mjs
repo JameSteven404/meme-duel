@@ -5,6 +5,7 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'vite';
 import {checkBuildPaths} from '../scripts/arena/build-paths.mjs';
+import {frameLabels,printTerms,clan} from '../scripts/arena/names.mjs';
 import {pictures, pageUrl} from '../scripts/arena/credits.mjs';
 import {evidenceRecords} from '../scripts/arena/meme-evidence.mjs';
 import {labels,printAliases} from '../scripts/arena/review.mjs';
@@ -77,12 +78,12 @@ for (const original of source.filter(c=>rules.has(c.code))) {
     const pic = prints[code];
     const art = pic && pic.mode!=='pending' ? 'art/'+code+'.jpg' : '';
     if (art) add(art,checkedPrint(code,jpeg));
-    cards.push({code,name,family,kind,extra,theme,style,text,art,pic,evidence,held:!!original.held,locked:!!result.locked});
+    cards.push({code,name,family,kind,extra,theme,style,text,clan:clan({kind,original}),art,pic,evidence,held:!!original.held,locked:!!result.locked});
 }
 if (cards.length!==rules.size) throw Error('Thiếu mã.');
 const shelved = identityRows(reviews).filter(([code])=>!rules.has(code))
     .map(([code,{name,status,heldHashes}])=>[code,{name,status,heldHashes}]);
-const catalog = {engine:hash(bytes),rules:3,withArt,cards,shelved,decks,labels,printAliases};
+const catalog = {engine:hash(bytes),rules:3,withArt,cards,shelved,decks,labels,printAliases,printTerms};
 const app = await build({
     configFile:false, publicDir:false, logLevel:'silent',
     build:{write:false, minify:false, target:'es2022',
@@ -92,7 +93,7 @@ const chunks = [app].flat().flatMap(v=>v.output);
 if (chunks.length!==1 || chunks[0].type!=='chunk' || chunks[0].imports.length)
     throw Error('Studio cần đúng một tệp lệnh độc lập.');
 const js = [
-    '(()=>{\n'+read('arena/print/card.js')+'\n})();',
+    '(()=>{\nwindow.MemeTerms='+JSON.stringify(frameLabels)+';\n'+read('arena/print/card.js')+'\n})();',
     chunks[0].code
 ].join('\n').replaceAll('\r\n','\n').replace(/<\/script/gi,'<\\/script');
 const worker = `const run = ${runStudio.toString()};
@@ -112,6 +113,7 @@ add('licenses/AGPL-3.0.txt', read('LICENSE'));
 if (withArt) for (const file of ['Apache-2.0.txt','GFDL-1.2.txt'])
     add('licenses/'+file,read('docs/rust/credit/'+file));
 const parts = {
+    ...Object.fromEntries(['atk','def','level','monster','tuner','life','spell','trap'].map(id=>[id.toUpperCase(),frameLabels[id]])),
     HASH:hash(js,'base64'), CSS:css, JS:js, CATALOG:safeJSON(catalog),
     ENGINE:bytes.toString('base64'), WORKER:safeJSON(worker),
     LOGO:embed('arena/brand/meme-duel.svg','image/svg+xml'),

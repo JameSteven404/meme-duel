@@ -7,8 +7,8 @@ const trap=svg('<path fill-rule="evenodd" d="M16 0 32 28H0zM14 10h4v9h-4zm0 11h4
 const power=svg('<path d="M4 16 17 2h8l-9 11h13L13 30H5l10-11H4z"/>');
 const guard=svg('<path fill-rule="evenodd" d="m16 1 13 5v9q-2 11-13 16Q5 26 3 15V6zm0 5v20q9-6 9-13V9z"/>');
 const escapeHTML=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const types={monster:'Meme',trap:'Bẫy',spell:'Phép'};
-const subtypes={normal:'Thường',effect:'Hiệu ứng',counter:'Chốt hạ',equip:'Đạo cụ',quickplay:'Rep ngay',ritual:'Kịch bản',field:'Phông nền',continuous:'24/7',fusion:'Cắt ghép',synchro:'Remix',link:'Group',xyz:'Xếp chồng'};
+const words=window.MemeTerms;
+const {types,subtypes}=words;
 const pos=['topLeft','top','topRight','left','center','right','bottomLeft','bottom','bottomRight'];
 const labels=['↖','↑','↗','←','◆','→','↙','↓','↘'];
 const E=escapeHTML;
@@ -20,17 +20,17 @@ function rules(c){
 function renderCard(c){
  if(!c)return '<article class="sleeve"><img class="wordmark" src="../brand/meme-duel.svg">'+mascot+'<img class="wordmark" src="../brand/meme-duel.svg"></article>';
  const o=c.original,unit=c.kind==='monster';
- const metric=c.style==='link'?'GROUP':c.style==='xyz'?'ĐỈNH':'';
+ const metric=(c.style==='link'?words.link:c.style==='xyz'?words.rank:'').toUpperCase();
  const icon=metric?'<span class="rating"><small>'+metric+'</small>'+c.level+'</span>':unit?flame+c.level:c.kind==='spell'?spell:trap;
- const type=(c.clan?c.clan+' • ':types[c.kind]+' ')+subtypes[c.style]+(c.tuner?' • DJ':'')+(c.scale?' • Biên '+c.scale:'');
+ const type=(c.clan?c.clan+' • ':types[c.kind]+' ')+subtypes[c.style]+(c.tuner?' • '+words.tuner:'')+(c.scale?' • '+words.scale+' '+c.scale:'');
 
  const url=c.previewArt||'../../unity/MemeDuel/Assets/StreamingAssets/'+ 'Art/'+encodeURIComponent(o.art||o.id)+'.jpg';
  const tag=c.artTicket?'<b>'+E(c.artTicket)+'</b>':'';
  const face=c.waiting?'<div class="pending">'+tag+'<strong>'+E(o.code)+'</strong><span>'+(o.held?'Lưu để đối chiếu':'Chờ ảnh gốc')+'</span></div>':'<img class="image" alt="" src="'+E(url)+'">';
  const arrows=c.style==='link'?'<div class="link-arrows">'+pos.map((a,i)=>'<b class="'+(o.arrows.includes(a)?'on':'')+'">'+labels[i]+'</b>').join('')+'</div>':'';
  const credit='<div class="brand">MEME DUEL</div>';
- const foot=unit?'<div class="stat">'+power+'<b>'+c.atk+'</b><small>GẮT</small></div><hr/><div class="stat end">'+(arrows||'<small>LÌ</small><b>'+c.def+'</b>'+guard)+'</div>':
- credit+'<hr/><div class="speed">MẠNG '+(c.speed+2)+'G</div>';
+ const foot=unit?'<div class="stat">'+power+'<b>'+c.atk+'</b><small>'+words.atk+'</small></div><hr/><div class="stat end">'+(arrows||'<small>'+words.def+'</small><b>'+c.def+'</b>'+guard)+'</div>':
+ credit+'<hr/><div class="speed">'+words.speed.toUpperCase()+' '+c.speed+'</div>';
  return '<article class="card '+c.kind+' '+c.style+(c.scale?' spam':'')+'"><div class="shell">'+
  '<div class="head row"><div class="name">'+E(o.name)+'</div><div class="icon">'+icon+'</div></div>'+
  '<div class="art">'+face+'</div>'+

@@ -198,7 +198,7 @@ namespace MemeDuel
                 if((profile.coach||over)&&page==Place.Arena){
                     // Centred on the leaning pile. The rival's deck always keeps clear of the card reader,
                     // so its label never moves when a card is read.
-                    float num=Width(count,23,Face.Count),word=Width(name,13,Face.Bold),wide=Mathf.Clamp(word+num+24,100,124);
+                    float num=Width(count,23,Face.Count),word=Width(name,13,Face.Bold),wide=Mathf.Clamp(word+num+24,100,144);
                     float middle=r.center.x+(s.side==1?0:r.center.x<800?13:-13);
                     var tag=R(middle-wide*.5f,s.side==0?r.y+8:r.yMax-29,wide,27);
                     word=Mathf.Min(word,tag.width-num-14);
@@ -276,7 +276,7 @@ namespace MemeDuel
             float ready=open||Duelling?tabHover.Read(open,uiTime,profile.reduced):0;
             var edge=menu?FocusGold:!open?OwnerText(Board.active):rim;
             Picture(Inset(area,-grow),SealFace(mine,hot,edge));
-            // Both words fit on one line in Vietnamese. Translated names may use two.
+            // Keep a full phase name legible, including two-line captions.
             Mid(R(area.x+20,area.y+15,area.width-40,23),"Lượt "+Board.turn,16,OwnerText(Board.active),Face.Bold,11);
             string name=DuelLanguage.Display(Phase(Board.phase));
             Text(R(area.x+10,area.y+34,area.width-20,48),name,27,Color.white,Face.Count,

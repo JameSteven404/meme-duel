@@ -26,7 +26,8 @@ export function installSource(change) {
         by('contributor').append(label);
     }
 }
-const fieldNames={name:'Tên',theme:'Hệ',level:'Cấp',atk:'Công',def:'Thủ',tuner:'Tuner',effect:'Hiệu ứng'};
+const {level,atk,def,tuner,effect}=window.MemeTerms;
+const fieldNames={name:'Tên',theme:'Hệ',level,atk,def,tuner,effect};
 function format(card,key) {
     if (key==='tuner') return card.tuner?'Có':'Không';
     if (key==='effect') return records.get(card.effect)?.name??card.effect;

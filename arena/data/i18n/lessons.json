@@ -223,7 +223,7 @@
   ],
   "lesson.guard.title": [
    "Thế công và thế thủ",
-   "Diss Stance and Guts Stance",
+   "Attack Position and Defense Position",
    "攻撃表示と守備表示",
    "공격 표시와 수비 표시",
    "攻击表示与守备表示",
@@ -379,7 +379,7 @@
   ],
   "lesson.tribute.intro": [
    "Quái cấp 5 và 6 cần một quái trên sân nhường chỗ. Cấp 7 trở lên cần hai. Gọi kiểu này vẫn tính là lần gọi thường của lượt.",
-   "A Hype 5 or 6 meme needs one meme on your field to make room. Hype 7 or higher needs two. This still uses your Post for the turn.",
+   "For a Level 5 or 6 monster, Tribute one monster you control. For Level 7 or higher, Tribute two. A Tribute Summon uses your Normal Summon for the turn.",
    "レベル5・6の召喚には、自分フィールドのモンスター1体のリリースが必要です。レベル7以上なら2体。これもそのターンの通常召喚に数えます。",
    "레벨 5·6 몬스터는 필드의 몬스터 1장을 릴리스해야 해요. 레벨 7 이상은 2장이 필요해요. 이것도 그 턴의 일반 소환으로 쳐요.",
    "召唤人气5或6的梗图需要请自己场上1张梗图让位，人气7以上需要2张。这同样算作本回合的发图。",
@@ -405,7 +405,7 @@
   ],
   "lesson.tribute.1.goal": [
    "Hiến tế Mèo Xoay Ú Ì Á để gọi Sad Pablo Escobar.",
-   "Have Mèo Xoay Ú Ì Á make room for Sad Pablo Escobar.",
+   "Tribute Mèo Xoay Ú Ì Á to Summon Sad Pablo Escobar.",
    "「Mèo Xoay Ú Ì Á」をリリースして「Sad Pablo Escobar」を召喚する。",
    "‘Mèo Xoay Ú Ì Á’를 릴리스해 ‘Sad Pablo Escobar’를 소환하세요.",
    "请“Mèo Xoay Ú Ì Á”让位，召唤“Sad Pablo Escobar”。",
@@ -418,7 +418,7 @@
   ],
   "lesson.tribute.1.why": [
    "Lá này cấp 5 nên cần một quái nhường chỗ. Đổi Mèo Xoay Ú Ì Á 300 công lấy quái 2.100 công.",
-   "It is Level 5, so one monster must make room. You trade Mèo Xoay Ú Ì Á with 300 ATK for a monster with 2100 ATK.",
+   "A Level 5 monster requires one Tribute. You trade Mèo Xoay Ú Ì Á with 300 ATK for a monster with 2100 ATK.",
    "レベル5なので、リリースは1体。攻撃力300の「Mèo Xoay Ú Ì Á」を、攻撃力2100のモンスターと入れ替えます。",
    "레벨 5라서 릴리스가 1장 필요해요. 공격력 300인 ‘Mèo Xoay Ú Ì Á’를 공격력 2100 몬스터로 바꾸는 셈이에요.",
    "它的人气是5，需要1张梗图让位。用300火力的“Mèo Xoay Ú Ì Á”换来2100火力的梗图。",
@@ -574,7 +574,7 @@
   ],
   "lesson.support.3.why": [
    "Đánh xong là sang pha Chính 2, vẫn được ra bài. Bẫy úp lượt này thì lượt sau mới dùng được.",
-   "After battle comes the Main 2, where you can still play cards. A Trap Set this turn can be used from the next turn.",
+   "You can still play cards in Main Phase 2 after the Battle Phase. If you Set a Trap this turn, you can activate it from the next turn onward.",
    "攻撃が終わるとメイン2に進み、まだカードを使えます。このターンにセットした罠は、次のターンから使えます。",
    "공격이 끝나면 메인 2로 넘어가고, 여기서도 카드를 낼 수 있어요. 이번 턴에 세트한 함정은 다음 턴부터 쓸 수 있어요.",
    "对线结束后进入收尾阶段，仍然可以出牌。本回合盖放的陷阱要到下个回合才能使用。",
@@ -639,7 +639,7 @@
   ],
   "lesson.synchro.intro": [
    "Bộ phụ chứa những quái mạnh gọi bằng cách ghép quái trên sân. Đồng bộ cần một quái Tuner và quái khác, tổng cấp bằng đúng cấp của lá muốn gọi.",
-   "The Workshop holds strong memes you summon by combining memes on the field. A Remix needs a DJ and another meme whose combined Hype matches the card you want.",
+   "The Extra Deck holds powerful monsters you Summon by combining monsters on the field. For a Synchro Summon, use a Tuner and another monster. Their Levels must add up to the Synchro Monster’s Level.",
    "EXデッキには、場のモンスターを組み合わせて呼び出す強力なモンスターが入っています。シンクロにはチューナーと別のモンスターが必要で、レベルの合計を召喚したいカードと同じにします。",
    "엑스트라 덱에는 필드의 몬스터를 조합해 소환하는 강한 몬스터가 있어요. 싱크로는 튜너와 다른 몬스터가 필요하고, 레벨 합이 소환할 카드의 레벨과 같아야 해요.",
    "额外卡组里放着强力怪兽，要组合场上的怪兽才能召唤。同调需要1只调整和其他怪兽，等级之和必须等于要召唤的怪兽的等级。",
@@ -678,7 +678,7 @@
   ],
   "lesson.synchro.1.why": [
    "Gọi thường xong, Mèo \"Hả?\" gọi đặc biệt một quái Mèo Meme từ tay. Một lá thành hai quái.",
-   "After you Post it, Mèo \"Hả?\" tags in a “Mèo Meme” meme from your hand. One card becomes two memes.",
+   "When you Normal Summon Mèo \"Hả?\", it Special Summons a “Mèo Meme” monster from your hand. One card becomes two monsters.",
    "Mèo \"Hả?\"は通常召喚に成功すると、手札から「Mèo Meme」モンスター1体を特殊召喚します。1枚で2体並びます。",
    "‘Mèo \"Hả?\"’는 일반 소환되면 패에서 ‘Mèo Meme’ 몬스터 1장을 특수 소환해요. 카드 한 장으로 몬스터 둘이 나오는 셈이에요.",
    "通常召唤Mèo \"Hả?\"后，它会从手牌特殊召唤1张“Mèo Meme”怪兽。一张卡变成两只怪兽。",
@@ -691,7 +691,7 @@
   ],
   "lesson.synchro.2.goal": [
    "Đồng bộ hai mèo thành Cursed Cat.",
-   "Synchro the two cats into Cursed Cat.",
+   "Use the two cats to Synchro Summon Cursed Cat.",
    "2体の猫で「Cursed Cat」をシンクロ召喚する。",
    "고양이 두 마리로 ‘Cursed Cat’를 싱크로 소환하세요.",
    "用两只猫同调召唤“Cursed Cat”。",
@@ -756,7 +756,7 @@
   ],
   "lesson.xyz.intro": [
    "Xyz cần các quái cùng cấp. Chúng không xuống mộ mà nằm bên dưới quái Xyz để làm nguyên liệu.",
-   "A Pile-Up needs memes of the same Hype. They do not go to the Graveyard. They stay under the Pile-Up Meme as its materials.",
+   "An Xyz Summon requires monsters of the same Level. They stay under the Xyz Monster as material instead of going to the Graveyard.",
    "エクシーズには同じレベルのモンスターが必要です。墓地へは行かず、素材としてエクシーズモンスターの下に重なります。",
    "엑시즈에는 레벨이 같은 몬스터가 필요해요. 묘지로 가지 않고 엑시즈 몬스터 아래에 소재로 겹쳐져요.",
    "超量需要等级相同的怪兽。它们不会进入墓地，而是叠在超量怪兽下面作为素材。",
@@ -769,7 +769,7 @@
   ],
   "lesson.xyz.summary": [
    "Quái Xyz có hạng, không có cấp. Hai quái cấp 4 gọi được quái Xyz hạng 4.",
-   "Pile-Up Memes have Peak, not Hype. Two Hype 4 memes can summon a Peak 4 Pile-Up Meme.",
+   "Xyz Monsters have a Rank instead of a Level. You can use two Level 4 monsters to Xyz Summon a Rank 4 Xyz Monster.",
    "エクシーズモンスターにはレベルがなく、ランクがあります。レベル4が2体で、ランク4のエクシーズモンスターを呼べます。",
    "스택 밈은 화제성이 아니라 고점을 가져요. 화제성 4 밈 2장으로 고점 4 스택 밈을 소환할 수 있어요.",
    "叠楼梗图没有人气，只有顶流。两张人气4的梗图可以召唤顶流4的叠楼梗图。",
@@ -912,7 +912,7 @@
   ],
   "lesson.link.1.why": [
    "Gọi thường xong, Hỏi chấm gọi đặc biệt một quái Ai Hỏi từ tay.",
-   "After you Post it, Hỏi chấm tags in a “Ai Hỏi” meme from your hand.",
+   "When you Normal Summon Hỏi chấm, it Special Summons an “Ai Hỏi” monster from your hand.",
    "「Hỏi chấm」は通常召喚に成功すると、手札から「Ai Hỏi」モンスター1体を特殊召喚します。",
    "‘Hỏi chấm’는 일반 소환되면 패에서 ‘Ai Hỏi’ 몬스터 1장을 특수 소환해요.",
    "通常召唤“Hỏi chấm”后，它会从手牌特殊召唤1只“Ai Hỏi”怪兽。",
@@ -990,7 +990,7 @@
   ],
   "lesson.fusion.intro": [
    "Dung hợp cần một lá phép Dung hợp. Nguyên liệu lấy được cả trên tay lẫn trên sân.",
-   "A Montage needs a Montage Spell. Its materials can come from your hand as well as the field.",
+   "A Fusion Summon requires a Fusion Spell. The Fusion Materials can come from your hand or the field.",
    "融合には融合魔法が必要です。素材はフィールドだけでなく、手札からも使えます。",
    "융합에는 융합 마법이 필요해요. 소재는 필드뿐 아니라 패에서도 쓸 수 있어요.",
    "融合需要融合魔法。素材既可以来自场上，也可以来自手牌。",
@@ -1133,7 +1133,7 @@
   ],
   "lesson.ritual.intro": [
    "Quái Nghi lễ nằm trong bộ chính. Cần có nó trên tay, một lá phép Nghi lễ và quái nhường chỗ đủ tổng cấp.",
-   "Script Memes belong in the Main Deck. You need the meme in hand, a Script Spell, and memes with enough total Hype to make room.",
+   "Ritual Monsters belong in the Main Deck. You need the Ritual Monster in your hand and a Ritual Spell. The monsters you Tribute must have a high enough combined Level.",
    "儀式モンスターはメインデッキに入ります。手札にそのモンスターと儀式魔法、そして合計レベルが足りるだけのリリースが必要です。",
    "의식 몬스터는 메인 덱에 들어가요. 패에 그 몬스터와 의식 마법이 있어야 하고, 릴리스할 몬스터의 레벨 합도 충분해야 해요.",
    "仪式怪兽放在主卡组。你需要手牌中有它、一张仪式魔法，以及等级之和足够的怪兽用来解放。",
@@ -1146,7 +1146,7 @@
   ],
   "lesson.ritual.summary": [
    "Quái nhường chỗ lấy từ tay hoặc từ sân, tổng cấp bằng hoặc hơn cấp của quái Nghi lễ.",
-   "Memes in your hand or on your field can make room. Their total Hype must equal or exceed the Script Meme’s Hype.",
+   "You can Tribute monsters from your hand or field. Their combined Levels must equal or exceed the Ritual Monster’s Level.",
    "リリースは手札とフィールドのどちらからでもかまいません。レベルの合計が儀式モンスターのレベル以上になるようにします。",
    "릴리스할 몬스터는 패나 필드에서 골라요. 레벨 합이 의식 몬스터의 레벨 이상이어야 해요.",
    "可以请手牌或场上的怪兽让位，等级之和必须达到或超过仪式怪兽的等级。",
@@ -1289,7 +1289,7 @@
   ],
   "lesson.special.1.why": [
    "Bạn không có quái, đối thủ có quái. Đúng điều kiện nên quái cấp 6 này ra sân không cần hiến tế.",
-   "You have no memes and your opponent does. That meets the condition, so this Hype 6 meme comes out without anyone making room.",
+   "Your opponent controls a monster and you control none. That meets the condition, so you can Special Summon this Level 6 monster without a Tribute.",
    "自分の場にモンスターがなく、相手の場にはいます。条件を満たすので、このレベル6モンスターはリリースなしで出せます。",
    "내 필드에는 몬스터가 없고 상대에게는 있어요. 조건이 맞으니 이 레벨 6 몬스터는 릴리스 없이 나와요.",
    "你没有梗图而对手有，正好满足条件，所以这张人气6的梗图不用让位就能登场。",

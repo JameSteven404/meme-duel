@@ -428,7 +428,13 @@ namespace MemeDuel
             Debug.Log("Clans • gif="+gifs+" still="+stills);
 
             for(int i=0;i<db.cards.Length;i++)if(db.cards[i].style=="link"){
-                Verify(Clans.Line(db.cards[i],"Quái Link").EndsWith(" • Group"),"the panel names the type as the card does");break;
+                string original=DuelLanguage.Code;
+                try{
+                    foreach(var (code,suffix) in new[]{("vi"," • Liên kết"),("en"," • Link")})
+                        Verify(DuelLanguage.Select(code)&&Clans.Line(db.cards[i],"Quái Link").EndsWith(suffix,StringComparison.Ordinal),
+                            "the panel names the type as the card does in "+code);
+                }finally{DuelLanguage.Select(original);}
+                break;
             }
 
             yield return ClipPlayer(moving,other,quiet);

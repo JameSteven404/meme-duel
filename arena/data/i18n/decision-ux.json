@@ -41,7 +41,7 @@
   ],
   "decision.tributeCost": [
    "Quái đã chọn sẽ rời sân để nhường chỗ cho quái mới.",
-   "The chosen monsters leave the field to make room for the new one.",
+   "The selected monsters leave the field as Tributes for the new monster.",
    "選んだモンスターが場を離れ、新しいモンスターが出ます。",
    "선택한 몬스터는 필드를 떠나고 새 몬스터가 나와요.",
    "选中的怪兽将离场，给新怪兽让位。",
@@ -184,7 +184,7 @@
   ],
   "decision.tribute": [
    "Hiến tế và gọi",
-   "Tribute and Summon",
+   "Tribute Summon",
    "リリースして召喚",
    "릴리스 후 소환",
    "解放并召唤",

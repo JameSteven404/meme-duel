@@ -9,40 +9,46 @@ namespace MemeDuel
     internal sealed partial class DuelClient
     {
         static readonly Regex borrowedNames=new Regex(
-            @"[Dd]ung [Hh]ợp|DUNG HỢP|Đồng bộ|ĐỒNG BỘ|Xyz|XYZ|[Nn]ghi lễ|NGHI LỄ|[Cc]on lắc|CON LẮC|Pendulum|Tuner|TUNER|\b[Tt]hang\b|\bTHANG\b|\bLink\b|\bLINK\b|"+
-            @"\bLP\b|\bATK\b|\bDEF\b|điểm gốc|(?<!Kì |Kỳ |Yêu )\b[Qq]uái\b|\bQUÁI\b|[Hh]iến tế|HIẾN TẾ|[Gg]ọi thường|[Tt]riệu hồi thường|TRIỆU HỒI THƯỜNG|"+
-            @"[Gg]ọi đặc biệt|[Tt]riệu hồi đặc biệt|TRIỆU HỒI ĐẶC BIỆT|[Tt]riệu hồi lật|[Gg]ọi lật|[Pp]ha Chờ|[Bb]ộ phụ|BỘ PHỤ|[Gg]iao tranh|GIAO TRANH|\b[Cc]hính [12]\b|\bCHÍNH [12]\b|[Pp]ha [Cc]hính|"+
-            @"[Mm]ắt xích|MẮT XÍCH|[Pp]hong [Ấấ]n|PHONG ẤN|[Xx]uyên thủ|\b[Tt]hế (?:công|thủ)\b|\d (?:công|thủ)\b(?! công)|\b(?:Công|Thủ) \d|(?<!Cao |Max )\b[Cc]ấp \d|\bCẤP +\d|"+
-            @"(?<!phân )\b[Hh]ạng \d|\bHẠNG +\d|Tốc độ \d|TỐC ĐỘ \d|[Bb]ẫy phản công|[Pp]hép nhanh|[Pp]hép [Ss]ân|PHÉP SÂN|(?:[Pp]hép|[Bb]ẫy) liên tục|[Pp]hép trang bị|"+
-            @"[Nn]guyên liệu Xyz|[Tt]háo (?:1 |một )?nguyên liệu|(?:Tay|Chân) (?:Phải|Trái) của Vũ Công");
+            @"\b(?:Độ hot|Khẩu chiến|Hậu chiến|Đăng meme|Xưởng chế|Bộ phụ|Giao tranh|(?<!Pha )Chính [12]|Luồng rep|Mạng [345]G|"+
+            @"Lập group|Group x\d|Thế gắt|Thế lì|Phép rep ngay|Bẫy chốt hạ|Phép đạo cụ|Phép phông nền|Phép 24/7|Bẫy 24/7|"+
+            @"Nghi lễ|Gọi đặc biệt|Gọi thường|Gọi lật|nhường chỗ|Tag vào|Triệu hồi Cao cấp|Pha Pha|"+
+            @"ATK|DEF|LP|Tuner|Link|Ritual|Synchro|Fusion|Extra Deck|Main Phase|Battle Phase|"+
+            @"(?:Tay|Chân) (?:Phải|Trái) của Vũ Công)\b|^(?:Gắt|Lì|Fan|Đỉnh|Xưởng|DJ|Remix|Xếp chồng)$|"+
+            @"\d (?:Gắt|Lì|Fan)\b|\b(?:Gắt|Lì|Fan|Đỉnh) \d",
+            RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+        static readonly Regex oldEnglish=new Regex(
+            @"\b(?:Tag(?:ged)? In|Workshop|Script Summon|Make Room|Hype|Guts|Diss|Pile-Up|Montage Summon|Comment War|Wrap-Up|Net Speed|fans?)\b",
+            RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
 
         readonly SortedSet<string> oldNames=new SortedSet<string>(StringComparer.Ordinal);
         void CollectOldNames(string source,string rendered,Rect area,GUIStyle style)
         {
-            // A room code keeps its letters, even "XYZ". The LAN scenario checks that line.
             // The source panel says which old print a card replaces.
-            if(DuelLanguage.Native&&!rendered.StartsWith("7XYZ-",StringComparison.Ordinal)&&!rendered.StartsWith("Tên cũ · ",StringComparison.Ordinal)&&borrowedNames.IsMatch(rendered))oldNames.Add(rendered);
+            if(DuelLanguage.Native&&!rendered.StartsWith("Tên cũ · ",StringComparison.Ordinal)&&borrowedNames.IsMatch(rendered))oldNames.Add(rendered);
         }
         // Names and colours of the six summon types. The motion itself has no part here.
         IEnumerator SummonNamesTest()
         {
             Verify(DuelLanguage.Native,"starts in Vietnamese");
             foreach(var (old,now) in new[]{
-                ("Dung hợp","Cắt ghép"),("Đồng bộ","Remix"),("Xyz","Xếp chồng"),("Nghi lễ","Kịch bản"),("Link","Lập group"),
-                ("Con lắc","Spam"),("Pendulum","Spam"),("Tuner","DJ"),("Thang","Biên"),("Quái Link","Meme Group"),
-                ("Quái đồng bộ","Meme Remix"),("Quái nghi lễ","Meme Kịch bản"),("TRIỆU HỒI LINK","TRIỆU HỒI LẬP GROUP"),
-                ("TRIỆU HỒI ĐỒNG BỘ","TRIỆU HỒI REMIX"),("LINK   2","GROUP   x2"),("TUNER  •  CẤP 4","DJ  •  ĐỘ HOT 4"),("THANG   8","BIÊN   8"),
-                ("Đồng bộ • Công","Remix • Gắt"),("Link 2     Công 1800","Group x2     Gắt 1800"),
-                ("LP","Fan"),("ATK 1800   DEF 1200","GẮT 1800   LÌ 1200"),("Trả 600 LP","Trả 600 Fan"),("CẤP 4","ĐỘ HOT 4"),("HẠNG 4","ĐỈNH 4"),
-                ("Triệu hồi thường","Đăng meme"),("Gọi đặc biệt","Tag vào"),("Triệu hồi lật","Hiện hình"),("Thế công","Thế gắt"),("Hiến tế","Nhường chỗ"),
-                ("Úp quái ở thế thủ","Đăng úp ở thế lì"),("Chuyển sang công","Chuyển sang thế gắt"),("Tháo 1 nguyên liệu","Gỡ 1 lớp"),
-                ("Bẫy phản công","Bẫy chốt hạ"),("Phép nhanh","Phép rep ngay"),("Phép sân","Phép phông nền"),("Phép liên tục","Phép 24/7"),
-                ("Phép trang bị","Phép đạo cụ"),("Bộ phụ","Xưởng chế"),("Chờ","Đầu lượt"),("Chính 1","Khởi động"),("Giao tranh","Khẩu chiến"),
-                ("Chính 2","Hậu chiến"),("CHỜ","ĐẦU LƯỢT"),("Mắt xích 2","Rep 2"),("Đủ 5 mảnh Phong Ấn","Đủ 5 phần Phá Đảo"),("Ô quái 3","Ô meme 3"),
-                ("Bạn đánh trực tiếp từ ô quái 2 với 2200 công.","Bạn đánh trực tiếp từ ô meme 2 với 2200 Gắt."),
-                ("Nếu lá này được gọi thường hoặc gọi lật: rút 1 lá.","Nếu lá này được đăng hoặc hiện hình: rút 1 lá."),
-                ("Trong pha Chờ của bạn: gọi đặc biệt mục tiêu đó ở thế thủ.","Trong pha Đầu lượt của bạn: tag mục tiêu đó vào sân ở thế lì."),
-                ("Khi đối thủ sắp gọi đặc biệt quái: hiến tế quái trên tay.","Khi đối thủ sắp tag meme vào sân: nhường chỗ bằng meme trên tay."),
+                ("Dung hợp","Dung hợp"),("Đồng bộ","Đồng bộ"),("Xyz","Xyz"),("Nghi lễ","Nghi thức"),("Link","Liên kết"),
+                ("Con lắc","Con lắc"),("Pendulum","Con lắc"),("Tuner","Điều chỉnh"),("Thang","Thang"),("Quái Link","Quái Liên kết"),
+                ("Quái đồng bộ","Quái Đồng bộ"),("Quái nghi lễ","Quái Nghi thức"),("TRIỆU HỒI LINK","TRIỆU HỒI LIÊN KẾT"),
+                ("TRIỆU HỒI ĐỒNG BỘ","TRIỆU HỒI ĐỒNG BỘ"),("LINK   2","LIÊN KẾT   2"),("TUNER  •  CẤP 4","ĐIỀU CHỈNH  •  CẤP 4"),("THANG   8","THANG   8"),
+                ("Đồng bộ • Công","Đồng bộ • Công"),("Link 2     Công 1800","Liên kết 2     Công 1800"),
+                ("LP","Điểm sống"),("ATK 1800   DEF 1200","Công 1800   Thủ 1200"),("Trả 600 LP","Trả 600 Điểm sống"),("CẤP 4","CẤP 4"),("HẠNG 4","HẠNG 4"),
+                ("BỘ  35","BỘ BÀI  35"),("PHỤ  12","BỘ BÀI PHỤ  12"),("Tăng 500 công và thủ","Tăng 500 Công và Thủ"),("So công với công","So Công với Công"),
+                ("CAO CẤP   /   CẤP 7   /   DD3","HIẾN TẾ   /   CẤP 7   /   DD3"),("TRIỆU HỒI CAO CẤP","TRIỆU HỒI HIẾN TẾ"),
+                ("Triệu hồi thường","Triệu hồi thường"),("Gọi đặc biệt","Triệu hồi đặc biệt"),("Triệu hồi lật","Triệu hồi lật"),("Thế công","Thế công"),("Hiến tế","Hiến tế"),
+                ("Úp quái ở thế thủ","Úp quái ở thế thủ"),("Chuyển sang công","Chuyển sang công"),("Tháo 1 nguyên liệu","Tháo 1 nguyên liệu"),
+                ("Bẫy phản công","Bẫy phản công"),("Phép nhanh","Phép nhanh"),("Phép sân","Phép sân"),("Phép liên tục","Phép liên tục"),
+                ("Phép trang bị","Phép trang bị"),("Bộ phụ","Bộ bài phụ"),("Chờ","Pha Chờ"),("Chính 1","Pha Chính 1"),("Giao tranh","Pha Chiến đấu"),
+                ("Chính 2","Pha Chính 2"),("CHỜ","PHA CHỜ"),("Mắt xích 2","Mắt xích 2"),("Đủ 5 mảnh Phong Ấn","Đủ 5 mảnh Phong Ấn"),("Ô quái 3","Ô quái 3"),
+                ("Bạn đánh trực tiếp từ ô quái 2 với 2200 công.","Bạn đánh trực tiếp từ ô quái 2 với 2200 Công."),
+                ("Nếu lá này được gọi thường hoặc gọi lật: rút 1 lá.","Nếu lá này được triệu hồi thường hoặc triệu hồi lật: rút 1 lá."),
+                ("Trong pha Chờ của bạn: gọi đặc biệt mục tiêu đó ở thế thủ.","Trong Pha Chờ của bạn: triệu hồi đặc biệt mục tiêu đó ở thế thủ."),
+                ("Khi đối thủ sắp gọi đặc biệt quái: hiến tế quái trên tay.","Khi đối thủ sắp triệu hồi đặc biệt quái: hiến tế quái trên tay."),
+                ("Triệu hồi Cao cấp","Triệu hồi hiến tế"),("Đồng bộ khung hình","Đồng bộ khung hình"),
                 // The same words in their ordinary meaning.
                 ("VSync đồng bộ khung hình với màn hình.","VSync đồng bộ khung hình với màn hình."),
                 ("Tranh in trên ảnh Joker ở cầu thang.","Tranh in trên ảnh Joker ở cầu thang."),
@@ -54,7 +60,7 @@ namespace MemeDuel
                 Verify(DuelLanguage.Display(card.Name)==card.Name,"card name "+card.original.code);
                 foreach(string line in new[]{card.text,card.title,card.role}){
                     string shown=DuelLanguage.Exact(line);
-                    Verify(string.IsNullOrEmpty(line)||!borrowedNames.IsMatch(shown),"rule text "+card.original.code);
+                    Verify(string.IsNullOrEmpty(line)||!borrowedNames.IsMatch(shown),"rule text "+card.original.code+" • "+shown);
                     // A label is often composed from parts that already went through.
                     Verify(DuelLanguage.Exact(shown)==shown,"second pass changes "+card.original.code+" "+shown);
                 }
@@ -62,14 +68,14 @@ namespace MemeDuel
             foreach(var (code,name) in new[]{("X1","Vũ Công Người Brazil"),("X2","Vẫy Tay Phải"),("X3","Vẫy Tay Trái"),("X4","Đá Chân Phải"),("X5","Đá Chân Trái"),("X6","Lắc Hông")})
                 Verify(db.cards[db.Id(code)].Name==name&&DuelLanguage.Exact("X, "+name+".")=="X, "+name+".","dancer "+code);
             Verify(db.cards[db.Id("DD24")].Name.StartsWith("Sát Thủ")&&db.cards[db.Id("RL30")].Name.Contains("Công Khai"),"ordinary words in card names");
-            foreach(var (speed,name) in new[]{(1,"Mạng 3G"),(2,"Mạng 4G"),(3,"Mạng 5G")})
-                Verify(Array.Find(db.cards,c=>c.kind!="monster"&&c.speed==speed).Net==name,"speed "+speed);
+            foreach(int speed in new[]{1,2,3})
+                Verify(Array.Find(db.cards,c=>c.kind!="monster"&&c.speed==speed).SpellSpeed=="Tốc độ "+speed,"speed "+speed);
             // The player's own deck name stays as typed and never brings an old label back.
             foreach(string deck in new[]{"Link","Đồng bộ Xyz của tôi"}){
                 string told=DuelLanguage.Keep("Đã chọn bộ "+deck+".");
                 Verify(DuelLanguage.DeckName(deck)==deck&&DuelLanguage.Display(told)==told,"deck name "+deck);
             }
-            Verify(DuelLanguage.Display("Link")=="Lập group"&&DuelLanguage.Display("Xyz")=="Xếp chồng","labels beside a deck called Link");
+            Verify(DuelLanguage.Display("Link")=="Liên kết"&&DuelLanguage.Display("Xyz")=="Xyz","labels beside a deck called Link");
             OpenLibrary(false);yield return Drawn;
             libraryRoom.CheckSummonNames();
             Home();
@@ -106,11 +112,22 @@ namespace MemeDuel
                         Verify(DuelLanguage.Native||DuelLanguage.Exact("Triệu hồi "+style)!="Triệu hồi "+style,style+" caption in "+code);
                     Verify(DuelLanguage.Native||DuelLanguage.Exact("CỔNG")!="CỔNG","the gate of the story has a name in "+code);
                     libraryRoom.CheckNameSearch();
-                    Verify(DuelLanguage.Exact("Tuner")=="DJ","one word for the tuner in "+code);
+                    bool standard=code=="vi"||code=="en";
+                    Verify(DuelLanguage.Exact("Tuner")==(code=="vi"?"Điều chỉnh":code=="en"?"Tuner":"DJ"),"one word for the tuner in "+code);
+                    if(standard){
+                        foreach(var (source,vi,en) in new[]{("Bộ phụ","Bộ bài phụ","Extra Deck"),("Bộ bài","Bộ bài","Deck"),("Mộ","Mộ","Graveyard"),
+                            (Phase("draw"),"Pha Rút","Draw Phase"),(Phase("standby"),"Pha Chờ","Standby Phase"),
+                            (Phase("main"),"Pha Chính 1","Main Phase 1"),(Phase("battle"),"Pha Chiến đấu","Battle Phase"),
+                            (Phase("encore"),"Pha Chính 2","Main Phase 2"),(Phase("end"),"Pha Kết thúc","End Phase"),
+                            ("Link 3","Liên kết 3","Link 3"),("Công","Công","ATK"),("Thủ","Thủ","DEF"),("Cấp","Cấp","Level"),("LP","Điểm sống","LP")})
+                            Verify(DuelLanguage.Display(source)==(code=="vi"?vi:en),code+" • "+source+" => "+DuelLanguage.Display(source));
+                        if(code=="en")foreach(var card in db.cards)if(!card.original.held&&!string.IsNullOrEmpty(card.text))
+                            Verify(!oldEnglish.IsMatch(DuelLanguage.Exact(card.text)),"English rules "+card.original.code+" • "+DuelLanguage.Exact(card.text));
+                    }
                     // A rule never ends inside a word, "Verteidigungsposition" once became "Chillsposition".
                     Verify(!DuelLanguage.Exact("Thế thủ").Contains("Chills"),"stance in "+code);
                     foreach(string old in new[]{"ATK","DEF","LP"})
-                        Verify(DuelLanguage.Exact(old)!=old&&DuelLanguage.Display(old+" 1800").StartsWith(DuelLanguage.Exact(old)),old+" in "+code);
+                        Verify((DuelLanguage.Exact(old)==old)==(code=="en")&&DuelLanguage.Display(old+" 1800").StartsWith(DuelLanguage.Exact(old)),old+" in "+code);
                     foreach(string old in new[]{"Triệu hồi thường","Gọi đặc biệt","Triệu hồi lật","Hiến tế","Cấp","Hạng","Quái","Bộ phụ","Giao tranh","Chính 1","Chính 2",
                         "Chờ","Chuỗi","Mắt xích","Bẫy phản công","Phép nhanh","Phép sân","Phép liên tục","Phép trang bị","Xuyên thủ","Phong Ấn","Tốc độ","ATK","DEF","LP"})
                         Debug.Log("Name • "+code+" • "+old+" • "+DuelLanguage.Exact(old));
@@ -162,12 +179,13 @@ namespace MemeDuel
         internal void CheckSummonNames()
         {
             foreach(var (old,now) in new[]{("dung hợp","cắt ghép"),("đồng bộ","remix"),("xyz","xếp chồng"),("nghi lễ","kịch bản"),
+                ("bộ phụ","bộ bài phụ"),("nghi lễ","nghi thức"),("link 3","liên kết 3"),("tuner","điều chỉnh"),("phép nghi lễ","phép nghi thức"),
                 ("link","lập group"),("link 3","group 3"),("tuner","dj"),
                 ("link 3","group x3"),("lần đầu phải gọi nghi lễ","lần đầu phải gọi kịch bản"),
                 ("công 2300","gắt 2300"),("atk 2.300","diss 2300"),("thủ 2000","lì 2000"),("cấp 4","độ hot 4"),("hạng 4","đỉnh 4"),("hạng 4","dinh 4"),
                 ("bộ phụ","xưởng chế"),("phép sân","phép phông nền"),("phép nhanh","phép rep ngay"),("bẫy phản công","bẫy chốt hạ"),
                 ("phép liên tục","phép 24/7"),("phép trang bị","phép đạo cụ"),("tốc độ 2","mạng 4G"),("quái","meme"),("quái đồng bộ","meme remix"),
-                ("tay phải của vũ công người brazil","vẫy tay phải"),
+                ("tay phải của vũ công người brazil","vẫy tay phải"),("fan","điểm sống"),("LP","điểm sống"),
                 ("nối chuỗi","nối luồng rep"),("xuyên thủ","xuyên lì"),("kẻ nhảy múa","phá đảo"),("phong ấn","phá đảo"),
                 ("link 2","group x2"),("ritual","script"),("xyz 4","pile-up 4"),("fusion","montage")}){
                 query=old;Filter();var before=results.ToArray();
@@ -182,12 +200,14 @@ namespace MemeDuel
                 Deck picked=null;Choose(d=>picked=d);
                 if(picked?.id!=deck.id)throw new System.InvalidOperationException("Stock deck lost its place "+deck.name);
             }
-            // A copy saved under the old stock name opens, and is found again, under the new one.
-            var seal=db.decks[0].Copy();seal.id="audit-copy";seal.name="Phong Ấn";
-            LoadDeck(seal,false);
-            if(draft.name!="Phá Đảo"||dirty)throw new System.InvalidOperationException("Old copy opened as "+draft.name);
-            slots.Add(seal);string fresh=FreshName("Phá Đảo");slots.Remove(seal);
-            if(fresh!="Phá Đảo (2)")throw new System.InvalidOperationException("Second copy named "+fresh);
+            // Both a stock title and an older user copy keep their exact spelling.
+            foreach(string name in new[]{"Phong Ấn","Phá Đảo"}){
+                var seal=db.decks[0].Copy();seal.id="audit-copy";seal.name=name;
+                LoadDeck(seal,false);
+                if(draft.name!=name||dirty)throw new System.InvalidOperationException("Old copy opened as "+draft.name);
+                slots.Add(seal);string fresh=FreshName(name);slots.Remove(seal);
+                if(fresh!=name+" (2)")throw new System.InvalidOperationException("Second copy named "+fresh);
+            }
             LoadDeck(from,editing);draft=kept;Changed();
             query="biến";Filter();
             if(results.Count>40)throw new Exception("An ordinary word found the bound cards");

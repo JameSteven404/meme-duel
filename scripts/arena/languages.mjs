@@ -4,7 +4,7 @@ import {readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'n
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-import {ending,renamed} from './names.mjs';
+import {cardTitle,ending} from './names.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const data=join(root,'arena/data');
@@ -91,7 +91,7 @@ for(const [key,row] of Object.entries(cards.phrases)){
 const named=read(join(data,'card-names.json'));
 assert.deepEqual(named.locales,locales,'card-names.json');
 const effects=new Map(readFileSync(join(data,'effects.jsonl'),'utf8').trim().split(/\r?\n/).map(JSON.parse).map(c=>[c.code,c.name]));
-const printed=new Map(read(join(data,'source.json')).cards.map(c=>[c.code,renamed(effects.get(c.code)??c.name)]));
+const printed=new Map(read(join(data,'source.json')).cards.map(c=>[c.code,cardTitle(c.code,effects.get(c.code)??c.name)]));
 assert.deepEqual(Object.keys(named.names).sort(),[...printed.keys()].sort(),'card-names.json / codes');
 const fold=s=>s.normalize('NFKC').toLowerCase();
 const native=new Map([...printed].map(([code,name])=>[fold(name),code]));

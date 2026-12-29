@@ -29,7 +29,6 @@ namespace MemeDuel
                 titles.Append(db.Shown(id)).Append(' ');
                 rules.Append(DuelLanguage.Exact(c.text)).Append(' ');
                 labels.Append(Clans.Line(c,Prints.TypeLabel(c))).Append(' ');
-                if(c.kind!="monster")verbs.Append(DuelLanguage.Display(c.role)).Append(' ');
             }
             foreach(var word in new[]{"Công","Thủ","Bỏ chọn","Hủy"})labels.Append(DuelLanguage.Display(word)).Append(' ');
             foreach(var word in new[]{"Triệu hồi thường","Triệu hồi hiến tế","Úp quái ở thế thủ","Hiến tế và úp","Úp phép, bẫy","Kích hoạt phép"})

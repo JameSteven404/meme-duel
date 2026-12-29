@@ -1,4 +1,4 @@
-import {by,catalog,records,decks,node,para,block,button,issueList,types,subtypes,options,normalize,
+import {by,catalog,records,printed,display,decks,node,para,block,button,issueList,types,subtypes,options,normalize,
         say,pane,tab,confirmEdit,download} from './dom.mjs';
 import {queue} from './engine.mjs';
 import {installLibrary,highlight} from './library.mjs';
@@ -120,7 +120,7 @@ function drawCard() {
     const bad=print(record,candidate,{fresh:fresh(),art:packet.art,localURL,original});
     if (!original) oversize=bad;
     const keys=packet.draft?changedKeys(view.original,packet.draft):[];
-    by('readout').textContent=original ? 'Bản gốc · '+view.base.name :
+    by('readout').textContent=original ? 'Bản gốc · '+display.card(view.base).name :
         !view.ok ? 'Xem trước gợi ý · Chưa áp dụng' :
         packet.art && !localURL ? 'Chọn lại ảnh gốc ở Căn ảnh' :
         fresh() ? 'Mẫu '+packet.code+' · Đề xuất lá mới' :
@@ -147,16 +147,21 @@ const lends=c=>c.code===packet.code || !c.locked && !c.held &&
 function writeEffects() {
     const q=normalize(by('findEffect').value.trim());
     const code=(packet.draft||view.original).effect;
-    const found=[...records.values()].filter(c=>lends(c) && normalize([c.code,c.name,c.text].join(' ')).includes(q));
+    const found=[...printed.values()].filter(c=>{
+        if(!lends(c))return false;
+        const raw=records.get(c.code);
+        return normalize([c.code,c.name,c.text,raw.name,raw.text].join(' ')).includes(q);
+    });
     const list=found.map(c=>[c.code,c.name+' · '+kindOf(c)]);
-    const selected=records.get(code);
+    const selected=printed.get(code);
     if (selected && !found.includes(selected)) list.unshift([code,selected.name+' · đang dùng']);
     options('effect',list,code);
     by('effectCount').textContent='Mượn hiệu ứng của · '+found.length+' lá';
     by('effectText').textContent=q && !found.length ? 'Chưa tìm thấy. Hãy đổi từ khóa.' : selected?.text||'';
 }
 function summary(el,card) {
-    el.replaceChildren(node('h3',card.theme+'  ·  '+kindOf(card)),para(card.text));
+    const shown=display.card(card);
+    el.replaceChildren(node('h3',shown.theme+'  ·  '+kindOf(shown)),para(shown.text));
 }
 function showOptions() {
     const d=packet.draft||view.original, opt=view.options;
@@ -173,7 +178,8 @@ function showOptions() {
     by('new').disabled=by('frame').disabled=!!view.locked;
     by('revert').disabled=signature(packet)===signature(create(view));
     by('findEffect').disabled=!!view.locked;
-    by('rank').textContent=view.card.style==='xyz'?'Hạng':view.card.style==='link'?'Link':'Cấp';
+    const {rank,link,level}=window.MemeTerms;
+    by('rank').textContent=view.card.style==='xyz'?rank:view.card.style==='link'?link:level;
     by('stats').hidden=view.card.kind!=='monster' && view.ok;
     writeEffects();
     summary(by('summary'),view.card);
@@ -194,7 +200,7 @@ function warnings() {
         const msg=block('warning',node('strong',bare?'Kiểm tra tên lá':'Bản thử cần điều chỉnh'));
         if (!bare) {
             const changes=changedKeys(packet.draft,view.suggested).filter(k=>k!=='name');
-            const fixes=changes.map(k=>k==='tuner' ? 'không phải Tuner' : by(k).labels[0].textContent.trim()+' '+view.suggested[k]);
+            const fixes=changes.map(k=>k==='tuner' ? 'không phải Quái '+window.MemeTerms.tuner : by(k).labels[0].textContent.trim()+' '+view.suggested[k]);
             if (changes.length) {
                 const detail=node('details');
                 detail.append(node('summary','Xem '+lines.length+' điểm cần sửa'),issueList(lines));

@@ -160,11 +160,10 @@ namespace MemeDuel
             foreach(var card in printed)if(byCode.TryGetValue(card.original.code,out string called)){named[card.Name]=called;translations.Add(called);}
             // Typed straight into the code, so no language file has them.
             foreach(string stat in new[]{"ATK","DEF","LP"})Add(stat,SummonNames.Apply(index,stat,stat));
-            // The number of a link monster is the size of its group.
-            string group=Exact("Link");
+            string link=Exact("Link"),prefix=index==1?"":"x";
             for(int n=1;n<=8;n++){
-                Add("Link "+n,group+" x"+n);
-                foreach(string gap in new[]{" ","   "})Add("LINK"+gap+n,group.ToUpperInvariant()+gap+"x"+n);
+                Add("Link "+n,link+" "+prefix+n);
+                foreach(string gap in new[]{" ","   "})Add("LINK"+gap+n,link.ToUpperInvariant()+gap+prefix+n);
             }
             // The message that quotes a deck name, which can hold any word.
             Array.Resize(ref formats,formats.Length+1);
@@ -186,7 +185,7 @@ namespace MemeDuel
             foreach(string name in fixedNames)Name(name,CardName(name));
             foreach(var p in former)Name(p.Key,CardName(p.Value));
             foreach(var list in phrases.Values)list.Sort((x,y)=>y.source.Length.CompareTo(x.source.Length));
-            foreach(var p in input.words)phrasebook[p.source]=p.value;
+            foreach(var p in input.words)phrasebook[p.source]=index==1?SummonNames.Apply(index,p.source,p.value):p.value;
             var told=new string[printed.Length];
             System.Threading.Tasks.Parallel.For(0,told.Length,i=>told[i]=CardWords.Write(printed[i].words,phrasebook,index,Known));
             for(int i=0;i<told.Length;i++)Add(printed[i].text,told[i]);

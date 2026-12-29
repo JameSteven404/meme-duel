@@ -24,13 +24,12 @@ namespace MemeDuel
         internal static int Count=>moving.Count;
         public static bool Moves(Entry e)=>e.kind=="monster"&&moving.Contains(e.original.code);
         public static string Name(Entry e)=>e.kind!="monster"?"":Moves(e)?Moving:Still;
-        // "Meme GIF • Hiệu ứng". Already in the player's language, so draw it as it is.
+        // Keep the original clan keys for album progress. Translate only for display.
         public static string Line(Entry e,string type)
         {
             if(e.kind!="monster")return DuelLanguage.Exact(type);
             if(type.StartsWith("Quái ",StringComparison.Ordinal))type=char.ToUpper(type[5])+type.Substring(6);
-            // The bare word is also the summon button "Lập group". The card prints the noun.
-            return DuelLanguage.Exact(Name(e))+" • "+(DuelLanguage.Native&&type=="Link"?"Group":DuelLanguage.Exact(type));
+            return DuelLanguage.Exact(Name(e))+" • "+DuelLanguage.Exact(type);
         }
     }
 }

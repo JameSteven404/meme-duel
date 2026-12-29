@@ -8,9 +8,8 @@ const compact=value=>fold(value).replaceAll(' ','');
 const heldCodes=new Set(library.heldCodes.map(compact));
 const unique=values=>[...new Set(values)].sort(byName);
 const options=(id,rows)=>rows.forEach(([key,name])=>$(id).add(new Option(name,key)));
-const kind={monster:'Meme',spell:'Phép',trap:'Bẫy'};
-const type={effect:'hiệu ứng',normal:'thường',quickplay:'rep ngay',equip:'đạo cụ',field:'phông nền',continuous:'24/7',counter:'chốt hạ',
-    fusion:'Cắt ghép',synchro:'Remix',xyz:'Xếp chồng',link:'Group',ritual:'Kịch bản'};
+const terms=library.terms;
+const {types:kind,subtypes:type}=terms;
 const tag=c=>kind[c.kind]+' '+type[c.style];
 const changed=c=>c.kind!==c.original.kind||c.style!==c.original.style;
 const photo=c=>library.pictures[c.original.code];
@@ -37,9 +36,7 @@ for(const field of ['theme','role']){
     options(field,items.map(name=>[name,name]));
     for(const name of items) fields.set(fold(name),c=>c[field]===name);
 }
-const types=[...Object.entries(kind),['extra','Xưởng chế'],['tuner','DJ'],['ritual','Kịch bản'],['link','Lập group'],
-    ['synchro','Remix'],['xyz','Xếp chồng'],['fusion','Cắt ghép'],['quickplay','Phép rep ngay'],['equip','Phép đạo cụ'],['field','Phép phông nền'],
-    ['continuous','24/7'],['counter','Bẫy chốt hạ'],['normal','Thường']];
+const types=[...Object.entries(kind),...'extra tuner ritual link synchro xyz fusion quickplay equip field continuous counter normal'.split(' ').map(key=>[key,terms[key]])];
 options('kind',types);
 const curated = new Map(library.curated.map(row=>[row.deck.id,row]));
 const choices=[...library.ready].sort((a,b)=>curated.has(b.id)-curated.has(a.id));
@@ -58,8 +55,8 @@ function fieldMatch(c,key,n=null){
     const eq=x=>n===null||x===n;
     switch(key){
         case 'monster':case 'spell':case 'trap':return c.kind===key;
-        case 'gif':return c.clan==='Meme GIF';
-        case 'still':return c.clan==='Meme tĩnh';
+        case 'gif':return c.clan===terms.gif;
+        case 'still':return c.clan===terms.still;
         case 'tuner':return c.tuner;
         case 'main':return !c.extra;
         case 'extra':return c.extra;
@@ -73,8 +70,10 @@ function fieldMatch(c,key,n=null){
 }
 const sixPieces=term=>['ke nhay mua','vu cong nguoi brazil','phong an','pha dao'].includes(term);
 function matcher(input){
-    // The card says "Group x2", and recipes of larger groups quote the same words.
-    const term=fold(input.replace(/(\d)[.,](?=\d{3}(?!\d))/gu,'$1')).replace(/^((?:meme |quai )?(?:lap )?group) x(\d)$/,'$1 $2').replace(/\b(mang|net speed) ([345])g\b/,(_,word,n)=>word+' '+(n-2));
+    // Keep searches learned from older prints.
+    const term=fold(input.replace(/(\d)[.,](?=\d{3}(?!\d))/gu,'$1')).replace(/^((?:meme |quai )?(?:lap )?group) x(\d)$/,'$1 $2').replace(/\b(mang|net speed) ([345])g\b/,(_,word,n)=>word+' '+(n-2))
+        .replaceAll('luong rep','chuoi').replaceAll('xuyen li','xuyen thu').replaceAll('spell speed','toc do')
+        .replace(/^(?:fan|diem song)$/,'lp');
     if(term==='thang'&&input.trim().normalize().toLowerCase()==='thắng')
         return c=>c.original.name.normalize().toLowerCase().includes('thắng');
     if(!term)return ()=>true;
@@ -135,7 +134,7 @@ function filter(){
     const plan=deck&&(curated.get(deck.id)?.plan??library.plans.find(p=>p.id===deck.id));
     const lesson=deck&&library.drills?.[deck.id];
     $('deck').hidden=!deck;
-    $('deck').innerHTML=deck?`<b>${safe(titleFor(deck))} · ${deck.main.length} lá chính + ${deck.extra.length} lá xưởng chế</b>
+    $('deck').innerHTML=deck?`<b>${safe(titleFor(deck))} · ${deck.main.length} lá chính + ${deck.extra.length} lá ${terms.extra}</b>
         <p>${safe(plan.plan)} ${safe(plan.backup)}</p>${lesson?`<small>${safe(lesson.label)} · ${safe(lesson.tip)}</small><br>${lesson.codes.map(code=>`<button data-code="${code}">${code}</button>`).join('')}`:''}`:'';
     if(curated.has(deck?.id)){
         const intro=document.createElement('small');
@@ -157,11 +156,11 @@ function filter(){
 }
 function movePage(delta){page+=delta;paint();window.scrollTo({top:0});}
 function stats(c){
-    if(c.kind!=='monster')return 'Mạng '+(c.speed+2)+'G';
-    const parts=[(c.style==='link'?'Group x':c.style==='xyz'?'Đỉnh ':'Độ hot ')+c.level,'Gắt '+c.atk];
-    if(c.style!=='link')parts.push('Lì '+c.def);
-    if(c.tuner)parts.push('DJ');
-    if(c.scale)parts.push('Biên '+c.scale);
+    if(c.kind!=='monster')return terms.speed+' '+c.speed;
+    const parts=[(c.style==='link'?terms.link:c.style==='xyz'?terms.rank:terms.level)+' '+c.level,terms.atk+' '+c.atk];
+    if(c.style!=='link')parts.push(terms.def+' '+c.def);
+    if(c.tuner)parts.push(terms.tuner);
+    if(c.scale)parts.push(terms.scale+' '+c.scale);
     return parts.join('   ·   ');
 }
 function view(i){

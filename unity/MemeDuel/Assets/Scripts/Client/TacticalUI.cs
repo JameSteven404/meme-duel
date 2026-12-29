@@ -249,8 +249,9 @@ namespace MemeDuel
             var face=stage.Badge(seat);
             if(face)Picture(R(r.x+8,r.y+2,60,60),face);
             Text(R(r.x+76,r.y+4,204,26),DuelLanguage.DeckName(seat==0?match.home:match.away),17,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
-            Text(R(r.x+76,r.y+32,36,28),"LP",16,OwnerText(seat),Face.Bold,TextAnchor.MiddleLeft,false,12);
-            Text(R(r.x+114,r.y+28,166,34),Board.sides[seat].lp.ToString(),29,won?Color.white:Pale,Face.Count,TextAnchor.MiddleLeft,false,18);
+            float unit=Mathf.Clamp(Width(DuelLanguage.Display("LP"),16,Face.Bold)+6,38,108);
+            Text(R(r.x+76,r.y+32,unit,28),"LP",16,OwnerText(seat),Face.Bold,TextAnchor.MiddleLeft,false,12);
+            Text(R(r.x+76+unit,r.y+28,204-unit,34),Board.sides[seat].lp.ToString(),29,won?Color.white:Pale,Face.Count,TextAnchor.MiddleLeft,false,18);
             if(won)Crown(new Vector2(r.xMax-34,r.center.y));
         }
         static void Crown(Vector2 c)

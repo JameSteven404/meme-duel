@@ -148,7 +148,7 @@ namespace MemeDuel
         internal static Rect LifeFrame(int seat,float shown=1)
         {
             float x=seat==0?64:1352;
-            // Your own ends before the workshop pile.
+            // Your own ends before the extra deck.
             return R(x+(seat==0?-450:300)*(1-shown),seat==1?24:796,seat==1?240:204,80);
         }
         Rect LifeBadge(int seat,float shown=1)
@@ -173,8 +173,8 @@ namespace MemeDuel
             float right=frame.xMax-15,w=right-x;
             SummaryText(R(x,y+1,w-8,28),lit?(change>0?"+":"−")+Math.Abs(change):DuelLanguage.DeckName(seat==0?match.home:match.away),
                 lit?19:16,lit?light:Ivory,Face.Bold,11,TextAnchor.MiddleLeft,true);
-            float unit=Mathf.Clamp(Width(DuelLanguage.Display("LP"),16,Face.Bold)+5,35,54);
-            Text(R(x,y+30,unit,32),"LP",17,OwnerText(seat),Face.Bold,TextAnchor.MiddleLeft,false,12);
+            float unit=Mathf.Clamp(Width(DuelLanguage.Display("LP"),15,Face.Bold)+5,35,w-70);
+            Text(R(x,y+26,unit,38),"LP",16,OwnerText(seat),Face.Bold,TextAnchor.MiddleLeft,DuelLanguage.Native,13);
             var pointsRect=R(x+unit,y+19,w-unit,47);
             // The last 1000 points are red on either side.
             var rest=points<=1000?C(0xff4f51):Color.white;
@@ -435,7 +435,7 @@ namespace MemeDuel
                     }
                 }else if(s.zone!=Zone.Unit&&s.zone!=Zone.Back){
                     string name=s.zone==Zone.Extra?"PHỤ":s.zone==Zone.Grave?"MỘ":s.zone==Zone.Ground?"PHÉP SÂN":"BỘ";
-                    float w=Mathf.Clamp(r.width,78,96);
+                    float w=s.zone==Zone.Extra?132:Mathf.Clamp(r.width,84,104);
                     // The tray for replies starts at 774. The count stays readable above it.
                     var plate=R(r.center.x-w*.5f,s.occupied?Mathf.Min(r.yMax-15,748):r.center.y-13,w,25);
                     Box(plate,Ink,5);

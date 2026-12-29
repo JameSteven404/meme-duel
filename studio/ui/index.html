@@ -39,7 +39,7 @@
             </div>
             <div class="slot2">
                 <label for="kindFilter" class="only">Lọc loại</label>
-                <select id="kindFilter"><option value="">Mọi loại</option><option value="monster">Quái chính</option><option value="spell">Phép</option><option value="trap">Bẫy</option><option value="extra">Quái phụ</option></select>
+                <select id="kindFilter"><option value="">Mọi loại</option><option value="monster">{{MONSTER}} chính</option><option value="spell">{{SPELL}}</option><option value="trap">{{TRAP}}</option><option value="extra">{{MONSTER}} phụ</option></select>
                 <label for="sourceFilter" class="only">Lọc nguồn và ảnh</label>
                 <select id="sourceFilter"><option value="">Đang chơi</option><option value="verified">Khớp cả hai</option><option value="research">Cần nguồn</option><option value="photo">Cần rà ảnh</option><option value="needs">Nhận ảnh</option><option value="held">Tạm rút</option><option value="linked">Có tài liệu</option><option value="no-link">Thiếu nguồn</option><option value="flag">Ghi chú cũ</option><option value="locked">Luật riêng</option></select>
             </div>
@@ -95,11 +95,11 @@
                     <label>Hệ<select id="theme"></select></label>
                     <div id="stats" class="flow">
                         <div class="slot2">
-                            <label class="attack"><span data-icon="power">Công · ATK</span><input type="number" id="atk" step="1" inputmode="numeric"></label>
-                            <label class="defense"><span data-icon="shield">Thủ · DEF</span><input type="number" id="def" step="1" inputmode="numeric"></label>
-                            <label><span id="rank">Cấp</span><input type="number" id="level" step="1" inputmode="numeric"></label>
+                            <label class="attack"><span data-icon="power">{{ATK}}</span><input type="number" id="atk" step="1" inputmode="numeric"></label>
+                            <label class="defense"><span data-icon="shield">{{DEF}}</span><input type="number" id="def" step="1" inputmode="numeric"></label>
+                            <label><span id="rank">{{LEVEL}}</span><input type="number" id="level" step="1" inputmode="numeric"></label>
                         </div>
-                        <label class="check"><input id="tuner" type="checkbox"><span>Quái điều hưởng <b>· Tuner</b></span></label>
+                        <label class="check"><input id="tuner" type="checkbox"><span>{{MONSTER}} {{TUNER}}</span></label>
                     </div>
                     <div id="summary"></div>
                     <button class="next" data-tab="effects">Chỉnh hiệu ứng<span data-icon="right"></span></button>
@@ -108,7 +108,7 @@
             <section id="effects" role="tabpanel" aria-labelledby="tEffects" hidden>
                 <h2>Hiệu ứng</h2>
                 <div class="flow">
-                    <label>Tìm theo tên lá hoặc cách dùng<input type="search" id="findEffect" placeholder="Rút, hồi LP, vô hiệu…" autocomplete="off"></label>
+                    <label>Tìm theo tên lá hoặc cách dùng<input type="search" id="findEffect" placeholder="Rút, hồi {{LIFE}}, vô hiệu…" autocomplete="off"></label>
                     <label><span id="effectCount">Mượn hiệu ứng của</span><select id="effect"></select></label>
                     <div class="rule" id="effectText"></div>
                     <div id="finalText"></div>

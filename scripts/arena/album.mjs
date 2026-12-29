@@ -6,7 +6,7 @@ import {retirePictures} from './picture-output.mjs';
 import {pictures,writeCredits} from './credits.mjs';
 import {plan} from '../../experiments/rooms/cost/plan.mjs';
 import {labels,reviews,samePicture,printAliases} from './review.mjs';
-import {clan,renamed,search} from './names.mjs';
+import {cardTitle,clan,renamed,search,frameLabels} from './names.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const source=join(root,'arena/out/guide');
@@ -41,7 +41,7 @@ lib.prints=player?'MemeDuel_Data/StreamingAssets/Print/':'cards/';
 // The page shows the summon names of the app. Its table is the only place that holds them.
 for(const c of lib.cards){
   const rule=()=>[c.original.name,c.title,c.text,c.role,c.family_name,...c.labels].filter(Boolean).join(' '),before=rule(),name=c.original.name;
-  c.original.name=renamed(name);
+  c.original.name=cardTitle(c.original.code,name);
   if(c.original.name!==name)c.former=name;
   for(const key of ['title','text','role','family_name','theme'])c[key]=renamed(c[key]);
   c.labels=c.labels.map(renamed);
@@ -52,7 +52,8 @@ for(const deck of lib.ready)deck.name=renamed(deck.name);
 for(const row of [...lib.plans,...lib.curated.map(c=>c.plan)])
   if(row)for(const key of ['plan','backup'])row[key]=renamed(row[key]);
 // The new names go first. "Net speed" and "prop spell" contain an old word.
-lib.aliases=['gif|Meme GIF|gif','still|Meme tĩnh|still meme'].concat(search,read('arena/data/search.txt').trim().split(/\r?\n/)).map(line=>line.split('|'));
+lib.terms=frameLabels;
+lib.aliases=[`gif|Meme GIF|${frameLabels.gif}|gif monster|gif`,`still|Meme tĩnh|${frameLabels.still}|still monster|still meme`].concat(search,read('arena/data/search.txt').trim().split(/\r?\n/)).map(line=>line.split('|'));
 lib.pictures=pictures(catalog,assets);
 for(const code of lib.heldCodes)delete lib.pictures[code];
 lib.drills=Object.fromEntries(JSON.parse(read('arena/data/practice.json')).clips.map(({key,label,codes})=>[key,{label:renamed(label),tip:`Đưa ${renamed(label)} ra sân ở mặt ngửa ngay lượt đầu.`,codes}]));

@@ -21,7 +21,8 @@ namespace MemeDuel
         public static readonly int[] Band={0xa9cf78,0xdba6ee,0x86c2ea,0xee9282,0xb3a7f5,0xf0b877},Strip={0x1a2e0b,0x33173d,0x0a2439,0x3b0e09,0x1c1640,0x0b3a35};
 
         // Extra words for the album search, in the format of GameArt/search. Longer ones first.
-        public const string Search="quickplay|phép rep ngay|clapback spell\nfield|phép phông nền|phông nền|backdrop spell\nequip|phép đạo cụ|đạo cụ|prop spell\n"+
+        public const string Search="extra|bộ bài phụ\nmain|bộ bài chính\nlink|liên kết\nritual|nghi thức\ntuner|điều chỉnh\n"+
+            "quickplay|phép rep ngay|clapback spell\nfield|phép phông nền|phông nền|backdrop spell\nequip|phép đạo cụ|đạo cụ|prop spell\n"+
             "counter|bẫy chốt hạ|chốt hạ|final say trap\ncontinuous|24/7\nextra|xưởng chế|workshop\nmonster|meme\nspeed|mạng|net speed\n"+
             "level|độ hot|hype\nrank|đỉnh|peak\natk|gắt|diss\ndef|lì|guts\n"+
             "fusion|cắt ghép|montage\nsynchro|remix\nxyz|xếp chồng|pile-up\nritual|kịch bản|script\nlink|lập group|group\ntuner|dj";
@@ -32,402 +33,178 @@ namespace MemeDuel
             "Ghép cả hai vào ô chung|Phép Tiến Hoá cần|Bạn đã có bốn quái ngửa|trên sân\\.$)";
         static readonly Regex borrowed=new Regex(@"[Dd]ung [Hh]ợp|DUNG HỢP|Đồng bộ|[Qq]uái đồng bộ|ĐỒNG BỘ|Xyz|XYZ|[Nn]ghi lễ|NGHI LỄ|[Cc]on lắc|CON LẮC|Pendulum|PENDULUM|Tuner|TUNER|\b[Tt]hang\b|\bTHANG\b|\bLink\b|\bLINK\b|"+lesson,RegexOptions.CultureInvariant);
 
+        // Token | source label | Vietnamese | English. names.mjs reads these same
+        // rows for the offline prints and the gallery. Keep source labels stable:
+        // they are also used by recorded events and language files.
+        const string Vocabulary=@"atk|Công|Công|ATK
+def|Thủ|Thủ|DEF
+life|LP|Điểm sống|LP
+level|Cấp|Cấp|Level
+rank|Hạng|Hạng|Rank
+scale|Thang|Thang|Scale
+speed|Tốc độ|Tốc độ|Spell Speed
+deck|Bộ bài|Bộ bài|Deck
+main|Bộ chính|Bộ bài chính|Main Deck
+extra|Bộ phụ|Bộ bài phụ|Extra Deck
+grave|Mộ|Mộ|Graveyard
+first|Chính 1|Pha Chính 1|Main Phase 1
+battle|Giao tranh|Pha Chiến đấu|Battle Phase
+second|Chính 2|Pha Chính 2|Main Phase 2
+draw|Rút bài|Pha Rút|Draw Phase
+standby|Chờ|Pha Chờ|Standby Phase
+end|Kết thúc|Pha Kết thúc|End Phase
+monster|Quái|Quái|Monster
+gif|Meme GIF|Quái GIF|GIF Monster
+still|Meme tĩnh|Quái tĩnh|Still Monster
+spell|Phép|Phép|Spell
+trap|Bẫy|Bẫy|Trap
+normal|Thường|Thường|Normal
+effect|Hiệu ứng|Hiệu ứng|Effect
+counter|Bẫy phản công|Bẫy phản công|Counter Trap
+quickplay|Phép nhanh|Phép nhanh|Quick-Play Spell
+equip|Phép trang bị|Phép trang bị|Equip Spell
+field|Phép sân|Phép sân|Field Spell
+continuous|Liên tục|Liên tục|Continuous
+fusion|Dung hợp|Dung hợp|Fusion
+synchro|Đồng bộ|Đồng bộ|Synchro
+xyz|Xyz|Xyz|Xyz
+ritual|Nghi lễ|Nghi thức|Ritual
+link|Link|Liên kết|Link
+pendulum|Con lắc|Con lắc|Pendulum
+tuner|Tuner|Điều chỉnh|Tuner
+ordinary|Triệu hồi thường|Triệu hồi thường|Normal Summon
+special|Triệu hồi đặc biệt|Triệu hồi đặc biệt|Special Summon
+flip|Triệu hồi lật|Triệu hồi lật|Flip Summon
+advance|Triệu hồi hiến tế|Triệu hồi hiến tế|Tribute Summon
+tribute|Hiến tế|Hiến tế|Tribute
+chain|Chuỗi|Chuỗi|Chain
+step|Mắt xích|Mắt xích|Chain Link";
+
+        // Printed names are independent of terminology. Only these seven titles
+        // differ from the originals returned by the core (including shelved X6).
+        const string Titles=@"X2|Tay Phải của Vũ Công Người Brazil|Vẫy Tay Phải
+X3|Tay Trái của Vũ Công Người Brazil|Vẫy Tay Trái
+X4|Chân Phải của Vũ Công Người Brazil|Đá Chân Phải
+X5|Chân Trái của Vũ Công Người Brazil|Đá Chân Trái
+X6|Phần Giữa của Vũ Công Người Brazil|Lắc Hông
+BR-14|Frigo Camelo (Phép Sân)|Frigo Camelo (Phông Nền)
+BR-E5|Chimpanzini Bananini (Dung Hợp)|Chimpanzini Bananini (Cắt Ghép)";
+        static readonly Dictionary<string,string[]> labels=new Dictionary<string,string[]>();
+        static readonly Dictionary<string,string[]> terms=new Dictionary<string,string[]>();
+        static readonly Dictionary<string,string[]> titles=new Dictionary<string,string[]>();
+        static SummonNames()
+        {
+            foreach(string row in Vocabulary.Split('\n')){
+                var cells=row.TrimEnd('\r').Split('|');
+                terms.Add(cells[0],cells);
+                labels.Add(cells[1],cells);
+            }
+            foreach(string row in Titles.Split('\n')){
+                var cells=row.TrimEnd('\r').Split('|');
+                titles.Add(cells[0],cells);
+            }
+        }
+        public static string CardTitle(string code,string original)=>titles.TryGetValue(code,out var row)?row[2]:original;
+        // Replace a token only in the replacement half of a rule, once per
+        // language. The prose keeps control of spacing and grammatical case.
+        static string Expand(string put,int language)=>Regex.Replace(put,@"~([a-zA-Z]+)",m=>{
+            string id=m.Groups[1].Value;
+            string value=terms[id.ToLowerInvariant()][2+language];
+            return id==id.ToUpperInvariant()?value.ToUpperInvariant():value;
+        });
+
         // One rule per line, applied from top to bottom, in the order of DuelLanguage.Codes.
         // "@pattern" limits the rules after it to lines whose Vietnamese key matches, "@" ends that.
         // "|=>|" separates the two sides when the pattern itself needs a bar, "␠" is a space at the end.
         static readonly string[] rules={
             // vi
-@"LP là điểm gốc|Hết Fan là thua
-là sức tấn công của|là Gắt của
-quái thủ 2\.100 và 1\.900|quái 2.100 và 1.900 thủ
-quái đang thủ ở giữa|meme giữa sân đang ở thế lì
-Hạ công(?= quái)|Hạ Gắt của
-hạ 500 công(?= quái)|hạ 500 Gắt của
-Năm mảnh ghép đang|Năm phần đang
-Gọi một mảnh để tìm thêm mảnh Phong Ấn|Gọi một phần Phá Đảo để tìm phần khác
-tìm thêm mảnh|tìm thêm một phần
-là vật hiến cho|nhường chỗ cho
-Xyz thường chồng quái cùng cấp|Xếp chồng thường dùng meme cùng độ hot
-vào ô được (Link )?chỉ để|=>|vào ô trong group để
-Từ (\d+) cấp ở tay/sân, không hiến tế thừa quái|Tổng độ hot từ $1 ở tay/sân, không nhường thừa
-đúng 2 cấp Tuner cần cho Hội người ổn|đúng DJ độ hot 2 mà Hội người ổn cần
-giữ đủ nguyên liệu|giữ đủ ba lớp
-(Ô chung hoặc ô) Link của bạn chỉ\. Đồng đội được chỉ tới \+300 công|=>|$1 trong group của bạn. Đồng đội trong group +300 Gắt
-([Cc])họn ô Link|$1họn ô trong group
-Toàn bộ sức tấn công sẽ|Toàn bộ Gắt sẽ
-sức công|Gắt
-Xyz giữ nguyên liệu ở bên dưới|Xyz giữ các lớp ở bên dưới
-có thể tháo 1 lá để|có thể gỡ 1 lớp để
-(Để dành|Dành|Giữ) nguyên liệu(?= cho lượt)|=>|$1 các lớp
-(Giữ hai|giữ cả hai) nguyên liệu(?=\.| để tăng)|=>|$1 lớp
-Tháo nguyên liệu|Gỡ 1 lớp
-Tháo Xyz|Gỡ lớp
-tháo nguyên liệu|gỡ 1 lớp
-Tháo (1|một) nguyên liệu|=>|Gỡ $1 lớp
-tháo (1|một) nguyên liệu|=>|gỡ $1 lớp
-Gọi thường hoặc úp • Hiến tế (\d) quái|Đăng ngửa hoặc úp • $1 meme nhường chỗ
-một lần gọi thường hoặc úp quái|một lần đăng meme, ngửa hoặc úp
-gọi thường(/| hoặc )úp quái|=>|đăng meme
-Gọi thường (hoặc|hay) tự lật|=>|Đăng ngửa $1 tự hiện hình
-gọi thường(?= hoặc gọi (?:lật|đặc biệt))|=>|đăng
-gọi lật|hiện hình
-(hoặc|để) gọi đặc biệt(?=:)|=>|$1 tag vào sân
-[Gg]ọi thường (?=quái )|Đăng␠
-Gọi thường (?=(?!Usagi –)[\p{Lu}“])|Đăng␠
-gọi thường (?=[\p{Lu}“])|đăng␠
-gọi thường(?= ở giữa)|đăng
-gọi thường(?= hay úp được)|đăng ngửa
-Gọi thường|Đăng meme
-gọi thường|đăng meme
-Triệu hồi thường|Đăng meme
-TRIỆU HỒI THƯỜNG|ĐĂNG MEME
-gọi đặc biệt mục tiêu đó|tag mục tiêu đó vào sân
-gọi đặc biệt (1 lá \x22.+?\x22+)(?=\.)|=>|tag $1 vào sân
-gọi đặc biệt (1 quái [^.;,:]*?từ (?:tay|bộ bài|mộ của bạn))|=>|tag $1 vào sân
-sắp gọi đặc biệt quái|sắp tag quái vào sân
-gọi đặc biệt lá này từ tay|tag lá này từ tay vào sân
-bạn được gọi đặc biệt từ tay|bạn được tag lá này từ tay
-được gọi đặc biệt từ tay|được tag từ tay vào sân
-khỏi mộ để gọi đặc biệt(?=\.)|khỏi mộ để tag vào sân
-Chặn địch gọi đặc biệt(?= )|Chặn địch tag
-Gọi đặc biệt (?=[\p{Lu}“])|Tag␠
-gọi đặc biệt (?=[\p{Lu}“]|thêm )|=>|tag␠
-(Gọi|Triệu hồi) đặc biệt|=>|Tag vào
-gọi đặc biệt|tag vào
-TRIỆU HỒI ĐẶC BIỆT|TAG VÀO
-Triệu hồi lật|Hiện hình
-TRIỆU HỒI LẬT|HIỆN HÌNH
-(?<!\w)Úp quái|Đăng úp
-(?<!\w)Úp 1 quái ở|Đăng úp 1 meme ở
-(?<!\w)úp quái|đăng úp
-hiến tế quái (?=trên)|nhường chỗ bằng quái␠
-hoặc vật hiến tế|hoặc để nhường chỗ
-Hiến tế quái có cấp từ tay hoặc sân, tổng|Cho quái có cấp từ tay hoặc sân nhường chỗ, tổng
-hiến tế thừa|nhường thừa
-^Hiến tế (.+?) để gọi|Cho $1 nhường chỗ để gọi
-Hiến tế từ tay hoặc sân 1|Nhường chỗ từ tay hoặc sân: 1
-Hiến tế (1 Eevee hoặc Ditto|1 Magikarp|“Magikarp Dùng Splash!”) (từ tay hoặc sân)|=>|Cho $1 $2 nhường chỗ
-hiến tế Khai Phá Giả|cho Khai Phá Giả nhường chỗ
-hiến tế Magikarp Dùng Splash! từ tay|cho Magikarp Dùng Splash! từ tay nhường chỗ
-hiến tế Magikarp ngay|cho Magikarp nhường chỗ ngay
-cần hiến tế 1 quái|cần cho 1 quái nhường chỗ
-cần hiến tế lá nào|cần lá nào nhường chỗ
-hiến tế nó|cho nó nhường chỗ
-hoặc hiến tế, rút|hoặc để nhường chỗ, rút
-hiến đủ|góp đủ
-Hiến tế|Nhường chỗ
-hiến tế|nhường chỗ
-HIẾN TẾ|NHƯỜNG CHỖ
+@"(?<!Vẫy )\bTay (Phải|Trái)\b|=>|Vẫy Tay $1
+(?<!Cái )(?<!Đá )\bChân (Phải|Trái)\b|=>|Đá Chân $1
+\bMeme GIF\b|~gif
+\bMeme tĩnh\b|~still
+[Đđ]iểm gốc \(LP\)|~life
+[Đđ]iểm gốc|~life
+ĐIỂM GỐC|~LIFE
+\bLP\b|~life
+\bATK\b|~atk
+\bDEF\b|~def
+\b([Tt])ừ thủ sang công|$1ừ thế thủ sang thế công
+[Ss]ức công\b|~atk
+(?<=\d )công\b|~atk
+(?<=\d )thủ\b(?! công| tục)|=>|~def
+\b([Tt]ăng|[Gg]iảm|[Đđ]ổi|[Nn]ửa|[Bb]ằng|[Gg]ấp đôi|[Tt]ổng|[Ss]ố|[Ss]o|[Cc]ó|[Dd]ùng|[Hh]ơn) công\b(?! khai| thức)|=>|$1 ~atk
+\b([Tt]ăng|[Gg]iảm|[Đđ]ổi|[Nn]ửa|[Bb]ằng|[Gg]ấp đôi|[Tt]ổng|[Ss]ố|[Ss]o|[Cc]ó|[Dd]ùng) thủ\b(?! công| tục)|=>|$1 ~def
+\b(Công|Thủ) (và|với) công\b(?! khai| thức)|=>|$1 $2 ~atk
+\b(Công|Thủ) (và|với) thủ\b(?! công| tục)|=>|$1 $2 ~def
+^công$|~atk
+^thủ$|~def
+Gọi thường|~ordinary
+Gọi đặc biệt|~special
+Gọi lật|~flip
+Gọi (Dung hợp|Đồng bộ|Nghi lễ|Link|Xyz|Con lắc)|=>|Triệu hồi $1
+gọi (thường|đặc biệt|lật|Dung hợp|Đồng bộ|Nghi lễ|Link|Xyz|Con lắc)|=>|triệu hồi $1
+\b([Đđ]ược|[Đđ]ang|[Ss]ắp|[Vv]ừa) gọi\b(?! là)|=>|$1 triệu hồi
+Triệu hồi (Cao cấp|tế)\b|=>|~advance
+TRIỆU HỒI CAO CẤP|~ADVANCE
+^CAO CẤP(?= +/|$)|=>|~TRIBUTE
+^Cao cấp$|~tribute
+Quái cấp 5 và 6 cần một quái trên sân nhường chỗ\. Cấp 7 trở lên cần hai\. Gọi kiểu này vẫn tính là lần triệu hồi thường của lượt\.|Để triệu hồi quái cấp 5 hoặc 6, hãy hiến tế 1 quái trên sân. Từ cấp 7 trở lên cần 2 quái. Triệu hồi hiến tế dùng lượt triệu hồi thường của bạn.
+cần một quái nhường chỗ|cần hiến tế một quái
+quái nhường chỗ đủ tổng cấp|quái để hiến tế có đủ tổng cấp
+Quái nhường chỗ lấy từ tay hoặc từ sân|Hiến tế quái từ tay hoặc sân
+Quái đã chọn sẽ rời sân để nhường chỗ cho quái mới\.|Quái bạn chọn sẽ rời sân để hiến tế.
 , còn gọi là Pendulum|
-Dung Hợp|Cắt Ghép
-[Dd]ung hợp|Cắt ghép
-DUNG HỢP|CẮT GHÉP
-Đồng bộ|Remix
-(?<=[Qq]uái )đồng bộ|Remix
-ĐỒNG BỘ(?! LẠI| PHÒNG| KHUNG)|=>|REMIX
-chồng Xyz|gọi Xếp chồng
-(thành|gọi) Xyz|=>|$1 quái Xếp chồng
-\bXyz (này|thường)|=>|Quái Xếp chồng $1
-Xyz|Xếp chồng
-XYZ|XẾP CHỒNG
-[Nn]ghi lễ|Kịch bản
-NGHI LỄ|KỊCH BẢN
-([Gg])ọi con lắc|$1ọi Spam
-[Cc]on lắc|Spam
-CON LẮC|SPAM
-Pendulum|Spam
-PENDULUM|SPAM
-Tuner|DJ
-TUNER|DJ
-(?<![Cc]ầu )\bthang\b|biên
-\bThang\b|Biên
-\bTHANG\b|BIÊN
-\bghép Link\b|lập Link
-\bGhép Link\b|Lập Link
-^Link$|Lập group
-\bLink(?= •)|Lập group
-(?<=/   )Link$|Lập group
-bấm Link\b|bấm Lập group
-\bLink (?=\d)|Group x
-\bLink\b|Group
-(?<=TRIỆU HỒI )LINK|LẬP GROUP
-\bLINK( +)(?=\d)|GROUP$1x
-\bLINK\b|LẬP GROUP
-pha Chờ|pha Đầu lượt
-^Chờ • Xử lý đầu lượt$|Đầu lượt • Xử lý
-^Chờ$|Đầu lượt
-^CHỜ$|ĐẦU LƯỢT
-[Pp]ha Chính 2|Hậu chiến
-Chính 1\b|Khởi động
-Chính 2\b|Hậu chiến
-CHÍNH 1\b|KHỞI ĐỘNG
-CHÍNH 2\b|HẬU CHIẾN
-Pha [Cc]hính|Pha đăng bài
-pha [Cc]hính|pha đăng bài
-Giao tranh|Khẩu chiến
-giao tranh|khẩu chiến
-GIAO TRANH|KHẨU CHIẾN
-^Tốc độ$|Mạng
-Tốc độ 1|Mạng 3G
-Tốc độ 2|Mạng 4G
-Tốc độ 3|Mạng 5G
-[Cc]huỗi phản ứng|luồng rep
-trong chuỗi đáp trả|trong luồng rep
-CHUỖI ĐÁP TRẢ|LUỒNG REP
-Chuỗi\b|Luồng rep
-(?<!một )(?<!cắt )\bchuỗi\b|luồng rep
-CHUỖI|LUỒNG REP
-Mắt xích|Rep
-mắt xích|rep
-MẮT XÍCH|REP
-Bẫy phản công|Bẫy chốt hạ
-Phép nhanh|Phép rep ngay
-Frigo Camelo \(Phép Sân\)|Frigo Camelo (Phông Nền)
-Phép [Ss]ân|Phép phông nền
-phép [Ss]ân|phép phông nền
-^PHÉP SÂN$|PHÔNG NỀN
-PHÉP SÂN|PHÉP PHÔNG NỀN
-([Pp]hép|[Bb]ẫy) [Ll]iên tục|=>|$1 24/7
-^Liên tục$|24/7
-([Pp])hép trang bị|$1hép đạo cụ
-Bộ phụ|Xưởng chế
-bộ phụ|xưởng chế
-BỘ PHỤ|XƯỞNG CHẾ
-lá phụ(?!\w)|lá xưởng chế
-(?<=[\d}]) phụ$| xưởng
-^PHỤ(?= |$)|XƯỞNG
-Phần Giữa của Vũ Công Người Brazil|Lắc Hông
-(?<!Vẫy )\bTay (Phải|Trái)( của Vũ Công Người Brazil)?|=>|Vẫy Tay $1
-(?<!Cái )(?<!Đá )\bChân (Phải|Trái)( của Vũ Công Người Brazil)?|=>|Đá Chân $1
-Phá Phong Ấn|Phá Đảo
-Phong Ấn|Phá Đảo
-Phong ấn|Phá đảo
-PHONG ẤN|PHÁ ĐẢO
-Mảnh\b|Phần
-\bmảnh\b|phần
-MẢNH|PHẦN
-[Đđ]iểm gốc \(LP\)|Fan
-điểm gốc|Fan
-ĐIỂM GỐC|FAN
-\bLP\b|Fan
-\bATK\b|GẮT
-\bDEF\b|LÌ
-([Xx])uyên thủ|$1uyên lì
-từ thủ sang công|từ thế lì sang thế gắt
-Chọn công, thủ, úp|Chọn gắt, lì, úp
-\bthế thủ(?!\w)|thế lì
-Thế thủ(?!\w)|Thế lì
-\bThế công\b|Thế gắt
-\bthế công\b|thế gắt
-\b(vào|[Rr]a|về|sang) thủ(?!\w)|=>|$1 thế lì
-\bsang công\b|sang thế gắt
-\bquái thủ(?!\w)|quái ở thế lì
-(?<!\w)đang thủ(?!\w)|đang ở thế lì
-(?<!đối )(?<!Đối )(?<!phòng )(?<!cầu )(?<!Cầu )(?<!Xạ )(?<!Báo )(?<!Cao )(?<!Sát )(?<!hàng )\bthủ(?!\w)(?! công| tục)|Lì
-(?<!Đối )(?<!Cầu )(?<!Sát )\bThủ(?!\w)|Lì
-(?<!ĐỐI )(?<!CẦU )(?<!XẠ )(?<!BÁO )(?<!CAO )(?<!SÁT )(?<!PHÒNG )(?<!HÀNG )\bTHỦ(?!\w)(?! CÔNG)|LÌ
-(?<!tấn )(?<!Tấn )(?<!ghi )(?<!phản )(?<!Phản )(?<!thành )(?<!thủ )(?<![Vv]ũ )\bcông\b(?! khai| chuyện| thức| chúa)|=>|Gắt
-(?<!Vũ )(?<!Làm )\bCông\b(?! [Kk]hai| thức| chúa)|=>|Gắt
-([Hh]ai|[Bb]a|[Mm]ột|[Cc]ặp) cấp (?=\d)|=>|$1 meme độ hot␠
-đều cấp(?= \d)|đều có độ hot
-(\d+) cấp\b(?! khiên)(?! \d)|độ hot $1
-(?<!Cao )(?<!Max )(?<![Kk]hẩn )(?<![Nn]âng )\bcấp\b(?! khiên)|độ hot
-(?<!Khẩn )\bCấp\b(?! khiên)|Độ hot
-(?<!CAO )(?<!MAX )(?<!KHẨN )\bCẤP\b(?! KHIÊN)|ĐỘ HOT
-(?<!phân )\bhạng\b(?! nặng)|đỉnh
-^Hạng\b|Đỉnh
-(?<!PHÂN )\bHẠNG\b(?! NẶNG)|ĐỈNH
-\bquái\b|meme
-(?<!Kì )(?<!Kỳ )(?<!Yêu )\bQuái\b|Meme
-(?<!KÌ )(?<!KỲ )(?<!YÊU )\bQUÁI\b|MEME",
+\b[Dd]ung [Hh]ợp\b|~fusion
+\bDUNG HỢP\b|~FUSION
+\bĐồng bộ\b(?! lại| phòng| khung| hoá| hóa)|=>|~synchro
+(?<=[Qq]uái )đồng bộ\b|~synchro
+(?<=triệu hồi )đồng bộ\b|~synchro
+ĐỒNG BỘ(?! LẠI| PHÒNG| KHUNG)|=>|~SYNCHRO
+\b[Nn]ghi lễ\b|~ritual
+NGHI LỄ|~RITUAL
+\b(?:[Cc]on lắc|Pendulum)\b|=>|~pendulum
+CON LẮC|~PENDULUM
+\bTuner\b|~tuner
+\bTUNER\b|~TUNER
+\bLink\b|~link
+\bLINK\b|~LINK
+(?:[Pp]ha )?[Cc]hính 1\b|~first
+(?:[Pp]ha )?[Cc]hính 2\b|~second
+(?:PHA )?CHÍNH 1\b|~FIRST
+(?:PHA )?CHÍNH 2\b|~SECOND
+[Pp]ha [Cc]hính\b|Pha Chính
+(?:[Pp]ha )?[Gg]iao tranh\b|~battle
+(?:PHA )?GIAO TRANH\b|~BATTLE
+[Pp]ha [Cc]hiến đấu\b|~battle
+[Pp]ha [Rr]út(?: bài)?\b|~draw
+[Pp]ha [Cc]hờ\b|~standby
+[Pp]ha [Kk]ết thúc\b|~end
+^CHỜ$|~STANDBY
+^RÚT BÀI$|~DRAW
+^KẾT THÚC$|~END
+(?<=• )Rút bài$|~draw
+(?<=• )Chờ$|~standby
+(?<=• )Kết thúc$|~end
+\b[Bb]ộ chính\b|~main
+BỘ CHÍNH|~MAIN
+\b[Bb]ộ phụ\b|~extra
+BỘ PHỤ|~EXTRA
+\blá phụ\b|lá trong ~extra
+(?<=[\d}]) phụ$| ~extra
+^BỘ(?= +\d|$)|=>|~DECK
+^PHỤ(?= |$)|=>|~EXTRA",
             // en
-@"@summon
-to fuse both monsters|to Montage both monsters
-fuses three monsters|Montages three monsters
-^before the monsters fuse|before the Montage
-Link to a shared zone|Groups and shared zones
-If Link is|If a Group is
-Link Rating|Group size
-(?<!direct )(?<!this )(Synchro|Xyz|Link|Fusion|Ritual)(?= needs| requires| normally| uses| may use)|=>|A $1
-(for|make) Xyz|=>|$1 a Pile-Up
-for Link-(\d)|for a Group x$1
-Fuse\b|Montage
-Fusion|Montage
-Synchros|Remixes
-Synchro|Remix
-([Aa])n Xyz|$1 Pile-Up
-Xyz|Pile-Up
-Ritual|Script
-Link[- ](\d)|Group x$1
-\bLink|Group
-Pendulum|Spam
-TUNER|DJ
-Tuner|DJ
-[Ss]cale|Bound
-@
-@\b[Hh]iến
-Normal Summon or Set • Tribute 1 monster|Post, face-up or face-down • 1 meme Makes Room
-Normal Summon or Set • Tribute 2 monsters|Post, face-up or face-down • 2 memes Make Room
-as material or Tribute|as material or to Make Room
-Tribute monsters with Levels from your hand or field\.|Memes with Hype from your hand or field Make Room.
-Do not Tribute unnecessary monsters|No extra memes may Make Room
-Tribute 1 Magikarp for|1 Magikarp Makes Room for
-Tribute (1 \w+ or Ditto|1 Magikarp) from your hand or field|=>|$1 from your hand or field Makes Room
-Tribute monsters from hand or field with a total Level of at least (\d)\. No extra Tributes|Memes from hand or field Make Room, with at least $1 total Hype. No extras
-Tribute at least (\d) Levels for|memes with at least $1 total Hype Make Room for
-You usually need 1 Tribute for Levels|Usually, 1 meme must Make Room for Hype
-does Tiến Hoá require as a Tribute for|must Make Room when Tiến Hoá summons
-Choose Tributes|Choose who Makes Room
-Choose (\d) Tributes?|Choose $1 to Make Room
-Tribute and Set|Make Room, Face-Down
-and Tribute it from|and have it Make Room from
-(and|also) Tribute (Magikarp Dùng Splash!|Magikarp)|=>|$1 have $2 Make Room
-Tribute (“[^”]+”)|Have $1 Make Room
-any Tributes|any memes Make Room
-needs Tributes totaling (\d+) Levels|needs memes totaling $1 Hype to Make Room
-Tribute (Khai Phá Giả|Eevee or Ditto) for|=>|Have $1 Make Room for
-You can Tribute it|It can Make Room
-You’ll Tribute it|It will Make Room
-Tribute|Make Room
-@
-requires Magikarp as the Tribute|needs Magikarp to Make Room
-Normal or Flip Summon|Post or Show Up
-Normal Summon(s?) or Sets?|Post$1
-Normal Summon|Post
-Set in Defense|Post Face-Down
-Set 1 monster in Defense Position|Posted 1 meme face-down in Guts Stance
-Flip Summon|Show Up
-for a Special Summon\.|to Tag In.
-Special Summon this from|Tag In this card from
-Special Summon|Tag In
-from Defense to Attack( Position)?|from Guts Stance to Diss Stance
-Choose Attack, Defense, Set or Activate|Choose Diss, Guts, Face-Down or Activate
-(Switch Mèo Chất Lỏng to) Attack\.|$1 Diss Stance.
-Switch to Attack|Switch to Diss
-Switch to Defense$|Switch to Guts
-(^|• )Defense$|=>|$1Guts
-• Attack$|• Diss
-• Attack(?=\.| and)|=>|• Diss
-@^Công$
-Attack|Diss
-@
-Attack Position|Diss Stance
-Defense( Position)?\b|Guts Stance
-a defending monster|a meme in Guts Stance
-battle position|stance
-changing positions|changing stances
-change position|change stance
-Change the position of|Change the stance of
-monster’s position|meme’s stance
-the difference as piercing damage|the difference as damage
-(deals?) piercing damage|$1 Guts Break damage
-[Pp]iercing( damage)?|Guts Break
-excess attack power|excess Diss
-attack power \(ATK\)|Diss
-an ATK battle|a Diss battle
-SET DEF|GUTS • SET
-DEF • SET|GUTS • SET
-NO ATK|HOLD
-ATK\b|Diss
-DEF\b|Guts
-Life Points \(LP\)|fans
-NO LP|NO FANS
-^LP(?=$| +/| reached)|=>|Fans
-LP recovery|fan recovery
-LP bar|fan bar
-LP calculation|fan math
-Your LP are|Your fan count is
-opponent’s LP reach 0 or they have to|opponent drops to 0 fans or has to
-(below your rival’s|Check your own|comes? off their|comes off its owner’s) LP|=>|$1 fan count
-damages your opponent’s LP|costs your opponent fans
-deals LP damage|costs the opponent fans
-straight to LP|straight at the fans
-LP to heal yourself|fans to win back your own
-less than (\d+) LP|fewer than $1 fans
-LP or less|fans or fewer
-\bLP\b|fans
-have a Rank instead of a Level|have Peak instead of Hype
-with Levels between the two|with Hype between the two
-@\b[Cc]ấp\b|CẤP
-Levels, 2 and 4, add up|Hype, 2 and 4, adds up
-Levels (add|total)\b|=>|Hype $1s
-the Levels differ|their Hype differs
-none of your Levels match|none of your Hype matches
-Adding Levels|Adding up Hype
-(Which|Choose|two different) Levels|=>|$1 Hype values
-Levels?\b|Hype
-Lv\.|Hype
-LEVEL|HYPE
-@
-@\b[Hh]ạng\b
-Rank(?= \d|$)|=>|Peak
-@
-Standby • Resolve start-of-turn effects|Turn Start • Resolve effects
-Standby|Turn Start
-([Ee]nters?|[Gg]o to|Move to|in|until) Main (Phase )?2|=>|$1 the Wrap-Up
-Main (Phase )?2|Wrap-Up
-Main 1|Warm-Up
-Main Phase|Posting Phase
-([Ee])nter [Bb]attle(?! Phase)|$1nter the Comment War
-(Leave|return to) battle|=>|$1 the Comment War
-You can’t battle on turn one|There’s no Comment War on turn one
-when battle comes|when the Comment War comes
-Battle and responses|Comment War and replies
-Battle Phase|Comment War
-^Speed$|Net Speed
-@\b[Cc]huỗi\b|CHUỖI|[Mm]ắt xích
-from the last link to|from the last Reply to
-Chain Links|Replies
-[Cc]hain [Ll]ink|Reply
-Link(?= \d)|Reply
-RESPONSE CHAIN|REPLY THREAD
-Chain of responses|Thread of replies
-[Cc]hain|Thread
-CHAIN|THREAD
-@
-Quick-Play|Clapback
-Counter Trap|Final Say Trap
-^Counter$|Final Say
-Frigo Camelo \(Phép Sân\)|Frigo Camelo (Phông Nền)
-Field Spell|Backdrop Spell
-^FIELD$|BACKDROP
-Continuous|24/7
-Equip Spell|Prop Spell
-Main (or|and) Extra Decks?|=>|Main Deck $1 Workshop
-an Extra Deck|a Workshop
-Extra Deck|Workshop
-EXTRA DECK|WORKSHOP
-^EXTRA$|WORKSHOP
-Extra(?=$| \{)|=>|Workshop
-Detach 1 Material|Drop 1 Pile Card
-Detach (Pile-Up )?Material|Drop a Pile Card
-Detached 1 material|Dropped 1 Pile Card
-to detach material|to drop a Pile Card
-detach (1|one) material|=>|drop $1 Pile Card
-Materials stay under|Pile Cards stay under
-spending either material|dropping either Pile Card
-(Save|Keep) (the|both) materials|=>|$1 $2 Pile Cards
-one your Group points to\. Allies it points to|a Group Zone. Allies in the Group
-Group zone|Group Zone
-Six pieces of the Seal|Six parts to Break the Internet
-The Seal offers|Break the Internet offers
-by completing the Seal|by Breaking the Internet
-to complete the Seal|to Break the Internet
-All 6 Seal pieces collected|Broke the Internet with all 6 parts
-SIX SEAL PIECES|ALL SIX PARTS
-(THE )?SEAL\b|BREAK THE INTERNET
-(Break the )?Seal\b|Break the Internet
-a key piece|a key card
-@\b[Mm]ảnh\b|MẢNH
-([Pp])iece|$1art
-PIECE|PART
-@
-(?<!Cái )\bChân (Phải|Trái)( của Vũ Công Người Brazil)?|=>|Đá Chân $1
-\bTay (Phải|Trái) của Vũ Công Người Brazil|=>|Vẫy Tay $1
+@"Main 1\b|~first
+Main 2\b|~second
+MAIN 1\b|~FIRST
+MAIN 2\b|~SECOND
+^EXTRA$|~EXTRA
+^DECK$|~DECK
+^Extra(?= \{|$)|=>|~extra
+([Ee])nter [Bb]attle(?! Phase)\b|$1nter ~battle
 Count both legs|Count both kicks
-the right leg, X4|the Right Kick, X4
-the left arm, X3|the Left Wave, X3
-([Mm])onster|$1eme",
+the right leg, X4|the Right Leg Kick, X4
+the left arm, X3|the Left Hand Wave, X3",
             // ja
 @"@summon
 ^をフィールドで融合|をフィールドで行う
@@ -2678,24 +2455,31 @@ mostr[oi]\b|meme
         public static string Apply(int language,string key,string text)
         {
             if(string.IsNullOrEmpty(text))return text;
+            if(language<2&&labels.TryGetValue(key,out var label)&&(language==1||key==text))return label[2+language];
+            // Old event strings can still quote the original title. Replace
+            // the entire title before interpreting any part as a rule word.
+            if(language==0)foreach(var row in titles.Values)text=text.Replace(row[1],row[2]);
             // languages.mjs marks the cards a line quotes. Each is one capital letter to the rules, so none reads the words of a name.
-            var names=new List<string>();
-            if(text.IndexOf('\u0002')>=0)text=quoted.Replace(text,m=>{names.Add(m.Groups[1].Value);return ((char)('А'+names.Count-1)).ToString();});
+            List<string> names=null;
+            if(text.IndexOf('\u0002')>=0){
+                names=new List<string>();
+                text=quoted.Replace(text,m=>{names.Add(m.Groups[1].Value);return ((char)('А'+names.Count-1)).ToString();});
+            }
             Regex last=null;bool open=true;
-            foreach(var (gate,find,put) in ready[language]??=Read(rules[language])){
+            foreach(var (gate,find,put) in ready[language]??=Read(language)){
                 if(gate!=last){last=gate;open=gate==null||gate.IsMatch(key);}
                 // Almost every pattern misses a particular caption. On Mono an
                 // unsuccessful Replace still prepares replacement bookkeeping.
                 if(open&&find.IsMatch(text))text=find.Replace(text,put);
             }
-            for(int i=0;i<names.Count;i++)text=text.Replace(((char)('А'+i)).ToString(),names[i]);
+            if(names!=null)for(int i=0;i<names.Count;i++)text=text.Replace(((char)('А'+i)).ToString(),names[i]);
             return text;
         }
-        static (Regex,Regex,string)[] Read(string source)
+        static (Regex,Regex,string)[] Read(int language)
         {
             var list=new List<(Regex,Regex,string)>();
             Regex gate=null;
-            foreach(string row in source.Split('\n')){
+            foreach(string row in rules[language].Split('\n')){
                 string line=row.TrimEnd('\r').Replace('␠',' ');
                 if(line.Length==0)continue;
                 if(line[0]=='@'){
@@ -2704,7 +2488,8 @@ mostr[oi]\b|meme
                 }
                 int cut=line.IndexOf("|=>|",System.StringComparison.Ordinal),skip=4;
                 if(cut<0){cut=line.LastIndexOf('|');skip=1;}
-                list.Add((gate,new Regex(line.Substring(0,cut),RegexOptions.CultureInvariant),line.Substring(cut+skip)));
+                string put=line.Substring(cut+skip);
+                list.Add((gate,new Regex(line.Substring(0,cut),RegexOptions.CultureInvariant),language<2?Expand(put,language):put));
             }
             return list.ToArray();
         }

@@ -178,7 +178,7 @@ namespace MemeDuel
             string search = words.text;
             Resources.UnloadAsset(words);
             // The clans come first, before "meme" alone is taken as a type.
-            foreach (var row in ("gif|" + Clans.Moving + "|gif\nstill|" + Clans.Still + "|still meme\n" + SummonNames.Search + "\n" + search).Split('\n'))
+            foreach (var row in ("gif|" + Clans.Moving + "|quái gif|gif monster|gif\nstill|" + Clans.Still + "|quái tĩnh|still monster|still meme\n" + SummonNames.Search + "\n" + search).Split('\n'))
             {
                 string[] columns = row.Trim().Split('|');
                 for (int i=1; i<columns.Length; i++) aliases.Add((" " + Fold(columns[i]) + " ", " @" + columns[0] + " ", null));
@@ -601,10 +601,11 @@ namespace MemeDuel
         void Filter(bool keep = false)
         {
             string phrase = query.Length == 0 ? "" : FoldRule(query);
-            // The card says "Group x2", and recipes of larger groups quote the same words.
+            // Searches learned from older prints still work.
             phrase = Regex.Replace(phrase, @"^((?:meme |quai )?(?:lap )?group) x(\d)$", "$1 $2");
-            // Speeds 1, 2 and 3 read "Mạng 3G, 4G, 5G".
-            phrase = Regex.Replace(phrase, @"\bmang ([345])g\b", found => "mang " + (found.Groups[1].Value[0] - '2'));
+            phrase = Regex.Replace(phrase, @"\b(?:mang|net speed) ([345])g\b", found => "toc do " + (found.Groups[1].Value[0] - '2'));
+            phrase = phrase.Replace("luong rep","chuoi").Replace("xuyen li","xuyen thu").Replace("spell speed","toc do");
+            if (phrase is "fan" or "diem song") phrase = "lp";
             string code = phrase.Replace(" ", "");
             var tokens = Keywords(phrase);
             SelectSearchLocale();
@@ -1266,7 +1267,7 @@ namespace MemeDuel
 
         static string CardStats(Entry c, string gap = "     ")
         {
-            if (c.kind != "monster") return c.Net;
+            if (c.kind != "monster") return c.SpellSpeed;
             string stats = (c.style == "xyz" ? "Hạng " : c.style == "link" ? "Link " : "Cấp ") + c.level;
             if (c.tuner) stats += "     Tuner";
             if (c.scale > 0) stats += "     Thang " + c.scale;

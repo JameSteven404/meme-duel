@@ -1,7 +1,11 @@
+import {printLanguage} from '../../scripts/arena/print-language.mjs';
+
 export const by = id => document.getElementById(id);
 export const catalog = JSON.parse(by('catalog').textContent);
 by('catalog').remove();
 export const records = new Map(catalog.cards.map(c=>[c.code,c]));
+export const display=printLanguage(catalog.printTerms);
+export const printed=new Map(catalog.cards.map(c=>[c.code,display.card(c)]));
 export const decks = new Map(catalog.decks.map(d=>[d.id,d.name]));
 export const normalize = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');
 export const {types,subtypes} = window.MemePrint;

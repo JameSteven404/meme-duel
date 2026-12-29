@@ -106,6 +106,9 @@ test('every lesson opens with art for its featured card and both sides of the bo
 test('the offline walkthrough follows the actual opening, battle and response lessons', () => {
   const read=file=>readFileSync(new URL('../../'+file,import.meta.url),'utf8')
   const {lessons}=JSON.parse(read('arena/data/academy.json'))
+  const synchro=JSON.parse(read('arena/data/showcase.json')).clips.find(c=>c.key==='synchro')
+  const sheet=read('arena/print/quickstart.html')
+  assert.ok(sheet.includes(synchro.label)&&sheet.includes(synchro.codes[0]),'Synchro clip')
   const chain=lessons.findIndex(l=>l.key==='chain')
   assert.deepEqual(lessons.slice(0,2).map(l=>l.key),['first','strike'])
   assert.ok(chain>1)
@@ -113,18 +116,18 @@ test('the offline walkthrough follows the actual opening, battle and response le
   for(const path of [...guides,'docs/rust/QUYEN-DAP-TRA.md']){
     const copy=read(path).replace(/<[^>]*>|\*\*/g,'')
     assert.ok(copy.toLowerCase().includes('bài '+(chain+1)),path)
-    for(const phrase of ['Phản Đối!', 'Xem luồng rep', 'Về bàn đấu', 'hai bên liên tiếp bỏ qua',
+    for(const phrase of ['Phản Đối!', 'Xem chuỗi', 'Về bàn đấu', 'hai bên liên tiếp bỏ qua',
                          'Tự động','Luôn hỏi','Không hỏi']){
       assert.ok(copy.includes(phrase),path+' / '+phrase)
     }
-    assert.doesNotMatch(copy,/Thử đáp trả|Dừng ở #3|Nối #4|chốt luồng rep ngay|Bước tiếp theo/i,path)
+    assert.doesNotMatch(copy,/Thử đáp trả|Dừng ở #3|Nối #4|luồng rep|Bước tiếp theo|Đăng meme|Khẩu chiến|Xưởng chế|\d Fan\b/i,path)
     if(!guides.includes(path))continue
     assert.match(copy,/viền vàng/i,path)
     assert.match(copy,/viền xanh/i,path)
     for(const phrase of ['Where Banana','Mèo Xoay Ú Ì Á','Mèo Trọc Bingus','Ctrl+F']){
       assert.ok(copy.includes(phrase),path+' / '+phrase)
     }
-    assert.ok(copy.includes(lessons[1].board.seats[1].lp.toLocaleString('vi')+' Fan'),path+' / the rival of lesson 2')
+    assert.ok(copy.includes(lessons[1].board.seats[1].lp.toLocaleString('vi')+' Điểm sống'),path+' / the rival of lesson 2')
     for(const turn of lessons[1].turns){
       for(const n of turn.why.match(/\d\.\d{3}/g)??[])assert.ok(copy.includes(n),path+' / '+n)
     }

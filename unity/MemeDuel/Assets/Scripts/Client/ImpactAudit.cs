@@ -314,9 +314,9 @@ namespace MemeDuel
             ("fight-both",true,true,"Cả hai cùng vỡ"),("fight-wall",false,false,"Đánh vào thế thủ")};
         Moment Fight(string name,bool mine,bool theirs)=>Film(name,(_,p)=>Fought(p,mine,theirs),play:mine?p=>Reckless(p,theirs):null);
         // One arrival of each kind, with and without the great scene.
-        static readonly (string way,bool big,string title)[] callings={("normal",false,"Triệu hồi thường"),("special",false,"Triệu hồi đặc biệt"),("tribute",false,"Triệu hồi tế"),
-            ("flip",false,"Triệu hồi lật"),("tribute",true,"Triệu hồi tế, cấp 7 trở lên"),("special",true,"Triệu hồi đặc biệt, cấp 7 trở lên"),
-            ("fusion",true,"Cắt ghép"),("ritual",true,"Kịch bản"),("synchro",true,"Remix"),("xyz",true,"Xếp chồng"),("link",true,"Lập group")};
+        static readonly (string way,bool big,string title)[] callings={("normal",false,"Triệu hồi thường"),("special",false,"Triệu hồi đặc biệt"),("tribute",false,"Triệu hồi hiến tế"),
+            ("flip",false,"Triệu hồi lật"),("tribute",true,"Triệu hồi hiến tế, cấp 7 trở lên"),("special",true,"Triệu hồi đặc biệt, cấp 7 trở lên"),
+            ("fusion",true,"Dung hợp"),("ritual",true,"Nghi thức"),("synchro",true,"Đồng bộ"),("xyz",true,"Xyz"),("link",true,"Liên kết")};
         // A card with its picture if any match has one. Few decks tribute for a strong card, so those get a turn of their own.
         Moment Arriving(string way,bool big,string name)
         {

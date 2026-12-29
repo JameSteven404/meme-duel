@@ -343,8 +343,7 @@ namespace MemeDuel
                 Value(y+77,"Công",atk,c.atk);
                 if(!link)Value(y+107,"Thủ",def,c.def);
             }else{
-                Text(R(right,y+48,wide,34),c.Net,19,Sun,Face.Bold,TextAnchor.MiddleLeft,false,12,true);
-                Text(R(right,y+82,wide,56),c.role,18,Ivory,Face.Bold,TextAnchor.UpperLeft,true,13);
+                Text(R(right,y+48,wide,86),c.theme,20,Ivory,Face.Bold,TextAnchor.MiddleLeft,true,15);
             }
             var band=R(x,y+141,w,28);
             Box(band,Color.Lerp(C(0x131f44),tone,.1f));

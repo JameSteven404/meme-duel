@@ -1,25 +1,98 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {ending,renamed,bands,search} from './names.mjs';
+import {cardTitle,ending,renamed,bands,search,frameLabels,printTerms} from './names.mjs';
+import {printLanguage} from './print-language.mjs';
 
 const print=name=>readFileSync(new URL('../../arena/print/'+name,import.meta.url),'utf8');
 
-test('the rules read the same in JavaScript as in the app', () => {
-  for (const [old,now] of [['Đánh quái thủ vẫn gây sát thương chênh lệch.','Đánh meme ở thế lì vẫn gây sát thương chênh lệch.'],
-    ['Công','Gắt'],['Bẫy phản công','Bẫy chốt hạ'],['Chưa thể tấn công đối thủ','Chưa thể tấn công đối thủ'],['Cầu thang','Cầu thang'],
-    ['Tay Phải của Vũ Công Người Brazil','Vẫy Tay Phải'],['Thế công','Thế gắt'],
-    // Câu trên lá: động từ mới phải đứng đúng chỗ trong câu.
-    ['Nếu lá này được gọi thường hoặc gọi lật: rút 1 lá.','Nếu lá này được đăng hoặc hiện hình: rút 1 lá.'],
-    ['Trong pha Chờ của bạn: gọi đặc biệt mục tiêu đó ở thế thủ.','Trong pha Đầu lượt của bạn: tag mục tiêu đó vào sân ở thế lì.'],
-    ['Khi đối thủ sắp gọi đặc biệt quái: hiến tế quái trên tay.','Khi đối thủ sắp tag meme vào sân: nhường chỗ bằng meme trên tay.'],
-    ['Mỗi lượt chỉ gọi đặc biệt 1 lá "Hỏi "Ai" Chấm".','Mỗi lượt chỉ tag 1 lá "Hỏi "Ai" Chấm" vào sân.'],
-    ['Bạn có thể gọi đặc biệt 1 quái Mèo cấp 4 trở xuống từ tay, trừ "A".','Bạn có thể tag 1 meme Mèo độ hot 4 trở xuống từ tay vào sân, trừ "A".'],
-    ['Nếu lá này được dùng làm nguyên liệu (trừ gọi Xyz) hoặc vật hiến tế: rút 1 lá.','Nếu lá này được dùng làm nguyên liệu (trừ gọi meme Xếp chồng) hoặc để nhường chỗ: rút 1 lá.']]) {
+test('the standalone Studio previews the printed words and keeps raw proposals untouched', () => {
+  const display=printLanguage(JSON.parse(JSON.stringify(printTerms)));
+  for(const [code,name,title] of [
+    ['BR-14','Frigo Camelo (Phép Sân)','Frigo Camelo (Phông Nền)'],
+    ['BR-E5','Chimpanzini Bananini (Dung Hợp)','Chimpanzini Bananini (Cắt Ghép)'],
+    ['BR-E5','Tên do người chơi nhập: LP','Tên do người chơi nhập: LP'],
+    ['MỚI','Tuner','Tuner']]){
+    const input=Object.freeze({name,code,text:'Trả 1.000 LP. Quái Link nhận 300 công.',theme:'Đồng bộ'});
+    const shown=display.card(input);
+    assert.equal(shown.name,title);
+    assert.equal(shown.text,'Trả 1.000 Điểm sống. Quái Liên kết nhận 300 Công.');
+    assert.equal(shown.text,renamed(input.text));
+    assert.equal(input.name,name);
+  }
+});
+
+test('terms agree on the card, in commands and in full sentences without changing ordinary words', () => {
+  for (const [old,now] of [
+    ['ATK','Công'],['DEF','Thủ'],['LP','Điểm sống'],['Tăng 300 công và 200 thủ.','Tăng 300 Công và 200 Thủ.'],
+    ['Tăng 500 công và thủ','Tăng 500 Công và Thủ'],['So công với công','So Công với Công'],
+    ['BỘ  35','BỘ BÀI  35'],['PHỤ  12','BỘ BÀI PHỤ  12'],
+    ['CAO CẤP   /   CẤP 7   /   DD3','HIẾN TẾ   /   CẤP 7   /   DD3'],
+    ['TRIỆU HỒI CAO CẤP','TRIỆU HỒI HIẾN TẾ'],
+    ['Công 1.800 • Thủ 900','Công 1.800 • Thủ 900'],['ATK 900 DEF 0','Công 900 Thủ 0'],
+    ['Trả 1.000 LP.','Trả 1.000 Điểm sống.'],['Điểm gốc (LP)','Điểm sống'],
+    ['Quái đồng bộ','Quái Đồng bộ'],['Triệu hồi Dung hợp','Triệu hồi Dung hợp'],['Quái nghi lễ','Quái Nghi thức'],
+    ['Triệu hồi Con lắc','Triệu hồi Con lắc'],['TRIỆU HỒI ĐỒNG BỘ','TRIỆU HỒI ĐỒNG BỘ'],
+    ['Giao tranh','Pha Chiến đấu'],['Chính 1','Pha Chính 1'],['Sang Chính 2','Sang Pha Chính 2'],
+    ['Vào pha Giao tranh.','Vào Pha Chiến đấu.'],['Sang pha Chính 2.','Sang Pha Chính 2.'],
+    ['Rút bài','Pha Rút'],['Chờ','Pha Chờ'],['Kết thúc','Pha Kết thúc'],['Kết thúc lượt','Kết thúc lượt'],
+    ['Trong pha Chờ của bạn','Trong Pha Chờ của bạn'],['Chờ đối thủ','Chờ đối thủ'],
+    ['Bộ phụ','Bộ bài phụ'],['BỘ PHỤ','BỘ BÀI PHỤ'],['Trả 1 lá về bộ phụ.','Trả 1 lá về Bộ bài phụ.'],
+    ['Quái Link','Quái Liên kết'],['Quái Xyz','Quái Xyz'],['Tuner','Điều chỉnh'],['Cấp 7','Cấp 7'],['Hạng 4','Hạng 4'],
+    ['Bộ bài','Bộ bài'],['Mộ','Mộ'],['Gọi Nghi lễ 1 quái.','Triệu hồi Nghi thức 1 quái.'],
+    ['Chưa thể tấn công đối thủ','Chưa thể tấn công đối thủ'],['Cầu thang','Cầu thang'],
+    ['Thế công','Thế công'],['Bẫy phản công','Bẫy phản công'],['Đồng bộ khung hình','Đồng bộ khung hình'],
+    ['Đang đồng bộ lại lượt','Đang đồng bộ lại lượt'],['Đối thủ tấn công thành công.','Đối thủ tấn công thành công.'],
+    ['Nhập thủ công','Nhập thủ công'],['Nhập IPv4 thủ công','Nhập IPv4 thủ công'],
+    ['Quái có công 1400 trở xuống','Quái có Công 1400 trở xuống'],['Tay Phải của Vũ Công Người Brazil','Vẫy Tay Phải'],
+    ['Mảnh còn thiếu là Chân Trái.','Mảnh còn thiếu là Đá Chân Trái.'],
+    ['Cái Chân Trái Ma Thuật','Cái Chân Trái Ma Thuật'],
+    ['Nếu lá này được gọi thường hoặc gọi lật: rút 1 lá.','Nếu lá này được triệu hồi thường hoặc triệu hồi lật: rút 1 lá.'],
+    ['Khi đối thủ sắp gọi đặc biệt quái: hiến tế quái trên tay.','Khi đối thủ sắp triệu hồi đặc biệt quái: hiến tế quái trên tay.'],
+    ['Vào sân với 2.000 công, 1.800 thủ. Rút 2 lá.','Vào sân với 2.000 Công, 1.800 Thủ. Rút 2 lá.']]) {
     assert.equal(renamed(old),now);
     assert.equal(renamed(now),now);
   }
   assert.ok(search.some(row=>row.startsWith('atk|gắt')));
+});
+
+test('every active and shelved title still matches its printed name, including inside an event', () => {
+  const data=name=>readFileSync(new URL('../../arena/data/'+name,import.meta.url),'utf8');
+  const {names}=JSON.parse(data('card-names.json'));
+  const titles=new Map(data('effects.jsonl').trim().split(/\r?\n/).map(JSON.parse).map(c=>[c.code,c.name]));
+  for(const {code,name} of JSON.parse(data('source.json')).cards){
+    const from=titles.get(code)??name, to=names[code][0];
+    assert.equal(cardTitle(code,from),to,code);
+    assert.equal(renamed(from),to,code);
+    assert.equal(renamed(`Triệu hồi • ${from}`),`Triệu hồi • ${to}`,code);
+    assert.equal(renamed(`${to} • 1800 công`),`${to} • 1800 Công`,code);
+  }
+});
+
+test('the six phases and the stats stay Vietnamese on the whole card and in the event log', () => {
+  for (const [id,label] of Object.entries({
+    atk:'Công',def:'Thủ',life:'Điểm sống',level:'Cấp',monster:'Quái',spell:'Phép',trap:'Bẫy',
+    deck:'Bộ bài',extra:'Bộ bài phụ',grave:'Mộ',draw:'Pha Rút',standby:'Pha Chờ',first:'Pha Chính 1',
+    battle:'Pha Chiến đấu',second:'Pha Chính 2',end:'Pha Kết thúc',ordinary:'Triệu hồi thường',
+    advance:'Triệu hồi hiến tế',special:'Triệu hồi đặc biệt',fusion:'Dung hợp',synchro:'Đồng bộ',
+    xyz:'Xyz',link:'Liên kết',ritual:'Nghi thức'
+  }))assert.equal(frameLabels[id],label,id);
+  const {phrases}=JSON.parse(readFileSync(new URL('../../arena/data/card-words.json',import.meta.url),'utf8'));
+  for(const [id,[vi]] of Object.entries(phrases)){
+    const label=renamed(vi);
+    assert.doesNotMatch(label,/\b(?:ATK|DEF|LP|Tuner|Link|Ritual|Synchro|Fusion|Extra Deck|Main Phase)\b|Nghi lễ|Bộ phụ|Pha Pha/i,`${id} / ${label}`);
+    assert.equal(renamed(label),label,id);
+  }
+});
+
+test('English rule phrases use the same stats and summons as the buttons', () => {
+  const {phrases}=JSON.parse(readFileSync(new URL('../../arena/data/card-words.json',import.meta.url),'utf8'));
+  for (const [key,word] of Object.entries({monster:'monster',unit_atk:'ATK',unit_def:'DEF',unit_level:'Level',unit_lp:'LP',
+    summon:'Special Summon',fuse:'Fusion Summon',rite_over:'Ritual Summon',to_extra:'Extra Deck',end_battle:'Battle Phase',
+    adj_tuner:'Tuner',how_normal:'Normal Summon',how_flip:'Flip Summon',how_special:'Special Summon',as_tribute:'Tribute'}))
+    assert.ok(phrases[key][1].includes(word),`${key}: ${phrases[key][1]}`);
+  for(const [key,[,text]] of Object.entries(phrases))
+    assert.doesNotMatch(text,/\b(?:memes?|fans?|Diss|Guts|Hype|Peak|Workshop|Post(?:ed|s)?|Make Room|Pile-Up|Tag(?:ged)? In|Montage|DJ|Script Summon|Comment War)\b/i,key);
 });
 
 test('a Korean ending follows the name before it, also past a closing quote', () => {
@@ -29,7 +102,7 @@ test('a Korean ending follows the name before it, also past a closing quote', ()
 });
 
 test('the printed frame uses the names and colours of the app', () => {
-  const window={};
+  const window={MemeTerms:frameLabels};
   new Function('window','document','devicePixelRatio',print('card.js'))(window,{},1);
   const {types,subtypes,renderCard}=window.MemePrint;
   for (const [kind,style,old] of [['monster','normal','Quái thường'],['monster','effect','Quái hiệu ứng'],['monster','ritual','Quái nghi lễ'],
@@ -40,9 +113,10 @@ test('the printed frame uses the names and colours of the app', () => {
   const card=(kind,style,more)=>renderCard({kind,style,level:4,atk:1800,def:1200,speed:2,scale:0,...more,original:{name:'A',code:'A1',arrows:[]}});
   assert.match(card('monster','effect',{tuner:true}),new RegExp('1800</b><small>'+renamed('ATK')+'</small>.*<small>'+renamed('DEF')+'</small><b>1200'));
   assert.match(card('monster','effect',{tuner:true,scale:3}),new RegExp(' • '+renamed('Tuner')+' • '+renamed('Thang')+' 3'));
-  assert.match(card('monster','effect',{clan:'Meme GIF'}),/<span>Meme GIF • Hiệu ứng<\/span>/);
+  assert.match(card('monster','effect',{clan:'Quái GIF'}),/<span>Quái GIF • Hiệu ứng<\/span>/);
   assert.match(card('monster','xyz'),new RegExp('<small>'+renamed('HẠNG')+'</small>4'));
-  assert.match(card('spell','quickplay'),new RegExp(renamed('Tốc độ').toUpperCase()+' 4G'));
+  assert.match(card('spell','quickplay'),new RegExp(renamed('Tốc độ').toUpperCase()+' 2'));
+  assert.doesNotMatch(card('trap','counter'),/MẠNG|[345]G/);
   const css=print('card.css');
   ['fusion','synchro','xyz','ritual','link','spam'].forEach((style,i)=>
     assert.match(css,new RegExp('\\.card\\.monster\\.'+style+'\\{--lit:'+bands[i]+';'),style));
