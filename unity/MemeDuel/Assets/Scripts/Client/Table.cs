@@ -444,6 +444,8 @@ namespace MemeDuel
                 // The own extra deck has no button, so its pile answers to the name.
                 bool reserve=home&&s.zone==Zone.Extra;
                 if(over||reserve&&!stage.PileMoving(s)){
+                    if(over&&!Consumed&&Event.current.type==EventType.MouseDown&&Event.current.button==1&&
+                       ReleaseTarget(guide,Event.current.clickCount>1)){ConsumeCardEvent();return;}
                     if(over&&s.occupied)PointAtStation(s);
                     if(over&&(s.zone==Zone.Unit||s.zone==Zone.Back)&&s.occupied&&HoldCard(hit,s.zone,s.side,s.index,s.id))return;
                     if(Hit(hit,reserve?"Bộ phụ":s.zone+" "+s.side+" "+s.index)){

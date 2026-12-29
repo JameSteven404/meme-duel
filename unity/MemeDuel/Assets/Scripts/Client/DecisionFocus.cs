@@ -7,10 +7,11 @@ namespace MemeDuel
 {
     internal sealed partial class DuelClient
     {
-        // Effects must keep enough room for their actual words, even with many replies.
-        int AskPageSize=>ByEffect?3:7;
+        // Keep numbered effects apart. The complete text lives in the left reader.
+        int AskPageSize=>5;
         readonly List<int> answerOrder=new List<int>();
         Board paintedQuestion;
+        Pick paintedPick;
         int paintedAnswer=-1;
 
         readonly List<string> effectNumbers=new List<string>();
@@ -120,17 +121,36 @@ namespace MemeDuel
             if(picked>=0&&picked!=before)FeedbackFocus();
         }
 
+        bool Painted(int n)=>paintedQuestion==Board&&paintedAnswer==n&&
+            (uint)n<Picks.Length&&Picks[n]==paintedPick;
         void DecisionKey(KeyCode key,bool reverse=false)
         {
             if(!DrawerOpen||!clickableBoard||WithoutPanels||trayBoard!=Board)return;
-            if(DrawerFolded){Unfold();return;}
+            if(DrawerFolded){if(FieldStrip)GUIReset();Unfold();return;}
             PrepareAsk();
             bool enter=key==KeyCode.Return||key==KeyCode.KeypadEnter;
+            // Browsing another page never silently changes the selected copy.
+            // Match "Show selected card": return first, then wait for its paint.
+            if(enter&&picked<0&&MarkedReply>=0){
+                int marked=MarkedReply;
+                int face=faces.IndexOf(marked);
+                if(face<0)return;
+                GUIReset();reply=face;picked=marked;paintedAnswer=-1;
+                PinReply(Picks[marked]);FeedbackFocus();
+                return;
+            }
             if(enter&&picked>=0){
                 // Never play through a freshly opened question, a folded sheet or
                 // a changed suggestion. A choice must reach the screen first.
-                if(paintedQuestion!=Board||paintedAnswer!=picked||!TraySettled)return;
-                if((uint)picked>=Picks.Length||faces.Contains(picked)&&faces[reply]!=picked)return;
+                if(!Painted(picked)||!TraySettled)return;
+                if(faces.Contains(picked)){
+                    if((uint)reply>=faces.Count||faces[reply]!=picked)return;
+                    if(MarkedReply!=picked){
+                        if(!MarkReply(picked))return;
+                        PinReply(Picks[picked]);paintedAnswer=-1;
+                        return;
+                    }
+                }
                 G.Touch?.Invoke();
                 Answer(picked);
                 return;
@@ -139,12 +159,22 @@ namespace MemeDuel
             int count=answerOrder.Count;
             if(count==0)return;
             int at=answerOrder.IndexOf(picked);
+            // A wrong lesson card can be read but cannot be submitted. Keep
+            // the browsing position so Tab can move on to the next face.
+            if(!enter&&at<0&&studying&&(uint)reply<faces.Count&&replyFocus==Picks[faces[reply]]&&
+               faces[reply]!=packet.hint)at=reply;
             bool back=key==KeyCode.LeftArrow||key==KeyCode.UpArrow||key==KeyCode.Tab&&reverse;
             int next=at<0?(back?count-1:faces.Count>0?reply:0):(at+(back?count-1:1))%count;
             if(next==at)return;
+            if(isHint&&drawerFolded&&drawerBoard==Board)Unfold();
             GUIReset();
-            picked=answerOrder[next];
-            if(next<faces.Count)reply=next;
+            picked=answerOrder[next];paintedAnswer=-1;
+            if(next<faces.Count){
+                reply=next;
+                if(!MarkReply(picked))picked=-1;
+            }else markedReply=null;
+            // A key must win even if the pointer rests on another copy.
+            PinReply(next<faces.Count?Picks[faces[next]]:null);
             FeedbackFocus();
         }
 
@@ -152,6 +182,7 @@ namespace MemeDuel
         {
             if(Block||Event.current.type!=EventType.Repaint)return;
             paintedQuestion=Board;paintedAnswer=picked;
+            paintedPick=(uint)picked<Picks.Length?Picks[picked]:null;
             // A stationary pointer may be lighting a different slot at the same
             // time. Distinguish the keyboard target without relying on colour.
             if((uint)picked>=Picks.Length||Picks[picked].act!="slot")return;

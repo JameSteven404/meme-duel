@@ -15,7 +15,7 @@ namespace MemeDuel
         void RefreshChoices()
         {
             if(choicesOf==Board&&actionWindow==human)return;
-            choicesOf=Board;actionWindow=human;reply=0;
+            choicesOf=Board;actionWindow=human;reply=0;replyFocus=markedReply=null;
             // A lesson plays one move, so its other cards do not count.
             playableCard=human&&(studying?(uint)packet.hint<(uint)Picks.Length&&Picks[packet.hint].Card:Array.Exists(Picks,p=>p.Card));
         }
@@ -111,7 +111,7 @@ namespace MemeDuel
         // The tray comes back under the pointer, so the second press of a double click must not answer.
         void Unfold(){drawerFolded=false;trayOpened=uiTime;}
         Rect Drawer=>DrawerFolded?R(1208,812,160,48):AskArea;
-        Rect FoldTab=>ReplyHeading?R(1100,656,44,36):R(1108,638,52,32);
+        Rect FoldTab=>R(AskArea.xMax-68,AskArea.y+9,54,44);
         // The scene that ends in a question leaves the hand's place free for it.
         bool TrayNext=>stage.Busy&&ChainOpen&&Asks&&WideAsk&&!(stage.Responding&&stage.BeatProgress<.5f);
         // The answered tray goes under the dark layer without the hand flashing up in its place.
@@ -143,7 +143,12 @@ namespace MemeDuel
             if(focused)ReturnMark(r,ink);
             return PointerReady&&Hit(r,key??label);
         }
-        bool Answers(Zone zone,int index)=>DrawerOpen&&reply<faces.Count&&Offers(faces[reply],zone,0,index);
+        bool Answers(Zone zone,int index)
+        {
+            if(!DrawerOpen)return false;
+            int n=MarkedReply;
+            return n>=0&&Offers(n,zone,0,index);
+        }
         bool ResponseDrawer()
         {
             var tray=Drawer;
@@ -155,20 +160,33 @@ namespace MemeDuel
                 string call=ByEffect?"Đáp trả":"Chọn lá";
                 Text(words,call,18,EffectLight,Face.Bold,TextAnchor.MiddleLeft,Wraps(call,12,Face.Bold,words),12);
                 VerticalPointer(tray.xMax-23,tray.center.y,false,EffectLight,8,3);
-                if(Hit(tray,"drawer/fold"))Unfold();
+                if(Hit(tray,"drawer/fold")){
+                    if(FieldStrip)GUIReset();
+                    Unfold();
+                }
                 return false;
             }
             PaintDecision();
             if(!WideAsk)return AskSheet(tray);
             float reveal=replyReveal.Read(Board.rev,uiTime,.2f,profile.reduced);
             Pane(tray,10);
+            if(FieldStrip){
+                var open=FoldTab;
+                Pane(open);
+                VerticalPointer(open.center.x,open.center.y,false,Ivory,8,3);
+                if(Hit(open,"drawer/expand")){
+                    GUIReset();paintedAnswer=-1;Unfold();
+                    return true;
+                }
+                return AskSheet(R(tray.x,tray.y+12,tray.width-80,48));
+            }
             // Hold the question and the buttons still. Draw the accent from its centre.
             float accent=(tray.width-32)*reveal;
             Box(R(tray.center.x-accent*.5f,tray.y+2,accent,3),ChainOpen?EffectLight:Mint,1);
-            Box(R(tray.x+16,tray.y+(ReplyHeading?64:36),tray.width-32,1),Thin);
+            Box(R(tray.x+16,tray.y+AskHeader,tray.width-32,1),Thin);
             var fold=FoldTab;
             Pane(fold);VerticalPointer(fold.center.x,fold.center.y-2,true,Ivory,8,3);
-            if(Hit(fold,"drawer/fold")){drawerFolded=true;drawerBoard=Board;GUIReset();return true;}
+            if(Hit(fold,"drawer/fold")){drawerFolded=true;drawerBoard=Board;GUIReset();PinReply(null);return true;}
             return AskSheet(tray);
         }
         // On the free ground under the own companion, so it hides neither a candidate nor the companion.

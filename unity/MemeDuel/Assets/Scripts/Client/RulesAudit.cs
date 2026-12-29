@@ -10,7 +10,7 @@ namespace MemeDuel
     internal sealed partial class DuelClient
     {
         // Expected values stay independent of the settings implementation.
-        static readonly int[] expectedReaderSizes={18,21,24};
+        static readonly int[] expectedReaderSizes={20,23,26};
         sealed class RulesFonts
         {
             // A missing regional resource silently falls back to the Latin face in G.TextStyle.
@@ -93,6 +93,22 @@ namespace MemeDuel
                         issues.Add("split Unicode character on page "+(n+1));
                 }
                 if(string.Concat(reader.parts)!=text)issues.Add("text changed across pages");
+                if(card.original.code=="RL29"&&DuelLanguage.Current<=1){
+                    // Its second hand effect has a different condition but the
+                    // same damage and draw as the first one. Keep both in view.
+                    int from=text.IndexOf(". ",StringComparison.Ordinal)+2;
+                    int to=text.IndexOf(". ",from,StringComparison.Ordinal)+1;
+                    if(from<2||to<=from)issues.Add("second response not found");
+                    else{
+                        string action=text.Substring(from,to-from);
+                        var test=new RulesPages();
+                        test.Load(id,card,scale);
+                        test.Seek(new List<string>{action},new List<string>());
+                        bool fits=G.Tall(action,Expected,ReaderWidth)<=ReaderHeight-2;
+                        if(test.lit.Count!=1||test.Start>from||test.Start+test.parts[test.at].Length<=from||
+                           fits&&!test.parts[test.at].Contains(action))issues.Add("second response split or skipped");
+                    }
+                }
                 if(reader.PageHeight<68||reader.PageHeight>ReaderHeight||pages>1&&reader.PageHeight!=ReaderHeight)
                     issues.Add("invalid reader height "+reader.PageHeight);
                 bool badPages=issues.Count!=beforePages;
@@ -138,6 +154,11 @@ namespace MemeDuel
 
         IEnumerator RulesTest()
         {
+            const string cost="Trả 1.700 Điểm sống; thêm “Một. Hai” lên tay.";
+            const string choice=" Mỗi lượt chỉ dùng một trong hai hiệu ứng.";
+            var shared=RulesPages.Passage(cost+choice,cost+" Mỗi lượt dùng một lần.");
+            Verify(shared==(0,cost.Length)&&RulesPages.Passage(cost+" "+cost,cost+choice).from<0,
+                "shared limit highlights a unique sentence, preserving amounts and names");
             // The shelved cards are only a name and a picture. A duel never shows them.
             var read=Array.ConvertAll(Engine.Pool(),id=>db.cards[id]);
             int cards=new HashSet<string>(Array.ConvertAll(read,c=>c.original.code)).Count;
@@ -204,7 +225,7 @@ namespace MemeDuel
             string shown=null,styleError=null;
             G.Drawn=(_,text,area,style)=>{
                 if(G.Block||area.width!=ReaderWidth||area.height!=readerHeight)return;
-                shown=style.fontSize==24?text:null;
+                shown=style.fontSize==expectedReaderSizes[2]?text:null;
                 styleError??=fonts.Error(style,text);
             };
             G.Probe=CardPoint(other);
@@ -261,7 +282,7 @@ namespace MemeDuel
                 Verify(DuelLanguage.Select(locale),"locale "+locale);
                 foreach(var a in offered.Values){
                     string whole=DuelLanguage.Exact(db.cards[a.id].text),part=DuelLanguage.Sentence(a.text,a.words);
-                    if(RulesPages.Within(whole,part)<0)lost.Add(locale+"\t"+db.cards[a.id].original.code+"\t"+part+"\t"+whole.Replace("\n"," / "));
+                    if(RulesPages.Passage(whole,part).from<0)lost.Add(locale+"\t"+db.cards[a.id].original.code+"\t"+part+"\t"+whole.Replace("\n"," / "));
                 }
             }
             DuelLanguage.Select(original);
@@ -328,13 +349,14 @@ namespace MemeDuel
             Verify(reader.id==done.id&&reader.lit.Exists(l=>l.spent),"the used effect is ticked");
             Snap("used-words",true);
             GUIReset();
-            // While a reply is asked for, the reader holds what the rival is doing. The tray already tells the own card.
+            // Explain the opposing link first. Picking an answer, even the first
+            // one in the row, transfers the reader to that exact effect.
             ChainLink rival=default;
             yield return Reach("a reply to an effect of the rival",p=>{
                 if(p.view.ask.kind!="respond"||p.state.chain.Length==0)return false;
                 rival=p.state.chain[p.state.chain.Length-1];
                 return rival.side==1&&rival.Said.Length>0&&rival.Said.Length+20<DuelLanguage.Exact(db.cards[rival.id].text).Length&&
-                    Array.Exists(p.view.actions,a=>a.act=="activate"&&a.id!=rival.id);
+                        Array.Exists(p.view.actions,a=>a.act=="activate"&&a.id!=rival.id&&a.text.Length>0);
             });
             replies=Replies.Always;
             for(int k=0;k<120&&!TraySettled;k++)yield return Drawn;
@@ -343,10 +365,31 @@ namespace MemeDuel
             var line=reader.lit.Find(l=>!l.spent);
             Verify(string.Concat(reader.parts).Substring(line.from,line.to-line.from)==rival.Said,"the lit words are what the rival is doing");
             Snap("rival-words",true);
-            // The own card is one move of the pointer away.
-            G.Probe=new Vector2(607,758);
+            int revision=Board.rev;
+            int face=faces.FindIndex(i=>Picks[i].id!=rival.id&&Picks[i].text.Length>0);
+            Verify(face>=0,"a different reply with words");
+            var answer=Picks[faces[face]];
+            if(face>=AskPageSize){BrowseReplies(face/AskPageSize);yield return Drawn;}
+            G.Probe=AskFace(Drawer,face).center;
             yield return Frames(3);
-            Verify(previewPages.id==Picks[faces[0]].id&&preview.id==previewPages.id,"a card in the tray opens under the pointer");
+            Verify(MarkedReply<0&&shownRules==reader&&reader.id==rival.id,
+                "the untouched tray leaves the opposing effect in view");
+            yield return Press("pick/"+face);
+            G.Probe=noPointer;
+            yield return Frames(3);
+            var active=reader.lit.FindAll(l=>!l.spent);
+            Verify(Board.rev==revision&&MarkedReply==faces[face]&&ReaderOpen&&shownRules==reader&&reader.id==answer.id&&active.Count==1,
+                "a face remains selected without playing it");
+            var chosen=active[0];
+            Verify(string.Concat(reader.parts).Substring(chosen.from,chosen.to-chosen.from)==DuelLanguage.Sentence(answer.text,answer.words)&&
+                reader.Start<=chosen.from&&chosen.from<reader.Start+reader.parts[reader.at].Length,
+                "the reader turns to the chosen effect");
+            if(answer.Where is Zone.Unit or Zone.Back){
+                PointAtCard(answer.id,answer.Where==Zone.Unit?answer.slot:-1,answer.side,answer.Where,answer.slot);
+                Verify(answer.id==cardUnderPointer&&pointedAction==null&&pointedSlot==answer.slot,
+                    "the command source and its tray face have the same location");
+            }
+            Snap("reply-words",true);
             G.Probe=noPointer;GUIReset();
         }
         IEnumerator RulesExamples(RulesFonts fonts)
@@ -386,7 +429,8 @@ namespace MemeDuel
                     yield return Frames(3);
                     int pages=reader.parts.Count;
                     Verify(reader.id==id&&reader.language==DuelLanguage.Current&&pages>0,key);
-                    Verify(ReaderFrame.height==178+reader.PageHeight&&reader.PageHeight<=ReaderHeight&&
+                    Verify(ReaderFrame.height==178+reader.PageHeight&&ReaderFrame.xMax<=266&&ReaderFrame.yMax<=530&&
+                        ReaderWidth>=230&&ReaderHeight>=264&&reader.PageHeight<=ReaderHeight&&
                         (pages==1||reader.PageHeight==ReaderHeight),key+" frame follows measured text");
                     if(code=="TG-09")Verify(ReaderFrame.yMax+7<stage.DefendedUI(0).y-80,
                         key+" a short page leaves room for the companion");

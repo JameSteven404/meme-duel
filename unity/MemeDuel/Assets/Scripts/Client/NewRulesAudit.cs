@@ -353,11 +353,12 @@ namespace MemeDuel
             }
             int face=faces.IndexOf(n);
             if(face>=0){
-                for(int k=0;k<40&&face/AskPageSize!=reply/AskPageSize;k++){reply=face;yield return Drawn;}
+                if(face/AskPageSize!=reply/AskPageSize){BrowseReplies(face/AskPageSize);yield return Drawn;}
                 if(filmingMatch)yield return Frames(8);else yield return new WaitForSecondsRealtime(.25f);
                 yield return Drawn;
-                yield return Press("pick/"+face);
-                Verify(reply==face,"the pressed face is chosen");
+                int rev=Board.rev;
+                if(MarkedReply!=n)yield return Press("pick/"+face);
+                Verify(MarkedReply==n&&MarkOnPage&&Board.rev==rev,"mark the exact face without submitting it");
                 yield return ReadCard(p.id);
                 yield return Press(ByEffect?"Kích hoạt":"Chọn");
                 yield break;
@@ -367,8 +368,16 @@ namespace MemeDuel
                 yield return Drawn;
                 yield return Press(word);yield break;
             }
+            if(p.OnTable&&DrawerOpen&&WideAsk&&!DrawerFolded&&!FieldStrip){
+                yield return Press("drawer/fold");
+                Verify(DrawerFolded&&lastPicks==Picks,"expose a field target beside a pile choice");
+            }
             yield return PointAt(p);
-            if(lastPicks==Picks&&picked==n&&!isHint)yield return PointAt(p);
+            if(lastPicks==Picks&&picked==n&&!isHint){
+                if(packet.view.ask.kind=="target"&&p.OnTable)
+                    Verify(Painted(n)&&(!WideAsk||FieldStrip),"the exact field target appears before confirmation");
+                yield return PointAt(p);
+            }
         }
         IEnumerator PointAt(Pick p)
         {

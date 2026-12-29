@@ -13,7 +13,7 @@ namespace MemeDuel
         static readonly int[] frameLimits={30,60,90,120,144,0};
         static readonly string[] qualityNames={"Tiết kiệm","Cân bằng","Cao"};
         static readonly string[] readerLabels={"Thường","Lớn","Rất lớn"};
-        static int ReaderPointSize(int index)=>18+3*Mathf.Clamp(index,0,2);
+        static int ReaderPointSize(int index)=>20+3*Mathf.Clamp(index,0,2);
         int settingsTab;
         int SettingsRows=>settingsTab==2?7:5;
         float SettingsTop(int row)=>Mathf.Round(240+384f*(row+.5f)/SettingsRows-24);

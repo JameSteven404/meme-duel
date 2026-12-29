@@ -221,7 +221,7 @@ namespace MemeDuel
                 string seen="";
                 while(true)
                 {
-                    Verify(!string.IsNullOrEmpty(current)&&fits&&(current==expected?size>=18+3*scale:size==18+3*scale),key+" readable at requested size");
+                    Verify(!string.IsNullOrEmpty(current)&&fits&&(current==expected?size>=20+3*scale:size==20+3*scale),key+" readable at requested size");
                     if(seen.Length==0)Snap(key);
                     seen+=current;
                     Verify(expected.StartsWith(seen,StringComparison.Ordinal),key+" translated page");

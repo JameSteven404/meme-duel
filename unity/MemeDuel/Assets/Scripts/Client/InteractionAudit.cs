@@ -168,7 +168,7 @@ namespace MemeDuel
         static bool Reply(Packet p)=>p.view.ask.kind=="respond"&&!p.view.ask.closing&&p.state.active==1&&
             Array.Exists(p.view.actions,a=>a.act=="activate")&&Array.Exists(p.state.sides[1].units,PublicUnit);
         // Exercise page boundaries without searching hundreds of matches for
-        // four simultaneous effects. Repeat only a visible choice in the QA
+        // six simultaneous effects. Repeat only a visible choice in the QA
         // view. Never confirm it, change the engine, save or record this sheet.
         IEnumerator ReplyPageFixture(Pick ready)
         {
@@ -178,52 +178,106 @@ namespace MemeDuel
             try{
                 Pick Row(int n)=>new Pick{act="activate",side=0,zone=ready.zone,slot=ready.slot,id=ready.id,
                     effect=n,text=ready.text,words=ready.words};
-                var rows=new[]{Row(0),Row(1),Row(2),Row(3),Array.Find(legal,p=>p.act=="pass")};
+                var rows=new[]{Row(0),Row(1),Row(2),Row(3),Row(4),Row(5),Array.Find(legal,p=>p.act=="pass")};
                 view.actions=rows;
                 askedOf=null;
-                ShowSuggestion(3);
+                ShowSuggestion(5);
                 yield return Drawn;
-                Verify(AskPageSize==3&&reply==3&&isHint&&picked==faces[reply]&&
-                    controls.Exists(c=>c.label=="pick/3")&&!controls.Exists(c=>c.label=="pick/0"),
-                    "a suggestion opens the page with that exact effect");
-                Verify(effectNumbers.Count==4&&effectNumbers[0]=="1/4"&&effectNumbers[3]=="4/4",
+                Verify(AskPageSize==5&&reply==5&&isHint&&picked==faces[reply]&&MarkedReply<0&&
+                    controls.Exists(c=>c.label=="pick/5")&&!controls.Exists(c=>c.label=="pick/0")&&
+                    !controls.Exists(c=>c.label=="Kích hoạt"),
+                    "a suggestion opens the right page without selecting an effect");
+                Verify(effectNumbers.Count==6&&effectNumbers[0]=="1/6"&&effectNumbers[5]=="6/6",
                     "different visible effects on one card keep their numbers across pages");
                 Snap("fixture-reply-second");
-                yield return Press("Trước",1);
-                Verify(!isHint&&picked<0&&reply==0&&controls.Exists(c=>c.label=="pick/2")&&
-                    !controls.Exists(c=>c.label=="pick/3"),"paging clears the old suggestion");
+                yield return Press("pick/5");
+                Verify(MarkedReply==5&&MarkOnPage&&Board.rev==rev&&controls.Exists(c=>c.label=="Kích hoạt"),
+                    "one explicit mark enables confirmation");
+                yield return Press("Trước",0);
+                Verify(!isHint&&picked<0&&reply==0&&controls.Exists(c=>c.label=="pick/4")&&
+                    !controls.Exists(c=>c.label=="pick/5")&&MarkedReply==5&&!MarkOnPage&&
+                    !controls.Exists(c=>c.label=="Kích hoạt"),"paging keeps the mark and prevents blind confirmation");
+                var returnLayer=PressLayer;
+                yield return Press("drawer/marked");
+                Verify(reply==5&&MarkOnPage&&Board.rev==rev&&!PressLayer.Equals(returnLayer),
+                    "returning to a mark blocks a double click on the new confirmation button");
+                yield return Press("Trước",0);
+                DecisionKey(KeyCode.Return);
+                Verify(picked==5&&reply==5&&MarkedReply==5&&MarkOnPage&&!Painted(5)&&Board.rev==rev,
+                    "Enter returns to the off-page mark without replacing it or submitting it");
+                yield return Drawn;
+                yield return Press("drawer/fold");
+                Verify(DrawerFolded&&MarkedReply==5&&!ReaderOpen,"folding hides the column without losing the mark");
+                yield return Press("drawer/fold");
+                Verify(!DrawerFolded&&MarkOnPage&&controls.Exists(c=>c.label=="Kích hoạt"),"unfolding keeps confirmation");
+                yield return Press("pick/5");
+                Verify(MarkedReply<0&&reader.id==ready.id&&shownRules==reader&&!controls.Exists(c=>c.label=="Kích hoạt"),
+                    "unchecking leaves the description and disables confirmation");
+                yield return Press("pick/5");
+                Verify(FocusSource(ready.Where,0,ready.slot)&&MarkedReply==5&&replyFocus==rows[5],
+                    "reopening the same source keeps its numbered effect");
+                ShowSuggestion(6);
+                yield return Drawn;
+                Verify(picked==6&&isHint&&MarkedReply<0&&replyFocus==null&&!controls.Exists(c=>c.label=="Kích hoạt"),
+                    "a pass suggestion replaces the previous mark and its activation button");
+                yield return Press("pick/5");
+                yield return Press("pick/5");
+                yield return Press("Trước",0);
                 var previous=G.Drawn;
-                string excerpt=null,heading=null,sourceCard=null;
+                var area=Drawer;
+                bool duplicate=false;
+                string heading=null,sourceCard=null;
                 int headingSize=0,sourceSize=0;
                 try{
                     G.Drawn=(source,rendered,r,style)=>{
                         previous?.Invoke(source,rendered,r,style);
-                        if(r.y==740&&r.height==64&&r.x>=800)excerpt=rendered;
-                        if(r.x==576&&r.y==646){heading=rendered;headingSize=style.fontSize;}
-                        if(r.x==576&&r.y==674){sourceCard=rendered;sourceSize=style.fontSize;}
+                        if(!area.Contains(r.center))return;
+                        if(r.y==area.y+6&&r.x==area.x+16){heading=rendered;headingSize=style.fontSize;}
+                        if(r.y==area.y+34&&r.x==area.x+16){sourceCard=rendered;sourceSize=style.fontSize;}
+                        // Only card faces, numbered badges and controls below the question.
+                        if(r.y>=area.y+64&&r.yMax<=area.y+218&&style.font!=null&&
+                           !string.IsNullOrWhiteSpace(rendered)&&!effectNumbers.Contains(rendered))duplicate=true;
                     };
                     yield return Drawn;
                 }finally{G.Drawn=previous;}
-                Verify(!string.IsNullOrEmpty(excerpt),"the reply has a readable preview");
+                Verify(!duplicate&&ReaderOpen&&shownRules!=null&&shownRules.id==ready.id,
+                    "only the left reader contains the effect text");
+                Verify(area.center.x==800&&area.width>=600&&area.width<=624&&area.yMax<=900&&area.height>=320&&area.height<=350,
+                    "tray centred in the bottom 39 percent of the board");
+                for(int n=0;n<AskPageSize;n++){
+                    Rect face=AskFace(area,n);
+                    Verify(face.width>=91&&face.width<=94&&face.height>=133&&face.height<=137&&area.Contains(face.min)&&area.Contains(face.max)&&
+                        !face.Overlaps(AskButtons(area))&&(n==0||!face.Overlaps(AskFace(area,n-1))),
+                        "large, separate reply face "+n);
+                }
                 if(DuelLanguage.Native){
                     var expected=Question(out var sourceName);
-                    Verify(heading==expected&&headingSize>=15&&sourceName.StartsWith(sourceCard.TrimEnd('…',' '))&&sourceSize>=15,
+                    Verify(heading==expected&&headingSize>=15&&(sourceName.Length==0||sourceCard!=null&&
+                        sourceName.StartsWith(sourceCard.TrimEnd('…',' '))&&sourceSize>=15),
                         "separate question and source above a paged response");
                 }
-                if(DuelLanguage.Native&&excerpt.EndsWith("…",StringComparison.Ordinal))
-                    Verify(excerpt.LastIndexOf('“')<=excerpt.LastIndexOf('”'),"a shortened reply does not leave an open title");
                 Verify(G.ExcerptEnd("Đã xong. Sửa",11)==8&&G.ExcerptEnd("一二三。五六",5)==4&&
                     G.ExcerptEnd("A😺B",2)==1,"sentence ends and surrogate pairs in summaries");
                 Snap("fixture-reply-first");
-                for(int i=0;i<4;i++)DecisionKey(KeyCode.Tab);
+                for(int i=0;i<6;i++)DecisionKey(KeyCode.Tab);
                 yield return Drawn;
-                Verify(picked==3&&reply==3&&controls.Exists(c=>c.label=="pick/3"),
+                Verify(picked==5&&reply==5&&MarkedReply==5&&controls.Exists(c=>c.label=="pick/5"),
                     "focus crosses to the next page without replacing the action");
                 DecisionKey(KeyCode.Tab,true);
-                Verify(picked==2&&reply==2,"reverse navigation crosses back to the previous page");
+                Verify(picked==4&&reply==4&&MarkedReply==4,"reverse navigation crosses back to the previous page");
+                yield return Drawn;
+                // Do not send any of these fixture actions to the engine.
+                var refreshed=(Pick[])rows.Clone();
+                (refreshed[4],refreshed[6])=(refreshed[6],refreshed[4]);
+                view.actions=refreshed;
+                PrepareAsk();
+                Verify(picked<0&&paintedAnswer<0&&MarkedReply==6&&replyFocus==rows[4],
+                    "a refresh keeps the same effect but disarms the old index");
+                view.actions=rows;PrepareAsk();
                 // No drawing or input while checking intentionally ambiguous origins.
                 rows[0].id=rows[1].id=-1;rows[0].side=rows[1].side=1;
                 rows[2].slot=0;rows[3].slot=1;
+                rows[4].slot=rows[5].slot=-1;
                 NumberEffects();
                 Verify(effectNumbers.TrueForAll(s=>s==null),"no badges for hidden opposing cards or distinct copies");
                 rows[0]=Row(0);rows[1]=Row(1);rows[1].side=1;
@@ -277,6 +331,11 @@ namespace MemeDuel
             for(int k=0;k<300&&(!DrawerOpen||trayBoard!=Board||!TraySettled);k++)yield return Drawn;
             Verify(!NextPick,"a new question is guarded");
             var spot=PlaceOf(Zone.Unit,0,Picks[cutPick].slot);
+            if(packet.view.ask.kind=="target"){
+                int rev=Board.rev;
+                yield return HitPoint(spot,"inspect the first field target");
+                Verify(Board.rev==rev&&Aimed(cutPick),"mark the target before paying or resolving");
+            }
             yield return HitPoint(spot,"the first pick");
             Probe=spot;yield return Drawn;
             Verify(packet.view.ask.picked==1&&!NextPick,"a double click is not a second pick");
@@ -487,6 +546,7 @@ namespace MemeDuel
             Verify(Board.active==1&&Asks&&Array.Exists(Picks,p=>p.act=="pass"),"defender has priority");
             int asked=Board.rev;
             yield return Observe("reply-prompt",63);
+            Verify(MarkedReply<0&&!controls.Exists(c=>c.label=="Kích hoạt"),"no answer preselected, including a single candidate");
             Verify(controls.Exists(c=>c.label=="Xem chuỗi")==Board.chain.Length>1,"a single link has no list beside the table");
             if(!recording){
                 yield return Press("drawer/fold");
@@ -496,7 +556,11 @@ namespace MemeDuel
                 Verify(Usable(ready.Where,ready.slot)&&Activates(ready.Where,ready.slot),"what can reply is lit while the tray is folded");
                 yield return Observe("reply-folded");
                 yield return HitPoint(ready.Where==Zone.Hand?CardPoint(ready.slot):PlaceOf(ready.Where,0,ready.slot),"the lit card");
-                Verify(Board.rev==asked&&!DrawerFolded&&SameCard(Picks[faces[reply]],ready),"pressing it opens the tray on that card");
+                Verify(Board.rev==asked&&DrawerFolded&&MarkedReply<0&&selectedId==ready.id&&shownRules?.id==ready.id,
+                    "reading a lit card under a folded tray cannot mark it");
+                yield return Press("drawer/fold");
+                Verify(!DrawerFolded&&MarkedReply<0&&!controls.Exists(c=>c.label=="Kích hoạt"),
+                    "reading before reopening leaves confirmation disabled");
                 yield return Press("Trạng thái sân");
                 yield return Press("ĐỐI THỦ");
                 Verify(statusSeat==1&&statusUnits.Count>0&&statusUnits.TrueForAll(j=>

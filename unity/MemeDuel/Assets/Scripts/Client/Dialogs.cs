@@ -374,10 +374,8 @@ namespace MemeDuel
                 if(valid&&zone!=Zone.Grave&&HoldCard(r,zone,side,i,id,true))return;
                 if(Hit(r,db.Name(id))){
                     if(valid){
-                        int asked=Asks?faces.IndexOf(FirstPick(zone,side,i)):-1;
                         ClosePopup();
-                        if(asked>=0){GUIReset();reply=asked;}
-                        else Select(zone,side,i);
+                        if(!Asks||!FocusSource(zone,side,i))Select(zone,side,i);
                     }else Inspect(id);
                     return;
                 }

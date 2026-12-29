@@ -105,7 +105,8 @@ namespace MemeDuel
             Verify(old.master==1&&old.music==.38f&&old.effects==0&&old.graphicsQuality==2&&old.windowWidth==0&&old.fpsLimit==0&&old.readerScale==0&&
                 old.skin==0&&old.stand==0&&old.ring==0&&old.print==0,
                 "invalid settings fallback");
-            Verify(ReaderPointSize(0)==18&&ReaderPointSize(1)==21&&ReaderPointSize(2)==24,"three effect text sizes");
+            Verify(ReaderPointSize(0)==20&&ReaderPointSize(1)==23&&ReaderPointSize(2)==26&&ReaderPointSize(0)*1.2f>=24,
+                "three effect text sizes, at least 24 px at 1920 × 1080");
             Verify(WindowLimit(1366,728)*9/16<=664&&WindowLimit(1080,1920)<=1044,"window fits small and portrait monitors");
             Verify(FramePacing(0)==(1,-1)&&FramePacing(60)==(0,60)&&FramePacing(144)==(0,144),"desktop FPS pacing");
             Verify(GraphicsPreset(0)==(0,AnisotropicFiltering.Disable)&&GraphicsPreset(1)==(2,AnisotropicFiltering.Enable)&&

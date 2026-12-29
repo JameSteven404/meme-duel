@@ -44,7 +44,9 @@ namespace MemeDuel
         // All that one press can swap under a resting pointer. Tabs, steppers and switches stay out: they may be pressed fast.
         object PressLayer=>(page,overlay,pendingDrop!=null,RoomLocked,deciding,studySummary,clipPage,pendingOutfit!=null,
             resetPending,seeSource,chainFocus<0,logFocus<0,stage.CloseMate,libraryRoom?.PressLayer,
-            bookPage,packSheet,bookTrade!=null,bookProblem,reveal?.summary,reveal?.detail);
+            bookPage,packSheet,bookTrade!=null,bookProblem,reveal?.summary,reveal?.detail,
+            // Returning to a mark puts Activate exactly under the same pointer.
+            page==Place.Arena&&Board!=null&&MarkedReply>=0&&!MarkOnPage);
         bool Carrying=>carry!=null&&carry.moving;
         Rect ActivateHere=>R(722,stage.ToUI(Vector3.zero).y-40,156,79);
         CardPointer CardEvent
