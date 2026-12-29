@@ -440,7 +440,8 @@ namespace MemeDuel
             else if(page==Place.Framing){LeaveFraming();}
             else if(page==Place.ClipRoom)Change(clipFromLibrary?Place.Library:Place.Archive);
             else if(page==Place.Library){EscapeLibrary();}
-            else if(page==Place.Lines)Change(Place.Chapters);
+            // However the last ending is left, the season closes on its prizes.
+            else if(page==Place.Lines){if(part==1&&episode==7)EndTalk();else Change(Place.Chapters);}
             else Home();
         }
         void ToggleScreen(){TogglePlayerFullscreen();}

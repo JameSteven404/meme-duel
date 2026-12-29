@@ -378,6 +378,8 @@ namespace MemeDuel
             Verify(recordingCaption==null,"leaving the shelf clears the caption");
             File.WriteAllLines(Path.Combine(audit,"matches.csv"),counts);
             Change(Place.Chapters);chaptersPick=7;yield return Drawn;yield return Drawn;Snap("unlocked");
+            Home();BeginLines(7,1);Back();
+            Verify(page==Place.Chapters&&overlay==Overlay.Souvenirs,"leaving the last ending early shows the prizes, too");ClosePopup();
             Home();BeginLines(7,1);while(page==Place.Lines)TalkNext();
             Verify(page==Place.Chapters&&overlay==Overlay.Souvenirs&&tokenPick==7&&PrizeCount()==8,"the last ending shows every prize");
             yield return Drawn;yield return Drawn;Snap("trophies");ClosePopup();

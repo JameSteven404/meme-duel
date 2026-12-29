@@ -173,8 +173,8 @@ namespace MemeDuel
             if(Arrow(R(48,32,48,48),-1))Back();
             Text(R(120,32,264,48),"TẬP "+(episode+1).ToString("00")+"     /     "+Current.scene.ToUpperInvariant(),15,Mint,Face.Bold,TextAnchor.MiddleLeft,false,12);
             if(Button(R(1320,32,232,48),part==0?"Bỏ qua đoạn thoại":"Về danh sách tập",null,true,15)){
-                if(part==0||part==1&&episode==7){EndTalk();return;}
-                Change(Place.Chapters);return;
+                if(part==0)EndTalk();else Back();
+                return;
             }
             Mid(R(384,28,832,56),Current.title,41,Ivory,Face.Smash,23);
             float percent=deciding?1:Mathf.Min(1,(lineNumber+1f)/dialogue.Length);
