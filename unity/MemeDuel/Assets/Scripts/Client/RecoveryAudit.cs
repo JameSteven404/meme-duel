@@ -506,6 +506,22 @@ namespace MemeDuel
             Debug.Log("Chapter retry PASS • restored deal, fresh deal, same decks and seat");
             DamagedContent(chapter);
             Home();
+            // A duel saved by the rules before these: said once, taken off the menu, never thrown away.
+            {
+                var old=JsonUtility.FromJson<MatchFile>(first);
+                old.tape.version=Tape.Current-1;
+                string bytes=JsonUtility.ToJson(old);
+                foreach(string end in new[]{"",".bak"})File.WriteAllText(table+end,bytes);
+                Verify(!Ongoing("table"),"a duel of older rules is not offered");
+                TellUnopened();
+                Verify(toast==OldSave,"the menu says why it is gone");
+                yield return Drawn;Snap("older-rules");
+                profile.home=db.Preset("meo");profile.custom=null;
+                StartGame(-1,true);EndDeal();FinishMoveSave();
+                Verify(match.tape.version==Tape.Current&&Ongoing("table"),"a new duel takes the slot");
+                Verify(Array.Exists(Directory.GetFiles(Journal.Root,"table.json.old-*.json"),p=>File.ReadAllText(p)==bytes),"the older duel is kept");
+                Home();
+            }
             Debug.Log("Recovery PASS • profile, slots, retry, backup, corrupt data, nested pause, progress, photo repair and unsaved edits");
         }
     }
