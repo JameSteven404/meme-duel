@@ -857,7 +857,7 @@ DEF|근성
 解放“Magikarp Dùng Splash!”|请“Magikarp Dùng Splash!”让位，
 要求解放Magikarp|要求Magikarp让位
 解放(素材|它|手牌里的Magikarp|Magikarp Dùng Splash!)|=>|请$1让位
-解放(1只 Eevee 或 Ditto|1只 Magikarp)|=>|请$1 让位
+解放(1只 \w+ 或 Ditto|1只 Magikarp)|=>|请$1 让位
 解放(?=Eevee或Ditto来)|用
 Eevee或Ditto来召唤|Eevee或Ditto让位来召唤
 上级召唤|让位召唤
@@ -1072,7 +1072,7 @@ LP必须高于|粉丝必须多于
 解放「Magikarp Dùng Splash!」|請「Magikarp Dùng Splash!」讓位，
 要解放Magikarp|要Magikarp讓位
 解放(素材|牠|手牌裡的Magikarp|Magikarp Dùng Splash!)|=>|請$1讓位
-解放(1隻 Eevee 或 Ditto|1隻 Magikarp)|=>|請$1 讓位
+解放(1隻 \w+ 或 Ditto|1隻 Magikarp)|=>|請$1 讓位
 解放Eevee或Ditto來|用Eevee或Ditto讓位來
 上級|讓位
 解放|讓位
