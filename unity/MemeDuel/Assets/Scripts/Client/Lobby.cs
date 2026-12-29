@@ -229,7 +229,7 @@ namespace MemeDuel
             var example=MenuCover(settingsAway?1:0,selected,d);
             const float left=720,right=1552;
             Border(R(left,136,right-left,416),Panel,Thin,6,2);
-            var face=R(left+24,160,229,368);
+            var face=R(left+24,176,229,229f*Prints.FaceH/Prints.FaceW);
             prints.DrawFace(face,example,11);
             if(Hit(face,"Chi tiết chủ lực"))Inspect(example);
             const float x=1000,w=528;
