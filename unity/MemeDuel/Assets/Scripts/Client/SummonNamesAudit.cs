@@ -104,6 +104,7 @@ namespace MemeDuel
                     // The caption of a summon is one row in each language, never two words put side by side.
                     foreach(string style in DuelStage.Styles)
                         Verify(DuelLanguage.Native||DuelLanguage.Exact("Triệu hồi "+style)!="Triệu hồi "+style,style+" caption in "+code);
+                    Verify(DuelLanguage.Native||DuelLanguage.Exact("CỔNG")!="CỔNG","the gate of the story has a name in "+code);
                     libraryRoom.CheckNameSearch();
                     Verify(DuelLanguage.Exact("Tuner")=="DJ","one word for the tuner in "+code);
                     // A rule never ends inside a word, "Verteidigungsposition" once became "Chillsposition".
