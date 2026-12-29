@@ -166,8 +166,19 @@ namespace MemeDuel
                 foreach(string gap in new[]{" ","   "})Add("LINK"+gap+n,link.ToUpperInvariant()+gap+prefix+n);
             }
             // The message that quotes a deck name, which can hold any word.
-            Array.Resize(ref formats,formats.Length+1);
-            formats[formats.Length-1]=new Pattern{chunks=new[]{"Đã chọn bộ ","."},kinds=new[]{"deck"},value=Exact("Đã chọn bộ")+" {0}."};
+            int at=formats.Length;
+            Array.Resize(ref formats,at+(index==1?4:1));
+            formats[at++]=new Pattern{chunks=new[]{"Đã chọn bộ ","."},kinds=new[]{"deck"},value=Exact("Đã chọn bộ")+" {0}."};
+            // Saved decks can fail legal_deck even if the current editor
+            // prevents making that change. A quoted name may contain quotes.
+            if(index==1){
+                formats[at++]=new Pattern{chunks=new[]{"Main Deck có "," lá, phải từ 40 tới 60."},kinds=new[]{"num"},
+                    value=Exact("Bộ chính")+": {0} (40–60 required)."};
+                formats[at++]=new Pattern{chunks=new[]{"Extra Deck có "," lá, tối đa 15."},kinds=new[]{"num"},
+                    value=Exact("Bộ phụ")+": {0} (maximum 15)."};
+                formats[at]=new Pattern{chunks=new[]{"Bộ bài có "," lá \"","\", tối đa 3."},kinds=new[]{"num","raw"},
+                    value=Exact("Bộ bài")+": {0} copies of “{1}”. Maximum: 3."};
+            }
             foreach(var p in labels){
                 if(p.Key.Length<2||p.Key.Length>200||p.Key==p.Value||fixedNames.Contains(p.Key))continue;
                 char first=p.Key[0];

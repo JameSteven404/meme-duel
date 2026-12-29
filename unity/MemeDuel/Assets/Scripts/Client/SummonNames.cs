@@ -92,6 +92,7 @@ BR-E5|Chimpanzini Bananini (Dung Hợp)|Chimpanzini Bananini (Cắt Ghép)";
         static readonly Dictionary<string,string[]> labels=new Dictionary<string,string[]>();
         static readonly Dictionary<string,string[]> terms=new Dictionary<string,string[]>();
         static readonly Dictionary<string,string[]> titles=new Dictionary<string,string[]>();
+        internal static readonly string[] HighRank,HighLink;
         static SummonNames()
         {
             foreach(string row in Vocabulary.Split('\n')){
@@ -99,6 +100,8 @@ BR-E5|Chimpanzini Bananini (Dung Hợp)|Chimpanzini Bananini (Cắt Ghép)";
                 terms.Add(cells[0],cells);
                 labels.Add(cells[1],cells);
             }
+            HighRank=new[]{Expand("~rank cao",0),Expand("Highest ~rank",1)};
+            HighLink=new[]{Expand("~link cao",0),Expand("Highest ~link Rating",1)};
             foreach(string row in Titles.Split('\n')){
                 var cells=row.TrimEnd('\r').Split('|');
                 titles.Add(cells[0],cells);
@@ -144,6 +147,7 @@ Gọi lật|~flip
 Gọi (Dung hợp|Đồng bộ|Nghi lễ|Link|Xyz|Con lắc)|=>|Triệu hồi $1
 gọi (thường|đặc biệt|lật|Dung hợp|Đồng bộ|Nghi lễ|Link|Xyz|Con lắc)|=>|triệu hồi $1
 \b([Đđ]ược|[Đđ]ang|[Ss]ắp|[Vv]ừa) gọi\b(?! là)|=>|$1 triệu hồi
+\b([Vv]ô hiệu) lượt gọi đó\b|$1 lần triệu hồi đó
 Triệu hồi (Cao cấp|tế)\b|=>|~advance
 TRIỆU HỒI CAO CẤP|~ADVANCE
 ^CAO CẤP(?= +/|$)|=>|~TRIBUTE
@@ -173,6 +177,10 @@ CON LẮC|~PENDULUM
 (?:PHA )?CHÍNH 1\b|~FIRST
 (?:PHA )?CHÍNH 2\b|~SECOND
 [Pp]ha [Cc]hính\b|Pha Chính
+\b(phá (?:một )?quái) trong giao tranh(?=[,:]|$)|=>|$1 bằng chiến đấu
+\bsát thương trong giao tranh(?= do lá này\b)|sát thương chiến đấu
+\bthắng giao tranh$|hạ quái đối thủ
+^Giao tranh và đáp trả$|Chiến đấu và đáp trả
 (?:[Pp]ha )?[Gg]iao tranh\b|~battle
 (?:PHA )?GIAO TRANH\b|~BATTLE
 [Pp]ha [Cc]hiến đấu\b|~battle
@@ -185,10 +193,13 @@ CON LẮC|~PENDULUM
 (?<=• )Rút bài$|~draw
 (?<=• )Chờ$|~standby
 (?<=• )Kết thúc$|~end
+^Main Deck(?= có \d+ lá, phải từ 40 tới 60\.$)|~main
+^Extra Deck(?= có \d+ lá, tối đa 15\.$)|~extra
 \b[Bb]ộ chính\b|~main
 BỘ CHÍNH|~MAIN
 \b[Bb]ộ phụ\b|~extra
 BỘ PHỤ|~EXTRA
+(^|/ +)(\d+|\{\d+\}) (?:lá )?chính +/ +(\d+|\{\d+\}) (?:lá )?phụ$|=>|$1~main: $2 / ~extra: $3
 \blá phụ\b|lá trong ~extra
 (?<=[\d}]) phụ$| ~extra
 ^BỘ(?= +\d|$)|=>|~DECK
@@ -200,6 +211,7 @@ MAIN 1\b|~FIRST
 MAIN 2\b|~SECOND
 ^EXTRA$|~EXTRA
 ^DECK$|~DECK
+^Main \{0\} +/ +Extra \{1\}$|~main {0} / ~extra {1}
 ^Extra(?= \{|$)|=>|~extra
 ([Ee])nter [Bb]attle(?! Phase)\b|$1nter ~battle
 Count both legs|Count both kicks

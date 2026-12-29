@@ -119,8 +119,25 @@ namespace MemeDuel
                             (Phase("draw"),"Pha Rút","Draw Phase"),(Phase("standby"),"Pha Chờ","Standby Phase"),
                             (Phase("main"),"Pha Chính 1","Main Phase 1"),(Phase("battle"),"Pha Chiến đấu","Battle Phase"),
                             (Phase("encore"),"Pha Chính 2","Main Phase 2"),(Phase("end"),"Pha Kết thúc","End Phase"),
+                            ("1 chính   /   0 phụ","Bộ bài chính: 1 / Bộ bài phụ: 0","Main Deck 1 / Extra Deck 0"),
+                            ("2 chính   /   15 phụ","Bộ bài chính: 2 / Bộ bài phụ: 15","Main Deck 2 / Extra Deck 15"),
+                            ("40 lá chính    /    6 lá phụ","Bộ bài chính: 40 / Bộ bài phụ: 6","Main Deck 40    /    Extra Deck 6"),
+                            ("Thú cưng    /    40 chính    /    6 phụ","Thú cưng    /    Bộ bài chính: 40 / Bộ bài phụ: 6","Pets    /    Main Deck 40    /    Extra Deck 6"),
+                            ("Giao tranh và đáp trả","Chiến đấu và đáp trả","Battle and responses"),
+                            ("Main Deck có 61 lá, phải từ 40 tới 60.","Bộ bài chính có 61 lá, phải từ 40 tới 60.","Main Deck: 61 (40–60 required)."),
+                            ("Extra Deck có 16 lá, tối đa 15.","Bộ bài phụ có 16 lá, tối đa 15.","Extra Deck: 16 (maximum 15)."),
+                            ("Thiếu 1 lá chính","Thiếu 1 lá chính","Main Deck short by 1"),
                             ("Link 3","Liên kết 3","Link 3"),("Công","Công","ATK"),("Thủ","Thủ","DEF"),("Cấp","Cấp","Level"),("LP","Điểm sống","LP")})
                             Verify(DuelLanguage.Display(source)==(code=="vi"?vi:en),code+" • "+source+" => "+DuelLanguage.Display(source));
+                        string four="Bộ bài có 4 lá \"Mèo \"Hả?\"\", tối đa 3.";
+                        Verify(DuelLanguage.Display(four)==(code=="vi"?four:"Deck: 4 copies of “"+db.Shown(db.Id("MM-01"))+"”. Maximum: 3."),
+                            code+" • "+DuelLanguage.Display(four));
+                        foreach(var (id,native,english) in new[]{
+                            ("BD-E4","phá một quái bằng chiến đấu","destroys a monster in battle"),
+                            ("JJ2","chịu sát thương chiến đấu do lá này","takes damage in battle from this card"),
+                            ("PK14","vô hiệu lần triệu hồi đó","negate that summon"),
+                            ("PJ21","kết thúc Pha Chiến đấu","end the Battle Phase")})
+                            Verify(DuelLanguage.Exact(db.cards[db.Id(id)].text).Contains(code=="vi"?native:english),code+" • "+id);
                         if(code=="en")foreach(var card in db.cards)if(!card.original.held&&!string.IsNullOrEmpty(card.text))
                             Verify(!oldEnglish.IsMatch(DuelLanguage.Exact(card.text)),"English rules "+card.original.code+" • "+DuelLanguage.Exact(card.text));
                     }
@@ -170,6 +187,21 @@ namespace MemeDuel
         // A card answers to its name on screen and to its Vietnamese one.
         internal void CheckNameSearch()
         {
+            if(DuelLanguage.Code is "vi" or "en"){
+                foreach(var (style,vi,en) in new[]{("Xyz","Hạng cao","Highest Rank"),("Link","Liên kết cao","Highest Link Rating"),("Dung hợp","Cấp cao","Highest Level")}){
+                    int filter=Array.IndexOf(Types,style);
+                    string label=DuelLanguage.Display(OrderLabel(4,filter));
+                    if(filter<0||label!=(DuelLanguage.Native?vi:en)||OrderLabel(3,filter)!=Orders[3])
+                        throw new Exception(DuelLanguage.Code+" • "+style+" • "+label);
+                }
+                foreach(string key in new[]{"PK13","TG-13","PK5"}){
+                    var entry=db.cards[db.Id(key)];
+                    string shown=Clans.Line(entry,TypeLabel(entry));
+                    string expected=key=="PK5"?DuelLanguage.Exact(Clans.Name(entry))+" • "+DuelLanguage.Exact("Nghi lễ"):
+                        DuelLanguage.Native?"Phép Nghi thức":"Ritual Spell";
+                    if(shown!=expected)throw new Exception(DuelLanguage.Code+" • "+key+" • "+shown);
+                }
+            }
             for(int id=0;id<db.cards.Length;id+=9)if(!db.cards[id].original.held)foreach(string name in new[]{db.Shown(id),db.Name(id)}){
                 query=name;Filter();
                 if(!results.Contains(id))throw new Exception(DuelLanguage.Code+" search "+db.cards[id].original.code+" by "+name);

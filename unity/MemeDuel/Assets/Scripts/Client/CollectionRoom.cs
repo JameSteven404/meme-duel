@@ -314,6 +314,16 @@ namespace MemeDuel
             return b.ToString();
         }
 
+        static string OrderLabel(int sort, int filter)
+        {
+            if (sort != 4 || DuelLanguage.Current > 1) return Orders[sort];
+            return Types[filter] switch {
+                "Xyz" => SummonNames.HighRank[DuelLanguage.Current],
+                "Link" => SummonNames.HighLink[DuelLanguage.Current],
+                _ => Orders[sort]
+            };
+        }
+
         static string TypeLabel(Entry c)
         {
             switch (c.style)
@@ -323,7 +333,7 @@ namespace MemeDuel
                 case "xyz": return "Xyz";
                 case "link": return "Link";
                 case "effect": return "Quái hiệu ứng";
-                case "ritual": return c.Kind + " Nghi lễ";
+                case "ritual": return Prints.TypeLabel(c);
                 case "continuous": return c.Kind + " liên tục";
                 case "counter": return "Bẫy phản công";
                 case "quickplay": return "Phép nhanh";
@@ -1516,7 +1526,7 @@ namespace MemeDuel
             if (q != query) { query = q; Filter(); }
             if (!isEditor) ArtFilters(R(x + field + 16, 128, 544, 48));
             gridProbe?.Invoke("filters");
-            if (Button(isEditor ? R(end - 392, 128, 136, 48) : R(end - 136, 184, 136, 40), Orders[order], null, true, 16))
+            if (Button(isEditor ? R(end - 392, 128, 136, 48) : R(end - 136, 184, 136, 40), OrderLabel(order, type), null, true, 16))
             {
                 order = (order + 1) % Orders.Length;
                 Filter();
@@ -2039,7 +2049,7 @@ namespace MemeDuel
             {
                 float left = r.x + 149;
                 Text(R(left, r.y + 12, 231, pending > 0 ? 42 : 55), DuelLanguage.DeckName(deck.name), 19, Ivory, Face.Bold, TextAnchor.UpperLeft, true, 12, true);
-                Text(R(left, r.y + (pending > 0 ? 54 : 70), 233, 24), count, 15, Pale, Face.Plain);
+                Text(R(left, r.y + (pending > 0 ? 54 : 70), 233, 24), count, 15, Pale, Face.Plain, TextAnchor.MiddleLeft, false, 11);
                 if (pending > 0)
                     Text(R(left, r.y + 78, 233, 24), "Chờ ảnh  " + pending, 15, Sun, Face.Bold);
                 Text(R(left, r.y + 103, 134, 32), active ? "Đang mở" : "Mở bộ", 16, Mint, Face.Bold);
