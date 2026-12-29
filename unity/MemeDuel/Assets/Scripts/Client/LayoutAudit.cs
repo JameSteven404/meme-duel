@@ -141,7 +141,8 @@ namespace MemeDuel
             Pop(Overlay.ConfirmChapter);yield return Laid("replace-story");ClosePopup();
             storyPending=menuStory!=null;
             Pop(Overlay.Souvenirs);yield return Laid("souvenirs");ClosePopup();
-            BeginLines(0,0);yield return Laid("story-lines");
+            // The gate speaks third, under a name of its own in each language.
+            BeginLines(0,0);TalkNext();TalkNext();yield return Laid("story-lines");
             Home();
             for(int tab=0;tab<3;tab++){Pop(Overlay.Options);settingsTab=tab;yield return Laid("settings-"+tab);}
             ClosePopup();

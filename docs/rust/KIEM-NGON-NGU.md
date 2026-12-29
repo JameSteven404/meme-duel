@@ -34,7 +34,7 @@ Mỗi lá có tên riêng ở từng ngôn ngữ, ghi theo mã trong [card-names
 - Meme đã có tên quen ở nước đó thì dùng đúng tên ấy. Câu tiếng Anh mà người ở đó vẫn nói bằng tiếng Anh thì để nguyên. Câu đùa chỉ người Việt hiểu thì viết lại cho người bản xứ cười được, không dịch từng chữ.
 - Tối đa 46 cột chữ Latin hoặc 20 chữ Đông Á. Hai lá không trùng tên trong cùng một tiếng, và không lấy tên tiếng Việt của lá khác.
 - Lõi, bản lưu, bộ bài và mạng LAN vẫn dùng mã và tên tiếng Việt. Game chỉ đổi tên lúc vẽ, qua `DuelLanguage.CardName`. Chỗ nào vẽ nguyên văn (`verbatim`) thì gọi `db.Shown(id)`.
-- Câu dịch cứ ghi tên lá, tên hệ bằng tiếng Việt như câu gốc. `languages.mjs` tự thay bằng tên của ngôn ngữ đó lúc đóng gói, kể cả trợ từ tiếng Hàn đi sau. Thêm `--quoted` để liệt kê câu có tên chưa khớp.
+- Câu dịch cứ ghi tên lá, tên hệ bằng tiếng Việt như câu gốc. `languages.mjs` tự thay bằng tên của ngôn ngữ đó lúc đóng gói, kể cả trợ từ tiếng Hàn đi sau, và đánh dấu tên lá để `SummonNames.Apply` không đổi chữ bên trong tên. Thêm `--quoted` để liệt kê câu có tên chưa khớp.
 - Ô tìm kiếm nhận cả tên đang hiện lẫn tên tiếng Việt.
 - Thêm chữ Nhật, Hàn, Trung mới thì dựng lại phông. Mặt lá in sẵn tiếng Việt: các tiếng khác phủ nền trống `Studio/plate-*.bytes` do `print.mjs` tạo rồi viết tên mới lên.
 

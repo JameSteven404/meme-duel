@@ -9,6 +9,16 @@ const rules=table.match(/\/\/ vi\r?\n@"([^"]+)"/)[1].split(/\r?\n/).filter(Boole
   return [new RegExp(line.slice(0,at).replaceAll('\\b',edge),'gu'),line.slice(at+(cut<0?1:4)).replaceAll('␠',' ')];
 });
 export const renamed=text=>text&&rules.reduce((value,[find,put])=>value.replace(find,put),text);
+// Korean endings follow the last sound of the word before them, also past a closing quote or the \u0002 of languages.mjs.
+export function ending(before,rest){
+  const last=before.match(/[\p{L}\p{N}](?=[^\p{L}\p{N}]*$)/u)?.[0];
+  if(!/[가-힣]/.test(last??''))return rest;
+  const sound=(last.charCodeAt(0)-0xac00)%28;
+  return rest.replace(/^([\p{Pe}\p{Pf}"'\u0002]*)(은|는|이|가|을|를|과|와|으로|로)(?![가-힣])/u,(all,close,now)=>{
+    const [closed,open]=[['은','는'],['이','가'],['을','를'],['과','와'],['으로','로']].find(e=>e.includes(now));
+    return close+(sound&&!(closed==='으로'&&sound===8)?closed:open);
+  });
+}
 export const search=table.match(/Search=([^;]+);/)[1].replace(/"\+\s*"/g,'').slice(1,-1).split('\\n');
 // Fusion, synchro, xyz, ritual, link, pendulum, as #rrggbb.
 export const bands=table.match(/Band=\{([^}]+)\}/)[1].split(',').map(value=>value.trim().replace('0x','#'));

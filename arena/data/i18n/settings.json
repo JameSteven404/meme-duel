@@ -37,7 +37,7 @@
    "Cada jogador tem 5 minutos para pensar. Se acabarem, você perde.",
    "Chacun a 5 minutes de réflexion. À zéro, vous perdez.",
    "Jeder hat 5 Minuten Bedenkzeit. Bei null verlierst du.",
-   "Ognuno ha 5 minuti per pensare. A zero, perdi."
+   "Ognuno ha 5 minuti per pensare. Se il tempo scade, perdi."
   ],
   "bot.easy": [
    "Dễ",
@@ -328,15 +328,15 @@
   "limitHint": [
    "VSync đang tắt. Chọn Tiết kiệm để giảm tải đồ họa hoặc Cao để làm mịn cạnh lá bài.",
    "VSync is off. Choose Performance to reduce GPU load or High for smoother card edges.",
-   "VSyncはオフです。軽量で描画負荷を抑え、高画質でカードの輪郭をなめらかにします。",
+   "VSyncはオフです。「軽量」は描画負荷を抑え、「高画質」はカードの輪郭をなめらかにします。",
    "VSync가 꺼져 있습니다. 성능 우선은 그래픽 부하를 줄이고 높음은 카드 가장자리를 매끄럽게 합니다.",
-   "VSync 已关闭。选择性能优先可减轻显卡负担，选择高可让卡牌边缘更平滑。",
-   "VSync 已關閉。選擇效能優先可減輕顯示卡負擔，選擇高可讓卡牌邊緣更平滑。",
+   "VSync 已关闭。选“性能优先”可减轻显卡负担，选“高”可让卡牌边缘更平滑。",
+   "VSync 已關閉。選擇「效能優先」可減輕顯示卡負擔，選擇「高」可讓卡牌邊緣更平滑。",
    "VSync está desactivado. Rendimiento reduce la carga gráfica y Alta suaviza los bordes de las cartas.",
    "VSync está desativado. Desempenho reduz a carga gráfica e Alta suaviza as bordas das cartas.",
    "VSync est désactivée. Le mode Performance réduit la charge graphique. La qualité élevée lisse les bords des cartes.",
    "VSync ist aus. Leistung entlastet die Grafikkarte. Hoch sorgt für glattere Kartenränder.",
-   "VSync è disattivato. Prestazioni alleggerisce il carico grafico. Alta rende più uniformi i bordi delle carte."
+   "VSync è disattivato. Scegli «Prestazioni» per alleggerire la GPU o «Alta» per bordi delle carte più uniformi."
   ],
   "rollback": [
    "Màn hình sẽ trở về như cũ nếu bạn không xác nhận.",

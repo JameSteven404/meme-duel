@@ -272,7 +272,7 @@ as material or Tribute|as material or to Make Room
 Tribute monsters with Levels from your hand or field\.|Memes with Hype from your hand or field Make Room.
 Do not Tribute unnecessary monsters|No extra memes may Make Room
 Tribute 1 Magikarp for|1 Magikarp Makes Room for
-Tribute (1 Eevee or Ditto|1 Magikarp) from your hand or field|=>|$1 from your hand or field Makes Room
+Tribute (1 \w+ or Ditto|1 Magikarp) from your hand or field|=>|$1 from your hand or field Makes Room
 Tribute monsters from hand or field with a total Level of at least (\d)\. No extra Tributes|Memes from hand or field Make Room, with at least $1 total Hype. No extras
 Tribute at least (\d) Levels for|memes with at least $1 total Hype Make Room for
 You usually need 1 Tribute for Levels|Usually, 1 meme must Make Room for Hype
@@ -857,7 +857,7 @@ DEF|근성
 解放“Magikarp Dùng Splash!”|请“Magikarp Dùng Splash!”让位，
 要求解放Magikarp|要求Magikarp让位
 解放(素材|它|手牌里的Magikarp|Magikarp Dùng Splash!)|=>|请$1让位
-解放(1只 Eevee 或 Ditto|1只 Magikarp)|=>|请$1 让位
+解放(1只 \w+ 或 Ditto|1只 Magikarp)|=>|请$1 让位
 解放(?=Eevee或Ditto来)|用
 Eevee或Ditto来召唤|Eevee或Ditto让位来召唤
 上级召唤|让位召唤
@@ -924,8 +924,8 @@ LP必须高于|粉丝必须多于
 同等级怪兽|同人气的怪兽
 有等级的|有人气值的
 等级|人气
-(\d+)星?([至到])(\d+)星(?=关联)|=>|人气$1$2$3的
-(\d+)星?([至到])(\d+)星|=>|人气$1$2$3
+(\d+)星?([至到–])(\d+)星(?=关联)|=>|人气$1$2$3的
+(\d+)星?([至到–])(\d+)星|=>|人气$1$2$3
 至少(\d+)星|人气至少$1
 (\d+)星和(\d+)星的(?=猫)|=>|人气$1和$2的
 (\d+)星(?=DJ|猫|学生|球员|关联|Chipi)|=>|人气$1的
@@ -1072,7 +1072,7 @@ LP必须高于|粉丝必须多于
 解放「Magikarp Dùng Splash!」|請「Magikarp Dùng Splash!」讓位，
 要解放Magikarp|要Magikarp讓位
 解放(素材|牠|手牌裡的Magikarp|Magikarp Dùng Splash!)|=>|請$1讓位
-解放(1隻 Eevee 或 Ditto|1隻 Magikarp)|=>|請$1 讓位
+解放(1隻 \w+ 或 Ditto|1隻 Magikarp)|=>|請$1 讓位
 解放Eevee或Ditto來|用Eevee或Ditto讓位來
 上級|讓位
 解放|讓位
@@ -1137,8 +1137,8 @@ LP必須高於|粉絲必須多於
 同等級怪獸|同人氣的怪獸
 有等級的|有人氣值的
 等級|人氣
-(\d+)星?([至到])(\d+)星(?=相關)|=>|人氣$1$2$3的
-(\d+)星?([至到])(\d+)星|=>|人氣$1$2$3
+(\d+)星?([至到–])(\d+)星(?=相關)|=>|人氣$1$2$3的
+(\d+)星?([至到–])(\d+)星|=>|人氣$1$2$3
 至少(\d+)星|人氣至少$1
 (\d+)星(?=DJ|貓|學生|球員|相關|Chipi)|=>|人氣$1的
 (\d+)星|人氣$1
@@ -2073,7 +2073,7 @@ außer Link\b|außer einem Gruppenmonster
 Link und\b|Gruppen und
 Linkzahl|Gruppengröße
 Mit Link (\d)|Mit der Gruppe x$1
-(für|eschwöre) Link (\d)(?= [A-Z])|=>|$1 die Gruppe x$2
+(für|eschwöre) Link (\d)(?= \p{Lu})|=>|$1 die Gruppe x$2
 (für|eschwöre) Link (\d)|=>|$1 eine Gruppe x$2
 Fusioniere|Montiere
 Fusions?|Montage
@@ -2670,6 +2670,7 @@ mostr[oi]\b|meme
 \bI (?=Hype\b)|=>|Gli␠
 \b([Aa]|[Dd]a|[Dd]e|[Nn]e|[Ss]u|)gli (?=(Fan|Diss)\b)|=>|$1i␠",
         };
+        static readonly Regex quoted=new Regex("\u0002([^\u0002]*)\u0002",RegexOptions.CultureInvariant);
         static readonly (Regex gate,Regex find,string put)[][] ready=new (Regex,Regex,string)[rules.Length][];
 
         // The Vietnamese key decides which rules see a line. A translated line that only says
@@ -2677,6 +2678,9 @@ mostr[oi]\b|meme
         public static string Apply(int language,string key,string text)
         {
             if(string.IsNullOrEmpty(text))return text;
+            // languages.mjs marks the cards a line quotes. Each is one capital letter to the rules, so none reads the words of a name.
+            var names=new List<string>();
+            if(text.IndexOf('\u0002')>=0)text=quoted.Replace(text,m=>{names.Add(m.Groups[1].Value);return ((char)('А'+names.Count-1)).ToString();});
             Regex last=null;bool open=true;
             foreach(var (gate,find,put) in ready[language]??=Read(rules[language])){
                 if(gate!=last){last=gate;open=gate==null||gate.IsMatch(key);}
@@ -2684,6 +2688,7 @@ mostr[oi]\b|meme
                 // unsuccessful Replace still prepares replacement bookkeeping.
                 if(open&&find.IsMatch(text))text=find.Replace(text,put);
             }
+            for(int i=0;i<names.Count;i++)text=text.Replace(((char)('А'+i)).ToString(),names[i]);
             return text;
         }
         static (Regex,Regex,string)[] Read(string source)

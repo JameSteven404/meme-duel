@@ -777,7 +777,7 @@
       "En curso • Paso ",
       "Em andamento • Passo ",
       "En cours • Étape ",
-      "In Arbeit • Schritt ",
+      "Läuft • Schritt ",
       "In corso • Passo "
     ],
     "study.61": [
@@ -800,10 +800,10 @@
       "단계 연습",
       " 个练习步骤",
       " 個練習步驟",
-      " paso(s) de práctica",
-      " passo(s) de treino",
+      " pasos de práctica",
+      " passos de treino",
       " étape(s) de pratique",
-      " Übungsschritt(e)",
+      " Übungsschritte",
       " passi di pratica"
     ],
     "study.63": [
@@ -927,7 +927,7 @@
       "Tự thử một ván với máy",
       "Try a duel against the bot",
       "CPUと対戦してみよう",
-      "봇과 대결해 보세요",
+      "봇과 대전해 보세요",
       "试试和电脑对战",
       "試試與電腦對戰",
       "Juega un duelo contra el bot",

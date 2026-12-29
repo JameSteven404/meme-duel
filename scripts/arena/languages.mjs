@@ -4,14 +4,15 @@ import {readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'n
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-import {renamed} from './names.mjs';
+import {ending,renamed} from './names.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const data=join(root,'arena/data');
 const dir=join(data,'i18n');
 const read=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''));
 const args=process.argv.slice(2);
-const output=join(root,'unity/MemeDuel/Assets/Resources/GameArt');
+// --unity [folder] writes what the player loads.
+const output=args[args.indexOf('--unity')+1]??join(root,'unity/MemeDuel/Assets/Resources/GameArt');
 const locales=['vi','en','ja','ko','zh-Hans','zh-Hant','es-419','pt-BR','fr','de','it'];
 const tags=s=>(s.match(/\{[0-9]+\}/g)??[]).sort();
 const clean=s=>typeof s==='string'&&s.trim()&&!s.includes('\ufffd');
@@ -111,29 +112,21 @@ for(const [i,locale] of locales.entries()){
 // A translated sentence can quote a card or a theme by its Vietnamese name. It gets the name the player sees on the card.
 const called=new Map();
 for(const c of read(join(data,'source.json')).cards)for(const name of [c.name,effects.get(c.code),printed.get(c.code)])if(name)called.set(name,named.names[c.code]);
-for(const [key,row] of Object.entries(read(join(dir,'cards.json')).messages))if(key.startsWith('family.')&&!called.has(row[0]))called.set(row[0],row);
+const themes=new Set();
+for(const [key,row] of Object.entries(read(join(dir,'cards.json')).messages))if(key.startsWith('family.')&&!called.has(row[0])){called.set(row[0],row);themes.add(row[0]);}
 const latin='A-Za-zÀ-ỹ0-9';
 const quoted=new RegExp('(?<!['+latin+'])(?:'+[...called.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?!['+latin+'])','g');
-// Korean endings follow the last sound of the word before them.
-function ending(before,rest){
-  const last=before.match(/[\p{L}\p{N}](?=[^\p{L}\p{N}]*$)/u)?.[0];
-  if(!/[가-힣]/.test(last??''))return rest;
-  const sound=(last.charCodeAt(0)-0xac00)%28;
-  return rest.replace(/^(은|는|이|가|을|를|과|와|으로|로)(?![가-힣])/,now=>{
-    const [closed,open]=[['은','는'],['이','가'],['을','를'],['과','와'],['으로','로']].find(e=>e.includes(now));
-    return sound&&!(closed==='으로'&&sound===8)?closed:open;
-  });
-}
-const mark='\u0001';
+// "hold" stays around a card's name in the packed line: SummonNames.Apply keeps the words between two of them.
+const mark='\u0001',hold='\u0002';
 let swapped=0;
 for(const [source,row] of entries){
   const here=new Set(source.match(quoted)??[]);
-  if(here.size)entries.set(source,row.map((text,i)=>i?text.replace(quoted,m=>here.has(m)&&++swapped?called.get(m)[i]+mark:m).split(mark)
+  if(here.size)entries.set(source,row.map((text,i)=>i?text.replace(quoted,m=>here.has(m)&&++swapped?(themes.has(m)?called.get(m)[i]:hold+called.get(m)[i]+hold)+mark:m).split(mark)
     .reduce((out,part)=>out+(locales[i]==='ko'?ending(out,part):part)):text));
 }
-// The pets and Ngọt keep their Vietnamese names. Any other Vietnamese word left is mostly a card called by a part of its name.
+// The pets and Ngọt keep their Vietnamese names, and Cổng| only names who speaks. Any other Vietnamese word left is mostly a card called by a part of its name.
 for(const [source,row] of entries)for(const [i,text] of row.entries())
-  assert(!i||!/[ăđơư\u1ea0-\u1ef9]/i.test(text.replace(/Mướp|Quạc|Mực|Cổng|Ngọt/gi,'')),locales[i]+' still has Vietnamese: '+text);
+  assert(!i||!/[ăđơư\u1ea0-\u1ef9]/i.test(text.replace(/^Cổng\||Mướp|Quạc|Mực|Ngọt/gi,'')),locales[i]+' still has Vietnamese: '+text);
 if(args.includes('--quoted'))for(const [source,row] of entries)for(const name of new Set(source.match(quoted)??[]))
   for(const [i,text] of row.entries())if(!text.includes(called.get(name)[i]))console.log(locales[i]+'\t'+name+' = '+called.get(name)[i]+'\t'+text.slice(0,150));
 const lessons=read(join(data,'academy.json')).lessons;

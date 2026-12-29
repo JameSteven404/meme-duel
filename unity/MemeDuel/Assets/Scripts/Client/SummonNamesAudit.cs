@@ -38,7 +38,7 @@ namespace MemeDuel
                 ("Úp quái ở thế thủ","Đăng úp ở thế lì"),("Chuyển sang công","Chuyển sang thế gắt"),("Tháo 1 nguyên liệu","Gỡ 1 lớp"),
                 ("Bẫy phản công","Bẫy chốt hạ"),("Phép nhanh","Phép rep ngay"),("Phép sân","Phép phông nền"),("Phép liên tục","Phép 24/7"),
                 ("Phép trang bị","Phép đạo cụ"),("Bộ phụ","Xưởng chế"),("Chờ","Đầu lượt"),("Chính 1","Khởi động"),("Giao tranh","Khẩu chiến"),
-                ("Chính 2","Hậu chiến"),("CHỜ","ĐẦU LƯỢT"),("Mắt xích 2","Rep 2"),("Đủ 6 mảnh Phong Ấn","Đủ 6 phần Phá Đảo"),("Ô quái 3","Ô meme 3"),
+                ("Chính 2","Hậu chiến"),("CHỜ","ĐẦU LƯỢT"),("Mắt xích 2","Rep 2"),("Đủ 5 mảnh Phong Ấn","Đủ 5 phần Phá Đảo"),("Ô quái 3","Ô meme 3"),
                 ("Bạn đánh trực tiếp từ ô quái 2 với 2200 công.","Bạn đánh trực tiếp từ ô meme 2 với 2200 Gắt."),
                 ("Nếu lá này được gọi thường hoặc gọi lật: rút 1 lá.","Nếu lá này được đăng hoặc hiện hình: rút 1 lá."),
                 ("Trong pha Chờ của bạn: gọi đặc biệt mục tiêu đó ở thế thủ.","Trong pha Đầu lượt của bạn: tag mục tiêu đó vào sân ở thế lì."),
@@ -101,6 +101,10 @@ namespace MemeDuel
                     Verify(DuelLanguage.Select(code),"language "+code);
                     foreach(string old in new[]{"Đồng bộ","Xyz","Con lắc","Tuner","Thang","Nghi lễ","Link","Dung hợp"})
                         Debug.Log("Name • "+code+" • "+old+" • "+DuelLanguage.Exact(old));
+                    // The caption of a summon is one row in each language, never two words put side by side.
+                    foreach(string style in DuelStage.Styles)
+                        Verify(DuelLanguage.Native||DuelLanguage.Exact("Triệu hồi "+style)!="Triệu hồi "+style,style+" caption in "+code);
+                    Verify(DuelLanguage.Native||DuelLanguage.Exact("CỔNG")!="CỔNG","the gate of the story has a name in "+code);
                     libraryRoom.CheckNameSearch();
                     Verify(DuelLanguage.Exact("Tuner")=="DJ","one word for the tuner in "+code);
                     // A rule never ends inside a word, "Verteidigungsposition" once became "Chillsposition".
@@ -115,10 +119,16 @@ namespace MemeDuel
                     Verify(DuelLanguage.DeckName("Thú cưng")=="Thú cưng"&&DuelLanguage.DeckName("Bạn")==DuelLanguage.Exact("Bạn"),"deck name like a label in "+code);
                     string told=DuelLanguage.Display(DuelLanguage.Keep("Đã chọn bộ Xyz Cats."));
                     Verify(told.Contains("Xyz Cats"),code+" message "+told);
+                    // The whole sentence is one row, so each language closes the quote its own way.
+                    told=DuelLanguage.Display(DuelLanguage.Keep("Mở bộ khác sẽ bỏ thay đổi chưa lưu trong “Xyz Cats”."));
+                    Verify(told.Contains(code=="fr"?"« Xyz Cats »":"Xyz Cats")&&told.StartsWith("Mở bộ")==DuelLanguage.Native,code+" message "+told);
                     foreach(var deck in db.decks){
                         told=DuelLanguage.Display(DuelLanguage.Keep("Đã chọn bộ "+DuelLanguage.DeckName(deck.name)+"."));
                         Verify(told.Contains(DuelLanguage.DeckName(deck.name)),code+" message "+told);
                     }
+                    // A sentence quotes a card by its name on the card, "Fusion Dance" once became "Montage Dance".
+                    told=DuelLanguage.Exact("Dùng Điệu Nhảy Hợp Thể để gọi lá trong bộ phụ.");
+                    Verify(told.Contains(DuelLanguage.CardName("Điệu Nhảy Hợp Thể"))&&!told.Contains('\u0002'),code+" quotes "+told);
                     // The core still reports a renamed card by its old name.
                     foreach(var card in db.cards)if(card.former!=null)foreach(string verb in new[]{"Triệu hồi • ","Bị phá • "}){
                         told=DuelLanguage.Display(verb+card.former);
@@ -153,7 +163,7 @@ namespace MemeDuel
         {
             foreach(var (old,now) in new[]{("dung hợp","cắt ghép"),("đồng bộ","remix"),("xyz","xếp chồng"),("nghi lễ","kịch bản"),
                 ("link","lập group"),("link 3","group 3"),("tuner","dj"),
-                ("link 3","group x3"),("trừ nghi lễ","trừ kịch bản"),
+                ("link 3","group x3"),("lần đầu phải gọi nghi lễ","lần đầu phải gọi kịch bản"),
                 ("công 2300","gắt 2300"),("atk 2.300","diss 2300"),("thủ 2000","lì 2000"),("cấp 4","độ hot 4"),("hạng 4","đỉnh 4"),("hạng 4","dinh 4"),
                 ("bộ phụ","xưởng chế"),("phép sân","phép phông nền"),("phép nhanh","phép rep ngay"),("bẫy phản công","bẫy chốt hạ"),
                 ("phép liên tục","phép 24/7"),("phép trang bị","phép đạo cụ"),("tốc độ 2","mạng 4G"),("quái","meme"),("quái đồng bộ","meme remix"),
