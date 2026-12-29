@@ -115,6 +115,9 @@ namespace MemeDuel
                     Verify(DuelLanguage.DeckName("Thú cưng")=="Thú cưng"&&DuelLanguage.DeckName("Bạn")==DuelLanguage.Exact("Bạn"),"deck name like a label in "+code);
                     string told=DuelLanguage.Display(DuelLanguage.Keep("Đã chọn bộ Xyz Cats."));
                     Verify(told.Contains("Xyz Cats"),code+" message "+told);
+                    // The whole sentence is one row, so each language closes the quote its own way.
+                    told=DuelLanguage.Display(DuelLanguage.Keep("Mở bộ khác sẽ bỏ thay đổi chưa lưu trong “Xyz Cats”."));
+                    Verify(told.Contains(code=="fr"?"« Xyz Cats »":"Xyz Cats")&&told.StartsWith("Mở bộ")==DuelLanguage.Native,code+" message "+told);
                     foreach(var deck in db.decks){
                         told=DuelLanguage.Display(DuelLanguage.Keep("Đã chọn bộ "+DuelLanguage.DeckName(deck.name)+"."));
                         Verify(told.Contains(DuelLanguage.DeckName(deck.name)),code+" message "+told);
