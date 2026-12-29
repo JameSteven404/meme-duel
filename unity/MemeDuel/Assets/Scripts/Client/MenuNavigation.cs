@@ -164,7 +164,6 @@ namespace MemeDuel
             Border(journey,interested?Lit:C(0x101734,.94f),interested?Mint:Thin,6,2);
             Picture(R(x+10,36,56,56),profile.badge>0&&Won(profile.badge-1)?Award(profile.badge-1):Tile("duo"));
             Text(R(x+78,32,264,64),"Hành trình của bạn",20,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,15);
-            Box(R(x+348,48,2,32),Thin);
             Mid(R(x+356,32,110,64),"MÙA 01",16,Mint,Face.Bold,13);
             Chevron(new Vector2(x+w-22,64),1,Mint,6);
             G.Place(journey,"Hành trình của bạn");
@@ -179,29 +178,28 @@ namespace MemeDuel
             if(menuFocus<0)for(int i=1;i<routes.Length;i++)
                 if(Hot(ModeButton(i))){preview=i;break;}
             var hint=routes[preview];
-            var tint=preview==0?Mint:hint==Route.Friends?Sky:hint==Route.Story?Rose:Mint;
-            Racing(x+4,379,16,tint);
-            SummaryText(R(x+44,360,w-44,52),RouteDetail(hint),21,tint,Face.Bold,15,TextAnchor.MiddleLeft,true);
+            var tint=preview==0?Mint:hint==Route.Friends?Sky:hint==Route.Story?RoseText:Mint;
+            SummaryText(R(x,360,w,52),RouteDetail(hint),21,tint,Face.Bold,15,TextAnchor.MiddleLeft,true);
             for(int i=0;i<routes.Length;i++){
                 var r=ModeButton(i);
                 var entry=routes[i];
                 bool main=i==0,hot=menuFocus==i||menuFocus<0&&Hot(r);
-                var accent=main?Sun:entry==Route.Friends?Sky:entry==Route.Story?Rose:Mint;
+                var accent=main?Sun:entry==Route.Friends?Sky:entry==Route.Story?RoseText:Mint;
                 var ink=main?Ink:Ivory;
                 FocusFrame(r,i);
                 Color fill=Keycap(r,hot,true,main);
                 MenuSymbol(8+(int)entry,r.x+37,r.center.y,main?Ink:accent,fill);
-                Box(R(x+68,r.center.y-15,2,30),main?Alpha(Ink,.25f):Thin);
                 string key=RouteLabel(entry);
                 string caption=entry==Route.Lesson?lessonCaption:key;
-                Text(R(x+88,r.y,w-136,r.height),caption,main?24:19,ink,Face.Bold,TextAnchor.MiddleLeft,false,15);
+                Text(R(x+76,r.y,w-124,r.height),caption,main?24:19,ink,Face.Bold,TextAnchor.MiddleLeft,false,15);
                 float rise=ModeHighlight(i,hot);
                 if(hot&&!main)Box(R(r.x+2,r.y+7,4,(r.height-14)*rise),accent,2);
                 Chevron(new Vector2(x+w-26+rise*4,r.center.y),1,main?Ink:accent,8);
                 G.Place(r,key);
                 if(Hit(r,key)){OpenRoute(entry);return;}
             }
-            Box(R(0,736,1600,164),C(0x090e23,.96f));
+            var strip=C(0x090e23,.96f);
+            Box(R(0,736,1600,164),strip);
             Box(R(0,736,1600,2),Thin);
             const float gap=12;
             float span=(1504+gap)/DockCount;
@@ -209,12 +207,9 @@ namespace MemeDuel
                 int item=DockIndex(i);
                 var r=R(Edge+span*i,762,span-gap,106);
                 bool hot=menuFocus==4+i||menuFocus<0&&Hot(r);
-                var tone=item==0||item==6?Sun:item==1||item==5?Rose:item==4||item==7?Sky:item==14?Violet:Mint;
                 FocusFrame(r,4+i);
-                Color fill=hot?Color.Lerp(Card,tone,.17f):C(0x141d3e);
-                Border(r,fill,hot?tone:C(0x374578),7,2);
-                MenuSymbol(item,r.center.x,r.y+33,tone,fill);
-                if(hot)Box(R(r.center.x-17,r.yMax-7,34,3),tone,2);
+                if(hot)Box(r,Band,4);
+                MenuSymbol(item,r.center.x,r.y+33,Ivory,hot?Band:strip);
                 string label=DockLabel(item);
                 Text(R(r.x+12,r.y+54,r.width-24,42),label,18,Ivory,Face.Bold,TextAnchor.MiddleCenter,true,14);
                 G.Place(r,label);
@@ -225,7 +220,6 @@ namespace MemeDuel
                 Border(note,Ink,Sun,6,2);
                 Mid(Inset(note,8),"Chỉ xem, không lưu",18,Sun,Face.Bold,13);
             }
-            Border(R(1008,24,560,80),C(0x0b1024,.96f),Thin,6);
             FocusFrame(R(1024,40,256,48),head+1);
             LanguageButton(R(1024,40,256,48));
             FocusFrame(R(1296,40,120,48),head+2);
