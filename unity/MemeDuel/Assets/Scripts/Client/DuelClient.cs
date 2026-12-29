@@ -162,6 +162,12 @@ namespace MemeDuel
         }
         static int RivalPet(int mine,int seed=0)=>
             (mine+1+Math.Max(0,seed)%(DuelFamiliar.Count-1))%DuelFamiliar.Count;
+        // The first four speak in the story on the player's side. The far seat goes to one of the others.
+        static int StoryRival(int mine,int chapter)
+        {
+            int cast=DuelFamiliar.Originals,free=DuelFamiliar.Count-cast,pet=cast+chapter%free;
+            return pet==mine?cast+(chapter+1)%free:pet;
+        }
         // The stone and the printed fields are built from different parts, so changing
         // between them builds the stage again. The match itself lives in the client.
         void UseField(bool stone)
@@ -389,7 +395,6 @@ namespace MemeDuel
                 if(dealing)SkipDeal();
                 else if(isReview)ToggleReview();
                 else if(stage.Busy)stage.CancelScene();
-                else if(human)CommandKey(KeyCode.Space);
                 return;
             }
             if(dealing)return;
@@ -436,7 +441,8 @@ namespace MemeDuel
             else if(page==Place.Framing){LeaveFraming();}
             else if(page==Place.ClipRoom)Change(clipFromLibrary?Place.Library:Place.Archive);
             else if(page==Place.Library){EscapeLibrary();}
-            else if(page==Place.Lines)Change(Place.Chapters);
+            // However the last ending is left, the season closes on its prizes.
+            else if(page==Place.Lines){if(part==1&&episode==7)EndTalk();else Change(Place.Chapters);}
             else Home();
         }
         void ToggleScreen(){TogglePlayerFullscreen();}

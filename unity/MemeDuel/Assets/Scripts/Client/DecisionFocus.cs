@@ -90,7 +90,7 @@ namespace MemeDuel
         {
             if(!canPlay||!clickableBoard||WithoutPanels||prints.HeldToInspect||carry!=null||pendingDrop!=null)return;
             int before=picked;
-            if(key==KeyCode.H||key==KeyCode.Space){
+            if(key==KeyCode.H){
                 if(!FreeTurn&&!DrawerOpen)return;
                 if(DrawerOpen&&DrawerFolded)Unfold();
                 Hint();
@@ -108,6 +108,8 @@ namespace MemeDuel
             }else{
                 int hand=(int)key-(int)KeyCode.Alpha1;
                 if((uint)hand>=9||hand>=Board.sides[0].hand.Length)return;
+                // A key has no place on the table, so it is never the second press of a double click.
+                answeredAt=Vector2.negativeInfinity;
                 if(!FreeTurn&&Touch(Zone.Hand,0,hand))return;
                 Select(Zone.Hand,0,hand);
             }

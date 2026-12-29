@@ -80,6 +80,11 @@ namespace MemeDuel
         static readonly WaitForEndOfFrame Drawn=new WaitForEndOfFrame();
         IEnumerator AuditSequence()
         {
+            // The other scenarios were set up against the bot in the middle.
+            if(!Journal.Has("player")){
+                Verify(profile.difficulty==3&&JsonUtility.FromJson<Profile>("{}").difficulty==1,"only a new player starts with the easiest bot");
+                profile.difficulty=committed.difficulty=1;
+            }
             if(scenario=="firstopen"){yield return FirstOpenTest();yield break;}
             if(scenario=="performance"){yield return PerformanceTest();yield break;}
             if(scenario=="gestures"){yield return MeasuredTable();yield break;}

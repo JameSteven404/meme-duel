@@ -217,6 +217,13 @@ namespace MemeDuel
             yield return Press("Khoảnh khắc khác");
             yield return Press("Trước");
             Verify(page==Place.Home&&!freePending&&profile.familiar==equipped,"completed slot");
+            for(int chapter=0;chapter<8;chapter++)for(int mine=0;mine<DuelFamiliar.Count;mine++){
+                int rival=StoryRival(mine,chapter);
+                Verify(rival!=mine&&DuelFamiliar.Valid(rival)&&!Array.Exists(season.episodes,e=>
+                    Array.Exists(e.intro,s=>s.StartsWith(DuelStage.Names[rival]+"|",StringComparison.Ordinal))||
+                    Array.Exists(e.win,s=>s.StartsWith(DuelStage.Names[rival]+"|",StringComparison.Ordinal))),
+                    "nobody of the story sits opposite: episode "+(chapter+1)+", "+DuelStage.Names[mine]+" meets "+DuelStage.Names[rival]);
+            }
             yield return Press("Danh sách tập");
             yield return Press("VÀO TẬP 1");
             for(int k=0;k<20&&!deciding;k++)yield return Press("Tiếp lời");
@@ -225,6 +232,7 @@ namespace MemeDuel
             yield return Press(Current.b);
             yield return Press("Vào trận");
             Verify(page==Place.Arena&&episode==0&&match.level==0&&match.answer==2&&Journal.Read<MatchFile>("chapter").answer==2,"start story");
+            Verify(match.rival==StoryRival(match.mine,0)&&companions[1]==match.rival,"the far seat of the first episode");
             EndDeal();yield return WaitForHuman(false);
             yield return Press("Tạm dừng");yield return Press("LƯU VÀ VỀ SẢNH");
             queuedAnswer=1; // stale value from another game, as after a program restart
@@ -243,6 +251,13 @@ namespace MemeDuel
             Snap("echo");for(int i=0;page==Place.Lines&&i<30;i++)yield return Press("Tiếp lời");
             Verify(page==Place.Chapters&&chaptersPick==1,"new chapter visible");
             Snap("firstwin");
+            Verify(!controls.Exists(c=>c.label=="XEM ĐOẠN KẾT"),"no ending before the win");
+            yield return Press("Tập 1");yield return Drawn;Snap("won-episode");
+            yield return Press("XEM ĐOẠN KẾT");
+            Verify(page==Place.Lines&&part==1&&dialogue[0]==Current.echo[1],"the ending again, with the answer given then");
+            for(int i=0;page==Place.Lines&&i<30;i++)yield return Press("Tiếp lời");
+            Verify(page==Place.Chapters&&chaptersPick==0&&overlay==Overlay.None,"back at the same episode");
+            yield return Press("Tập 2");
             yield return Press("Kỷ vật   ",-1,true);
             Verify(overlay==Overlay.Souvenirs&&tokenPick==0&&PrizeCount()==1,"first prize");
             Snap("earned");
@@ -363,7 +378,13 @@ namespace MemeDuel
             Verify(recordingCaption==null,"leaving the shelf clears the caption");
             File.WriteAllLines(Path.Combine(audit,"matches.csv"),counts);
             Change(Place.Chapters);chaptersPick=7;yield return Drawn;yield return Drawn;Snap("unlocked");
-            OpenSouvenirs(7);yield return Drawn;yield return Drawn;Snap("trophies");ClosePopup();
+            Home();BeginLines(7,1);Back();
+            Verify(page==Place.Chapters&&overlay==Overlay.Souvenirs,"leaving the last ending early shows the prizes, too");ClosePopup();
+            Home();BeginLines(7,1);while(page==Place.Lines)TalkNext();
+            Verify(page==Place.Chapters&&overlay==Overlay.Souvenirs&&tokenPick==7&&PrizeCount()==8,"the last ending shows every prize");
+            yield return Drawn;yield return Drawn;Snap("trophies");ClosePopup();
+            BeginLines(7,1);while(page==Place.Lines)TalkNext();
+            Verify(page==Place.Chapters&&overlay==Overlay.None,"seen again, it only returns to the list");
             Debug.Log("Long PASS • games="+played+" steps="+steps+" hints="+hints+" loads="+restored+
                 " chains="+chains+" wins="+won+" losses="+lost+" draws="+draws);
             Debug.Log("Action coverage • "+string.Join(", ",acts));

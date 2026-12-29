@@ -241,3 +241,19 @@ fn bans_and_extra_summons() {
     s.open(1, "BAN1");
     assert!(!s.duel().can(OwnWay, h));
 }
+/// Sân có vừa đủ quái thì lõi không hỏi hiến tế lá nào, nên chính nước gọi phải nói trước là mất mấy quái (SUM-3).
+#[test]
+fn a_summon_says_how_many_monsters_it_costs() {
+    let mut s = table();
+    let hand = ["V4", "V6", "V8"].map(|code| s.hand(0, code));
+    s.unit(0, "V3");
+    s.unit(0, "V3");
+    let d = s.duel();
+    let actions = d.view(0).actions;
+    for (cost, unit) in (0..).zip(hand) {
+        for act in [Summon, Set] {
+            let at = d.find(act, Some(unit)).unwrap();
+            assert_eq!(actions[at].n, cost, "{act:?}");
+        }
+    }
+}

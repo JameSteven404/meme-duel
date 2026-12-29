@@ -31,7 +31,8 @@ namespace MemeDuel
                 if(packet.view.ask.kind=="trigger")return Picks.Length==1&&Picks[0].act=="pass"?0:-1;
                 if(packet.view.ask.kind!="respond")return -1;
                 bool empty=!Array.Exists(Picks,p=>p.act=="activate");
-                return empty||replies==Replies.Never||packet.view.ask.closing?Array.FindIndex(Picks,p=>p.act=="pass"):-1;
+                // A spare question comes right after an own move, and passing it loses nothing.
+                return empty||replies==Replies.Never||packet.view.ask.closing||packet.view.ask.spare?Array.FindIndex(Picks,p=>p.act=="pass"):-1;
             }
         }
         static readonly Rect ReplyArea=R(1408,752,184,40),ReplyValue=R(1492,752,90,40);
@@ -49,7 +50,7 @@ namespace MemeDuel
             if(!Hit(ReplyArea,"Đáp trả"))return;
             // The question on screen stays open, so passing through "Không hỏi" cannot throw it away.
             replies=(Replies)(((int)replies+1)%3);keepAsk=Board;askedOf=null;GUIReset();
-            Tell(replies==Replies.Auto?"Hỏi khi bạn có lá đáp được, trừ lúc hết pha.":replies==Replies.Always?
+            Tell(replies==Replies.Auto?"Chỉ hỏi khi bỏ qua là mất dịp đáp trả, trừ lúc hết pha.":replies==Replies.Always?
                 "Hỏi mọi lúc bạn đáp được, kể cả lúc hết pha.":"Tự bỏ qua mọi lần đáp trả.");
         }
         Pick[] Picks=>packet.view.actions;
@@ -141,11 +142,18 @@ namespace MemeDuel
             GUIReset();picked=n;
         }
         bool Aimed(int n)=>n>=0&&n==picked&&Asks&&Aims(Picks[n]);
+        // A summon that needs every monster we have asks nothing more. These are the ones it takes.
+        bool Pays(Station s)
+        {
+            int n=pendingDrop!=null?pendingDrop.action:HasCommands||CardHint?picked:-1;
+            return n>=0&&Picks[n].act is "summon" or "set"&&Picks[n].n>0&&s.zone==Zone.Unit&&s.side==0&&s.occupied&&
+                Array.FindAll(Board.sides[0].units,u=>u.id!=-2).Length==Picks[n].n;
+        }
         // On the marked card: what the next press on it does.
-        void AimTag(Vector2 at)
+        void AimTag(Vector2 at,string word=null)
         {
             if(Event.current.type!=EventType.Repaint)return;
-            string word=PickLabel(picked);
+            word??=PickLabel(picked);
             float w=Mathf.Clamp(Width(DuelLanguage.Display(word),18,Face.Bold)+28,84,132);
             var r=R(at.x-w*.5f,at.y-19,w,38);
             Box(Inset(r,-3),Ink,11);Box(r,FocusGold,8);
@@ -167,6 +175,7 @@ namespace MemeDuel
         void Answer(int n)
         {
             if(!canPlay||n<0||n>=Picks.Length)return;
+            answeredAt=Mouse;
             if(NetworkMatch){PlayOnline(n);return;}
             FinishMoveSave();
             try{Answered(n,Engine.Play(Board.rev,n));}
@@ -221,8 +230,8 @@ namespace MemeDuel
             string kind=packet.view.ask.kind;
             switch(p.act){
                 case "go":return p.stage=="battle_start"?"Vào giao tranh":p.stage=="end"?"Kết thúc lượt":p.stage=="battle_end"?"Sang Chính 2":"Tiếp tục";
-                case "summon":return "Triệu hồi thường";
-                case "set":return Board.actions[n].verb=="summon"?"Úp quái ở thế thủ":"Úp phép, bẫy";
+                case "summon":return p.n>0?"Triệu hồi hiến tế":"Triệu hồi thường";
+                case "set":return p.n>0?"Hiến tế và úp":Board.actions[n].verb=="summon"?"Úp quái ở thế thủ":"Úp phép, bẫy";
                 case "flip":return "Triệu hồi lật";
                 case "turn":return Board.sides[0].units[p.slot].guard?"Chuyển sang công":"Chuyển sang thủ";
                 case "own_way":return "Gọi đặc biệt";
@@ -248,6 +257,12 @@ namespace MemeDuel
             string words=Question(out var name);
             return name.Length>0?words+"  ·  "+name:words;
         }
+        // Nothing but the draw of the turn has happened since the phase began.
+        static bool PhaseBegins(Position v)
+        {
+            int at=Array.FindLastIndex(v.events,e=>e.kind!="moved");
+            return at>=0&&v.events[at].kind=="enter";
+        }
         string Question(out string source)
         {
             var ask=packet.view.ask;
@@ -265,7 +280,8 @@ namespace MemeDuel
                     }else if(packet.view.fight.from.Card){
                         words=packet.view.fight.from.side==0?"Quái của bạn đang đánh. Có đáp trả không?":"Đối thủ đang đánh. Bạn có đáp trả không?";
                         name=db.Name(packet.view.fight.from.id);
-                    }else words="Bạn có muốn kích hoạt gì không?";
+                    }else words=ask.closing?"Đối thủ sắp hết pha. Bạn có kích hoạt gì không?":
+                        PhaseBegins(packet.view)?"Đầu pha. Bạn có kích hoạt gì không?":"Bạn có muốn kích hoạt gì không?";
                     break;
                 case "trigger":words="Chọn hiệu ứng muốn kích hoạt";name="";break;
                 case "order":words="Chọn hiệu ứng lên chuỗi trước";name="";break;

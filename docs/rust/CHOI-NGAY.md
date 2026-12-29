@@ -17,7 +17,7 @@ Mở **Choi-ngay.html** để xem hướng dẫn có hình khi ngoại tuyến.
 ## Thử trong vài phút
 
 1. Ở sảnh, bấm **Hướng dẫn chơi**. Trong bài đầu, bấm **Đăng meme** cạnh **Where Banana** rồi chọn **Kết thúc lượt**. Trên màn tổng kết, chọn **Bài tiếp theo**.
-2. Ở bài 2, chọn **Vào khẩu chiến** rồi bấm **Tấn công**. Where Banana có 2.000 Gắt, đánh bại **Mèo Xoay Ú Ì Á** có 300 Gắt. Đối thủ mất 1.700 Fan, còn 6.300. Cho **Mèo Trọc Bingus** đánh thẳng thêm 1.550, đối thủ còn 4.750 Fan. Nhấn **H** để xem gợi ý và **F1** để mở luật chơi.
+2. Ở bài 2, chọn **Vào khẩu chiến** rồi bấm **Tấn công**. Where Banana có 2.000 Gắt, đánh bại **Mèo Xoay Ú Ì Á** có 300 Gắt. Đối thủ có 3.250 Fan, mất 1.700 còn 1.550. Cho **Mèo Trọc Bingus** đánh thẳng 1.550 nữa là thắng ván. Nhấn **H** để xem gợi ý và **F1** để mở luật chơi.
 3. Trong pha đăng bài, **kéo lá vào ô sáng rồi thả**, sau đó chọn một trong các lệnh vừa hiện ra. Khi đăng meme, bạn có thể đăng ngửa ở thế gắt hoặc úp ở thế lì. Nhấn **Esc** hoặc bấm chuột phải để hủy trước khi xác nhận.
 4. Bạn cũng có thể **bấm lá, chọn lệnh hiện ngay trên lá rồi bấm một ô sáng**. Khi chỉ còn một ô dùng được, game đặt luôn vào đó. Muốn chọn cả lệnh và ô cùng lúc, kéo chính nút lệnh vào ô sáng.
 5. Nhìn **Lượt của bạn** hoặc **Lượt đối thủ** để biết ai đang đi. Khi thấy **Đến lượt bạn đáp trả**, game đang chờ bạn chọn dùng lá hoặc bỏ qua. Nút tròn bên phải sân luôn mang màu của người giữ lượt. Trỏ vào lá rồi bấm **Đọc toàn bộ** nếu lời hiệu ứng dài.
@@ -26,7 +26,7 @@ Mở **Choi-ngay.html** để xem hướng dẫn có hình khi ngoại tuyến.
 
 ## Nhường chỗ một meme
 
-Nếu trên sân có ba meme và bạn muốn đăng một meme độ hot 5, hãy bấm lá trên tay rồi chọn **Đăng meme** ngay trên lá. Dòng **Chọn meme nhường chỗ** hiện ra. Bấm meme bạn muốn dùng để đánh dấu, rồi bấm lần nữa để chốt. Hai meme còn lại ở lại sân.
+Nếu trên sân có ba meme và bạn muốn đăng một meme độ hot 5, hãy bấm lá trên tay rồi chọn **Triệu hồi nhường chỗ** ngay trên lá. Dòng **Chọn meme nhường chỗ** hiện ra. Bấm meme bạn muốn dùng để đánh dấu, rồi bấm lần nữa để chốt. Hai meme còn lại ở lại sân. Nếu sân chỉ có vừa đủ meme phải nhường, game không hỏi thêm: những meme sẽ mất sáng viền và ghi **Nhường chỗ** ngay khi bạn mở lệnh.
 
 - Bấm chuột phải vào một lá để đọc. Khi đã đánh dấu, bấm meme khác để đổi. Bấm **Chọn lại** để bỏ lệnh và chọn từ đầu, chưa mất meme nào.
 - Nếu cần hai meme, bạn phải tự chọn cả hai. Số cạnh câu hỏi cho biết đã chọn mấy lá: **1/2** nghĩa là còn thiếu một meme.
@@ -37,7 +37,7 @@ Nếu trên sân có ba meme và bạn muốn đăng một meme độ hot 5, hã
 
 Viền vàng báo lá có hiệu ứng dùng được ngay. Viền xanh báo bạn có thể gọi, úp hoặc đánh. Khi bảng **Xem luồng rep** hiện bên phải, bấm vào đó để đọc từng lá. Bấm **Về bàn đấu** để trở lại đúng nước đang chờ. Chọn **Không đáp trả** để bỏ qua cơ hội này. Luồng bắt đầu giải quyết khi **hai bên liên tiếp bỏ qua**. Nếu có thêm lá kích hoạt, hai bên lại có cơ hội đáp trả.
 
-Trong ván tự do, bấm **Đáp trả** ở góc dưới bên phải để đổi chế độ. **Tự động** hỏi khi có lá dùng được, trừ lúc hết pha. **Luôn hỏi** cho bạn cơ hội đáp cả lúc hết pha. **Không hỏi** tự bỏ qua các lần đáp sau. Đổi chế độ vẫn giữ câu hỏi đang mở. Ván mới trở về **Tự động**.
+Trong ván tự do, bấm **Đáp trả** ở góc dưới bên phải để đổi chế độ. **Tự động** hỏi khi có lá dùng được, trừ lúc hết pha và ngay sau nước đi của chính bạn nếu bỏ qua không mất gì. **Luôn hỏi** cho bạn cơ hội đáp cả lúc hết pha. **Không hỏi** tự bỏ qua các lần đáp sau. Đổi chế độ vẫn giữ câu hỏi đang mở. Ván mới trở về **Tự động**.
 
 ### Vì sao Cà khịa không làm bạn mất 700 Fan?
 

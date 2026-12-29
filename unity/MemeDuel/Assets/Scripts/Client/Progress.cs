@@ -14,11 +14,12 @@ namespace MemeDuel
         Profile ReadProfile()
         {
             Profile player;
-            try{player=Journal.Read<Profile>("player")??new Profile{preferVerified=true};}
+            // A new player meets the easiest bot. A saved profile without a level keeps the one it was playing.
+            try{player=Journal.Read<Profile>("player")??new Profile{preferVerified=true,difficulty=3};}
             catch(Exception e){
                 Debug.LogWarning(e.Message);
                 Tell("Không đọc được cài đặt cũ. Đang dùng mặc định.");
-                return new Profile{preferVerified=true};
+                return new Profile{preferVerified=true,difficulty=3};
             }
             player.music=float.IsFinite(player.music)?Mathf.Clamp01(player.music):.38f;
             player.effects=float.IsFinite(player.effects)?Mathf.Clamp01(player.effects):.68f;

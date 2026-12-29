@@ -170,17 +170,17 @@
    "Non chiedere"
   ],
   "reply.autoTip": [
-   "Hỏi khi bạn có lá đáp được, trừ lúc hết pha.",
-   "Asks when you have a card to respond with, except at the end of a phase.",
-   "対応できるカードがある時に確認します。フェイズ終了時は除きます。",
-   "대응할 카드가 있을 때 묻습니다. 페이즈가 끝날 때는 제외합니다.",
-   "有卡可连锁时询问，阶段结束时不询问。",
-   "有可回應的牌時詢問，階段結束時不詢問。",
-   "Pregunta cuando puedes responder, salvo al final de una fase.",
-   "Pergunta quando você pode responder, exceto no fim de uma fase.",
-   "Demande quand vous pouvez répondre, sauf en fin de phase.",
-   "Fragt, wenn du reagieren kannst, außer am Ende einer Phase.",
-   "Chiede quando puoi rispondere, tranne a fine fase."
+   "Chỉ hỏi khi bỏ qua là mất dịp đáp trả, trừ lúc hết pha.",
+   "Asks only when passing would lose the chance, except at the end of a phase.",
+   "見送ると機会を失う時だけ確認します。フェイズ終了時は除きます。",
+   "넘기면 기회를 잃을 때만 묻습니다. 페이즈가 끝날 때는 제외합니다.",
+   "只在跳过就会错失机会时询问，阶段结束时除外。",
+   "只在跳過就會錯失機會時詢問，階段結束時除外。",
+   "Pregunta si al pasar pierdes la ocasión, salvo a fin de fase.",
+   "Pergunta só se passar perder a chance, exceto no fim da fase.",
+   "Demande si passer fait perdre l’occasion, sauf en fin de phase.",
+   "Fragt nur, wenn Passen die Chance kostet, außer am Phasenende.",
+   "Chiede se passando perdi l’occasione, tranne a fine fase."
   ],
   "reply.alwaysTip": [
    "Hỏi mọi lúc bạn đáp được, kể cả lúc hết pha.",
@@ -376,6 +376,32 @@
    "Voulez-vous activer quelque chose ?",
    "Möchtest du etwas aktivieren?",
    "Vuoi attivare qualcosa?"
+  ],
+  "ask.phaseStart": [
+   "Đầu pha. Bạn có kích hoạt gì không?",
+   "Start of the phase. Activate anything?",
+   "フェイズ開始時です。何か発動しますか？",
+   "페이즈 시작입니다. 발동할 것이 있나요?",
+   "阶段开始。要发动什么吗？",
+   "階段開始。要發動什麼嗎？",
+   "Comienza la fase. ¿Activar algo?",
+   "Início da fase. Ativar algo?",
+   "Début de phase. Activer quelque chose ?",
+   "Phasenbeginn. Etwas aktivieren?",
+   "Inizio fase. Attivare qualcosa?"
+  ],
+  "ask.phaseEnd": [
+   "Đối thủ sắp hết pha. Bạn có kích hoạt gì không?",
+   "Your opponent is ending the phase. Activate anything?",
+   "相手がフェイズを終えます。何か発動しますか？",
+   "상대가 페이즈를 끝냅니다. 발동할 것이 있나요?",
+   "对手要结束阶段。要发动什么吗？",
+   "對手要結束階段。要發動什麼嗎？",
+   "El rival termina la fase. ¿Activar algo?",
+   "O oponente vai encerrar a fase. Ativar algo?",
+   "L’adversaire termine la phase. Activer quelque chose ?",
+   "Der Gegner beendet die Phase. Etwas aktivieren?",
+   "L’avversario termina la fase. Attivare qualcosa?"
   ],
   "ask.trigger": [
    "Chọn hiệu ứng muốn kích hoạt",

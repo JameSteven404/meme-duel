@@ -51,7 +51,7 @@ namespace MemeDuel
             if(places!=null)for(int k=0;k<places.Length;k++)places[k]=Shared(places[k]);
         }
     }
-    [Serializable] internal sealed class Asked:Spot { public string kind; public int effect,min,max,picked; public bool closing; }
+    [Serializable] internal sealed class Asked:Spot { public string kind; public int effect,min,max,picked; public bool closing,spare; }
     [Serializable] internal sealed class Link:Spot
     {
         public int seat,effect;

@@ -458,8 +458,12 @@ impl State {
                 && self.units(tp).count() >= need
                 && (gap || need > 0 && main)
             {
-                out.push(Opt::card(Act::Summon, u));
-                out.push(Opt::card(Act::Set, u));
+                // Mất mấy quái thì nói trước, vì sân có vừa đủ quái là lõi không hỏi lại.
+                out.extend([Act::Summon, Act::Set].map(|act| Opt {
+                    act,
+                    card: Some(u),
+                    n: need as u8,
+                }));
             }
             let print = self.c(u).print;
             if row.summon_once && p.called.contains(&print)

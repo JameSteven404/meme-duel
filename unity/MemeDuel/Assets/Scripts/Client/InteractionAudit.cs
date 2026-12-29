@@ -268,6 +268,25 @@ namespace MemeDuel
                 Board.sides[0].grave[grave]==first,"same shortcut discards exactly once when visible");
             yield return Decided();
         }
+        // The cards of one question may be pressed as fast as the hand goes, but not twice on one spot.
+        IEnumerator QuickPicksAudit()
+        {
+            yield return Before("a second pick for one question",(before,p)=>!p.state.Over&&p.state.actor==0&&p.view.ask.picked==1&&
+                before.state.actor==0&&before.view.ask.picked==0&&before.view.ask.kind==p.view.ask.kind&&
+                Array.TrueForAll(before.view.actions,a=>a.act=="back"||a.Card&&a.Where==Zone.Unit&&a.side==0));
+            for(int k=0;k<300&&(!DrawerOpen||trayBoard!=Board||!TraySettled);k++)yield return Drawn;
+            Verify(!NextPick,"a new question is guarded");
+            var spot=PlaceOf(Zone.Unit,0,Picks[cutPick].slot);
+            yield return HitPoint(spot,"the first pick");
+            Probe=spot;yield return Drawn;
+            Verify(packet.view.ask.picked==1&&!NextPick,"a double click is not a second pick");
+            Probe=spot+new Vector2(90,0);yield return Drawn;
+            Verify(NextPick,"another card may follow at once");
+            Probe=spot;yield return Drawn;
+            CommandKey(KeyCode.Alpha1);
+            Verify(Board.sides[0].hand.Length==0||NextPick,"nor is a key the second press of a click");
+            Probe=noPointer;
+        }
         IEnumerator ReaderFocusAudit()
         {
             yield return Reach("different hand faces",p=>Turn(p)&&p.state.rev==0&&p.state.sides[0].hand.Length==5&&
@@ -286,6 +305,7 @@ namespace MemeDuel
         IEnumerator CommandKeyAudit()
         {
             yield return OverviewDiscardAudit();
+            yield return QuickPicksAudit();
             yield return ReaderFocusAudit();
             foreach(bool hint in new[]{false,true}){
                 yield return OpeningHand();yield return WaitForHuman(false);
