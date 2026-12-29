@@ -39,7 +39,7 @@ namespace MemeDuel
                 var link=Board.chain[i];
                 float y=area.y+34+LinkPitch*(i-first),h=LinkPitch-3;
                 bool last=i==n-1;
-                Box(R(area.x+3,y,area.width-6,h),last?C(0x1b2853):Card,4);
+                Box(R(area.x+3,y,area.width-6,h),last?Band:Card,4);
                 Box(R(area.x+3,y,4,h),OwnerInk(link.side));
                 Mid(R(area.x+9,y,26,h),(i+1).ToString(),20,OwnerText(link.side),Face.Number,13);
                 float art=h-6,left=studying?64:75;

@@ -76,7 +76,7 @@ namespace MemeDuel
         {
             bool visible=(uint)link.id<(uint)db.cards.Length;
             Color accent=OwnerText(link.side);
-            if(visible&&Hot(area))Box(Inset(area,2),C(0x203760),8);
+            if(visible&&Hot(area))Box(Inset(area,2),Band,8);
             var badge=R(area.x+12,area.y+27,48,42);
             Border(badge,Ink,accent,8);
             Mid(badge,"#"+number,18,accent,Face.Bold,13);
