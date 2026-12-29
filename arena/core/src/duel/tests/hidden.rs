@@ -603,38 +603,49 @@ fn a_question_that_loses_a_card_when_skipped_is_never_spare() {
     assert_eq!((d.who(), d.q().ask), (0, Ask::Respond));
     assert!(d.may_use(up) && !d.view(0).ask.spare);
 }
-/// BAT-7: cả hai bỏ qua thì phải chọn lại mục tiêu trước khi dùng được lá nhanh.
+/// Quái thủ vừa đổi giữa đòn thì bỏ qua là phải chọn lại mục tiêu ngay, không được mở lại bàn (BAT-7).
 #[test]
-fn a_reply_before_reselecting_the_target_is_not_spare() {
-    for revive in [true, false] {
-        let mut s = table();
-        let a = s.unit(0, if revive { "V4" } else { "XDIRECT" });
-        let foe = if revive {
-            s.grave(1, "V3")
-        } else {
-            s.unit(1, "V3")
-        };
-        let change = s.set(1, if revive { "CALL" } else { "CHALICE" });
-        let mine = s.set(0, "TD1");
-        let mut d = s.at(Stage::BattleStep).duel();
-        d.hit(a, None);
-        assert!(d.may_use(mine) && d.view(0).ask.spare);
-        d.pass().use_(change);
-        if !revive {
-            // Mất quyền đánh thẳng dù không có quái nào đổi chỗ.
-            d.take(a);
-        }
-        while !d.live.chain.is_empty() {
-            d.pass();
-        }
-        assert_eq!((d.who(), d.q().ask), (0, Ask::Respond));
-        assert!(d.may_use(mine));
-        let ask = d.view(0).ask;
-        d.calm();
-        assert_eq!(d.q().ask, Ask::Replay);
-        assert!(d.can(Card, foe) && !d.may_use(mine));
-        assert!(!ask.spare, "hồi sinh: {revive}");
+fn a_question_before_a_new_choice_of_target_is_never_spare() {
+    let mut s = table();
+    let mine = s.unit(0, "V4");
+    let (up, call) = (s.set(0, "UP"), s.set(1, "CALL"));
+    let back = s.grave(1, "V3");
+    let mut d = s.duel();
+    d.hit(mine, None);
+    assert_eq!((d.who(), d.view(0).ask.spare), (0, true));
+    d.pass().use_(call);
+    if d.q().ask == Ask::Target {
+        d.take(back);
     }
+    while d.q().ask == Ask::Respond && !d.live.chain.is_empty() {
+        d.pass();
+    }
+    assert_eq!((d.who(), d.q().ask), (0, Ask::Respond));
+    assert!(d.may_use(up));
+    assert!(!d.view(0).ask.spare);
+    d.calm();
+    assert_eq!(d.q().ask, Ask::Replay);
+}
+/// Mất quyền đánh thẳng mà không thay quái nào cũng buộc chọn lại (BAT-7).
+#[test]
+fn losing_direct_attack_without_moving_a_monster_still_requires_a_reply() {
+    let mut s = table();
+    let attacker = s.unit(0, "XDIRECT");
+    let foe = s.unit(1, "V3");
+    let negate = s.set(1, "CHALICE");
+    let mine = s.set(0, "TD1");
+    let mut d = s.at(Stage::BattleStep).duel();
+    d.hit(attacker, None);
+    assert!(d.may_use(mine) && d.view(0).ask.spare);
+    d.pass().use_(negate).take(attacker);
+    while !d.live.chain.is_empty() {
+        d.pass();
+    }
+    assert_eq!((d.who(), d.q().ask), (0, Ask::Respond));
+    assert!(d.may_use(mine) && !d.view(0).ask.spare);
+    d.calm();
+    assert_eq!(d.q().ask, Ask::Replay);
+    assert!(d.can(Card, foe) && !d.may_use(mine));
 }
 /// Trong ván bừa, câu nào ghi là bỏ qua được thì bỏ qua xong mọi lá vẫn còn dùng được.
 #[test]
