@@ -316,7 +316,7 @@ namespace MemeDuel
                 foreach(var card in cards)if(card.power==AlbumRules.Powers[g])count++;
                 var band=R(640+224*g,634,208,50);
                 Border(band,Ink,count>0?Alpha(AlbumTone(g),.55f):Band,5);
-                Mid(band,AlbumRules.Powers[g]+"   × "+count,20,count>0?AlbumTone(g):Steel,Face.Bold,14);
+                Mid(band,AlbumRules.Powers[g]+"   × "+count,20,count>0?AlbumTone(g):Mute,Face.Bold,14);
             }
             Text(R(640,710,475,104),BookCopy("book.replayNote"),18,Pale,Face.Plain,TextAnchor.MiddleLeft,true,14,true);
             if(Button(R(1130,724,390,76),BookCopy("book.replay"),Mint,true,21,true))ReplayRecord(recordPick);
