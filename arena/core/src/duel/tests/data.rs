@@ -453,6 +453,12 @@ fn unbuilt_rules_are_refused() {
             "bắt buộc trên tay",
         ),
         (
+            monster(
+                r#"{"kind":"trigger","must":true,"on":{"left":{"this":true}},"do":[{"damage":100}]}"#,
+            ),
+            "bắt buộc nghe chính nó rời sân",
+        ),
+        (
             monster(r#"{"kind":"flip","from":["hand"],"do":[{"draw":1}]}"#),
             "`flip` không có `from`",
         ),
