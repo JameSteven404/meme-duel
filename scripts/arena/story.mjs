@@ -79,7 +79,7 @@ const episodes=[
   {
     title:'Đang chờ một người',away:'phong-an',card:'X1',seed:2575338,
     scene:'Chung kết thế giới',prize:'Một khách đi cùng',motif:'X6',
-    pitch:'Sáu mảnh ghép đang trở về tay nhà vô địch. Nếu điệu nhảy hoàn tất trước, chiếc vé sẽ thuộc về họ.',
+    pitch:'Năm mảnh ghép đang trở về tay nhà vô địch. Nếu điệu nhảy hoàn tất trước, chiếc vé sẽ thuộc về họ.',
     intro:['Cổng|Chung kết. Phần thưởng duy nhất là một khách đi cùng.','Quạc|Ghế sẵn sàng.','Yuzu|Bánh sẵn sàng.','Mướp|Bit?','Bit|Tớ vẫn nghe đây.','Bit|À mà, Mướp này. Bỏ miếng bánh xuống. Tớ nghe tiếng cậu nhai.'],
     a:'Mở mic cả đội',ar:'Quạc|Rõ! Tớ bỏ kính ra cho nghe rõ hơn.',b:'Nhường Bit chỉ huy',br:'Bit|Lệnh đầu tiên. Không ai được ngồi lên máy tính.',
     win:['Cổng|Đã nhận cúp. Nhập tên một khách đi cùng.','Mướp|Bit. Một lần thôi.','Cổng|Bit đã vào phòng.','Quạc|Ơ. Lại hiện “Đang chờ một người”. Ai nữa đây?','Bit|Cổng. Cậu ấy cũng không qua nổi ô “Tôi không phải rô-bốt”.','Quạc|Hết vé rồi!','Bit|Thế mình bưng bánh ra cửa.','Mướp|Bánh đủ. Nến đủ. Năm đứa đủ rồi.','Yuzu|Nhưng chỉ có bốn cái ghế. Mướp, cậu ngồi đâu?','Quạc|BỎ CÁI LAPTOP XUỐNG.'],

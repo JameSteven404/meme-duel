@@ -11,15 +11,12 @@ namespace MemeDuel
     internal sealed partial class DuelStage
     {
         static readonly string[] compass={"right","bottomRight","bottom","bottomLeft","left","topLeft","top","topRight"};
-        static readonly Color[] signalColors={C(0xff3652),C(0x2c70ff),C(0xb275ff),C(0xffcc6e),Mint,Sky,Rose};
-        static readonly Color[] summonColors={C(0x568aff),Mint,C(0xffbc28),C(0x449eff),C(0x4b72ff),Rose,Sun};
+        static Color[] signalColors=>SummonNames.Pair;
+        static Color[] summonColors=>SummonNames.Ink;
         static readonly Vector2 origin=new Vector2(800,390);
         const float Tau=2*Mathf.PI;
         RenderTexture paper;
         Material printSignal;
-        partial void ShowPortrait(Rect bounds,float u,float opacity,ref bool shown);
-        partial void ClearPortrait();
-        public bool PortraitOnScreen{get;private set;}
         public void DisposeView()
         {
             FreePropShadow();
@@ -29,36 +26,62 @@ namespace MemeDuel
             if(printSignal)Object.Destroy(printSignal);
             if(hitInk)Object.Destroy(hitInk);
             if(paper){paper.Release();Object.Destroy(paper);}
+            for(int n=0;n<2;n++){
+                halves[n]?.Drop();halves[n]=null;
+                // A picture still being made for this stage has nobody else to take it.
+                if(wanted[n].skin>=0&&laid[n]!=wanted[n])StoneArt.Forget(wanted[n].skin,wanted[n].ring,wanted[n].stand,n,wanted[n].gate);
+            }
+            foreach(var badge in badges)Object.Destroy(badge);
             CloseSeal();
             DisposeSurface();
-            ClearPortrait();
+        }
+        public void Remove()
+        {
+            DisposeView();
+            root.gameObject.SetActive(false);
+            Object.Destroy(root.gameObject);
         }
         static Vector2 Rot2(float angle)=>new Vector2(Cos(angle),Sin(angle));
         static void Stroke(Vector2 a,Vector2 b,Color color,float w)=>Line(a.x,a.y,b.x,b.y,color,w);
         static Rect Central(Vector2 center,float width,float height)=>R(center.x-width*.5f,center.y-height*.5f,width,height);
-        void Signal(float t,Vector2 center,float amount,bool pulse=false)
+        bool SignalReady()
+        {
+            if(printSignal)return true;
+            var shader=Resources.Load<Shader>("Studio/Signal");
+            if(!shader||!shader.isSupported)return false;
+            printSignal=new Material(shader);
+            return true;
+        }
+        // The first use of a shader stops the picture. Each sequence is drawn once behind the cover of a match, one a frame.
+        internal int warmed;
+        internal bool WarmScenes()
+        {
+            if(warmed>12||reduced)return true;
+            int step=warmed++;
+            if(step==8){if(HitReady())Stamp(hitInk);}
+            // The first blow: its beam, the cracks, the chips and a card that breaks.
+            else if(step>8)Stamp(step==9?trails[0].sharedMaterial:step==10?blast.sharedMaterial:step==11?spall.sharedMaterial:StudioModel.Paint("Shatter","pieces",Color.white));
+            else if(SignalReady()){printSignal.SetFloat("_Mode",step);printSignal.SetFloat("_Clock",.6f);Stamp(printSignal);}
+            return false;
+        }
+        void Signal(float t,Vector2 center,float amount)
         {
             if(amount<=0)return;
-            if(!printSignal){
-                var shader=Resources.Load<Shader>("Studio/Signal");
-                if(!shader||!shader.isSupported){
-                    if(!pulse)Box(R(0,0,1600,900),Alpha(Ink,amount));
-                    return;
-                }
-                printSignal=new Material(shader);
-            }
+            if(!SignalReady()){Box(R(0,0,1600,900),Alpha(Ink,amount));return;}
             int route=Mathf.Clamp(Channel,0,6);
             printSignal.SetFloat("_Clock",t);
-            printSignal.SetFloat("_Mode",route);
-            var plate=pulse?Bounds(destination):default;
-            printSignal.SetVector("_Center",new Vector4(center.x/1600,1-center.y/900,plate.width/900,plate.height/900));
-            printSignal.SetVector("_Ink",pulse?hue:summonColors[route]);
+            printSignal.SetFloat("_Mode",route==6&&Shot.way=="special"?7:route);
+            printSignal.SetVector("_Center",new Vector4(center.x/1600,1-center.y/900,0,0));
+            printSignal.SetVector("_Ink",summonColors[route]);
             printSignal.SetVector("_Accent",signalColors[route]);
-            printSignal.SetFloat("_Pulse",pulse?1:0);
-            printSignal.SetFloat("_Weight",force);
             Composite(printSignal,amount);
         }
         void Composite(Material material,float amount)
+        {
+            Stamp(material);
+            Picture(R(0,0,1600,900),paper,Alpha(Color.white,amount));
+        }
+        void Stamp(Material material)
         {
             if(!paper){
                 int h=SystemInfo.graphicsMemorySize>0&&SystemInfo.graphicsMemorySize<1536?540:900;
@@ -71,24 +94,22 @@ namespace MemeDuel
                 GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
                 Graphics.Blit(Texture2D.whiteTexture,paper,material);
             }finally{RenderTexture.active=target;GL.sRGBWrite=srgb;}
-            Picture(R(0,0,1600,900),paper,Alpha(Color.white,amount));
         }
 
         // All card faces come from the persistent library and keep the same printed aspect.
         static Rect FaceRect(Vector2 pos,float height)=>Central(pos,height*Prints.FaceW/Prints.FaceH,height);
-        void FlatPrint(int id,Rect rect,float rotation,float alpha,Color edge,float aura=0,float reveal=-1)
+        void FlatPrint(int id,Rect rect,float rotation,float alpha,Color edge,float aura=0,float reveal=-1,float plate=1)
         {
             if(rect.width<.01f||alpha<=.001f)return;
             var old=GUI.matrix;
             G.Rotate(rotation,rect.center);
             float r=rect.height*.027f;
             Box(R(rect.x-rect.width*.021f,rect.y+rect.height*.022f,rect.width*1.05f,rect.height*1.013f),
-                C(0x01051d,.83f*alpha),r+2);
+                C(0x01051d,.83f*alpha*plate),r+2);
             if(aura>0){
                 float turn=Mathf.Min(1,rect.width*.007f);
-                Box(Inset(rect,-17*turn),Alpha(edge,aura*.1f*alpha),r+13);
-                Box(Inset(rect,-8*turn),Alpha(edge,aura*.29f*alpha),r+7);
-                Box(Inset(rect,-3*turn),Alpha(Color.Lerp(edge,Color.white,.73f),aura*alpha),r+2);
+                Box(Inset(rect,-4*turn),Alpha(edge,aura*.18f*alpha),r+3);
+                Box(Inset(rect,-1.75f*turn),Alpha(Color.Lerp(edge,Color.white,.45f),aura*.85f*alpha),r+1);
             }
             prints.DrawFace(rect,id,r,alpha);
             JewelBeat(id,rect,reveal,alpha);
@@ -150,7 +171,7 @@ namespace MemeDuel
                 for(int j=0;j<stars;j++){
                     var u=Rot2(j*(Tau/stars)+t*.8f);
                     var pos=origin+u*318*span;
-                    float v=Ease(.12f+.038f*j,.33f+.038f*j,t);
+                    float v=Ease(.20f+.038f*j,.41f+.038f*j,t); // Lit on the pings of the sound.
                     Prism(pos,28,ink,a*v,20*t);
                     if(v>.56f)Diamond(pos.x,pos.y,9,Alpha(Ivory,v*a));
                 }
@@ -181,9 +202,11 @@ namespace MemeDuel
                     Prism(p,j==0?52:29,color,a*(j==0?1:.21f),-theta*57);
                 }
             }else{
-                int count=route==0?2:route==2?3:route==3?8:6;
+                // A stack already has a moving edge for each of its materials.
+                if(route==2||route==6)return;
+                int count=route==0?2:4;
                 for(int n=0;n<count;n++){
-                    float angle=n*Tau/count+t*(route==2?3.92f:1.4f);
+                    float angle=n*Tau/count+t*1.4f;
                     var dir=Rot2(angle);
                     var p=origin+new Vector2(dir.x*486,dir.y*246)*span;
                     var c=n%2==0?ink:other;
@@ -195,20 +218,44 @@ namespace MemeDuel
                 }
             }
         }
+        // Public payment order runs left to right. Keep one focus card or a
+        // pair at full size and tuck the two wings in on different levels.
+        static Pose MaterialLane(int index,int count,float pitch)
+        {
+            float middle=(count-1)*.5f;
+            float offset=index-middle;
+            float inner=(count&1)==0?.5f:0;
+            float wing=count<=2?0:(Mathf.Abs(offset)-inner)/(middle-inner);
+            float direction=offset==0?0:Mathf.Sign(offset);
+            // Leave outer lanes straight across when a late card must cross
+            // the whole table to reach the last seat of a crowded group.
+            float tuck=Mathf.Clamp((pitch-190)*.12f,0,18);
+            float x=offset*pitch-direction*tuck*wing*wing;
+            float y=16+direction*(12-52*wing);
+            float width=pitch*.81f*(1-.20f*wing);
+            var size=new Vector2(width,width*Prints.FaceH/Prints.FaceW);
+            return new Pose(origin+new Vector2(x,y),size,direction*(5.2f+3*wing),false);
+        }
+        static float MaterialIn(float t,int j)=>EaseOut((t-SummonTiming.Offset*j)/SummonTiming.Rise);
         void PresentMaterials(float t,float alpha)
         {
             int count=Math.Min(gifts.Count,8);
-            if(t>1.23f||count==0||alpha<=0)return;
+            if(t>1.23f||count==0)return;
+            float pitch=Mathf.Min(340,1480f/count);
+            bool labels=t<=.9f&&(Channel==1||Channel==2||Channel==4||Channel==5);
+            float bottom=0;
             for(int j=0;j<count;j++){
                 float side=j-(count-1)*.5f;
                 float pos=count==1?0:side*2/(count-1);
-                float appear=EaseOut((t-.027f*j)/.34f);
-                float fold=Ease(.61f+.011f*j,1.15f+.009f*j,t);
-                float free=1-fold;
-                float w=Mathf.Min(265,1190f/count),h=w*1.46f;
-                Vector2 p=origin+new Vector2(side*(w+48),36+17*Mathf.Abs(pos));
-                if(j<giftsAt.Count)p=Vector2.Lerp(giftsAt[j],p,appear);
-                float yaw=pos*6*appear;
+                float appear=MaterialIn(t,j);
+                // Overlays used to start sliding together before the last
+                // card could be read. Hold the complete row before stacking.
+                float fold=Ease(SummonTiming.Fold(Channel==2)+.009f*j,1.15f+.009f*j,t);
+                var lane=MaterialLane(j,count,pitch);
+                float h=lane.size.y;
+                Vector2 p=lane.at;
+                if(j<giftsAt.Count)p=Vector2.Lerp(giftsAt[j].at,p,appear);
+                float yaw=lane.angle;
                 float swirl=Sin(fold*Mathf.PI);
                 switch(Channel){
                     case 0:
@@ -216,74 +263,174 @@ namespace MemeDuel
                         p=Vector2.Lerp(p,origin,fold)+Rot2(fold*5.31f+.38f)*swirl*s*221;
                         yaw+=fold*158*s;break;
                     case 1:
-                        p=Vector2.Lerp(p,origin,fold)+new Vector2(-19*pos,-171*pos)*swirl;
+                        // A larger print needs less travel to keep its lower
+                        // edge above the level row throughout the beat.
+                        float lift=Mathf.Min(171,240-pitch*.3f);
+                        p=Vector2.Lerp(p,origin,fold)+new Vector2(-19*pos,-lift*pos)*swirl;
                         yaw-=pos*fold*36;break;
                     case 2:
-                        p=Vector2.Lerp(p,origin,fold)+Rot2(fold*4.68f+Tau*j/count)*swirl*224;
-                        yaw+=fold*71;break;
+                        // Overlay the materials like a stack, from the outside
+                        // in. The last gesture settles rather than spinning.
+                        float join=Ease(.70f+.011f*j,1.05f+.012f*j,t);
+                        p=Vector2.Lerp(p,origin+new Vector2(12,-20)*side,join);
+                        p.y-=35*Sin(join*Mathf.PI);
+                        yaw*=1-join;break;
                     case 3:
                         p=Vector2.Lerp(p,origin,fold)+Vector2.down*swirl*(155-31*j);
                         yaw-=pos*fold*10;break;
                     case 4:
                         p=Vector2.Lerp(p,origin,fold)+Vector2.up*swirl*(j%2==0?119:-119);
-                        yaw=0;break;
+                        yaw*=1-fold;break;
                     case 5:
                         p=Vector2.Lerp(p,origin+new Vector2(pos*555,0),appear)-Vector2.up*fold*64;
                         yaw=-pos*5;break;
                     default:p=Vector2.Lerp(p,origin,fold)-Vector2.up*swirl*127;break;
                 }
-                float size=Mathf.Max(.01f,(.31f+.69f*appear)*(Channel==5?1-.17f*fold:1-fold*.99f))*h;
+                // A partner leaves its slot at the size and angle it had there. A set one turns over on its way.
+                var lay=j<giftsAt.Count?giftsAt[j]:new Pose(p,FaceRect(default,151).size,yaw,false);
+                yaw=Mathf.LerpAngle(lay.angle,yaw,appear);
+                float size=Mathf.Max(.01f,Mathf.Lerp(lay.size.y/h,1,appear)*(Channel==5?1-.17f*fold:1-fold*.99f))*h;
                 var card=FaceRect(p,size);
-                int id=gifts[j];
+                int id=lay.back&&appear<.5f?-1:gifts[j];
+                if(lay.back)card=Central(p,card.width*Mathf.Max(.014f,Mathf.Abs(Cos(appear*Mathf.PI))),card.height);
                 Color glow=Channel==0||Channel==5?pos<0?summonColors[Channel]:signalColors[Channel]:hue;
-                float fade=alpha*appear*(1-Ease(.88f,1,fold));
-                FlatPrint(id,card,yaw,fade,glow,.96f);
-                if(id<0||t>.9f)continue;
+                float grown=Mathf.Clamp01(appear*4),fade=alpha*grown*(1-Ease(.88f,1,fold));
+                // A partner that lay on the table is solid from the first frame.
+                FlatPrint(id,card,yaw,j<giftsAt.Count?1-Ease(.88f,1,fold):fade,glow,.96f*grown);
+                if(labels){
+                    // Include the lower shadow and both possible corners of a tilted print.
+                    float theta=yaw*Mathf.Deg2Rad;
+                    float edge=p.y+card.height*.535f*Mathf.Abs(Cos(theta))+card.width*.53f*Mathf.Abs(Sin(theta));
+                    bottom=Mathf.Max(bottom,edge);
+                }
+            }
+            if(!labels||bottom>=688)return;
+            // Keep each level under its own lane as the prints converge. A card
+            // leaving the hand can still cross this row, so let it clear first.
+            float y=Mathf.Clamp(bottom+32,origin.y+100+pitch*.59f,716);
+            float opacity=alpha*(1-Ease(674,688,bottom));
+            float width=Mathf.Min(208,(Channel==5&&count>1?1110f/(count-1):pitch)-22);
+            for(int j=0;j<count;j++){
+                float appear=MaterialIn(t,j);
+                int id=gifts[j];
+                if(id<0||j<giftsAt.Count&&giftsAt[j].back&&appear<.5f)continue;
                 var c=db.cards[id];
                 string tag=Channel==5&&c.scale>0?"THANG   "+c.scale:Channel==1?
                     (c.tuner?"TUNER  •  CẤP ":"CẤP   ")+c.level:Channel==2?"CẤP   "+c.level:
                     Channel==4&&c.style=="link"?"LINK   "+c.level:null;
                 if(tag!=null){
-                    var label=Central(new Vector2(p.x,card.yMax+34),Mathf.Clamp(w,128,207),38);
+                    float x=Channel==5&&count>1?origin.x+555*(2f*j/(count-1)-1):MaterialLane(j,count,pitch).at.x;
+                    Color key=Channel==5?(x<origin.x?summonColors[5]:signalColors[5]):hue;
+                    float fade=opacity*Mathf.Clamp01(appear*4);
+                    var label=Central(new Vector2(x,y),width,40);
                     Box(label,Alpha(Ink,fade),7);
-                    Mid(Inset(label,3),tag,17,Alpha(glow,fade),Face.Bold,12);
+                    Mid(Inset(label,3),tag,19,Alpha(key,fade),Face.Bold,14);
                 }
             }
         }
-        void Stardust(Vector2 center,float t,float amount,float size,bool slam)
+        // Confetti is reserved for the winning screen.
+        void VictoryConfetti(Vector2 center,float t,float amount,float size)
         {
             if(t<=0||t>=1||amount<=0)return;
-            int number=slam?28:46;
-            var safe=slam?Inset(Bounds(destination),-6):default;
-            for(int j=0;j<number;j++){
-                float u=Mathf.Clamp01((t-(j%5)*.025f)*(1.04f+.049f*(j%4)));
+            for(int j=0;j<32;j++){
+                float u=Mathf.Clamp01((t-(j%4)*.025f)*(1.05f+.054f*(j%4)));
                 float a=2.399963f*j;
                 var d=Rot2(a);
-                float amp=Mathf.Sin(u*Mathf.PI);
-                float length=(.57f+Mathf.Repeat(.42421f*j,.55f))*size;
-                var target=center+new Vector2(d.x,d.y*(slam?.74f:.89f))*length*(.16f+.91f*EaseOut(u));
-                target.y+=(slam?62:104)*u*u;
-                if(slam&&safe.Contains(target))continue;
-                Color c=j%3==0?Sun:j%3==1?hue:Ivory;
-                float alpha=Mathf.Clamp01(amount*amp*2);
-                if(j%4==0){
-                    Stroke(target-d*length*.21f*(1-u),target,Alpha(c,alpha*.7f),1.3f+amp);
-                }else if(j%3==0){
-                    float breadth=(4+(j%5)*1.2f)*amount*amp;
-                    Diamond(target.x,target.y,breadth*1.4f,Alpha(c,alpha));
-                    Stroke(target-Vector2.up*breadth*2,target+Vector2.up*breadth*2,Alpha(Ivory,alpha),1.6f);
-                    Stroke(target-Vector2.right*breadth*1.5f,target+Vector2.right*breadth*1.5f,Alpha(Ivory,alpha),1.4f);
-                }else{
-                    float w=(j%5+4)*amp;
-                    var matrix=GUI.matrix;G.Rotate(j*32+u*205,target);
-                    Box(Central(target,w*1.42f,w*.91f),Alpha(c,alpha));
-                    GUI.matrix=matrix;
+                float amp=Sin(u*Mathf.PI);
+                float reach=(.57f+Mathf.Repeat(.42421f*j,.55f))*size;
+                var target=center+new Vector2(d.x,d.y*.89f)*reach*(.16f+.91f*EaseOut(u));
+                target.y+=155*u*u;
+                var col=j%3==0?Sun:j%3==1?hue:Ivory;
+                float w=(j%5+4)*amp;
+                var matrix=GUI.matrix;
+                G.Rotate(j*32+u*205,target);
+                Box(Central(target,w*1.42f,w*.91f),Alpha(col,Mathf.Clamp01(amount*amp*1.65f)));
+                GUI.matrix=matrix;
+            }
+        }
+
+        // At table scale the print gets a single short mark, drawn in its
+        // own margin. Match the material movement, never touch a hidden card.
+        void ContactInk(float age)
+        {
+            float p=Mathf.InverseLerp(0,.19f+.105f*force,age);
+            if(p>=1||force<=0||destination.concealed)return;
+            var face=PrintBounds(destination,destination.guard);
+            float gap=4+EaseOut(p)*(3+force*5),line=1.5f+force*1.8f;
+            float strength=(.38f+.49f*force)*(1-p*p),shrink=1-p;
+            var ink=Alpha(Color.Lerp(hue,Ivory,.32f),strength);
+            float leg=Mathf.Min(23,face.width*.22f)*shrink;
+            int voice=ImpactVoice;
+            if(voice==5){
+                // Only arrows printed on the Link card. Compass uses the same
+                // screen convention as the signal at the top of the flight.
+                var arrows=db.cards[Shot.id].original.arrows;
+                for(int i=0;arrows!=null&&i<8;i++){
+                    if(Array.IndexOf(arrows,compass[i])<0)continue;
+                    Vector2 d=Rot2(i*Tau/8),n=new Vector2(-d.y,d.x);
+                    float edge=.5f/Mathf.Max(Mathf.Abs(d.x)/face.width,Mathf.Abs(d.y)/face.height);
+                    var tip=face.center+d*(edge+gap+8);
+                    var root=tip-d*8*shrink;
+                    Stroke(root+n*leg*.45f,tip,ink,line);
+                    Stroke(root-n*leg*.45f,tip,ink,line);
+                }
+                return;
+            }
+            for(int side=-1;side<=1;side+=2){
+                var outwards=Vector2.right*side;
+                var pos=face.center+outwards*(face.width*.5f+gap);
+                var up=Vector2.up*leg;
+                switch(voice){
+                    case 1: // The two halves of the swirl meet on opposite flanks.
+                        var dye=Alpha(side<0?summonColors[0]:signalColors[0],strength);
+                        var last=pos-up*1.5f;
+                        for(int j=1;j<=6;j++){
+                            var next=pos+up*(.5f*j-1.5f)+outwards*(9*shrink*Sin(j*Mathf.PI/6));
+                            Stroke(last,next,dye,line);last=next;
+                        }
+                        break;
+                    case 2: // One short beat per star, split between the two edges.
+                        int stars=Mathf.Clamp(db.cards[Shot.id].level,1,12);
+                        for(int j=side<0?0:1;j<stars;j+=2){
+                            var point=pos+up*(3*(j+.5f)/stars-1.5f);
+                            Stroke(point,point+outwards*10*shrink,ink,line);
+                        }
+                        break;
+                    case 3: // The stack settles in the order it was paid.
+                        int cards=Mathf.Clamp(gifts.Count,1,8);
+                        for(int j=0;j<cards;j++){
+                            var point=pos+Vector2.up*(j-.5f*(cards-1))*8;
+                            Stroke(point,point+outwards*(10*shrink)-Vector2.up*3,ink,line);
+                        }
+                        break;
+                    case 4:
+                        Stroke(pos-up*1.4f,pos+up*1.4f,ink,line);
+                        var gem=pos+up*(1.4f-2.8f*p)*side;
+                        Diamond(gem.x,gem.y,6*shrink,Alpha(Ivory,strength));
+                        break;
+                    case 6:
+                        Stroke(pos-up,pos+up,ink,line);
+                        Stroke(pos-up,pos-up-outwards*gap,ink,line);
+                        Stroke(pos+up,pos+up-outwards*gap,ink,line);
+                        break;
+                    case 7:
+                        var tip=pos+outwards*(8*shrink);
+                        Stroke(pos-up,tip,ink,line);Stroke(pos+up,tip,ink,line);
+                        break;
+                    default:
+                        for(int j=-1;j<=1;j+=2){
+                            var at=pos+Vector2.up*((face.height*.5f+gap*.64f)*j);
+                            Stroke(at,at-outwards*leg,ink,voice==8?line*1.7f:line);
+                            Stroke(at,at-up*j,ink,line);
+                        }
+                        break;
                 }
             }
         }
         void Arrival(Station zone,float p,int order,bool big)
         {
             if(zone==null||!zone.occupied)return;
+            if(!big&&Shot.kind!="turncard"&&Shot.kind!="flip"){Fly(zone,p,order);return;}
             var place=PrintBounds(zone,zone.guard);
             var target=place.center;
             float finalH=zone.guard?place.width:place.height,finalW=zone.guard?place.height:place.width;
@@ -291,30 +438,27 @@ namespace MemeDuel
             if(big&&force>=.46f){
                 // Wind up in the last portrait, accelerate through contact. Never
                 // ease to a stop above the slot. The stage absorbs the momentum.
-                float dive=Mathf.InverseLerp(.52f,1,p);
-                f=.25f*Ease(0,.72f,p)+.75f*dive*dive*dive;
+                // Match the source gesture without re-scaling the print in
+                // two passes. A short link travels straight down its axis.
+                float liftOff=Channel switch{4=>.14f,2=>.41f,3=>.35f,0=>.24f,_=>Shot.way=="special"?.20f:.32f};
+                float dive=Mathf.InverseLerp(liftOff,1,p);
+                f=.19f*Ease(0,.65f,p)+.81f*dive*dive;
             }
             float tail=1-f;
-            bool entering=Shot.kind=="summon"||Shot.kind=="extra";
             bool turn=Shot.kind=="turncard",flip=Shot.kind=="flip";
             var pos=target;
             if(big){
                 pos=Vector2.Lerp(origin-Vector2.up*15,target,f);
-                pos.y-=Mathf.Sin(f*Mathf.PI)*84;
-            }else if(!turn&&!flip){
-                var from=order>0?new Vector2(800+order*53,392):new Vector2(target.x+(zone.side==0?33:-33),
-                    zone.side==0?786:91);
-                if(entering&&touchAt>.5f)from=QuickPortrait?QuickOrigin(target):target+new Vector2(0,-156);
-                pos=Vector2.Lerp(from,target,f);
+                pos.y-=Mathf.Sin(f*Mathf.PI)*(Channel==4?8:Channel==3?58:36);
             }
-            float heavy=big||entering?force:0;
-            float initial=big?597:turn||flip?finalH:entering&&touchAt>.5f?258:finalH*1.13f;
+            float heavy=big?force:0;
+            float initial=big?597:finalH;
             // Interpolate the two sizes together. A second interpolation on the already
             // shrunken height pinched the print halfway through its flight.
             float squeeze=Mathf.Lerp(initial,finalH,f);
-            float width=Mathf.Lerp(turn||flip?finalW:initial*Prints.FaceW/Prints.FaceH,finalW,f);
-            float lift=big?Ease(0,.195f,p):1;
-            float scale=1+heavy*.23f*lift*(1-Ease(.77f,1,p));
+            float width=Mathf.Lerp(big?initial*Prints.FaceW/Prints.FaceH:finalW,finalW,f);
+            float lift=Ease(0,.195f,p);
+            float scale=1+heavy*(Channel==4?.03f:.088f)*lift*(1-Ease(.77f,1,p));
             if(flip)width*=Mathf.Max(.014f,Mathf.Abs(Cos(f*Mathf.PI)));
             var rotation=Mathf.DeltaAngle(0,zone.yaw);
             if(turn||flip){
@@ -328,101 +472,98 @@ namespace MemeDuel
                     if(flip)width*=Mathf.Max(.014f,Mathf.Abs(Cos(f*Mathf.PI)));
                 }
             }else rotation*=Ease(.15f,1,f);
-            if(big)rotation+=((zone.side==0?-1:1)*10*Sin(Mathf.PI*f)-tail);
-            pos.y-=heavy*57*Ease(.14f,.82f,p)*(1-Mathf.Pow(Mathf.InverseLerp(.75f,1,p),2));
-            float alpha=big||turn||flip?1:Ease(0,.16f,p);
+            if(big)rotation+=(zone.side==0?-1:1)*(Channel==4||Channel==2?0:6)*Sin(Mathf.PI*f)-(playsClip?tail:0);
+            pos.y-=heavy*(Channel==4?5:27)*Ease(.14f,.82f,p)*(1-Mathf.Pow(Mathf.InverseLerp(.75f,1,p),2));
+            if(big){
+                // The whole card stays on the screen, also at the top of its arc.
+                float r=rotation*Mathf.Deg2Rad;
+                pos.y=Mathf.Max(pos.y,16+.5f*scale*(width*Mathf.Abs(Sin(r))+squeeze*Mathf.Abs(Cos(r))));
+            }
             if(big&&force>=.46f){
                 float dive=Ease(.61f,.88f,p)*(1-Ease(.93f,1,p));
                 var direction=target-pos;
                 if(direction.sqrMagnitude<225)direction=Vector2.up;
                 direction.Normalize();
                 var flank=new Vector2(-direction.y,direction.x);
-                for(int i=0;i<14&&dive>0;i++){
-                    float k=(i-6.5f)/6.5f;
-                    var at=pos+flank*(k*width*.61f)-direction*(i%4*22);
-                    var end=at-direction*(dive*(180+(i*139%250)));
-                    Stroke(at,end,Alpha(hue,dive*.35f),8+i%4);
-                    Stroke(at,Vector2.Lerp(at,end,.8f),Alpha(Ivory,dive*.81f),i%3+1);
+                // Two short traces leave the trailing corners at the moment
+                // the face starts to travel. The centre and the target stay clear.
+                if(dive>0)for(int side=-1;side<=1;side+=2){
+                    var at=pos+flank*(side*width*.39f)-direction*squeeze*.40f;
+                    Stroke(at,at-direction*(dive*(34+42*force)),Alpha(hue,dive*.52f),2.4f);
                 }
             }
             var card=Central(pos,width*scale,squeeze*scale);
             int face=zone.concealed||flip&&f<.5f?-1:zone.id;
             if(order==0)ShownId=face;
-            FlatPrint(face,card,rotation,alpha,hue,tail*(big?1:.51f),big?-1:p);
+            FlatPrint(face,card,rotation,1,hue,tail*(big?1:.51f),big?-1:p);
         }
-        // The small portrait folds into the print where the normal flight starts.
-        // Clamp the rise on the opponent's half, below the buttons and above its slot.
-        const float QuickFlight=.59f;
-        Vector2 QuickOrigin(Vector2 target)=>new Vector2(target.x,Mathf.Max(272,target.y-117));
-        void DrawReaction(float t)
-        {
-            if(t>=QuickFlight+.08f||destination==null)return;
-            float u=Mathf.Clamp01(t/(QuickFlight+.08f));
-            float rise=Ease(0,.16f,t);
-            float fold=Ease(QuickFlight-.08f,QuickFlight+.08f,t);
-            float alpha=rise*(1-fold);
-            if(alpha<.001f)return;
-            var anchor=QuickOrigin(Bounds(destination).center);
-            float size=(296+36*Sin(Mathf.PI*u))*Mathf.Lerp(.83f,1,rise)*Mathf.Lerp(1,.75f,fold);
-            var center=anchor-new Vector2(0,19*Sin(u*Mathf.PI));
-            bool painted=false;
-            ShowPortrait(Central(center,size,size),u,alpha,ref painted);
-            if(painted)JewelBeat(Shot.id,Central(center,size*.68f,size*.63f),u,alpha);
-            PortraitOnScreen=painted;
-        }
+        public bool Drawing {get;private set;}
         public void DrawPrints()
         {
             if(!Busy||Event.current.type!=EventType.Repaint)return;
-            PortraitOnScreen=false;
-            if(FullOverlay){DrawBeat();return;}
-            if(!reduced&&!dramatic){DrawBeat();Fragments();DrawLifeFeedback();}
+            Drawing=true;
+            DrawFlights();
+            Drawing=false;
+        }
+        float SummonOpacity=>Ease(0,.32f,ArtClock)*(1-Ease(staging.Descent-.13f,touchAt-.10f,Elapsed));
+        // Cancelling a cut-in can skip its last repaint. Clear both the
+        // picture and the state that could still cover a player control.
+        void ClearFlightState()
+        {
+            ClipOnScreen=Leaping=false;FigureAt=default;nameBand=0;
+            ClipRect=ClipArt=default;
+        }
+        void DrawFlights()
+        {
+            ClearFlightState();
+            if(Responding||Finale){DrawBeat();return;}
+            if(!reduced&&!dramatic){DrawBeat();DrawSpent();Fragments();DrawLifeFeedback();DrawToll();}
             if(contact){
                 if(destination==null)return;
-                var point=Bounds(destination).center;
-                Signal(SinceContact,point,1,true);
-                Stardust(point,SinceContact/.54f,force,121+force*185,true);
+                ContactInk(SinceContact);
                 if(!destination.concealed)JewelBeat(destination.id,PrintBounds(destination,destination.guard),SinceContact/.47f,1);
                 return;
             }
             float t=Elapsed;
-            float exit=touchAt-.542f;
+            float exit=staging.Descent;
             if(dramatic){
-                var alpha=Ease(0,.36f,t)*(1-Ease(exit-.13f,touchAt-.16f,t));
-                Signal(t,origin,alpha);
-                Traces(t,alpha);
-                PresentMaterials(t,alpha);
-                Stardust(origin,(t-1.13f)/1.07f,1,728,false);
-                if(t>=1.06f && t<exit){
-                    float enter=EaseOut((t-1.06f)/.35f);
-                    float beat=Sin(Mathf.PI*Ease(1.16f,1.58f,t));
-                    float reveal=Ease(1.57f,1.78f,t)*(1-Ease(exit-.24f,exit,t));
-                    float progress=Mathf.InverseLerp(1.57f,exit,t);
-                    bool painted=false;
-                    float breathe=6*Sin(3.3f*t-4.5f);
-                    var center=origin+new Vector2(0,breathe-19);
-                    if(reveal>0 && !prints.Pending(Shot.id) && !prints.Customized(Shot.id)){
-                        float size=(650+13*Sin(progress*Mathf.PI))*(1.13f-.13f*reveal);
-                        ShowPortrait(Central(center,size,size),progress,reveal,ref painted);
-                    }
-                    PortraitOnScreen=painted;
-                    var k=painted?1-reveal:1f;
-                    if(k>.001f){
-                        var here=Vector2.Lerp(origin+Vector2.up*21,origin,enter);
-                        here.y+=breathe*(1-Ease(exit-.4f,exit,t))-15*enter;
-                        float h=enter*(602+beat*31+Sin((t-1.4f)*2.7f)*5);
-                        var card=FaceRect(here,h*(.83f+.17f*k));
-                        float angle=-(1-enter)*47+1.1f*Sin((t-1.3f)*3);
-                        FlatPrint(Shot.id,card,angle,Mathf.Min(1,k*1.12f),hue,.79f+.19f*Cos(6*t),Mathf.InverseLerp(1.14f,1.69f,t));
-                        ShownId=Shot.id;
-                    }else ShownId=-1;
+                float show=ArtClock;
+                var alpha=SummonOpacity;
+                Signal(show,origin,alpha);
+                Traces(show,alpha);
+                var look=new Style(db.cards[Shot.id]);
+                Gather(look,t,alpha);
+                PresentMaterials(show,alpha);
+                // Everything after the blow shakes with it. Only the backdrop stays.
+                float age=BlowAge;
+                var matrix=GUI.matrix;
+                GUI.matrix=matrix*Matrix4x4.Translate(Jolt(age));
+                Blow(look,age);
+                if(playsClip){if(t>=BigOpen&&t<exit){if(leaps)DrawBigLeap(t,exit);else DrawBigClip(t,exit);}}
+                else if(age>=0&&t<exit){
+                    float way=Shot.side==0?1:-1;
+                    var level=GUI.matrix;
+                    G.Rotate(-5*way,origin);
+                    Strip(look,age,1-Ease(exit-.34f,exit-.04f,t),way,origin.y,330,hue);
+                    GUI.matrix=level;
+                    // The picture is a still. It is stamped down with the blow, then the
+                    // whole face stands large enough to read.
+                    float enter=LeapPath.Out(age*1.5f,0),settle=LeapPath.Arc(age,0,.42f);
+                    float h=597*(1+.42f*(1-enter));
+                    float angle=-(1-enter)*(Channel switch{0=>24,2=>0,4=>0,_=>10});
+                    FlatPrint(Shot.id,FaceRect(origin-Vector2.up*15,h),angle,Mathf.Clamp01(age/.05f),hue,.44f+.38f*settle,Mathf.InverseLerp(.05f,.6f,age));
+                    ShownId=Shot.id;
                 }
+                Flash(age);
+                GUI.matrix=matrix;
             }
-            if(QuickPortrait)DrawReaction(t);
-            float start=dramatic?exit:QuickPortrait?QuickFlight:0;
+            bool cut=playsClip&&!dramatic;
+            if(cut){if(leaps)DrawLeapIn(t);else DrawCutIn(t);}
+            float start=dramatic?exit:cut?touchAt-.62f-.07f*secondary.Count:0;
             bool flying=(dramatic||simpleFly)&&t>=start;
             if(flying){
                 float p=Mathf.InverseLerp(start,touchAt,t);
-                Arrival(destination,p,0,dramatic);
+                if(!cut)Arrival(destination,p,0,dramatic);
                 for(int j=0;j<secondary.Count;j++)
                     Arrival(secondary[j],Mathf.InverseLerp(.04f*(j+1),1,p),j+1,false);
             }

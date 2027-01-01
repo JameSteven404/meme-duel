@@ -1,5 +1,5 @@
 // The same rings, camera distance and optical centring as the game in CardStage.cs.
-const height=1062/660, focal=2.36;
+const height=1062/726, focal=2.36;
 function stockMesh() {
   const vertices=[],faces=[],steps=10,loop=4*(steps+1),r=.052;
   const rings=[[.0018,0,1],[.0018,0,1],[.00038,.077,.63],[0,.184,0],[0,.816,0],[.00038,.923,-.63],[.0018,1,-1]];

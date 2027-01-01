@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MemeDuel
@@ -17,13 +18,44 @@ namespace MemeDuel
         bool reducedMotion;
         float lookElevation = 22f;
 
-        public void Setup(int model)
+        // A local comparison only. The eight story and wardrobe IDs still travel unchanged.
+        public static int CatOption { get; private set; }
+        static readonly List<DuelFamiliar> visible = new List<DuelFamiliar>();
+        int rigOption = -1;
+
+        public static void SetCatOption(int option)
         {
-            int index = Safe(model);
-            if (modelIndex == index) return;
+            int next = (uint)option < CatForms ? option : 0;
+            if (CatOption == next) return;
+            CatOption = next;
+            foreach (var actor in visible)
+                if (actor && actor.modelIndex >= 0) actor.Setup(actor.modelIndex);
+        }
+
+        void OnEnable()
+        {
+            visible.Add(this);
+            if (modelIndex >= 0 && rigOption != CatOption) Setup(modelIndex);
+        }
+
+        void OnDisable() => visible.Remove(this);
+
+        public void Setup(int model) => SetupCat(Safe(model),CatOption);
+
+        void SetupCat(int index,int option)
+        {
+            bool same = modelIndex == index;
+            if (same && rigOption == option) return;
+            var pose = (reaction, clock, elapsed, defending, defendedLoss);
             ReleaseRig();
+            rigOption = option;
             modelIndex = index;
             BuildRig(index);
+            if (same && modelIndex >= 0)
+            {
+                (reaction, clock, elapsed, defending, defendedLoss) = pose;
+                Pose();
+            }
         }
 
         public void React(string cue)

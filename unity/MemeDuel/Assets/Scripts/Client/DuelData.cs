@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading.Tasks;
+using ThinkClock=System.Diagnostics.Stopwatch;
 using UnityEngine;
 using System.IO;
 
@@ -20,7 +22,7 @@ namespace MemeDuel
     [Serializable] internal sealed class Entry
     {
         public PrintInfo original;
-        public string skill, family_name, kind, aim, style, route, theme, role, recipe, title, text;
+        public string family_name, kind, style, theme, role, title, text, words;
         public int atk, def, level, speed, scale;
         public bool extra, tuner;
         public string[] labels;
@@ -29,7 +31,7 @@ namespace MemeDuel
         // Keep the same three alternatives, including the neutral exception, as Card::related.
         public string Connection(Entry other)
         {
-            if(theme==other.theme)return "Chủ đề " + theme;
+            if(theme!="Trung lập"&&theme==other.theme)return "Chủ đề " + theme;
             if(original.family!="trung-lap"&&original.family==other.original.family)return "Hệ " + family_name;
             if(original.tags==null||other.original.tags==null)return null;
             for(int i=0;i<original.tags.Length;i++){
@@ -40,6 +42,9 @@ namespace MemeDuel
             return null;
         }
         public string Name => original.name;
+        // The printed name before the rename, for the album search. Decks and tapes store IDs, never names.
+        [NonSerialized] public string former;
+        public string SpellSpeed => DuelLanguage.Exact("Tốc độ")+" "+speed;
         public string Kind => kind=="monster" ? "Quái" : kind=="trap" ? "Bẫy" : "Phép";
     }
     [Serializable] internal sealed class Deck
@@ -55,7 +60,8 @@ namespace MemeDuel
         public int version;
         public Entry[] cards;
         public int Playable { get; private set; }
-        public Deck[] decks;
+        public Deck[] decks,ready;
+        public int[] prints;
         public Plan[] plans;
         public Curated[] curated;
         // Only free matches and LAN use the combined list. Story, deck editor and
@@ -63,6 +69,8 @@ namespace MemeDuel
         public int PlayCount=>decks.Length+curated.Length;
         public bool IsCurated(int index)=>index>=decks.Length&&index<PlayCount;
         public Deck PlayDeck(int index)=>IsCurated(index)?curated[index-decks.Length].deck:decks[index];
+        // Some decks hold other cards by the new rules.
+        Deck Ready(Deck old)=>Array.Find(ready,d=>d.id==old.id)??throw new InvalidOperationException("Thiếu bộ "+old.name+" cho luật mới.");
         public Plan PlayPlan(int index)=>IsCurated(index)?curated[index-decks.Length].plan:plans[index];
         public int PlayIndex(string id)
         {
@@ -80,8 +88,13 @@ namespace MemeDuel
         {
             ids=new Dictionary<string,int>(StringComparer.Ordinal);
             if(curated==null||curated.Length==0)throw new InvalidOperationException("Thiếu bộ chọn lọc. Hãy kiểm tra bản cài đặt.");
+            decks=Array.ConvertAll(decks,Ready);
+            foreach(var row in curated)row.deck=Ready(row.deck);
             Playable=0;
+            // A card without a rule yet is put away: its name and picture stay.
+            var ruled=new HashSet<int>(prints);
             for (int n=0;n<cards.Length;n++) {
+                cards[n].original.held|=!ruled.Contains(n);
                 if(!cards[n].original.held)Playable++;
                 ids[cards[n].original.id]=n;
                 ids[cards[n].original.code]=n;
@@ -89,23 +102,33 @@ namespace MemeDuel
         }
         public int Id(string id) => !string.IsNullOrEmpty(id) && ids.TryGetValue(id,out var n) ? n : -2;
         public int Preset(string id) => Mathf.Max(0,Array.FindIndex(decks,x=>x.id==id));
+        // For places that measure, cut or draw a name word for word. Everywhere else the label is translated as it is drawn.
+        public string Shown(int id) => DuelLanguage.CardName(Name(id));
         public string Name(int id) => id>=0 && id<cards.Length ? cards[id].Name : id==-1 ? "Lá úp" : "Ô trống";
     }
     [Serializable] internal struct Move
     {
         public string verb;
-        public int from, to, side, a, b, via;
-        public bool guard, reserve;
-        public ulong material;
+        public bool guard;
     }
     [Serializable] internal sealed class Tape
     {
+        public const int Current=4;
         public int version, first;
         public ulong seed;
         public Deck[] decks;
-        public Move[] moves;
+        // The number of each answer, and a mark of the cards the match was played with.
+        public string data;
+        public bool decoy;
+        // Whoever had to answer after the last of them ran out of time.
+        public bool late;
+        // The player gave up after the last of them.
+        public bool quit;
+        public int[] picks;
+        // Below zero when there is nothing to play: no answers, or a file of the rules before these.
+        public int Length=>version==Current&&picks!=null?picks.Length:-1;
     }
-    [Serializable] internal sealed class Moment { public string key,label,tip; public string[] hints,codes,shown; public int step,level; public Tape tape; }
+    [Serializable] internal sealed class Moment { public string key,label,goal; public string[] codes,shown; public int step; public Tape tape; }
     [Serializable] internal sealed class Highlights { public Moment[] clips; }
     [Serializable] internal sealed class Episode
     {
@@ -117,90 +140,182 @@ namespace MemeDuel
     [Serializable] internal struct Offering { public int id,slot; }
     [Serializable] internal struct Cue
     {
-        public string kind,text,entry;
+        // Said: the words of an effect that no panel has shown.
+        public string kind,text,entry,way,said;
         public Offering[] paid;
-        public int side,slot,id,n,dest,target;
+        // By: the link that did it, counted through the match. 0: the rules, a price or a blow.
+        public int side,slot,id,n,dest,target,by;
+        // Where it lay and where it goes, when that is not a monster slot and a hand.
+        public Zone zone,to;
+        // What the effect points at.
+        public Spot[] aims;
     }
-    [Serializable] internal struct StatMod { public int id,atk,def; }
+    // What acts on a monster or a player, in words. A negative id: an effect that has already resolved.
+    [Serializable] internal struct Mark { public int id; public string text,words; public string Told=>DuelLanguage.Sentence(text,words); }
     [Serializable] internal struct Fighter
     {
         public int id,atk,def;
-        public bool guard,hidden,used,spent,shield,muted,frozen,pierce;
-        public StatMod[] mods;
+        public bool guard,hidden,used,muted;
+        public Mark[] marks;
         public int[] overlay;
     }
-    [Serializable] internal struct Support { public int id,bound; public bool hidden,exposed; }
+    [Serializable] internal struct Support { public int id; public bool hidden; }
     [Serializable] internal sealed class Side
     {
         public int lp,deck,normal,ground;
-        public int[] hand,extra,grave,@out,high;
-        public bool locked;
+        public bool groundHidden;
+        public int[] hand,extra,grave,@out;
+        public Mark[] bans;
         public Fighter[] units;
         public Support[] supports;
+        public Side Copy()=>(Side)MemberwiseClone();
     }
-    [Serializable] internal struct ChainLink { public int side,id,from,to,target; public string verb; }
-    [Serializable] internal struct ResolvedLink { public ChainLink link; public string outcome; public int cause; }
+    [Serializable] internal struct ChainLink
+    {
+        public int side,id,from;
+        // Its number among the links of the match, and where the card lay when it was used.
+        public int n;
+        public Zone zone;
+        // The only link so far, and not one to answer: the card tells it on the table, without the panel.
+        public bool quiet;
+        // Its work, which a question can cut in two. 0: still to come, 1: begins in this step, 2: goes on in this step, -1: seen before.
+        public int acts;
+        // The effect being used, in the words of its card.
+        public string verb,text,words;
+        public Spot[] aims;
+        // It points at its targets once, when its work begins.
+        public Spot[] Points=>acts==1?aims:null;
+        public string Said=>string.IsNullOrEmpty(text)?"":DuelLanguage.Sentence(text,words);
+    }
+    [Serializable] internal struct ResolvedLink
+    {
+        public ChainLink link;
+        public string outcome;
+        public int cause;
+        // Applied, but all it met was a shield that held. See ChainShield.
+        public bool blocked;
+    }
     [Serializable] internal sealed class Board
     {
         public int rev,turn,active,actor,winner;
         public string phase,reason;
-        public bool pendulum;
         public Side[] sides;
         public ChainLink[] chain;
         public ResolvedLink[] resolution;
         public Move[] actions;
         public Cue[] cues;
         public bool Over => winner!=-2;
+        public Board Copy()=>(Board)MemberwiseClone();
     }
     [Serializable] internal sealed class Packet
     {
         public Board state;
         public int hint;
-        public int[] source,via;
+        // Only a lesson: the step now asked for, and whether the hint is an answer the player need not see.
+        public int step;
+        public bool auto;
+        // Only a replay: how many of the events the player has already seen.
+        public int told;
+        // The player took back the step they were in, and then or otherwise began a new one.
+        public bool undone,fresh;
+        [NonSerialized] public Position view;
+        [NonSerialized] internal bool thought;
     }
     [Serializable] internal class Failure { public string error; }
 #pragma warning restore CS0649
 
-    internal static class Engine
+    internal static partial class Engine
     {
         [DllImport("meme_duel_core", CallingConvention=CallingConvention.Cdecl)]
         static extern IntPtr md_request([In] byte[] request);
         [DllImport("meme_duel_core", CallingConvention=CallingConvention.Cdecl)]
         static extern void md_release(IntPtr result);
 
-        static string Send(string request)
+        // The UI owns the single outstanding preparation. Every request
+        // which could observe, save or replace this table joins it first.
+        static Task<(string reply,long ticks)> pendingThought;
+        static BotFrameRecorder thoughtRecorder;
+
+        internal static void FinishThought()
         {
-            var pointer=md_request(Encoding.UTF8.GetBytes(request+'\0'));
+            var job=pendingThought;
+            if(job==null)return;
+            var record=thoughtRecorder;
+            pendingThought=null;
+            thoughtRecorder=null;
+            long begin=ThinkClock.GetTimestamp();
+            var result=job.GetAwaiter().GetResult();
+            record?.CompletedThought(result.ticks,ThinkClock.GetTimestamp()-begin);
+            CheckedResponse(result.reply);
+        }
+        static string Send(string request,BotFrameRecorder probe=null)
+        {
+            FinishThought();
+            return CheckedResponse(InvokeCore(request,probe));
+        }
+        // This part uses only managed buffers and the native bridge. Keep
+        // JsonUtility and the QA recorder on the thread that sent the request.
+        static string InvokeCore(string request,BotFrameRecorder probe)
+        {
+            var bytes=Encoding.UTF8.GetBytes(request+'\0');
+            probe?.BeginRequest();
+            var pointer=md_request(bytes);
             if(pointer==IntPtr.Zero)throw new InvalidOperationException("Lõi trận đấu không gửi được dữ liệu.");
             string response;
-            try { response=Marshal.PtrToStringUTF8(pointer); }
+            try { probe?.BeginDecode();response=Marshal.PtrToStringUTF8(pointer); }
             finally { md_release(pointer); }
             if(response==null)throw new InvalidDataException("Không đọc được phản hồi.");
+            return response;
+        }
+        static string CheckedResponse(string response)
+        {
             if(response.StartsWith("{\"error\"",StringComparison.Ordinal))
                 throw new InvalidOperationException(JsonUtility.FromJson<Failure>(response).error);
             return response;
         }
-        static Packet Run(string data) => JsonUtility.FromJson<Packet>(Send(data));
+        static Packet Run(string data,BotFrameRecorder probe=null) => Read(Send(data,probe),probe);
         internal static string LibraryJson()=>Send("{\"op\":\"library\"}");
         public static Library Load()
         {
             var db=JsonUtility.FromJson<Library>(LibraryJson());
-            db.Index();
+            db.Index();library=db;Pool();
+            foreach(var card in db.cards){
+                string name=SummonNames.CardTitle(card.original.code,card.Name);
+                if(name!=card.Name){card.former=card.Name;card.original.name=name;}
+            }
             return db;
         }
-        public static void Validate(Deck deck) => Send("{\"op\":\"validate\",\"deck\":"+JsonUtility.ToJson(deck)+"}");
+        public static void Validate(Deck deck) =>
+            Send("{\"op\":\"validate\",\"rules\":"+Tape.Current+",\"deck\":"+JsonUtility.ToJson(deck)+"}");
         public static Packet Start(Library db, int home, int away, uint seed, int first, Deck custom)
         {
-            var payload="{\"op\":\"start\",\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
+            var payload="{\"op\":\"start\",\"rules\":"+Tape.Current+",\"home\":\""+db.PlayDeck(home).id+"\",\"away\":\""+db.PlayDeck(away).id+
                 "\",\"seed\":"+seed+",\"first\":"+first;
             if(custom!=null)payload+=",\"custom\":"+JsonUtility.ToJson(custom);
             return Run(payload+"}");
         }
         public static Packet Play(int rev,int index) => Run("{\"op\":\"play\",\"rev\":"+rev+",\"index\":"+index+"}");
-        public static Packet Bot(int rev,int level) => Run("{\"op\":\"bot\",\"rev\":"+rev+",\"level\":"+level+"}");
+        // Acknowledgement only. A move, the resulting state and the visible
+        // events still arrive together through Bot at the original time.
+        internal static void Think(int rev,int level,BotFrameRecorder probe=null)
+        {
+            FinishThought();
+            string request="{\"op\":\"think\",\"rev\":"+rev+",\"level\":"+level+"}";
+            pendingThought=Task.Run(()=>{
+                long begin=ThinkClock.GetTimestamp();
+                string reply=InvokeCore(request,null);
+                return (reply,ThinkClock.GetTimestamp()-begin);
+            });
+            thoughtRecorder=probe;
+        }
+        public static Packet Bot(int rev,int level)=>Bot(rev,level,null);
+        internal static Packet Bot(int rev,int level,BotFrameRecorder probe)=>
+            Run("{\"op\":\"bot\",\"rev\":"+rev+",\"level\":"+level+"}",probe);
         public static string Save() => Send("{\"op\":\"save\"}");
-        public static Packet Resume(Tape tape) => Run("{\"op\":\"resume\",\"tape\":"+JsonUtility.ToJson(tape)+"}");
-        public static Packet Review(Tape tape,int step) => Run("{\"op\":\"review\",\"step\":"+step+",\"tape\":"+JsonUtility.ToJson(tape)+"}");
+        public static Packet Resume(Tape tape) => Run("{\"op\":\"resume\",\"tape\":"+Wire(tape)+"}");
+        // `by` walks on from that step, or back, to the nearest one that changed the table.
+        public static Packet Review(Tape tape,int step,int by=0) =>
+            Run("{\"op\":\"review\",\"step\":"+step+",\"by\":"+by+",\"tape\":"+Wire(tape)+"}");
     }
 
     // Hand and catalogue textures are streamed on demand. Give visible 3D meshes a pin for
@@ -226,7 +341,7 @@ namespace MemeDuel
                 foreach(string code in index.expanded??Array.Empty<string>())expanded.Add(db.Id(code));
                 foreach(string code in index.light??Array.Empty<string>())light.Add(db.Id(code));
             }
-            ReadFrames();
+            ReadFrames();FindClips();FindFigures();
         }
         public bool LightBackground(int id)=>light.Contains(id);
         public bool Pending(int id)=>id>=0&&pending.Contains(id)&&!Customized(id);
@@ -235,24 +350,24 @@ namespace MemeDuel
         // changed that face. Both versions share the same eviction budget.
         // -1 is the common back. The second range holds bundled originals.
         internal int PrintSlots=>library.cards.Length*2+1;
-        public Texture2D Get(int id)=>ReadPrint(id,false);
+        public Texture2D Get(int id)=>id<0&&sleeve>0?Sleeve(sleeve):ReadPrint(id,false);
         public Texture2D Reference(int id)=>ReadPrint(id,Customized(id));
         Texture2D ReadPrint(int id,bool reference)
         {
             if(id<0)id=-1;
             int slot=reference?id+library.cards.Length:id;
+            if(unusedFaces.Count!=0)unusedFaces.Remove(slot);
             touched[slot]=Time.frameCount;
             if(cache.TryGetValue(slot,out var tex))return tex;
             bool personalize=!reference&&Customized(id);
             var tag=id<0?"back":library.cards[id].original.code;
             var file=Path.Combine(Application.streamingAssetsPath,"Print",tag+".jpg");
             var bytes=File.Exists(file)?File.ReadAllBytes(file):null;
-            tex=new Texture2D(4,4,TextureFormat.RGB24,true,false) {
-                name=tag,wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear,anisoLevel=4
-            };
+            tex=new Texture2D(4,4,TextureFormat.RGB24,true,false);
+            SetupFace(tex,tag);
             try{
                 if(bytes==null || !tex.LoadImage(bytes,!personalize))
-                    throw new FileNotFoundException("Thiếu mặt bài "+tag+". Hãy chạy scripts/arena/build.ps1.");
+                    throw new FileNotFoundException("Thiếu mặt bài "+tag+". Hãy tải lại bản game đầy đủ.");
             }catch{
                 UnityEngine.Object.Destroy(tex);
                 throw;
@@ -265,7 +380,7 @@ namespace MemeDuel
         {
             // The grid has its own small textures. Keep fewer full inspector
             // faces while paging, preserving the board's existing budget.
-            bool gallery=thumbnails.Trim();
+            bool gallery=thumbnails.Trim()&&room==0;
             CompletePreview(gallery);
             if(cache.Count<(gallery?16:82))return;
             victims.Clear();
@@ -274,11 +389,15 @@ namespace MemeDuel
             victims.Sort((a,b)=>touched[a].CompareTo(touched[b]));
             foreach(int id in victims){
                 if(cache.Count<(gallery?9:56))break;
-                FreeSubject(id);
-                UnityEngine.Object.Destroy(cache[id]);
-                cache.Remove(id);
-                touched.Remove(id);
+                Evict(id);
             }
+        }
+        void Evict(int id)
+        {
+            FreeSubject(id);
+            UnityEngine.Object.Destroy(cache[id]);
+            cache.Remove(id);
+            touched.Remove(id);
         }
     }
 }

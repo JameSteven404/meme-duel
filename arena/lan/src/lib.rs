@@ -1,12 +1,14 @@
 //! Two-player, private-IPv4 transport over an authenticated Noise channel.
 //! The authoritative room lives on the host. All network work runs on a bounded
 //! number of cancellable workers. See README.md for the C ABI and the trust model.
+mod clock;
 mod duel;
 mod network;
 mod play;
 mod protocol;
 mod readiness;
 mod session;
+mod toss;
 mod wire;
 
 pub use session::{running, Session};
@@ -60,6 +62,12 @@ unsafe fn input<'a>(ptr: *const c_char) -> Option<&'a str> {
         }
     }
     None
+}
+
+/// Check the event schema before Unity starts a room, even with a matching core catalogue.
+#[no_mangle]
+pub extern "C" fn lan_protocol() -> u32 {
+    protocol::PROTOCOL
 }
 
 /// Check the exact UTF-8 response to the core DLL's library request locally.
@@ -156,6 +164,7 @@ pub extern "C" fn lan_running() -> u32 {
 #[cfg(test)]
 #[test]
 fn local_version_rejects_mixed_installations_without_opening_a_room() {
+    assert_eq!(lan_protocol(), 8);
     let mut library = serde_json::to_vec(meme_duel_core::catalog()).unwrap();
     let check = |bytes: &[u8]| unsafe {
         lan_local_version(bytes.as_ptr(), i32::try_from(bytes.len()).unwrap())

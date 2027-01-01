@@ -4,9 +4,18 @@ import {readFileSync, existsSync, writeFileSync, mkdirSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {resolve,join} from 'node:path';
+import {cardTitle,clan,clans,renamed,frameLabels} from './names.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const fromRoot=p=>join(root,p);
 const data=JSON.parse(readFileSync(fromRoot('arena/out/guide/library.json'),'utf8'));
+for(const c of data.cards){
+  c.original.name=cardTitle(c.original.code,c.original.name);
+  for(const key of ['theme','text'])c[key]=renamed(c[key]);
+  c.clan=clan(c);
+}
+const memes=new Set(data.cards.filter(c=>c.kind==='monster').map(c=>c.original.code));
+const lost=[...clans].filter(code=>!memes.has(code));
+if(lost.length)throw Error('Clans.cs có mã không phải meme: '+lost.join(', '));
 const executablePath=[process.env.MEME_CHROMIUM,chromium.executablePath(),'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>p&&existsSync(p));
 const browser=await chromium.launch({executablePath,headless:true});
 const out=fromRoot('arena/out/guide');
@@ -26,21 +35,37 @@ for(const c of data.cards)if(specs[c.original.code]?.mode==='pending'){
 }
 writeFileSync(fromRoot('unity/MemeDuel/Assets/Resources/GameArt/illustrations.json'),JSON.stringify(illustrations));
 const html=pathToFileURL(fromRoot('arena/print/sheet.html')).toString();
+async function sheet(options){
+  const page=await browser.newPage(options);
+  await page.addInitScript(labels=>{window.MemeTerms=labels;},frameLabels);
+  await page.goto(html);
+  return page;
+}
 const problems=[];
 try{
- const p=await browser.newPage({viewport:{width:1980,height:1032}});
- await p.goto(html);
- const selected=(process.env.SHOW_CARDS||'MM-01 Q18 LK-02 MM-E1').split(' ').map(key=>data.cards.find(c=>c.original.code===key));
+ const p=await sheet({viewport:{width:2156,height:1032}});
+ const selected=(process.env.SHOW_CARDS||'MM-01 Q18 PK5 MM-E1').split(' ').map(key=>data.cards.find(c=>c.original.code===key));
  problems.push(...await p.evaluate(cards=>window.printCards(cards,true),selected));
  await p.screenshot({path:join(out,'Meme-Duel-v2.png')});
  await p.close();
+ // The plate behind the name without the name, one per frame. CardLanguage.cs puts it under the other languages.
+ const bare=await sheet({viewport:{width:484,height:708},deviceScaleFactor:1.5});
+ for(const frame of ['normal','effect','fusion','synchro','xyz','ritual','link','spam','spell','trap']){
+  const kind=['spell','trap'].includes(frame)?frame:'monster';
+  await bare.evaluate(card=>window.printCards([card],false),{kind,style:frame==='spam'||kind!=='monster'?'normal':frame,scale:frame==='spam'?1:0,level:1,atk:0,def:0,speed:1,
+   waiting:true,theme:'',text:'',original:{name:'',code:'',arrows:[]}});
+  const plate=await bare.screenshot({type:'jpeg',quality:94,clip:{x:26,y:18,width:364,height:60}});
+  const file=fromRoot('unity/MemeDuel/Assets/Resources/Studio/plate-'+frame+'.bytes');
+  if(!existsSync(file)||!readFileSync(file).equals(plate))writeFileSync(file,plate);
+ }
+ await bare.close();
  if(!process.argv.includes('--poster')){
   mkdirSync(prints,{recursive:true});
   const cache=join(out,'print-cache.json');
   let memo=existsSync(cache)?JSON.parse(readFileSync(cache,'utf8')):{};
   const valid=new Set(["back",...data.cards.map(c=>c.original.code)]);
   memo=Object.fromEntries(Object.entries(memo).filter(([code])=>valid.has(code)));
-  const base=['card.js','sheet.html','card.css'].map(f=>readFileSync(fromRoot('arena/print/'+f),'utf8')).join('\n');
+  const base=JSON.stringify(frameLabels)+['card.js','sheet.html','card.css'].map(f=>readFileSync(fromRoot('arena/print/'+f),'utf8')).join('\n');
   const list=[null,...data.cards].map(c=>{
     const id=c?.original.code||'back';
     const path=join(prints,id+'.jpg');
@@ -52,8 +77,7 @@ try{
   console.log('Printing',list.length,'sides');
   let done=0;
   await Promise.all(Array.from({length:3},async()=>{
-   const page=await browser.newPage({viewport:{width:440,height:708},deviceScaleFactor:1.5});
-   await page.goto(html);
+   const page=await sheet({viewport:{width:484,height:708},deviceScaleFactor:1.5});
    while(list.length){
     const {id,c,path,hash}=list.pop();
     const faults=await page.evaluate(card=>window.printCards([card],false),c);

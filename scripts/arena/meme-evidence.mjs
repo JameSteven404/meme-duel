@@ -23,13 +23,9 @@ const folder = 'public/cards/_candidates/'
 
 assert.equal(byCode.size, cards.length, 'Mã trong kho phải duy nhất')
 assert.equal(requests.size, inbox.rows.length, 'Trùng mã ở đợt nhận ảnh')
-const rules = read('arena/data/rules.tsv').trimEnd().split(/\r?\n/).slice(1)
-assert.equal(rules.length, cards.length)
-assert.equal(new Set(rules.map(line => line.split('\t')[0])).size, cards.length, 'Trùng mã bảng luật')
-for (const line of rules) {
-  const [code, , , , , , id, name] = line.split('\t')
-  assert.ok(byCode.get(code)?.id === id && byCode.get(code)?.name === name, 'Lệch bảng luật ' + code)
-}
+const rules = read('arena/data/effects.jsonl').trimEnd().split(/\r?\n/).map(line => JSON.parse(line))
+assert.equal(new Set(rules.map(row => row.code)).size, rules.length, 'Trùng mã bảng luật')
+for (const { code } of rules) assert.ok(byCode.has(code), 'Lá lạ trong bảng luật ' + code)
 
 // The two historic tables include retired cards. Join only on active codes.
 function table(file, width, key) {

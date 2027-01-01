@@ -10,9 +10,10 @@ namespace MemeDuel
         // field, never per slot per frame. Hull vertices straddle both seats.
         Renderer[] frame;
         public const int FieldCount=4;
+        public static int SafePrint(int id)=>id>=0&&id<FieldCount?id:0;
         // These ids are also used in saved profiles, replays and the LAN handshake.
         static readonly string[] names={"Toàn cầu","Phố đèn lồng","Vịnh san hô","Trạm quỹ đạo"};
-        public static string FieldName(int style)=>names[style];
+        public static string FieldName(int style)=>names[SafePrint(style)];
         public static Color Accent(int style,int seat)=>style switch {
             1=>C(seat==0?0xffbd37:0xff793a),2=>C(0x43f6e8),3=>C(0xdbabff),
             _=>Team(seat)
@@ -46,7 +47,7 @@ namespace MemeDuel
                 _=>piece.sharedMaterial.color
             };
         }
-        void Decorate(int near,int far)
+        void Decorate(int near,int far,int farStand)
         {
             foreach(var piece in frame){
                 finishes.Clear();
@@ -58,8 +59,8 @@ namespace MemeDuel
             for(int seat=0;seat<2;seat++){
                 int style=seat==0?near:far;
                 if(IsDuel){
-                    platforms[seat].Dress(style,Team(seat),seat==0?1:-1);
-                    DressScenery(seat,style);
+                    platforms[seat].Dress(seat==0?stand:farStand,Team(seat),seat==0?1:-1);
+                    DressScenery(seat,SafePrint(style));
                 }
             }
         }
@@ -68,10 +69,11 @@ namespace MemeDuel
         {
             ClearPreview();
             CancelScene();
+            ended=null;Rebuild();
             for(int seat=0;seat<2;seat++)DisplayWear(seat,8000);
             foreach(var cell in slots){
                 if(cell.zone==Zone.Unit&&cell.index>=5)cell.side=0;
-                cell.id=-2;cell.occupied=cell.guard=cell.shown=cell.concealed=false;
+                cell.id=-2;cell.occupied=cell.guard=cell.concealed=false;
                 cell.face.enabled=cell.shadow.enabled=false;
                 foreach(var layer in cell.stack)layer.enabled=false;
                 Light(cell,false,false);

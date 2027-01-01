@@ -14,7 +14,7 @@
 
 ### まず元のミームを確認する
 
-以前のカード名と、海外で広く使われているミーム名の両方で検索します。**Kẻ Nhảy Múa** では X1–X6 が、**Ricardo Milos** ではさらに US18 が見つかります。改名する場合もカード ID と画像はそのままにし、過去の対戦を再生できるようにします。旧名を[検索用の別名一覧](../../../arena/data/print-aliases.json)に登録し、ベトナム語の声調記号などを付けた表記と省いた表記、各カードコードで検索を確認してください。
+以前のカード名と、海外で広く使われているミーム名の両方で検索します。**Kẻ Nhảy Múa** では X1–X5 が、**Ricardo Milos** ではさらに US18 が見つかります。改名する場合もカード ID と画像はそのままにし、過去の対戦を再生できるようにします。旧名を[検索用の別名一覧](../../../arena/data/print-aliases.json)に登録し、ベトナム語の声調記号などを付けた表記と省いた表記、各カードコードで検索を確認してください。
 
 元ネタの出典と、コミュニティで再利用された例を添えます。動画なら該当する時刻を示し、ミームを見分けるために残したい部分を説明してください。該当する画像が見つかるまでは画像欄を空けておきます。[受付番号別の画像収集ツール](../../../docs/rust/NHAN-ANH.md)なら、複数の元画像をまとめて選べます。ZIP の書き出しも Studio での編集も手元の PC 上で完結します。
 
@@ -43,9 +43,9 @@
 
 | 分野 | 参照先と確認事項 |
 |---|---|
-| 効果、種類、コスト | [カード別の設定](../../../arena/data/rules.tsv)、[スキル](../../../arena/core/src/skills.rs)、[効果処理](../../../arena/core/src/resolve.rs)を参照。実行できる手、拒否される手、相手の行動への応答をテストします。 |
+| 効果、種類、コスト | [カード別の設定](../../../arena/data/rules.tsv)、[スキル](../../../arena/data/effects.jsonl)、[効果処理](../../../arena/core/src/duel/ops.rs)を参照。実行できる手、拒否される手、相手の行動への応答をテストします。 |
 | 構築済みデッキと AI | [デッキ](../../../arena/data/presets.json)、[戦略](../../../arena/data/strategy.tsv)、[AI の設計](../../../docs/rust/BOT.md)を参照。対戦相手、乱数シード、先攻と後攻をそろえて比較します。 |
-| 対戦、セーブ、通信 | [プレイヤー別の公開範囲](../../../arena/core/src/view.rs)、[ルームの仕組み](../../../arena/room/README.md)を参照。同じシードと操作から同じ結果を再現できるようにします。AI も通信相手も、手札の内容を確認できるのは自分の分だけです。 |
+| 対戦、セーブ、通信 | [プレイヤー別の公開範囲](../../../arena/core/src/duel/view.rs)、[ルームの仕組み](../../../arena/room/README.md)を参照。同じシードと操作から同じ結果を再現できるようにします。AI も通信相手も、手札の内容を確認できるのは自分の分だけです。 |
 | 表示と演出 | [クライアント](../../../unity/MemeDuel/Assets/Scripts/Client/)、[2D イラスト](../../../unity/MemeDuel/Assets/Scripts/Illustrations/)を参照。小さなウィンドウ、モーション軽減、ミュートの各条件で確認します。スクリーンショットから個人情報を取り除いてください。 |
 | Web | [ソース](../../../src/)、[テスト](../../../tests/)を参照。TypeScript の strict モードを使い、`src/engine/` のルールを DOM、通信、`Math.random` から独立させます。 |
 
@@ -55,7 +55,7 @@
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 共有データと Web 版のテストには Node.js 24 以降が必要です。画像のテストには `ffmpeg` と `ffprobe` も必要です。両方に PATH を通してください。

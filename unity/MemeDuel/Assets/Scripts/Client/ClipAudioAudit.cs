@@ -156,7 +156,7 @@ namespace MemeDuel
                 var old=clipDraft.Output;
                 var player=old.GetComponent<UnityEngine.Video.VideoPlayer>();
                 Verify(!player.isPlaying&&Silent(old),"idle at close");
-                yield return Press("Chỉ dùng sáu lá");
+                yield return Press("Chỉ dùng năm lá");
                 double limit=Time.realtimeSinceStartupAsDouble+2;
                 while((old||player)&&Time.realtimeSinceStartupAsDouble<limit)yield return Drawn;
                 Verify(!old&&!player&&stage.Selection==null&&stage.PrintsOnly&&

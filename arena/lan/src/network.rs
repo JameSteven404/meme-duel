@@ -1,6 +1,5 @@
 //! The invitation is retired when a verified guest joins. A separate random
 //! guest ticket is exchanged *in transport mode* and lives only for this room.
-use super::duel::{verify_guest, Duel};
 use super::play;
 use super::protocol::{
     address, allowed, destination, invitation, parse_code, preset, random, Fault, Key, Opening,
@@ -8,7 +7,8 @@ use super::protocol::{
 };
 use super::readiness::Listener;
 use super::session::Worker;
-use super::wire::{self, Wire};
+use super::toss::{receive, Table, Toss};
+use super::wire::{self, Caller, Wire};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::io;
@@ -19,6 +19,9 @@ use zeroize::Zeroizing;
 const REJOIN: u64 = 45;
 const LOBBY: Duration = Duration::from_secs(600);
 const DIAL: Duration = Duration::from_millis(400);
+const CALLERS: usize = 16;
+/// How often to look again at a caller whose first record came in pieces.
+const LOOK: Duration = Duration::from_millis(20);
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -34,19 +37,21 @@ pub(crate) fn run(request: Opening, ui: &Worker) -> Result<()> {
             ip,
             port,
             deck,
-            first,
             skin,
             familiar,
+            stand,
+            ring,
         } => {
             let addr = address(&ip, port, true)?;
-            let style = Style { skin, familiar }.check()?;
-            let first = match first {
-                Some(n @ 0..=1) => n,
-                Some(_) => return Err(Fault::Request),
-                None => random::<1>()?[0] & 1,
-            };
+            let style = Style {
+                skin,
+                familiar,
+                stand,
+                ring,
+            }
+            .check()?;
             preset(&deck)?;
-            host(ui, addr, deck, style, first)
+            host(ui, addr, deck, style)
         }
         Opening::Join {
             invite,
@@ -56,10 +61,18 @@ pub(crate) fn run(request: Opening, ui: &Worker) -> Result<()> {
             deck,
             skin,
             familiar,
+            stand,
+            ring,
         } => {
             let (addr, key) =
                 destination(&Zeroizing::new(invite), &ip, port, &Zeroizing::new(code))?;
-            let style = Style { skin, familiar }.check()?;
+            let style = Style {
+                skin,
+                familiar,
+                stand,
+                ring,
+            }
+            .check()?;
             preset(&deck)?;
             guest(ui, addr, key, deck, style)
         }
@@ -91,7 +104,7 @@ fn register(w: &mut Wire, resume: bool) -> Result<(Hello, Option<Key>)> {
     Ok((hello, Some(key)))
 }
 
-fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style, first: u8) -> Result<()> {
+fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style) -> Result<()> {
     let listener = TcpListener::bind(addr).map_err(|_| Fault::Bind)?;
     listener.set_nonblocking(true).map_err(|_| Fault::Bind)?;
     let addr = listener.local_addr().map_err(|_| Fault::Bind)?;
@@ -108,12 +121,14 @@ fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style, first: u8) ->
     };
     let mut duel = None;
     let mut last_warning: Option<Instant> = None;
+    let mut callers: Vec<Caller> = Vec::new();
     while !ui.stopped() {
         if Instant::now() >= until {
             return Err(Fault::Timeout);
         }
+        let resuming = duel.is_some();
         let stream = match listener.accept() {
-            Ok((s, SocketAddr::V4(a))) if allowed(*a.ip()) => s,
+            Ok((s, SocketAddr::V4(a))) if allowed(*a.ip()) => Some(s),
             Ok(_) => continue,
             Err(e)
                 if matches!(
@@ -121,13 +136,30 @@ fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style, first: u8) ->
                     io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
                 ) =>
             {
-                listener.wait(false, until)?;
-                continue;
+                None
             }
             Err(_) => return Err(Fault::Bind),
         };
-        let resuming = duel.is_some();
-        let mut w = match Wire::accept(stream, ui.stop(), resuming, &key) {
+        let idle = stream.is_none();
+        if let Some(stream) = stream {
+            match Caller::greet(stream, ui.stop(), resuming) {
+                Ok(c) => callers.push(c),
+                Err(Fault::Internal) => return Err(Fault::Internal),
+                Err(_) => (),
+            }
+            if callers.len() > CALLERS {
+                callers.remove(0);
+            }
+        }
+        callers.retain(|c| !c.late());
+        let Some(k) = callers.iter().position(Caller::spoke) else {
+            if idle {
+                let look = (!callers.is_empty()).then(|| Instant::now() + LOOK);
+                listener.wait(false, look.map_or(until, |t| t.min(until)))?;
+            }
+            continue;
+        };
+        let mut w = match callers.remove(k).answer(&key) {
             Ok(w) => w,
             Err(Fault::Internal) => return Err(Fault::Internal),
             Err(_) => continue, // Unverified attempts cannot disturb the waiting host.
@@ -149,17 +181,19 @@ fn host(ui: &Worker, addr: SocketAddr, deck: String, style: Style, first: u8) ->
             return Err(Fault::Timeout);
         }
         if let Some(ticket) = ticket {
-            duel = Some(Duel::start(
-                [deck.clone(), hello.deck],
-                first,
-                [style, hello.style],
-            )?);
+            let decks = [deck.clone(), hello.deck];
+            duel = Some(Table::Toss(Toss::new(decks, [style, hello.style], 1)));
             key = ticket; // consume the invitation only after both version checks
         }
+        callers.clear(); // greeted for a seat that is now taken
         let table = duel.as_mut().ok_or(Fault::Internal)?;
         ui.online();
+        if resuming {
+            table.wake()?;
+        }
         let result = play::publish(ui, &mut w, table, resuming)
             .and_then(|_| play::run(ui, &mut w, Some((&listener, table))));
+        table.hold(Instant::now());
         match result {
             Err(Fault::Offline | Fault::Timeout) => until = reconnect(ui)?,
             other => return other,
@@ -230,10 +264,7 @@ fn guest(ui: &Worker, addr: SocketAddr, key: Key, deck: String, style: Style) ->
             if kind == wire::REJECT {
                 return Err(wire::decode(&body)?);
             }
-            if kind != wire::STATE {
-                return Err(Fault::Protocol);
-            }
-            let ack = verify_guest(&body)?;
+            let ack = receive(kind, &mut body).ok_or(Fault::Protocol)??;
             invite = None;
             deadline = None;
             ui.online();

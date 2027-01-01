@@ -7,6 +7,7 @@ namespace MemeDuel
         int defendingSeat=-1;
         Vector3 companionSize,companionPosition;
         public int DefendingSeat=>defendingSeat;
+        // Replays keep the turn plate above the table, so the caption drops below it.
         public Vector2 StrikeDestination=>ToUI(arena.TransformPoint(dst));
 
         // The line while selecting, the response window, the travelling card,
@@ -24,7 +25,7 @@ namespace MemeDuel
                 return arena.InverseTransformPoint(t.parent.TransformPoint(origin+t.localRotation*(Vector3.up*(.79f*size.y))));
             }
             // A skin with no companion still has a player directly behind their hand.
-            var hand=new Vector3(.5f,seat==0?.126f:.891f,0);
+            var hand=new Vector3(.5f,seat==0?.067f:.973f,0);
             var ray=cam.ViewportPointToRay(hand);
             var surface=new UnityEngine.Plane(arena.up,arena.TransformPoint(Vector3.up*.22f));
             return surface.Raycast(ray,out float d)?arena.InverseTransformPoint(ray.GetPoint(d)):
@@ -33,6 +34,7 @@ namespace MemeDuel
         public Vector2 DefendedUI(int seat)=>ToUI(arena.TransformPoint(DefendedPoint(seat)));
         void DefendAt(float age)
         {
+            if(age<0&&!Stone&&!reduced)cam.fieldOfView=Lens*(1+BraceLens(age));
             int seat=Shot.dest;
             var pet=pets[seat];
             if(!pet||!pet.isActiveAndEnabled)return;
@@ -45,7 +47,7 @@ namespace MemeDuel
             // soles below the platform before the card arrived.
             if(!reduced){
                 float focus=Throb(age,-.47f,-.021f,Mathf.Min(.73f,Remaining));
-                float size=(1+.225f*focus);
+                float size=1+(Stone?.225f:.07f+.155f*Shake)*focus;
                 pet.transform.localScale=companionSize*size;
             }
             var dir=pet.transform.InverseTransformDirection(arena.TransformDirection(strikeUnit));
@@ -65,7 +67,7 @@ namespace MemeDuel
         }
         public void ResetCompanions()
         {
-            EndContact();
+            EndContact();metBosses.Clear();metClips.Clear();ResetFeeding();
             foreach(var p in pets)if(p)p.React("idle");
         }
         void ReactToPoints()

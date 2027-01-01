@@ -23,8 +23,8 @@
    "Suelta para cambiar de posición",
    "Solte para mudar de posição",
    "Relâchez pour changer de position",
-   "Loslassen zum Positionswechsel",
-   "Rilascia per cambiare posizione"
+   "Loslassen zum Moduswechsel",
+   "Rilascia per cambiare Mood"
   ],
   "gesture.dropFlip": [
    "Thả để lật bài",
@@ -208,19 +208,6 @@
    "Loslassen zum Auswählen",
    "Rilascia per scegliere"
   ],
-  "gesture.summoningRules": [
-   "Triệu hồi và quy tắc",
-   "Summoning and rules",
-   "召喚とルール",
-   "소환 및 규칙",
-   "召唤与规则",
-   "召喚與規則",
-   "Invocaciones y reglas",
-   "Invocações e regras",
-   "Invocations et règles",
-   "Beschwörung und Regeln",
-   "Evocazioni e regole"
-  ],
   "gesture.detachOne": [
    "Tháo 1 nguyên liệu",
    "Detach 1 Material",
@@ -240,7 +227,7 @@
    "裏側 • 守備",
    "뒷면 • 수비",
    "里侧 • 守备",
-   "裏側 • 守備",
+   "裡側 • 守備",
    "Boca abajo • Defensa",
    "Virada para baixo • Defesa",
    "Face verso • Défense",
@@ -318,7 +305,7 @@
    "カードを1枚捨てる",
    "카드 1장 버리기",
    "丢弃1张卡",
-   "捨棄1張牌",
+   "丟棄1張牌",
    "Descartar 1 carta",
    "Descartar 1 carta",
    "Défausser 1 carte",

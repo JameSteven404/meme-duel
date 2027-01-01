@@ -5,10 +5,11 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'vite';
 import {checkBuildPaths} from '../scripts/arena/build-paths.mjs';
+import {frameLabels,printTerms,clan} from '../scripts/arena/names.mjs';
 import {pictures, pageUrl} from '../scripts/arena/credits.mjs';
 import {evidenceRecords} from '../scripts/arena/meme-evidence.mjs';
 import {labels,printAliases} from '../scripts/arena/review.mjs';
-import {studioReviews,checkedPrint} from './art-index.mjs';
+import {studioReviews,identityRows,checkedPrint} from './art-index.mjs';
 import {retirePictures} from '../scripts/arena/picture-output.mjs';
 import {zip} from '../scripts/arena/inbox/zip.mjs';
 import {buildEngine, enginePath} from './sim/build.mjs';
@@ -43,24 +44,26 @@ const engine = await WebAssembly.compile(bytes);
 if (WebAssembly.Module.imports(engine).length) throw Error('WASM không được phép có hàm nhập.');
 const source = data('source').cards;
 if (withArt) retirePictures('studio',source.map(c=>c.code),new Set(Object.keys(data('studio-art'))));
-const rules = new Map(read('arena/data/rules.tsv').trimEnd().split('\n').slice(1).map(line => {
-    const [code, skill, route, style, theme, level, , name, atk, def] = line.split('\t');
-    return [code, {skill, route, style, theme, level:+level, name, atk:+atk, def:+def}];
+const rules = new Map(read('arena/data/effects.jsonl').trimEnd().split('\n').map(line => {
+    const {code, name, theme, level=0, atk=0, def=0} = JSON.parse(line);
+    return [code, {name, theme, level, atk, def}];
 }));
-const decks = data('presets').decks.map(({id, name})=>({id,name}));
+// Four lists share their name with a preset. The game tells them apart by their checked pictures.
+const decks = data('decks').map(({id, name})=>({id,name:id.startsWith('verified-') ? name+' · Đủ ảnh' : name}));
 const assets = join(root,'unity/MemeDuel/Assets/StreamingAssets');
 const prints = withArt ? pictures(source.map(original=>({original})),assets) : {};
 const cards = [];
-for (const original of source) {
+for (const original of source.filter(c=>rules.has(c.code))) {
     const {code} = original;
     if (!/^[A-Z0-9-]{1,24}$/.test(code)) throw Error('Mã in không hợp lệ.');
     const result = await runStudio(engine,{op:'preview',code});
     const r = rules.get(code);
-    if (!result.ok || result.ruleset !== 2 || !r ||
+    if (!result.ok || result.ruleset !== 3 || !r ||
         Object.entries(r).some(([k,v])=>v!==result.base[k]) ||
         result.decks.some(d=>!decks.some(v=>v.id===d.id)))
         throw Error('Dựng lại WASM theo dữ liệu hiện tại ở mã '+code);
-    const {name, familyName:family, kind, extra, theme, style, title} = result.base;
+    const {name, kind, extra, theme, style, text} = result.base;
+    const family = theme;
     const row = evidenceRecords.get(code);
     const {status,art:frame,note,meme,sources,sha256,jpeg,heldHashes} = reviews[code];
     if (original.held && result.decks.length) throw Error('Bộ bài còn mã đã rút '+code);
@@ -75,10 +78,12 @@ for (const original of source) {
     const pic = prints[code];
     const art = pic && pic.mode!=='pending' ? 'art/'+code+'.jpg' : '';
     if (art) add(art,checkedPrint(code,jpeg));
-    cards.push({code,name,family,kind,extra,theme,style,title,art,pic,evidence,held:!!original.held,locked:!!result.locked});
+    cards.push({code,name,family,kind,extra,theme,style,text,clan:clan({kind,original}),art,pic,evidence,held:!!original.held,locked:!!result.locked});
 }
-if (cards.length!==rules.size || cards.length!==evidenceRecords.size) throw Error('Thiếu mã.');
-const catalog = {engine:hash(bytes),rules:2,withArt,cards,decks,labels,printAliases};
+if (cards.length!==rules.size) throw Error('Thiếu mã.');
+const shelved = identityRows(reviews).filter(([code])=>!rules.has(code))
+    .map(([code,{name,status,heldHashes}])=>[code,{name,status,heldHashes}]);
+const catalog = {engine:hash(bytes),rules:3,withArt,cards,shelved,decks,labels,printAliases,printTerms};
 const app = await build({
     configFile:false, publicDir:false, logLevel:'silent',
     build:{write:false, minify:false, target:'es2022',
@@ -88,7 +93,7 @@ const chunks = [app].flat().flatMap(v=>v.output);
 if (chunks.length!==1 || chunks[0].type!=='chunk' || chunks[0].imports.length)
     throw Error('Studio cần đúng một tệp lệnh độc lập.');
 const js = [
-    '(()=>{\n'+read('arena/print/card.js')+'\n})();',
+    '(()=>{\nwindow.MemeTerms='+JSON.stringify(frameLabels)+';\n'+read('arena/print/card.js')+'\n})();',
     chunks[0].code
 ].join('\n').replaceAll('\r\n','\n').replace(/<\/script/gi,'<\\/script');
 const worker = `const run = ${runStudio.toString()};
@@ -108,6 +113,7 @@ add('licenses/AGPL-3.0.txt', read('LICENSE'));
 if (withArt) for (const file of ['Apache-2.0.txt','GFDL-1.2.txt'])
     add('licenses/'+file,read('docs/rust/credit/'+file));
 const parts = {
+    ...Object.fromEntries(['atk','def','level','monster','tuner','life','spell','trap'].map(id=>[id.toUpperCase(),frameLabels[id]])),
     HASH:hash(js,'base64'), CSS:css, JS:js, CATALOG:safeJSON(catalog),
     ENGINE:bytes.toString('base64'), WORKER:safeJSON(worker),
     LOGO:embed('arena/brand/meme-duel.svg','image/svg+xml'),

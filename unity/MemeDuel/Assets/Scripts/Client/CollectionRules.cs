@@ -24,10 +24,24 @@ namespace MemeDuel
 
             public void FirstPage() => pages.at = 0;
 
-            public void Draw(int id, Entry card, int scale)
+            int larger;
+            // The height the words need. An effect on one page is set as large as the view allows.
+            public float Fit(int id, Entry card, int scale)
+            {
+                pages.Load(id, card, scale);
+                larger = pages.size;
+                if (pages.parts.Count > 1) return area.height;
+                for (larger = 30; larger > pages.size && Tall(pages.parts[0], larger, body.width) > body.height - 2;) larger--;
+                return body.y - area.y + Mathf.Min(body.height, Tall(pages.parts[0], larger, body.width) + 8);
+            }
+
+            public void Draw(int id, Entry card, int scale, float down = 0)
             {
                 if (Event.current.type == EventType.Layout) return;
                 pages.Load(id, card, scale);
+                Rect area = this.area, body = this.body;
+                area.y += down;
+                body.y += down;
                 var title = R(area.x, area.y, area.width, 38);
                 if (pages.parts.Count > 1)
                 {
@@ -35,38 +49,38 @@ namespace MemeDuel
                     pages.at = Page(R(area.xMax - 128, area.y + 1, 128, 35), pages.at, pages.parts.Count);
                     title.width -= 136;
                 }
-                bool recipe = pages.at >= pages.recipeStart;
-                Text(title, recipe ? "Triệu hồi và quy tắc" : card.title,
-                    headingSize, recipe ? Sun : Mint, Face.Bold, TextAnchor.MiddleLeft, true, 12);
+                Text(title, card.title, headingSize, Mint, Face.Bold, TextAnchor.MiddleLeft, true, 12);
                 // RulesPages already split the localized string with exactly
                 // this font, size and rectangle. Do not translate or shrink it.
-                Text(body, pages.parts[pages.at], pages.size, Ivory,
+                Text(body, pages.parts[pages.at], Mathf.Max(larger, pages.size), Ivory,
                     Face.Plain, TextAnchor.UpperLeft, true, 0, true);
             }
         }
 
-        readonly RulesView libraryRules = new RulesView(54, 523, 390, 265, 19);
-        readonly RulesView editorRules = new RulesView(54, 447, 294, 224, 17);
-        readonly RulesView enlargedRules = new RulesView(742, 370, 619, 344, 22);
+        readonly RulesView libraryRules = new RulesView(76, 504, 376, 216, 19);
+        readonly RulesView editorRules = new RulesView(76, 448, 280, 240, 17);
+        readonly RulesView enlargedRules = new RulesView(758, 372, 588, 340, 22);
         readonly RulesView sampleRules = new RulesView(526, 546, 942, 179, 21);
 
         void PreviewDetails(Rect image, Rect panel, Entry card)
         {
-            var x = image.xMax + 15;
-            float width = panel.xMax - 14 - x;
+            var x = image.xMax + 16;
+            float width = panel.xMax - 16 - x;
             float unit = image.height / 256;
             Rect Row(float top, float height) => R(x, image.y + top * unit, width, height * unit);
 
-            Text(Row(0, 80), card.Name, isEditor ? 19 : 23, Ivory, Face.Bold, TextAnchor.MiddleLeft, true, 12);
-            Text(Row(81, 34), TypeLabel(card), 16, Tone(card), Face.Bold, TextAnchor.MiddleLeft, true, 11);
-            Text(Row(116, 54), CardStats(card), 16, Pale, Face.Bold, TextAnchor.MiddleLeft, true, 11);
+            // The narrow column of the editor gives the clan and the type a line each.
+            bool split = isEditor && card.kind == "monster";
+            Text(Row(0, split ? 66 : 80), card.Name, isEditor ? 19 : 23, Ivory, Face.Bold, TextAnchor.MiddleLeft, true, 12);
+            Text(split ? Row(67, 48) : Row(81, 34), split ? Clans.Line(card, TypeLabel(card)).Replace(" • ", "\n") : Clans.Line(card, TypeLabel(card)), 16, Tone(card), Face.Bold, TextAnchor.MiddleLeft, true, 11, true);
+            Text(Row(116, 54), CardStats(card, "\n"), 16, Pale, Face.Bold, TextAnchor.MiddleLeft, true, 11);
             string reason = affinity >= 0 && selected != affinity ? card.Connection(db.cards[affinity]) : null;
             Text(Row(171, 42), (reason ?? card.theme) + " / " + card.role, 15, Ivory, Face.Bold,
                 TextAnchor.MiddleLeft, true, 11);
             Text(Row(214, 21), "Tối đa " + card.original.limit + " bản", 14, Pale, Face.Plain, TextAnchor.MiddleLeft, false, 11);
             Text(Row(235, 21), ArtLabel(selected), 14, Sky, Face.Bold, TextAnchor.MiddleLeft, false, 11);
 
-            Border(isEditor ? R(42, 435, 318, 248) : R(42, 511, 414, 289), Night, Rail, 10);
+            Border(isEditor ? R(64, 440, 304, 256) : R(64, 496, 400, 232), Night, Rail, 6, 2);
             (isEditor ? editorRules : libraryRules).Draw(selected, card, CurrentReaderScale);
         }
     }

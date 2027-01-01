@@ -1,19 +1,18 @@
 # Học chơi Meme Duel trên Windows
 
-Ở sảnh, bấm **Hướng dẫn chơi** để vào thẳng bàn tập. Lần đầu bạn sẽ học cách gọi Swole Doge. Lần sau game đưa bạn trở lại bước đang học. Muốn chọn bài khác, mở **Danh sách bài**, chọn một trong 15 bài rồi bấm **Vào bài học** hoặc **Học tiếp**. Cả lộ trình có 39 bước. Mục **Ôn bằng câu hỏi** dành cho lúc bạn muốn tự kiểm tra.
+Ở sảnh, bấm **Hướng dẫn chơi** để vào thẳng bài đang học. Có 15 bài, 50 bước, đi từ dễ tới khó. Mỗi bài diễn ra ngay trên bàn đấu thật, với tay bài và sân đã dọn sẵn.
 
 ## Bài đầu tiên
 
-Mỗi bên bắt đầu với 8.000 điểm gốc (LP). Đưa LP bên kia về 0 để thắng. Số công của quái cho biết sức đánh của nó. Gọi Swole Doge lên sân không làm bạn mất 1.900 LP.
+Trong ván tự do, mỗi bên bắt đầu với 8.000 Điểm sống. Đưa Điểm sống của đối thủ về 0 để thắng. Trên lá Quái, **Công** cho biết sức tấn công, **Thủ** cho biết sức phòng thủ.
 
-1. Nhìn mũi tên vàng ở mép dưới bàn. Bấm **Swole Doge** rồi bấm **Triệu hồi thường** cạnh lá. Game tự đặt quái ở thế công, lá đứng dọc.
-2. Đọc **Kết quả** bên phải. Bạn đã dùng lần gọi thường của lượt này. Cả hai bên vẫn còn 8.000 LP.
-3. Bấm **Bước tiếp theo**. Giữ chuột trái trên **Cheems**, kéo vào ô sáng rồi **thả tay**. Bấm **Gọi đặc biệt • Công** trong bảng vừa hiện. Swole Doge đang ngửa trên sân, cùng chủ đề và khác mã với Cheems nên bạn có thể gọi thêm Cheems ngay lượt này.
-4. Bấm **Xem tổng kết**. Chọn **Bài tiếp theo** để học tiếp, **Tập lại bài này** để làm lại hoặc **Tập đấu với máy** để thử bộ Hội Anh Em vừa học.
+1. Đọc bảng bên phải: dòng đậm là việc cần làm, dòng dưới là lý do.
+2. Lá cần dùng sáng vàng và lệnh đã hiện sẵn cạnh lá. Bấm **Triệu hồi thường** để đưa **Where Banana** ra sân.
+3. Bấm **Kết thúc lượt**. Trên màn tổng kết, chọn **Bài tiếp theo** để học tiếp hoặc **Tập lại bài này** để làm lại. Học xong năm bài cơ bản, nút vàng đổi thành **Chơi cốt truyện**; **Bài tiếp theo** vẫn ở bên phải.
 
-Nếu chọn nhầm lá trong hai bước đầu, nhìn mục **Thao tác** bên phải để xem lại cách bấm hoặc kéo. Bàn vẫn giữ nguyên để bạn thử lại. Từ bước thứ hai, khi thấy nút **Ẩn gợi ý**, thử nhấn **H** rồi tự tìm lá.
+Ở bài 2, đối thủ có 3.250 Điểm sống. Bấm nút tròn bên phải bàn rồi chọn **Vào Pha Chiến đấu**. Bấm **Where Banana** (2.000 Công), chọn **Tấn công** rồi bấm **Mèo Xoay Ú Ì Á** (300 Công). Đối thủ mất 1.700 Điểm sống, còn 1.550. Chọn **Mèo Trọc Bingus** rồi **Đánh trực tiếp** để kết thúc ván.
 
-Ở màn tổng kết bài đầu, nút **Tập đấu với máy** nằm ngay phía trên **Bài tiếp theo**. Bấm nút đó rồi chọn **Bắt đầu bài tập**. Nhấn **Enter** để theo một nước gợi ý hoặc tự chọn cách đánh. Nếu đã có ván tập với bộ này, bạn có thể chọn **Tiếp tục ván tập**.
+Nếu chọn nước khác, game nhắc bằng một dòng chữ và bàn vẫn giữ nguyên để bạn thử lại. Nút **Bước trước** và **Tập lại bước** nằm dưới bảng. Muốn nghỉ hoặc chọn bài khác, bấm **Tạm dừng → Danh sách bài**. Lần sau game đưa bạn về đúng bước đang học.
 
 ## Bấm, kéo hoặc kết hợp cả hai
 
@@ -21,85 +20,93 @@ Trong một ván tự do, bạn có thể đổi cách ra bài ngay trong cùng 
 
 | Bạn muốn làm gì? | Cách thực hiện |
 |---|---|
-| Tự chọn ô | Giữ chuột trái trên lá, kéo vào ô sáng rồi **thả trước, chọn lệnh sau**. Trong bảng **Chọn cách ra bài**, bấm **Triệu hồi thường** để ngửa công hoặc **Úp quái ở thế thủ** để úp ngang nếu lá cho phép. |
-| Để game xếp ô | Bấm lá rồi bấm lệnh cạnh lá. Game tự chọn ô thông thường. Bạn vẫn có thể cần chọn vị trí cho Link, thang Con lắc hoặc một ô chung. |
+| Tự chọn ô | Giữ chuột trái trên lá, kéo vào ô sáng rồi **thả trước, chọn lệnh sau**. Nếu lá cho phép, chọn **Triệu hồi thường** để đặt ngửa ở thế công hoặc **Úp quái ở thế thủ** để đặt úp nằm ngang. |
+| Bấm thay vì kéo | Bấm lá, chọn lệnh hiện cạnh lá rồi bấm một ô sáng. Khi chỉ còn một ô dùng được, game đặt luôn vào đó. |
 | Chọn lệnh trước và tự đặt | Bấm lá rồi kéo thẳng **nút lệnh** tới ô sáng. Vì bạn đã chọn cách ra bài, game giữ lệnh đó khi thả. |
-| Hủy | Khi đang kéo, thả ngoài vùng sáng. Khi đang chọn cách đặt, nhấn **Esc** hoặc bấm chuột phải. Trước khi xác nhận, bạn vẫn giữ lá, nguyên liệu và lượt gọi. |
+| Hủy | Khi đang kéo, thả ngoài vùng sáng. Khi đang chọn cách đặt, nhấn **Esc** hoặc bấm chuột phải. Trước khi xác nhận lệnh, bạn vẫn giữ lá, nguyên liệu và lần Triệu hồi thường. |
 
-Các lệnh tùy thuộc vào lá và tình huống. Dùng phím mũi tên để xem từng lựa chọn, nhấn **Enter** để chọn. Quái gọi đặc biệt có thể được đặt **ngửa ở thế thủ**. Phép có thể kích hoạt ngay hoặc úp để dành. Nếu cần hiến tế hay ghép quái, hãy kiểm tra từng lá trước khi bấm **Dùng nhóm này**.
+Dùng phím mũi tên để xem từng lệnh, nhấn **Enter** để chọn. Mỗi lượt, bạn được Triệu hồi thường hoặc úp Quái một lần, trừ khi có hiệu ứng cho phép thêm. Bạn có thể dùng lần đó trong **Pha Chính 1** hoặc **Pha Chính 2**.
+
+Để ra Quái Cấp 5–6 theo cách này, bạn cần hiến tế một Quái trên sân. Từ Cấp 7 trở lên, bạn cần hiến tế hai Quái. Chọn **Triệu hồi hiến tế** hoặc **Hiến tế và úp**. Kiểm tra các lá sáng viền trước khi xác nhận vì game có thể tự chọn khi chỉ còn một lựa chọn hợp lệ. [Xem ví dụ hiến tế](CHOI-NGAY.md#triệu-hồi-hiến-tế).
+
+Khi được chọn nguyên liệu, bấm từng lá muốn dùng. Nếu lá cuối chỉ mới được đánh dấu, bấm lại để chốt hoặc bấm lá khác để đổi. **Triệu hồi đặc biệt** có thể đặt Quái ngửa ở thế thủ nếu lá cho phép. **Triệu hồi lật** chuyển Quái úp ở thế thủ sang ngửa ở thế công. Cả hai đều không tính vào lần Triệu hồi thường.
 
 ## Đọc bàn và đi hết một lượt
 
-1. **Xem ai đang đi.** Biển xanh **LƯỢT CỦA BẠN** có mũi tên hướng xuống. Biển hồng **LƯỢT ĐỐI THỦ** có mũi tên hướng lên. Nếu thấy **Bạn có thể đáp trả** trong lượt của đối thủ, game đang chờ bạn quyết định. Chủ lượt vẫn là đối thủ.
-2. **Đọc lá.** Trỏ vào một lá để xem hiệu ứng ở bảng trái. Cuộn trong bảng hoặc dùng mũi tên nếu có nhiều trang. Bấm **Đọc toàn bộ** để mở chữ lớn. Tia chớp xanh và danh sách **Có thể kích hoạt** chỉ những lá dùng được ngay. Hiệu ứng ghi **Tự áp dụng** sẽ tự chạy khi đủ điều kiện.
-3. **Khi được đáp trả**, chọn một lá trong danh sách bên phải, đọc mục tiêu và phí rồi chọn lệnh. Bấm **Không đáp trả** để bỏ qua. Chuỗi xử lý từ mắt xích cuối về đầu. Phí đã trả vẫn mất nếu hiệu ứng bị chặn.
-4. **Giao tranh.** Lượt đầu tiên của ván chưa được đánh. Từ lượt 2, bấm **Vào giao tranh**, chọn quái thế công, bấm **Tấn công** rồi chọn quái địch. Bạn cũng có thể kéo quái của mình thẳng tới mục tiêu. Khi đối thủ trống quái, chọn **Đánh trực tiếp** hoặc kéo đến linh thú bên dưới thanh LP của họ.
-5. **Kết thúc lượt.** Sau giao tranh có thể **Sang Chính 2** để ra bài tiếp. Khi đã xong, bấm **Kết thúc lượt**. Nếu còn quá sáu lá trên tay, chọn lá bỏ xuống mộ cho tới khi còn sáu.
+1. **Xem ai đang đi.** Nhìn nút tròn bên phải bàn. Nút xanh dương có mũi tên hướng xuống là lượt của bạn. Nút đỏ có mũi tên hướng lên là lượt đối thủ. Nếu bảng hỏi đáp trả hiện ra ở giữa mép dưới trong lượt của đối thủ, game đang chờ bạn quyết định. Chủ lượt vẫn là đối thủ.
+2. **Đọc lá.** Trỏ vào một lá để xem hiệu ứng ở bảng trái. Cuộn trong bảng hoặc bấm số trang nếu có nhiều trang. Bấm vào phần chữ để mở chữ lớn. Viền vàng báo hiệu ứng dùng được ngay. Viền xanh báo bạn có thể triệu hồi, úp hoặc tấn công.
+3. **Đáp trả.** Chọn lá trong khay để xem lệnh và phí. Bấm **Xem chuỗi** để đọc từng Mắt xích rồi **Về bàn đấu** để trở lại đúng nước đang chờ. Chọn **Không đáp trả** để bỏ qua cơ hội này. Nếu có thêm hiệu ứng kích hoạt, hai bên lại có cơ hội đáp trả. Khi **hai bên liên tiếp bỏ qua**, Chuỗi được giải quyết từ Mắt xích cuối về đầu. Phí đã trả vẫn mất nếu hiệu ứng bị vô hiệu.
+4. **Pha Chiến đấu.** Bạn chưa thể tấn công ở lượt đầu tiên của ván. Từ lượt 2, bấm nút tròn bên phải bàn rồi chọn **Vào Pha Chiến đấu**. Chọn Quái ở thế công, bấm **Tấn công** rồi chọn Quái của đối thủ. Bạn cũng có thể kéo Quái tới mục tiêu. Nếu mục tiêu ở thế công, so Công của hai Quái. Nếu mục tiêu ở thế thủ, so Công của Quái tấn công với Thủ của mục tiêu. Khi đối thủ không có Quái, chọn **Đánh trực tiếp** hoặc kéo đến linh thú bên dưới thanh Điểm sống của họ.
+5. **Kết thúc lượt.** Sau Pha Chiến đấu, chọn **Sang Pha Chính 2** nếu muốn ra bài tiếp. Khi đã xong, bấm nút tròn rồi chọn **Kết thúc lượt**. Trong Pha Kết thúc, nếu có quá sáu lá trên tay, chọn lá bỏ xuống Mộ cho tới khi còn sáu.
 
-## Vì sao đối thủ dùng bẫy mà quái vẫn vào sân?
+Trong ván tự do, bấm **Đáp trả** ở góc dưới bên phải để đổi chế độ. **Tự động** hỏi khi có lá dùng được, trừ lúc hết pha và ngay sau nước đi của chính bạn nếu bỏ qua không mất gì. **Luôn hỏi** cho bạn cơ hội đáp cả lúc hết pha. **Không hỏi** tự bỏ qua các lần đáp sau. Đổi chế độ vẫn giữ câu hỏi đang mở. Ván mới trở về **Tự động**.
 
-1. **LẬP CHUỖI 1 → 2 → 3.** Bạn gọi quái (1). Đối thủ trả 600 LP để dùng bẫy chặn lần gọi (2). Bạn đáp bằng lá có thể vô hiệu bẫy (3). Quái vẫn đang chờ.
+## Vì sao Cà khịa không làm bạn mất 700 Điểm sống?
 
-   Game **CHỐT CHUỖI** ngay khi một bên chọn **Không đáp trả** (Pass) hoặc hết cách đáp. Từ đây hai bên không thể nối thêm lá.
-2. **GIẢI QUYẾT 3 → 2 → 1.** Lá 3 vô hiệu bẫy 2. Đối thủ vẫn mất 600 LP. Đến 1, quái của bạn vào sân.
+Trong một bài học, mở **Tạm dừng → Danh sách bài → Nâng cao → Bài 13**. Chọn **Vào bài học** hoặc **Tập lại bài này**. Nếu đang ở màn tổng kết, bạn có thể chọn thẳng **Nâng cao**.
 
-Bấm một lá lúc đang lập hoặc giải chuỗi để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng mắt xích đó. Sau khi giải xong, bấm **Đã giải chuỗi** cạnh thanh lượt để xem nguyên nhân.
+Đối thủ dùng **Cà khịa** (1). Bấm **Kích hoạt** để dùng **Phản Đối!** (2). Đối thủ cũng dùng Phản Đối! (3). Bấm **Xem chuỗi** để đọc ba Mắt xích rồi **Về bàn đấu**. Bấm **Kích hoạt** lần nữa để dùng Phản Đối! thứ hai của bạn (4).
 
-Vào **Nhật ký → Đã giải chuỗi → Xem chuỗi**. Đọc cột **Kết quả** và bấm lá trong cột **Nguyên nhân** nếu có.
+**Giải quyết từ 4 về 1.** Mắt xích 4 vô hiệu Mắt xích 3 của đối thủ. Nhờ vậy, lá Phản Đối! ở Mắt xích 2 vẫn vô hiệu được Cà khịa. Bạn còn đủ 8.000 Điểm sống.
 
-- **Bị chặn** nghĩa là một lá khác đã vô hiệu mắt xích này.
-- **Mất mục tiêu** xảy ra khi đích đã chọn không còn hợp lệ. Nếu lá cần hồi sinh đã rời mộ, game không chọn lá khác thay thế.
-- Khi **ván đấu đã kết thúc**, các mắt xích còn chờ sẽ không được xử lý.
+Chỉ **Bẫy phản công** mới đáp trả được Bẫy phản công. Bạn không thể dùng **Phép nhanh** để đáp trả Phản Đối! Trong bài học, game đợi bạn đi đúng nước mẫu. Trong ván tự do, bạn có thể giữ Bẫy cho lần sau.
 
-**Chuyển động → Giảm** tắt phim chuỗi nhưng vẫn giữ nhật ký.
+Bấm một lá khi đang lập hoặc giải quyết Chuỗi để tạm dừng và đọc hiệu ứng. Đóng phần chi tiết để trở lại đúng Mắt xích đó. Sau khi giải xong, bấm **Đã giải chuỗi** ở bên phải bàn để xem nguyên nhân.
 
-Từ sảnh, vào **Xem triệu hồi → Giao tranh và đáp trả** hoặc **Hướng dẫn chơi → Danh sách bài → Nâng cao → Bài 12 “Mắt xích thứ ba”**, rồi bấm **Thử đáp trả**. Lần này bạn trả trước 600 LP cho Y U NO (#2). Chọn **Dừng ở #3** thì #3 chặn #2, Swole Doge vào sân. Bấm **Thử cách khác** để quay về #3 rồi chọn **Nối #4**. Lúc này #4 chặn #3, #2 chặn #1, Swole Doge xuống mộ. Bấm **Xem chuỗi** để xem nguyên nhân. Bài thử không ghi vào ván chơi.
+Mở **Nhật ký** rồi bấm dòng ghi **Chuỗi**. Đọc cột **Kết quả** và bấm lá trong cột **Nguyên nhân** nếu có.
+
+- **Bị vô hiệu** nghĩa là một lá khác đã vô hiệu Mắt xích này.
+- **Đã bị chặn** nghĩa là Mắt xích này gặp lá chắn không vỡ nên không làm được gì khác.
+- **Không xử lý được** thường có nghĩa là mục tiêu đã chọn không còn hợp lệ. Ví dụ, nếu lá cần hồi sinh đã rời Mộ, game không chọn lá khác thay thế.
+- Khi **ván đấu đã kết thúc**, các Mắt xích còn chờ sẽ không được xử lý.
+
+**Chuyển động → Giảm** tắt hoạt ảnh Chuỗi nhưng vẫn giữ nhật ký.
+
+Từ sảnh, vào **Xem triệu hồi → Pha Chiến đấu và đáp trả → Tập đáp trả** để mở thẳng bài 13. Tập lại bài không làm mất ván tự do đã lưu.
 
 ## Khi chưa biết bấm đâu
 
 | Thao tác | Tác dụng |
 |---|---|
-| **Trạng thái sân → Bạn** hoặc **Đối thủ** | Chọn quái ngửa để so chỉ số **Gốc** và **Hiện tại**. Mục **Giới hạn và hiệu ứng** cho biết quái có khiên, bị khóa hay đã hết lần tấn công. Bấm tên lá làm thay đổi chỉ số để đọc hiệu ứng của lá đó. |
-| **Nhật ký → Xem nguyên liệu** | Xem từng lá đã dùng đến từ tay hay từ ô nào trên sân. Bấm vào lá để đọc chi tiết. |
-| **Tạm dừng → Xem bộ của bạn** khi đấu với máy | Xem **Bộ chính** và **Bộ phụ** lúc vào trận. Danh sách này không cho biết thứ tự rút. |
+| **Trạng thái sân → Bạn** hoặc **Đối thủ** | Chọn Quái ngửa để so chỉ số **Gốc** và **Hiện tại**. Mục **Giới hạn và hiệu ứng** cho biết Quái thoát được lần bị phá kế tiếp, bị khóa hay đã hết lần tấn công. Bấm tên lá làm thay đổi chỉ số để đọc hiệu ứng của lá đó. |
+| **Nhật ký** → mũi tên ở cuối dòng | Mở **Nguyên liệu đã dùng**, xem từng lá đến từ tay hay từ ô nào trên sân. Bấm vào lá để đọc chi tiết. |
+| **Tạm dừng → Xem bộ của bạn** khi đấu với máy | Xem **Bộ bài chính** và **Bộ bài phụ** lúc vào trận. Danh sách này không cho biết thứ tự rút. |
 | **F1** trong trận | Xem luật và cách chơi. |
 | Chuột phải vào lá đang nhìn thấy | Đọc chi tiết lá của mình hoặc lá ngửa của đối thủ. |
-| **H** trong ván với máy | Xem nước gợi ý. Đọc lý do rồi nhấn **Enter** nếu muốn làm theo. |
-| **H** khi chọn lá trong bài tập | Ẩn hoặc hiện chỉ dẫn khi bước đó cho phép tự thử. |
-| **Tập lại bước này** hoặc **Backspace** trên sân tập | Làm lại bước hiện tại. |
-| **Bước trước** hoặc **←** trên sân tập | Xem lại nước vừa học. |
-| Phím cách trong hiệu ứng | Bỏ qua hoạt ảnh. Khi đã hiện kết quả, nhấn phím cách hoặc Enter để đi tiếp. |
-| Esc | Đóng bảng đang mở, hoặc rời sân tập về danh sách. Vào lại và chọn **Học tiếp** để trở về bước đã lưu. |
+| **H** trong ván với máy | Game mở sẵn lệnh nên dùng. Nhấn **Enter** nếu muốn làm theo. |
+| **Tập lại bước** và **Bước trước** trong bài học | Làm lại bước hiện tại hoặc bước vừa qua. |
+| Phím cách trong hiệu ứng | Bỏ qua hoạt ảnh. Khi đã hiện kết quả, nhấn **Enter** để bấm nút vàng hoặc nút **TÁI ĐẤU**. |
+| **Page Up** và **Page Down** trong trận | Lật trang khi hiệu ứng của lá dài hơn một trang. |
+| Esc | Đóng bảng đang mở hoặc mở **Tạm dừng**. |
 
-Ví dụ, nếu Hoàng Thượng có 2.600 công thay vì 2.300, hãy tìm dòng **Hộp Các-tông · ATK +300** trong **Trạng thái sân**. Dòng **Thay đổi tích lũy** gộp phần tăng giảm không ghi riêng theo từng lá.
+Ví dụ, nếu một Quái khác của bạn được cộng 300 Công khi **Hoàng Thượng** đang ngửa trên sân, hãy tìm dòng ghi tên **Hoàng Thượng** trong **Trạng thái sân**. Phần tăng giảm không còn gắn với lá nào có dòng riêng, ghi **Đã giải xong**.
 
-Trong **Cài đặt → Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Bạn cũng có thể giảm chuyển động hoặc tắt riêng rung bàn. Mục **Âm thanh** chỉnh âm lượng tổng, nhạc và hiệu ứng. Mục **Hiển thị** chỉnh độ phân giải cửa sổ, chất lượng đồ họa và giới hạn FPS.
+Trong **Cài đặt → Trận đấu → Cỡ chữ hiệu ứng**, chọn **Thường (18)**, **Lớn (21)** hoặc **Rất lớn (24)**. Bạn cũng có thể giảm chuyển động hoặc tắt riêng rung bàn. Mục **Âm thanh** chỉnh âm lượng tổng, nhạc và hiệu ứng. Mục **Hiển thị** chỉnh độ phân giải cửa sổ, chất lượng đồ họa và giới hạn FPS. Trong Cài đặt, nhấn **Tab** để đổi mục, mũi tên lên xuống để đổi dòng, trái phải để đổi lựa chọn.
 
-Vào **Linh thú → Bộ sân** để thử Turbo, Lân, Mực hoặc Luna. **Dùng trọn bộ** lưu linh thú và sân đi kèm. **CHỌN** kèm tên chỉ đổi linh thú. Bạn cũng có thể chọn một trong bốn bạn ở **Ban đầu**. Bệ luôn theo nửa sân của chủ nhân. Trong **Xem gần**, kéo để xoay, bấm **Góc trên sân** để nhìn từ cao và **Thử bệ** để xem bệ phản ứng.
+Từ sảnh, vào **Linh thú** để xem bạn đồng hành. Mở **Bộ chủ đề** để xem trang trí của bộ bài đang chọn và số Cá khô còn lại.
 
-Vào **Linh thú → Xem thử sân**. Chọn riêng **Sân của bạn** ở dưới và **Sân đối thủ** ở trên. Bạn có thể phối **Toàn cầu**, **Phố đèn lồng**, **Vịnh san hô** và **Trạm quỹ đạo**. **Dùng sân này** chỉ lưu nửa của bạn. Khi vào trận, mỗi người dùng kiểu sân mình đã chọn.
+Chọn **Dùng trọn bộ** để phối cùng chủ đề. Muốn đổi một chi tiết, chọn sân, bọc bài, linh thú, bệ, mộ, khu loại hoặc ảnh sảnh rồi bấm **Dùng riêng món**. Thắng máy để kiếm Cá khô. Với món cần mở, đọc yêu cầu thắng tập hoặc kiểm tra phí rồi xác nhận **Mở và dùng**. Chỉ tính phí những món còn thiếu.
 
-Chọn **Phố đèn lồng** ở hàng trên, bấm mái hiên góc trên trái rồi chọn **Xem gần**. Kéo chuột để xoay, bấm **Phát lại** để xem ba đèn lồng đung đưa. Dùng **←** và **→** để đổi món, **Home** để về góc mặc định và **Esc** để trở về sân.
+Khi dùng mộ Popcat, rê chuột vào mèo để xem lá trên cùng. Bấm vào mèo để mở danh sách. Nếu game báo đang chờ ghi thưởng, hãy về sảnh và kiểm tra lại số Cá khô trước khi đổi phiên bản.
 
-Trong trận, bấm trực tiếp vào vật trang trí khi rảnh tay. Nếu bảng thông tin che mất một góc, bấm **Góc toàn sân** ở dưới bên trái. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
+Trên sân, bạn có thể bấm vào linh thú. Nếu bảng thông tin che mất một góc, bấm nút **Tạm dừng** ở góc trên bên trái rồi chọn **Góc toàn sân**. Bấm **Trở về sân** để hiện lại các bảng. Âm thanh và phản ứng khi bấm chỉ phát trên máy của bạn.
 
 ## Chọn bài theo điều muốn học
 
 | Bài | Thử trên sân |
 |---|---|
-| 01–02 · Cơ bản | Phân biệt LP với sức công, gọi thường, gọi đặc biệt, dùng hai nguyên liệu để Đồng bộ, dùng phép rồi kết thúc lượt. |
-| 03–05 · Cơ bản | Chọn quái tấn công, dọn đường, đánh trực tiếp vào linh thú dưới thanh LP bên kia, đáp trả từ tay và tính đòn kết thúc. |
-| 06–08 · Phối hợp | Thử lại với tay bài khác. Mở bộ phụ, chọn quái Xyz hoặc Link, chọn từng nguyên liệu rồi chọn ô. |
-| 09–10 · Phối hợp | Chọn phép Nghi lễ, dùng quái làm nguyên liệu, thử Dung hợp bốn quái. |
-| 11–13 · Nâng cao | Đặt hai thang, gọi Con lắc, thêm một mắt xích vào chuỗi và thay cặp nguyên liệu. Bài chuỗi kết thúc khi đối thủ còn quyền đáp. |
-| 14–15 · Nâng cao | Đọc khiên, tính thứ tự ba đòn. Cuối cùng, gom đủ sáu mã X1–X6 trên tay và ngửa trên sân để thắng bằng Phong Ấn. |
+| 01–05 · Cơ bản | Triệu hồi thường, đánh trực tiếp, thế công và thế thủ, Triệu hồi hiến tế, Phép và Bẫy. |
+| 06–10 · Phối hợp | Triệu hồi Đồng bộ, Xyz, Liên kết và Dung hợp từ Bộ bài phụ, rồi Triệu hồi Nghi thức từ tay. |
+| 11–15 · Nâng cao | Triệu hồi đặc biệt từ tay, đáp trả bằng lá trên tay, giải quyết Chuỗi, tính đòn kết thúc và gom đủ năm mảnh Phong Ấn để thắng ngay. |
+
+Ở bài 6, cộng Cấp của Quái Điều chỉnh với Cấp của các nguyên liệu còn lại. Tổng phải bằng đúng Cấp của Quái Đồng bộ. Ở bài 7, mỗi Quái dùng làm nguyên liệu phải có Cấp bằng Hạng của Quái Xyz. Các lá Con lắc hiện chưa có trong kho chơi.
 
 ## Từ nước mẫu tới một ván của bạn
 
-- **Giữ bộ vừa học.** Trong danh sách bài hoặc ở màn tổng kết, chọn **Tập đấu với máy**. Tên bộ hiện ngay dưới nút. Bấm **Bắt đầu bài tập** hoặc **Tiếp tục ván tập** nếu đã có bản lưu. Bạn có thể đánh khác gợi ý và chơi tiếp tới hết ván.
 - **Thử bộ khác.** Vào **Đấu tự do → 35 bộ mẫu → Bộ của bạn**, chọn một bộ rồi bấm **Học cách đánh**. Ván tập của từng bộ, ván tự do, cốt truyện và tiến độ bài học được lưu riêng.
-- **Tự xếp bộ.** Trong **Kho bài**, chọn **Sửa bộ** để chỉnh bộ hiện tại. Muốn đổi bộ, mở **Tủ bộ bài** rồi chọn **Bộ mẫu**, **Đã lưu** hoặc **Tạo bộ trống**. Tìm lá theo hiệu ứng như “rút 1 lá”. Chọn **Lưu bản sao** để giữ bộ cũ.
-- **Thử tay mở đầu.** Khi sửa bộ, bấm **Rút thử 5 lá** để xem bài trước lần rút đầu lượt. Nếu nút bị mờ, sửa lỗi của bộ trước. Bấm lá để đọc chi tiết hoặc chọn **Rút lại** để thử tay khác. Bộ bài và ván đang chơi vẫn giữ nguyên.
+- **Tìm lá.** Trong **Kho bài**, nhấn **Ctrl+F** hoặc bấm kính lúp, gõ tên, mã lá hay cụm từ như “rút 1 lá”. Nhấn **Esc** để rời ô tìm kiếm. Bấm **Xem trên sân** để xem một nước đi có lá vừa chọn. Nhấn **F** để ghim lá.
+- **Tự xếp bộ.** Chọn **Sửa bộ → Tủ bộ bài** để mở **Bộ mẫu**, **Đã lưu**, **4 bộ đủ ảnh** hoặc **Tạo bộ trống**. Số **Chờ ảnh** tính cả các bản trùng. Bộ bài chính cần 40–60 lá, Bộ bài phụ có tối đa 15 lá. Trong cột phải, chọn lá để thêm, bớt hoặc **Đổi** lấy lá đang chọn trong kho. Bấm chuột phải để bớt nhanh một bản. Chọn **Lưu bản sao** để giữ bộ cũ.
+- **Thử tay mở đầu.** Trong **Đấu tự do → 4 bộ đủ ảnh → Bộ của bạn**, chọn bộ rồi bấm **Chỉnh bộ trong kho bài → Rút thử 5 lá**. Bấm một lá để đọc chi tiết hoặc chọn **Rút lại** để thử tay khác. Bộ bài và ván đang chơi vẫn giữ nguyên. Khi tự xếp bài, cần sửa các lỗi của bộ trước khi rút thử.
 - **Xem lại nước đi.** Sau khi đấu với máy, bấm **Xem lại ván này** hoặc về sảnh mở **Ván đã chơi**. Chọn một ván rồi dùng **←** và **→** để lùi, tiến từng nước. Máy lưu tối đa 12 ván ngoại tuyến gần nhất. Ván LAN không nằm trong danh sách này.
 
 Đọc thêm [cách mở game](CHOI-NGAY.md), [luật chi tiết](LUAT.md), [chơi cùng bạn trên LAN](LAN.md) và [bản đồ mã nguồn](../BAN-DO.md).

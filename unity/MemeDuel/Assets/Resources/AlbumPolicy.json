@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "table": "26-12-thu-1",
+  "note": "Đã đối chiếu tỷ lệ gói 8 lá, bảo đảm UR và lớp in lúc 21:23 ngày 26/12/2026. Bậc sức mạnh của 94 lá đủ ảnh, giá và thưởng còn tạm. Chỉ dùng điểm kiếm trong trò chơi.",
+  "currency": "Cá khô",
+  "dust": "Mực in",
+  "finish": ["Giấy mộc", "Ánh tơ", "Vân sao"],
+  "price": 100,
+  "win": 50,
+  "craft": 30,
+  "salvage": [10, 15, 30],
+  "size": 8,
+  "box": 10,
+  "ordinary": [5500, 3500, 750, 250],
+  "last": [0, 9000, 750, 250],
+  "final": [0, 0, 8000, 2000],
+  "guarantee": [0, 0, 0, 10000],
+  "prizes": [
+    {"episode": 0, "deck": "verified-meo"},
+    {"episode": 1, "deck": "verified-ai-hoi"},
+    {"episode": 2, "deck": "verified-dau-do"},
+    {"episode": 3, "deck": "verified-phong-an"}
+  ],
+  "groups": [
+    {
+      "power": "N",
+      "coat": [9000, 1000, 0],
+      "codes": ["MM-02", "MM-05", "MM-06", "MM-07", "CP16", "CP18", "PT4", "CE1-MM3", "AH-05", "AH-07", "AH-08", "CP1", "CP5", "CP41", "PN21", "Q2", "Q8", "CP15", "AH-11", "CK-16", "DD14", "CN6", "PT23", "CK-05", "CK-10", "CP2", "TG-08", "CP7", "CP14", "PT30", "CP44", "PN8", "MC5", "CN4"]
+    },
+    {
+      "power": "R",
+      "coat": [9000, 1000, 0],
+      "codes": ["MM-03", "MM-04", "MM-09", "CE1-MM4", "CP17", "CE1-MM5", "AH-06", "AH-09", "AH-15", "AH-16", "AH-19", "CP36", "CK-02", "TL-01", "DD11", "DD13", "DD15", "DD26", "CN3", "CK-11", "TG-16", "Q13", "CP25", "RP1", "Q12", "TG-E3"]
+    },
+    {
+      "power": "SR",
+      "coat": [9000, 900, 100],
+      "codes": ["MM-01", "MM-15", "MM-19", "CE1-MM2", "RL-E4", "AH-03", "AH-04", "AH-10", "CK-18", "CP20", "AH-E2", "DD12", "DD17", "DD25", "CK-19", "CK-08", "PN20", "PN26", "X2", "X3", "X4", "X5"]
+    },
+    {
+      "power": "UR",
+      "coat": [9000, 900, 100],
+      "codes": ["MM-E2", "CE1-MM-E1", "MM-E4", "AH-E4", "AH-01", "AH-20", "DD-E5", "DD-E4", "DD19", "X1", "TL-03", "TG-18"]
+    }
+  ],
+  "packs": [
+    {
+      "key": "qua-quan",
+      "label": "Quà quán cóc",
+      "common": 8,
+      "featured": []
+    },
+    {
+      "key": "meo",
+      "label": "Hẻm mèo",
+      "common": 4,
+      "featured": ["MM-01", "MM-02", "MM-03", "MM-04", "MM-05", "MM-06", "MM-07", "MM-09", "CE1-MM2", "CE1-MM4", "CP16", "CP17", "CP18", "PT4", "MM-15", "MM-19", "CE1-MM3", "CE1-MM5", "RL-E4", "MM-E4", "MM-E2", "CE1-MM-E1"]
+    },
+    {
+      "key": "hoi",
+      "label": "Hộp thư ồn ào",
+      "common": 4,
+      "featured": ["AH-01", "AH-03", "AH-04", "AH-05", "AH-06", "AH-07", "AH-08", "AH-09", "AH-10", "CK-02", "CP1", "CP5", "CP41", "PN21", "Q2", "Q8", "AH-15", "AH-16", "AH-20", "CK-18", "CP15", "AH-11", "AH-19", "CK-16", "CP20", "CP36", "AH-E2", "AH-E4"]
+    },
+    {
+      "key": "dua",
+      "label": "Đấu khẩu",
+      "common": 4,
+      "featured": ["CK-08", "TL-01", "DD11", "DD12", "DD13", "DD14", "DD19", "DD25", "CN3", "DD15", "DD17", "DD26", "CN6", "PT23", "CK-05", "CK-10", "CP2", "Q8", "CK-11", "CK-19", "DD-E5", "DD-E4"]
+    },
+    {
+      "key": "nhay",
+      "label": "Sàn nhảy bí mật",
+      "common": 4,
+      "featured": ["X1", "X2", "X3", "X4", "X5", "TG-08", "CP7", "CP14", "TG-16", "PN20", "Q13", "PT30", "TL-03", "CP25", "CP44", "RP1", "TG-18", "PN8", "PN26", "MC5", "Q12", "CN4", "TG-E3"]
+    }
+  ]
+}

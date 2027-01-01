@@ -6,8 +6,6 @@ Shader "MemeDuel/Signal"
         _Ink("Key",Vector)=(1,.38,.52,1)
         _Accent("Pair",Vector)=(.2,.42,1,1)
         _Center("Centre",Vector)=(.5,.5,0,0)
-        _Pulse("Landing",Float)=0
-        _Weight("Strength",Float)=1
     }
     SubShader
     {
@@ -23,7 +21,7 @@ Shader "MemeDuel/Signal"
             // All distances, trails and paths below are in a flat, screen-aligned canvas.
             // One unit is 450 vertical points on the 1600 x 900 canvas.
             float4 _Ink,_Accent,_Center;
-            float _Clock,_Mode,_Pulse,_Weight;
+            float _Clock,_Mode;
             static const float TAU=6.2831853072;
             float2 spin(float2 p,float a){
                 float c=cos(a),s=sin(a);
@@ -46,77 +44,24 @@ Shader "MemeDuel/Signal"
                 float side=TAU/n;
                 return radius*cos(side*(frac(angle/side+.5)-.5));
             }
-            float crossStar(float2 p){
-                float d=dot(p,p);
-                float ray=min(abs(p.x),abs(p.y))*21.;
-                return exp2(-d*125.)+1.8*exp2(-d*1200.)+.95*exp2(-d*8.-ray*6.);
-            }
-            float3 air(float2 p,float t,float3 ink,float3 accent) {
-                float2 spark=spin(p,.19);
-                float3 col=0.;
-                [unroll] for(int k=0;k<2;k++){
-                    float layer=7.+k*6.;
-                    float2 uv=spark*layer+float2(k*3.81,-t*(1.1+k*1.5));
-                    float2 cell=floor(uv);
-                    float seed=hash2(cell);
-                    float2 d=frac(uv)-.5+(float2(seed,rnd(seed*93.))-.5)*.64;
-                    float pulse=.62+.37*sin(8.*t+79.*seed);
-                    float glitter=crossStar(d/(.1+.5*seed));
-                    col+=lerp(accent,ink,seed)*step(.63,seed)*glitter*pulse*(k==0?.8:.47);
-                }
-                return col;
-            }
-            float4 contactWave(float2 p){
-                float t=saturate(_Clock/.57);
-                float u=1.-pow(1.-t,3.);
-                // _Center.zw is the projected half-size of this particular face.
-                // Carve out its rounded rectangle even for a rotated defender.
-                float2 edge=abs(p)-max(float2(.03,.03),_Center.zw-.014);
-                float sd=length(max(edge,0.))+min(max(edge.x,edge.y),0.)-.014;
-                float outside=smoothstep(-.005,.009,sd);
-                float rim=exp2(-36.*abs(sd-.009))*(1.-smoothstep(.02,.61,t));
-                p.y*=1.23;
-                float r=length(p);
-                float a=atan2(p.y,p.x+.00001);
-                float spread=(.115+u*(.54+.46*_Weight));
-                float scallop=.004*sin(a*15.+t*7.)+.006*sin(a*7.);
-                float wave=filament(r-spread-scallop,.009*(1.-u));
-                float second=filament((r-spread*.77)*1.3,.003)*(.42+.36*cos(a*12.+t*11.));
-                float ring=exp2(-22.*abs(r-spread+.02))*.36;
-                float glint=rnd(floor((a/TAU+.5)*84.));
-                float streak=step(.72,glint)*exp2(-23.*abs(r-spread*(.9+.27*glint)));
-                float light=saturate(wave*.56+second*.66+ring+rim*.92+streak*.7);
-                float3 hue=lerp(_Ink.rgb,float3(1,1,.98),saturate(wave*.47+second*.6+rim*.85));
-                float alpha=outside*light*(1.-t)*(.29+.54*_Weight);
-                return float4(GammaToLinearSpace(saturate(hue)),alpha);
-            }
             float4 frag(v2f_img i) : SV_Target
             {
                 float2 p=(i.uv-_Center.xy)*float2(3.55555556,2.);
-                if(_Pulse>.5)return contactWave(p);
                 float3 ink=_Ink.rgb,accent=_Accent.rgb;
                 float t=_Clock,r=length(p);
                 float a=atan2(p.y,p.x+.00001);
                 float merge=smoothstep(.64,1.17,t);
                 float reveal=smoothstep(1.14,1.52,t);
                 float flash=exp2(-abs(t-1.214)*14.);
-                float surge=smoothstep(.15,1.16,t);
                 float inv=1.-reveal;
                 float fold=1.-.71*merge+.69*reveal;
-                float ring=0.;
                 float3 white=float3(1.,.99,.92);
-                float3 c=float3(.025,.027,.103)+ink*.04+accent*.03;
-                float k=saturate(.66+.22*sin(2.*a+1.8*t)+.18*cos(6.*a-t));
-                c+=lerp(ink,accent,k)*(.06+exp2(-r*r*1.62)*.38);
-                // Champagne sparks, narrow radial strokes, and a printed dot field in the corners.
-                float2 d=frac(spin(p,.34)*54.)-.5;
-                float dots=1.-smoothstep(.13,.2,length(d));
-                c+=dots*lerp(ink,accent,k)*.08*smoothstep(.67,1.87,r);
-                float sector=(a/TAU+.5)*412.;
-                float beam=rnd(floor(sector)+51.);
-                float span=frac(r*.48+beam+t*(.72+.74*beam));
-                float streak=smoothstep(.76,.995,span)*smoothstep(.51,.92,r)*step(.68,beam)*(.18+.46*reveal);
-                c+=lerp(ink,white,.53)*streak*pow(saturate(1.-abs(frac(sector)-.5)*2.),2.);
+                // A matte stage for each method. Reserve the brightest
+                // values for the material movement and the printed face.
+                float3 baseInk=float3(.042,.056,.104)+ink*.034+accent*.024;
+                float wash=exp2(-r*r*1.82);
+                float3 c=baseInk+lerp(ink,accent,saturate(.45+.24*p.x-.17*p.y))*(.038+wash*.23);
+                float3 quiet=c;
                 float2 N=p/(fold+.0001);
                 float R=r/fold;
                 if(_Mode<.5){
@@ -126,7 +71,7 @@ Shader "MemeDuel/Signal"
                     float3 ribbon=f<.5?accent:ink;
                     float q=frac(2.*f);
                     float edge=pow(saturate(1.-abs(q-.46)*2.2),4.);
-                    float3 strands=ribbon*(.45*edge+.16*(.5+.5*cos(q*48.+R*3.)));
+                    float3 strands=ribbon*(.4*edge+.055*(.5+.5*cos(q*48.+R*3.)));
                     strands+=lerp(ribbon,white,.42)*filament((q-.37)*(.27+.53*r),.005)*.75;
                     strands+=ribbon*filament((q-.58)*(.27+.58*r),.008)*.54;
                     c+=strands*(.2+.8*inv)*smoothstep(.03,.24,r)*(1.-smoothstep(1.08,2.26,R));
@@ -197,19 +142,29 @@ Shader "MemeDuel/Signal"
                     c+=key*arc*(.35+.57*inv);
                     c+=key*exp2(-abs(s-.76*sin(t*5.-1.72))*9.)*.36;
                 }else{
-                    c+=ink*filament(nPoly(R,a-.33*t,6.)-.69,.006)*.55;
-                    c+=accent*curve(nPoly(R,a+.33*t,6.)-.86,.018)*.63;
+                    if(_Mode<6.5){
+                        // The offering moves up two steps and closes like a press.
+                        float foldY=abs(N.y)+abs(N.x)*.36;
+                        float mask=1.-smoothstep(.44,1.07,abs(N.x));
+                        float press=curve(foldY-.61,.012)+.37*curve(foldY-.7,.005);
+                        c+=lerp(ink,accent,step(0.,N.y))*mask*press*(.44+.43*inv);
+                        c+=ink*exp2(-abs(foldY-.64)*9.)*mask*.24;
+                    }else{
+                        // An unassisted entrance parts a slit of light. No
+                        // suggestion that two tribute cards were involved.
+                        float2 shutter=spin(p,-.21);
+                        float door=abs(shutter.x)-lerp(.07,.82,smoothstep(.08,.89,t));
+                        float mask=1.-smoothstep(.44,1.2,abs(shutter.y));
+                        float wall=filament(door,.005)+.18*exp2(-abs(door)*6.);
+                        c+=lerp(ink,accent,step(0.,shutter.x))*wall*mask*.71;
+                    }
                 }
-                // A new burst follows the actual reveal and then recedes behind the print.
-                float t2=saturate((t-1.14)/.8);
-                float wave=.21+1.68*(1.-(1.-t2)*(1.-t2));
-                c+=ink*filament(r-wave,.012)*(1.-t2)*reveal*.74;
-                c+=lerp(ink,white,.24)*exp2(-abs(r-.633)*6.)*reveal*.22;
-                c+=ink*reveal*.2*exp2(-abs(p.y)*13.);
-                c+=lerp(ink,white,.53)*flash*exp2(-r*r*1.7)*.92;
-                c+=air(p,t,ink,accent);
-                c*=1.-.61*smoothstep(.92,2.16,r);
-                c+=white*.012*(hash2(floor(i.uv*float2(1600.,900.)))-.5);
+                // Settle on a quiet colour field. Art remains readable for
+                // the entire dwell. There is no second, unrelated starburst.
+                c=lerp(quiet,c,.84-.59*reveal);
+                c+=lerp(ink,white,.32)*flash*exp2(-r*r*2.1)*.44;
+                c*=1.-.45*smoothstep(.78,2.13,r);
+                c+=white*.013*(hash2(floor(i.uv*float2(1600.,900.)))-.5);
                 return float4(GammaToLinearSpace(saturate(c)),1.);
             }
             ENDCG

@@ -30,7 +30,7 @@ For card visuals, include the card ID, tilt angle and **Reduce motion** setting.
 
 ### Check the original meme first
 
-Search its earlier printed name and its common international name. **Kẻ Nhảy Múa** finds X1–X6. **Ricardo Milos** also finds US18. For a rename, keep the card ID, picture and replay compatibility. Include the original title in [search aliases](arena/data/print-aliases.json). Check accented and plain text queries as well as the individual codes.
+Search its earlier printed name and its common international name. **Kẻ Nhảy Múa** finds X1–X5. **Ricardo Milos** also finds US18. For a rename, keep the card ID, picture and replay compatibility. Include the original title in [search aliases](arena/data/print-aliases.json). Check accented and plain text queries as well as the individual codes.
 
 Include a source for the original and an example of community reuse. Mention the timestamp and the recognizable detail to preserve. Leave the art slot open while the right file is missing. You can collect several originals with [the numbered intake tool](docs/rust/NHAN-ANH.md). Local ZIP export and editing in Studio keep files on your computer.
 
@@ -59,9 +59,9 @@ Create a branch from the latest `main` and target `main` in your pull request. T
 
 | Area | Start here |
 |---|---|
-| Effects, types, costs | [Assignments](arena/data/rules.tsv), [skills](arena/core/src/skills.rs), [resolution](arena/core/src/resolve.rs). Cover legal, rejected and responding actions. |
+| Effects, types, costs | [Assignments](arena/data/rules.tsv), [skills](arena/data/effects.jsonl), [resolution](arena/core/src/duel/ops.rs). Cover legal, rejected and responding actions. |
 | Presets and bots | [Decks](arena/data/presets.json), [strategy](arena/data/strategy.tsv), [bot design](docs/rust/BOT.md). Reuse opponents, seeds and starting orders. |
-| Matches, saves, networking | [Private views](arena/core/src/view.rs), [room model](arena/room/README.md). Keep rules deterministic. Each bot and remote player may see only their own hand. |
+| Matches, saves, networking | [Private views](arena/core/src/duel/view.rs), [room model](arena/room/README.md). Keep rules deterministic. Each bot and remote player may see only their own hand. |
 | Presentation | [Client](unity/MemeDuel/Assets/Scripts/Client/), [2D art](unity/MemeDuel/Assets/Scripts/Illustrations/). Check small windows, reduced motion and mute. Remove personal data from screenshots. |
 | Web | [Sources](src/), [tests](tests/). Use strict TypeScript. Keep the rules in `src/engine/` independent of the DOM, networking and `Math.random`. |
 
@@ -71,7 +71,7 @@ Run the relevant checks from the repository root. Stable Rust and Cargo are enou
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Shared data and web checks use Node.js 24 or newer. The image tests also require `ffmpeg` and `ffprobe` on PATH.

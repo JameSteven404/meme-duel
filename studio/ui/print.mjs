@@ -1,8 +1,8 @@
-import {by,block,dialog,catalog} from './dom.mjs';
+import {by,block,dialog,catalog,display} from './dom.mjs';
 import {place} from './placement.mjs';
 
 const {renderCard,fitCard} = window.MemePrint;
-const frameWidth=440,frameHeight=708;
+const frameWidth=484,frameHeight=708;
 let last;
 function resize(host,width,height) {
     const scale=Math.max(.1,Math.min(width/frameWidth,height/frameHeight,1.5));
@@ -47,7 +47,7 @@ export function print(record,card,{fresh,art,localURL,original}) {
         : record.held ? 'Tạm rút khỏi bộ chơi' : catalog.withArt ? 'Chờ ảnh đúng meme' : 'Chọn ảnh để xem thử';
     const ticket=!override&&(!fresh||original)&&!record.held&&record.evidence.waiting;
     const artTicket=ticket ? record.evidence.ticket.replace('/', ' / ') : '';
-    const shownCard=fresh && !original ? {...card,code:'MỚI'} : card;
+    const shownCard=display.card(fresh && !original ? {...card,code:'MỚI'} : {...card,clan:record.clan});
     last={card:shownCard,src,placement:override ? art : null,why,artTicket};
     by('code').textContent=shownCard.code;
     for (const [id,on] of [['base',original],['draft',!original]]) by(id).setAttribute('aria-pressed',String(on));

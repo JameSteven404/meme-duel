@@ -4,7 +4,7 @@
 
 **Mục tiêu của bản thử** là một người lần đầu mở game có thể đánh hết ván. Mỗi lần họ phải quyết định, bàn chơi cần trả lời được ba câu. Đang là lượt ai? Bây giờ mình được làm gì? Bấm xong thì lá nào, tài nguyên nào sẽ thay đổi?
 
-Sau khi có tài liệu A đến Z, xem thêm [39 màn hình và 20 câu hỏi còn mở](DOI-CHIEU-39-MAN-HINH.md).
+Sau khi có tài liệu A đến Z, xem thêm [39 màn hình và 20 câu hỏi còn mở](DOI-CHIEU-39-MAN-HINH.md). Kết quả tự đấu một ván thật nằm ở [bảng đối chiếu ngày 25/12](DOI-CHIEU-MASTER-DUEL.md).
 
 ## Kết luận dùng để thiết kế
 

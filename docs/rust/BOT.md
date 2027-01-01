@@ -1,5 +1,7 @@
 # Ba đối thủ trong Meme Duel
 
+> **Số đo của luật cũ.** Lõi và các chương trình đo trong bài đã xoá ở bước 30. Muốn chạy lại thì dùng commit `451d2438`.
+
 Xem [kết quả ngày 16/12 trên 35 bộ](DOI-CHIEU-BOT.md) sau khi đổi danh sách chơi và điều chỉnh cách Tập sự phản ứng. Các phép đo dưới đây dành cho bản ngày 15/12.
 
 **Bộ mẫu v2.1 · Luật v2 · Đo ngày 15/12/2026.** Khi gặp Chiến thuật, Cao thủ giành **64,02% điểm**, Tập sự giành **33,80% điểm**. Các bot lần lượt cầm đủ 35 bộ mẫu, theo cùng cách chia bài và cùng bắt đầu với 8.000 LP. Một trận thắng được 1 điểm, hòa được 0,5 và thua được 0.
@@ -14,7 +16,7 @@ Xem [kết quả ngày 16/12 trên 35 bộ](DOI-CHIEU-BOT.md) sau khi đổi dan
 
 ## Cách bot ra quyết định
 
-[Lõi Rust](../../arena/core/src/bot.rs) nhận [góc nhìn của bên được hành động](../../arena/core/src/view.rs) rồi trả về một chỉ số trong [danh sách nước đi hợp lệ](../../arena/core/src/choices.rs). Máy biết số lá trên tay và số lá còn trong bộ đối phương. Máy không thấy danh tính các lá trên tay, lá còn trong bộ phụ úp hoặc quái đang úp của đối thủ. Lá úp hàng sau chỉ có mã khi từng được hiệu ứng cho xem. Máy không biết thứ tự rút hay trạng thái bộ sinh số ngẫu nhiên.
+Lõi Rust nhận góc nhìn của bên được hành động rồi trả về một chỉ số trong danh sách nước đi hợp lệ. Máy biết số lá trên tay và số lá còn trong bộ đối phương. Máy không thấy danh tính các lá trên tay, lá còn trong bộ phụ úp hoặc quái đang úp của đối thủ. Lá úp hàng sau chỉ có mã khi từng được hiệu ứng cho xem. Máy không biết thứ tự rút hay trạng thái bộ sinh số ngẫu nhiên.
 
 Các tình huống sau lấy từ nhóm kiểm thử `bot::levels`. Một số chỉ số được đặt riêng để tách từng quyết định.
 
@@ -28,7 +30,7 @@ Trong pha đánh, Cao thủ xét đòn hiện tại và tối đa ba đòn tiế
 
 ## Cách đo
 
-[Chương trình bot_match](../../arena/core/examples/bot_match.rs) chạy với [35 bộ mẫu](../../arena/data/presets.json), 24 vòng và mốc `1926081703`. Mỗi vòng có 595 cặp bộ khác nhau. Chương trình trộn số vòng và chỉ số hai bộ thành seed. Đã đối chiếu 14.280 seed riêng của loạt bot, không có seed nào trùng 26.180 seed của [hai tập cân bằng v2.1](CAN-BANG.md). Năm loạt bot cùng dùng một lịch để có thể so trực tiếp. Ba đợt v1, v2 và v2.1 giữ nguyên mốc này để kiểm hồi quy. Khi chuyển từ v2 sang v2.1, chỉ bộ Phong Ấn đổi một lá. Mã quyết định của các bot giữ nguyên.
+Chương trình bot_match chạy với [35 bộ mẫu](../../arena/data/presets.json), 24 vòng và mốc `1926081703`. Mỗi vòng có 595 cặp bộ khác nhau. Chương trình trộn số vòng và chỉ số hai bộ thành seed. Đã đối chiếu 14.280 seed riêng của loạt bot, không có seed nào trùng 26.180 seed của [hai tập cân bằng v2.1](CAN-BANG.md). Năm loạt bot cùng dùng một lịch để có thể so trực tiếp. Ba đợt v1, v2 và v2.1 giữ nguyên mốc này để kiểm hồi quy. Khi chuyển từ v2 sang v2.1, chỉ bộ Phong Ấn đổi một lá. Mã quyết định của các bot giữ nguyên.
 
 1. Giữ cố định hai bộ, ghế và seed. Chạy một ván rồi đổi bot giữa hai ghế, vẫn giữ nguyên người đi trước. Đây là một cặp đối chứng.
 2. Cho ghế còn lại đi trước và lặp lại cặp đối chứng. Mỗi loạt có 28.560 cặp, tức 57.120 lượt chạy.
@@ -122,7 +124,7 @@ Tập sự thường vào giao tranh ngay khi thấy một đòn có lợi. Đi�
 
 Cả năm loạt thực hiện 285.600 lượt chạy, tổng cộng **20.282.657 lệnh** qua `Game::play`. Hai loạt khác cấp chiếm 7.807.011 lệnh. Không có lệnh sai, ván thiếu nước hợp lệ hay lỗi vượt ngưỡng kiểm tra 4.096 bước. Số lượt chạy bao gồm các ván lặp khi hai bên cùng cấp. Thời gian đo chịu ảnh hưởng của tải máy. Các giá trị cao nhất là thời gian thực tế trôi qua trong từng lần chọn, có thể bao gồm lúc hệ điều hành tạm ngừng luồng.
 
-Đợt kiểm lõi đạt **71/71** ca, gồm bảy ca `bot::levels`, năm ca mới cho [Phong Ấn](../../arena/core/src/tests.rs) và ca [phát lại tám hướng dẫn cốt truyện](../../arena/core/src/bridge.rs) qua giao thức của game. Băng hướng dẫn dùng Mèo Meme, cấp 0 ở hai chương đầu và cấp 1 ở sáu chương sau. Đổi bộ hoặc độ khó có thể khiến nước tiếp theo rẽ nhánh. Đợt kiểm này chạy ở lõi Rust, chưa thử trực tiếp trên màn hình Unity.
+Đợt kiểm lõi đạt **71/71** ca, gồm bảy ca `bot::levels`, năm ca mới cho Phong Ấn và ca [phát lại tám hướng dẫn cốt truyện](../../arena/core/src/bridge.rs) qua giao thức của game. Băng hướng dẫn dùng Mèo Meme, cấp 0 ở hai chương đầu và cấp 1 ở sáu chương sau. Đổi bộ hoặc độ khó có thể khiến nước tiếp theo rẽ nhánh. Đợt kiểm này chạy ở lõi Rust, chưa thử trực tiếp trên màn hình Unity.
 
 ## Chạy lại
 

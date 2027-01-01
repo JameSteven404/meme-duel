@@ -7,11 +7,12 @@ import { runStudio } from "../bridge.mjs";
 import { enginePath } from "../build.mjs";
 
 const probe = { op: "preview", code: "MM-01" };
+const SPELL = "5B23";
 const match = {
   op: "simulate", code: "MM-01", home: "meo", away: "ai-hoi",
   seed: "0123456789abcdef", pairs: 4, bot: 1,
 };
-const draft = { name: "Mèo chấm công", skill: "Double", atk: 3600, route: "Chase" };
+const draft = { name: "Mèo chấm công", level: 4, atk: 3600, effect: "MM-02" };
 
 if (!isMainThread) {
   // Pass a compiled Module to a real worker, then run two unrelated views.
@@ -31,7 +32,6 @@ if (!isMainThread) {
   for (const raw of [
     Uint8Array.of(255, 255), Buffer.from('{"op":'),
     Buffer.from('{"op":"preview","code":"X1","code":"MM-01"}'),
-    Buffer.from('{"op":"preview","code":"MM-01","draft":{"skill":"Draw","skill":"Pop"}}'),
   ]) {
     const api = (await WebAssembly.instantiate(module, {})).exports;
     assert.equal(api.sim_input(0), 0);
@@ -48,8 +48,7 @@ if (!isMainThread) {
   const base = await runStudio(bytes, probe);
   assert.equal(base.ok, true);
   assert.deepEqual(base.card, base.base);
-  assert.equal(base.decks.find(d => d.id === "meo")?.copies, 2);
-  assert.equal(base.decks.find(d => d.id === "trieu-dinh")?.copies, 1);
+  assert.ok(base.decks.some(d => d.id === "meo"));
   const unchanged = await run({ ...match, draft: base.suggested });
   assert.deepEqual(unchanged.before, unchanged.after);
   assert.equal(unchanged.changed, 0);
@@ -60,42 +59,17 @@ if (!isMainThread) {
   assert.equal(result.card.name, draft.name);
   assert.ok(result.changed > 0);
   // A different sample changes our effect but cannot change baseline play.
-  assert.equal(result.before.turns, unchanged.before.turns);
+  assert.equal(result.before.meanTurns, unchanged.before.meanTurns);
   assert.equal(result.before.wins, unchanged.before.wins);
-  assert.notEqual(result.before.turns, result.after.turns);
-  const sleepy = await run({ ...probe, draft: {
-    name: "Mèo xin thêm 5 phút", skill: "Focus", route: "Cover", atk: 900, def: 1200,
-  } });
-  assert.equal(sleepy.ok, true);
-  assert.match(sleepy.card.text, /250 công/);
-  assert.match(sleepy.card.text, /500 thủ/);
-  const quiet = await run({ ...match, seed: "0000000000000000", code: "MM-E5", pairs: 1 });
-  assert.equal(quiet.after.playedGames, 0);
-  assert.ok(quiet.warnings.some(text => text.includes("chưa trực tiếp dùng")));
-  // Same public "cancel" cue, two different windows. In the second game
-  // MM-E1 was already on the board when AH-11 answered its attack.
-  for (const [seed, first, turn, lead] of [
-    ["0000000000000104", 0, 3, "Lần gọi"],
-    ["000000000000006b", 1, 10, "Đòn đánh của"],
-  ]) {
-    const name = "Trưởng hội ngủ nướng";
-    const r = await run({ ...match, code: "MM-E1", seed, pairs: 1, draft: { name } });
-    checkStats(r, 1);
-    assert.equal(r.changed, 0);
-    for (const [sample, label] of [[r.before, "Hoàng Thượng"], [r.after, name]]) {
-      const ex = sample.examples[first];
-      assert.equal(ex.plays, 1);
-      assert.equal(ex.log[1], `Lượt ${turn} • ${lead} ${label} bị chặn.`);
-    }
-  }
-  const missingFields = await run({ ...probe, draft: { kind: "spell", style: "normal", skill: "Ping" } });
-  assert.equal(missingFields.ok, false);
-  assert.ok(missingFields.issues.some(item => item.field === "level"));
-  const accepted = await run({ ...probe, draft: missingFields.suggested });
+  assert.notEqual(result.before.meanTurns, result.after.meanTurns);
+  const spell = await run({ ...probe, draft: { effect: SPELL } });
+  assert.equal(spell.ok, false);
+  assert.ok(spell.issues.some(item => item.field === "atk"));
+  const accepted = await run({ ...probe, draft: spell.suggested });
   assert.equal(accepted.ok, true);
-  assert.deepEqual(accepted.card, missingFields.card);
+  assert.deepEqual(accepted.card, spell.card);
+  assert.equal(accepted.card.kind, "spell");
   assert.equal(accepted.card.level, 0);
-  assert.equal(accepted.card.tuner, false);
 
   const worker = new Worker(new URL(import.meta.url), { workerData: module });
   try {
@@ -108,10 +82,10 @@ if (!isMainThread) {
   for (const bad of [
     null, [], {}, { ...probe, code: "not-a-card" },
     { ...probe, draft: { name: "ơ".repeat(2300) } },
-    { ...probe, draft: { skill: "Archive" } }, { ...probe, draft: { atk: NaN } },
+    { ...probe, draft: { effect: "X1" } }, { ...probe, draft: { atk: NaN } },
     { ...probe, draft: { script: "not accepted" } },
     { ...probe, draft: { name: "<b>a</b>" } }, { ...probe, draft: { id: "MM-02" } },
-    { ...match, pairs: 17 }, { ...match, bot: 4 }, { ...match, seed: "+123456789abcdef" },
+    { ...match, pairs: 17 }, { ...match, bot: 2 }, { ...match, seed: "+123456789abcdef" },
     { ...match, home: "brainrot" }, { ...match, away: "" },
     { ...match, code: "X2", home: "phong-an" },
   ]) {
@@ -121,24 +95,14 @@ if (!isMainThread) {
     assert.equal(Object.hasOwn(r, "after"), false);
   }
 
-  for (const kind of ["monster", "spell", "trap"]) {
-    const options = (await run({ ...probe, draft: { kind } })).options;
-    for (const style of options.styles) {
-      const candidate = await run({ ...probe, draft: { kind, style } });
-      const valid = await run({ ...match, draft: candidate.suggested, pairs: 1 });
-      checkStats(valid, 1);
-      assert.equal(valid.card.kind, kind);
-      assert.equal(valid.card.style, style);
-    }
-  }
-  for (const bot of [0, 1, 2, 3]) {
-    const mirror = await run({ ...match, bot, pairs: 16, seed: "ffffffffffffffff", away: match.home });
-    checkStats(mirror, 16);
+  for (const bot of [0, 1]) {
+    const mirror = await run({ ...match, bot, seed: "ffffffffffffffff", away: match.home });
+    checkStats(mirror, match.pairs);
     assert.equal(mirror.changed, 0);
     assert.deepEqual(mirror.before, mirror.after);
   }
   assert.deepEqual(await run(probe), base);
-  console.log("Passed WASM ABI, independent worker, invalid inputs, changed draft, class changes and mirror duels.");
+  console.log("Passed WASM ABI, independent worker, invalid inputs, changed draft, borrowed effects and mirror duels.");
   if (process.argv.includes("--all")) await fullMatrix(run);
 }
 
@@ -161,62 +125,33 @@ function checkStats(r, pairs) {
   }
 }
 
+// Every tenth card, unchanged and then edited, in a real duel. The Rust tests
+// already read back all of them.
 async function fullMatrix(run) {
   const read = name => readFileSync(new URL("../../../arena/data/" + name, import.meta.url), "utf8");
-  const sources = ["source.json", "rules.tsv", "presets.json", "strategy.tsv"];
-  const snapshot = sources.map(read);
-  const cards = JSON.parse(snapshot[0]).cards;
-  const codes = cards.map(c => c.code);
-  const held = cards.filter(c => c.held).map(c => c.code).sort();
-  assert.deepEqual(held, ["BR-12", "BR-13", "N22", "N4"]);
-  const decks = JSON.parse(snapshot[2]).decks;
-  assert.equal(codes.length, 933);
-  let locked = 0, duels = 0, played = 0, changed = 0, maxBytes = 0;
-  const skills = new Set(), styles = new Set(), routes = new Set();
+  const codes = read("effects.jsonl").trimEnd().split("\n").map(line => JSON.parse(line).code);
+  let cards = 0, duels = 0, played = 0, changed = 0, maxBytes = 0;
   for (const [i, code] of codes.entries()) {
+    if (i % 10) continue;
     const out = await run({ op: "preview", code });
     assert.equal(out.ok, true, code);
     assert.deepEqual(out.card, out.base);
-    assert.equal(out.code, code);
-    if (held.includes(code)) {
-      assert.deepEqual(out.decks, []);
-      assert.equal((await run({ ...match, code, draft:out.suggested })).ok, false);
-      continue;
-    }
-    if (out.locked) { locked++; continue; }
+    if (out.locked || !out.decks.length) continue;
     const home = out.decks[0].id;
-    const q = { ...match, code, home, away: home, pairs: 1, bot: i % 4, draft: out.suggested };
+    const q = { ...match, code, home, away: home, pairs: 1, bot: i / 10 % 2, draft: out.original };
     const same = await run(q);
     checkStats(same, 1);
     assert.deepEqual(same.before, same.after, code);
-    const { skills: allowed, routes: branches } = out.options;
-    const choices = allowed.filter(s => s.id !== "Merge" || out.card.skill === "Merge");
-    const skill = out.card.skill === "Merge"
-      ? "Merge" : (choices.find(s => !skills.has(s.id)) || choices[(i * 31) % choices.length]).id;
-    const route = branches[(i * 23) % branches.length].id;
-    const draft = { ...out.suggested, name: "Thử " + code, skill, route };
-    if (draft.kind === "monster") draft.atk = (i % 41) * 100;
-    const away = decks[(i + 7) % decks.length].id;
-    const trial = await run({ ...q, away, draft });
+    const [lo, hi] = out.options.atk;
+    const trial = await run({ ...q, draft: { ...out.original, name: "Thử " + code, atk: Math.min(hi, lo + i * 7 % 4000) } });
     checkStats(trial, 1);
-    assert.equal(trial.card.skill, skill);
-    assert.equal(trial.card.route, route);
     assert.deepEqual(trial.base, out.base);
-    skills.add(skill);
-    routes.add(route);
-    styles.add(draft.kind + "/" + draft.style);
-    if (trial.after.plays) played++;
+    cards++;
+    played += trial.after.plays > 0;
     changed += trial.changed;
-    duels += same.before.games + same.after.games + trial.before.games + trial.after.games;
+    duels += 8;
     maxBytes = Math.max(maxBytes, Buffer.byteLength(JSON.stringify(trial)));
   }
-  assert.equal(locked, 19);
-  assert.equal(skills.size, 89);
-  assert.equal(routes.size, 22);
-  assert.equal(styles.size, 14);
-  assert.deepEqual(sources.map(read), snapshot);
-  console.log(JSON.stringify({
-    prints: codes.length, held:held.length, locked, duels, played, changed, maxBytes,
-    draftSkills: skills.size, draftRoutes: routes.size, subtypes: styles.size,
-  }));
+  assert.ok(cards > 50);
+  console.log(JSON.stringify({ cards, duels, played, changed, maxBytes }));
 }

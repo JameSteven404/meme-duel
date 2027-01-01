@@ -38,9 +38,14 @@ Shader "MemeDuel/HitInk"
                 float pressure=pow(border,12.);
                 float grain=.96+.04*sin((canvas.y+.03*sin(canvas.x*29.))*402.);
                 float veil=saturate((.25*burnt+.39*radial+.52*pressure)*grain);
-                float nearHit=_Damage.x;
-                float farHit=_Damage.y*pow(1.-canvas.y,2.)*smoothstep(.35,.95,canvas.x);
+                float plate=smoothstep(.37,.81,canvas.y)*(1.-smoothstep(.16,.44,canvas.x));
+                float nearHit=_Damage.x*lerp(plate,1.,_Damage.z);
+                float farHit=_Damage.y*pow(1.-canvas.y,2.)*smoothstep(.38,.88,canvas.x);
                 float a=veil*max(nearHit,farHit);
+                // One decaying compression around the perimeter. The centre
+                // stays clear, including when a defender wins on a counter.
+                float closing=_Damage.w*step(0.,t)*(1.-smoothstep(.016,.395,t));
+                a=max(a,(.29*burnt+.37*pressure)*closing);
                 float3 c=lerp(float3(.69,.002,.048),hot,pressure);
                 if(_Damage.z>.5){
                     float2 d=_End.xy-_Start.xy;

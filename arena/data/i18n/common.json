@@ -105,12 +105,12 @@
    "Catalogo delle carte"
   ],
   "nav.collection": [
-   "Bộ sưu tập",
+   "Sổ sưu tầm",
    "Collection",
    "コレクション",
-   "컬렉션",
-   "收藏",
-   "收藏",
+   "수집첩",
+   "收藏册",
+   "收藏冊",
    "Colección",
    "Coleção",
    "Collection",
@@ -124,7 +124,7 @@
    "덱 편집",
    "组建卡组",
    "編輯牌組",
-   "Armar mazo",
+   "Armar deck",
    "Montar deck",
    "Créer un deck",
    "Deckbau",
@@ -175,7 +175,7 @@
    "召喚ギャラリー",
    "소환 모음",
    "召唤回放",
-   "召喚回放",
+   "召喚重播",
    "Galería de invocaciones",
    "Galeria de invocações",
    "Galerie d’invocations",
@@ -557,7 +557,7 @@
    "Dica",
    "Indice",
    "Tipp",
-   "Suggerimento"
+   "Consiglio"
   ],
   "ui.yes": [
    "Có",
@@ -1220,7 +1220,7 @@
    "Deck Principal",
    "Deck principal",
    "Main Deck",
-   "Deck principale"
+   "Main Deck"
   ],
   "zone.extra": [
    "Bộ phụ",
@@ -1294,7 +1294,7 @@
    "덱에 포함",
    "卡组中",
    "牌組內",
-   "En el mazo",
+   "En el deck",
    "No deck",
    "Dans le deck",
    "Im Deck",
@@ -1309,8 +1309,8 @@
    "空位",
    "Espacio libre",
    "Espaço livre",
-   "Case libre",
-   "Freies Feld",
+   "Zone libre",
+   "Freie Zone",
    "Spazio libero"
   ],
   "phase.draw": [
@@ -1537,7 +1537,7 @@
   "duel.surrender": [
    "Đầu hàng",
    "Surrender",
-   "降参",
+   "サレンダー",
    "항복",
    "投降",
    "投降",

@@ -1,0 +1,4 @@
+# Một phiên bản cho mọi máy và CI. Đổi ở đây, rồi chạy lại toàn bộ phép thử.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]

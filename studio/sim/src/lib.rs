@@ -1,118 +1,62 @@
-//! One isolated card experiment. No disks, scripts, replay API or transport.
-mod matchup;
-mod model;
-mod options;
-mod preview;
+//! Bộ thử một lá, chạy riêng khỏi game: không đọc đĩa, không ghi, không đụng kho lá chính thức.
+mod draft;
+mod trial;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use matchup::{Config, Report, MAX_PAIRS};
-use meme_duel_core::{catalog, RULESET};
-use model::{Draft, Issue, Preview};
+use meme_duel_core::duel::pool;
 use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+use trial::{compare, Report, MAX_PAIRS};
 
+/// Bộ luật mà tệp đề xuất ghi kèm.
+pub const RULES: u32 = 3;
 pub const MAX_INPUT: usize = 4096;
 pub const MAX_OUTPUT: usize = 65536;
 const INTERNAL: &str =
     r#"{"ok":false,"issues":[{"field":"request","message":"Không thể xuất kết quả thử."}]}"#;
 
-fn four() -> i64 {
-    4
+#[derive(Serialize, Debug)]
+pub struct Issue {
+    field: String,
+    message: String,
 }
-fn one() -> i64 {
-    1
+impl Issue {
+    fn new(field: &str, message: impl Into<String>) -> Self {
+        Self {
+            field: field.into(),
+            message: message.into(),
+        }
+    }
 }
 
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "lowercase", deny_unknown_fields)]
 enum Request {
-    #[serde(alias = "validate")]
     Preview {
         code: String,
         #[serde(default)]
-        draft: Draft,
+        draft: Map<String, Value>,
     },
     Simulate {
         code: String,
         #[serde(default)]
-        draft: Draft,
+        draft: Map<String, Value>,
         home: String,
         away: String,
         seed: String,
-        #[serde(default = "four")]
         pairs: i64,
-        #[serde(default = "one")]
         bot: i64,
     },
 }
-
 #[derive(Serialize)]
 struct Answer {
     ok: bool,
     ruleset: u32,
     #[serde(flatten)]
-    preview: Preview,
+    preview: draft::Preview,
     #[serde(flatten)]
     report: Option<Report>,
-}
-
-struct Session {
-    home: String,
-    away: String,
-    seed: String,
-    pairs: i64,
-    bot: i64,
-}
-
-impl Session {
-    fn check(&self, p: &mut Preview) -> Option<Config> {
-        let home = catalog().preset(&self.home);
-        let away = catalog().preset(&self.away);
-        if let Some(deck) = home {
-            if let Some(used) = p.decks.iter().find(|used| used.id == deck.id) {
-                if let Some(reason) = used.blocked {
-                    p.issues.push(Issue::new("home", reason));
-                }
-            } else {
-                p.issues.push(Issue::new(
-                    "home",
-                    "Bộ thử không chứa mã mẫu. Chọn một bộ trong danh sách.",
-                ));
-            }
-        } else {
-            p.issues
-                .push(Issue::new("home", "Cần một bộ mẫu có thật để thử."));
-        }
-        if away.is_none() {
-            p.issues
-                .push(Issue::new("away", "Hãy chọn một bộ mẫu cho đối thủ."));
-        }
-        if !(1..=i64::from(MAX_PAIRS)).contains(&self.pairs) {
-            p.issues.push(Issue::new(
-                "pairs",
-                format!("Chỉ thử từ 1 đến {MAX_PAIRS} cặp."),
-            ));
-        }
-        if !(0..=3).contains(&self.bot) {
-            p.issues.push(Issue::new("bot", "Mức máy phải từ 0 đến 3."));
-        }
-        if self.seed.len() != 16 || !self.seed.bytes().all(|b| b.is_ascii_hexdigit()) {
-            p.issues.push(Issue::new(
-                "seed",
-                "Seed cần đúng 16 chữ số hệ 16, gồm 0–9 và a–f.",
-            ));
-        }
-        if !p.issues.is_empty() {
-            return None;
-        }
-        Some(Config {
-            home: home?,
-            away: away?,
-            seed: u64::from_str_radix(&self.seed, 16).ok()?,
-            pairs: self.pairs as u8,
-            bot: self.bot as u8,
-        })
-    }
 }
 
 fn run(bytes: &[u8]) -> Result<Answer, Issue> {
@@ -122,10 +66,10 @@ fn run(bytes: &[u8]) -> Result<Answer, Issue> {
             "Yêu cầu cần từ 1 đến 4.096 byte UTF-8.",
         ));
     }
-    let parsed: Request = serde_json::from_slice(bytes)
+    let asked = serde_json::from_slice(bytes)
         .map_err(|_| Issue::new("request", "Kiểm tra lệnh, tên trường và kiểu dữ liệu JSON."))?;
-    let (code, draft, session) = match parsed {
-        Request::Preview { code, draft } => (code, draft, None),
+    let (mut preview, report) = match asked {
+        Request::Preview { code, draft } => (draft::preview(&code, draft)?, None),
         Request::Simulate {
             code,
             draft,
@@ -134,57 +78,64 @@ fn run(bytes: &[u8]) -> Result<Answer, Issue> {
             seed,
             pairs,
             bot,
-        } => (
-            code,
-            draft,
-            Some(Session {
-                home,
-                away,
-                seed,
-                pairs,
-                bot,
-            }),
-        ),
-    };
-    let id = catalog()
-        .code(&code)
-        .ok_or_else(|| Issue::new("code", "Mã mẫu không có trong kho bài."))?;
-    let mut preview = preview::preview(id, draft, session.is_some())?;
-    let mut report = None;
-    if let Some(config) = session.and_then(|s| s.check(&mut preview)) {
-        match matchup::compare(config, id, preview.candidate.clone()) {
-            Ok(stats) => {
-                if stats.failed() {
-                    preview.issues.push(Issue::new(
-                        "simulation",
-                        "Có ván không hoàn thành. Không dùng loạt này để so sức mạnh.",
-                    ));
+        } => {
+            let mut p = draft::preview(&code, draft)?;
+            let deck = |id: &str| pool().decks.iter().find(|d| d.id == id);
+            let (one, two) = (deck(&home).filter(|_| p.plays_in(&home)), deck(&away));
+            let hex = seed.len() == 16 && seed.bytes().all(|b| b.is_ascii_hexdigit());
+            let locked = !p.locked.is_empty();
+            let wrong = [
+                (locked, "code", p.locked),
+                (
+                    one.is_none(),
+                    "home",
+                    "Bộ thử không chứa mã mẫu. Chọn một bộ trong danh sách.",
+                ),
+                (two.is_none(), "away", "Hãy chọn một bộ mẫu cho đối thủ."),
+                (
+                    !(1..=MAX_PAIRS).contains(&pairs),
+                    "pairs",
+                    "Chỉ thử từ 1 đến 16 cặp.",
+                ),
+                (!(0..=1).contains(&bot), "bot", "Mức máy phải là 0 hoặc 1."),
+                (
+                    !hex,
+                    "seed",
+                    "Mã xáo cần đúng 16 chữ số hệ 16, gồm 0–9 và a–f.",
+                ),
+            ];
+            let wrong = wrong.into_iter().filter(|(bad, ..)| *bad);
+            p.issues
+                .extend(wrong.map(|(_, field, why)| Issue::new(field, why)));
+            let mut report = None;
+            if let (true, Some(one), Some(two)) = (p.issues.is_empty(), one, two) {
+                let seed = u64::from_str_radix(&seed, 16).expect("đã kiểm");
+                let r = compare(&p.row, [one, two], seed, pairs, bot as u8)?;
+                if r.failed() {
+                    let why = "Có ván không hoàn thành. Không dùng loạt này để so sức mạnh.";
+                    p.issues.push(Issue::new("simulation", why));
                 }
-                if let Some(note) = stats.exposure() {
-                    preview.warnings.push(note);
-                }
-                report = Some(stats);
+                p.warnings.extend(r.exposure());
+                report = Some(r);
             }
-            Err(e) => preview.issues.push(e),
+            (p, report)
         }
-    }
+    };
+    preview.issues.sort_by_key(|i| i.field == "effect");
     Ok(Answer {
         ok: preview.issues.is_empty(),
-        ruleset: RULESET,
+        ruleset: RULES,
         preview,
         report,
     })
 }
 
-/// For a simulation, instantiate once and discard after reading the output.
-/// Preview-only validation never installs a trial or changes an engine card.
 pub fn request(bytes: &[u8]) -> String {
-    let result = match run(bytes) {
+    let out = match run(bytes) {
         Ok(answer) => serde_json::to_string(&answer),
         Err(issue) => serde_json::to_string(&serde_json::json!({"ok":false,"issues":[issue]})),
     };
-    match result {
-        Ok(out) if out.len() <= MAX_OUTPUT => out,
-        _ => INTERNAL.into(),
-    }
+    out.ok()
+        .filter(|out| out.len() <= MAX_OUTPUT)
+        .unwrap_or_else(|| INTERNAL.into())
 }

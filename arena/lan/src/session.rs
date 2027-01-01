@@ -51,12 +51,24 @@ enum Event {
     Packet {
         data: CString,
         receipt: Option<(usize, ResultAck)>,
+        arrived: Instant,
     },
     // A stalled UI must not restart a lobby or reconnection timer.
     Timed {
         message: Value,
         until: Instant,
     },
+}
+
+// A frame that came late must not count the wait as time still left.
+fn aged(data: CString, age: Duration) -> CString {
+    let bytes = data.as_bytes();
+    if !bytes.starts_with(b"{\"") {
+        return data;
+    }
+    let mut out = format!("{{\"age\":{},", age.as_millis().min(i32::MAX as u128)).into_bytes();
+    out.extend_from_slice(&bytes[1..]);
+    CString::new(out).expect("the packet had no NUL character")
 }
 
 fn countdown(mut message: Value, deadline: Instant, now: Instant) -> CString {
@@ -68,7 +80,7 @@ fn countdown(mut message: Value, deadline: Instant, now: Instant) -> CString {
 
 pub struct Session {
     shared: Arc<Shared>,
-    commands: SyncSender<(usize, Command)>,
+    commands: SyncSender<(usize, Instant, Command)>,
     events: Receiver<Event>,
     worker: thread::Thread,
     terminal: bool,
@@ -76,7 +88,7 @@ pub struct Session {
 
 pub(crate) struct Worker {
     shared: Arc<Shared>,
-    commands: Receiver<(usize, Command)>,
+    commands: Receiver<(usize, Instant, Command)>,
     events: SyncSender<Event>,
 }
 
@@ -134,7 +146,11 @@ impl Session {
         let Ok(cmd) = serde_json::from_str(input) else {
             return false;
         };
-        if self.commands.try_send((epoch, cmd)).is_err() {
+        if self
+            .commands
+            .try_send((epoch, Instant::now(), cmd))
+            .is_err()
+        {
             return false;
         }
         self.shared.stop.notify();
@@ -147,7 +163,11 @@ impl Session {
         }
         match self.events.try_recv() {
             Ok(Event::Timed { message, until }) => Some(countdown(message, until, Instant::now())),
-            Ok(Event::Packet { data, receipt }) => {
+            Ok(Event::Packet {
+                data,
+                receipt,
+                arrived,
+            }) => {
                 self.shared
                     .bytes
                     .fetch_sub(data.as_bytes().len(), Ordering::AcqRel);
@@ -164,7 +184,7 @@ impl Session {
                         self.shared.stop.notify();
                     }
                 }
-                Some(data)
+                Some(aged(data, arrived.elapsed()))
             }
             Err(TryRecvError::Empty) => None,
             Err(TryRecvError::Disconnected) => {
@@ -205,10 +225,11 @@ impl Worker {
     pub(crate) fn online(&self) {
         self.shared.epoch.fetch_or(1, Ordering::AcqRel);
     }
-    pub(crate) fn command(&self) -> Option<Command> {
-        while let Ok((epoch, cmd)) = self.commands.try_recv() {
+    /// The next command, and when the player gave it.
+    pub(crate) fn command(&self) -> Option<(Instant, Command)> {
+        while let Ok((epoch, at, cmd)) = self.commands.try_recv() {
             if self.shared.epoch.load(Ordering::Acquire) == epoch {
-                return Some(cmd);
+                return Some((at, cmd));
             }
         }
         None
@@ -237,7 +258,11 @@ impl Worker {
             .map_err(|_| Fault::Busy)?;
         if self
             .events
-            .try_send(Event::Packet { data, receipt })
+            .try_send(Event::Packet {
+                data,
+                receipt,
+                arrived: Instant::now(),
+            })
             .is_err()
         {
             self.shared.bytes.fetch_sub(len, Ordering::AcqRel);
@@ -284,6 +309,14 @@ mod tests {
             assert_eq!(fields.remove("seconds").unwrap(), (remaining + 999) / 1000);
             assert_eq!(packet, result);
         }
+    }
+
+    #[test]
+    fn a_packet_tells_how_long_it_waited_for_the_game() {
+        let packet = CString::new(r#"{"kind":"state","serial":3}"#).unwrap();
+        let data = aged(packet, Duration::from_millis(1234));
+        let event: Value = serde_json::from_slice(data.as_bytes()).unwrap();
+        assert_eq!(event, json!({"kind":"state","serial":3,"age":1234}));
     }
 
     #[test]

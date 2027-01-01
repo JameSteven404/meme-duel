@@ -129,7 +129,7 @@ Mỗi dòng dưới đây trả lời hai việc. Quan sát nào đủ căn cứ
 
 ## Các khác biệt cần giữ và kiểm lại
 
-- **Dữ liệu và luật riêng.** Tổng kho 933 mã gồm 929 mã chơi và bốn mã giữ riêng chờ duyệt. Bộ chính có đúng 40 lá. Hai bên nhận năm lá, người đi đầu vẫn rút và chưa được tấn công ở lượt mở màn. Sáu mã X1–X6 tính trên tay cùng phần ngửa trên sân. Xem [luật dự án](LUAT.md).
+- **Dữ liệu và luật riêng.** Tổng kho 933 mã gồm 881 mã chơi và 52 mã đang cất. Bộ chính có 40 đến 60 lá. Hai bên nhận năm lá, người đi đầu không rút và chưa được tấn công ở lượt mở màn. Năm mã X1–X5 chỉ tính trên tay. Xem [luật dự án](LUAT.md).
 - **Chuỗi và thời điểm.** Meme Duel dùng các pha đang triển khai trong Rust. Một bên bỏ qua có thể khởi động xử lý chuỗi ngay. Chưa có mọi cửa sổ đổi pha, tự nối, đổi mục tiêu khi mất đích hoặc thứ tự hiệu ứng đồng thời như mục mô tả bài giấy. Phải thiết kế cả luật, bot, phát lại, tương thích bản lưu và LAN trước khi mở thêm cài đặt này.
 - **Tương tác và hình ảnh.** Đòn thẳng hướng vào linh thú theo lựa chọn của bạn. Nhân vật triệu hồi dùng phần hình 2D của lá. Hai bên giữ skin riêng. Độ hiếm và lớp phủ là hai khái niệm có thể tách dần, vẫn giữ nhận diện cầu vồng cho UR của Meme Duel.
 - **Nhạc và hoạt ảnh.** Các mốc nhạc thường, quái chủ lực và cao trào trong tài liệu là giả thuyết cần thử bằng nhạc riêng. Chưa biết ngưỡng LP hay độ dài chuẩn. Kiểm âm của từng sự kiện, thu âm, mức âm và chế độ giảm chuyển động trước khi phối thêm.

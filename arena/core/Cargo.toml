@@ -8,8 +8,10 @@ publish = false
 [lib]
 crate-type = ["rlib", "cdylib"]
 
-[features]
-studio = []
+# Cargo skips the tests inside an example unless told otherwise.
+[[example]]
+name = "bot_ladder"
+test = true
 
 [dependencies]
 serde.workspace = true

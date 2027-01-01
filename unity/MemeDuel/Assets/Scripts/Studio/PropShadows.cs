@@ -39,8 +39,8 @@ namespace MemeDuel
         }
         void BindPropShadow()
         {
-            if(IsStudio&&Outfit){FreePropShadow();return;}
-            if((!IsStudio&&(!IsDuel||playing[0]==null||playing[1]==null))||detail==0||
+            // Nothing on the stone table reads this map.
+            if((!IsStudio&&(!IsDuel||Stone||playing[0]==null||playing[1]==null))||detail==0||
                !SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.RHalf))return;
             if(!caster){
                 var asset=Resources.Load<Shader>("Studio/PropDepth");
@@ -85,7 +85,7 @@ namespace MemeDuel
         {
             public void Cast(CommandBuffer buffer,Material depth)
             {
-                if(street!=null)return;
+                if(street!=null||!carrier.gameObject.activeInHierarchy)return;
                 foreach(var renderer in parts)buffer.DrawRenderer(renderer,depth,0,0);
             }
         }

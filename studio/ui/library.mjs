@@ -1,9 +1,9 @@
-import {by,button,block,node,normalize,catalog,types,icon} from './dom.mjs';
+import {by,button,block,node,normalize,catalog,types,icon,printed} from './dom.mjs';
 
 const pageSize=24;
 const visible = new Map(catalog.cards.map(c=>{
     const terms = normalize([
-        c.code,c.name,c.family,c.theme,c.title,c.evidence.label,c.evidence.review.meme,c.evidence.ticket
+        c.code,c.name,printed.get(c.code).name,c.theme,c.evidence.label,c.evidence.review.meme,c.evidence.ticket
     ].join(' '));
     // Keep old names separate so the family “Phong Ấn” on X2–X6 cannot complete X1's old name.
     const alias = catalog.printAliases[c.code];
@@ -102,8 +102,9 @@ function list(move=false) {
         }
         const small=node('small');
         small.append(node('em',c.code),c.held?'Tạm rút':c.extra?'Quái phụ':types[c.kind]);
-        const label=node('strong',c.name);
-        b.title=c.name+' · '+c.family;
+        const name=printed.get(c.code).name;
+        const label=node('strong',name);
+        b.title=name+' · '+c.family;
         b.append(pic,block('brief',label,small));
         root.append(b);
     }

@@ -5,6 +5,25 @@ using UnityEngine;
 
 namespace MemeDuel
 {
+    internal sealed partial class CollectionRoom
+    {
+        internal void CheckSourceKeys()
+        {
+            int count=pins.Count;
+            gridProbe=part=>{
+                if(part!="layout"||Event.current.type!=EventType.Repaint)return;
+                gridProbe=null;
+                var repaint=Event.current;
+                try{
+                    Event.current=new Event{type=EventType.KeyDown,keyCode=KeyCode.F};
+                    Keys();
+                    if(pins.Count!=count||!sourceVisible)throw new InvalidOperationException("Source changed pins");
+                    Event.current=new Event{type=EventType.KeyDown,keyCode=KeyCode.Return};
+                    Keys();
+                }finally{Event.current=repaint;}
+            };
+        }
+    }
     internal sealed partial class DuelClient
     {
         static void Verify(bool works,string test)
@@ -85,7 +104,7 @@ namespace MemeDuel
             Verify(paper.x>.999f&&paper.y>.999f&&paper.z>.999f&&paper.w==0,"paper ignores sparse black text");
             Verify(id>=0&&missing>=0&&prints.Pending(missing),"fixture IDs");
             var window=Prints.ArtWindow;
-            Verify(Mathf.RoundToInt(window.x*Prints.FaceW)==30&&Mathf.RoundToInt((1-window.yMax)*Prints.FaceH)==122&&
+            Verify(Mathf.RoundToInt(window.x*Prints.FaceW)==63&&Mathf.RoundToInt((1-window.yMax)*Prints.FaceH)==122&&
                 Mathf.RoundToInt(window.width*Prints.FaceW)==600&&Mathf.RoundToInt(window.height*Prints.FaceH)==600,
                 "custom and high-resolution thumbnails use the full illustration");
             OpenLibrary(false);
@@ -157,7 +176,7 @@ namespace MemeDuel
             File.Delete(testPath);
             var third=new Prints(db);
             Verify(third.IsPrivate(missing)&&!third.Pending(missing)&&third.Frame(missing).output==ImageFile.Hash(png),"import reload");
-            Verify(third.Get(missing).width==660&&third.Customized(missing),"apply to face");
+            Verify(third.Get(missing).width==Prints.FaceW&&third.Customized(missing),"apply to face");
             Verify(third.Frame(id).output==digest,"per card separation");
             // Move only the isolated audit profile's copy, never a user file.
             var blob=ImageFile.Local(stable,true);
@@ -195,27 +214,21 @@ namespace MemeDuel
             framer.BuiltIn(false);SaveFraming();
             // Imported files have no inherited verification, even if the
             // player selected the same bytes as a shipped photo.
-            int local=db.Id("MM-01");
-            int lesson=Array.FindIndex(practice.clips,p=>Array.IndexOf(p.shown,"MM-01")>=0);
-            PickTraining(lesson);
-            int beforeCopy=practiceMatches[lesson];
-            Verify(prints.Matched(local)&&beforeCopy>0,"source matches before import");
+            int local=db.Id(practice.clips[0].goal);
+            Verify(prints.Matched(local),"source matches before import");
             yield return Drawn;
             yield return Press("Đã khớp  ",-1,true);
             libraryRoom.CheckVerified();
             OpenFraming(local);framer.Import(prints.BuiltIn(local,true));SaveFraming();
             yield return Drawn;yield return Drawn;
             libraryRoom.CheckVerified();
-            PickTraining(lesson);
-            Verify(prints.PrivateArt(local)&&!prints.Matched(local)&&practiceMatches[lesson]==beforeCopy-1&&
-                db.Evidence(local).Verified,"private copy excluded, original evidence retained");
+            Verify(prints.PrivateArt(local)&&!prints.Matched(local)&&db.Evidence(local).Verified,"private copy excluded, original evidence retained");
             yield return Press("Đã khớp  ",-1,true);
             libraryRoom.InspectExample(local);yield return Drawn;
             yield return Press("Gốc meme");Snap("private-source");
             yield return Press("Về chi tiết lá");Back();yield return Drawn;
             OpenFraming(local);framer.BuiltIn(false);SaveFraming();yield return Drawn;
-            PickTraining(lesson);
-            Verify(prints.Matched(local)&&practiceMatches[lesson]==beforeCopy,"reset restores source match");
+            Verify(prints.Matched(local),"reset restores source match");
             // Keep the personalized face in the match and the unmodified
             // evidence in the reference panel, even when opened via X1.
             int first=db.Id("X1"),piece=db.Id("X2");
@@ -233,10 +246,13 @@ namespace MemeDuel
             yield return Press("Mảnh X2");
             Verify(libraryRoom.HasSource(piece)&&libraryRoom.Showing(first),"reference navigation preserves the edit target");
             Snap("reference-x2");
-            yield return Press("Xem sáu lá và clip X1");
+            yield return Press("Xem năm lá và clip X1");
             yield return WaitForOriginalPieces();Snap("private-clip-room");
             yield return Press("Về gốc meme");
             Verify(libraryRoom.HasSource(piece)&&prints.PrivateArt(piece),"return to X2 without changing it");
+            libraryRoom.CheckSourceKeys();yield return Drawn;
+            Verify(libraryRoom.Showing(first)&&!libraryRoom.HasSource(piece),"Return leaves X2 for the original detail without pinning X1");
+            yield return Press("Gốc meme");yield return Press("Mảnh X2");
             yield return Press("Về chi tiết lá");Back();yield return Drawn;
             libraryRoom.InspectExample(piece);yield return Drawn;Snap("custom-x2");
             Back();yield return Drawn;

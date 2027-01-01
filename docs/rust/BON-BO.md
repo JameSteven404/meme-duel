@@ -1,5 +1,7 @@
 # Bốn bộ đủ ảnh để thử ngay
 
+> **Số đo của luật cũ.** Lõi và các chương trình đo trong bài đã xoá ở bước 30. Muốn chạy lại thì dùng commit `451d2438`.
+
 **Cập nhật ngày 17/12** · [So sánh 196.608 ván trước và sau lần chỉnh bot](BOT-17.md). Bảng bên dưới lưu mốc ban đầu.
 
 Mở **Đấu tự do → 4 bộ đủ ảnh**. Hồ sơ mới vào thẳng nhóm này, với Mèo Meme đấu Ai Hỏi. Bấm **Bộ của bạn** hoặc **Bộ của máy** để chọn bên, rồi bấm **Xem từng lá** để kiểm tra số bản. Tại sảnh LAN, chọn nhóm và bộ riêng cho máy mình.
@@ -10,8 +12,8 @@ Bản Windows nhớ hai bộ đủ ảnh vừa chọn theo mã bộ. Hồ sơ c�
 | --- | --- | --- |
 | Mèo Meme | 40 + 6 | Khi đã có một mèo cấp 4 ngửa, gọi đặc biệt Mèo Thỉnh Kinh để Đồng bộ thành Mèo To Đùng. |
 | Ai Hỏi | 40 + 3 | Gọi Hỏi chấm, kéo một quái Đối đáp khác mã rồi ghép Link 2. |
-| Đấu Đồ | 40 + 5 | Đặt DD1 và DD2 ở hai thang. Gọi Pendulum hai quái cấp 4 rồi dùng chúng cho Xyz. |
-| Phong Ấn | 40 + 1 | Gọi một mảnh để tìm mảnh kế tiếp. Dùng Press F lấy lại mảnh từ mộ. Cần sáu mã X1–X6 trên tay và ngửa trên sân cộng lại. |
+| Đấu Đồ | 40 + 5 | Gọi hai quái cấp 4 rồi dùng chúng cho Xyz. |
+| Phong Ấn | 40 + 1 | Giữ các mảnh trên tay, dùng News Team, Assemble! (TL-03) để tìm thêm một mảnh từ bộ bài. Dùng Press F lấy lại mảnh từ mộ. Cần đủ năm mã X1–X5 trên tay cùng lúc. |
 
 [Danh sách](../../arena/data/curated.json) dùng 96 mã trong kho hiện hành cho 175 vị trí. Mỗi mã phải có hồ sơ nhận diện đã xác nhận và ảnh khớp. Thay tệp ảnh làm mất xác nhận theo SHA-256 cho tới khi người duyệt đối chiếu lại. Kết quả nhận diện chỉ cho biết ảnh có đúng trò đùa hay không. [Quyền sử dụng](NGUON-MEME.md) vẫn cần kiểm tra riêng. Bản chỉ có mã nguồn cần bổ sung tệp cục bộ để xem ảnh.
 

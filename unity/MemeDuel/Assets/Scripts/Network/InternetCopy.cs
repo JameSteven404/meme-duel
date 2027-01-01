@@ -10,17 +10,17 @@ namespace MemeDuel
             "CRÉER UN SALON EN LIGNE","ONLINE-RAUM ERSTELLEN","CREA STANZA ONLINE"
         };
         static readonly string[] host={
-            "Chọn người đi trước rồi tạo phòng. Gửi riêng lời mời cho bạn đấu. Trên máy kia, chọn Internet • Beta → Vào phòng rồi dán cả dòng.",
-            "Choose who starts, then create a room. Send the invite privately. Your friend selects Internet • Beta → Join and pastes the whole line.",
-            "先攻を決めてルームを作り、招待を対戦相手だけに送ります。相手は Internet • Beta から参加を選び、招待を一行すべて貼り付けます。",
-            "선공을 정하고 방을 만든 뒤 상대에게만 초대장을 보내세요. 상대는 Internet • Beta에서 참가를 선택하고 초대장 전체를 붙여 넣으세요.",
-            "选择先手并创建房间，私发邀请给对手。对方在 Internet • Beta 中选择加入房间，粘贴整行邀请。",
-            "選擇先攻並建立房間，私訊傳送邀請給對手。對方在 Internet • Beta 選擇加入房間，再貼上整行邀請。",
-            "Elige quién empieza y crea la sala. Envía la invitación en privado. Tu amigo debe entrar en Internet • Beta, elegir Unirse y pegar toda la línea.",
-            "Escolha quem começa e crie a sala. Envie o convite em privado. Em Internet • Beta, seu amigo escolhe entrar e cola a linha inteira.",
-            "Choisissez qui commence et créez le salon. Envoyez l’invitation en privé. Votre ami choisit Internet • Beta puis Rejoindre et colle toute la ligne.",
-            "Wähle den Startspieler und erstelle den Raum. Sende die Einladung privat. Dein Freund wählt Internet • Beta, dann Beitreten und fügt die ganze Zeile ein.",
-            "Scegli chi inizia e crea la stanza. Invia l’invito in privato. L’altra persona sceglie Internet • Beta, poi Entra e incolla tutta la riga."
+            "Tạo phòng rồi gửi riêng lời mời cho bạn đấu. Trên máy kia, chọn Internet • Beta → Vào phòng rồi dán cả dòng.",
+            "Create a room and send the invite privately. Your friend selects Internet • Beta → Join and pastes the whole line.",
+            "ルームを作り、招待を対戦相手だけに送ります。相手は Internet • Beta から参加を選び、招待を一行すべて貼り付けます。",
+            "방을 만든 뒤 상대에게만 초대장을 보내세요. 상대는 Internet • Beta에서 참가를 선택하고 초대장 전체를 붙여 넣으세요.",
+            "创建房间，私发邀请给对手。对方在 Internet • Beta 中选择加入房间，粘贴整行邀请。",
+            "建立房間，私訊傳送邀請給對手。對方在 Internet • Beta 選擇加入房間，再貼上整行邀請。",
+            "Crea la sala y envía la invitación en privado. Tu amigo debe entrar en Internet • Beta, elegir Unirse y pegar toda la línea.",
+            "Crie a sala e envie o convite em privado. Em Internet • Beta, seu amigo escolhe entrar e cola a linha inteira.",
+            "Créez le salon et envoyez l’invitation en privé. Votre ami choisit Internet • Beta puis Rejoindre et colle toute la ligne.",
+            "Erstelle den Raum und sende die Einladung privat. Dein Freund wählt Internet • Beta, dann Beitreten und fügt die ganze Zeile ein.",
+            "Crea la stanza e invia l’invito in privato. L’altra persona sceglie Internet • Beta, poi Entra e incolla tutta la riga."
         };
         static readonly string[] warning={
             "Chỉ đấu với người bạn tin tưởng. Kết nối trực tiếp có thể lộ IP cho đối thủ. Bản thử có thể dùng máy chuyển tiếp của n0.",

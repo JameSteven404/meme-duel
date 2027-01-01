@@ -18,25 +18,15 @@ Hai yêu cầu dưới đây dành cho [bộ thử Rust](../../studio/sim/README
 ```
 
 ```json
-{"op":"preview","code":"AE-05","draft":{"name":"Kê thêm cái ghế","style":"normal","skill":"Plain","route":"Base","level":4,"atk":500,"def":2000}}
+{"op":"preview","code":"MM-01","draft":{"name":"Mèo chấm công","level":4,"atk":1600,"effect":"MM-02"}}
 ```
 
-Đọc `base`, `card.text`, `card.recipe` và `decks` để đối chiếu bản gốc, lời in, nguyên liệu và số bản bị thay. Nếu `ok` sai, sửa trường báo lỗi. `suggested` là gợi ý cần xem lại. Nếu `locked` có nội dung, gửi tình huống bằng chữ. Hiện 19 mã chỉ cho xem, trong đó có sáu mảnh Phong Ấn. Lá bộ phụ giữ phương thức gọi, cấp hoặc hạng, số nguyên liệu và mũi tên. Mượn mã cũng giữ hệ và nhãn cũ.
+Đọc `base`, `card.text` và `decks` để đối chiếu bản gốc, lời in (dòng đầu là nguyên liệu nếu có) và số bản bị thay. Nếu `ok` sai, sửa trường báo lỗi. `suggested` là gợi ý cần xem lại. Nếu `locked` có nội dung, gửi tình huống bằng chữ. Hiện năm mã chỉ cho xem: năm mảnh Phong Ấn X1–X5. Lá bộ phụ giữ phương thức gọi, cấp hoặc hạng, số nguyên liệu và mũi tên.
 
-### Ba tình huống kiểm luật với MM-E1
-
-Dùng **bản gốc**, Mèo Meme gặp Ai Hỏi. `rev` là số lệnh đã xử lý trước nước đang xét. Ván đầu dùng đúng hai lệnh trong băng mẫu. Hai ván sau chọn nước gợi ý của bot 1 ở cả hai ghế.
-
-| Seed hệ 16 và bên đi trước | Kết quả cần thấy |
-| --- | --- |
-| `0000000000000069` · Mèo | [Băng synchro](../../arena/data/showcase.json) gọi thường **MM-01**. Tuner cấp 2 này kéo **MM-03** cấp 4 ra thủ, không tung xúc xắc. Ghép đúng hai quái thành MM-E1 cấp 6. Kiểm `paid` có đủ hai nguyên liệu. |
-| `0000000000000104` · Mèo | Lượt 3, `rev 25` ghép **CE1-MM4** và **MM-01**. Ở `rev 26`, **AH-13** trả 600 LP chặn lần gọi và gây thêm 300 nhờ đồng đội. MM-E1 cùng hai nguyên liệu nằm trong mộ. LP Mèo và Ai Hỏi lần lượt từ 7.300 và 8.000 xuống 7.000 và 7.400. |
-| `000000000000006b` · Ai Hỏi | Lượt 10, `rev 65` gọi MM-E1 thành công. Ở `rev 67` quái tấn công, `rev 68` **AH-11** chặn đòn rồi rút bài. MM-E1 vẫn trên sân. |
-
-Để xem tóm tắt hai ván cuối, thay `seed` trong ví dụ vòng 2, đặt `pairs` bằng 1 và bỏ `draft`. Đọc `before.examples` theo `first` bằng 0 cho Mèo hoặc 1 cho Ai Hỏi. Để kiểm cả ba tình huống, chạy [các phép thử Rust](../../studio/sim/tests/recipes.rs) từ gốc repo. Chúng so kết quả phát lại từ cả hai ghế.
+Phép thử của Studio:
 
 ```powershell
-cargo test --locked --manifest-path studio/sim/Cargo.toml --test recipes
+cargo test --locked --manifest-path studio/sim/Cargo.toml --test contract
 ```
 
 ## Vòng 2 · So sánh nhỏ với máy
@@ -45,7 +35,7 @@ cargo test --locked --manifest-path studio/sim/Cargo.toml --test recipes
 {"op":"simulate","code":"MM-E1","draft":{"atk":2500},"home":"meo","away":"ai-hoi","seed":"0000000000000069","pairs":4,"bot":1}
 ```
 
-Ví dụ dùng luật Rust v2, bộ mẫu v2.1 và [bot Chiến thuật](BOT.md). Với từng seed từ 105 đến 108, cho mỗi bên đi trước một lần. Tổng cộng 8 ván cho mỗi bản, tức 16 ván. Chỉ bộ `home` được sửa. Ngay cả khi chọn hai bộ giống nhau, `away` vẫn dùng bản gốc.
+Số đo dưới đây lấy ở luật cũ, chạy lại sẽ ra số khác. Ví dụ dùng luật Rust v2, bộ mẫu v2.1 và [bot Chiến thuật](BOT.md). Với từng seed từ 105 đến 108, cho mỗi bên đi trước một lần. Tổng cộng 8 ván cho mỗi bản, tức 16 ván. Chỉ bộ `home` được sửa. Ngay cả khi chọn hai bộ giống nhau, `away` vẫn dùng bản gốc.
 
 | Mèo Meme | Công 2.300 | Công 2.500 |
 | --- | ---: | ---: |
@@ -57,7 +47,7 @@ Ví dụ dùng luật Rust v2, bộ mẫu v2.1 và [bot Chiến thuật](BOT.md)
 
 - `playedGames` đếm ván có dùng lá, `plays` đếm số lệnh kể cả lệnh bị chặn, `sets` đếm úp riêng. Dùng làm nguyên liệu, được gọi kèm hoặc hưởng hiệu ứng thường trực có thể không tăng `plays`. `changed` đếm kết quả khác nhau khi ghép đúng seed và bên đi trước, kể cả hòa.
 - Studio cảnh báo nếu bản thử được dùng trong **dưới một phần tư** số ván. Kiểm cả bản gốc như trường hợp 1/8 ở trên. Khi ít gặp lá, ưu tiên dựng lại nước đi hoặc thử đối thủ khác và lưu cả kết quả ban đầu. Hai ví dụ nhật ký được ưu tiên theo mức có dùng lá nên không đại diện cho cả mẫu.
-- Mặc định 4 cặp, tối đa 16 cặp mỗi yêu cầu. Giới hạn là 3.000 nước mỗi ván và 32.000 nước cho cả loạt. Nếu vượt tổng, giảm số cặp và ghi dải seed đã dùng. Cùng seed vẫn có thể khác tay đầu nếu đổi loại hoặc cấp làm thay đổi việc bảo đảm quái nhỏ.
+- Mặc định 4 cặp, tối đa 16 cặp mỗi yêu cầu. Giới hạn là 60.000 nước cho cả loạt. Nếu vượt tổng, giảm số cặp và ghi dải seed đã dùng.
 
 ## Vòng 3 · Kiểm các bộ bị ảnh hưởng và quyết định
 
@@ -91,7 +81,7 @@ const ask = async q => {
 }
 const edit = {code:'MM-E1', draft:{atk:2500}}
 const p = await ask({op:'preview', ...edit})
-console.log(p.ruleset, p.card.recipe, p.decks)
+console.log(p.ruleset, p.card.text, p.decks)
 const small = await ask({...edit, op:'simulate', home:'meo', away:'ai-hoi',
                          seed:'0000000000000069', pairs:4, bot:1})
 console.log(small.before, small.after, small.changed)
@@ -125,5 +115,5 @@ for (const {id:home} of p.decks) {
 
 1. Nếu cần cơ chế mới, [viết kiểm thử luật](VIET-HIEU-UNG.md) trên nhánh riêng cho cả nước hợp lệ, bị cấm, bị chặn, mất đích, trả phí, bài trùng, vòng lặp và hai góc nhìn khi phát lại. Tách giới hạn số bản trong bộ khỏi giới hạn dùng mỗi lượt.
 2. Khi có bản tích hợp, chạy [lịch cân bằng toàn kho](CAN-BANG.md) ở cả bản gốc và bản sửa. Lịch hiện tại dùng 23.800 ván để chỉnh và 28.560 ván để kiểm. Giữ tập kiểm riêng. Studio thay một bên, còn thay đổi chính thức ảnh hưởng cả hai bên nếu cùng mang lá. Không gộp số từ hai phép đo.
-3. So lượt đi trước, từng cặp bộ lệch nhất, ván thắng quá sớm, ván dài, đường ghép và khả năng dùng các lá còn lại. [Trình kiểm](../../scripts/arena/balance.mjs) đối chiếu dữ liệu, công thức, lịch và kết quả. Khoảng 40–60% trong báo cáo v2.1 là số tham khảo. Trong `meme-lab balance`, `played` tính cả úp quái bằng `Summon`. Studio tính riêng việc úp quái trong `sets`.
+3. So lượt đi trước, từng cặp bộ lệch nhất, ván thắng quá sớm, ván dài, đường ghép và khả năng dùng các lá còn lại. Trình kiểm đối chiếu dữ liệu, công thức, lịch và kết quả. Khoảng 40–60% trong báo cáo v2.1 là số tham khảo. Trong `meme-lab balance`, `played` tính cả úp quái bằng `Summon`. Studio tính riêng việc úp quái trong `sets`.
 4. Ghi vào [phiếu thay đổi](../../.github/pull_request_template.md) phần đã kiểm, điều chưa mô phỏng, cách khôi phục, tác động đến mã lá và bản lưu cũ. Người bảo trì có thể nhận, đề nghị sửa hoặc giữ ý tưởng ở dạng đề xuất. Kho chính vẫn có 933 mã trong toàn bộ ví dụ trên.

@@ -27,7 +27,7 @@ namespace MemeDuel
         void CutSurface()
         {
             if(wounds)return;
-            wounds=ImpactGeometry.Wounds();
+            wounds=ImpactGeometry.Wounds(Stone?(System.Predicate<Vector3>)Spared:null);
             var enamel=Paint("Fracture","enamel",Rose);
             for(int side=0;side<2;side++){
                 var s=scars[side]=Bind(Node("Wear "+side,dressing,new Vector3(0,.007f,0)),wounds,enamel);
@@ -51,10 +51,12 @@ namespace MemeDuel
             if(wearLP[side]==life)return;
             wearLP[side]=life;
             var s=scars[side];
-            s.enabled=life<8000;
+            // Points that still run down must not bring back scars that the falling table has taken over.
+            s.enabled=life<8000&&!(Finale&&Gone(side)&&RuinTime>=CracksAt);
             if(!s.enabled)return;
             float sign=side==0?-1:1;
-            float lost=Wear(side);
+            // Dark cracks are far stronger on pale stone: let them cover less of it.
+            float lost=Wear(side)*(Stone?.25f:1);
             fractureBlock.Clear();
             fractureBlock.SetColor(Energy,C(0xff5226));
             fractureBlock.SetVector(Placement,new Vector4(0,0,sign,sign));
@@ -70,17 +72,18 @@ namespace MemeDuel
         void RollWear()
         {
             if(!Busy||goalView==null)return;
-            for(int side=0;side<2;side++)if(lifeFrom[side]!=lifeTo[side])
+            for(int side=0;side<2;side++)if(lifeOld[side]!=lifeTo[side])
                 DisplayWear(side,Points(side,lifeTo[side]));
         }
-        void CrackAt(Vector3 pos,float power,Color tint,int struck=-1)
+        void CrackAt(Vector3 pos,float power,Color tint,int struck=-1,bool arrival=false)
         {
             if(reduced||power<.45f)return;
             var centre=new Vector3(pos.x,.0105f,pos.z);
             // A direct strike starts at the dock. Clip only the spreading wave
             // to the defending half of the table. The LP meter stays in the HUD.
             shockColor=Color.Lerp(C(0xff8446),tint,.6f);
-            float radius=.24f+.90f*power;
+            // Local pressure on a slot is much smaller than an attack on a seat.
+            float radius=arrival?.29f:(.24f+.90f*power)*(struck<0?.71f:1f);
             craterOrigin=new Vector4(centre.x,centre.z,radius,struck<0?0:struck==0?-1:1);
             // Derive orientation from public events. Replays of the same
             // action leave the same mark on both seats, with no RNG draws.
@@ -91,8 +94,10 @@ namespace MemeDuel
             blast.transform.SetLocalPositionAndRotation(centre,turn);
             blast.transform.localScale=new Vector3(radius,1,radius);
             spall.transform.SetLocalPositionAndRotation(centre,turn);
+            float reach=struck<0?.78f:1;
+            spall.transform.localScale=new Vector3(reach,1,reach);
             blast.enabled=true;
-            spall.enabled=Shake>0;
+            spall.enabled=!arrival&&Shake>0;
         }
         void Widen(float seconds,float power,float hold=.73f)
         {

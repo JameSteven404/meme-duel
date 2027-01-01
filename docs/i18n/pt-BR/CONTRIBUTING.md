@@ -14,7 +14,7 @@ Com o [Meme Duel Studio](../../../studio/README.en.md), você pode editar um mod
 
 ### Confira primeiro o meme original
 
-Pesquise tanto o nome impresso nas versões anteriores da carta quanto o nome pelo qual o meme é conhecido internacionalmente. A busca por **Kẻ Nhảy Múa** encontra as cartas X1–X6. A busca por **Ricardo Milos** também inclui US18. Se propuser mudar o nome de uma carta, preserve o identificador, a imagem e a compatibilidade com os replays. Inclua o título original na [lista de nomes alternativos para busca](../../../arena/data/print-aliases.json). Teste a busca com e sem acentos e pelo código de cada carta.
+Pesquise tanto o nome impresso nas versões anteriores da carta quanto o nome pelo qual o meme é conhecido internacionalmente. A busca por **Kẻ Nhảy Múa** encontra as cartas X1–X5. A busca por **Ricardo Milos** também inclui US18. Se propuser mudar o nome de uma carta, preserve o identificador, a imagem e a compatibilidade com os replays. Inclua o título original na [lista de nomes alternativos para busca](../../../arena/data/print-aliases.json). Teste a busca com e sem acentos e pelo código de cada carta.
 
 Inclua uma fonte do meme original e um exemplo de como a comunidade voltou a usá-lo. Se for um vídeo, indique o minuto e o segundo. Descreva o detalhe que permite reconhecer o meme e que precisa ser preservado. Deixe o espaço da ilustração em branco até encontrar o arquivo correto. Você pode reunir vários originais com a [ferramenta de envio de imagens numeradas](../../../docs/rust/NHAN-ANH.md). Ao exportar o ZIP localmente ou editar no Studio, seus arquivos permanecem no seu computador.
 
@@ -43,9 +43,9 @@ Crie uma branch a partir da versão mais recente da `main` e selecione a `main` 
 
 | Área | Por onde começar |
 |---|---|
-| Efeitos, tipos e custos | [Atribuições](../../../arena/data/rules.tsv), [habilidades](../../../arena/core/src/skills.rs), [resolução](../../../arena/core/src/resolve.rs). Teste jogadas permitidas, jogadas rejeitadas e respostas. |
+| Efeitos, tipos e custos | [Atribuições](../../../arena/data/rules.tsv), [habilidades](../../../arena/data/effects.jsonl), [resolução](../../../arena/core/src/duel/ops.rs). Teste jogadas permitidas, jogadas rejeitadas e respostas. |
 | Baralhos predefinidos e bots | [Baralhos](../../../arena/data/presets.json), [estratégia](../../../arena/data/strategy.tsv), [lógica dos bots](../../../docs/rust/BOT.md). Use os mesmos adversários e as mesmas sementes. Mantenha a ordem de início de cada partida. |
-| Partidas, salvamento e rede | [Informações visíveis para cada jogador](../../../arena/core/src/view.rs), [modelo de sala](../../../arena/room/README.md). Mantenha as regras determinísticas. Cada bot e cada jogador remoto só pode ver a própria mão. |
+| Partidas, salvamento e rede | [Informações visíveis para cada jogador](../../../arena/core/src/duel/view.rs), [modelo de sala](../../../arena/room/README.md). Mantenha as regras determinísticas. Cada bot e cada jogador remoto só pode ver a própria mão. |
 | Apresentação | [Cliente](../../../unity/MemeDuel/Assets/Scripts/Client/), [ilustrações em 2D](../../../unity/MemeDuel/Assets/Scripts/Illustrations/). Teste em janelas pequenas, com movimento reduzido e com o som desligado. Remova dados pessoais das capturas de tela. |
 | Web | [Código-fonte](../../../src/), [testes](../../../tests/). Use TypeScript em modo estrito. Mantenha as regras de `src/engine/` independentes do DOM, da rede e de `Math.random`. |
 
@@ -55,7 +55,7 @@ Execute os testes pertinentes na raiz do repositório. Para trabalhar nas regras
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace --release
-cargo run --release --locked -p meme-duel-core --example album_lines -- --check
+cargo run --release --locked -p meme-duel-core --example samples -- --check
 ```
 
 Os testes dos dados compartilhados e da versão web requerem Node.js 24 ou superior. Para os testes de imagens, `ffmpeg` e `ffprobe` também precisam estar no PATH.

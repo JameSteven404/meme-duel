@@ -11,28 +11,33 @@ namespace MemeDuel
 
         internal sealed partial class Score
         {
-            // A little voiced sound with a smooth pitch arc. Changing the
-            // upper harmonics as the mouth opens keeps the call off a fixed
-            // synthesizer note. The rougher calls have a low throat flutter.
-            void Chirrup(double at, double length, double startHz, double crestHz, double endHz,
-                float gain, float brightness, float flutter = 0f)
+            // One voiced call per colour. The mouth opens into a vowel, then
+            // closes into a nasal tail. Breath and throat flutter follow its phase.
+            // Render once into the normal effects buffer, never on the mixer thread.
+            void Mew(double at,double duration,double from,double peak,double to,
+                float level,float air,float purr,double rise=.35)
             {
-                int start = (int)(at * Rate), n = (int)(length * Rate);
-                double phase = 0;
-                for (int i = 0; i < n; i++)
-                {
-                    double t = i / (double)n;
-                    double u = t < .37 ? t / .37 : (t - .37) / .63;
-                    double shape = u * u * (3 - 2 * u);
-                    double pitch = t < .37 ? startHz + (crestHz - startHz) * shape :
-                        crestHz + (endHz - crestHz) * shape;
-                    float trill = Sin(28.0 * i / Rate) * flutter;
-                    phase += pitch * (1 + .026 * trill + .009 * Sin(8.5 * i / Rate)) / Rate;
-                    float open = Sin(.5 * t);
-                    float upper = .68f * Sin(2 * phase) + open * (.44f * Sin(3 * phase) + .18f * Sin(4 * phase));
-                    float voice = (.91f - brightness * .31f) * Sin(phase) + brightness * upper;
-                    float env = open * (1.15f - .35f * (float)t) * (1 - .27f * flutter + .27f * trill);
-                    Mix(start + i, gain * env * voice, 0);
+                int offset=(int)(at*Rate),count=(int)(duration*Rate);
+                double phase=0;
+                float rasp=0,breath=0;
+                for(int i=0;i<count;i++){
+                    double u=i/(double)count,seconds=i/(double)Rate;
+                    double t=u<rise?u/rise:(u-rise)/(1-rise);
+                    double blend=t*t*(3-2*t);
+                    double hz=u<rise?from+(peak-from)*blend:peak+(to-peak)*blend;
+                    float rumble=Sin(seconds*26.2+.035*Sin(seconds*6.1));
+                    rasp+=.034f*(Noise()-rasp);
+                    breath+=.59f*(Noise()-breath);
+                    phase+=hz*(1+.030*purr*rumble+.012*Sin(seconds*7.8)+.045*rasp)/Rate;
+                    float jaw=Sin(.5*u),vowel=jaw*jaw;
+                    float chest=(.86f-.22f*vowel)*Sin(phase);
+                    float mouth=(.31f+.28f*vowel)*Sin(2*phase)+
+                        (.12f+.32f*vowel)*Sin(3*phase-.021*jaw)+
+                        air*(.23f*Sin(4*phase)+.16f*Sin(5*phase+.042*jaw)+.10f*Sin(6*phase));
+                    float voice=chest+(.45f+.55f*air)*mouth+(.085f+.06f*(1-jaw))*breath;
+                    float pulse=1-purr*.3f*(1-rumble);
+                    float env=jaw*(1.20f-.38f*(float)u)*pulse;
+                    Mix(offset+i,level*env*voice,0);
                 }
             }
 
@@ -53,61 +58,41 @@ namespace MemeDuel
 
             void MateTap(int model)
             {
-                switch (model)
-                {
-                    case 0: // Mướp. A questioning mew and a headphone light.
-                        Brush(0, .051, .072f, .51f, -.13f);
-                        Chirrup(.002, .083, 219, 286, 314, .041f, .30f, .62f);
-                        Chirrup(.036, .272, 312, 633, 356, .072f, .74f, .11f);
-                        Pixel(.251, 83, .065, .021f, .18f);
+                // A paw on soft cloth, then a greeting. Short taps never borrow
+                // a combat cry, even for the same companion.
+                Brush(0,.052,.068f,.43f,-.12f);
+                switch(model){
+                    case 0: // Mướp asks a question.
+                        Mew(.009,.088,187,256,290,.046f,.37f,.71f);
+                        Mew(.048,.272,301,583,376,.083f,.73f,.16f,.44);
                         break;
-                    case 1: // Bit. Switch closes and two little bits answer.
-                        Brush(0, .030, .096f, .72f);
-                        Glide(.001, .048, 434, 293, .086f);
-                        Pixel(.018, 79, .068, .047f, -.17f);
-                        Glide(.074, .050, 806, 552, .049f, .07f);
-                        Glide(.118, .065, 361, 466, .050f, 0, true);
-                        Pixel(.150, 73, .101, .049f, .16f);
+                    case 1: // Bit taps a key.
+                        Glide(.004,.042,413,211,.049f);
+                        Mew(.034,.212,414,673,551,.083f,.61f,.25f,.55);
                         break;
-                    case 2: // Yuzu. Two contented snuffles and a cup tink.
-                        Brush(0, .136, .079f, .43f, -.15f);
-                        Chirrup(.004, .139, 219, 275, 186, .092f, .46f, .73f);
-                        Chirrup(.143, .142, 197, 238, 175, .080f, .37f, .76f);
-                        Bell(.203, 80, .113, .040f, .25f);
+                    case 2: // Yuzu falls asleep halfway through the reply.
+                        Mew(.002,.149,235,325,201,.096f,.36f,.75f);
+                        Mew(.152,.162,203,261,167,.089f,.29f,.86f);
                         break;
-                    case 3: // Quạc. A broad nasal quack, then a short reply.
-                        Brush(0, .149, .093f, .47f, -.16f);
-                        Glide(.026, .102, 1409, 890, .037f, -.08f);
-                        Chirrup(.004, .148, 290, 338, 205, .071f, 1.25f, .55f);
-                        Brush(.158, .109, .076f, .61f, .14f);
-                        Chirrup(.163, .109, 335, 378, 266, .066f, 1.21f, .51f);
+                    case 3: // Quạc answers twice.
+                        Mew(.008,.131,391,506,331,.084f,.82f,.30f,.29);
+                        Mew(.157,.123,357,539,405,.081f,.63f,.13f,.41);
                         break;
-                    case 4: // Turbo. Excited little bark and a jangling tag.
-                        Brush(0, .064, .127f, .46f);
-                        Chirrup(.003, .115, 329, 534, 222, .089f, .77f, .29f);
-                        Chirrup(.112, .120, 390, 651, 325, .074f, .68f, .27f);
-                        Bell(.186, 83, .123, .048f, .18f);
-                        Pixel(.228, 78, .067, .025f, -.20f);
+                    case 4: // Turbo is already running.
+                        Mew(.004,.218,329,677,292,.087f,.73f,.18f,.31);
+                        Brush(.173,.048,.074f,.44f,.17f);
+                        Brush(.244,.05,.047f,.39f,-.17f);
                         break;
-                    case 5: // Lân. A cub's trill with tiny dancing cymbals.
-                        Glide(0, .104, 305, 207, .068f);
-                        Glide(.164, .141, 298, 151, .051f, .11f);
-                        Chirrup(.022, .234, 154, 303, 209, .093f, .90f, .97f);
-                        Brush(.158, .152, .108f, .73f, .23f);
-                        Bell(.169, 81, .152, .035f, -.14f);
+                    case 5: // Lân hears a soft drum.
+                        Glide(.006,.099,272,147,.036f);
+                        Mew(.035,.275,214,414,225,.102f,.61f,.95f);
                         break;
-                    case 6: // Mực. A round vowel broken up by air bubbles.
-                        Glide(0, .109, 275, 524, .081f, -.21f);
-                        Chirrup(.043, .159, 263, 432, 356, .069f, .30f, .49f);
-                        Glide(.138, .133, 440, 689, .065f, .18f);
-                        Glide(.201, .114, 831, 1203, .052f, -.11f);
+                    case 6: // Mực purrs, then gives a quiet chirp.
+                        Mew(.007,.191,191,211,172,.093f,.32f,.95f,.54);
+                        Mew(.164,.143,273,485,403,.077f,.62f,.21f);
                         break;
-                    case 7: // Luna. Ear flicks, then a soft rising space whistle.
-                        Brush(0, .076, .112f, .58f, -.31f);
-                        Brush(.065, .074, .086f, .53f, .30f);
-                        Chirrup(.010, .144, 468, 693, 519, .064f, .18f);
-                        Chirrup(.144, .178, 521, 781, 755, .055f, .12f);
-                        Note(Voice.Air, .128, 86, .201, .022f, .18f);
+                    case 7: // Luna looks up.
+                        Mew(.018,.304,399,662,580,.081f,.47f,.33f,.69);
                         break;
                 }
                 SmallRoom();
@@ -154,37 +139,24 @@ namespace MemeDuel
                 SmallRoom();
             }
 
-            // These sit just behind the direct hit on the existing battle
-            // companion voice. They never trigger from a cosmetic tap.
-            void MateImpact(int model)
+            // The actual strike carries the transient. The cat reacts after
+            // contact, leaving that first attack intact. The first companion
+            // still uses the owner's recorded mew when available.
+            void Companion(int model)
             {
-                switch (model)
-                {
-                    case 4: // Turbo. A startled yip and a collar rattle.
-                        Chirrup(.123, .186, 512, 796, 386, .166f, .88f, .28f);
-                        Brush(.119, .120, .175f, .63f, -.21f);
-                        Bell(.225, 87, .138, .105f, .23f);
-                        Bell(.302, 83, .113, .079f, -.21f);
+                Brush(.063,.086,.105f,.42f,-.12f);
+                switch(model){
+                    case 0:Mew(.087,.314,402,726,330,.126f,.69f,.36f,.32);break;
+                    case 1:Mew(.078,.270,451,774,468,.125f,.85f,.23f,.26);break;
+                    case 2:Mew(.104,.318,339,556,243,.138f,.43f,.54f,.43);break;
+                    case 3:
+                        Mew(.071,.145,402,667,331,.118f,.85f,.22f);
+                        Mew(.227,.171,373,535,277,.119f,.56f,.28f);
                         break;
-                    case 5: // Lân. Painted head knocks back, cymbal swishes.
-                        Glide(.065, .146, 513, 301, .143f);
-                        Glide(.059, .105, 832, 566, .092f);
-                        Brush(.151, .216, .232f, .76f, .24f);
-                        Chirrup(.165, .162, 317, 457, 244, .116f, .96f, .91f);
-                        Bell(.234, 81, .187, .108f, -.14f);
-                        break;
-                    case 6: // Mực. A short spray and a suction pop.
-                        Splash(.068, 1.18f, .15f);
-                        Glide(.156, .164, 548, 217, .129f, -.19f);
-                        Glide(.237, .126, 587, 859, .095f, .12f);
-                        break;
-                    case 7: // Luna. Ears fold and the helmet rings briefly.
-                        Brush(.041, .123, .190f, .59f, -.41f);
-                        Brush(.101, .122, .170f, .65f, .41f);
-                        Glide(.142, .203, 1198, 450, .148f);
-                        Bell(.203, 84, .222, .093f, .17f);
-                        Note(Voice.Air, .225, 74, .199, .068f, -.13f);
-                        break;
+                    case 4:Mew(.071,.304,407,777,284,.121f,.90f,.21f,.21);break;
+                    case 5:Mew(.106,.278,331,535,263,.148f,.58f,.88f);break;
+                    case 6:Mew(.091,.318,226,596,303,.137f,.46f,.57f,.52);break;
+                    case 7:Mew(.077,.311,454,735,522,.123f,.6f,.26f,.46);break;
                 }
                 SmallRoom();
             }

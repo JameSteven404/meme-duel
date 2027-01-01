@@ -37,7 +37,7 @@
    "Lado do oponente",
    "Camp adverse",
    "Gegnerisches Feld",
-   "Campo avversario"
+   "Terreno avversario"
   ],
   "field.saveOwnSide": [
    "Chỉ lưu nửa sân của bạn.",
@@ -210,7 +210,7 @@
   ],
   "field.tryDecor": [
    "Chạm vào đồ trang trí để thử",
-   "Tap a decoration to try it",
+   "Click a decoration to try it",
    "飾りをタップしてみよう",
    "장식을 눌러 보세요",
    "点一下装饰试试",
@@ -218,7 +218,7 @@
    "Toca un adorno para probarlo",
    "Toque em um enfeite para testar",
    "Touchez une déco pour l’essayer",
-   "Tippe auf die Deko und probiere sie aus",
+   "Zum Testen auf die Deko klicken",
    "Tocca una decorazione per provarla"
   ],
   "field.rotateView": [
@@ -368,7 +368,7 @@
    "Vịnh san hô",
    "Coral Bay",
    "サンゴ湾",
-   "산호만",
+   "산호 해안",
    "珊瑚湾",
    "珊瑚灣",
    "Bahía de Coral",
@@ -725,7 +725,7 @@
    "Ángulo bajo",
    "Ângulo baixo",
    "Vue basse",
-   "Tiefe Ansicht",
+   "Flacher Winkel",
    "Vista dal basso"
   ],
   "field.rotateField": [
@@ -1066,6 +1066,19 @@
    "Feldsets",
    "Set del terreno"
   ],
+  "field.otherPets": [
+   "Bốn bạn khác",
+   "Four more",
+   "ほかの4匹",
+   "다른 동료 넷",
+   "另外四位",
+   "另外四位",
+   "Otros cuatro",
+   "Outros quatro",
+   "Quatre autres",
+   "Vier weitere",
+   "Altri quattro"
+  ],
   "field.useSet": [
    "Dùng trọn bộ",
    "Equip full set",
@@ -1146,7 +1159,7 @@
   ],
   "field.tryPet": [
    "Bấm vào linh thú hoặc bệ để thử",
-   "Tap the companion or its stand to try it",
+   "Click the companion or its stand to try it",
    "相棒か台座をタップしてみよう",
    "동료나 받침대를 눌러 보세요",
    "点一下灵兽或底座试试",
@@ -1154,7 +1167,7 @@
    "Toca al compañero o su base para probarlo",
    "Toque no companheiro ou na base para testar",
    "Touchez le compagnon ou son socle pour essayer",
-   "Tippe zum Testen auf den Begleiter oder den Sockel",
+   "Zum Testen auf Begleiter oder Sockel klicken",
    "Tocca il compagno o la base per provare"
   ],
   "field.fieldPets": [

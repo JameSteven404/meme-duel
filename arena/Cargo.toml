@@ -14,6 +14,11 @@ crate-type = ["cdylib", "rlib"]
 name = "meme-lab"
 path = "src/main.rs"
 
+# Cargo skips the tests inside an example unless told otherwise.
+[[example]]
+name = "card_thumbnails"
+test = true
+
 [dependencies]
 meme-duel-core = { path = "core" }
 serde.workspace = true

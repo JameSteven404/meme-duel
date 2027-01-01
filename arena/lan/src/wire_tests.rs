@@ -24,13 +24,8 @@ fn pair(resume: bool) -> (Wire, Wire) {
         wire
     });
     let (stream, _) = server.accept().unwrap();
-    let host = Wire::accept(
-        stream,
-        &Stop::default(),
-        resume,
-        &Zeroizing::new([0x5a; 32]),
-    )
-    .unwrap();
+    let caller = Caller::greet(stream, &Stop::default(), resume).unwrap();
+    let host = caller.answer(&Zeroizing::new([0x5a; 32])).unwrap();
     (host, guest.join().unwrap())
 }
 
@@ -121,7 +116,8 @@ fn invitation_cannot_reclaim_seat_during_reconnect() {
         .err()
     });
     let (stream, _) = listener.accept().unwrap();
-    assert!(Wire::accept(stream, &Stop::default(), true, &Zeroizing::new([2; 32])).is_err());
+    let caller = Caller::greet(stream, &Stop::default(), true).unwrap();
+    assert!(caller.answer(&Zeroizing::new([2; 32])).is_err());
     assert_eq!(new_guest.join().unwrap(), Some(Fault::Full));
 }
 

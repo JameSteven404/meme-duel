@@ -10,7 +10,7 @@ namespace MemeDuel
     // rigid mesh. One view is reused across the collection and the duel.
     internal sealed class CardStage
     {
-        const float Height=1062f/660f,Depth=.0105f,Pad=.1f,Width=1+2*Pad,Frame=Height+2*Pad;
+        const float Height=(float)Prints.FaceH/Prints.FaceW,Depth=.0105f,Pad=.1f,Width=1+2*Pad,Frame=Height+2*Pad;
         const float Focal=2.36f;
         const int Segments=10,Loop=4*(Segments+1);
         Mesh card;

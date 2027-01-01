@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The printed top of the key, 1.6 wide: 640 units are 1. The mascot stands on the upper two thirds, so the print is at the front edge. -->
+  <defs><path id="f" d="M66 92q0-20 20-20H216q14 0 14 14V132q0 14-14 14H146V200H198q13 0 13 13V255q0 13-13 13H146V350q0 18-18 18H84q-18 0-18-18Z"/></defs>
+  <g transform="translate(26 628) scale(.92)"><use href="#f" x="-8" fill="#38d5ff"/><use href="#f" x="8" fill="#ff3fa4"/><use href="#f" fill="#1a0850"/></g>
+  <path transform="translate(872 846) scale(1.7)" d="M0 44C-20 28-50 8-50-18C-50-37-37-48-24-48C-13-48-5-42 0-32C5-42 13-48 24-48C37-48 50-37 50-18C50 8 20 28 0 44Z" fill="#ff3fa4"/>
+</svg>

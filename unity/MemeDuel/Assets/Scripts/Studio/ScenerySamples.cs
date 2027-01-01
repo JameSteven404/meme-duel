@@ -64,7 +64,7 @@ namespace MemeDuel
         {
             using var stream=new MemoryStream();
             using var writer=new BinaryWriter(stream);
-            writer.Write(Rate);
+            writer.Write(Score.Rate);
             writer.Write(Variants("mate")+Variants("companion")+Variants("stand"));
             foreach(var kind in new[]{"mate","companion","stand"})
                 for(int id=0;id<Variants(kind);id++)WritePCM(writer,Score.Sound(kind,id));
@@ -82,7 +82,7 @@ namespace MemeDuel
             if(Variants("prop")!=count)throw new InvalidDataException("Prop / sound count");
             using var buffer=new MemoryStream();
             using var writer=new BinaryWriter(buffer);
-            writer.Write(Rate);
+            writer.Write(Score.Rate);
             writer.Write(count);
             for(int i=0;i<count;i++)WritePCM(writer,Score.Sound("prop",i));
             writer.Flush();

@@ -13,9 +13,10 @@ namespace MemeDuel
         static readonly int[] frameLimits={30,60,90,120,144,0};
         static readonly string[] qualityNames={"Tiết kiệm","Cân bằng","Cao"};
         static readonly string[] readerLabels={"Thường","Lớn","Rất lớn"};
-        static int ReaderPointSize(int index)=>18+3*Mathf.Clamp(index,0,2);
-        int settingsTab,volumeDrag=-1;
-        int SettingsRows=>settingsTab==2?6:5;
+        static int ReaderPointSize(int index)=>20+3*Mathf.Clamp(index,0,2);
+        int settingsTab;
+        int SettingsRows=>settingsTab==2?7:5;
+        float SettingsTop(int row)=>Mathf.Round(240+384f*(row+.5f)/SettingsRows-24);
         bool resetPending,displayPreview,previewFullscreen,restoreFullscreen;
         int previewWidth;
         Vector2Int restorePixels,shortcutWindow;
@@ -40,7 +41,11 @@ namespace MemeDuel
             if(data.graphicsQuality<0||data.graphicsQuality>=qualityNames.Length)data.graphicsQuality=2;
             if(data.readerScale<0||data.readerScale>=readerLabels.Length)data.readerScale=0;
             data.shake=Mathf.Clamp(data.shake,0,2);
-            data.skin=Mathf.Clamp(data.skin,0,DuelStage.FieldCount-1);
+            data.defaultDesk=StoneArt.Draft(data.defaultDesk);data.catForm=StoneArt.Draft(data.catForm);
+            data.skin=StoneArt.Safe(data.skin);data.stand=StoneArt.Safe(data.stand);data.ring=StoneArt.Safe(data.ring);data.print=DuelStage.SafePrint(data.print);
+            if(data.neon)data.skin=DuelStage.SafePrint(data.skin);
+            data.sleeve=StoneArt.Safe(data.sleeve);data.homeArt=StoneArt.Safe(data.homeArt);
+            data.gate=Mathf.Clamp(data.gate,0,StoneArt.Count);
         }
 
         bool LiveDisplay=>!isAudit&&!Application.isEditor&&!Application.isBatchMode;
@@ -56,6 +61,7 @@ namespace MemeDuel
 
         void OpenPlayerSettings()
         {
+            volumeFocus=previewIndex=0;settingsFocus=-1;
             settingsTab=page==Place.Arena||page==Place.ClipRoom?2:0;
             resetPending=false;
         }
@@ -64,36 +70,16 @@ namespace MemeDuel
             if(displayPreview){RevertDisplay();return false;}
             if(resetPending){resetPending=false;return false;}
             EndVolumeDrag();
+            StopAudioPreview();
             if(profileDirty)SaveProfile();
             return true;
         }
         void TickPlayerSettings()
         {
-            if(volumeDrag>=0&&(overlay!=Overlay.Options||!Application.isFocused||
-                (!Input.GetMouseButton(0)&&!Input.GetMouseButtonUp(0))))EndVolumeDrag();
+            TickSettingsInput();
             if(overlay!=Overlay.Options)resetPending=false;
+            if(displayPreview&&!isAudit&&(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter)))KeepDisplay();
             if(displayPreview&&(overlay!=Overlay.Options||Time.unscaledTime>=previewDeadline))RevertDisplay();
-        }
-
-        void ApplyAudioSettings()
-        {
-            float gain=profile.muted?0:profile.master;
-            audioBus.SetVolume(gain*profile.music,gain*profile.effects);
-        }
-        static int VolumePercent(Rect track,float x)=>Mathf.RoundToInt(100*Mathf.Clamp01((x-track.x)/track.width));
-        void AdjustVolume(ref float value,int percent,bool commit)
-        {
-            float next=Mathf.Clamp(percent,0,100)/100f;
-            if(value==next)return;
-            value=next;profileDirty=true;
-            ApplyAudioSettings();
-            if(commit)SaveProfile();
-        }
-        void EndVolumeDrag()
-        {
-            if(volumeDrag<0)return;
-            volumeDrag=-1;
-            if(profileDirty)SaveProfile();
         }
 
         static (int samples,AnisotropicFiltering filter) GraphicsPreset(int level)
@@ -118,18 +104,25 @@ namespace MemeDuel
 
         // Leave space for the title bar and borders, even if the taskbar
         // is on a side. Re-evaluate after moving between different monitors.
+        static Vector2Int WindowRoom(int workWidth,int workHeight)=>new Vector2Int(workWidth-36,workHeight-64);
         static int WindowLimit(int workWidth,int workHeight)
         {
-            int limit=Math.Min(workWidth-36,(workHeight-64)*16/9);
+            var room=WindowRoom(workWidth,workHeight);
+            int limit=Math.Min(room.x,room.y*16/9);
             return Math.Max(320,limit/16*16);
+        }
+        Vector2Int WorkArea()
+        {
+            if(!LiveDisplay)return new Vector2Int(1920,1032);
+            var work=Screen.mainWindowDisplayInfo.workArea;
+            if(work.width>0&&work.height>0)return new Vector2Int(work.width,work.height);
+            var screen=Screen.currentResolution;
+            return screen.width>0&&screen.height>0?new Vector2Int(screen.width,screen.height-48):new Vector2Int(1316,784);
         }
         int AvailableWidth()
         {
-            if(!LiveDisplay)return WindowLimit(1920,1032);
-            var work=Screen.mainWindowDisplayInfo.workArea;
-            if(work.width>0&&work.height>0)return WindowLimit(work.width,work.height);
-            var screen=Screen.currentResolution;
-            return screen.width>0&&screen.height>0?WindowLimit(screen.width,screen.height-48):1280;
+            var work=WorkArea();
+            return WindowLimit(work.x,work.y);
         }
         Vector2Int DisplayPixels(bool full,int preferred)
         {
@@ -154,8 +147,9 @@ namespace MemeDuel
         {
             // An F11 round trip should also preserve a manually resized window.
             // A monitor swap can make that exact size unusable.
-            int limit=AvailableWidth();
-            if(prior.x>=640&&prior.y>=360&&prior.x<=limit&&prior.y<=limit*9/16)return prior;
+            var work=WorkArea();
+            var room=WindowRoom(work.x,work.y);
+            if(prior.x>=640&&prior.y>=360&&prior.x<=room.x&&prior.y<=room.y)return prior;
             return DisplayPixels(false,profile.windowWidth);
         }
         void TogglePlayerFullscreen()
@@ -205,8 +199,9 @@ namespace MemeDuel
             resetPending=false;
             var defaults=new Profile();
             if(settingsTab==0){
+                StopAudioPreview();
                 profile.master=defaults.master;profile.music=defaults.music;
-                profile.effects=defaults.effects;profile.muted=defaults.muted;
+                profile.effects=defaults.effects;
                 ApplyAudioSettings();
             }else if(settingsTab==1){
                 profile.fpsLimit=defaults.fpsLimit;profile.graphicsQuality=defaults.graphicsQuality;
@@ -216,9 +211,8 @@ namespace MemeDuel
                 SetPlayerWindow(profile.fullscreen,DisplayPixels(profile.fullscreen,profile.windowWidth));
             }else{
                 profile.reduced=defaults.reduced;profile.shortEffects=defaults.shortEffects;
-                profile.shake=defaults.shake;profile.coach=defaults.coach;
-                profile.readerScale=defaults.readerScale;
-                if(!RoomLocked)profile.skin=defaults.skin;
+                profile.shake=defaults.shake;profile.coach=defaults.coach;profile.stillCards=defaults.stillCards;
+                profile.readerScale=defaults.readerScale;profile.untimed=defaults.untimed;
                 Apply();
             }
             SaveProfile();
@@ -226,85 +220,101 @@ namespace MemeDuel
 
         void SettingsTab(int index,string name)
         {
-            Rect r=R(320+324*index,159,312,58);
-            if(Hit(r,name)&&index!=settingsTab){
-                RevertDisplay();
-                EndVolumeDrag();
-                resetPending=false;
-                settingsTab=index;
-            }
-            if(Event.current.type!=EventType.Repaint)return;
-            bool selected=index==settingsTab;
-            var ink=selected?Ink:Hot(r)?Ivory:Pale;
-            Border(r,selected?Mint:Hot(r)?C(0x213966):Card,selected?Mint:Hot(r)?Ivory:Thin,10);
-            float x=r.center.x-Mathf.Min(220,Width(name,20,Face.Bold))*.5f-20,y=r.center.y;
-            if(index==0){
-                for(int i=0;i<5;i++){
-                    int height=i==1?22:i==3?16:i==2?11:7;
-                    Box(R(x+5*i,y-height*.5f,3,height),ink,1);
-                }
-            }else if(index==1){
-                Border(R(x,y-11,24,17),selected?Mint:Card,ink,3,2);
-                Box(R(x+11,y+5,2,5),ink);
-                Box(R(x+5,y+9,14,2),ink);
-            }else{
-                Border(R(x,y-11,16,20),selected?Mint:Card,ink,3,2);
-                Border(R(x+7,y-7,16,20),selected?Mint:Card,ink,3,2);
-                Diamond(x+15,y+3,5,ink);
-            }
-            Text(R(x+36,r.y,Mathf.Min(227,r.xMax-x-41),r.height),name,20,ink,Face.Bold,TextAnchor.MiddleLeft,false,15);
+            var tab=R(320+324*index,160,312,56);
+            bool active=index==settingsTab;
+            Color tone=active?Ink:index==0?Mint:index==1?Sky:Sun,fill=Ivory;
+            if(active)Box(tab,fill,4);else fill=Keycap(tab,Hot(tab));
+            G.Place(tab,name);
+            MenuSymbol(index==0?12:index==1?13:10,tab.x+44,tab.center.y,tone,fill);
+            Text(R(tab.x+76,tab.y,tab.width-92,tab.height),name,19,active?Ink:Hot(tab)?Ivory:Pale,Face.Bold,TextAnchor.MiddleLeft,false,15);
+            if(Hit(tab,name)&&!active)SwitchSettingsTab(index);
+        }
+        void SwitchSettingsTab(int index)
+        {
+            RevertDisplay();
+            EndVolumeDrag();
+            StopAudioPreview();
+            resetPending=false;
+            settingsTab=index;settingsFocus=-1;settingsStep=0;
+        }
+        // The keyboard moves over the rows of the two tabs without faders, and left or right takes the next choice.
+        int settingsFocus=-1,settingsStep,settingsRow;
+        readonly int[] rowPicked=new int[7];
+        bool StepsHere(int by)
+        {
+            if(settingsStep!=by||settingsTab==0||settingsRow!=settingsFocus||Event.current.type!=EventType.Repaint)return false;
+            settingsStep=0;G.Touch?.Invoke();
+            return true;
         }
         Rect SettingsRow(int row,string label,float labelWidth=284)
         {
-            int step=390/SettingsRows;
-            float y=236+step*row+(step-50)/2;
-            Text(R(346,y,labelWidth,50),label,19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14);
-            return R(650,y,604,50);
+            float y=SettingsTop(row);
+            settingsRow=row;
+            if(settingsTab!=0&&row==settingsFocus){
+                // The same mark as on a volume row.
+                var tone=settingsTab==1?Sky:Sun;
+                Box(R(329,y-1,942,50),Alpha(tone,.07f),5);
+                Box(R(329,y+5,4,38),tone,2);
+            }
+            Text(R(344,y,labelWidth,48),label,19,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,14);
+            return SettingsRows==7?R(648,y+1,608,46):R(648,y,608,48);
         }
-        static bool SettingsChoice(Rect area,int index,int count,string label,bool selected,bool enabled=true,int sampleSize=0)
+        // One plate at the right end tells the state, and the whole row turns it over.
+        // The clips, the clock and the sound are kept by what switches them off.
+        bool SettingsSwitch(int row,string label,ref bool value,bool inverted=false,bool enabled=true,string key=null)
+        {
+            var area=SettingsRow(row,label,740);
+            var whole=R(328,area.y,944,area.height);
+            var plate=R(area.xMax-108,area.center.y-20,108,40);
+            bool on=enabled&&value!=inverted,hot=enabled&&Hot(whole);
+            if(hot)Box(whole,Alpha(Ivory,.06f),4);
+            G.Place(whole,label);
+            if(key!=null)AudioKeycap(R(plate.x-48,plate.center.y-14,32,28),key,on?Pale:Sun);
+            SwitchPlate(plate,on,hot,enabled);
+            // A key names the row where its words are the name of a tab too.
+            if(!enabled||!Hit(whole,key??label)&&!StepsHere(on?-1:1))return false;
+            value=!value;
+            return true;
+        }
+        static void SwitchPlate(Rect r,bool on,bool hot,bool enabled=true)
+        {
+            if(on)Box(r,Ivory,4);else Border(r,Ink,hot?Ivory:Thin,4,2);
+            Mid(r,on?"Bật":"Tắt",17,on?Ink:enabled?Ivory:C(0x94a0c8),Face.Bold,12);
+        }
+        bool SettingsChoice(Rect area,int index,int count,string label,bool selected,bool enabled=true,int sampleSize=0,int size=17)
         {
             // Give the 24 px sample room for longer localized labels without
             // shrinking the preview below the size used by the effect reader.
             float extra=sampleSize>0?48:0;
-            float step=(area.width+10-extra)/count;
-            var r=R(area.x+index*step,area.y,step-10+(index==count-1?extra:0),area.height);
+            float step=(area.width+8-extra)/count;
+            var r=R(area.x+index*step,area.y,step-8+(index==count-1?extra:0),area.height);
             bool hot=enabled&&Hot(r);
-            Color ink=selected?(enabled?Mint:Mute):hot?Ivory:enabled?Pale:Steel;
-            Border(r,selected?C(0x12394c):hot?C(0x243b68):C(0x0b1735),selected?ink:hot?Pale:Thin,8,selected?2:1);
+            Color ink=!enabled?selected?Mute:C(0x94a0c8):selected?Ink:hot?Ivory:Pale;
+            if(selected)Box(r,enabled?Ivory:Band,4);else Keycap(r,hot,enabled);
+            G.Place(r,label);
             if(sampleSize>0){
-                Mid(R(r.x+6,r.y,34,r.height),sampleSize.ToString(),16,ink);
-                Box(R(r.x+42,r.y+13,1,r.height-26),Thin);
-                Mid(R(r.x+47,r.y,r.width-52,r.height),label,sampleSize,ink,Face.Plain,16);
-                return enabled&&Hit(r,label);
+                Mid(R(r.x+4,r.y,38,r.height),sampleSize.ToString(),16,ink);
+                Mid(R(r.x+50,r.y,r.width-62,r.height),label,sampleSize,ink,Face.Plain,16);
+            }else{
+                // Selection survives monochrome and reduced contrast.
+                if(selected){
+                    float x=r.x+12,y=r.center.y;
+                    Line(x,y,x+4,y+4,ink,2.8f);
+                    Line(x+4,y+4,x+12,y-5,ink,2.8f);
+                }
+                Mid(R(r.x+26,r.y,r.width-38,r.height),label,size,ink,Face.Bold,13);
             }
-            if(selected&&r.width>=155){
-                Line(r.x+15,r.y+25,r.x+20,r.y+30,ink,2.5f);
-                Line(r.x+20,r.y+30,r.x+29,r.y+20,ink,2.5f);
-            }
-            Mid(R(r.x+5+(r.width>=155?24:0),r.y,r.width-10-(r.width>=155?48:0),r.height),label,17,ink,Face.Bold,13);
-            return enabled&&Hit(r,label);
-        }
-        string SoundOptions()
-        {
-            Volume(0,"Âm lượng tổng",ref profile.master);
-            Volume(1,"Âm nhạc",ref profile.music);
-            Volume(2,"Hiệu ứng âm thanh",ref profile.effects);
-            if(Toggle(3,"Âm thanh","Nghe","Tắt tiếng",ref profile.muted)){ApplyAudioSettings();SaveProfile();}
-            var area=SettingsRow(4,"Nghe thử hiệu ứng");
-            bool audible=!profile.muted&&profile.master>0&&profile.effects>0;
-            if(Button(R(area.x,area.y,297,50),"Lật bài",null,audible))audioBus.Cue("flip");
-            if(Button(R(area.x+307,area.y,297,50),"Triệu hồi",null,audible))audioBus.Cue("summon");
-            if(profile.muted)return "Đang tắt tiếng. Chọn Nghe để dùng lại các mức âm lượng trên.";
-            if(!audible)return "Tăng âm lượng tổng và hiệu ứng để nghe thử.";
-            return "Kéo thanh âm lượng để chỉnh từng mức. Dùng hai nút mũi tên để thay đổi mỗi lần 5%.";
+            if(selected)rowPicked[settingsRow]=index;
+            int by=index-rowPicked[settingsRow];
+            return enabled&&(Hit(r,label)||by is 1 or -1&&StepsHere(by));
         }
         string DisplayOptions()
         {
             bool full=displayPreview?previewFullscreen:CurrentFullscreen;
             int width=displayPreview?previewWidth:profile.windowWidth;
             var area=SettingsRow(0,"Chế độ hiển thị",198);
-            Border(R(553,area.y+9,68,32),Ink,Thin,6);
-            Mid(R(553,area.y+9,68,32),"F11",15,Sky);
+            Border(R(560,area.y+8,64,32),Ink,Thin,6);
+            Mid(R(560,area.y+8,64,32),"F11",15,Sky);
             if(SettingsChoice(area,0,2,"Cửa sổ",!full)&&full)PreviewDisplay(false,width);
             if(SettingsChoice(area,1,2,"Toàn màn hình",full)&&!full)PreviewDisplay(true,width);
             area=SettingsRow(1,"Độ phân giải");
@@ -316,8 +326,8 @@ namespace MemeDuel
                 int index=Array.IndexOf(windowSizes,width);
                 int last=windowSizes.Length-1,limit=AvailableWidth();
                 while(last>0&&windowSizes[last]>limit)last--;
-                if(Arrow(R(area.x,area.y,50,50),-1,index>0))PreviewDisplay(false,windowSizes[Math.Min(last,index-1)]);
-                if(Arrow(R(area.xMax-50,area.y,50,50),1,index<last))PreviewDisplay(false,windowSizes[index+1]);
+                if(Arrow(R(area.x,area.y,48,48),-1,index>0)||index>0&&StepsHere(-1))PreviewDisplay(false,windowSizes[Math.Min(last,index-1)]);
+                if(Arrow(R(area.xMax-48,area.y,48,48),1,index<last)||index<last&&StepsHere(1))PreviewDisplay(false,windowSizes[index+1]);
                 Mid(R(area.x+60,area.y,area.width-120,area.height),width==0?DuelLanguage.Exact("Tự động")+"   •   "+dimensions:dimensions,18,Ivory,Face.Bold,14);
             }
             bool changed=false;
@@ -345,7 +355,7 @@ namespace MemeDuel
         }
         string DuelOptions()
         {
-            bool changed=Toggle(0,"Chuyển động","Đầy đủ","Giảm",ref profile.reduced);
+            bool changed=SettingsSwitch(0,"Giảm chuyển động",ref profile.reduced);
             var area=SettingsRow(1,"Triệu hồi 2D");
             if(SettingsChoice(area,0,2,"Đầy đủ",!profile.shortEffects&&!profile.reduced,!profile.reduced)&&profile.shortEffects){
                 profile.shortEffects=false;changed=true;
@@ -353,32 +363,25 @@ namespace MemeDuel
             if(SettingsChoice(area,1,2,"Rút gọn",profile.shortEffects||profile.reduced,!profile.reduced)&&!profile.shortEffects){
                 profile.shortEffects=true;changed=true;
             }
-            area=SettingsRow(2,"Rung bàn");
+            changed|=SettingsSwitch(2,"Ảnh GIF trong lá",ref profile.stillCards,true,!profile.reduced);
+            area=SettingsRow(3,"Rung bàn");
             for(int i=0;i<3;i++){
                 if(SettingsChoice(area,i,3,i==0?"Đầy đủ":i==1?"Nhẹ":"Tắt",i==(profile.reduced?2:profile.shake),!profile.reduced)&&profile.shake!=i){
                     profile.shake=i;changed=true;
                 }
             }
-            changed|=Toggle(3,"Gợi ý trên bàn","Tắt","Bật",ref profile.coach);
-            area=SettingsRow(4,"Cỡ chữ hiệu ứng");
+            changed|=SettingsSwitch(4,"Giới hạn giờ với máy",ref profile.untimed,true);
+            changed|=SettingsSwitch(5,"Gợi ý trên bàn",ref profile.coach);
+            area=SettingsRow(6,"Cỡ chữ hiệu ứng");
             bool readerChanged=false;
             for(int i=0;i<readerLabels.Length;i++){
                 if(SettingsChoice(area,i,readerLabels.Length,readerLabels[i],profile.readerScale==i,sampleSize:ReaderPointSize(i))&&profile.readerScale!=i){
                     profile.readerScale=i;readerChanged=true;
                 }
             }
-            area=SettingsRow(5,"Nửa sân của bạn");
-            if(RoomLocked)Mid(area,"Đổi nửa sân trước khi mở phòng",16,Pale,Face.Plain,13);
-            else{
-                for(int i=0;i<DuelStage.FieldCount;i++){
-                    if(SettingsChoice(area,i,DuelStage.FieldCount,FieldName(i),profile.skin==i)&&profile.skin!=i){
-                        profile.skin=i;changed=true;
-                    }
-                }
-            }
-            if(changed)Apply();
             if(changed||readerChanged)SaveProfile();
-            return "Giảm chuyển động sẽ tắt rung bàn và rút gọn hiệu ứng. Tắt rung riêng vẫn giữ phần trình diễn 2D.";
+            if(changed)Apply();
+            return "Giảm chuyển động sẽ tắt ánh sáng chớp, tắt rung bàn và rút gọn hiệu ứng. Tắt rung riêng vẫn giữ phần trình diễn 2D.";
         }
 
         void SettingsFooter(string hint)
@@ -387,25 +390,32 @@ namespace MemeDuel
             if(displayPreview)hint="Màn hình sẽ trở về như cũ nếu bạn không xác nhận.";
             else if(resetPending)hint="Khôi phục cài đặt mặc định cho riêng mục này?";
             bool confirm=displayPreview||resetPending;
-            Border(R(320,644,960,74),confirm?C(0x332f31):C(0x102a47),confirm?Sun:Thin,10);
-            Diamond(352,681,10,confirm?Sun:Sky);
-            Text(R(377,650,880,62),hint,17,confirm?Sun:Pale,Face.Plain,TextAnchor.MiddleLeft,true,14);
-            Box(R(320,738,960,1),Thin);
             if(confirm){
-                if(Button(R(320,763,282,56),displayPreview?"Hoàn tác":"Hủy",null,true,18)){
+                Border(R(320,648,960,72),C(0x332f31),Sun,10);
+                Diamond(352,684,8,Sun);
+            }
+            Text(R(confirm?376:344,648,confirm?880:912,72),hint,17,confirm?Sun:Pale,Face.Plain,TextAnchor.MiddleLeft,true,14);
+            Box(R(320,736,960,1),Thin);
+            if(confirm){
+                if(Button(R(320,760,280,56),displayPreview?"Hoàn tác":"Hủy",null,true,18)){
                     RevertDisplay();resetPending=false;return;
                 }
-                if(displayPreview)Mid(R(608,763,384,56),Mathf.Max(0,Mathf.CeilToInt(previewDeadline-Time.unscaledTime))+" s",24,Sun);
-                if(Button(R(998,763,282,56),displayPreview?"Giữ thay đổi":"Đặt lại",Sun,true,19)){
+                if(displayPreview){
+                    float seconds=Mathf.Max(0,previewDeadline-Time.unscaledTime);
+                    Mid(R(608,752,384,56),Mathf.CeilToInt(seconds)+" s",24,Sun);
+                    Box(R(648,809,304,6),Thin,3);
+                    Box(R(648,809,304*Mathf.Clamp01(seconds/PreviewSeconds),6),Sun,3);
+                }
+                if(Button(R(1000,760,280,56),displayPreview?"Giữ thay đổi":"Đặt lại",Sun,true,19)){
                     if(displayPreview)KeepDisplay();else ResetSettingsTab();
                 }
                 return;
             }
-            if(Button(R(320,763,282,56),"Đặt lại mục này",null,true,18))resetPending=true;
-            if(profileDirty&&volumeDrag<0){
-                if(Button(R(646,763,308,56),"Thử lưu lại",Sun,true,17))SaveProfile();
-            }else Mid(R(617,763,366,56),"Tự động lưu",16,Mute,Face.Plain,13);
-            if(Button(R(998,763,282,56),"Đã xong",Mint,true,20))ClosePopup();
+            if(Button(R(320,760,280,56),"Đặt lại mục này",null,true,18))resetPending=true;
+            if(profileDirty&&volumeDrag<0&&heldVolumeKey==KeyCode.None){
+                if(Button(R(648,760,304,56),"Thử lưu lại",Sun,true,17))SaveProfile();
+            }else Mid(R(616,760,368,56),Journal.ViewOnly?"Chỉ xem, không lưu":"Tự động lưu",16,Mute,Face.Plain,13);
+            if(Button(R(1000,760,280,56),"Đã xong",null,true,20))ClosePopup();
         }
     }
 }

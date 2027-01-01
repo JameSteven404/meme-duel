@@ -31,7 +31,7 @@ namespace MemeDuel
         sealed class HalfScene
         {
             public Transform holder;
-            public readonly Prop[] props=new Prop[ObjectsPerSeat];
+            public Prop[] props=System.Array.Empty<Prop>();
         }
         readonly HalfScene[,] variants=new HalfScene[2,FieldCount];
         readonly HalfScene[] playing=new HalfScene[2];
@@ -54,6 +54,9 @@ namespace MemeDuel
         {
             bool near=seat==0;
             var result=new HalfScene{holder=Node(FieldName(style)+(near?" • 1":" • 2"),dressing).transform};
+            // The stone table never shows them.
+            if(Stone)return result;
+            result.props=new Prop[ObjectsPerSeat];
             float sign=near?-1:1;
             var tint=Accent(style,seat);
             var plan=streetPlan[seat]??=Perimeter(near);
@@ -73,7 +76,9 @@ namespace MemeDuel
                     Aura(mount,new Vector3(.05f,-.009f,-.01f),3.04f,3.29f,C(0x010314,.92f),1);
                 }else if(j<2){
                     // Accessory mounts project clear of the playable 5x2 grid.
-                    mount.localPosition=new Vector3(side*(near?7.35f:6.45f),.055f,sign*(near?.848f:.71f));
+                    // The rival's companion stands on the far right, so that toy sits closer to the centreline.
+                    mount.localPosition=!near&&side>0?new Vector3(6.2f,.055f,.27f):
+                        new Vector3(side*(near?7.35f:6.45f),.055f,sign*(near?.848f:.71f));
                     mount.localRotation=Quaternion.Euler(0,side*14,0);
                     scale=code==1||code==5?1.32f:code==0||code==4?1.12f:.94f;
                     Aura(mount,new Vector3(.035f,-.04f,-.065f),1.65f,1.55f,C(0x010417,.82f),1);
@@ -127,6 +132,8 @@ namespace MemeDuel
         }
         void TickScenery(float dt)
         {
+            // The stone table has none of these.
+            if(Stone&&!ViewingItem)return;
             for(int n=0;n<2;n++){
                 var list=playing[n].props;
                 for(int j=0;j<list.Length;j++)list[j].Frame(dt,clock+.37f*j+1.61f*n,reduced);
@@ -151,6 +158,7 @@ namespace MemeDuel
                 var items=playing[n].props;
                 for(int j=0;j<items.Length;j++){
                     var item=items[j];
+                    if(!item.carrier.gameObject.activeInHierarchy)continue;
                     float distance=item.RayHit(ray,out int which);
                     if(distance<0||distance>=best)continue;
                     best=distance;segment=which;hit=n*ObjectsPerSeat+j;
@@ -164,7 +172,7 @@ namespace MemeDuel
             for(int n=0;n<2;n++){
                 platforms[n].Hover(key==SeatKey(n,false)||key==SeatKey(n,true));
                 if(playing[n]==null)continue;
-                for(int j=0;j<ObjectsPerSeat;j++)
+                for(int j=0;j<playing[n].props.Length;j++)
                     playing[n].props[j].hover=key==n*ObjectsPerSeat+j?segment:-1;
             }
         }
@@ -173,7 +181,7 @@ namespace MemeDuel
         void WakePerimeter(Vector3 origin)
         {
             int seat=origin.z<0?0:1;
-            if(playing[seat]==null)return;
+            if(Stone||playing[seat]==null)return;
             int segment=Mathf.Clamp(7+Mathf.RoundToInt(origin.x/2.018f),3,11);
             playing[seat].props[StreetSlot].Start(segment,false);
         }

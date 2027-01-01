@@ -14,6 +14,8 @@ const CHUNK: usize = 60 * 1024;
 const MORE: u8 = 128;
 const TIMEOUT: Duration = Duration::from_secs(3);
 const PATTERN: &str = "Noise_NNpsk0_25519_ChaChaPoly_BLAKE2s";
+/// The guest's first record: its passing key and the tag over an empty payload.
+const HELLO: usize = 32 + 16;
 const OPEN: &[u8] = b"MDL2I";
 const RESUME: &[u8] = b"MDL2R";
 const FULL: &[u8] = b"MDL2F";
@@ -29,6 +31,7 @@ pub(crate) const PING: u8 = 7;
 pub(crate) const PONG: u8 = 8;
 pub(crate) const BYE: u8 = 9;
 pub(crate) const RESULT_ACK: u8 = 10;
+pub(crate) const TOSS: u8 = 11;
 
 struct Pipe {
     stream: Stream,
@@ -86,6 +89,37 @@ impl Pipe {
     }
 }
 
+/// A greeted connection that has yet to say its whole first record. It holds nobody up.
+pub(crate) struct Caller {
+    pipe: Pipe,
+    end: Instant,
+    resume: bool,
+}
+impl Caller {
+    pub(crate) fn greet(stream: TcpStream, stop: &Stop, resume: bool) -> Result<Self> {
+        let mut pipe = Pipe::new(stream, stop)?;
+        let end = Instant::now() + TIMEOUT;
+        pipe.write(end, if resume { RESUME } else { OPEN })?;
+        Ok(Self { pipe, end, resume })
+    }
+    pub(crate) fn late(&self) -> bool {
+        Instant::now() >= self.end
+    }
+    /// Answering will not wait: the first record is here, or the connection is gone.
+    pub(crate) fn spoke(&self) -> bool {
+        match self.pipe.stream.peek(&mut [0; 2 + HELLO]) {
+            Ok(n) => n == 0 || n == 2 + HELLO,
+            Err(e) => !matches!(
+                e.kind(),
+                io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
+            ),
+        }
+    }
+    pub(crate) fn answer(self, key: &Key) -> Result<Wire> {
+        Wire::handshake(self.pipe, self.end, key, self.resume, false)
+    }
+}
+
 pub(crate) struct Wire {
     pipe: Pipe,
     noise: TransportState,
@@ -99,12 +133,6 @@ impl Wire {
         if let Ok(mut p) = Pipe::new(stream, stop) {
             let _ = p.write(Instant::now() + Duration::from_millis(20), FULL);
         }
-    }
-    pub(crate) fn accept(stream: TcpStream, stop: &Stop, resume: bool, key: &Key) -> Result<Self> {
-        let mut p = Pipe::new(stream, stop)?;
-        let end = Instant::now() + TIMEOUT;
-        p.write(end, if resume { RESUME } else { OPEN })?;
-        Self::handshake(p, end, key, resume, false)
     }
     pub(crate) fn connect(
         stream: TcpStream,
@@ -145,7 +173,8 @@ impl Wire {
             builder.build_responder()
         }
         .map_err(|_| Fault::Internal)?;
-        let mut buf = [0; 128];
+        // Both messages are this long. A caller that announces more must not be waited for.
+        let mut buf = [0; HELLO];
         for write in [initiator, !initiator] {
             if write {
                 let n = hs

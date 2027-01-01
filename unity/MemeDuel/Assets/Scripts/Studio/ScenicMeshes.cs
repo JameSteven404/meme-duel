@@ -72,10 +72,10 @@ namespace MemeDuel
         // Local space remains Y up. For a border, matrices are only supplied
         // at construction and describe a fixed layout relative to the half.
         public static Transform Ornament(string name,Transform parent,Color accent,
-            Matrix4x4[] street=null,int seat=0)
+            Matrix4x4[] street=null,int seat=0,System.Func<string,Color32,Color32> recolour=null)
         {
             bool repeat=street!=null;
-            string id="Prop."+name+(repeat?"."+seat:"");
+            string id="Prop."+name+(repeat?"."+seat:"")+(recolour!=null?".stone":"");
             if(!library.TryGetValue(id,out var pieces)){
                 var joints=new Dictionary<string,Pigments>();
                 Decode(name,(joint,finish,color,origin,v,n,ix)=>{
@@ -85,7 +85,7 @@ namespace MemeDuel
                     // colour of a window distinct from the LED on the dock.
                     color.a=finish=="Beam"?(byte)255:
                         joint=="Lights"||finish=="FestPaper"||finish=="FestHoney"||(joint.StartsWith("Lantern")&&finish=="FestLight")||finish=="Acid"||finish=="Core"||finish=="Home"||finish=="Away"?(byte)120:(byte)0;
-                    group.Add(v,n,ix,color,origin);
+                    group.Add(v,n,ix,recolour==null?color:recolour(finish,color),origin);
                 });
                 pieces=new Section[joints.Count];
                 int j=0;

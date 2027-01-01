@@ -15,7 +15,7 @@ namespace MemeDuel
         // Optional stage-owned, per-model geometry. A second copy on the
         // other side has independent bones, colours and time, but same vertices.
         internal List<Mesh> SharedParts;
-        int partIndex;
+        int firstPart, partIndex;
         float soleHeight;
         readonly List<Mesh> allocated = new List<Mesh>();
         Transform root, spine, face, tail, flourish;
@@ -57,6 +57,14 @@ namespace MemeDuel
             return best;
         }
 
+        // Everything that turns with the head, without hanging or trailing parts below the chin.
+        internal Bounds HeadBounds()
+        {
+            var box=new Bounds(face.position,V.zero);
+            foreach(var part in face.GetComponentsInChildren<Renderer>())if(part.enabled)box.Encapsulate(part.bounds);
+            return box;
+        }
+
         partial void BuildRig(int model)
         {
             Shader shader = Resources.Load<Shader>("Familiars/FamiliarInk");
@@ -73,17 +81,7 @@ namespace MemeDuel
             elapsed = 2f;
             reaction = Reaction.Idle;
             root = Joint(transform, title, V.zero);
-            switch (model)
-            {
-                case 0: BuildCat(); break;
-                case 1: BuildBit(); break;
-                case 2: BuildYuzu(); break;
-                case 3: BuildDuck(); break;
-                case 4: BuildTurbo(); break;
-                case 5: BuildLion(); break;
-                case 6: BuildOctopus(); break;
-                case 7: BuildLuna(); break;
-            }
+            BuildKitten(model);
             surfaces=root.GetComponentsInChildren<Renderer>(true);
             Pose();
         }
@@ -108,6 +106,8 @@ namespace MemeDuel
             Array.Clear(lower,0,lower.Length);
             Array.Clear(eyes,0,eyes.Length);
             Array.Clear(eyelids,0,eyelids.Length);
+            Array.Clear(paws,0,paws.Length);
+            smile = scarf = null;
             shades = drink = null;
         }
 
@@ -118,14 +118,16 @@ namespace MemeDuel
 
         Transform Joint(Transform parent, string title, V offset, Action<FG> draw = null, bool sole=false)
         {
+            if(draw!=null && partIndex>0)title=CatPart(rigOption,title);
             var node = new GameObject(title) { layer = gameObject.layer };
             var bone = node.transform;
             bone.SetParent(parent, false);
             bone.localPosition = offset;
             if (draw != null)
             {
-                if(SharedParts!=null&&partIndex<SharedParts.Count){
-                    var cached=SharedParts[partIndex];
+                int index=firstPart+partIndex;
+                if(SharedParts!=null&&index<SharedParts.Count){
+                    var cached=SharedParts[index];
                     if(cached.name!=title)throw new InvalidOperationException("Familiar joint order "+title);
                     FG.Attach(bone,paint,cached);
                 }else{
@@ -167,10 +169,14 @@ namespace MemeDuel
             Pose();
         }
 
+        // How fast time runs for it: a replay can be slower, faster or stopped.
+        internal float Pace=1;
+        internal float CueAge=>elapsed;
         void LateUpdate()
         {
             if (root == null || !Application.isPlaying || defending) return;
             float dt=Time.captureDeltaTime>0?Time.captureDeltaTime:Mathf.Min(Time.unscaledDeltaTime,.075f);
+            dt*=Pace;
             if (!reducedMotion) clock += dt;
             elapsed += dt;
             Pose();
@@ -207,8 +213,9 @@ namespace MemeDuel
             spine.localPosition=at;
         }
 
-        // Pose only reads the clock and named presentation cues. No game state is modified.
-        void Pose()
+#if UNITY_EDITOR
+        // Kept alongside the original model builders as an art reference.
+        void PoseOriginal()
         {
             bool bit=modelIndex==1, yuzu=modelIndex==2, duck=modelIndex==3;
             bool win=reaction==Reaction.Win, lose=reaction==Reaction.Lose;
@@ -341,5 +348,6 @@ namespace MemeDuel
             tint.a=strength;
             paint.SetColor(Flash,tint);
         }
+#endif
     }
 }

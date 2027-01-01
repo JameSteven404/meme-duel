@@ -35,7 +35,8 @@ namespace MemeDuel
                 G.Mid(badge,source.ticket,Small(.099f),Swatch.Ink,Face.Bold,8);
             }
             G.Mid(Part(.07f,.36f,.86f,.29f),entry.code,Small(.19f),Swatch.Ivory,Face.Smash,10);
-            G.Text(Part(.08f,.625f,.84f,.29f),"Chờ ảnh gốc",Small(.10f),Swatch.Pale,Face.Plain,TextAnchor.MiddleCenter,true,8);
+            // The lowest seventh stays free for the count that the library draws on a tile.
+            G.Text(Part(.08f,.60f,.84f,.245f),"Chờ ảnh gốc",Small(.10f),Swatch.Pale,Face.Plain,TextAnchor.MiddleCenter,true,8);
             if(ticketFrames==null)ticketFrames=new int[library.cards.Length];
             ticketFrames[id]=Time.frameCount;
         }
@@ -44,6 +45,8 @@ namespace MemeDuel
         // or high-DPI cards, matching the crop in card_thumbnails.rs.
         internal static readonly Rect ArtWindow=new Rect((float)OffsetX/FaceW,(float)OffsetY/FaceH,
             (float)Edge/FaceW,(float)Edge/FaceH);
+        // Its centre, from the top of the card.
+        internal const float ArtMiddle=(FaceH-OffsetY-Edge*.5f)/FaceH;
         internal void Artwork(Rect r,int id)
         {
             if(Event.current.type!=EventType.Repaint||id<0)return;
@@ -51,7 +54,8 @@ namespace MemeDuel
                 DrawTicket(r,id);
                 return;
             }
-            if(TryThumbnail(id,r.width*G.Scale,out var tile))
+            if(r.width>=60&&Plays(id)&&MovingFace(id)!=null)DrawArt(r,id);
+            else if(TryThumbnail(id,r.width*G.Scale,out var tile))
                 GUI.DrawTexture(r,tile,ScaleMode.StretchToFill,true);
             else
                 GUI.DrawTextureWithTexCoords(r,Get(id),ArtWindow,true);
@@ -106,13 +110,14 @@ namespace MemeDuel
             }
         }
 
-        internal bool PrepareFace(int id)
+        internal bool PrepareFace(int id,bool forMatch=false)
         {
-            if(Preparing||thumbnails.Count==0||cache.ContainsKey(id)||Customized(id)||NeedsRepair(id))return false;
+            if(Preparing||(!forMatch&&thumbnails.Count==0)||cache.ContainsKey(id)||Customized(id)||NeedsRepair(id))return false;
             var tag=library.cards[id].original.code;
             string file=Path.Combine(Application.streamingAssetsPath,"Print",tag+".jpg");
             var bytes=previewBytes??(previewBytes=new byte[FaceW*FaceH*4]);
             previewId=id;
+            previewUse=forMatch?PreviewUse.Match:PreviewUse.Gallery;
             // The worker captures immutable file metadata and its own buffer,
             // not this client. No Unity callback, wait or join on shutdown.
             previewJob=Task.Run(()=>ReadPreview(file,bytes));
@@ -122,30 +127,67 @@ namespace MemeDuel
         void CompletePreview(bool gallery)
         {
             if(previewJob==null){
-                if(!gallery)previewBytes=null;
+                if(!gallery&&!ReadingFaces)previewBytes=null;
                 return;
             }
             if(!previewJob.IsCompleted)return;
             int id=previewId;
             bool valid=previewJob.Status==TaskStatus.RanToCompletion&&previewJob.Result;
             previewJob=null;
-            if(!valid||!gallery||cache.ContainsKey(id)||Customized(id)||NeedsRepair(id))return;
+            bool duel=previewUse==PreviewUse.Match;
+            bool wanted=duel?cache.Count<room:previewUse==PreviewUse.Gallery&&gallery;
+            previewUse=PreviewUse.Gallery;
+            if(!valid||!wanted||cache.ContainsKey(id)||Customized(id)||NeedsRepair(id))return;
+            if(!Upload(id,previewBytes))return;
+            if(duel){unusedFaces.Add(id);PreparedFaces++;}
+            uploadedAt=Time.frameCount;
+        }
+        bool Upload(int id,byte[] pixels)
+        {
             Texture2D tex=null;
             try{
                 // md_decode returns bottom-up sRGB bytes with opaque alpha.
                 // Match the full card's mip chain and filtering exactly.
                 tex=new Texture2D(FaceW,FaceH,TextureFormat.RGBA32,true,false);
-                tex.name=library.cards[id].original.code;
-                tex.wrapMode=TextureWrapMode.Clamp;
-                tex.filterMode=FilterMode.Trilinear;
-                tex.anisoLevel=4;
-                tex.SetPixelData(previewBytes,0);
+                SetupFace(tex,library.cards[id].original.code);
+                tex.SetPixelData(pixels,0);
                 tex.Apply(true,true);
                 cache[id]=tex;
                 touched[id]=Time.frameCount-1; // prepared, never an actual draw pin
-                uploadedAt=Time.frameCount;
+                return true;
             }catch(Exception e)when(e is UnityException||e is ArgumentException){
                 if(tex!=null)UnityEngine.Object.Destroy(tex);
+                return false;
+            }
+        }
+
+        internal int ReadAtOnce{get;private set;}
+        // A replay opens on a table that already shows up to eleven faces. One after another
+        // they hold the picture for 10 ms each, so decode them side by side and wait once.
+        // A face that fails here takes the ordinary path when it is drawn.
+        internal void ReadTogether(IEnumerable<int> faces)
+        {
+            ReadAtOnce=0;
+            var ids=new List<int>();
+            foreach(int id in faces)
+                if(id>=0&&!ids.Contains(id)&&!cache.ContainsKey(id)&&!Customized(id)&&!NeedsRepair(id))ids.Add(id);
+            if(ids.Count<2)return;
+            string folder=Path.Combine(Application.streamingAssetsPath,"Print");
+            var files=ids.ConvertAll(id=>Path.Combine(folder,library.cards[id].original.code+".jpg"));
+            var decoded=new IntPtr[ids.Count];
+            Parallel.For(0,decoded.Length,i=>{
+                try{
+                    var data=ImageFile.Read(files[i]);
+                    if(md_decode(data,(UIntPtr)data.Length,out uint w,out uint h,out IntPtr pixels)!=0)return;
+                    if(w==FaceW&&h==FaceH)decoded[i]=pixels;else md_pixels_release(pixels,w,h);
+                }catch(Exception){}
+            });
+            var bytes=new byte[FaceW*FaceH*4];
+            for(int i=0;i<decoded.Length;i++){
+                if(decoded[i]==IntPtr.Zero)continue;
+                Marshal.Copy(decoded[i],bytes,0,bytes.Length);
+                md_pixels_release(decoded[i],FaceW,FaceH);
+                if(Upload(ids[i],bytes))ReadAtOnce++;
             }
         }
     }
